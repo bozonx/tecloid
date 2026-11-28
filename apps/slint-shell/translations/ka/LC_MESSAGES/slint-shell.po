@@ -3511,6 +3511,9 @@ msgstr "ბუფერში მონიშნულია მგრძნო�
 msgid "Reset saved permissions"
 msgstr "შენახული ნებართვების განულება"
 
+msgid "Tecloid remembers your consent in the system dialog for typing and pasting text, so the system does not ask every time. Resetting forgets it: use this if you denied the request or text input stopped working. The system will ask again the next time Tecloid enters text."
+msgstr "Tecloid იმახსოვრებს თქვენს თანხმობას სისტემურ დიალოგში ტექსტის აკრეფასა და ჩასმაზე, რათა სისტემამ ყოველ ჯერზე არ იკითხოს. გადაყენება ამ თანხმობას შლის: გამოიყენეთ, თუ მოთხოვნა უარყავით ან ტექსტის შეყვანამ შეწყვიტა მუშაობა. სისტემა ხელახლა იკითხავს, როცა Tecloid შემდეგ ჯერზე შეიყვანს ტექსტს."
+
 msgid "The text was not typed: native input failed. Check accessibility permissions and the destination app's privileges."
 msgstr "ტექსტი არ იყო აკრეფილი: მშობლიური შეყვანა ვერ მოხერხდა. შეამოწმეთ ხელმისაწვდომობის ნებართვები და დანიშნულების აპის პრივილეგიები."
 
@@ -3537,12 +3540,6 @@ msgstr "დაყოვნების ზღვრის ორმაგის 
 
 msgid "Text insertion took too long. Keys typed meanwhile were discarded."
 msgstr "ტექსტის ჩასმას ძალიან დიდი დრო დასჭირდა. ამ დროს დაჭერილი კლავიშები გაუქმდა."
-
-msgid "Text input permissions"
-msgstr "ტექსტის შეყვანის ნებართვები"
-
-msgid "If you denied the system request or text input stopped working, reset saved permissions. The system will ask again the next time Tecloid enters text."
-msgstr "თუ სისტემის მოთხოვნა უარყავით ან ტექსტის შეყვანა აღარ მუშაობს, გაანულეთ შენახული ნებართვები. სისტემა მათ ხელახლა მოითხოვს Tecloid-ით ტექსტის შემდეგი შეყვანისას."
 
 msgid "Saved permissions reset. The system will ask again the next time Tecloid enters text."
 msgstr "შენახული ნებართვები განულებულია. სისტემა მათ ხელახლა მოითხოვს Tecloid-ით ტექსტის შემდეგი შეყვანისას."

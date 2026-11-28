@@ -3511,6 +3511,9 @@ msgstr "Алмасу буфері сезімтал деп белгіленген
 msgid "Reset saved permissions"
 msgstr "Сақталған рұқсаттарды қалпына келтіру"
 
+msgid "Tecloid remembers your consent in the system dialog for typing and pasting text, so the system does not ask every time. Resetting forgets it: use this if you denied the request or text input stopped working. The system will ask again the next time Tecloid enters text."
+msgstr "Жүйе әр жолы сұрамауы үшін Tecloid мәтінді теру және қою туралы жүйелік диалогтағы келісіміңізді есте сақтайды. Қалпына келтіру бұл келісімді өшіреді: сұрауды қабылдамасаңыз немесе мәтін енгізу жұмысын тоқтатса, пайдаланыңыз. Tecloid келесі рет мәтін енгізгенде жүйе қайта сұрайды."
+
 msgid "The text was not typed: native input failed. Check accessibility permissions and the destination app's privileges."
 msgstr "Мәтін терілмеді: түпнұсқа енгізу орындалмады. Арнайы мүмкіндіктер рұқсаттарын және тағайындалған қолданбаның артықшылықтарын тексеріңіз."
 
@@ -3537,12 +3540,6 @@ msgstr "Ұстау шегінің екі еселенген мәнін қолд�
 
 msgid "Text insertion took too long. Keys typed meanwhile were discarded."
 msgstr "Мәтінді кірістіру тым ұзаққа созылды. Осы уақытта басылған пернелер еленбеді."
-
-msgid "Text input permissions"
-msgstr "Мәтін енгізу рұқсаттары"
-
-msgid "If you denied the system request or text input stopped working, reset saved permissions. The system will ask again the next time Tecloid enters text."
-msgstr "Жүйе сұрауын қабылдамасаңыз немесе мәтін енгізу жұмыс істемесе, сақталған рұқсаттарды қалпына келтіріңіз. Tecloid келесі рет мәтін енгізгенде жүйе рұқсаттарды қайта сұрайды."
 
 msgid "Saved permissions reset. The system will ask again the next time Tecloid enters text."
 msgstr "Сақталған рұқсаттар қалпына келтірілді. Tecloid келесі рет мәтін енгізгенде жүйе рұқсаттарды қайта сұрайды."

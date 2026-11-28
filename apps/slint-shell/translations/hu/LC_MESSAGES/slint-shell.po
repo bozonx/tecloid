@@ -3516,6 +3516,9 @@ msgstr "A vágólap érzékenynek van jelölve. Szöveg beillesztése előtt má
 msgid "Reset saved permissions"
 msgstr "Mentett engedélyek visszaállítása"
 
+msgid "Tecloid remembers your consent in the system dialog for typing and pasting text, so the system does not ask every time. Resetting forgets it: use this if you denied the request or text input stopped working. The system will ask again the next time Tecloid enters text."
+msgstr "A Tecloid megjegyzi a rendszerpárbeszédben adott hozzájárulását a szöveg beírásához és beillesztéséhez, így a rendszer nem kérdez rá minden alkalommal. A visszaállítás elfelejti ezt: használja, ha elutasította a kérést, vagy a szövegbevitel nem működik. A rendszer a Tecloid következő szövegbevitelekor újra rákérdez."
+
 msgid "The text was not typed: native input failed. Check accessibility permissions and the destination app's privileges."
 msgstr "A szöveg nem lett begépelve: a natív bevitel nem sikerült. Ellenőrizze a kisegítő lehetőségek engedélyeit és a célalkalmazás jogosultságait."
 
@@ -3542,12 +3545,6 @@ msgstr "A nyomva tartási küszöb kétszeresének használata: {} ms"
 
 msgid "Text insertion took too long. Keys typed meanwhile were discarded."
 msgstr "A szöveg beszúrása túl sokáig tartott. A közben lenyomott billentyűket a program elvetette."
-
-msgid "Text input permissions"
-msgstr "Szövegbeviteli engedélyek"
-
-msgid "If you denied the system request or text input stopped working, reset saved permissions. The system will ask again the next time Tecloid enters text."
-msgstr "Ha elutasította a rendszer kérését, vagy a szövegbevitel nem működik, állítsa vissza a mentett engedélyeket. A rendszer a Tecloid következő szövegbevitelénél újra engedélyt kér."
 
 msgid "Saved permissions reset. The system will ask again the next time Tecloid enters text."
 msgstr "A mentett engedélyek visszaállítva. A rendszer a Tecloid következő szövegbevitelénél újra engedélyt kér."

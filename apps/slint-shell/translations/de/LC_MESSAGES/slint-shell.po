@@ -3586,6 +3586,9 @@ msgstr "Die Zwischenablage ist als vertraulich markiert. Kopieren Sie vor dem Ei
 msgid "Reset saved permissions"
 msgstr "Gespeicherte Berechtigungen zurücksetzen"
 
+msgid "Tecloid remembers your consent in the system dialog for typing and pasting text, so the system does not ask every time. Resetting forgets it: use this if you denied the request or text input stopped working. The system will ask again the next time Tecloid enters text."
+msgstr "Tecloid merkt sich Ihre Zustimmung im Systemdialog zum Eingeben und Einfügen von Text, damit das System nicht jedes Mal fragt. Das Zurücksetzen verwirft sie: Verwenden Sie es, wenn Sie die Anfrage abgelehnt haben oder die Texteingabe nicht mehr funktioniert. Das System fragt bei der nächsten Texteingabe durch Tecloid erneut nach."
+
 msgid "The text was not typed: native input failed. Check accessibility permissions and the destination app's privileges."
 msgstr "Der Text wurde nicht eingegeben: Die native Eingabe ist fehlgeschlagen. Überprüfen Sie die Zugriffsberechtigungen und die Berechtigungen der Ziel-App."
 
@@ -3612,12 +3615,6 @@ msgstr "Doppelte Halteschwelle verwenden: {} ms"
 
 msgid "Text insertion took too long. Keys typed meanwhile were discarded."
 msgstr "Das Einfügen des Textes hat zu lange gedauert. Die währenddessen gedrückten Tasten wurden verworfen."
-
-msgid "Text input permissions"
-msgstr "Berechtigungen für die Texteingabe"
-
-msgid "If you denied the system request or text input stopped working, reset saved permissions. The system will ask again the next time Tecloid enters text."
-msgstr "Wenn Sie die Systemanfrage abgelehnt haben oder die Texteingabe nicht mehr funktioniert, setzen Sie die gespeicherten Berechtigungen zurück. Das System fragt bei der nächsten Texteingabe durch Tecloid erneut nach."
 
 msgid "Saved permissions reset. The system will ask again the next time Tecloid enters text."
 msgstr "Gespeicherte Berechtigungen zurückgesetzt. Das System fragt bei der nächsten Texteingabe durch Tecloid erneut nach."

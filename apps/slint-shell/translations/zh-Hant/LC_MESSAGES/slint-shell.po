@@ -3467,6 +3467,9 @@ msgstr "剪貼簿被標記為敏感。貼上文字前請先複製其他項目，
 msgid "Reset saved permissions"
 msgstr "重設已儲存的權限"
 
+msgid "Tecloid remembers your consent in the system dialog for typing and pasting text, so the system does not ask every time. Resetting forgets it: use this if you denied the request or text input stopped working. The system will ask again the next time Tecloid enters text."
+msgstr "Tecloid 會記住你在系統對話框中對輸入和貼上文字的同意，讓系統不必每次詢問。重設會清除此同意：如果你拒絕了要求或文字輸入停止運作，請使用此功能。下次 Tecloid 輸入文字時，系統會再次詢問。"
+
 msgid "The text was not typed: native input failed. Check accessibility permissions and the destination app's privileges."
 msgstr "未輸入文字：本機輸入失敗。檢查輔助功能權限和目標應用程式的權限。"
 
@@ -3493,12 +3496,6 @@ msgstr "使用按住門檻的兩倍：{} 毫秒"
 
 msgid "Text insertion took too long. Keys typed meanwhile were discarded."
 msgstr "插入文字耗時過長。期間按下的按鍵已被捨棄。"
-
-msgid "Text input permissions"
-msgstr "文字輸入權限"
-
-msgid "If you denied the system request or text input stopped working, reset saved permissions. The system will ask again the next time Tecloid enters text."
-msgstr "如果您拒絕了系統請求，或文字輸入停止工作，請重置已儲存的許可權。下次 Tecloid 輸入文字時，系統會再次請求授權。"
 
 msgid "Saved permissions reset. The system will ask again the next time Tecloid enters text."
 msgstr "已重設儲存的權限。下次 Tecloid 輸入文字時，系統會再次請求授權。"

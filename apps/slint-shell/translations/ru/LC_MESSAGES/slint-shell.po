@@ -3237,6 +3237,9 @@ msgstr "Буфер обмена помечен как конфиденциаль
 msgid "Reset saved permissions"
 msgstr "Сбросить сохранённые разрешения"
 
+msgid "Tecloid remembers your consent in the system dialog for typing and pasting text, so the system does not ask every time. Resetting forgets it: use this if you denied the request or text input stopped working. The system will ask again the next time Tecloid enters text."
+msgstr "Tecloid запоминает ваше согласие в системном диалоге на ввод и вставку текста, чтобы система не спрашивала каждый раз. Сброс удаляет это согласие: используйте его, если вы отклонили запрос или ввод текста перестал работать. Система запросит разрешение снова при следующем вводе текста через Tecloid."
+
 msgid "The text was not typed: native input failed. Check accessibility permissions and the destination app's privileges."
 msgstr "Текст не введён: ошибка нативного ввода. Проверьте разрешения универсального доступа и права целевого приложения."
 
@@ -3263,12 +3266,6 @@ msgstr "Использовать удвоенный порог удержани�
 
 msgid "Text insertion took too long. Keys typed meanwhile were discarded."
 msgstr "Вставка текста заняла слишком много времени. Нажатия за это время отброшены."
-
-msgid "Text input permissions"
-msgstr "Разрешения на ввод текста"
-
-msgid "If you denied the system request or text input stopped working, reset saved permissions. The system will ask again the next time Tecloid enters text."
-msgstr "Если вы отклонили системный запрос или ввод текста перестал работать, сбросьте сохранённые разрешения. Система запросит их снова при следующем вводе текста через Tecloid."
 
 msgid "Saved permissions reset. The system will ask again the next time Tecloid enters text."
 msgstr "Сохранённые разрешения сброшены. Система запросит их снова при следующем вводе текста через Tecloid."

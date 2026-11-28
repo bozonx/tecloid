@@ -3532,6 +3532,9 @@ msgstr "El portapapeles está marcado como confidencial. Copie otro elemento ant
 msgid "Reset saved permissions"
 msgstr "Restablecer permisos guardados"
 
+msgid "Tecloid remembers your consent in the system dialog for typing and pasting text, so the system does not ask every time. Resetting forgets it: use this if you denied the request or text input stopped working. The system will ask again the next time Tecloid enters text."
+msgstr "Tecloid recuerda su consentimiento en el diálogo del sistema para escribir y pegar texto, de modo que el sistema no lo pida cada vez. Restablecerlo lo olvida: úselo si rechazó la solicitud o la entrada de texto dejó de funcionar. El sistema volverá a solicitarlo la próxima vez que Tecloid introduzca texto."
+
 msgid "The text was not typed: native input failed. Check accessibility permissions and the destination app's privileges."
 msgstr "No se escribió el texto: falló la entrada nativa. Compruebe los permisos de accesibilidad y los privilegios de la aplicación de destino."
 
@@ -3558,12 +3561,6 @@ msgstr "Usar el doble del umbral de mantener: {} ms"
 
 msgid "Text insertion took too long. Keys typed meanwhile were discarded."
 msgstr "La inserción del texto tardó demasiado. Se descartaron las teclas pulsadas mientras tanto."
-
-msgid "Text input permissions"
-msgstr "Permisos de entrada de texto"
-
-msgid "If you denied the system request or text input stopped working, reset saved permissions. The system will ask again the next time Tecloid enters text."
-msgstr "Si rechazó la solicitud del sistema o la entrada de texto dejó de funcionar, restablezca los permisos guardados. El sistema volverá a solicitarlos la próxima vez que Tecloid introduzca texto."
 
 msgid "Saved permissions reset. The system will ask again the next time Tecloid enters text."
 msgstr "Permisos guardados restablecidos. El sistema volverá a solicitarlos la próxima vez que Tecloid introduzca texto."

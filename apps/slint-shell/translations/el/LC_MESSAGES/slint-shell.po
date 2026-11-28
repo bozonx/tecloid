@@ -3538,6 +3538,9 @@ msgstr "Το πρόχειρο επισημαίνεται ως ευαίσθητο
 msgid "Reset saved permissions"
 msgstr "Επαναφορά αποθηκευμένων αδειών"
 
+msgid "Tecloid remembers your consent in the system dialog for typing and pasting text, so the system does not ask every time. Resetting forgets it: use this if you denied the request or text input stopped working. The system will ask again the next time Tecloid enters text."
+msgstr "Το Tecloid θυμάται τη συγκατάθεσή σας στο παράθυρο διαλόγου του συστήματος για πληκτρολόγηση και επικόλληση κειμένου, ώστε το σύστημα να μη ρωτά κάθε φορά. Η επαναφορά την ξεχνά: χρησιμοποιήστε την αν απορρίψατε το αίτημα ή η εισαγωγή κειμένου σταμάτησε να λειτουργεί. Το σύστημα θα ρωτήσει ξανά την επόμενη φορά που το Tecloid εισάγει κείμενο."
+
 msgid "The text was not typed: native input failed. Check accessibility permissions and the destination app's privileges."
 msgstr "Το κείμενο δεν πληκτρολογήθηκε: η εγγενής εισαγωγή απέτυχε. Ελέγξτε τα δικαιώματα προσβασιμότητας και τα προνόμια της εφαρμογής προορισμού."
 
@@ -3564,12 +3567,6 @@ msgstr "Χρήση του διπλάσιου του ορίου κρατήματ�
 
 msgid "Text insertion took too long. Keys typed meanwhile were discarded."
 msgstr "Η εισαγωγή του κειμένου άργησε πολύ. Τα πλήκτρα που πατήθηκαν στο μεταξύ απορρίφθηκαν."
-
-msgid "Text input permissions"
-msgstr "Άδειες εισαγωγής κειμένου"
-
-msgid "If you denied the system request or text input stopped working, reset saved permissions. The system will ask again the next time Tecloid enters text."
-msgstr "Αν απορρίψατε το αίτημα του συστήματος ή η εισαγωγή κειμένου σταμάτησε να λειτουργεί, επαναφέρετε τις αποθηκευμένες άδειες. Το σύστημα θα τις ζητήσει ξανά την επόμενη φορά που το Tecloid εισάγει κείμενο."
 
 msgid "Saved permissions reset. The system will ask again the next time Tecloid enters text."
 msgstr "Έγινε επαναφορά των αποθηκευμένων αδειών. Το σύστημα θα τις ζητήσει ξανά την επόμενη φορά που το Tecloid εισάγει κείμενο."

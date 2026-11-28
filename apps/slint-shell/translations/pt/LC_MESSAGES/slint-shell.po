@@ -3549,6 +3549,9 @@ msgstr "A área de transferência está marcada como confidencial. Copie outro i
 msgid "Reset saved permissions"
 msgstr "Redefinir permissões salvas"
 
+msgid "Tecloid remembers your consent in the system dialog for typing and pasting text, so the system does not ask every time. Resetting forgets it: use this if you denied the request or text input stopped working. The system will ask again the next time Tecloid enters text."
+msgstr "O Tecloid lembra o seu consentimento na caixa de diálogo do sistema para digitar e colar texto, para que o sistema não pergunte sempre. A redefinição esquece-o: use-a se recusou o pedido ou se a introdução de texto deixou de funcionar. O sistema voltará a perguntar na próxima vez que o Tecloid introduzir texto."
+
 msgid "The text was not typed: native input failed. Check accessibility permissions and the destination app's privileges."
 msgstr "O texto não foi digitado: falha na entrada nativa. Verifique as permissões de acessibilidade e os privilégios do aplicativo de destino."
 
@@ -3575,12 +3578,6 @@ msgstr "Usar o dobro do limite de segurar: {} ms"
 
 msgid "Text insertion took too long. Keys typed meanwhile were discarded."
 msgstr "A inserção do texto demorou demais. As teclas digitadas nesse meio-tempo foram descartadas."
-
-msgid "Text input permissions"
-msgstr "Permissões de entrada de texto"
-
-msgid "If you denied the system request or text input stopped working, reset saved permissions. The system will ask again the next time Tecloid enters text."
-msgstr "Se você recusou a solicitação do sistema ou a entrada de texto parou de funcionar, redefina as permissões salvas. O sistema perguntará novamente na próxima vez que o Tecloid inserir texto."
 
 msgid "Saved permissions reset. The system will ask again the next time Tecloid enters text."
 msgstr "Permissões salvas redefinidas. O sistema perguntará novamente na próxima vez que o Tecloid inserir texto."

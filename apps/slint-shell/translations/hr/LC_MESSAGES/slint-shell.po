@@ -3539,6 +3539,9 @@ msgstr "Međuspremnik je označen kao osjetljiv. Kopirajte drugu stavku prije li
 msgid "Reset saved permissions"
 msgstr "Poništi spremljene dozvole"
 
+msgid "Tecloid remembers your consent in the system dialog for typing and pasting text, so the system does not ask every time. Resetting forgets it: use this if you denied the request or text input stopped working. The system will ask again the next time Tecloid enters text."
+msgstr "Tecloid pamti vaš pristanak u dijalogu sustava za upisivanje i lijepljenje teksta kako sustav ne bi pitao svaki put. Poništavanje ga briše: upotrijebite ga ako ste odbili zahtjev ili je unos teksta prestao raditi. Sustav će ponovno pitati sljedeći put kad Tecloid unosi tekst."
+
 msgid "The text was not typed: native input failed. Check accessibility permissions and the destination app's privileges."
 msgstr "Tekst nije upisan: izvorni unos nije uspio. Provjerite dopuštenja pristupačnosti i privilegije odredišne ​​aplikacije."
 
@@ -3565,12 +3568,6 @@ msgstr "Koristi dvostruki prag držanja: {} ms"
 
 msgid "Text insertion took too long. Keys typed meanwhile were discarded."
 msgstr "Umetanje teksta trajalo je predugo. Tipke pritisnute u međuvremenu su odbačene."
-
-msgid "Text input permissions"
-msgstr "Dozvole za unos teksta"
-
-msgid "If you denied the system request or text input stopped working, reset saved permissions. The system will ask again the next time Tecloid enters text."
-msgstr "Ako ste odbili zahtjev sustava ili unos teksta više ne radi, poništite spremljene dozvole. Sustav će ih ponovno zatražiti pri sljedećem unosu teksta putem Tecloida."
 
 msgid "Saved permissions reset. The system will ask again the next time Tecloid enters text."
 msgstr "Spremljene dozvole su poništene. Sustav će ih ponovno zatražiti pri sljedećem unosu teksta putem Tecloida."

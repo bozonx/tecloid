@@ -3514,6 +3514,9 @@ msgstr "Pano hassas olarak işaretlendi. Parola yöneticisi sahipliğinin korunm
 msgid "Reset saved permissions"
 msgstr "Kayıtlı izinleri sıfırla"
 
+msgid "Tecloid remembers your consent in the system dialog for typing and pasting text, so the system does not ask every time. Resetting forgets it: use this if you denied the request or text input stopped working. The system will ask again the next time Tecloid enters text."
+msgstr "Tecloid, sistemin her seferinde sormaması için metin yazma ve yapıştırma konusunda sistem iletişim kutusunda verdiğiniz onayı hatırlar. Sıfırlama bu onayı unutur: isteği reddettiyseniz veya metin girişi çalışmayı bıraktıysa kullanın. Sistem, Tecloid bir sonraki kez metin girdiğinde yeniden soracaktır."
+
 msgid "The text was not typed: native input failed. Check accessibility permissions and the destination app's privileges."
 msgstr "Metin yazılmadı: yerel giriş başarısız oldu. Erişilebilirlik izinlerini ve hedef uygulamanın ayrıcalıklarını kontrol edin."
 
@@ -3540,12 +3543,6 @@ msgstr "Basılı tutma eşiğinin iki katını kullan: {} ms"
 
 msgid "Text insertion took too long. Keys typed meanwhile were discarded."
 msgstr "Metin ekleme çok uzun sürdü. Bu sırada basılan tuşlar yok sayıldı."
-
-msgid "Text input permissions"
-msgstr "Metin girişi izinleri"
-
-msgid "If you denied the system request or text input stopped working, reset saved permissions. The system will ask again the next time Tecloid enters text."
-msgstr "Sistem isteğini reddettiyseniz veya metin girişi çalışmıyorsa kayıtlı izinleri sıfırlayın. Tecloid bir sonraki metin girişinde sistem yeniden izin isteyecektir."
 
 msgid "Saved permissions reset. The system will ask again the next time Tecloid enters text."
 msgstr "Kayıtlı izinler sıfırlandı. Tecloid bir sonraki metin girişinde sistem yeniden izin isteyecektir."

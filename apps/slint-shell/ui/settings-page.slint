@@ -624,7 +624,6 @@ export component SettingsPage inherits PageLayout {
                     property <[int]> visible-methods: SettingsEditor.visible-text-methods(SettingsEditor.supported-text-methods, AppState.in-development, SettingsEditor.text-mode-index);
                     property <int> method-row: SettingsEditor.text-method-row(text-input.visible-methods, SettingsEditor.text-mode-index);
                     property <bool> portal-method: self.method-row >= 0 && self.text-mode != "gnomeCommitText" && self.text-mode != "ydotool" && self.text-mode != "xdotool";
-                    property <bool> clipboard-method: self.method-row >= 0 && (self.text-mode == "libeiWithClipboardFallback" || self.text-mode == "clipboardPaste");
                     changed method-row => { method-picker.current-index = self.method-row; }
                     title: @tr("Text input");
                     TitledCard {
@@ -666,22 +665,17 @@ export component SettingsPage inherits PageLayout {
                                 ][SettingsEditor.text-mode-index];
                             }
                         }
-                        if text-input.portal-method: VerticalLayout {
-                            padding: 0px; spacing: Theme.space-m;
-                            FormLabel { text: @tr("Text input permissions"); }
-                            Text {
-                                vertical-stretch: 0; max-width: Theme.text-column; color: Theme.muted; wrap: word-wrap;
-                                text: @tr("If you denied the system request or text input stopped working, reset saved permissions. The system will ask again the next time Tecloid enters text.");
+                        if text-input.portal-method: HorizontalLayout {
+                            alignment: start; vertical-stretch: 0; spacing: Theme.space-s;
+                            Button {
+                                horizontal-stretch: 0;
+                                text: @tr("Reset saved permissions");
+                                clicked => { SettingsEditor.reset-text-permissions(); }
                             }
-                            HorizontalLayout { alignment: start; vertical-stretch: 0;
-                                Button {
-                                    horizontal-stretch: 0;
-                                    text: @tr("Reset saved permissions");
-                                    clicked => { SettingsEditor.reset-text-permissions(); }
-                                }
-                            }
+                            VerticalLayout { alignment: center; InfoTip { text: @tr("Tecloid remembers your consent in the system dialog for typing and pasting text, so the system does not ask every time. Resetting forgets it: use this if you denied the request or text input stopped working. The system will ask again the next time Tecloid enters text."); } }
                         }
-                        if text-input.clipboard-method: VerticalLayout {
+                        // The Paste action uses these shortcuts in every typing method.
+                        VerticalLayout {
                             padding: 0px; spacing: Theme.space-m;
                             FormLabel { text: @tr("Paste shortcut"); info: @tr("Sent to the focused app to paste text; the Paste action uses it too. Automatic: Ctrl+V, and Ctrl+Shift+V in terminals. Other values are sent as chosen in every app. Not every app handles the Paste key."); }
                             // Same order as PasteShortcut::ALL in tecloid-core.

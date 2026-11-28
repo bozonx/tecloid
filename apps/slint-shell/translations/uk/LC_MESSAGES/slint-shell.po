@@ -3549,6 +3549,9 @@ msgstr "Буфер обміну позначено як конфіденційн
 msgid "Reset saved permissions"
 msgstr "Скинути збережені дозволи"
 
+msgid "Tecloid remembers your consent in the system dialog for typing and pasting text, so the system does not ask every time. Resetting forgets it: use this if you denied the request or text input stopped working. The system will ask again the next time Tecloid enters text."
+msgstr "Tecloid запам’ятовує вашу згоду в системному діалозі на введення та вставлення тексту, щоб система не питала щоразу. Скидання видаляє цю згоду: скористайтеся ним, якщо ви відхилили запит або введення тексту перестало працювати. Система запитає дозвіл знову під час наступного введення тексту через Tecloid."
+
 msgid "The text was not typed: native input failed. Check accessibility permissions and the destination app's privileges."
 msgstr "Текст не було набрано: помилка власного введення. Перевірте дозволи на доступність і привілеї цільової програми."
 
@@ -3575,12 +3578,6 @@ msgstr "Використати подвоєний поріг утримання:
 
 msgid "Text insertion took too long. Keys typed meanwhile were discarded."
 msgstr "Вставлення тексту тривало надто довго. Натискання за цей час відкинуто."
-
-msgid "Text input permissions"
-msgstr "Дозволи на введення тексту"
-
-msgid "If you denied the system request or text input stopped working, reset saved permissions. The system will ask again the next time Tecloid enters text."
-msgstr "Якщо ви відхилили системний запит або введення тексту перестало працювати, скиньте збережені дозволи. Система запитає їх знову під час наступного введення тексту через Tecloid."
 
 msgid "Saved permissions reset. The system will ask again the next time Tecloid enters text."
 msgstr "Збережені дозволи скинуто. Система запитає їх знову під час наступного введення тексту через Tecloid."

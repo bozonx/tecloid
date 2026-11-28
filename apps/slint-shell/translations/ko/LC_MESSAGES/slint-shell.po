@@ -3467,6 +3467,9 @@ msgstr "클립보드가 민감한 항목으로 표시되어 있습니다. 비밀
 msgid "Reset saved permissions"
 msgstr "저장된 권한 초기화"
 
+msgid "Tecloid remembers your consent in the system dialog for typing and pasting text, so the system does not ask every time. Resetting forgets it: use this if you denied the request or text input stopped working. The system will ask again the next time Tecloid enters text."
+msgstr "Tecloid는 시스템이 매번 묻지 않도록 텍스트 입력 및 붙여넣기에 대한 시스템 대화 상자의 동의를 기억합니다. 재설정하면 이 동의를 잊습니다. 요청을 거부했거나 텍스트 입력이 작동하지 않을 때 사용하세요. 다음에 Tecloid가 텍스트를 입력할 때 시스템이 다시 묻습니다."
+
 msgid "The text was not typed: native input failed. Check accessibility permissions and the destination app's privileges."
 msgstr "텍스트를 입력하지 못했습니다. 네이티브 입력이 실패했습니다. 손쉬운 사용 권한과 대상 앱의 권한을 확인하세요."
 
@@ -3493,12 +3496,6 @@ msgstr "길게 누르기 임계값의 두 배 사용: {}ms"
 
 msgid "Text insertion took too long. Keys typed meanwhile were discarded."
 msgstr "텍스트 삽입이 너무 오래 걸렸습니다. 그동안 누른 키는 무시되었습니다."
-
-msgid "Text input permissions"
-msgstr "텍스트 입력 권한"
-
-msgid "If you denied the system request or text input stopped working, reset saved permissions. The system will ask again the next time Tecloid enters text."
-msgstr "시스템 요청을 거부했거나 텍스트 입력이 작동하지 않으면 저장된 권한을 초기화하세요. 다음에 Tecloid가 텍스트를 입력할 때 시스템이 권한을 다시 요청합니다."
 
 msgid "Saved permissions reset. The system will ask again the next time Tecloid enters text."
 msgstr "저장된 권한이 초기화되었습니다. 다음에 Tecloid가 텍스트를 입력할 때 시스템이 권한을 다시 요청합니다."
