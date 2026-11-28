@@ -1322,9 +1322,6 @@ msgstr "选择要拦截其事件的物理设备。"
 msgid "Select the mouse so dual-role and layer keys react to its clicks and wheel, and so its extra buttons can be remapped."
 msgstr "选择鼠标，使双功能按键和层按键能响应其点击和滚轮，并可重新分配其额外按钮。"
 
-msgid "Mouse buttons and the wheel are observed, not intercepted: a remapped button still performs its native action, a click or scroll right after a dual-role key may arrive before its modifier, and mouse buttons cannot be sent as actions. If a native action gets in the way, disable it in your system, browser, or driver settings."
-msgstr "鼠标按钮和滚轮只会被监测，不会被拦截：重新分配的按钮仍会执行其原有操作，双功能按键之后紧接着的点击或滚动可能先于其修饰键到达，且无法将鼠标按钮作为操作发送。如果原有操作造成干扰，请在系统、浏览器或驱动程序设置中将其关闭。"
-
 msgid "Without a mouse, a click right after pressing a dual-role or layer key arrives without its modifier, and the key may still type afterwards."
 msgstr "未选择鼠标时，按下双功能按键或层按键后紧接着的点击会在没有修饰键的情况下到达，之后该按键仍可能输入字符。"
 

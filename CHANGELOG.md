@@ -9,6 +9,7 @@ New entries go under `[Unreleased]`; `cargo release` turns it into a dated versi
 - The app icon has a friendlier expression, and the tray shows the same hand mascot in both active and paused states.
 - Linux text input settings list primary methods first and clipboard methods last. The wider selector shows the default marker, and the direct UTF-8 mode names the EIS request it uses (ei_text.utf8).
 - Linux text input settings always show the paste shortcuts, since the Paste action uses them with every typing method. The permission reset button explains itself in an info tip instead of a separate heading and paragraph.
+- Clicks and wheel steps use held modifiers even when typing is queued behind a macro, text entry, or a popup. Scrolling also resolves pending keyboard combinations before sending the wheel step.
 - Scrolling the mouse wheel while a dual-role key is held uses its modifier (Ctrl+wheel zoom, Shift+wheel pan) instead of scrolling plainly and typing the key's tap afterwards.
 - On Linux, clicks of the selected mouse are no longer held behind macros, text input or opening popups, so they land where the pointer is; a mouse button released during a key combo is no longer delayed.
 - On Linux, touchpad touches and tool codes of the selected device pass through as pointer data instead of acting as key presses, and pointer frames keep their misc data. Touchscreens, pen tablets and game controllers can no longer be selected as the mouse.
@@ -17,7 +18,7 @@ New entries go under `[Unreleased]`; `cargo release` turns it into a dated versi
 - On Linux laptops, "disable touchpad while typing" keeps working while the built-in keyboard is remapped.
 - Extra mouse buttons (Back, Forward, Mouse6–Mouse8) are an in-development feature as triggers and layer keys too, not only as actions. In the regular mode, rules and layer keys using them are ignored; enable In development to keep using them.
 - On Linux, a mouse with letter keys on the same input node is offered as a mouse rather than as a keyboard that cannot start. A mouse held down while the mapper starts is grabbed once released and is never replaced by another device at the same path; its own held modifiers no longer block text input.
-- On Windows, the mouse wheel counts as use of held layer and dual-role keys, mouse buttons released on the secure desktop are released on return, and mouse button actions are marked unavailable instead of doing nothing.
+- On Windows, the selected mouse processes clicks and wheel steps after their modifiers. Button assignments replace native clicks, and actions can send the three primary buttons and both X buttons.
 - The action picker's capture records the mouse Back and Forward buttons.
 - On Linux, a touchscreen, pen tablet or controller chosen as the mouse is reported as unsupported as soon as it is selected.
 - On Linux, a mouse button held through a system permission dialog or mapper stop is released, and a key mapped to the same button no longer lifts it while the physical button is still held. A clickpad button is sent after the touch position of its frame.

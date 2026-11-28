@@ -5,9 +5,12 @@
 use super::super::key_code::KeyCode;
 use super::super::scancode::{NativeKey, to_native};
 use windows::Win32::UI::Input::KeyboardAndMouse::{
-    GetAsyncKeyState, INPUT, INPUT_0, INPUT_KEYBOARD, KEYBD_EVENT_FLAGS, KEYBDINPUT,
-    KEYEVENTF_EXTENDEDKEY, KEYEVENTF_KEYUP, KEYEVENTF_SCANCODE, KEYEVENTF_UNICODE, SendInput,
-    VIRTUAL_KEY, VK_RETURN, VK_TAB,
+    GetAsyncKeyState, INPUT, INPUT_0, INPUT_KEYBOARD, INPUT_MOUSE, KEYBD_EVENT_FLAGS, KEYBDINPUT,
+    KEYEVENTF_EXTENDEDKEY, KEYEVENTF_KEYUP, KEYEVENTF_SCANCODE, KEYEVENTF_UNICODE,
+    MOUSE_EVENT_FLAGS, MOUSEEVENTF_HWHEEL, MOUSEEVENTF_LEFTDOWN, MOUSEEVENTF_LEFTUP,
+    MOUSEEVENTF_MIDDLEDOWN, MOUSEEVENTF_MIDDLEUP, MOUSEEVENTF_RIGHTDOWN, MOUSEEVENTF_RIGHTUP,
+    MOUSEEVENTF_WHEEL, MOUSEEVENTF_XDOWN, MOUSEEVENTF_XUP, MOUSEINPUT, SendInput, VIRTUAL_KEY,
+    VK_RETURN, VK_TAB,
 };
 
 /// Pause after each `VK_PACKET` unit; see `type_unicode`.
@@ -47,8 +50,46 @@ pub(super) fn keyboard(vk: u16, scan: u16, flags: KEYBD_EVENT_FLAGS) -> INPUT {
     }
 }
 
-/// One key transition, or `None` for keys without a Windows equivalent.
+pub(super) fn mouse(flags: MOUSE_EVENT_FLAGS, data: u32) -> INPUT {
+    INPUT {
+        r#type: INPUT_MOUSE,
+        Anonymous: INPUT_0 {
+            mi: MOUSEINPUT {
+                dwFlags: flags,
+                mouseData: data,
+                dwExtraInfo: INJECTED_MARK,
+                ..Default::default()
+            },
+        },
+    }
+}
+
+pub(super) fn scroll(delta: i16, horizontal: bool) -> INPUT {
+    let flags = if horizontal {
+        MOUSEEVENTF_HWHEEL
+    } else {
+        MOUSEEVENTF_WHEEL
+    };
+    mouse(flags, i32::from(delta) as u32)
+}
+
+fn button(key: KeyCode, down: bool) -> Option<INPUT> {
+    let (press, release, data) = match key {
+        KeyCode::BTN_LEFT => (MOUSEEVENTF_LEFTDOWN, MOUSEEVENTF_LEFTUP, 0),
+        KeyCode::BTN_RIGHT => (MOUSEEVENTF_RIGHTDOWN, MOUSEEVENTF_RIGHTUP, 0),
+        KeyCode::BTN_MIDDLE => (MOUSEEVENTF_MIDDLEDOWN, MOUSEEVENTF_MIDDLEUP, 0),
+        KeyCode::BTN_SIDE => (MOUSEEVENTF_XDOWN, MOUSEEVENTF_XUP, 1),
+        KeyCode::BTN_EXTRA => (MOUSEEVENTF_XDOWN, MOUSEEVENTF_XUP, 2),
+        _ => return None,
+    };
+    Some(mouse(if down { press } else { release }, data))
+}
+
+/// One key or button transition, or `None` without a Windows equivalent.
 pub(super) fn key(key: KeyCode, down: bool) -> Option<INPUT> {
+    if let Some(button) = button(key, down) {
+        return Some(button);
+    }
     let up = if down {
         KEYBD_EVENT_FLAGS(0)
     } else {

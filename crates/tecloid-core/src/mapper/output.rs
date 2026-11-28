@@ -170,6 +170,43 @@ impl OutputHold {
         self.gate_text(buf, now, text_pending);
     }
 
+    /// A click or scroll needs the current modifiers even while typing waits.
+    /// Complete modifier gestures in the queues still belong to that typing.
+    fn flush_pointer_modifiers(&mut self, buf: &mut Vec<EngineOutput>) {
+        let insert_at = buf.iter().position(is_mouse_button).unwrap_or(buf.len());
+        let mut modifiers = Vec::new();
+        let mut released = Vec::new();
+        // Output moves from the macro queue through the popup and text gates.
+        for queue in [&mut self.typed, &mut self.held, &mut self.after_text] {
+            let mut index = queue.len();
+            while index > 0 {
+                index -= 1;
+                let press = match &queue[index] {
+                    EngineOutput::KeyRaw { key, down: true } if is_modifier(*key) => Some(*key),
+                    EngineOutput::ChordPress { ks, .. } if is_modifier(ks.key) => Some(ks.key),
+                    EngineOutput::KeyRaw { key, down: false } if is_modifier(*key) => {
+                        released.push(*key);
+                        None
+                    }
+                    EngineOutput::ChordRelease { key, mods, .. } => {
+                        released.extend(mods);
+                        released.push(*key);
+                        None
+                    }
+                    EngineOutput::ReleaseMods(mods) => {
+                        released.extend(mods);
+                        None
+                    }
+                    _ => None,
+                };
+                if press.is_some_and(|key| !released.contains(&key)) {
+                    modifiers.push(queue.remove(index));
+                }
+            }
+        }
+        buf.splice(insert_at..insert_at, modifiers.into_iter().rev());
+    }
+
     fn gate_popup(&mut self, buf: &mut Vec<EngineOutput>, now: Instant) {
         if self
             .until
@@ -311,6 +348,10 @@ fn releases_held_press(held: &[EngineOutput], release: &EngineOutput) -> bool {
 /// together, in order.
 pub(super) trait EventSink {
     fn emit(&mut self, events: &[(KeyCode, bool)]) -> Result<(), String>;
+    #[cfg(target_os = "windows")]
+    fn scroll(&mut self, _delta: i16, _horizontal: bool) -> Result<(), String> {
+        Ok(())
+    }
     #[cfg(target_os = "linux")]
     fn pointer(&mut self, _event: &[evdev::InputEvent]) -> Result<(), String> {
         Ok(())
@@ -352,10 +393,8 @@ pub(super) enum DriverInput {
         event: Vec<evdev::InputEvent>,
         at: Instant,
     },
-    /// A mouse wheel step the OS delivers by itself (Windows observes the
-    /// wheel without capturing it).
     #[cfg(target_os = "windows")]
-    Scroll { at: Instant },
+    Scroll { delta: i16, horizontal: bool, at: Instant },
 }
 
 pub(super) trait LoopDriver {
@@ -459,12 +498,14 @@ pub(super) fn process_iteration_with<D: LoopDriver, S: EventSink, E: SideEffects
                 #[cfg(target_os = "linux")]
                 DriverInput::Pointer { at, .. } => (*at).max(now),
                 #[cfg(target_os = "windows")]
-                DriverInput::Scroll { at } => (*at).max(now),
+                DriverInput::Scroll { at, .. } => (*at).max(now),
             };
             let during_macro = engine.macro_running();
             let start = out_buf.len();
+            let mut click = false;
             match input {
                 DriverInput::Key { key, down, at } => {
+                    click = down && (272..=281).contains(&key.code());
                     if trace_enabled() {
                         log::debug!(
                             target: TRACE,
@@ -483,10 +524,17 @@ pub(super) fn process_iteration_with<D: LoopDriver, S: EventSink, E: SideEffects
                 }
                 DriverInput::Repeat(key) => engine.repeat(key, out_buf),
                 #[cfg(target_os = "windows")]
-                DriverInput::Scroll { at } => engine.handle_scroll(at, out_buf),
+                DriverInput::Scroll { delta, horizontal, at } => {
+                    engine.handle_scroll(at, out_buf);
+                    hold.gate(out_buf, arrived, effects.text_pending());
+                    hold.flush_pointer_modifiers(out_buf);
+                    flush_out_with(sink, effects, out_buf)?;
+                    sink.scroll(delta, horizontal)?;
+                    continue;
+                }
                 #[cfg(target_os = "linux")]
                 DriverInput::Pointer { event, at } => {
-                    if event.iter().any(|ev| {
+                    let scroll = event.iter().any(|ev| {
                         ev.event_type() == evdev::EventType::RELATIVE
                             && matches!(
                                 evdev::RelativeAxisCode(ev.code()),
@@ -495,12 +543,16 @@ pub(super) fn process_iteration_with<D: LoopDriver, S: EventSink, E: SideEffects
                                     | evdev::RelativeAxisCode::REL_WHEEL_HI_RES
                                     | evdev::RelativeAxisCode::REL_HWHEEL_HI_RES
                             )
-                    }) {
+                    });
+                    if scroll {
                         // Ctrl+scroll and the like: the held key was used.
                         engine.handle_scroll(at, out_buf);
                     }
                     // Deliver earlier modifiers/buttons before pointer movement.
                     hold.gate(out_buf, arrived, effects.text_pending());
+                    if scroll {
+                        hold.flush_pointer_modifiers(out_buf);
+                    }
                     flush_out_with(sink, effects, out_buf)?;
                     sink.pointer(&event)?;
                     continue;
@@ -508,6 +560,11 @@ pub(super) fn process_iteration_with<D: LoopDriver, S: EventSink, E: SideEffects
             }
             if during_macro {
                 hold.hold_typed(out_buf, start, arrived);
+            }
+            if click {
+                hold.gate(out_buf, arrived, effects.text_pending());
+                hold.flush_pointer_modifiers(out_buf);
+                flush_out_with(sink, effects, out_buf)?;
             }
         }
     }
@@ -644,13 +701,7 @@ pub(super) fn flush_out_with<S: EventSink, E: SideEffects>(
     for out in buf.drain(..) {
         match out {
             EngineOutput::KeyRaw { key, down } => {
-                // Backends that observe ungrabbed buttons must not duplicate them.
-                // Linux captures the selected pointer and must emit its buttons.
                 let code = key.code();
-                #[cfg(not(target_os = "linux"))]
-                if (272..=281).contains(&code) {
-                    continue;
-                }
                 // Two transitions of the same key must not share one
                 // `EV_SYN` frame — some apps coalesce them and lose the
                 // first transition (a press+release becomes a no-op). A
@@ -1134,6 +1185,60 @@ mod tests {
         }
     }
 
+    #[cfg(target_os = "linux")]
+    #[test]
+    fn mouse_input_uses_a_modifier_queued_by_an_earlier_iteration() {
+        #[derive(Default)]
+        struct PointerSink(Vec<(u16, bool)>);
+
+        impl EventSink for PointerSink {
+            fn emit(&mut self, events: &[(KeyCode, bool)]) -> Result<(), String> {
+                self.0.extend(events.iter().map(|(key, down)| (key.code(), *down)));
+                Ok(())
+            }
+
+            fn pointer(&mut self, event: &[evdev::InputEvent]) -> Result<(), String> {
+                assert_eq!(event[0].value(), -60);
+                self.0.push((KeyCode::KEY_RESERVED.code(), false));
+                Ok(())
+            }
+        }
+
+        for scroll in [false, true] {
+            let mut hold = OutputHold::default();
+            let mut buf = vec![EngineOutput::Literal("waiting".into())];
+            let mut effects = FakeEffects { text_pending: true, ..Default::default() };
+            let mut sink = PointerSink::default();
+            let mut engine = Engine::new(&empty_cfg());
+            let key = |key, down| DriverInput::Key { key, down, at: Instant::now() };
+            process_iteration_with(
+                &mut InputDriver(vec![key(KeyCode::KEY_LEFTCTRL, true)]),
+                &mut engine, &mut hold, &mut sink, &mut effects, &mut buf,
+            ).unwrap();
+            assert!(sink.0.is_empty());
+
+            let pointer = if scroll {
+                DriverInput::Pointer {
+                    event: vec![evdev::InputEvent::new(
+                        evdev::EventType::RELATIVE.0,
+                        evdev::RelativeAxisCode::REL_HWHEEL_HI_RES.0,
+                        -60,
+                    )],
+                    at: Instant::now(),
+                }
+            } else {
+                key(KeyCode::BTN_LEFT, true)
+            };
+            process_iteration_with(
+                &mut InputDriver(vec![pointer, key(KeyCode::KEY_LEFTCTRL, false)]),
+                &mut engine, &mut hold, &mut sink, &mut effects, &mut buf,
+            ).unwrap();
+            let ctrl = KeyCode::KEY_LEFTCTRL.code();
+            let pointer = if scroll { (KeyCode::KEY_RESERVED.code(), false) } else { (KeyCode::BTN_LEFT.code(), true) };
+            assert_eq!(sink.0, [(ctrl, true), pointer, (ctrl, false)]);
+        }
+    }
+
     #[test]
     fn repeat_is_handled_in_its_place_among_transitions() {
         let at = Instant::now();
@@ -1479,15 +1584,11 @@ mod tests {
 
         flush_out_with(&mut sink, &mut effects, &mut buf).expect("flush");
 
-        // Linux relays grabbed buttons; other backends observe them.
         assert_eq!(sink.batches.len(), 1);
-        #[cfg(target_os = "linux")]
         assert_eq!(key_events(&sink.batches[0]), vec![
             (KeyCode::BTN_LEFT.code(), 1), (KeyCode::BTN_RIGHT.code(), 1),
             (KeyCode::KEY_A.code(), 1),
         ]);
-        #[cfg(not(target_os = "linux"))]
-        assert_eq!(key_events(&sink.batches[0]), vec![(KeyCode::KEY_A.code(), 1)]);
     }
 
     #[test]
@@ -1894,6 +1995,44 @@ mod tests {
         hold.hold_typed(&mut buf, 0, late);
         assert_eq!(buf.len(), 1);
     }
+    #[test]
+    fn pointer_uses_queued_modifier_but_leaves_typing_and_completed_gestures_queued() {
+        let key = |key, down| EngineOutput::KeyRaw { key, down };
+        for queue in [0, 1, 2] {
+            let mut hold = OutputHold::default();
+            let queued = match queue {
+                0 => &mut hold.typed,
+                1 => &mut hold.held,
+                _ => &mut hold.after_text,
+            };
+            queued.extend([
+                key(KeyCode::KEY_LEFTALT, true),
+                key(KeyCode::KEY_A, true),
+                key(KeyCode::KEY_LEFTALT, false),
+                EngineOutput::ChordPress {
+                    ks: Keystroke { mods: vec![], key: KeyCode::KEY_LEFTCTRL },
+                    mod_delay: Duration::ZERO,
+                },
+            ]);
+            let mut buf = vec![key(KeyCode::BTN_LEFT, true)];
+            hold.flush_pointer_modifiers(&mut buf);
+            assert!(matches!(
+                buf.as_slice(),
+                [EngineOutput::ChordPress { ks, .. }, EngineOutput::KeyRaw { key: KeyCode::BTN_LEFT, .. }]
+                    if ks.key == KeyCode::KEY_LEFTCTRL
+            ));
+            let queued = match queue {
+                0 => &hold.typed,
+                1 => &hold.held,
+                _ => &hold.after_text,
+            };
+            assert_eq!(
+                transitions_of(queued),
+                [(KeyCode::KEY_LEFTALT, true), (KeyCode::KEY_A, true), (KeyCode::KEY_LEFTALT, false)]
+            );
+        }
+    }
+
     #[test]
     fn clicks_are_not_held_behind_macros_text_or_popups() {
         let click = |down| EngineOutput::KeyRaw {

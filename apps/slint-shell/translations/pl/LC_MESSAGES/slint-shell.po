@@ -1344,9 +1344,6 @@ msgstr ""
 msgid "Select the mouse so dual-role and layer keys react to its clicks and wheel, and so its extra buttons can be remapped."
 msgstr "Wybierz mysz, aby klawisze o podwójnej funkcji i klawisze warstw reagowały na jej kliknięcia i kółko oraz aby można było przypisać na nowo jej dodatkowe przyciski."
 
-msgid "Mouse buttons and the wheel are observed, not intercepted: a remapped button still performs its native action, a click or scroll right after a dual-role key may arrive before its modifier, and mouse buttons cannot be sent as actions. If a native action gets in the way, disable it in your system, browser, or driver settings."
-msgstr "Przyciski i kółko myszy są obserwowane, a nie przechwytywane: przypisany na nowo przycisk nadal wykonuje swoje pierwotne działanie, kliknięcie lub przewinięcie tuż po klawiszu o podwójnej funkcji może dotrzeć przed jego modyfikatorem, a przycisków myszy nie można wysyłać jako akcji. Jeśli pierwotne działanie przeszkadza, wyłącz je w ustawieniach systemu, przeglądarki lub sterownika."
-
 msgid "Without a mouse, a click right after pressing a dual-role or layer key arrives without its modifier, and the key may still type afterwards."
 msgstr "Bez wybranej myszy kliknięcie tuż po naciśnięciu klawisza o podwójnej funkcji lub klawisza warstwy dociera bez jego modyfikatora, a sam klawisz może potem i tak wpisać znak."
 

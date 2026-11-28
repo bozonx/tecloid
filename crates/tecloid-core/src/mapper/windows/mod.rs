@@ -41,7 +41,7 @@ use windows::core::w;
 
 /// Device path of "every keyboard of this session".
 pub const KEYBOARD_PATH: &str = crate::config::model::WINDOWS_KEYBOARD_DEVICE;
-/// Device path of "every mouse of this session" (buttons only).
+/// Device path of "every mouse of this session" (buttons and wheel).
 pub const MOUSE_PATH: &str = crate::config::model::WINDOWS_MOUSE_DEVICE;
 
 pub fn list_input_devices() -> Result<Vec<InputDevice>, String> {
@@ -395,7 +395,17 @@ impl HookDriver {
                 self.inputs.push_back(DriverInput::Key { key, down, at })
             }
             HookEvent::Repeat(key) => self.inputs.push_back(DriverInput::Repeat(key)),
-            HookEvent::Scroll { at } => self.inputs.push_back(DriverInput::Scroll { at }),
+            HookEvent::Scroll {
+                delta,
+                horizontal,
+                at,
+            } => {
+                self.inputs.push_back(DriverInput::Scroll {
+                    delta,
+                    horizontal,
+                    at,
+                });
+            }
             HookEvent::Wake => {}
         }
     }
@@ -505,6 +515,13 @@ impl LoopDriver for HookDriver {
 struct InjectSink;
 
 impl EventSink for InjectSink {
+    fn scroll(&mut self, delta: i16, horizontal: bool) -> Result<(), String> {
+        if let Err(error) = input::send(&[input::scroll(delta, horizontal)]) {
+            report_action_failure(error);
+        }
+        Ok(())
+    }
+
     fn emit(&mut self, events: &[(KeyCode, bool)]) -> Result<(), String> {
         let inputs: Vec<_> = events
             .iter()

@@ -16,7 +16,8 @@ use windows::Win32::System::Threading::{
     PROCESS_TERMINATE, TerminateProcess, WaitForSingleObject,
 };
 use windows::Win32::UI::Input::KeyboardAndMouse::{
-    INPUT, INPUT_KEYBOARD, KEYBD_EVENT_FLAGS, KEYEVENTF_KEYUP, SendInput,
+    INPUT, INPUT_KEYBOARD, INPUT_MOUSE, KEYBD_EVENT_FLAGS, KEYEVENTF_KEYUP, MOUSE_EVENT_FLAGS,
+    MOUSEEVENTF_LEFTUP, MOUSEEVENTF_MIDDLEUP, MOUSEEVENTF_RIGHTUP, MOUSEEVENTF_XUP, SendInput,
 };
 
 /// How long the guard tries to release keys left held by a crashed mapper.
@@ -29,6 +30,8 @@ const EXIT_TIMEOUT: Duration = Duration::from_secs(2);
 const EXIT_POLL: Duration = Duration::from_millis(10);
 
 const ROLE: &str = "TECLOID_INTERNAL_WINDOWS_INPUT_GUARD";
+// The internal journal stores mouse releases alongside keyboard transitions.
+const JOURNALED_MOUSE: u32 = 1 << 31;
 const READY_MAGIC: &[u8] = b"Tecloid!";
 static ENABLED: AtomicBool = AtomicBool::new(false);
 static GUARD: Mutex<Option<Guard>> = Mutex::new(None);
@@ -83,6 +86,12 @@ fn release(held: &BTreeSet<Key>) -> bool {
         input::keyboard(0xe8, 0, KEYEVENTF_KEYUP),
     ];
     events.extend(held.iter().map(|key| {
+        if key.flags & JOURNALED_MOUSE != 0 {
+            return input::mouse(
+                MOUSE_EVENT_FLAGS(key.flags & !JOURNALED_MOUSE),
+                u32::from(key.scan),
+            );
+        }
         input::keyboard(
             key.vk,
             key.scan,
@@ -253,6 +262,30 @@ impl Drop for Guard {
 }
 
 fn transition(event: &INPUT) -> Option<(Key, bool)> {
+    if event.r#type == INPUT_MOUSE {
+        // SAFETY: the discriminator selects the mouse member.
+        let mouse = unsafe { event.Anonymous.mi };
+        for up in [
+            MOUSEEVENTF_LEFTUP,
+            MOUSEEVENTF_RIGHTUP,
+            MOUSEEVENTF_MIDDLEUP,
+            MOUSEEVENTF_XUP,
+        ] {
+            // Each button's DOWN bit immediately precedes its UP bit.
+            let down = mouse.dwFlags.0 == up.0 >> 1;
+            if down || mouse.dwFlags == up {
+                return Some((
+                    Key {
+                        vk: 0,
+                        scan: mouse.mouseData as u16,
+                        flags: JOURNALED_MOUSE | up.0,
+                    },
+                    down,
+                ));
+            }
+        }
+        return None;
+    }
     if event.r#type != INPUT_KEYBOARD {
         return None;
     }
@@ -265,6 +298,40 @@ fn transition(event: &INPUT) -> Option<(Key, bool)> {
         },
         !key.dwFlags.contains(KEYEVENTF_KEYUP),
     ))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::mapper::key_code::KeyCode;
+
+    #[test]
+    fn journal_tracks_each_mouse_button_and_ignores_both_wheel_axes() {
+        let mut held = BTreeSet::new();
+        let buttons = [
+            KeyCode::BTN_LEFT,
+            KeyCode::BTN_RIGHT,
+            KeyCode::BTN_MIDDLE,
+            KeyCode::BTN_SIDE,
+            KeyCode::BTN_EXTRA,
+        ];
+        for key in buttons {
+            let event = input::key(key, true).unwrap();
+            assert!(finish(&mut held, transition(&event)));
+        }
+        assert_eq!(held.len(), buttons.len());
+        for horizontal in [false, true] {
+            let event = input::scroll(-120, horizontal);
+            assert!(transition(&event).is_none());
+            // SAFETY: scroll creates an INPUT_MOUSE.
+            assert_eq!(unsafe { event.Anonymous.mi }.mouseData as i32, -120);
+        }
+        for key in buttons {
+            let event = input::key(key, false).unwrap();
+            assert!(finish(&mut held, transition(&event)));
+        }
+        assert!(held.is_empty());
+    }
 }
 
 pub(super) struct Session;

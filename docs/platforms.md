@@ -201,10 +201,10 @@ Windows ones (redo `Ctrl+Y`). User `Ctrl+KeyC` chords stay physical. Settings
   queues. Output is `SendInput` with scan codes, so the target's layout applies.
   Injected input is never processed (own output and other tools). Windows does
   not auto-repeat injected keys, so the engine re-presses held keys on repeats.
-- Mouse buttons and the wheel are observed, not captured: they commit pending
-  holds but reach the window unchanged and possibly before the committed
-  modifier. Mouse button output is not injected; such actions are shown as
-  unavailable.
+- When the mouse is selected, its three primary buttons and two X buttons
+  go through the mapper, and horizontal and vertical wheel steps are replayed
+  after pending modifiers. Pointer movement stays native. Windows exposes
+  additional physical buttons only if their driver maps them to supported inputs.
 - No per-device interception without a driver: the mapper takes every keyboard
   of the session ("All keyboards"). Input to elevated windows and the secure
   desktop (UAC, Ctrl+Alt+Del, lock screen) bypasses hooks; on return, keys

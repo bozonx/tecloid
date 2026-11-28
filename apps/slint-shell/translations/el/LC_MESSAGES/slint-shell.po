@@ -1343,9 +1343,6 @@ msgstr "Επιλέξτε τη φυσική συσκευή της οποίας τ
 msgid "Select the mouse so dual-role and layer keys react to its clicks and wheel, and so its extra buttons can be remapped."
 msgstr "Επιλέξτε το ποντίκι ώστε τα πλήκτρα διπλού ρόλου και τα πλήκτρα επιπέδων να αντιδρούν στα κλικ και στη ροδέλα του, και ώστε να μπορούν να αντιστοιχιστούν ξανά τα επιπλέον κουμπιά του."
 
-msgid "Mouse buttons and the wheel are observed, not intercepted: a remapped button still performs its native action, a click or scroll right after a dual-role key may arrive before its modifier, and mouse buttons cannot be sent as actions. If a native action gets in the way, disable it in your system, browser, or driver settings."
-msgstr "Τα κουμπιά και η ροδέλα του ποντικιού παρακολουθούνται αλλά δεν υποκλέπτονται: ένα κουμπί με νέα αντιστοίχιση εκτελεί ακόμη την αρχική του ενέργεια, ένα κλικ ή μια κύλιση αμέσως μετά από πλήκτρο διπλού ρόλου μπορεί να φτάσει πριν από τον τροποποιητή του, και τα κουμπιά του ποντικιού δεν μπορούν να σταλούν ως ενέργειες. Αν μια αρχική ενέργεια ενοχλεί, απενεργοποιήστε την στις ρυθμίσεις του συστήματος, του προγράμματος περιήγησης ή του προγράμματος οδήγησης."
-
 msgid "Without a mouse, a click right after pressing a dual-role or layer key arrives without its modifier, and the key may still type afterwards."
 msgstr "Χωρίς επιλεγμένο ποντίκι, ένα κλικ αμέσως μετά το πάτημα πλήκτρου διπλού ρόλου ή πλήκτρου επιπέδου φτάνει χωρίς τον τροποποιητή του, και το πλήκτρο μπορεί μετά να πληκτρολογήσει ακόμη χαρακτήρα."
 

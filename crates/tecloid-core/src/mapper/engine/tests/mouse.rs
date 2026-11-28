@@ -489,6 +489,30 @@ fn wheel_commits_pending_modifier_hold_and_suppresses_its_tap() {
 }
 
 #[test]
+fn wheel_commits_modifier_waiting_for_a_keyboard_combo() {
+    let cfg = serde_json::from_value(serde_json::json!({
+        "rules": [
+            {"key": "KeyF", "tapAction": "Escape", "holdAction": "ControlLeft"},
+            {"key": "KeyF+KeyJ", "tapAction": "KeyX"}
+        ]
+    }))
+    .unwrap();
+    let mut engine = Engine::new(&cfg);
+    let now = Instant::now();
+    let mut out = Vec::new();
+    engine.handle_key_event(KeyCode::KEY_F, true, now, &mut out);
+    assert!(out.is_empty());
+    engine.handle_scroll(now + Duration::from_millis(3), &mut out);
+    assert_eq!(transitions(&out), [(KeyCode::KEY_LEFTCTRL, true)]);
+    engine.handle_key_event(KeyCode::KEY_F, false, now + Duration::from_millis(6), &mut out);
+    assert_eq!(
+        transitions(&out),
+        [(KeyCode::KEY_LEFTCTRL, true), (KeyCode::KEY_LEFTCTRL, false)]
+    );
+    assert!(!out.iter().any(|out| matches!(out, EngineOutput::Stroke { .. })));
+}
+
+#[test]
 fn wheel_decides_a_layer_key_as_held() {
     let mut engine = Engine::new(&config_with_rule(serde_json::json!({
         "key": "KeyF", "layerId": "nav", "holdTimeoutMs": 200
@@ -498,6 +522,7 @@ fn wheel_decides_a_layer_key_as_held() {
     engine.handle_key_event(KeyCode::KEY_F, true, now, &mut out);
     engine.handle_scroll(now + Duration::from_millis(30), &mut out);
     assert_eq!(engine.layers.active, vec!["nav"]);
+    assert!(engine.held_layer_state().used);
     engine.handle_key_event(KeyCode::KEY_F, false, now + Duration::from_millis(60), &mut out);
     // Released inside the hold timeout, yet no "f" follows the scroll.
     assert!(out.is_empty());

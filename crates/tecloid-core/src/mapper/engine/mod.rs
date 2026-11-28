@@ -330,6 +330,7 @@ impl Engine {
     /// modifiers are down before the scroll reaches the desktop (Ctrl+wheel
     /// zooms, Shift+wheel pans) and a layer key no longer taps afterwards.
     pub fn handle_scroll(&mut self, at: Instant, out: &mut Vec<EngineOutput>) {
+        self.flush_trigger_chord_buffer(out);
         self.note_activity(at);
         self.last_typing_press = None;
         self.flush_waiting_second(at, out);
@@ -341,6 +342,9 @@ impl Engine {
         }
         if self.deciding_key().is_none() {
             self.drain_decision_buffer(out);
+        }
+        if !self.layers.active.is_empty() {
+            self.layers.used = true;
         }
     }
 
@@ -397,6 +401,9 @@ impl Engine {
                 }
                 if self.deciding_key().is_none() {
                     self.drain_decision_buffer(out);
+                }
+                if !self.layers.active.is_empty() {
+                    self.layers.used = true;
                 }
             }
             if !self.should_handle_mouse_button(key, down) {

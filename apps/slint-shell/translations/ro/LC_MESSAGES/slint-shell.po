@@ -1340,9 +1340,6 @@ msgstr ""
 msgid "Select the mouse so dual-role and layer keys react to its clicks and wheel, and so its extra buttons can be remapped."
 msgstr "Selectați mouse-ul pentru ca tastele cu rol dublu și tastele de strat să reacționeze la clicurile și rotița lui și pentru ca butoanele lui suplimentare să poată fi reatribuite."
 
-msgid "Mouse buttons and the wheel are observed, not intercepted: a remapped button still performs its native action, a click or scroll right after a dual-role key may arrive before its modifier, and mouse buttons cannot be sent as actions. If a native action gets in the way, disable it in your system, browser, or driver settings."
-msgstr "Butoanele și rotița mouse-ului sunt observate, nu interceptate: un buton reatribuit își execută în continuare acțiunea originală, un clic sau o derulare imediat după o tastă cu rol dublu poate ajunge înaintea modificatorului ei, iar butoanele mouse-ului nu pot fi trimise ca acțiuni. Dacă o acțiune originală vă încurcă, dezactivați-o în setările sistemului, browserului sau driverului."
-
 msgid "Without a mouse, a click right after pressing a dual-role or layer key arrives without its modifier, and the key may still type afterwards."
 msgstr "Fără un mouse selectat, un clic imediat după apăsarea unei taste cu rol dublu sau de strat ajunge fără modificatorul ei, iar tasta poate totuși să scrie după aceea."
 

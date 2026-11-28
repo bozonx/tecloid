@@ -4,8 +4,8 @@
 //! mapper thread and swallows it: Windows silently removes a hook whose
 //! callback exceeds `LowLevelHooksTimeout`, so nothing slow runs here.
 //! Injected input passes through untouched, which covers the mapper's own
-//! output and other tools. Mouse buttons are observed, never swallowed,
-//! like the ungrabbed mouse on Linux.
+//! output and other tools. Selected mouse buttons and wheel steps also go
+//! through the mapper loop so modifiers can be injected first.
 
 use super::super::key_code::KeyCode;
 use super::super::scancode::from_native;
@@ -35,7 +35,11 @@ pub(super) enum HookEvent {
     /// Auto-repeat of a key that is already down.
     Repeat(KeyCode),
     /// A wheel step: it uses undecided modifier holds (Ctrl+wheel).
-    Scroll { at: Instant },
+    Scroll {
+        delta: i16,
+        horizontal: bool,
+        at: Instant,
+    },
     /// Return to the loop so control messages are handled.
     Wake,
 }
@@ -127,8 +131,14 @@ unsafe extern "system" fn mouse_proc(code: i32, wparam: WPARAM, lparam: LPARAM) 
                 _ => None,
             };
             if matches!(wparam.0 as u32, WM_MOUSEWHEEL | WM_MOUSEHWHEEL) {
-                deliver(HookEvent::Scroll { at: Instant::now() });
-                return unsafe { CallNextHookEx(None, code, wparam, lparam) };
+                let delta = (info.mouseData >> 16) as i16;
+                if deliver(HookEvent::Scroll {
+                    delta,
+                    horizontal: wparam.0 as u32 == WM_MOUSEHWHEEL,
+                    at: Instant::now(),
+                }) {
+                    return LRESULT(1);
+                }
             }
             let event = match wparam.0 as u32 {
                 WM_LBUTTONDOWN => Some((KeyCode::BTN_LEFT, true)),
@@ -151,11 +161,13 @@ unsafe extern "system" fn mouse_proc(code: i32, wparam: WPARAM, lparam: LPARAM) 
                         keys.push(key);
                     }
                 }
-                deliver(HookEvent::Key {
+                if deliver(HookEvent::Key {
                     key,
                     down,
                     at: Instant::now(),
-                });
+                }) {
+                    return LRESULT(1);
+                }
             }
         }
     }
