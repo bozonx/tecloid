@@ -103,8 +103,8 @@ msgstr "已应用更改，但映射器未更新：{}"
 msgid "Select a key to assign an action."
 msgstr "选择一个键来分配操作。"
 
-msgid "Select a keyboard device in the settings"
-msgstr "在设置中选择键盘设备"
+msgid "Select an input device in the settings"
+msgstr "在设置中选择输入设备"
 
 msgid "Select a system action"
 msgstr "选择系统操作"
@@ -2526,8 +2526,8 @@ msgstr "{} 毫秒后按住"
 msgid "Stop mapper (restore native keyboard behavior)"
 msgstr "停止映射器（恢复键盘原有行为）"
 
-msgid "Select a keyboard device in the settings to start the mapper"
-msgstr "在设置中选择键盘设备以启动映射器"
+msgid "Select an input device in the settings to start the mapper"
+msgstr "在设置中选择输入设备以启动映射器"
 
 msgid "Start mapper to intercept keys and apply keymaps"
 msgstr "启动映射器以拦截按键并应用 Keymap"
@@ -3646,3 +3646,6 @@ msgstr "此设备会报告指针移动或手柄按钮，因此不能作为键盘
 
 msgid "This is a keyboard interface without a pointer. Select it as the keyboard, and choose the mouse interface of the device here."
 msgstr "这是不带指针的键盘接口。请将其选为键盘，并在此处选择该设备的鼠标接口。"
+
+msgid "On selected devices"
+msgstr "所选设备上的按键"

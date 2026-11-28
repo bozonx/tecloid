@@ -529,14 +529,16 @@ impl App {
             self.set_error(Msg::LoadConfigFirst);
             return;
         };
-        let (device, mouse) = {
+        let devices = {
             let config = document.read();
-            (
-                config.input_device().map(str::to_owned),
-                config.mouse_device().map(str::to_owned),
-            )
+            config.has_mapper_input().then(|| {
+                (
+                    config.input_device().unwrap_or_default().to_owned(),
+                    config.mouse_device().map(str::to_owned),
+                )
+            })
         };
-        let Some(device) = device else {
+        let Some((device, mouse)) = devices else {
             self.set_error(Msg::SelectInputDevice);
             return;
         };

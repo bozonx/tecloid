@@ -105,8 +105,8 @@ msgstr "Өзгерістер қолданылды, бірақ маппер жа�
 msgid "Select a key to assign an action."
 msgstr "Әрекетті тағайындау үшін пернені таңдаңыз."
 
-msgid "Select a keyboard device in the settings"
-msgstr "Баптауларда пернетақта құрылғысын таңдаңыз"
+msgid "Select an input device in the settings"
+msgstr "Баптауларда енгізу құрылғысын таңдаңыз"
 
 msgid "Select a system action"
 msgstr "Жүйе әрекетін таңдаңыз"
@@ -2569,8 +2569,8 @@ msgstr "{} мс кейін ұстап тұру"
 msgid "Stop mapper (restore native keyboard behavior)"
 msgstr "Мапперді тоқтату (пернетақтаның төл әрекетін қалпына келтіру)"
 
-msgid "Select a keyboard device in the settings to start the mapper"
-msgstr "Мапперді іске қосу үшін баптауларда пернетақта құрылғысын таңдаңыз"
+msgid "Select an input device in the settings to start the mapper"
+msgstr "Мапперді іске қосу үшін баптауларда енгізу құрылғысын таңдаңыз"
 
 msgid "Start mapper to intercept keys and apply keymaps"
 msgstr "Пернелерді ұстап алу және Keymap-тарды қолдану үшін мапперді іске қосыңыз"
@@ -3690,3 +3690,6 @@ msgstr "Бұл құрылғы меңзер қозғалысын немесе к�
 
 msgid "This is a keyboard interface without a pointer. Select it as the keyboard, and choose the mouse interface of the device here."
 msgstr "Бұл меңзерсіз пернетақта интерфейсі. Оны пернетақта ретінде таңдаңыз, ал мұнда осы құрылғының тінтуір интерфейсін көрсетіңіз."
+
+msgid "On selected devices"
+msgstr "Таңдалған құрылғыларда"

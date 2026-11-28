@@ -41,8 +41,9 @@ Mouse: the selected mouse or touchpad is grabbed and replayed through a virtual
 pointer with the physical name and bus/vendor/product id (udev hwdb, libinput
 quirks and per-device desktop settings still match); discovery skips it by the
 sysfs device the mapper registered when creating it (evdev 0.13 cannot set a
-`phys` marker: its `UI_SET_PHYS` ioctl has the wrong size and fails with EINVAL). Without a selected
-mouse a button-only "Tecloid Pointer" carries mouse actions. A click or wheel
+`phys` marker: its `UI_SET_PHYS` ioctl has the wrong size and fails with EINVAL).
+Mouse shortcuts and held mouse assignments use the separate "Tecloid Pointer",
+which works with or without a selected mouse. A click or wheel
 step decides undecided holds as held. The virtual keyboard reports the PS/2 bus
 when the grabbed keyboard is PS/2, so libinput still pairs it with the
 touchpad for disable-while-typing. Its buttons go through the engine; axes, touch and
@@ -53,16 +54,16 @@ Clicks are never held behind macros, text or popups, since pointer motion is not
 Devices: one event node takes one role. `mapper::linux::capabilities` decides
 from the node's capability bitmaps which roles the mapper can run it in; the
 pickers list only those nodes, and the mapper refuses the rest with the same
-checks. A keyboard node must have keys and no pointer axes or `BTN_*` buttons;
-a mouse node needs `REL_X`/`REL_Y` or a touchpad's absolute axes. The roles are
-disjoint (test `no_node_fits_both_roles`), so one node can never be both: the
+checks. A keyboard node must have keys. Auxiliary nodes can expose wheel and
+volume axes, which are replayed on a separate clone. A mouse node needs
+`REL_X`/`REL_Y` or a touchpad's absolute axes. The roles are disjoint (test `no_node_fits_both_roles`), so one node can never be both: the
 keyboard's node selected as the mouse is reported as no mouse, and there is no
 separate "in use" check. A node with keys and a touchpad is therefore only a
 mouse, whose keys go through the engine too. Multi-interface devices
 (receivers, keyboards with a touchpad) offer their keyboard node as the
-keyboard and their pointer node as the mouse. Known limitation: a keyboard's
-Consumer Control and System Control nodes report `REL_HWHEEL` or `ABS_VOLUME`,
-so they fit neither role and their media keys bypass the mapper.
+keyboard and their pointer node as the mouse. A Consumer Control node that
+reports only wheel or volume axes is available under All devices. System
+Control nodes with other axes or controller buttons remain with the desktop.
 
 Discovery and the mouse status read the bitmaps, name, bus and `phys` from
 sysfs and check access with `faccessat`; nodes are not opened, so no driver
@@ -74,9 +75,10 @@ expected and stay hidden. Discovery stores the `by-id` link of a node, else its
 `by-path` link, else `/dev/input/eventN`; a saved path that is another link to
 a listed node (for example a typed `eventN`) is shown as that device.
 
-Selected devices: a keyboard that is absent when the mapper starts, or that
-disconnects, is waited for ("Waiting for keyboard"); one with another identity
-at the same path is not taken (`by-id` paths ignore the port). The mouse is
+Selected devices: Linux can start with just a mouse or touchpad. A selected
+keyboard that is absent when the mapper starts, or that disconnects, is waited
+for ("Waiting for keyboard"). A device with another identity at the same path
+is not taken (`by-id` paths ignore the port). The mouse is
 attached by `MultiDeviceLoopDriver` at the start and retried every second with
 the same checks; it is remembered across keyboard reconnects, so another
 device later at its path is reported as changed. A node at the mouse path

@@ -155,6 +155,32 @@ pub fn discover_input_devices() -> Result<DeviceDiscovery, String> {
     discover_in(event_paths(Path::new(INPUT_DIR))?, &stable_paths(), probe)
 }
 
+/// Catalog keys advertised by the selected nodes. Reading sysfs here
+/// avoids opening either node while a user edits a keymap.
+pub fn selected_key_names<'a>(
+    paths: impl IntoIterator<Item = &'a str>,
+) -> std::collections::HashSet<&'static str> {
+    use crate::config::key_catalog::{CATEGORIES, TRIGGER_MODIFIERS, trigger_alternatives};
+    let descriptions: Vec<_> = paths
+        .into_iter()
+        .filter_map(|path| super::capabilities::of_path(Path::new(path)).ok())
+        .collect();
+    CATEGORIES
+        .iter()
+        .flat_map(|category| category.iter().copied())
+        .chain(TRIGGER_MODIFIERS.iter().copied())
+        .filter(|name| {
+            trigger_alternatives(name).into_iter().any(|physical| {
+                super::super::keys::code_to_key(physical).is_some_and(|code| {
+                    descriptions
+                        .iter()
+                        .any(|device| device.keys.has(code.code()))
+                })
+            })
+        })
+        .collect()
+}
+
 fn discover_in(
     paths: Vec<PathBuf>,
     stable: &HashMap<PathBuf, PathBuf>,

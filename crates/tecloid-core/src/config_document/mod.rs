@@ -149,6 +149,12 @@ impl ConfigDocument {
         local_device(&self.settings.input_mouse_device_path, DeviceRole::Mouse)
     }
 
+    /// Whether this platform can start the mapper for the selected devices.
+    pub fn has_mapper_input(&self) -> bool {
+        self.input_device().is_some()
+            || (cfg!(target_os = "linux") && self.mouse_device().is_some())
+    }
+
     pub fn set_appearance(&mut self, appearance: Appearance) -> Result<(), ConfigError> {
         self.update_settings(|settings| settings.appearance = appearance)
     }
@@ -1297,6 +1303,17 @@ mod tests {
             assert_eq!(document.input_device(), None);
             assert_eq!(document.mouse_device(), Some("/dev/input/by-id/mouse"));
         }
+    }
+
+    #[cfg(target_os = "linux")]
+    #[test]
+    fn mouse_only_is_a_mapper_input() {
+        let (_dir, document) = document(
+            json!({"settings": {"devices": {"mice": ["/dev/input/by-id/mouse"]}}}),
+            KEYMAP,
+        );
+        assert_eq!(document.input_device(), None);
+        assert!(document.has_mapper_input());
     }
 
     #[test]

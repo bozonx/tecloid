@@ -574,10 +574,10 @@ fn captured_mouse_orders_modifier_click_and_relays_movement_without_original_sid
         &keyboard,
         path.to_str(),
         json!({
-            // Extra mouse buttons are an in-development feature.
-            "settings": {"inDevelopment": true},
+            "settings": {"inDevelopment": false},
             "rules":[{"key":"Space","tapAction":"Space","holdAction":"ShiftLeft"},
-                     {"key":"CapsLock","layerId":"nav","tapAction":null}],
+                     {"key":"CapsLock","layerId":"nav","tapAction":null},
+                     {"key":"KeyB","tapAction":"Mouse8"}],
             "layerKeymaps":{"nav":{"keys":{"MouseBack":"KeyA", "MouseForward":null}}}
         }),
     );
@@ -591,6 +591,15 @@ fn captured_mouse_orders_modifier_click_and_relays_movement_without_original_sid
     });
     pointer.grab().unwrap();
     pointer.set_nonblocking(true).unwrap();
+    let mut action_pointer = wait_until("virtual action pointer", Duration::from_secs(5), || {
+        evdev::enumerate()
+            .find(|(path, device)| {
+                !existing.contains(path) && device.name() == Some("Tecloid Pointer")
+            })
+            .map(|(_, device)| device)
+    });
+    action_pointer.grab().unwrap();
+    action_pointer.set_nonblocking(true).unwrap();
     keyboard.send(KeyCode::KEY_SPACE, true);
     physical
         .emit(&[*KeyEvent::new(KeyCode::BTN_LEFT, 1)])
@@ -627,6 +636,20 @@ fn captured_mouse_orders_modifier_click_and_relays_movement_without_original_sid
             .count(),
         4
     );
+
+    keyboard.tap(KeyCode::KEY_B);
+    let mut buttons = Vec::new();
+    wait_until(
+        "synthetic Mouse8 on the action pointer",
+        Duration::from_secs(2),
+        || {
+            for event in action_pointer.fetch_events().ok()?.filter(is_key_change) {
+                buttons.push((KeyCode::new(event.code()), event.value() == 1));
+            }
+            (buttons.len() >= 2).then_some(())
+        },
+    );
+    assert_eq!(buttons, [down(KeyCode::BTN_TASK), up(KeyCode::BTN_TASK)]);
 
     keyboard.send(KeyCode::KEY_CAPSLOCK, true);
     physical

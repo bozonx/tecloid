@@ -107,8 +107,8 @@ msgstr "Byly použity změny, ale mapovač nebyl aktualizován: {}"
 msgid "Select a key to assign an action."
 msgstr "Vyberte klávesu pro přiřazení akce."
 
-msgid "Select a keyboard device in the settings"
-msgstr "V nastavení vyberte klávesnicové zařízení"
+msgid "Select an input device in the settings"
+msgstr "V nastavení vyberte vstupní zařízení"
 
 msgid "Select a system action"
 msgstr "Vyberte akci systému"
@@ -2577,8 +2577,8 @@ msgstr "Podržet po {} ms"
 msgid "Stop mapper (restore native keyboard behavior)"
 msgstr "Zastavit mapovač (obnovit nativní chování klávesnice)"
 
-msgid "Select a keyboard device in the settings to start the mapper"
-msgstr "Chcete-li spustit mapovač, vyberte v nastavení klávesnicové zařízení"
+msgid "Select an input device in the settings to start the mapper"
+msgstr "Chcete-li spustit mapovač, vyberte v nastavení vstupní zařízení"
 
 msgid "Start mapper to intercept keys and apply keymaps"
 msgstr "Spustit mapovač pro zachytávání kláves a použití Keymapů"
@@ -3712,3 +3712,6 @@ msgstr "Toto zařízení hlásí pohyb ukazatele nebo tlačítka ovladače, a pr
 
 msgid "This is a keyboard interface without a pointer. Select it as the keyboard, and choose the mouse interface of the device here."
 msgstr "Toto je rozhraní klávesnice bez ukazatele. Vyberte ho jako klávesnici a zde zvolte rozhraní myši tohoto zařízení."
+
+msgid "On selected devices"
+msgstr "Na vybraných zařízeních"

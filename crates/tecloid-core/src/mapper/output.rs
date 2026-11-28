@@ -348,12 +348,15 @@ fn releases_held_press(held: &[EngineOutput], release: &EngineOutput) -> bool {
 /// together, in order.
 pub(super) trait EventSink {
     fn emit(&mut self, events: &[(KeyCode, bool)]) -> Result<(), String>;
+    fn emit_action(&mut self, key: KeyCode, down: bool) -> Result<(), String> {
+        self.emit(&[(key, down)])
+    }
     #[cfg(target_os = "windows")]
     fn scroll(&mut self, _delta: i16, _horizontal: bool) -> Result<(), String> {
         Ok(())
     }
     #[cfg(target_os = "linux")]
-    fn pointer(&mut self, _event: &[evdev::InputEvent]) -> Result<(), String> {
+    fn pointer(&mut self, _source: usize, _event: &[evdev::InputEvent]) -> Result<(), String> {
         Ok(())
     }
 }
@@ -390,6 +393,7 @@ pub(super) enum DriverInput {
     Repeat(KeyCode),
     #[cfg(target_os = "linux")]
     Pointer {
+        source: usize,
         event: Vec<evdev::InputEvent>,
         at: Instant,
     },
@@ -533,7 +537,7 @@ pub(super) fn process_iteration_with<D: LoopDriver, S: EventSink, E: SideEffects
                     continue;
                 }
                 #[cfg(target_os = "linux")]
-                DriverInput::Pointer { event, at } => {
+                DriverInput::Pointer { source, event, at } => {
                     let scroll = event.iter().any(|ev| {
                         ev.event_type() == evdev::EventType::RELATIVE
                             && matches!(
@@ -554,7 +558,7 @@ pub(super) fn process_iteration_with<D: LoopDriver, S: EventSink, E: SideEffects
                         hold.flush_pointer_modifiers(out_buf);
                     }
                     flush_out_with(sink, effects, out_buf)?;
-                    sink.pointer(&event)?;
+                    sink.pointer(source, &event)?;
                     continue;
                 }
             }
@@ -610,9 +614,9 @@ fn emit_stroke_tap<S: EventSink, E: SideEffects>(
 
     // Down and up go in separate `EV_SYN` frames (with a tiny gap) so the
     // tap isn't seen as a zero-duration event and dropped.
-    sink.emit(&[(ks.key, true)])?;
+    sink.emit_action(ks.key, true)?;
     effects.sleep(KEY_TAP_GAP);
-    sink.emit(&[(ks.key, false)])?;
+    sink.emit_action(ks.key, false)?;
 
     if !ks.mods.is_empty() {
         effects.sleep(mod_delay);
@@ -641,8 +645,7 @@ fn emit_chord_press<S: EventSink, E: SideEffects>(
         sink.emit(&ev)?;
         effects.sleep(mod_delay);
     }
-    let down = [(ks.key, true)];
-    sink.emit(&down)?;
+    sink.emit_action(ks.key, true)?;
     Ok(())
 }
 
@@ -654,8 +657,7 @@ fn emit_chord_release<S: EventSink, E: SideEffects>(
     mod_delay: Duration,
 ) -> Result<(), String> {
     let mod_delay = mod_delay.min(MAX_BLOCKING_MOD_DELAY);
-    let up = [(key, false)];
-    sink.emit(&up)?;
+    sink.emit_action(key, false)?;
 
     if !mods.is_empty() {
         effects.sleep(mod_delay);
@@ -1197,7 +1199,7 @@ mod tests {
                 Ok(())
             }
 
-            fn pointer(&mut self, event: &[evdev::InputEvent]) -> Result<(), String> {
+            fn pointer(&mut self, _source: usize, event: &[evdev::InputEvent]) -> Result<(), String> {
                 assert_eq!(event[0].value(), -60);
                 self.0.push((KeyCode::KEY_RESERVED.code(), false));
                 Ok(())
@@ -1219,6 +1221,7 @@ mod tests {
 
             let pointer = if scroll {
                 DriverInput::Pointer {
+                    source: 1,
                     event: vec![evdev::InputEvent::new(
                         evdev::EventType::RELATIVE.0,
                         evdev::RelativeAxisCode::REL_HWHEEL_HI_RES.0,
@@ -1635,6 +1638,7 @@ mod tests {
             }
             fn fetch_inputs(&mut self) -> Result<Vec<DriverInput>, String> {
                 Ok(vec![DriverInput::Pointer {
+                    source: 1,
                     at: self.0,
                     event: vec![evdev::InputEvent::new(
                         evdev::EventType::RELATIVE.0,

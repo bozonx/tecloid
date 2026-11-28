@@ -18,6 +18,8 @@ mod commands;
 mod request;
 mod session;
 
+#[cfg(target_os = "linux")]
+pub(super) use capture::record_key;
 pub(super) use capture::{CaptureState, capture};
 #[cfg(test)]
 use capture::{key_name, physical_key_name};
@@ -51,6 +53,7 @@ struct Session {
     /// Value the picker opened with.
     initial: SharedString,
     catalog: Vec<PickerItem>,
+    input_keys: std::collections::HashSet<&'static str>,
     /// [`catalog::SHORTCUTS_GENERATION`] the catalog was built with.
     catalog_shortcuts: u64,
     /// Value an apply error refers to; editing the value clears the error.
@@ -110,16 +113,13 @@ pub(super) fn bind(
     let input = input.clone();
     picker.on_begin_capture(move || {
         let Some(ui) = weak.upgrade() else { return };
-        if !ui.global::<crate::ui::AppState>().get_in_development() {
-            return;
-        }
         let picker = ui.global::<ActionPicker>();
         picker.set_capture_keys("".into());
         picker.set_capture_unsupported(false);
         picker.set_capture_status(CaptureStatus::None);
         picker.set_cancel_armed(false);
         if !picker.get_capturing() {
-            input.reset_capture();
+            input.begin_capture(&ui);
             picker.set_capturing(true);
             return;
         }

@@ -302,9 +302,12 @@ impl App {
         let Some(document) = self.document() else {
             return;
         };
-        self.settings
-            .global::<AppState>()
-            .set_keyboard_selected(document.read().input_device().is_some());
+        {
+            let config = document.read();
+            let state = self.settings.global::<AppState>();
+            state.set_keyboard_selected(config.input_device().is_some());
+            state.set_mapper_input_selected(config.has_mapper_input());
+        }
         let in_development = document.read().settings().in_development;
         self.settings
             .global::<AppState>()
@@ -324,7 +327,7 @@ impl App {
         let (start_mapper, setup_done) = self.document().map_or((false, false), |document| {
             let config = document.read();
             let settings = config.settings();
-            let device = config.input_device().is_some();
+            let device = config.has_mapper_input();
             let keymaps = config.ordered_keymap_ids().is_ok_and(|ids| !ids.is_empty());
             (device && settings.start_mapper_on_launch, device && keymaps)
         });

@@ -107,8 +107,8 @@ msgstr "Зміни застосовано, але мапер не оновлен
 msgid "Select a key to assign an action."
 msgstr "Виберіть клавішу, щоб призначити дію."
 
-msgid "Select a keyboard device in the settings"
-msgstr "Виберіть клавіатурний пристрій у налаштуваннях"
+msgid "Select an input device in the settings"
+msgstr "Виберіть пристрій введення в налаштуваннях"
 
 msgid "Select a system action"
 msgstr "Виберіть системну дію"
@@ -2587,8 +2587,8 @@ msgstr "Утримувати через {} мс"
 msgid "Stop mapper (restore native keyboard behavior)"
 msgstr "Зупинити мапер (відновити рідну поведінку клавіатури)"
 
-msgid "Select a keyboard device in the settings to start the mapper"
-msgstr "Виберіть клавіатурний пристрій у налаштуваннях, щоб запустити мапер"
+msgid "Select an input device in the settings to start the mapper"
+msgstr "Виберіть пристрій введення в налаштуваннях, щоб запустити мапер"
 
 msgid "Start mapper to intercept keys and apply keymaps"
 msgstr "Запустіть мапер, щоб перехоплювати клавіші та застосовувати Keymap"
@@ -3728,3 +3728,6 @@ msgstr "Цей пристрій передає рух вказівника аб�
 
 msgid "This is a keyboard interface without a pointer. Select it as the keyboard, and choose the mouse interface of the device here."
 msgstr "Це інтерфейс клавіатури без вказівника. Виберіть його як клавіатуру, а тут укажіть інтерфейс миші цього пристрою."
+
+msgid "On selected devices"
+msgstr "На вибраних пристроях"

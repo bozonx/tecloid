@@ -15,9 +15,7 @@ pub(in crate::pages) fn capture(
     if !picker.get_opened() || !picker.get_capturing() {
         return false;
     }
-    if !ui.global::<crate::ui::AppState>().get_in_development()
-        || matches!(event, WindowEvent::Focused(false))
-    {
+    if matches!(event, WindowEvent::Focused(false)) {
         // Releases while unfocused never arrive: drop the half-pressed keys.
         abort(&picker, capture);
         return false;
@@ -39,6 +37,17 @@ pub(in crate::pages) fn capture(
         }
         _ => return false,
     };
+    record_key(ui, capture, key, event_state)
+}
+
+/// Feed either a window event or an event from the active mapper.
+pub(in crate::pages) fn record_key(
+    ui: &SettingsWindow,
+    capture: &RefCell<CaptureState>,
+    key: Option<String>,
+    event_state: slint::winit_030::winit::event::ElementState,
+) -> bool {
+    let picker = ui.global::<ActionPicker>();
     let pressed = event_state == slint::winit_030::winit::event::ElementState::Pressed;
     let Some(key) = key else {
         if pressed {
@@ -128,6 +137,10 @@ pub(super) fn mouse_button_name(
     match button {
         MouseButton::Back => Some("MouseBack".into()),
         MouseButton::Forward => Some("MouseForward".into()),
+        // Wayland passes BTN_TASK here. winit merges BTN_FORWARD and BTN_BACK
+        // into its named buttons. X11 Other values are X button numbers.
+        #[cfg(target_os = "linux")]
+        MouseButton::Other(0x117) => Some("Mouse8".into()),
         _ => None,
     }
 }

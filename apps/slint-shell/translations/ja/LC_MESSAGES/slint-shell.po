@@ -103,8 +103,8 @@ msgstr "変更は適用されましたが、マッパーは更新されません
 msgid "Select a key to assign an action."
 msgstr "アクションを割り当てるキーを選択します。"
 
-msgid "Select a keyboard device in the settings"
-msgstr "設定でキーボードデバイスを選択します"
+msgid "Select an input device in the settings"
+msgstr "設定で入力デバイスを選択してください"
 
 msgid "Select a system action"
 msgstr "システムアクションを選択してください"
@@ -2532,8 +2532,8 @@ msgstr "{} ミリ秒後に押し続ける"
 msgid "Stop mapper (restore native keyboard behavior)"
 msgstr "マッパーを停止 (キーボード本来の動作に戻す)"
 
-msgid "Select a keyboard device in the settings to start the mapper"
-msgstr "マッパーを起動するには、設定でキーボードデバイスを選択してください"
+msgid "Select an input device in the settings to start the mapper"
+msgstr "マッパーを起動するには、設定で入力デバイスを選択してください"
 
 msgid "Start mapper to intercept keys and apply keymaps"
 msgstr "マッパーを起動してキーをインターセプトし、Keymap を適用します"
@@ -3657,3 +3657,6 @@ msgstr "このデバイスはポインターの移動またはコントローラ
 
 msgid "This is a keyboard interface without a pointer. Select it as the keyboard, and choose the mouse interface of the device here."
 msgstr "これはポインターのないキーボードのインターフェースです。キーボードとして選択し、ここではこのデバイスのマウスのインターフェースを選んでください。"
+
+msgid "On selected devices"
+msgstr "選択したデバイス上のキー"

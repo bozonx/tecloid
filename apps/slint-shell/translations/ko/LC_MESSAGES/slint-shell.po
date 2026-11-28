@@ -103,8 +103,8 @@ msgstr "변경 사항이 적용되었지만 매퍼가 업데이트되지 않았�
 msgid "Select a key to assign an action."
 msgstr "작업을 할당하려면 키를 선택하세요."
 
-msgid "Select a keyboard device in the settings"
-msgstr "설정에서 키보드 장치를 선택하세요"
+msgid "Select an input device in the settings"
+msgstr "설정에서 입력 장치를 선택하세요"
 
 msgid "Select a system action"
 msgstr "시스템 작업 선택"
@@ -2525,8 +2525,8 @@ msgstr "{}ms 후 누르고 있기"
 msgid "Stop mapper (restore native keyboard behavior)"
 msgstr "매퍼 중지(키보드 기본 동작 복원)"
 
-msgid "Select a keyboard device in the settings to start the mapper"
-msgstr "매퍼를 시작하려면 설정에서 키보드 장치를 선택하세요."
+msgid "Select an input device in the settings to start the mapper"
+msgstr "매퍼를 시작하려면 설정에서 입력 장치를 선택하세요."
 
 msgid "Start mapper to intercept keys and apply keymaps"
 msgstr "키를 가로채고 Keymap을 적용하려면 매퍼를 시작하세요"
@@ -3646,3 +3646,6 @@ msgstr "이 장치는 포인터 이동이나 컨트롤러 버튼을 보고하므
 
 msgid "This is a keyboard interface without a pointer. Select it as the keyboard, and choose the mouse interface of the device here."
 msgstr "포인터가 없는 키보드 인터페이스입니다. 키보드로 선택하고, 여기서는 이 장치의 마우스 인터페이스를 선택하세요."
+
+msgid "On selected devices"
+msgstr "선택한 장치의 키"

@@ -105,8 +105,8 @@ msgstr "Alterações aplicadas, mas o mapeador não foi atualizado: {}"
 msgid "Select a key to assign an action."
 msgstr "Selecione uma tecla para atribuir uma ação."
 
-msgid "Select a keyboard device in the settings"
-msgstr "Selecione um dispositivo de teclado nas configurações"
+msgid "Select an input device in the settings"
+msgstr "Selecione um dispositivo de entrada nas configurações"
 
 msgid "Select a system action"
 msgstr "Selecione uma ação do sistema"
@@ -2583,10 +2583,8 @@ msgstr "Segurar após {} ms"
 msgid "Stop mapper (restore native keyboard behavior)"
 msgstr "Parar o mapeador (restaurar o comportamento nativo do teclado)"
 
-msgid "Select a keyboard device in the settings to start the mapper"
-msgstr ""
-"Selecione um dispositivo de teclado nas configurações para iniciar o "
-"mapeador"
+msgid "Select an input device in the settings to start the mapper"
+msgstr "Selecione um dispositivo de entrada nas configurações para iniciar o mapeador"
 
 msgid "Start mapper to intercept keys and apply keymaps"
 msgstr "Inicie o mapeador para interceptar teclas e aplicar Keymaps"
@@ -3728,3 +3726,6 @@ msgstr "Este dispositivo comunica movimento do ponteiro ou botões de comando, p
 
 msgid "This is a keyboard interface without a pointer. Select it as the keyboard, and choose the mouse interface of the device here."
 msgstr "Esta é uma interface de teclado sem ponteiro. Selecione-a como teclado e escolha aqui a interface de rato do dispositivo."
+
+msgid "On selected devices"
+msgstr "Nos dispositivos selecionados"

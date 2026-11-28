@@ -14,6 +14,7 @@ export global AppState {
         || mapper-state.phase == MapperPhase.stopping || mapper-state.phase == MapperPhase.retrying;
     /// A keyboard device is chosen, so the mapper can start.
     in property <bool> keyboard-selected;
+    in property <bool> mapper-input-selected;
     /// Why the mapper failed to start or stopped; empty when it is fine.
     out property <Message> mapper-error: mapper-state.error;
     /// Whole minutes the mapper has been running; -1 when stopped.

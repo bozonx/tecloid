@@ -106,8 +106,8 @@ msgstr "Изменения применены, но mapper не обновилс
 msgid "Select a key to assign an action."
 msgstr "Выберите клавишу, чтобы назначить действие."
 
-msgid "Select a keyboard device in the settings"
-msgstr "Выберите устройство клавиатуры в настройках"
+msgid "Select an input device in the settings"
+msgstr "Выберите устройство ввода в настройках"
 
 msgid "Select a system action"
 msgstr "Выберите системное действие"
@@ -2393,8 +2393,8 @@ msgstr "Удержание через {} мс"
 msgid "Stop mapper (restore native keyboard behavior)"
 msgstr "Остановить маппер (вернуть стандартное поведение клавиатуры)"
 
-msgid "Select a keyboard device in the settings to start the mapper"
-msgstr "Выберите клавиатуру в настройках, чтобы запустить маппер"
+msgid "Select an input device in the settings to start the mapper"
+msgstr "Выберите устройство ввода в настройках, чтобы запустить маппер"
 
 msgid "Start mapper to intercept keys and apply keymaps"
 msgstr "Запустить маппер для перехвата клавиш и применения Keymap"
@@ -3416,3 +3416,6 @@ msgstr "Это устройство передаёт движение указа
 
 msgid "This is a keyboard interface without a pointer. Select it as the keyboard, and choose the mouse interface of the device here."
 msgstr "Это интерфейс клавиатуры без указателя. Выберите его как клавиатуру, а здесь укажите интерфейс мыши этого устройства."
+
+msgid "On selected devices"
+msgstr "На выбранных устройствах"

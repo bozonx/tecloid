@@ -19,6 +19,11 @@ const REL_X: u16 = 0x00;
 const REL_Y: u16 = 0x01;
 const ABS_X: u16 = 0x00;
 const ABS_Y: u16 = 0x01;
+const REL_HWHEEL: u16 = 0x06;
+const REL_WHEEL: u16 = 0x08;
+const REL_WHEEL_HI_RES: u16 = 0x0b;
+const REL_HWHEEL_HI_RES: u16 = 0x0c;
+const ABS_VOLUME: u16 = 0x20;
 const INPUT_PROP_DIRECT: u16 = 0x01;
 const BTN_LEFT: u16 = 0x110;
 const BTN_RIGHT: u16 = 0x111;
@@ -141,12 +146,29 @@ impl Capabilities {
         }
     }
 
-    /// Whether the mapper can run this node as the keyboard. A node that
-    /// also reports pointer input cannot: the grab would block its pointer.
+    /// Auxiliary keyboard axes that can be replayed without a pointer.
+    fn auxiliary_axes(&self) -> bool {
+        (self.events.has(EV_REL) || self.events.has(EV_ABS))
+            && !(0..=0x0f).any(|code| {
+                self.relative.has(code)
+                    && !matches!(
+                        code,
+                        REL_HWHEEL | REL_WHEEL | REL_WHEEL_HI_RES | REL_HWHEEL_HI_RES
+                    )
+            })
+            && !(0..=0x3f).any(|code| self.absolute.has(code) && code != ABS_VOLUME)
+    }
+
+    /// Whether the mapper can run this node as the keyboard. A pointer or
+    /// controller must keep its axes and buttons together.
     pub(crate) fn keyboard(&self) -> Result<(), RoleIssue> {
-        if self.events.has(EV_REL)
-            || self.events.has(EV_ABS)
-            || self.keys.any_in(NON_KEYBOARD_BUTTON_CODES)
+        let auxiliary_axes = self.auxiliary_axes();
+        let non_keyboard = NON_KEYBOARD_BUTTON_CODES;
+        if self.properties.has(INPUT_PROP_DIRECT)
+            || (!auxiliary_axes && (self.events.has(EV_REL) || self.events.has(EV_ABS)))
+            || non_keyboard
+                .filter(|code| !auxiliary_axes || !(0x100..=0x109).contains(code))
+                .any(|code| self.keys.has(code))
         {
             return Err(RoleIssue::PointerInput);
         }
@@ -381,6 +403,20 @@ mod tests {
             assert_eq!(node.keyboard(), Err(RoleIssue::PointerInput));
             assert_eq!(node.mouse(), Err(RoleIssue::NotPointer));
         }
+    }
+
+    #[test]
+    fn keyboard_accepts_consumer_control_axes() {
+        let consumer = read(Node {
+            events: &[0, EV_KEY, EV_REL, EV_ABS],
+            keys: &[0x100, 0x73],
+            relative: &[REL_HWHEEL, REL_HWHEEL_HI_RES],
+            absolute: &[ABS_VOLUME],
+            ..EMPTY
+        });
+        assert_eq!(consumer.keyboard(), Ok(()));
+        assert_eq!(consumer.mouse(), Err(RoleIssue::NotPointer));
+        assert!(!consumer.looks_like_keyboard());
     }
 
     #[test]

@@ -28,7 +28,8 @@ impl PopupTextTarget {
 }
 
 pub(crate) use devices::readable;
-pub use devices::{discover_input_devices, list_input_devices};
+pub use devices::{discover_input_devices, list_input_devices, selected_key_names};
+pub use io::{EditorCapture, begin_editor_capture};
 
 use super::config::MapperConfig;
 use super::engine::{Engine, EngineOutput};
@@ -546,6 +547,22 @@ fn run(
     let _dbus_calls = DbusCallsOwner;
     let mut cfg = cfg;
     let mouse_identity = io::MouseIdentity::default();
+    if device_path.is_empty() {
+        return run_device(
+            None,
+            &device_path,
+            mouse_path.as_deref(),
+            mouse,
+            mouse_identity,
+            &mut cfg,
+            stop,
+            &ready_tx,
+            &control_rx,
+            &waiting,
+            ready,
+            wake_rx,
+        );
+    }
     reconnect_loop(
         &stop,
         &device_path,
@@ -553,7 +570,7 @@ fn run(
         |device| DeviceIdentity::at(device, &device_path),
         |device| {
             run_device(
-                device,
+                Some(device),
                 &device_path,
                 mouse_path.as_deref(),
                 mouse.clone(),
@@ -699,7 +716,7 @@ impl DeviceIdentity {
 
 #[allow(clippy::too_many_arguments)]
 fn run_device(
-    mut device: Device,
+    mut device: Option<Device>,
     device_path: &str,
     mouse_path: Option<&str>,
     mouse_status: super::mouse::Monitor,
@@ -712,17 +729,33 @@ fn run_device(
     ready: &AtomicBool,
     wake_rx: OwnedFd,
 ) -> Result<(), String> {
-    validate_keyboard_capabilities(&device)?;
-    let rdev = io::device_rdev(&device).ok_or("stat keyboard failed")?;
-    wait_for_released_keys(&device, &stop);
-    device.grab().map_err(|e| {
-        format!("grab {device_path} (check device permissions and active local session): {e}")
-    })?;
+    let mut keyboard_axes = None;
     // Declared before the loop driver, so it is cleared after the grab ends.
-    let _grabbed = GrabbedKeyboard::register(rdev);
+    let _grabbed = if let Some(device) = device.as_mut() {
+        validate_keyboard_capabilities(device)?;
+        let rdev = io::device_rdev(device).ok_or("stat keyboard failed")?;
+        if device.supported_relative_axes().is_some() || device.supported_absolute_axes().is_some()
+        {
+            // Set up the replacement before grabbing so an error leaves the
+            // original axes available to the desktop.
+            keyboard_axes = Some(
+                io::virtual_pointer(Some(device), false)
+                    .map_err(|e| format!("clone keyboard axes for {device_path}: {e}"))?,
+            );
+        }
+        wait_for_released_keys(device, &stop);
+        device.grab().map_err(|e| {
+            format!("grab {device_path} (check device permissions and active local session): {e}")
+        })?;
+        Some(GrabbedKeyboard::register(rdev))
+    } else {
+        None
+    };
 
-    let all_keys = virtual_keyboard_keys(device.supported_keys());
-    let keyboard_bus = virtual_keyboard_bus(device.input_id().bus_type());
+    let all_keys = virtual_keyboard_keys(device.as_ref().and_then(Device::supported_keys));
+    let keyboard_bus = device.as_ref().map_or(BusType::BUS_USB, |device| {
+        virtual_keyboard_bus(device.input_id().bus_type())
+    });
 
     let virt = VirtualDevice::builder()
         .map_err(|e| format!("uinput builder (need /dev/uinput access?): {e}"))?
@@ -769,13 +802,17 @@ fn run_device(
         .lock()
         .unwrap_or_else(|e| e.into_inner())
         .disconnected = false;
+    let output = io::OutputDevices {
+        keyboard: virt,
+        keyboard_axes,
+        mouse: driver.mouse_output.clone(),
+        action_pointer: io::virtual_pointer(None, true)
+            .map_err(|e| format!("create virtual pointer for mouse actions: {e}"))?,
+        action_buttons_down: Default::default(),
+    };
     set_waiting(waiting, false);
     ready.store(true, Ordering::SeqCst);
     let _ = ready_tx.send(Ok(()));
-    let output = io::OutputDevices {
-        keyboard: virt,
-        mouse: driver.mouse_output.clone(),
-    };
     run_loop(driver, output, cfg, stop, control_rx, &mut text_session)
 }
 

@@ -105,8 +105,8 @@ msgstr "Οι αλλαγές εφαρμόστηκαν, αλλά ο αντιστο
 msgid "Select a key to assign an action."
 msgstr "Επιλέξτε ένα πλήκτρο για να του αναθέσετε ενέργεια."
 
-msgid "Select a keyboard device in the settings"
-msgstr "Επιλέξτε μια συσκευή πληκτρολογίου στις ρυθμίσεις"
+msgid "Select an input device in the settings"
+msgstr "Επιλέξτε μια συσκευή εισόδου στις ρυθμίσεις"
 
 msgid "Select a system action"
 msgstr "Επιλέξτε μια ενέργεια συστήματος"
@@ -2571,8 +2571,8 @@ msgstr "Κράτημα μετά από {} ms"
 msgid "Stop mapper (restore native keyboard behavior)"
 msgstr "Διακοπή αντιστοιχιστή (επαναφορά της εγγενούς συμπεριφοράς πληκτρολογίου)"
 
-msgid "Select a keyboard device in the settings to start the mapper"
-msgstr "Επιλέξτε μια συσκευή πληκτρολογίου στις ρυθμίσεις για να ξεκινήσει ο αντιστοιχιστής"
+msgid "Select an input device in the settings to start the mapper"
+msgstr "Επιλέξτε μια συσκευή εισόδου στις ρυθμίσεις για να ξεκινήσει ο αντιστοιχιστής"
 
 msgid "Start mapper to intercept keys and apply keymaps"
 msgstr "Εκκίνηση του αντιστοιχιστή για αναχαίτιση πλήκτρων και εφαρμογή Keymap"
@@ -3717,3 +3717,6 @@ msgstr "Αυτή η συσκευή αναφέρει κίνηση δείκτη ή
 
 msgid "This is a keyboard interface without a pointer. Select it as the keyboard, and choose the mouse interface of the device here."
 msgstr "Αυτή είναι διεπαφή πληκτρολογίου χωρίς δείκτη. Επιλέξτε την ως πληκτρολόγιο και εδώ επιλέξτε τη διεπαφή ποντικιού της συσκευής."
+
+msgid "On selected devices"
+msgstr "Στις επιλεγμένες συσκευές"

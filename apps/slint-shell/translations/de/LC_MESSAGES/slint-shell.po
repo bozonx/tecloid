@@ -106,8 +106,8 @@ msgstr ""
 msgid "Select a key to assign an action."
 msgstr "Wählen Sie eine Taste aus, um eine Aktion zuzuweisen."
 
-msgid "Select a keyboard device in the settings"
-msgstr "Wählen Sie in den Einstellungen ein Tastaturgerät aus"
+msgid "Select an input device in the settings"
+msgstr "Wählen Sie in den Einstellungen ein Eingabegerät aus"
 
 msgid "Select a system action"
 msgstr "Wählen Sie eine Systemaktion aus"
@@ -2606,10 +2606,8 @@ msgstr "Nach {} ms halten"
 msgid "Stop mapper (restore native keyboard behavior)"
 msgstr "Mapper stoppen (natives Tastaturverhalten wiederherstellen)"
 
-msgid "Select a keyboard device in the settings to start the mapper"
-msgstr ""
-"Wählen Sie in den Einstellungen ein Tastaturgerät aus, um den Mapper zu "
-"starten"
+msgid "Select an input device in the settings to start the mapper"
+msgstr "Wählen Sie in den Einstellungen ein Eingabegerät aus, um den Mapper zu starten"
 
 msgid "Start mapper to intercept keys and apply keymaps"
 msgstr "Mapper starten, um Tasten abzufangen und Keymaps anzuwenden"
@@ -3765,3 +3763,6 @@ msgstr "Dieses Gerät meldet Zeigerbewegungen oder Controller-Tasten und kann da
 
 msgid "This is a keyboard interface without a pointer. Select it as the keyboard, and choose the mouse interface of the device here."
 msgstr "Dies ist eine Tastaturschnittstelle ohne Zeiger. Wählen Sie sie als Tastatur und hier die Mausschnittstelle des Geräts."
+
+msgid "On selected devices"
+msgstr "Auf ausgewählten Geräten"

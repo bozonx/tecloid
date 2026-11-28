@@ -220,11 +220,11 @@ export component SettingsWindow inherits Window {
                         text: AppState.mapper-busy ? @tr("Please wait…") : AppState.mapper-running ? @tr("Stop") : @tr("Start");
                         running: AppState.mapper-running;
                         busy: AppState.mapper-busy;
-                        enabled: AppState.mapper-supported && (AppState.mapper-running || AppState.keyboard-selected);
+                        enabled: AppState.mapper-supported && (AppState.mapper-running || AppState.mapper-input-selected);
                         tooltip: AppState.mapper-running
                             ? @tr("Stop mapper (restore native keyboard behavior)")
-                            : !AppState.keyboard-selected
-                            ? @tr("Select a keyboard device in the settings to start the mapper")
+                            : !AppState.mapper-input-selected
+                            ? @tr("Select an input device in the settings to start the mapper")
                             : @tr("Start mapper to intercept keys and apply keymaps");
                         toggled => { AppState.toggle-mapper(); }
                     } }

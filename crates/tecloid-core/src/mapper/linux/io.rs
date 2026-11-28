@@ -48,7 +48,11 @@ pub(super) type MouseOutput = Arc<Mutex<Option<VirtualDevice>>>;
 
 pub(super) struct OutputDevices {
     pub(super) keyboard: VirtualDevice,
+    pub(super) keyboard_axes: Option<VirtualDevice>,
     pub(super) mouse: MouseOutput,
+    pub(super) action_pointer: VirtualDevice,
+    /// The outlet used on press also receives a raw cleanup release.
+    pub(super) action_buttons_down: HashSet<KeyCode>,
 }
 
 pub(super) struct VirtualEventSink<'a> {
@@ -63,26 +67,52 @@ impl EventSink for VirtualEventSink<'_> {
             super::NON_KEYBOARD_BUTTON_CODES.contains(&a.0.code())
                 == super::NON_KEYBOARD_BUTTON_CODES.contains(&b.0.code())
         }) {
-            let batch: Vec<_> = group
-                .iter()
-                .map(|&(key, down)| *KeyEvent::new(key, i32::from(down)))
-                .collect();
             if super::NON_KEYBOARD_BUTTON_CODES.contains(&group[0].0.code()) {
                 let mut mouse = self.virt.mouse.lock().unwrap_or_else(|e| e.into_inner());
-                if let Some(mouse) = mouse.as_mut() {
-                    mouse.emit(&batch).map_err(|e| format!("mouse emit: {e}"))?;
-                    continue;
+                for (key, down) in group {
+                    let action = if *down {
+                        self.virt.action_buttons_down.contains(key)
+                    } else {
+                        self.virt.action_buttons_down.remove(key)
+                    };
+                    let event = *KeyEvent::new(*key, i32::from(*down));
+                    let outlet = if action { None } else { mouse.as_mut() };
+                    outlet
+                        .unwrap_or(&mut self.virt.action_pointer)
+                        .emit(&[event])
+                        .map_err(|e| format!("mouse emit: {e}"))?;
                 }
+            } else {
+                let batch: Vec<_> = group
+                    .iter()
+                    .map(|&(key, down)| *KeyEvent::new(key, i32::from(down)))
+                    .collect();
+                self.virt
+                    .keyboard
+                    .emit(&batch)
+                    .map_err(|e| format!("uinput emit: {e}"))?;
             }
-            self.virt
-                .keyboard
-                .emit(&batch)
-                .map_err(|e| format!("uinput emit: {e}"))?;
         }
         Ok(())
     }
 
-    fn pointer(&mut self, event: &[InputEvent]) -> Result<(), String> {
+    fn emit_action(&mut self, key: KeyCode, down: bool) -> Result<(), String> {
+        if !super::MOUSE_BUTTON_CODES.contains(&key.code()) {
+            return self.emit(&[(key, down)]);
+        }
+        if down {
+            self.virt.action_buttons_down.insert(key);
+        }
+        self.emit(&[(key, down)])
+    }
+
+    fn pointer(&mut self, source: usize, event: &[InputEvent]) -> Result<(), String> {
+        if source == 0 {
+            return self.virt.keyboard_axes.as_mut().map_or(Ok(()), |axes| {
+                axes.emit(event)
+                    .map_err(|e| format!("keyboard axes emit: {e}"))
+            });
+        }
         if let Some(mouse) = self
             .virt
             .mouse
@@ -112,7 +142,7 @@ fn grab_mouse(mouse: &mut Device) -> Result<VirtualDevice, MouseGrabError> {
         // Wait for release before moving subsequent clicks to a new device.
         return Err(MouseGrabError::ButtonsHeld);
     }
-    let virt = virtual_pointer(Some(mouse))
+    let virt = virtual_pointer(Some(mouse), true)
         .map_err(|e| MouseGrabError::Failed(format!("create virtual pointer: {e}")))?;
     mouse
         .grab()
@@ -127,33 +157,37 @@ enum MouseGrabError {
     Failed(String),
 }
 
-/// Also provide an output pointer for mouse actions when no physical mouse is captured.
-fn virtual_pointer(mouse: Option<&Device>) -> std::io::Result<VirtualDevice> {
+/// Clone a node's axes and properties. With no source, build the pointer for
+/// mouse actions when no physical mouse is captured.
+pub(super) fn virtual_pointer(
+    source: Option<&Device>,
+    extend_mouse_buttons: bool,
+) -> std::io::Result<VirtualDevice> {
     // A clone keeps the name and id of the physical mouse: udev's hwdb
     // (MOUSE_DPI, wheel click angle), libinput quirks and the desktop's
     // per-device pointer settings all match on them.
-    let name = mouse
+    let name = source
         .and_then(Device::name)
         .unwrap_or(super::VIRTUAL_POINTER_NAME);
     let mut builder = VirtualDevice::builder()?.name(name);
-    if let Some(mouse) = mouse {
+    if let Some(mouse) = source {
         builder = builder.input_id(mouse.input_id());
     }
-    let mut keys = mouse
+    let mut keys = source
         .and_then(Device::supported_keys)
         .map(|keys| keys.iter().collect::<AttributeSet<KeyCode>>())
         .unwrap_or_default();
     // A clickpad has a single physical button; extra buttons on it make
     // libinput treat it as a buggy device.
     let buttonpad =
-        mouse.is_some_and(|mouse| mouse.properties().contains(evdev::PropType::BUTTONPAD));
-    if !buttonpad {
+        source.is_some_and(|mouse| mouse.properties().contains(evdev::PropType::BUTTONPAD));
+    if extend_mouse_buttons && !buttonpad {
         for code in 0x110..=0x117 {
             keys.insert(KeyCode::new(code));
         }
     }
     builder = builder.with_keys(&keys)?;
-    if let Some(mouse) = mouse {
+    if let Some(mouse) = source {
         builder = builder.with_properties(mouse.properties())?;
         if let Some(misc) = mouse.misc_properties() {
             let misc: AttributeSet<evdev::MiscCode> = misc
@@ -292,6 +326,69 @@ fn run_side_effect_worker(rx: mpsc::Receiver<SideEffectJob>) {
 /// Identity of the selected mouse, once a device at its path was seen.
 /// Shared across keyboard reconnects: a device that later takes the path
 /// must be the same mouse.
+type CaptureSender = mpsc::SyncSender<(u16, bool)>;
+static EDITOR_CAPTURE: Mutex<std::sync::Weak<CaptureSender>> = Mutex::new(std::sync::Weak::new());
+
+/// Input before rules are applied, scoped to the open capture in the editor.
+/// Dropping the reader stops new interception immediately.
+pub struct EditorCapture {
+    _sender: Arc<CaptureSender>,
+    events: mpsc::Receiver<(u16, bool)>,
+}
+
+impl EditorCapture {
+    pub fn try_next(&self) -> Option<(u16, bool)> {
+        self.events.try_recv().ok()
+    }
+}
+
+pub fn begin_editor_capture() -> EditorCapture {
+    let (sender, events) = mpsc::sync_channel(64);
+    let sender = Arc::new(sender);
+    *EDITOR_CAPTURE.lock().unwrap_or_else(|e| e.into_inner()) = Arc::downgrade(&sender);
+    EditorCapture {
+        _sender: sender,
+        events,
+    }
+}
+
+#[derive(Default)]
+struct CapturedKeys {
+    pressed: HashMap<KeyCode, std::sync::Weak<CaptureSender>>,
+}
+
+impl CapturedKeys {
+    fn intercept(&mut self, key: KeyCode, down: bool) -> bool {
+        if !down {
+            let Some(owner) = self.pressed.remove(&key) else {
+                return false;
+            };
+            if let Some(owner) = owner.upgrade() {
+                let _ = owner.try_send((key.code(), false));
+            }
+            // Suppress the matching release even after the editor closes.
+            return true;
+        }
+        if matches!(
+            key,
+            KeyCode::BTN_LEFT | KeyCode::BTN_RIGHT | KeyCode::BTN_MIDDLE
+        ) {
+            return false;
+        }
+        let sender = EDITOR_CAPTURE
+            .lock()
+            .unwrap_or_else(|e| e.into_inner())
+            .upgrade();
+        if let Some(sender) = sender
+            && sender.try_send((key.code(), true)).is_ok()
+        {
+            self.pressed.insert(key, Arc::downgrade(&sender));
+            return true;
+        }
+        false
+    }
+}
+
 pub(super) type MouseIdentity = Arc<Mutex<Option<super::DeviceIdentity>>>;
 
 pub(super) struct MultiDeviceLoopDriver {
@@ -315,6 +412,7 @@ pub(super) struct MultiDeviceLoopDriver {
     /// rather than on every key event.
     hotkeys_enabled: bool,
     keys: DeviceKeys,
+    captured: CapturedKeys,
     last_event: Instant,
     /// Read end of the control wake pipe. The `Handle` writes a byte after
     /// queuing a control message so the poll below returns immediately
@@ -336,15 +434,17 @@ impl MultiDeviceLoopDriver {
     /// it can be grabbed. The mouse is attached here and on every retry by
     /// the same checks, so a start and a reconnect accept the same devices.
     pub(super) fn new(
-        keyboard: Device,
+        keyboard: Option<Device>,
         mouse_path: Option<&str>,
         mouse_identity: MouseIdentity,
         mouse_status: super::super::mouse::Monitor,
         wake_rx: Option<std::os::fd::OwnedFd>,
     ) -> Result<Self, String> {
-        Self::prepare_device(&keyboard)?;
+        if let Some(keyboard) = &keyboard {
+            Self::prepare_device(keyboard)?;
+        }
         let mut driver = Self {
-            devices: vec![Some(keyboard), None],
+            devices: vec![keyboard, None],
             mouse_output: Arc::new(Mutex::new(None)),
             mouse_path: mouse_path.map(str::to_owned),
             mouse_identity,
@@ -357,12 +457,10 @@ impl MultiDeviceLoopDriver {
             hotkeys_enabled: crate::env::popup_hotkeys_enabled(),
             wake_rx,
             keys: DeviceKeys::default(),
+            captured: CapturedKeys::default(),
             last_event: Instant::now(),
         };
         driver.reconnect_mouse();
-        if driver.devices[1].is_none() {
-            driver.replace_pointer();
-        }
         Ok(driver)
     }
 
@@ -386,15 +484,6 @@ impl MultiDeviceLoopDriver {
             }
         }
         Ok(())
-    }
-
-    /// Output pointer for mouse actions while no mouse is grabbed. A fresh
-    /// one also ends touches and tools that were down on the clone.
-    fn replace_pointer(&mut self) {
-        let pointer = virtual_pointer(None)
-            .inspect_err(|error| log::warn!("[mapper] virtual pointer for mouse actions: {error}"))
-            .ok();
-        *self.mouse_output.lock().unwrap_or_else(|e| e.into_inner()) = pointer;
     }
 
     fn reconnect_mouse(&mut self) {
@@ -530,6 +619,7 @@ impl LoopDriver for MultiDeviceLoopDriver {
             .map_err(|error| format!("permission capture: {error}"))?;
         }
         self.keys = DeviceKeys::default();
+        self.captured = CapturedKeys::default();
         self.hotkeys = PopupHotkeys::default();
         Ok(true)
     }
@@ -612,6 +702,9 @@ impl LoopDriver for MultiDeviceLoopDriver {
             let Some(device) = slot.as_mut() else {
                 continue;
             };
+            let has_frame_output = source == 1
+                || device.supported_relative_axes().is_some()
+                || device.supported_absolute_axes().is_some();
             let mut disconnected = None;
             match device.fetch_events() {
                 Ok(iter) => {
@@ -622,20 +715,20 @@ impl LoopDriver for MultiDeviceLoopDriver {
                         // frame: they are not keys the engine may buffer or
                         // count as presses, and the frame must reach
                         // libinput whole.
-                        if source == 1 && pointer_frame_event(&ev) {
+                        if has_frame_output && pointer_frame_event(&ev) {
                             frame.push(ev);
                             continue;
                         }
                         if ev.event_type() != EventType::KEY {
                             if ev.event_type() == EventType::SYNCHRONIZATION && !frame.is_empty() {
-                                pointer.push(std::mem::take(&mut frame));
+                                pointer.push((source, std::mem::take(&mut frame)));
                             }
                             continue;
                         }
                         // A button splits the frame; misc data (MSC_TIMESTAMP)
                         // stays with the axes that follow it.
                         if frame.iter().any(|ev| ev.event_type() != EventType::MISC) {
-                            pointer.push(std::mem::take(&mut frame));
+                            pointer.push((source, std::mem::take(&mut frame)));
                         }
                         let value = ev.value();
                         if value == 2 {
@@ -644,7 +737,7 @@ impl LoopDriver for MultiDeviceLoopDriver {
                         events.push((ev.timestamp(), source, KeyCode::new(ev.code()), value == 1));
                     }
                     if !frame.is_empty() {
-                        pointer.push(frame);
+                        pointer.push((source, frame));
                     }
                 }
                 Err(e) if e.raw_os_error() == Some(libc::EAGAIN) => {}
@@ -672,9 +765,9 @@ impl LoopDriver for MultiDeviceLoopDriver {
             }
         }
         if self.devices[1].is_none() && self.grabbed_mouse.take().is_some() {
-            // Touches and tools pass by the engine, so nothing would release
-            // them on the clone: replacing it ends whatever was down.
-            self.replace_pointer();
+            // Destroying the clone releases touches and tools that passed
+            // through outside the engine.
+            *self.mouse_output.lock().unwrap_or_else(|e| e.into_inner()) = None;
         }
         let wall = event_clock_now()?;
         let now = Instant::now();
@@ -683,9 +776,11 @@ impl LoopDriver for MultiDeviceLoopDriver {
             .keys
             .merge(&mut events, wall, now, &mut self.last_event)
             .into_iter()
-            .map(|(key, down, at)| DriverInput::Key { key, down, at })
+            .filter_map(|(key, down, at)| {
+                (!self.captured.intercept(key, down)).then_some(DriverInput::Key { key, down, at })
+            })
             .collect();
-        for event in pointer {
+        for (source, event) in pointer {
             let at = now
                 .checked_sub(
                     wall.duration_since(event[0].timestamp())
@@ -694,7 +789,7 @@ impl LoopDriver for MultiDeviceLoopDriver {
                 .unwrap_or(previous)
                 .max(previous);
             self.last_event = self.last_event.max(at);
-            inputs.push(DriverInput::Pointer { event, at });
+            inputs.push(DriverInput::Pointer { source, event, at });
         }
         // A button splits its pointer frame. Within one capture time the axes
         // go first, so the button acts at the position of its own frame (a
@@ -1322,7 +1417,7 @@ mod tests {
         first_input.grab().unwrap();
         let mouse_status = super::super::super::mouse::Monitor::default();
         let mut driver = MultiDeviceLoopDriver::new(
-            first_input,
+            Some(first_input),
             second_path.to_str(),
             MouseIdentity::default(),
             mouse_status.clone(),
@@ -1442,6 +1537,103 @@ mod tests {
                 .unwrap()
                 .iter()
                 .any(|&(key, down, _)| key == KeyCode::KEY_A && down)
+        );
+
+        drop(driver);
+        let (mut second, second_path) = synthetic(true);
+        let names = super::super::selected_key_names(second_path.to_str());
+        assert!(names.contains("KeyA") && names.contains("MouseLeft"));
+        assert!(!names.contains("MouseBack"));
+        let mut driver = MultiDeviceLoopDriver::new(
+            None,
+            second_path.to_str(),
+            MouseIdentity::default(),
+            mouse_status.clone(),
+            None,
+        )
+        .unwrap();
+        assert_eq!(
+            mouse_status.get(),
+            super::super::super::mouse::MouseStatus::Connected
+        );
+        second
+            .emit(&[*KeyEvent::new(KeyCode::BTN_LEFT, 1)])
+            .unwrap();
+        second
+            .emit(&[*KeyEvent::new(KeyCode::BTN_LEFT, 0)])
+            .unwrap();
+        assert!(driver.wait(Duration::from_secs(1)).unwrap());
+        assert_eq!(
+            driver.fetch_key_events().unwrap(),
+            vec![(KeyCode::BTN_LEFT, true), (KeyCode::BTN_LEFT, false)]
+        );
+
+        let capture = begin_editor_capture();
+        second.emit(&[*KeyEvent::new(KeyCode::KEY_B, 1)]).unwrap();
+        assert!(driver.fetch_key_events().unwrap().is_empty());
+        assert_eq!(capture.try_next(), Some((KeyCode::KEY_B.code(), true)));
+        drop(capture);
+        second.emit(&[*KeyEvent::new(KeyCode::KEY_B, 0)]).unwrap();
+        assert!(driver.fetch_key_events().unwrap().is_empty());
+        second.emit(&[*KeyEvent::new(KeyCode::KEY_B, 1)]).unwrap();
+        second.emit(&[*KeyEvent::new(KeyCode::KEY_B, 0)]).unwrap();
+        assert_eq!(
+            driver.fetch_key_events().unwrap(),
+            vec![(KeyCode::KEY_B, true), (KeyCode::KEY_B, false)]
+        );
+
+        let (keyboard, _) = synthetic(false);
+        let mut output = OutputDevices {
+            keyboard,
+            keyboard_axes: None,
+            mouse: driver.mouse_output.clone(),
+            action_pointer: virtual_pointer(None, true).unwrap(),
+            action_buttons_down: HashSet::new(),
+        };
+        let capture_output = |virt: &mut VirtualDevice| {
+            let deadline = Instant::now() + Duration::from_secs(2);
+            let mut input = loop {
+                let device = virt
+                    .enumerate_dev_nodes_blocking()
+                    .unwrap()
+                    .filter_map(Result::ok)
+                    .find_map(|path| Device::open(path).ok());
+                if let Some(device) = device {
+                    break device;
+                }
+                assert!(
+                    Instant::now() < deadline,
+                    "virtual output did not become readable"
+                );
+                thread::sleep(Duration::from_millis(10));
+            };
+            input.grab().unwrap();
+            input.set_nonblocking(true).unwrap();
+            input
+        };
+        let mut native = capture_output(output.mouse.lock().unwrap().as_mut().unwrap());
+        let mut actions = capture_output(&mut output.action_pointer);
+        let mut sink = VirtualEventSink { virt: &mut output };
+        sink.emit(&[(KeyCode::BTN_LEFT, true), (KeyCode::BTN_LEFT, false)])
+            .unwrap();
+        sink.emit_action(KeyCode::BTN_TASK, true).unwrap();
+        // Cleanup goes through raw output, even for a synthesized button.
+        sink.emit(&[(KeyCode::BTN_TASK, false)]).unwrap();
+        let keys = |device: &mut Device| {
+            device
+                .fetch_events()
+                .unwrap()
+                .filter(|event| event.event_type() == EventType::KEY)
+                .map(|event| (event.code(), event.value()))
+                .collect::<Vec<_>>()
+        };
+        assert_eq!(
+            keys(&mut native),
+            [(KeyCode::BTN_LEFT.code(), 1), (KeyCode::BTN_LEFT.code(), 0)]
+        );
+        assert_eq!(
+            keys(&mut actions),
+            [(KeyCode::BTN_TASK.code(), 1), (KeyCode::BTN_TASK.code(), 0)]
         );
     }
 

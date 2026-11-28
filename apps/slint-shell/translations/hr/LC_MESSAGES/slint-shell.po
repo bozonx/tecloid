@@ -107,8 +107,8 @@ msgstr "Promjene su primijenjene, ali maper nije ažuriran: {}"
 msgid "Select a key to assign an action."
 msgstr "Odaberite tipku za dodjelu radnje."
 
-msgid "Select a keyboard device in the settings"
-msgstr "Odaberite tipkovnicu u postavkama"
+msgid "Select an input device in the settings"
+msgstr "Odaberite ulazni uređaj u postavkama"
 
 msgid "Select a system action"
 msgstr "Odaberite akciju sustava"
@@ -2579,8 +2579,8 @@ msgstr "Drži nakon {} ms"
 msgid "Stop mapper (restore native keyboard behavior)"
 msgstr "Zaustavi maper (vrati izvorno ponašanje tipkovnice)"
 
-msgid "Select a keyboard device in the settings to start the mapper"
-msgstr "Odaberite tipkovnicu u postavkama za pokretanje mapera"
+msgid "Select an input device in the settings to start the mapper"
+msgstr "Odaberite ulazni uređaj u postavkama za pokretanje mapera"
 
 msgid "Start mapper to intercept keys and apply keymaps"
 msgstr "Pokrenite maper za presretanje tipki i primjenu Keymapova"
@@ -3718,3 +3718,6 @@ msgstr "Ovaj uređaj javlja pomicanje pokazivača ili tipke kontrolera pa ne mo�
 
 msgid "This is a keyboard interface without a pointer. Select it as the keyboard, and choose the mouse interface of the device here."
 msgstr "Ovo je sučelje tipkovnice bez pokazivača. Odaberite ga kao tipkovnicu, a ovdje odaberite sučelje miša tog uređaja."
+
+msgid "On selected devices"
+msgstr "Na odabranim uređajima"

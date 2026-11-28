@@ -51,6 +51,10 @@ use tecloid_core::config_document::{ConfigDocument, ConfigError};
 pub struct WindowInput {
     pointer: inline::Pointer,
     capture: std::cell::RefCell<picker::CaptureState>,
+    #[cfg(target_os = "linux")]
+    raw_capture: std::cell::RefCell<Option<tecloid_core::mapper::linux::EditorCapture>>,
+    #[cfg(target_os = "linux")]
+    raw_capture_timer: slint::Timer,
 }
 
 impl WindowInput {
@@ -62,15 +66,77 @@ impl WindowInput {
         event: &slint::winit_030::winit::event::WindowEvent,
     ) -> bool {
         inline::observe(ui, event, &self.pointer);
-        picker::capture(ui, event, &self.capture) || focus::track_input_mode(ui, event)
+        let captured = picker::capture(ui, event, &self.capture);
+        #[cfg(target_os = "linux")]
+        if matches!(
+            event,
+            slint::winit_030::winit::event::WindowEvent::Focused(false)
+        ) {
+            self.end_raw_capture();
+        }
+        captured || focus::track_input_mode(ui, event)
     }
 
-    fn reset_capture(&self) {
+    fn begin_capture(self: &Rc<Self>, _ui: &SettingsWindow) {
         *self.capture.borrow_mut() = picker::CaptureState::default();
+        #[cfg(target_os = "linux")]
+        {
+            let ui = _ui;
+            self.end_raw_capture();
+            if !tecloid_core::mapper::runtime::status().running {
+                return;
+            }
+            *self.raw_capture.borrow_mut() =
+                Some(tecloid_core::mapper::linux::begin_editor_capture());
+            let window = ui.as_weak();
+            let input = Rc::downgrade(self);
+            self.raw_capture_timer.start(
+                slint::TimerMode::Repeated,
+                std::time::Duration::from_millis(16),
+                move || {
+                    let Some(input) = input.upgrade() else { return };
+                    if let Some(ui) = window.upgrade() {
+                        input.read_raw_capture(&ui);
+                    } else {
+                        input.end_raw_capture();
+                    }
+                },
+            );
+        }
+    }
+
+    #[cfg(target_os = "linux")]
+    fn read_raw_capture(&self, ui: &SettingsWindow) {
+        use slint::winit_030::winit::event::ElementState;
+        let picker = ui.global::<crate::ui::ActionPicker>();
+        while picker.get_opened() && picker.get_capturing() {
+            let next = self
+                .raw_capture
+                .borrow()
+                .as_ref()
+                .and_then(|capture| capture.try_next());
+            let Some((code, down)) = next else { return };
+            let name = tecloid_core::mapper::keys::evdev_to_code(code).map(str::to_owned);
+            let state = if down {
+                ElementState::Pressed
+            } else {
+                ElementState::Released
+            };
+            picker::record_key(ui, &self.capture, name, state);
+        }
+        self.end_raw_capture();
+    }
+
+    #[cfg(target_os = "linux")]
+    fn end_raw_capture(&self) {
+        self.raw_capture_timer.stop();
+        self.raw_capture.borrow_mut().take();
     }
 
     /// End key capture early with the keys pressed so far.
     fn stop_capture(&self, trigger: bool, key_only: bool) -> Option<String> {
+        #[cfg(target_os = "linux")]
+        self.end_raw_capture();
         self.capture.borrow_mut().finish(trigger, key_only)
     }
 }

@@ -6,6 +6,12 @@ New entries go under `[Unreleased]`; `cargo release` turns it into a dated versi
 
 ## [Unreleased]
 
+- On Linux, trigger and layer key pickers can filter the catalog to keys reported by the selected input devices. Capture uses the original key or side button before remapping while the mapper is running.
+
+- Extra mouse buttons are available as triggers, layer keys and actions in regular mode. The action picker can capture keys and side buttons in regular mode.
+- On Linux, the mapper can start with only a mouse or touchpad selected. It sends assigned clicks through a virtual pointer dedicated to actions.
+- On Linux, keyboard interfaces with wheel or volume axes can be selected, and their axes are replayed through a virtual clone.
+
 - On Linux, starting the mapper while the selected keyboard is unplugged no longer fails: the mapper waits for the keyboard, as it does after a disconnect.
 - On Linux, a keyboard or mouse saved under another path to the same device (such as `/dev/input/event5`) is shown as connected in the device pickers instead of "Not connected".
 - On Linux, denied access to power buttons and hotkey devices no longer shows the input access warning; only keyboards, mice and touchpads count.
@@ -25,7 +31,6 @@ New entries go under `[Unreleased]`; `cargo release` turns it into a dated versi
 - On Linux, the virtual pointer keeps the name and the vendor and product id of the selected mouse, so its hwdb DPI and wheel settings and the desktop's settings for that mouse still apply; clickpads are no longer given extra buttons.
 - A click or wheel step while a layer key is still undecided counts as holding it: the layer applies and the key no longer types its tap afterwards (into the clicked field).
 - On Linux laptops, "disable touchpad while typing" keeps working while the built-in keyboard is remapped.
-- Extra mouse buttons (Back, Forward, Mouse6–Mouse8) are an in-development feature as triggers and layer keys too, not only as actions. In the regular mode, rules and layer keys using them are ignored; enable In development to keep using them.
 - On Linux, a mouse with letter keys on the same input node is offered as a mouse rather than as a keyboard that cannot start. A mouse held down while the mapper starts is grabbed once released and is never replaced by another device at the same path; its own held modifiers no longer block text input.
 - On Windows, the selected mouse processes clicks and wheel steps after their modifiers. Button assignments replace native clicks, and actions can send the three primary buttons and both X buttons.
 - The action picker's capture records the mouse Back and Forward buttons.
@@ -56,11 +61,11 @@ New entries go under `[Unreleased]`; `cargo release` turns it into a dated versi
 
 - Key bindings can open a numbered or last-used Emoji or Quick Actions page in standard mode.
 
-- Capturing a key or shortcut in the action picker and using application conditions in trigger rules now require In development. Standard mode keeps keyboard-layout conditions and skips rules scoped to applications.
+- Application conditions in trigger rules require In development. Standard mode keeps keyboard-layout conditions and skips rules scoped to applications.
 
 - Interface translations were reviewed against the Russian and English texts: missing strings translated, mistranslations and inconsistent terms fixed in all languages except Russian.
 
-- Standard mode offers the system actions assigned in the bundled Left Hand Control keymap, including its Desktop layer actions. Other system actions, mouse-button outputs beyond left, middle and right, and the copy hint require In development.
+- Standard mode offers the system actions assigned in the bundled Left Hand Control keymap, including its Desktop layer actions. Other system actions and the copy hint require In development.
 
 - Automatic keymap switching shows exceptions directly on each rule, identifies rules overridden by earlier ones, and clarifies the fallback with an inline help icon and a “Keys unchanged” option. The add-rule button shows a plus.
 

@@ -154,7 +154,7 @@ impl<B: MapperBackend> MapperRuntime<B> {
         self.handle = Some(handle);
         self.lifecycle = MapperPhase::Running;
         self.details = MapperDetails {
-            device_path: Some(device_path.to_string()),
+            device_path: (!device_path.is_empty()).then(|| device_path.to_owned()),
             mouse_device_path: mouse_path.map(|s| s.to_string()),
             last_error: None,
         };
@@ -470,11 +470,16 @@ fn unsupported_os_msg(op: &str) -> String {
     }
 }
 
+/// Start the mapper. On Linux an empty keyboard path selects mouse-only mode.
 pub fn start(
     device_path: &str,
     mouse_path: Option<&str>,
     cfg: config::MapperConfig,
 ) -> Result<(), String> {
+    #[cfg(target_os = "linux")]
+    if device_path.is_empty() && mouse_path.is_none_or(str::is_empty) {
+        return Err("select an input device".into());
+    }
     #[cfg(any(target_os = "linux", target_os = "windows"))]
     validation::validate_config(&cfg)?;
     // Spawn outside the state lock: waiting for the worker to grab the

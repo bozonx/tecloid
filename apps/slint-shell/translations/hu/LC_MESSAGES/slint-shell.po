@@ -105,8 +105,8 @@ msgstr "A módosítások érvénybe léptek, de a leképező nem frissült: {}"
 msgid "Select a key to assign an action."
 msgstr "Válasszon ki egy billentyűt a művelet hozzárendeléséhez."
 
-msgid "Select a keyboard device in the settings"
-msgstr "Válasszon billentyűzeteszközt a beállításokban"
+msgid "Select an input device in the settings"
+msgstr "Válasszon beviteli eszközt a beállításokban"
 
 msgid "Select a system action"
 msgstr "Válasszon ki egy rendszerműveletet"
@@ -2564,8 +2564,8 @@ msgstr "Nyomva tartás {} ms után"
 msgid "Stop mapper (restore native keyboard behavior)"
 msgstr "Leképező leállítása (a billentyűzet natív működésének visszaállítása)"
 
-msgid "Select a keyboard device in the settings to start the mapper"
-msgstr "A leképező indításához válasszon billentyűzeteszközt a beállításokban"
+msgid "Select an input device in the settings to start the mapper"
+msgstr "A leképező indításához válasszon beviteli eszközt a beállításokban"
 
 msgid "Start mapper to intercept keys and apply keymaps"
 msgstr "Indítsa el a leképezőt a billentyűk elfogásához és a Keymapek alkalmazásához"
@@ -3695,3 +3695,6 @@ msgstr "Ez az eszköz mutatómozgást vagy játékvezérlő-gombokat jelez, ezé
 
 msgid "This is a keyboard interface without a pointer. Select it as the keyboard, and choose the mouse interface of the device here."
 msgstr "Ez mutató nélküli billentyűzet-interfész. Válassza billentyűzetként, itt pedig az eszköz egérinterfészét válassza."
+
+msgid "On selected devices"
+msgstr "A kiválasztott eszközökön"

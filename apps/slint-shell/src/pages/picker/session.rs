@@ -208,11 +208,27 @@ pub(super) fn open(
         _ => None,
     };
     let generation = state.borrow().next_generation();
+    #[cfg(target_os = "linux")]
+    let input_keys = if request.key_only {
+        let document = doc.read();
+        tecloid_core::mapper::linux::selected_key_names(
+            document
+                .input_device()
+                .into_iter()
+                .chain(document.mouse_device()),
+        )
+    } else {
+        Default::default()
+    };
+    #[cfg(not(target_os = "linux"))]
+    let input_keys = std::collections::HashSet::new();
+    let can_filter_input_keys = !input_keys.is_empty();
     *state.borrow_mut() = Session {
         generation,
         target: Some((target, index)),
         initial: value.clone(),
         catalog,
+        input_keys,
         catalog_shortcuts: SHORTCUTS_GENERATION.with(std::cell::Cell::get),
         error_value: None,
         command: command.clone(),
@@ -273,6 +289,8 @@ pub(super) fn open(
     picker.set_touched(false);
     picker.set_error(Msg::None.to_ui());
     picker.set_key_only(request.key_only);
+    picker.set_can_filter_input_keys(can_filter_input_keys);
+    picker.set_filter_input_keys(false);
     picker.set_trigger_chords(request.mode == PickerMode::Trigger);
     picker.set_macro_step(request.mode == PickerMode::MacroStep);
     picker.set_value(value);
@@ -332,6 +350,7 @@ pub(super) fn refresh(
         (settings.in_development, settings.commands_enabled())
     };
     let filter = filter(ui, doc, &picker, state.target, &state.initial);
+    let input_keys_only = picker.get_filter_input_keys();
     let entries: Vec<&PickerItem> = state
         .catalog
         .iter()
@@ -339,9 +358,7 @@ pub(super) fn refresh(
         .filter(|entry| {
             entry.category != PickerCategory::Commands
                 && filter.admits(&entry.value)
-                // Also for key slots: the extra mouse buttons are the only
-                // in-development keys.
-                && (development || !Action::parse(Some(&entry.value)).development_only())
+                && (!input_keys_only || state.input_keys.contains(entry.value.as_str()))
         })
         .collect();
     let sidebar = sidebar(

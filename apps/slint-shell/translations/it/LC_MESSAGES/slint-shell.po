@@ -105,8 +105,8 @@ msgstr "Modifiche applicate, ma il mapper non è stato aggiornato: {}"
 msgid "Select a key to assign an action."
 msgstr "Seleziona un tasto per assegnare un'azione."
 
-msgid "Select a keyboard device in the settings"
-msgstr "Seleziona un dispositivo tastiera nelle impostazioni"
+msgid "Select an input device in the settings"
+msgstr "Seleziona un dispositivo di input nelle impostazioni"
 
 msgid "Select a system action"
 msgstr "Seleziona un'azione di sistema"
@@ -2583,8 +2583,8 @@ msgstr "Tenere premuto dopo {} ms"
 msgid "Stop mapper (restore native keyboard behavior)"
 msgstr "Interrompi mapper (ripristina il comportamento nativo della tastiera)"
 
-msgid "Select a keyboard device in the settings to start the mapper"
-msgstr "Seleziona un dispositivo tastiera nelle impostazioni per avviare il mapper"
+msgid "Select an input device in the settings to start the mapper"
+msgstr "Seleziona un dispositivo di input nelle impostazioni per avviare il mapper"
 
 msgid "Start mapper to intercept keys and apply keymaps"
 msgstr "Avvia il mapper per intercettare i tasti e applicare i Keymap"
@@ -3731,3 +3731,6 @@ msgstr "Questo dispositivo segnala movimenti del puntatore o pulsanti di control
 
 msgid "This is a keyboard interface without a pointer. Select it as the keyboard, and choose the mouse interface of the device here."
 msgstr "Questa è un’interfaccia di tastiera senza puntatore. Selezionala come tastiera e scegli qui l’interfaccia mouse del dispositivo."
+
+msgid "On selected devices"
+msgstr "Sui dispositivi selezionati"

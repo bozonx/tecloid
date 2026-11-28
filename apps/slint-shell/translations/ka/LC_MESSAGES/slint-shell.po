@@ -105,8 +105,8 @@ msgstr "ცვლილებები გამოყენებულია, 
 msgid "Select a key to assign an action."
 msgstr "აირჩიეთ კლავიში მოქმედების მისანიჭებლად."
 
-msgid "Select a keyboard device in the settings"
-msgstr "აირჩიეთ კლავიატურის მოწყობილობა პარამეტრებში"
+msgid "Select an input device in the settings"
+msgstr "აირჩიეთ შეყვანის მოწყობილობა პარამეტრებში"
 
 msgid "Select a system action"
 msgstr "აირჩიეთ სისტემის მოქმედება"
@@ -2566,8 +2566,8 @@ msgstr "შეკავება {} ms-ის შემდეგ"
 msgid "Stop mapper (restore native keyboard behavior)"
 msgstr "მაპერის გაჩერება (კლავიატურის თავდაპირველი ქცევის აღდგენა)"
 
-msgid "Select a keyboard device in the settings to start the mapper"
-msgstr "მაპერის გასაშვებად პარამეტრებში აირჩიეთ კლავიატურის მოწყობილობა"
+msgid "Select an input device in the settings to start the mapper"
+msgstr "მაპერის გასაშვებად პარამეტრებში აირჩიეთ შეყვანის მოწყობილობა"
 
 msgid "Start mapper to intercept keys and apply keymaps"
 msgstr "გაუშვით მაპერი კლავიშების გადასაჭერად და Keymap-ების გამოსაყენებლად"
@@ -3690,3 +3690,6 @@ msgstr "ეს მოწყობილობა გადასცემს მ
 
 msgid "This is a keyboard interface without a pointer. Select it as the keyboard, and choose the mouse interface of the device here."
 msgstr "ეს კლავიატურის ინტერფეისია მაჩვენებლის გარეშე. აირჩიეთ ის კლავიატურად, აქ კი მიუთითეთ ამ მოწყობილობის თაგვის ინტერფეისი."
+
+msgid "On selected devices"
+msgstr "არჩეულ მოწყობილობებზე"

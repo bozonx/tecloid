@@ -105,8 +105,8 @@ msgstr "Değişiklikler uygulandı ancak eşleyici güncellenmedi: {}"
 msgid "Select a key to assign an action."
 msgstr "Bir eylem atamak için bir tuş seçin."
 
-msgid "Select a keyboard device in the settings"
-msgstr "Ayarlarda bir klavye cihazı seçin"
+msgid "Select an input device in the settings"
+msgstr "Ayarlarda bir giriş cihazı seçin"
 
 msgid "Select a system action"
 msgstr "Bir sistem eylemi seçin"
@@ -2564,8 +2564,8 @@ msgstr "{} ms sonra basılı tut"
 msgid "Stop mapper (restore native keyboard behavior)"
 msgstr "Eşleyiciyi durdur (yerel klavye davranışını geri yükle)"
 
-msgid "Select a keyboard device in the settings to start the mapper"
-msgstr "Eşleyiciyi başlatmak için ayarlardan bir klavye cihazı seçin"
+msgid "Select an input device in the settings to start the mapper"
+msgstr "Eşleyiciyi başlatmak için ayarlardan bir giriş cihazı seçin"
 
 msgid "Start mapper to intercept keys and apply keymaps"
 msgstr "Tuşları yakalamak ve Keymap'leri uygulamak için eşleyiciyi başlatın"
@@ -3693,3 +3693,6 @@ msgstr "Bu aygıt işaretçi hareketi veya oyun kumandası düğmeleri bildiriyo
 
 msgid "This is a keyboard interface without a pointer. Select it as the keyboard, and choose the mouse interface of the device here."
 msgstr "Bu, işaretçisi olmayan bir klavye arabirimi. Klavye olarak seçin ve burada aygıtın fare arabirimini seçin."
+
+msgid "On selected devices"
+msgstr "Seçili cihazlarda"

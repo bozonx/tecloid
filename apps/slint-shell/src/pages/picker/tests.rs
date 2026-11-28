@@ -108,6 +108,11 @@ fn capture_records_side_mouse_buttons_as_triggers() {
         capture::mouse_button_name(MouseButton::Forward).as_deref(),
         Some("MouseForward")
     );
+    #[cfg(target_os = "linux")]
+    assert_eq!(
+        capture::mouse_button_name(MouseButton::Other(0x117)).as_deref(),
+        Some("Mouse8")
+    );
     // The primary buttons still operate the dialog.
     assert_eq!(capture::mouse_button_name(MouseButton::Left), None);
     let mut state = CaptureState::default();
@@ -376,7 +381,7 @@ fn hidden_features_cannot_be_typed_outside_development_mode() {
         "Mouse8",
         "Ctrl+Mouse6",
     ] {
-        assert!(!filter.accepts(value, None), "{value}");
+        assert!(filter.accepts(value, None), "{value}");
     }
     assert!(filter.accepts("sys:switchToDesktop1", None));
     assert!(!filter.accepts("sys:find", None));

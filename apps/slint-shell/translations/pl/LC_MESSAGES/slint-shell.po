@@ -107,8 +107,8 @@ msgstr "Zmiany zostały zastosowane, ale maper nie został zaktualizowany: {}"
 msgid "Select a key to assign an action."
 msgstr "Wybierz klawisz, aby przypisać akcję."
 
-msgid "Select a keyboard device in the settings"
-msgstr "Wybierz urządzenie klawiatury w ustawieniach"
+msgid "Select an input device in the settings"
+msgstr "Wybierz urządzenie wejściowe w ustawieniach"
 
 msgid "Select a system action"
 msgstr "Wybierz akcję systemową"
@@ -2586,8 +2586,8 @@ msgstr "Przytrzymaj po {} ms"
 msgid "Stop mapper (restore native keyboard behavior)"
 msgstr "Zatrzymaj maper (przywróć natywne zachowanie klawiatury)"
 
-msgid "Select a keyboard device in the settings to start the mapper"
-msgstr "Wybierz urządzenie klawiatury w ustawieniach, aby uruchomić maper"
+msgid "Select an input device in the settings to start the mapper"
+msgstr "Wybierz urządzenie wejściowe w ustawieniach, aby uruchomić maper"
 
 msgid "Start mapper to intercept keys and apply keymaps"
 msgstr "Uruchom maper, aby przechwytywać klawisze i stosować Keymapy"
@@ -3721,3 +3721,6 @@ msgstr "To urządzenie zgłasza ruch wskaźnika lub przyciski kontrolera, więc 
 
 msgid "This is a keyboard interface without a pointer. Select it as the keyboard, and choose the mouse interface of the device here."
 msgstr "To jest interfejs klawiatury bez wskaźnika. Wybierz go jako klawiaturę, a tutaj wskaż interfejs myszy tego urządzenia."
+
+msgid "On selected devices"
+msgstr "Na wybranych urządzeniach"
