@@ -659,13 +659,12 @@ export component SettingsPage inherits PageLayout {
                                     SettingsEditor.save();
                                 }
                             } }
-                            if text-input.method-row < 0: Text {
-                                vertical-stretch: 0; width: min(method-form.width, Theme.text-column); color: Theme.warning; wrap: word-wrap;
-                                text: @tr("The saved text input method is unavailable in this session.");
-                            }
-                            if text-input.method-row >= 0: Text {
-                                vertical-stretch: 0; width: min(method-form.width, Theme.text-column); color: Theme.muted; wrap: word-wrap;
-                                text: [
+                            // Not behind `if`: Slint 1.18 measures a conditional wrapping cell
+                            // at the layout's full width, ignoring `width`, and squeezes it.
+                            Text {
+                                vertical-stretch: 0; width: min(method-form.width, Theme.text-column); wrap: word-wrap;
+                                color: text-input.method-row < 0 ? Theme.warning : Theme.muted;
+                                text: text-input.method-row < 0 ? @tr("The saved text input method is unavailable in this session.") : [
                                     @tr("Types with the current keyboard layout, or pastes the whole text when a character is unavailable. Paste requires Wayland, clipboard access and a supported paste shortcut. A large or slow clipboard can prevent paste. Cancels when a detected destination changes."),
                                     @tr("Types only through libei using the current keyboard layout and Caps Lock state. Skips text with unavailable characters. Requires portal permission. Cancels when a detected destination changes."),
                                     @tr("Types only through NotifyKeyboardKeycode using the KDE keyboard layout and readable keyboard state. Skips text with unavailable characters. Requires portal permission. Cancels when a detected destination changes."),
