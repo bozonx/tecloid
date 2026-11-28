@@ -332,6 +332,8 @@ fn action_picker() -> Result<(), Box<dyn std::error::Error>> {
     ui.global::<RulesEditor>().invoke_add();
     let stable_picker = ui.global::<ActionPicker>();
     stable_picker.invoke_begin_capture();
+    assert!(stable_picker.get_capturing());
+    stable_picker.invoke_begin_capture();
     assert!(!stable_picker.get_capturing());
     stable_picker.set_query("Mouse".into());
     stable_picker.invoke_refresh();
@@ -340,15 +342,12 @@ fn action_picker() -> Result<(), Box<dyn std::error::Error>> {
         .iter()
         .map(|item| item.value)
         .collect();
-    // Primary buttons are never triggers; the extra ones are in development.
-    for button in [
-        "MouseLeft",
-        "MouseRight",
-        "MouseMiddle",
-        "MouseBack",
-        "MouseForward",
-    ] {
+    // Primary buttons operate the UI. Side buttons are available as triggers.
+    for button in ["MouseLeft", "MouseRight", "MouseMiddle"] {
         assert!(!buttons.iter().any(|item| item == button), "{button}");
+    }
+    for button in ["MouseBack", "MouseForward"] {
+        assert!(buttons.iter().any(|item| item == button), "{button}");
     }
     stable_picker.invoke_dismiss_picker();
     let settings = ui.global::<SettingsEditor>();

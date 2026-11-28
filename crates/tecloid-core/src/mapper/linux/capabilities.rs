@@ -191,10 +191,7 @@ impl Capabilities {
     pub(crate) fn mouse(&self) -> Result<(), RoleIssue> {
         let relative_pointer =
             self.events.has(EV_REL) && self.relative.has(REL_X) && self.relative.has(REL_Y);
-        let touchpad = self.keys.has(BTN_TOOL_FINGER)
-            && self.events.has(EV_ABS)
-            && self.absolute.has(ABS_X)
-            && self.absolute.has(ABS_Y);
+        let touchpad = self.is_touchpad();
         if self.properties.has(INPUT_PROP_DIRECT)
             || self.keys.has(BTN_TOOL_PEN)
             || self.keys.has(BTN_STYLUS)
@@ -206,13 +203,23 @@ impl Capabilities {
         Ok(())
     }
 
+    pub(super) fn is_touchpad(&self) -> bool {
+        self.keys.has(BTN_TOOL_FINGER)
+            && self.events.has(EV_ABS)
+            && self.absolute.has(ABS_X)
+            && self.absolute.has(ABS_Y)
+    }
+
+    pub(super) fn has_typing_keys(&self) -> bool {
+        [KEY_A, KEY_S, KEY_D, KEY_F, KEY_SPACE, KEY_ENTER]
+            .into_iter()
+            .all(|key| self.keys.has(key))
+    }
+
     /// Heuristic for the suggested keyboards: letter keys, space and enter.
     /// Excludes power buttons, media key nodes and the like.
     pub(crate) fn looks_like_keyboard(&self) -> bool {
-        self.keyboard().is_ok()
-            && [KEY_A, KEY_S, KEY_D, KEY_F, KEY_SPACE, KEY_ENTER]
-                .into_iter()
-                .all(|key| self.keys.has(key))
+        self.keyboard().is_ok() && self.has_typing_keys()
     }
 
     /// Heuristic for the suggested mice: a pointer with left and right

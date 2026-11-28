@@ -3182,8 +3182,8 @@ msgstr ""
 msgid "In the popup, click a cell or press its key: the cells follow the keyboard rows Q–T, A–G and Z–B. PgUp/PgDn switch pages; digits open a page by its number."
 msgstr "ポップアップでセルをクリックするか、対応するキーを押します。セルはキーボードの Q～T、A～G、Z～B の列に対応しています。PgUp/PgDn でページを切り替え、数字キーで番号のページを開きます。"
 
-msgid "Waiting for keyboard"
-msgstr "キーボードを待っています"
+msgid "Waiting for input device"
+msgstr "入力デバイスを待機中"
 
 
 msgid "The text was not typed: the destination window changed or could not be identified."
@@ -3660,3 +3660,6 @@ msgstr "これはポインターのないキーボードのインターフェー
 
 msgid "On selected devices"
 msgstr "選択したデバイス上のキー"
+
+msgid "Touchpad"
+msgstr "タッチパッド"

@@ -56,6 +56,7 @@ pub fn list_input_devices() -> Result<Vec<InputDevice>, String> {
             keyboard_issue: None,
             mouse_issue: Some(RoleIssue::NotPointer),
             access_denied: false,
+            ..Default::default()
         },
         InputDevice {
             path: MOUSE_PATH.into(),
@@ -66,6 +67,7 @@ pub fn list_input_devices() -> Result<Vec<InputDevice>, String> {
             keyboard_issue: Some(RoleIssue::PointerInput),
             mouse_issue: None,
             access_denied: false,
+            ..Default::default()
         },
     ])
 }

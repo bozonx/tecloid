@@ -15,7 +15,16 @@ pub enum RoleIssue {
     NotPointer,
 }
 
-#[derive(Debug, Clone, Serialize)]
+/// Sysfs topology and HID identity used to display related input nodes.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct PhysicalGroup {
+    pub id: String,
+    pub label: String,
+    /// A nonempty hardware identity allows selecting sibling nodes together.
+    pub select_together: bool,
+}
+
+#[derive(Debug, Clone, Default, Serialize)]
 pub struct InputDevice {
     pub path: String,
     pub name: String,
@@ -31,6 +40,12 @@ pub struct InputDevice {
     pub mouse_issue: Option<RoleIssue>,
     /// Exists, but this user may not open it.
     pub access_denied: bool,
+    #[serde(skip)]
+    pub physical_group: Option<PhysicalGroup>,
+    #[serde(skip)]
+    pub is_touchpad: bool,
+    #[serde(skip)]
+    pub has_typing_keys: bool,
 }
 
 /// An input device that exists but could not be opened.

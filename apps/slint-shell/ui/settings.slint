@@ -407,21 +407,9 @@ export component SettingsWindow inherits Window {
         error: SettingsEditor.message;
         discovery-error: SettingsEditor.device-discovery-error;
         loading: SettingsEditor.devices-loading;
-        mouse: DeviceDialog.mouse;
-        choices: DeviceDialog.mouse ? SettingsEditor.mouse-devices : SettingsEditor.input-devices;
-        current: DeviceDialog.mouse ? SettingsEditor.mouse-device-path : SettingsEditor.keyboard-device-path;
-        manual-allowed: !AppState.is-windows;
         enabled: AppState.mapper-supported && !AppState.mapper-busy;
         refresh => { SettingsEditor.refresh-devices(); }
         close => { DeviceDialog.open = false; }
-        chosen(path) => {
-            if path != self.current {
-                let saved = DeviceDialog.mouse ? SettingsEditor.select-mouse(path) : SettingsEditor.select-device(path);
-                DeviceDialog.open = !saved;
-            } else {
-                DeviceDialog.open = false;
-            }
-        }
     }
     if root.page == Page.menus && MenuEditor.preview-visible: MenuPreview { width: 100%; height: 100%; }
     if root.page == Page.menus && root.confirm-remove-menu-page: RemovePageDialog {

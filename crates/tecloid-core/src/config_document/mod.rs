@@ -87,11 +87,6 @@ pub struct ConfigDocument {
     keymap: KeymapPreset,
 }
 
-/// `id` when it names a device this system can use in `role`.
-fn local_device(id: &Option<String>, role: DeviceRole) -> Option<&str> {
-    id.as_deref().filter(|id| local_device_id(id, role))
-}
-
 impl ConfigDocument {
     pub fn load(paths: StoragePaths) -> Result<Self, ConfigError> {
         paths.ensure().map_err(ConfigError::Io)?;
@@ -141,12 +136,28 @@ impl ConfigDocument {
 
     /// The selected keyboard, if this system can use its id.
     pub fn input_device(&self) -> Option<&str> {
-        local_device(&self.settings.input_device_path, DeviceRole::Keyboard)
+        self.input_devices().next()
     }
 
     /// The selected mouse, if this system can use its id.
     pub fn mouse_device(&self) -> Option<&str> {
-        local_device(&self.settings.input_mouse_device_path, DeviceRole::Mouse)
+        self.mouse_devices().next()
+    }
+
+    pub fn input_devices(&self) -> impl Iterator<Item = &str> {
+        self.settings
+            .input_device_paths
+            .iter()
+            .map(String::as_str)
+            .filter(|id| local_device_id(id, DeviceRole::Keyboard))
+    }
+
+    pub fn mouse_devices(&self) -> impl Iterator<Item = &str> {
+        self.settings
+            .input_mouse_device_paths
+            .iter()
+            .map(String::as_str)
+            .filter(|id| local_device_id(id, DeviceRole::Mouse))
     }
 
     /// Whether this platform can start the mapper for the selected devices.
@@ -816,7 +827,11 @@ mod tests {
             KEYMAP,
         );
         assert_eq!(
-            document.settings().input_device_path.as_deref(),
+            document
+                .settings()
+                .input_device_paths
+                .first()
+                .map(String::as_str),
             Some("/dev/input/by-id/kbd")
         );
         assert_eq!(document.settings().appearance, Appearance::Dark);
@@ -864,7 +879,7 @@ mod tests {
             fs::read_to_string(document.paths.keymaps_dir().join("Test.json")).unwrap();
         document
             .update_settings(|settings| {
-                settings.input_device_path = Some("/dev/input/by-id/other".into())
+                settings.input_device_paths = vec!["/dev/input/by-id/other".into()]
             })
             .unwrap();
         document.set_locale(LocalePreference::English).unwrap();
@@ -1293,7 +1308,11 @@ mod tests {
         );
         // The ids load and are kept; only the system they belong to uses them.
         assert_eq!(
-            document.settings().input_device_path.as_deref(),
+            document
+                .settings()
+                .input_device_paths
+                .first()
+                .map(String::as_str),
             Some("windows:keyboard")
         );
         if cfg!(target_os = "windows") {

@@ -3215,8 +3215,8 @@ msgstr "app:showQuickMenuN әрекеттері арқылы ашылады, м�
 msgid "In the popup, click a cell or press its key: the cells follow the keyboard rows Q–T, A–G and Z–B. PgUp/PgDn switch pages; digits open a page by its number."
 msgstr "Қалқымалы терезеде ұяшықты басыңыз немесе оның пернесін басыңыз: ұяшықтар Q–T, A–G және Z–B пернетақта қатарларына сәйкес орналасқан. PgUp/PgDn беттерді ауыстырады; сандар бетті нөмірі бойынша ашады."
 
-msgid "Waiting for keyboard"
-msgstr "Пернетақтаны күтуде"
+msgid "Waiting for input device"
+msgstr "Енгізу құрылғысы күтілуде"
 
 
 msgid "The text was not typed: the destination window changed or could not be identified."
@@ -3693,3 +3693,6 @@ msgstr "Бұл меңзерсіз пернетақта интерфейсі. О�
 
 msgid "On selected devices"
 msgstr "Таңдалған құрылғыларда"
+
+msgid "Touchpad"
+msgstr "Тачпад"

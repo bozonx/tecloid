@@ -18,13 +18,14 @@ use std::{
 };
 use tecloid_core::config::menus::PlaceKind;
 use tecloid_core::config::model::{
-    AccessibilityChoice, AppSettings, Appearance, GameModeProcessMatcher, LocalePreference,
-    PasteShortcut, TapDecision, TextMode,
+    AccessibilityChoice, AppSettings, Appearance, DeviceRole, GameModeProcessMatcher,
+    LocalePreference, PasteShortcut, TapDecision, TextMode,
 };
 use tecloid_core::config::timing;
 use tecloid_core::mapper::devices;
 use tecloid_core::platform::InputAccessIssue;
 
+mod input_selection;
 mod loading;
 
 /// Order of the tap decision choices in the settings page.
@@ -244,15 +245,31 @@ form! {
     xdotool: String = get_xdotool_path / set_xdotool_path,
         load |s| s.linux_xdotool_path.clone(), store |t, v| t.linux_xdotool_path = v.trim().into();
     keyboard: String = get_keyboard_device_path / set_keyboard_device_path,
-        load |s| s.input_device_path.clone().unwrap_or_default(),
-        store |t, v| t.input_device_path = path(v);
+        load |s| form_device(&s.input_device_paths, DeviceRole::Keyboard).unwrap_or_default(),
+        store |t, v| set_form_device(&mut t.input_device_paths, v, DeviceRole::Keyboard);
     mouse: String = get_mouse_device_path / set_mouse_device_path,
-        load |s| s.input_mouse_device_path.clone().unwrap_or_default(),
-        store |t, v| t.input_mouse_device_path = path(v);
+        load |s| form_device(&s.input_mouse_device_paths, DeviceRole::Mouse).unwrap_or_default(),
+        store |t, v| set_form_device(&mut t.input_mouse_device_paths, v, DeviceRole::Mouse);
 }
 
 fn parse_ms(value: &str) -> Result<u64, Msg> {
     value.trim().parse().map_err(|_| Msg::SettingsTimingInvalid)
+}
+
+fn form_device(paths: &[String], role: DeviceRole) -> Option<String> {
+    paths
+        .iter()
+        .find(|id| {
+            !cfg!(target_os = "windows") || tecloid_core::config::model::local_device_id(id, role)
+        })
+        .cloned()
+}
+
+fn set_form_device(paths: &mut Vec<String>, value: &str, role: DeviceRole) {
+    paths.retain(|id| {
+        cfg!(target_os = "windows") && !tecloid_core::config::model::local_device_id(id, role)
+    });
+    paths.extend(path(value));
 }
 
 fn path(value: &str) -> Option<String> {
@@ -378,6 +395,7 @@ fn refresh(ui: &SettingsWindow, document: &Document, state: &mut State, force: b
         _ => loaded.clone(),
     };
     form.show(ui);
+    input_selection::refresh_summary(ui, document);
     state.matchers = form.matchers.clone();
     state.base = Some(loaded);
 }
@@ -776,6 +794,7 @@ fn publish_devices(ui: &SettingsWindow, result: Result<devices::DeviceDiscovery,
             return;
         }
     };
+    input_selection::publish(ui, &devices);
     let keyboards = device_choices(&devices, false, &e.get_keyboard_device_path());
     e.set_input_devices(ModelRc::new(VecModel::from(keyboards)));
     let mice = device_choices(&devices, true, &e.get_mouse_device_path());
@@ -874,6 +893,7 @@ pub(crate) fn prepare_mapper_start(ui: &SettingsWindow) -> bool {
 }
 
 pub(super) fn bind(ui: &SettingsWindow, document: &Rc<Document>) {
+    input_selection::bind(ui, document);
     let state = Rc::new(RefCell::new(State::default()));
     let e = ui.global::<SettingsEditor>();
     let weak = ui.as_weak();
@@ -1042,7 +1062,7 @@ pub(super) fn bind(ui: &SettingsWindow, document: &Rc<Document>) {
         }
         e.set_keyboard_device_path(value.trim().into());
         e.invoke_save();
-        let saved = doc.read().settings().input_device_path.clone();
+        let saved = form_device(&doc.read().settings().input_device_paths, DeviceRole::Keyboard);
         let applied = saved == path(&value);
         if !applied {
             e.set_keyboard_device_path(saved.unwrap_or_default().into());
@@ -1058,7 +1078,7 @@ pub(super) fn bind(ui: &SettingsWindow, document: &Rc<Document>) {
         }
         e.set_mouse_device_path(value.trim().into());
         e.invoke_save();
-        let saved = doc.read().settings().input_mouse_device_path.clone();
+        let saved = form_device(&doc.read().settings().input_mouse_device_paths, DeviceRole::Mouse);
         let applied = saved == path(&value);
         if !applied {
             e.set_mouse_device_path(saved.unwrap_or_default().into());

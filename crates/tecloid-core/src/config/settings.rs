@@ -123,8 +123,7 @@ impl Default for InterfaceDoc {
 
 /// Devices the mapper grabs. A device id is an absolute path (on Linux a
 /// stable one such as `/dev/input/by-id/…`) or `<scheme>:<value>`
-/// (`windows:keyboard`). Lists leave room for several devices; this version
-/// grabs at most one of each kind.
+/// (`windows:keyboard`). Each list contains the selected nodes for that role.
 #[cfg_attr(test, derive(schemars::JsonSchema))]
 #[derive(Default, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase", deny_unknown_fields, default)]
@@ -136,19 +135,15 @@ struct DevicesDoc {
 }
 
 impl DevicesDoc {
-    /// The single device of `list`, checked.
-    fn single(list: Vec<String>, what: &str) -> Result<Option<String>, String> {
-        if list.len() > 1 {
-            return Err(format!(
-                "settings.devices.{what}: this version supports at most one device"
-            ));
+    fn checked(list: Vec<String>, what: &str) -> Result<Vec<String>, String> {
+        for path in &list {
+            if !super::model::valid_device_id(path) {
+                return Err(format!(
+                    "settings.devices.{what}: {path:?} is not a device id (expected an absolute path or \"<scheme>:<value>\")"
+                ));
+            }
         }
-        match list.into_iter().next() {
-            Some(path) if !super::model::valid_device_id(&path) => Err(format!(
-                "settings.devices.{what}: {path:?} is not a device id (expected an absolute path or \"<scheme>:<value>\")"
-            )),
-            path => Ok(path),
-        }
+        Ok(list)
     }
 }
 
@@ -508,8 +503,8 @@ fn from_doc(doc: ConfigDoc) -> Result<AppSettings, String> {
     let interface = settings.interface;
     let timing = settings.timing;
     let detectors = settings.game_mode.detectors;
-    let keyboard_device = DevicesDoc::single(settings.devices.keyboards, "keyboards")?;
-    let mouse_device = DevicesDoc::single(settings.devices.mice, "mice")?;
+    let keyboard_device = DevicesDoc::checked(settings.devices.keyboards, "keyboards")?;
+    let mouse_device = DevicesDoc::checked(settings.devices.mice, "mice")?;
     let keymaps = settings.keymaps;
     let mut auto_rules = Vec::new();
     for (index, rule) in keymaps.auto.rules.into_iter().enumerate() {
@@ -543,8 +538,8 @@ fn from_doc(doc: ConfigDoc) -> Result<AppSettings, String> {
         default_macro_step_pause_ms: timing.macro_step_pause_ms,
         default_macro_modifier_delay_ms: timing.macro_modifier_delay_ms,
         macro_timeout_ms: timing.macro_timeout_ms,
-        input_device_path: Some(keyboard_device.unwrap_or_default()),
-        input_mouse_device_path: mouse_device,
+        input_device_paths: keyboard_device,
+        input_mouse_device_paths: mouse_device,
         editing_keymap_id: None,
         keymap_mode: keymaps.mode,
         manual_keymap_id: keymap_ref(keymaps.manual_keymap, "settings.keymaps.manualKeymap")?,
@@ -613,10 +608,8 @@ fn to_doc(settings: &AppSettings) -> ConfigDoc {
                 copy_osd: settings.copy_osd,
             },
             devices: DevicesDoc {
-                keyboards: filled(&settings.input_device_path).into_iter().collect(),
-                mice: filled(&settings.input_mouse_device_path)
-                    .into_iter()
-                    .collect(),
+                keyboards: settings.input_device_paths.clone(),
+                mice: settings.input_mouse_device_paths.clone(),
             },
             timing: TimingDoc {
                 hold_ms: settings.default_hold_timeout_ms,
@@ -757,6 +750,21 @@ mod tests {
         assert_eq!(
             parse(&serialize(&AppSettings::default())).unwrap(),
             AppSettings::default()
+        );
+    }
+
+    #[test]
+    fn lists_of_input_nodes_round_trip() {
+        let settings = AppSettings {
+            input_device_paths: vec!["/dev/a".into(), "/dev/b".into()],
+            input_mouse_device_paths: vec!["/dev/c".into(), "/dev/d".into()],
+            ..AppSettings::default()
+        };
+        let loaded = parse(&serialize_checked(&settings).unwrap()).unwrap();
+        assert_eq!(loaded.input_device_paths, settings.input_device_paths);
+        assert_eq!(
+            loaded.input_mouse_device_paths,
+            settings.input_mouse_device_paths
         );
     }
 
@@ -916,7 +924,6 @@ mod tests {
             json!({"keymaps": {"auto": {"rules": [{"id": "a", "keymap": null}]}}}),
             json!({"keymaps": {"active": "user:A"}}),
             json!({"keyboardDevice": "/dev/input/event1"}),
-            json!({"devices": {"keyboards": ["/dev/a", "/dev/b"]}}),
             json!({"devices": {"mice": [""]}}),
             json!({"devices": {"tablets": []}}),
             json!({"keymaps": {"manualKeymap": "Main"}}),
@@ -949,8 +956,8 @@ mod tests {
             locale: LocalePreference::Russian,
             default_hold_timeout_ms: 180,
             tap_decision: TapDecision::HoldOnOtherKeyPress,
-            input_device_path: Some("/dev/input/by-id/kbd".into()),
-            input_mouse_device_path: Some("/dev/input/by-id/mouse".into()),
+            input_device_paths: vec!["/dev/input/by-id/kbd".into()],
+            input_mouse_device_paths: vec!["/dev/input/by-id/mouse".into()],
             keymap_mode: KeymapMode::Auto,
             manual_keymap_id: Some("user:Other".into()),
             keymap_order: vec!["user:Other".into(), "user:Main".into()],

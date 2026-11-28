@@ -107,7 +107,7 @@
     },
     "DevicesDoc": {
       "additionalProperties": false,
-      "description": "Devices the mapper grabs. A device id is an absolute path (on Linux a\nstable one such as `/dev/input/by-id/…`) or `<scheme>:<value>`\n(`windows:keyboard`). Lists leave room for several devices; this version\ngrabs at most one of each kind.",
+      "description": "Devices the mapper grabs. A device id is an absolute path (on Linux a\nstable one such as `/dev/input/by-id/…`) or `<scheme>:<value>`\n(`windows:keyboard`). Each list contains the selected nodes for that role.",
       "properties": {
         "keyboards": {
           "default": [],

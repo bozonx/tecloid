@@ -476,6 +476,54 @@ pub fn start(
     mouse_path: Option<&str>,
     cfg: config::MapperConfig,
 ) -> Result<(), String> {
+    start_inner(device_path, mouse_path, cfg, |cfg, stop| {
+        OsBackend::new().spawn(
+            device_path.to_owned(),
+            mouse_path.map(str::to_owned),
+            cfg,
+            stop,
+        )
+    })
+}
+
+/// Start with each saved node on Linux. Windows uses the session-wide ids.
+pub fn start_selected(
+    keyboards: &[String],
+    mice: &[String],
+    cfg: config::MapperConfig,
+) -> Result<(), String> {
+    let keyboard = keyboards.first().map_or("", String::as_str);
+    let mouse = mice.first().map(String::as_str);
+    #[cfg(target_os = "linux")]
+    {
+        use crate::config::model::DeviceRole;
+        let selection = keyboards
+            .iter()
+            .cloned()
+            .map(|path| (path, DeviceRole::Keyboard))
+            .chain(mice.iter().cloned().map(|path| (path, DeviceRole::Mouse)))
+            .collect();
+        start_inner(keyboard, mouse, cfg, |cfg, stop| {
+            linux::spawn_devices(
+                keyboard.to_owned(),
+                mouse.map(str::to_owned),
+                Some(selection),
+                cfg,
+                stop,
+            )
+            .map(|handle| Box::new(handle) as Box<dyn BackendHandle>)
+        })
+    }
+    #[cfg(not(target_os = "linux"))]
+    start(keyboard, mouse, cfg)
+}
+
+fn start_inner(
+    device_path: &str,
+    mouse_path: Option<&str>,
+    cfg: config::MapperConfig,
+    spawn: impl FnOnce(config::MapperConfig, Arc<AtomicBool>) -> Result<Box<dyn BackendHandle>, String>,
+) -> Result<(), String> {
     #[cfg(target_os = "linux")]
     if device_path.is_empty() && mouse_path.is_none_or(str::is_empty) {
         return Err("select an input device".into());
@@ -491,12 +539,7 @@ pub fn start(
         crate::events::bus().discard_app_actions();
         stop
     };
-    let result = OsBackend::new().spawn(
-        device_path.to_string(),
-        mouse_path.map(|s| s.to_string()),
-        cfg.clone(),
-        stop,
-    );
+    let result = spawn(cfg.clone(), stop);
     let mut state = lock_state();
     if let Some(handle) = state.finish_start(result, device_path, mouse_path)? {
         drop(state);
@@ -802,6 +845,7 @@ mod tests {
                 keyboard_issue: None,
                 mouse_issue: Some(crate::mapper::devices::RoleIssue::NotPointer),
                 access_denied: false,
+                ..Default::default()
             }],
             Vec::new(),
         ));

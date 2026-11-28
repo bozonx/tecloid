@@ -3253,8 +3253,8 @@ msgstr "Відкривається діями app:showQuickMenuN, де N — п�
 msgid "In the popup, click a cell or press its key: the cells follow the keyboard rows Q–T, A–G and Z–B. PgUp/PgDn switch pages; digits open a page by its number."
 msgstr "У спливному вікні клацніть клітинку або натисніть її клавішу: клітинки відповідають рядам клавіатури Q–T, A–G і Z–B. PgUp/PgDn перемикають сторінки; цифри відкривають сторінку за номером."
 
-msgid "Waiting for keyboard"
-msgstr "Очікування клавіатури"
+msgid "Waiting for input device"
+msgstr "Очікування пристрою введення"
 
 
 msgid "The text was not typed: the destination window changed or could not be identified."
@@ -3731,3 +3731,6 @@ msgstr "Це інтерфейс клавіатури без вказівника
 
 msgid "On selected devices"
 msgstr "На вибраних пристроях"
+
+msgid "Touchpad"
+msgstr "Тачпад"

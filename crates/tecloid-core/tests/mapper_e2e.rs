@@ -724,3 +724,121 @@ fn captured_mouse_orders_modifier_click_and_relays_movement_without_original_sid
         ]
     );
 }
+
+#[test]
+#[ignore = "requires /dev/uinput and /dev/input access"]
+fn selected_keyboards_keep_shared_modifiers_when_one_disconnects() {
+    let _serial = serial();
+    let mut first = Keyboard::named("Tecloid e2e first selected keyboard");
+    let mut second = Keyboard::named("Tecloid e2e second selected keyboard");
+    let paths = [first.path.clone(), second.path.clone()];
+    let existing: Vec<_> = mapper_devices().map(|(path, _)| path).collect();
+    runtime::start_selected(&paths, &[], Default::default()).unwrap();
+    let mut mapper = Mapper { output: None };
+    mapper.attach(&existing);
+
+    first.send(KeyCode::KEY_LEFTCTRL, true);
+    second.send(KeyCode::KEY_LEFTCTRL, true);
+    assert_eq!(mapper.keys(), [down(KeyCode::KEY_LEFTCTRL)]);
+    drop(first);
+    assert!(mapper.keys().is_empty());
+    assert!(!runtime::status().waiting_for_device);
+    second.tap(KeyCode::KEY_A);
+    second.send(KeyCode::KEY_LEFTCTRL, false);
+    assert_eq!(
+        mapper.keys(),
+        [
+            down(KeyCode::KEY_A),
+            up(KeyCode::KEY_A),
+            up(KeyCode::KEY_LEFTCTRL)
+        ]
+    );
+}
+
+#[test]
+#[ignore = "requires /dev/uinput and /dev/input access"]
+fn selected_mice_keep_motion_and_clicks_on_their_own_clones() {
+    let _serial = serial();
+
+    let mouse = |name: &str| {
+        let keys: AttributeSet<KeyCode> = [KeyCode::BTN_LEFT, KeyCode::BTN_RIGHT]
+            .into_iter()
+            .collect();
+        let axes: AttributeSet<evdev::RelativeAxisCode> = [
+            evdev::RelativeAxisCode::REL_X,
+            evdev::RelativeAxisCode::REL_Y,
+        ]
+        .into_iter()
+        .collect();
+        let mut device = VirtualDevice::builder()
+            .unwrap()
+            .name(name)
+            .with_keys(&keys)
+            .unwrap()
+            .with_relative_axes(&axes)
+            .unwrap()
+            .build()
+            .unwrap();
+        let path = wait_until("readable input node", Duration::from_secs(2), || {
+            device
+                .enumerate_dev_nodes_blocking()
+                .ok()?
+                .filter_map(Result::ok)
+                .find(|path| Device::open(path).is_ok())
+        });
+        (device, path.to_string_lossy().into_owned())
+    };
+    let names = ["Tecloid e2e first pointer", "Tecloid e2e second pointer"];
+    let (mut first, first_path) = mouse(names[0]);
+    let (mut second, second_path) = mouse(names[1]);
+    let existing: Vec<_> = evdev::enumerate().map(|(path, _)| path).collect();
+    runtime::start_selected(&[], &[first_path, second_path], Default::default()).unwrap();
+    let _mapper = Mapper { output: None };
+    let mut outputs = names.map(|name| {
+        let mut output = wait_until("pointer clone", Duration::from_secs(2), || {
+            evdev::enumerate()
+                .find(|(path, device)| !existing.contains(path) && device.name() == Some(name))
+                .map(|(_, device)| device)
+        });
+        output.grab().unwrap();
+        output.set_nonblocking(true).unwrap();
+        output
+    });
+
+    for (index, (physical, motion)) in [(&mut first, 3), (&mut second, 7)].into_iter().enumerate() {
+        physical
+            .emit(&[InputEvent::new(
+                EventType::RELATIVE.0,
+                evdev::RelativeAxisCode::REL_X.0,
+                motion,
+            )])
+            .unwrap();
+        physical
+            .emit(&[*KeyEvent::new(KeyCode::BTN_LEFT, 1)])
+            .unwrap();
+        physical
+            .emit(&[*KeyEvent::new(KeyCode::BTN_LEFT, 0)])
+            .unwrap();
+        let mut events = Vec::new();
+        wait_until("routed motion and click", Duration::from_secs(2), || {
+            events.extend(
+                outputs[index]
+                    .fetch_events()
+                    .ok()?
+                    .filter(|event| {
+                        event.event_type() == EventType::RELATIVE || is_key_change(event)
+                    })
+                    .map(|event| (event.event_type(), event.value())),
+            );
+            (events.len() >= 3).then_some(())
+        });
+        assert_eq!(
+            events,
+            [
+                (EventType::RELATIVE, motion),
+                (EventType::KEY, 1),
+                (EventType::KEY, 0)
+            ]
+        );
+    }
+}

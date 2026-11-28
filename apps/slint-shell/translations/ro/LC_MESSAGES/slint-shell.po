@@ -3260,8 +3260,8 @@ msgstr ""
 msgid "In the popup, click a cell or press its key: the cells follow the keyboard rows Q–T, A–G and Z–B. PgUp/PgDn switch pages; digits open a page by its number."
 msgstr "În fereastra pop-up, faceți clic pe o celulă sau apăsați tasta acesteia: celulele urmează rândurile de la tastatură Q–T, A–G și Z–B. PgUp/PgDn comută paginile; cifrele deschid o pagină după numărul acesteia."
 
-msgid "Waiting for keyboard"
-msgstr "Se așteaptă tastatura"
+msgid "Waiting for input device"
+msgstr "Se așteaptă un dispozitiv de intrare"
 
 
 msgid "The text was not typed: the destination window changed or could not be identified."
@@ -3738,3 +3738,6 @@ msgstr "Aceasta este o interfață de tastatură fără cursor. Selectați-o ca 
 
 msgid "On selected devices"
 msgstr "Pe dispozitivele selectate"
+
+msgid "Touchpad"
+msgstr "Touchpad"

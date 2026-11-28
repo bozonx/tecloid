@@ -3220,8 +3220,8 @@ msgstr "Az app:showQuickMenuN műveletek nyitják meg, ahol N az oldal helye: az
 msgid "In the popup, click a cell or press its key: the cells follow the keyboard rows Q–T, A–G and Z–B. PgUp/PgDn switch pages; digits open a page by its number."
 msgstr "A felugró ablakban kattintson egy cellára, vagy nyomja meg a gombját: a cellák a Q–T, A–G és Z–B billentyűzetsorokat követik. PgUp/PgDn váltogatja az oldalakat; számjegyek nyitnak egy oldalt a szám alapján."
 
-msgid "Waiting for keyboard"
-msgstr "Várakozás a billentyűzetre"
+msgid "Waiting for input device"
+msgstr "Várakozás beviteli eszközre"
 
 
 msgid "The text was not typed: the destination window changed or could not be identified."
@@ -3698,3 +3698,6 @@ msgstr "Ez mutató nélküli billentyűzet-interfész. Válassza billentyűzetk�
 
 msgid "On selected devices"
 msgstr "A kiválasztott eszközökön"
+
+msgid "Touchpad"
+msgstr "Érintőpad"

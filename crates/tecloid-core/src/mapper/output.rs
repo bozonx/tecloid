@@ -348,6 +348,8 @@ fn releases_held_press(held: &[EngineOutput], release: &EngineOutput) -> bool {
 /// together, in order.
 pub(super) trait EventSink {
     fn emit(&mut self, events: &[(KeyCode, bool)]) -> Result<(), String>;
+    #[cfg(target_os = "linux")]
+    fn physical_input(&mut self, _key: KeyCode, _source: Option<usize>) {}
     fn emit_action(&mut self, key: KeyCode, down: bool) -> Result<(), String> {
         self.emit(&[(key, down)])
     }
@@ -386,6 +388,8 @@ pub(super) enum DriverInput {
         key: KeyCode,
         down: bool,
         at: Instant,
+        #[cfg(target_os = "linux")]
+        source: Option<usize>,
     },
     /// Auto-repeat of a held key, for an OS that does not repeat injected
     /// keys itself.
@@ -402,6 +406,9 @@ pub(super) enum DriverInput {
 }
 
 pub(super) trait LoopDriver {
+    #[cfg(target_os = "linux")]
+    fn waiting_for_inputs(&self) -> bool { false }
+
     /// Temporarily return physical devices to the desktop for a system dialog.
     #[cfg(target_os = "linux")]
     fn suspend_capture(&mut self, _suspended: bool) -> Result<bool, String> {
@@ -429,7 +436,7 @@ pub(super) trait LoopDriver {
         Ok(self
             .fetch_timed_key_events()?
             .into_iter()
-            .map(|(key, down, at)| DriverInput::Key { key, down, at })
+            .map(|(key, down, at)| DriverInput::Key { key, down, at, #[cfg(target_os = "linux")] source: None })
             .collect())
     }
 }
@@ -508,8 +515,10 @@ pub(super) fn process_iteration_with<D: LoopDriver, S: EventSink, E: SideEffects
             let start = out_buf.len();
             let mut click = false;
             match input {
-                DriverInput::Key { key, down, at } => {
-                    click = down && (272..=281).contains(&key.code());
+                DriverInput::Key { key, down, at, #[cfg(target_os = "linux")] source } => {
+                    #[cfg(target_os = "linux")]
+                    sink.physical_input(key, source);
+                    click = (down || cfg!(target_os = "linux")) && (272..=281).contains(&key.code());
                     if trace_enabled() {
                         log::debug!(
                             target: TRACE,
@@ -569,6 +578,8 @@ pub(super) fn process_iteration_with<D: LoopDriver, S: EventSink, E: SideEffects
                 hold.gate(out_buf, arrived, effects.text_pending());
                 hold.flush_pointer_modifiers(out_buf);
                 flush_out_with(sink, effects, out_buf)?;
+                #[cfg(target_os = "linux")]
+                sink.physical_input(KeyCode::KEY_RESERVED, None);
             }
         }
     }
@@ -1212,7 +1223,7 @@ mod tests {
             let mut effects = FakeEffects { text_pending: true, ..Default::default() };
             let mut sink = PointerSink::default();
             let mut engine = Engine::new(&empty_cfg());
-            let key = |key, down| DriverInput::Key { key, down, at: Instant::now() };
+            let key = |key, down| DriverInput::Key { key, down, at: Instant::now(), source: None };
             process_iteration_with(
                 &mut InputDriver(vec![key(KeyCode::KEY_LEFTCTRL, true)]),
                 &mut engine, &mut hold, &mut sink, &mut effects, &mut buf,
@@ -1245,7 +1256,7 @@ mod tests {
     #[test]
     fn repeat_is_handled_in_its_place_among_transitions() {
         let at = Instant::now();
-        let key = |key, down| DriverInput::Key { key, down, at };
+        let key = |key, down| DriverInput::Key { key, down, at, #[cfg(target_os = "linux")] source: None };
         // A repeat of A that arrived before its release repeats A; a repeat
         // handled after the whole batch would come after the release.
         let mut driver = InputDriver(vec![

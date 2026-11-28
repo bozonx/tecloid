@@ -7,7 +7,7 @@ import { PageContent, ScrollView } from "scroll.slint";
 import { AppState } from "app-state.slint";
 import { Alert, Badge, Divider, FieldLabel, IconButton, InfoTip, ButtonGroup } from "controls.slint";
 import { KeymapLibrary } from "library.slint";
-import { DeviceChoice, DeviceChoices, DeviceDialog, DevicePicker } from "device-picker.slint";
+import { DeviceChoice, DeviceDialog, InputNodeLabels } from "device-picker.slint";
 import { Theme } from "theme.slint";
 import { Locale, Message } from "i18n.slint";
 import { Button, CheckBox } from "std-widgets.slint";
@@ -592,41 +592,42 @@ export component SettingsPage inherits PageLayout {
                             text: Locale.text(SettingsEditor.device-discovery-error);
                             color: Theme.warning; wrap: word-wrap;
                         }
-                        DeviceField {
-                            icon: @image-url("icons/keyboard.svg");
-                            label: @tr("Keyboard");
-                            if !AppState.is-windows: DevicePicker { label: @tr("Keyboard device"); placeholder: @tr("Not selected"); enabled: AppState.mapper-supported && !AppState.mapper-busy; choices: SettingsEditor.input-devices; path: SettingsEditor.keyboard-device-path; open => { DeviceDialog.mouse = false; DeviceDialog.open = true; } }
-                            if !AppState.is-windows && SettingsEditor.keyboard-device-path != "": ElidedText { text: SettingsEditor.keyboard-device-path; color: Theme.muted; font-size: Theme.font-body; }
-                            if DeviceChoices.issue(SettingsEditor.input-devices, SettingsEditor.keyboard-device-path).id != "": Text {
-                                accessible-live-region: polite;
-                                text: Locale.text(DeviceChoices.issue(SettingsEditor.input-devices, SettingsEditor.keyboard-device-path));
-                                color: Theme.warning; wrap: word-wrap;
+                        if AppState.is-linux: VerticalLayout { spacing: Theme.space-s;
+                            for node in DeviceDialog.summary: HorizontalLayout { spacing: Theme.space-m;
+                                ElidedText { text: node.label; color: Theme.text; }
+                                InputNodeLabels { node: node; vertical-alignment: center; }
+                                if node.missing || node.denied || !node.supported: Text {
+                                    text: node.missing ? @tr("Not connected") : node.denied ? @tr("No access") : @tr("Not suitable");
+                                    color: Theme.warning; vertical-alignment: center;
+                                }
                             }
-                            // Windows hooks see the whole session, not single devices.
-                            if AppState.is-windows: CheckBox { text: @tr("Intercept all keyboards"); enabled: AppState.mapper-supported && !AppState.mapper-busy; checked: SettingsEditor.keyboard-device-path == "windows:keyboard"; toggled => { SettingsEditor.select-device(self.checked ? "windows:keyboard" : ""); } }
-                            if AppState.is-windows: Text { text: @tr("Windows does not tell input devices apart, so all of them are intercepted."); color: Theme.muted; font-size: Theme.font-body; wrap: word-wrap; }
-                        }
-                        if AppState.mapper-supported: DeviceField {
-                            icon: @image-url("icons/mouse.svg");
-                            label: @tr("Mouse");
-                            note: @tr("Optional");
-                            if !AppState.is-windows: DevicePicker { label: @tr("Mouse (optional)"); placeholder: @tr("Not selected"); enabled: AppState.mapper-supported && !AppState.mapper-busy; choices: SettingsEditor.mouse-devices; path: SettingsEditor.mouse-device-path; open => { DeviceDialog.mouse = true; DeviceDialog.open = true; } }
-                            if !AppState.is-windows && SettingsEditor.mouse-device-path != "": ElidedText { text: SettingsEditor.mouse-device-path; color: Theme.muted; font-size: Theme.font-body; }
-                            // The device's own reason is more precise than "not a mouse".
-                            if DeviceChoices.issue(SettingsEditor.mouse-devices, SettingsEditor.mouse-device-path).id != "": Text {
-                                accessible-live-region: polite;
-                                text: Locale.text(DeviceChoices.issue(SettingsEditor.mouse-devices, SettingsEditor.mouse-device-path));
-                                color: Theme.warning; wrap: word-wrap;
+                            if DeviceDialog.summary.length == 0: Text { text: @tr("Not selected"); color: Theme.muted; }
+                            HorizontalLayout { alignment: start;
+                                Button {
+                                    text: @tr("Change");
+                                    enabled: AppState.mapper-supported && !AppState.mapper-busy;
+                                    clicked => { DeviceDialog.begin(); }
+                                }
                             }
-                            if SettingsEditor.mouse-status.id != "" && !(SettingsEditor.mouse-status.id == "mouse-unsupported" && DeviceChoices.issue(SettingsEditor.mouse-devices, SettingsEditor.mouse-device-path).id != ""): Text {
+                            if SettingsEditor.mouse-status.id != "": Text {
                                 accessible-live-region: polite;
                                 text: Locale.text(SettingsEditor.mouse-status);
                                 color: SettingsEditor.mouse-status.id == "mouse-ready" || SettingsEditor.mouse-status.id == "mouse-connected" ? Theme.muted : Theme.warning;
                                 wrap: word-wrap;
                             }
-                            // Without the mouse, holds cannot be decided by clicks: say so where it is chosen.
                             if SettingsEditor.mouse-device-path == "": Text { text: @tr("Without a mouse, a click right after pressing a dual-role or layer key arrives without its modifier, and the key may still type afterwards."); color: Theme.muted; font-size: Theme.font-body; wrap: word-wrap; }
-                            if AppState.is-windows: CheckBox { text: @tr("Intercept buttons of all mice"); enabled: AppState.mapper-supported && !AppState.mapper-busy; checked: SettingsEditor.mouse-device-path == "windows:mouse"; toggled => { SettingsEditor.select-mouse(self.checked ? "windows:mouse" : ""); } }
+                        }
+                        if AppState.is-windows: DeviceField {
+                            icon: @image-url("icons/keyboard.svg");
+                            label: @tr("Keyboard");
+                            CheckBox { text: @tr("Intercept all keyboards"); enabled: AppState.mapper-supported && !AppState.mapper-busy; checked: SettingsEditor.keyboard-device-path == "windows:keyboard"; toggled => { SettingsEditor.select-device(self.checked ? "windows:keyboard" : ""); } }
+                            Text { text: @tr("Windows does not tell input devices apart, so all of them are intercepted."); color: Theme.muted; font-size: Theme.font-body; wrap: word-wrap; }
+                        }
+                        if AppState.is-windows: DeviceField {
+                            icon: @image-url("icons/mouse.svg");
+                            label: @tr("Mouse");
+                            note: @tr("Optional");
+                            CheckBox { text: @tr("Intercept buttons of all mice"); enabled: AppState.mapper-supported && !AppState.mapper-busy; checked: SettingsEditor.mouse-device-path == "windows:mouse"; toggled => { SettingsEditor.select-mouse(self.checked ? "windows:mouse" : ""); } }
                         }
                     }
                 }

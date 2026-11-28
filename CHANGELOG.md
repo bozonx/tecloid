@@ -6,6 +6,8 @@ New entries go under `[Unreleased]`; `cargo release` turns it into a dated versi
 
 ## [Unreleased]
 
+- On Linux, select multiple input devices in one dialog. Related interfaces appear together, and receivers with ambiguous child devices offer individual selection. Each selected node can reconnect independently.
+
 - On Linux, trigger and layer key pickers can filter the catalog to keys reported by the selected input devices. Capture uses the original key or side button before remapping while the mapper is running.
 
 - Extra mouse buttons are available as triggers, layer keys and actions in regular mode. The action picker can capture keys and side buttons in regular mode.

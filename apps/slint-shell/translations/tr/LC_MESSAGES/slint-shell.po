@@ -3218,8 +3218,8 @@ msgstr "app:showQuickMenuN eylemleriyle açılır; N sayfanın konumudur: sayfal
 msgid "In the popup, click a cell or press its key: the cells follow the keyboard rows Q–T, A–G and Z–B. PgUp/PgDn switch pages; digits open a page by its number."
 msgstr "Açılır pencerede bir hücreye tıklayın veya tuşuna basın: hücreler Q–T, A–G ve Z–B klavye sıralarını izler. PgUp/PgDn sayfa değiştirir; rakamlar sayfayı numarasıyla açar."
 
-msgid "Waiting for keyboard"
-msgstr "Klavye bekleniyor"
+msgid "Waiting for input device"
+msgstr "Giriş cihazı bekleniyor"
 
 
 msgid "The text was not typed: the destination window changed or could not be identified."
@@ -3696,3 +3696,6 @@ msgstr "Bu, işaretçisi olmayan bir klavye arabirimi. Klavye olarak seçin ve b
 
 msgid "On selected devices"
 msgstr "Seçili cihazlarda"
+
+msgid "Touchpad"
+msgstr "Dokunmatik yüzey"

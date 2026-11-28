@@ -28,7 +28,7 @@ impl PopupTextTarget {
 }
 
 pub(crate) use devices::readable;
-pub use devices::{discover_input_devices, list_input_devices, selected_key_names};
+pub use devices::{discover_input_devices, input_node_at, list_input_devices, selected_key_names};
 pub use io::{EditorCapture, begin_editor_capture};
 
 use super::config::MapperConfig;
@@ -115,7 +115,34 @@ static GRABBED_MOUSE: Mutex<Option<u64>> = Mutex::new(None);
 /// physical key state is not what the desktop sees.
 pub(crate) fn is_grabbed_input(rdev: u64) -> bool {
     is_grabbed_keyboard(rdev)
+        || GRABBED_EXTRA
+            .lock()
+            .unwrap_or_else(|e| e.into_inner())
+            .contains(&rdev)
         || *GRABBED_MOUSE.lock().unwrap_or_else(|e| e.into_inner()) == Some(rdev)
+}
+
+static GRABBED_EXTRA: Mutex<Vec<u64>> = Mutex::new(Vec::new());
+
+struct GrabbedExtra(u64);
+
+impl GrabbedExtra {
+    fn register(rdev: u64) -> Self {
+        GRABBED_EXTRA
+            .lock()
+            .unwrap_or_else(|e| e.into_inner())
+            .push(rdev);
+        Self(rdev)
+    }
+}
+
+impl Drop for GrabbedExtra {
+    fn drop(&mut self) {
+        GRABBED_EXTRA
+            .lock()
+            .unwrap_or_else(|e| e.into_inner())
+            .retain(|rdev| *rdev != self.0);
+    }
 }
 
 /// Registers the grabbed mouse until dropped with its device slot.
@@ -319,6 +346,18 @@ pub fn spawn(
     cfg: MapperConfig,
     stop: Arc<AtomicBool>,
 ) -> Result<Handle, String> {
+    spawn_devices(device_path, mouse_path, None, cfg, stop)
+}
+
+pub(super) type Selection = Vec<(String, crate::config::model::DeviceRole)>;
+
+pub(super) fn spawn_devices(
+    device_path: String,
+    mouse_path: Option<String>,
+    selection: Option<Selection>,
+    cfg: MapperConfig,
+    stop: Arc<AtomicBool>,
+) -> Result<Handle, String> {
     crate::text_input::portal::set_text_backend(
         cfg.settings.linux_wayland_text_mode,
         cfg.settings.linux_paste_shortcut,
@@ -378,6 +417,7 @@ pub fn spawn(
                 run(
                     device_path,
                     mouse_path,
+                    selection,
                     cfg,
                     stop_thread.clone(),
                     ready_tx,
@@ -530,6 +570,7 @@ fn lock_mapper_file(path: &std::path::Path) -> Result<std::fs::File, String> {
 fn run(
     device_path: String,
     mouse_path: Option<String>,
+    selection: Option<Selection>,
     cfg: MapperConfig,
     stop: Arc<AtomicBool>,
     ready_tx: mpsc::Sender<Result<(), String>>,
@@ -547,11 +588,16 @@ fn run(
     let _dbus_calls = DbusCallsOwner;
     let mut cfg = cfg;
     let mouse_identity = io::MouseIdentity::default();
-    if device_path.is_empty() {
+    if selection.is_some() || device_path.is_empty() {
         return run_device(
             None,
             &device_path,
-            mouse_path.as_deref(),
+            if selection.is_some() {
+                None
+            } else {
+                mouse_path.as_deref()
+            },
+            selection,
             mouse,
             mouse_identity,
             &mut cfg,
@@ -573,6 +619,7 @@ fn run(
                 Some(device),
                 &device_path,
                 mouse_path.as_deref(),
+                None,
                 mouse.clone(),
                 mouse_identity.clone(),
                 &mut cfg,
@@ -719,6 +766,7 @@ fn run_device(
     mut device: Option<Device>,
     device_path: &str,
     mouse_path: Option<&str>,
+    selection: Option<Selection>,
     mouse_status: super::mouse::Monitor,
     mouse_identity: io::MouseIdentity,
     cfg: &mut MapperConfig,
@@ -753,9 +801,25 @@ fn run_device(
     };
 
     let all_keys = virtual_keyboard_keys(device.as_ref().and_then(Device::supported_keys));
-    let keyboard_bus = device.as_ref().map_or(BusType::BUS_USB, |device| {
-        virtual_keyboard_bus(device.input_id().bus_type())
-    });
+    let keyboard_bus = device.as_ref().map_or_else(
+        || {
+            selection
+                .as_ref()
+                .and_then(|paths| {
+                    paths.iter().find_map(|(path, role)| {
+                        if *role != crate::config::model::DeviceRole::Keyboard {
+                            return None;
+                        }
+                        let node = capabilities::sysfs_device(std::path::Path::new(path))?;
+                        let value = std::fs::read_to_string(node.join("id/bustype")).ok()?;
+                        (u16::from_str_radix(value.trim(), 16).ok()? == BusType::BUS_I8042.0)
+                            .then_some(BusType::BUS_I8042)
+                    })
+                })
+                .unwrap_or(BusType::BUS_USB)
+        },
+        |device| virtual_keyboard_bus(device.input_id().bus_type()),
+    );
 
     let virt = VirtualDevice::builder()
         .map_err(|e| format!("uinput builder (need /dev/uinput access?): {e}"))?
@@ -790,13 +854,16 @@ fn run_device(
     );
     // The keyboard role refuses every node the mouse role accepts, so the
     // keyboard's own node selected as the mouse is refused as no mouse.
-    let driver = MultiDeviceLoopDriver::new(
+    let mut driver = MultiDeviceLoopDriver::new(
         device,
         mouse_path,
         mouse_identity,
         mouse_status,
         Some(wake_rx),
     )?;
+    if let Some(selection) = selection {
+        driver.set_selection(selection);
+    }
     let mut text_session = crate::text_input::job::Session::start();
     control_rx
         .lock()
@@ -806,14 +873,24 @@ fn run_device(
         keyboard: virt,
         keyboard_axes,
         mouse: driver.mouse_output.clone(),
+        extra_outputs: driver.extra_outputs.clone(),
+        native_button_sources: Default::default(),
         action_pointer: io::virtual_pointer(None, true)
             .map_err(|e| format!("create virtual pointer for mouse actions: {e}"))?,
         action_buttons_down: Default::default(),
     };
-    set_waiting(waiting, false);
+    set_waiting(waiting, driver.waiting_for_inputs());
     ready.store(true, Ordering::SeqCst);
     let _ = ready_tx.send(Ok(()));
-    run_loop(driver, output, cfg, stop, control_rx, &mut text_session)
+    run_loop(
+        driver,
+        output,
+        cfg,
+        stop,
+        control_rx,
+        waiting,
+        &mut text_session,
+    )
 }
 
 /// Wait (bounded) until no key of `device` is down. A key held while the
@@ -910,6 +987,7 @@ fn run_loop<D: LoopDriver>(
     cfg: &mut MapperConfig,
     stop: Arc<AtomicBool>,
     control_rx: &Arc<Mutex<ControlQueue>>,
+    waiting: &AtomicBool,
     text_session: &mut crate::text_input::job::Session,
 ) -> Result<(), String> {
     let mut engine = Engine::new(cfg);
@@ -994,6 +1072,7 @@ fn run_loop<D: LoopDriver>(
             );
             flush_out(&mut virt, &mut out_buf)?;
             process_iteration(&mut driver, &mut engine, &mut hold, &mut virt, &mut out_buf)?;
+            set_waiting(waiting, driver.waiting_for_inputs());
         }
         Ok(())
     })();

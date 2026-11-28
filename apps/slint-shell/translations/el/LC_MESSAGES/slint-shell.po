@@ -3242,8 +3242,8 @@ msgstr "Ανοίγει με τις ενέργειες app:showQuickMenuN, όπο
 msgid "In the popup, click a cell or press its key: the cells follow the keyboard rows Q–T, A–G and Z–B. PgUp/PgDn switch pages; digits open a page by its number."
 msgstr "Στο αναδυόμενο παράθυρο, κάντε κλικ σε ένα κελί ή πατήστε το πλήκτρο του: τα κελιά ακολουθούν τις σειρές του πληκτρολογίου Q–T, A–G και Z–B. Τα PgUp/PgDn αλλάζουν σελίδα· τα ψηφία ανοίγουν μια σελίδα με τον αριθμό της."
 
-msgid "Waiting for keyboard"
-msgstr "Αναμονή για πληκτρολόγιο"
+msgid "Waiting for input device"
+msgstr "Αναμονή για συσκευή εισόδου"
 
 
 msgid "The text was not typed: the destination window changed or could not be identified."
@@ -3720,3 +3720,6 @@ msgstr "Αυτή είναι διεπαφή πληκτρολογίου χωρίς
 
 msgid "On selected devices"
 msgstr "Στις επιλεγμένες συσκευές"
+
+msgid "Touchpad"
+msgstr "Επιφάνεια αφής"

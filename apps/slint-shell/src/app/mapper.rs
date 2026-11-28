@@ -533,8 +533,14 @@ impl App {
             let config = document.read();
             config.has_mapper_input().then(|| {
                 (
-                    config.input_device().unwrap_or_default().to_owned(),
-                    config.mouse_device().map(str::to_owned),
+                    config
+                        .input_devices()
+                        .map(str::to_owned)
+                        .collect::<Vec<_>>(),
+                    config
+                        .mouse_devices()
+                        .map(str::to_owned)
+                        .collect::<Vec<_>>(),
                 )
             })
         };
@@ -554,9 +560,9 @@ impl App {
         self.mapper.crash.set(None);
         self.set_mapper_operation(MapperOperation::Starting);
         std::thread::spawn(move || {
-            let result = tecloid_core::mapper::runtime::start(
+            let result = tecloid_core::mapper::runtime::start_selected(
                 &device,
-                mouse.as_deref(),
+                &mouse,
                 runtime.mapper.clone(),
             );
             post(move |app| {

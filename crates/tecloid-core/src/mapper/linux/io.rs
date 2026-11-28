@@ -46,10 +46,14 @@ fn event_clock_now() -> Result<SystemTime, String> {
 
 pub(super) type MouseOutput = Arc<Mutex<Option<VirtualDevice>>>;
 
+type ExtraOutputs = Arc<Mutex<HashMap<usize, VirtualDevice>>>;
+
 pub(super) struct OutputDevices {
     pub(super) keyboard: VirtualDevice,
     pub(super) keyboard_axes: Option<VirtualDevice>,
     pub(super) mouse: MouseOutput,
+    pub(super) extra_outputs: ExtraOutputs,
+    pub(super) native_button_sources: HashMap<KeyCode, usize>,
     pub(super) action_pointer: VirtualDevice,
     /// The outlet used on press also receives a raw cleanup release.
     pub(super) action_buttons_down: HashSet<KeyCode>,
@@ -57,6 +61,7 @@ pub(super) struct OutputDevices {
 
 pub(super) struct VirtualEventSink<'a> {
     virt: &'a mut OutputDevices,
+    input: Option<(KeyCode, usize)>,
 }
 
 impl EventSink for VirtualEventSink<'_> {
@@ -76,6 +81,31 @@ impl EventSink for VirtualEventSink<'_> {
                         self.virt.action_buttons_down.remove(key)
                     };
                     let event = *KeyEvent::new(*key, i32::from(*down));
+                    let source = if action {
+                        None
+                    } else if *down {
+                        if let Some((_, source)) = self.input.filter(|(input, _)| input == key) {
+                            self.virt.native_button_sources.insert(*key, source);
+                        }
+                        self.virt.native_button_sources.get(key).copied()
+                    } else {
+                        self.virt.native_button_sources.remove(key)
+                    };
+                    if let Some(source) = source.filter(|source| *source >= 2) {
+                        let mut outputs = self
+                            .virt
+                            .extra_outputs
+                            .lock()
+                            .unwrap_or_else(|e| e.into_inner());
+                        if let Some(outlet) = outputs.get_mut(&source) {
+                            outlet
+                                .emit(&[event])
+                                .map_err(|e| format!("device button emit: {e}"))?;
+                        }
+                        // The virtual device is destroyed on disconnect, which
+                        // releases its buttons in the compositor.
+                        continue;
+                    }
                     let outlet = if action { None } else { mouse.as_mut() };
                     outlet
                         .unwrap_or(&mut self.virt.action_pointer)
@@ -106,7 +136,23 @@ impl EventSink for VirtualEventSink<'_> {
         self.emit(&[(key, down)])
     }
 
+    fn physical_input(&mut self, key: KeyCode, source: Option<usize>) {
+        self.input = source.map(|source| (key, source));
+    }
+
     fn pointer(&mut self, source: usize, event: &[InputEvent]) -> Result<(), String> {
+        if source >= 2 {
+            let mut outputs = self
+                .virt
+                .extra_outputs
+                .lock()
+                .unwrap_or_else(|e| e.into_inner());
+            return outputs.get_mut(&source).map_or(Ok(()), |outlet| {
+                outlet
+                    .emit(event)
+                    .map_err(|e| format!("device frame emit: {e}"))
+            });
+        }
         if source == 0 {
             return self.virt.keyboard_axes.as_mut().map_or(Ok(()), |axes| {
                 axes.emit(event)
@@ -391,10 +437,22 @@ impl CapturedKeys {
 
 pub(super) type MouseIdentity = Arc<Mutex<Option<super::DeviceIdentity>>>;
 
+struct SelectedNode {
+    path: String,
+    role: crate::config::model::DeviceRole,
+    identity: Option<super::DeviceIdentity>,
+    grab: Option<super::GrabbedExtra>,
+    status: super::super::mouse::MouseStatus,
+}
+
 pub(super) struct MultiDeviceLoopDriver {
     /// The keyboard, and the mouse while it is grabbed.
     devices: Vec<Option<Device>>,
     pub(super) mouse_output: MouseOutput,
+    pub(super) extra_outputs: ExtraOutputs,
+    selected: Vec<SelectedNode>,
+    suspended: bool,
+    next_device_retry: Instant,
     mouse_path: Option<String>,
     mouse_identity: MouseIdentity,
     /// Sysfs device of the node at the mouse path that was refused (not a
@@ -446,6 +504,10 @@ impl MultiDeviceLoopDriver {
         let mut driver = Self {
             devices: vec![keyboard, None],
             mouse_output: Arc::new(Mutex::new(None)),
+            extra_outputs: Default::default(),
+            selected: Vec::new(),
+            suspended: false,
+            next_device_retry: Instant::now(),
             mouse_path: mouse_path.map(str::to_owned),
             mouse_identity,
             mouse_refused: None,
@@ -462,6 +524,75 @@ impl MultiDeviceLoopDriver {
         };
         driver.reconnect_mouse();
         Ok(driver)
+    }
+
+    pub(super) fn set_selection(&mut self, selection: super::Selection) {
+        self.selected = selection
+            .into_iter()
+            .map(|(path, role)| SelectedNode {
+                path,
+                role,
+                identity: None,
+                grab: None,
+                status: Default::default(),
+            })
+            .collect();
+        self.devices.resize_with(self.selected.len() + 2, || None);
+        self.reconnect_selected();
+    }
+
+    fn reconnect_selected(&mut self) {
+        if self.suspended || self.selected.is_empty() || Instant::now() < self.next_device_retry {
+            return;
+        }
+        self.next_device_retry = Instant::now() + MOUSE_RETRY;
+        let mut already_grabbed: HashSet<_> = self
+            .devices
+            .iter()
+            .flatten()
+            .filter_map(device_rdev)
+            .collect();
+        for (source, node) in (2..).zip(&mut self.selected) {
+            if self.devices[source].is_some() {
+                continue;
+            }
+            match node.open(&already_grabbed) {
+                Ok((device, output, rdev)) => {
+                    already_grabbed.insert(rdev);
+                    node.grab = Some(super::GrabbedExtra::register(rdev));
+                    node.status = super::super::mouse::MouseStatus::Connected;
+                    self.devices[source] = Some(device);
+                    if let Some(output) = output {
+                        self.extra_outputs
+                            .lock()
+                            .unwrap_or_else(|e| e.into_inner())
+                            .insert(source, output);
+                    }
+                }
+                Err(status) => node.status = status,
+            }
+        }
+        self.update_selected_mouse_status();
+    }
+
+    fn update_selected_mouse_status(&self) {
+        use super::super::mouse::MouseStatus;
+        use crate::config::model::DeviceRole;
+        if self.selected.is_empty() {
+            return;
+        }
+        let mut statuses = self
+            .selected
+            .iter()
+            .filter(|node| node.role == DeviceRole::Mouse)
+            .map(|node| node.status);
+        let initial = statuses.next().unwrap_or_default();
+        self.mouse_status
+            .set(if statuses.any(|status| status == MouseStatus::Connected) {
+                MouseStatus::Connected
+            } else {
+                initial
+            });
     }
 
     fn prepare_device(device: &Device) -> Result<(), String> {
@@ -585,7 +716,77 @@ impl MultiDeviceLoopDriver {
     }
 }
 
+impl SelectedNode {
+    fn open(
+        &mut self,
+        already_grabbed: &HashSet<u64>,
+    ) -> Result<(Device, Option<VirtualDevice>, u64), super::super::mouse::MouseStatus> {
+        use super::super::mouse::MouseStatus;
+        use crate::config::model::DeviceRole;
+        let path = Path::new(&self.path);
+        if super::is_own_pointer(path) {
+            return Err(MouseStatus::Unsupported);
+        }
+        let accepts = |caps: super::capabilities::Capabilities| match self.role {
+            DeviceRole::Keyboard => caps.keyboard().is_ok(),
+            DeviceRole::Mouse => caps.mouse().is_ok(),
+        };
+        if super::capabilities::of_path(path).is_ok_and(|caps| !accepts(caps)) {
+            return Err(MouseStatus::Unsupported);
+        }
+        let mut device = Device::open(path).map_err(|error| MouseStatus::from_error(&error))?;
+        if device.name() == Some(super::VIRTUAL_DEVICE_NAME)
+            || !accepts(super::capabilities::Capabilities::of(&device))
+        {
+            return Err(MouseStatus::Unsupported);
+        }
+        let rdev = device_rdev(&device).ok_or(MouseStatus::Unavailable)?;
+        if already_grabbed.contains(&rdev) {
+            return Err(MouseStatus::Connected);
+        }
+        let identity = super::DeviceIdentity::at(&device, &self.path);
+        if self
+            .identity
+            .as_ref()
+            .is_some_and(|expected| *expected != identity)
+        {
+            return Err(MouseStatus::DeviceChanged);
+        }
+        self.identity.get_or_insert(identity);
+        MultiDeviceLoopDriver::prepare_device(&device).map_err(|_| MouseStatus::Unavailable)?;
+        if device
+            .get_key_state()
+            .map_err(|error| MouseStatus::from_error(&error))?
+            .iter()
+            .next()
+            .is_some()
+        {
+            return Err(MouseStatus::Ready);
+        }
+        let pointer = self.role == DeviceRole::Mouse;
+        let output = if pointer
+            || device.supported_relative_axes().is_some()
+            || device.supported_absolute_axes().is_some()
+        {
+            Some(
+                virtual_pointer(Some(&device), pointer)
+                    .map_err(|error| MouseStatus::from_error(&error))?,
+            )
+        } else {
+            None
+        };
+        device
+            .grab()
+            .map_err(|error| MouseStatus::from_error(&error))?;
+        Ok((device, output, rdev))
+    }
+}
+
 impl LoopDriver for MultiDeviceLoopDriver {
+    fn waiting_for_inputs(&self) -> bool {
+        !self.selected.is_empty() && self.devices.iter().all(Option::is_none)
+    }
+
     fn app_hotkey(&mut self, key: KeyCode, down: bool) -> Option<Option<&'static str>> {
         self.hotkeys.event(
             key,
@@ -618,6 +819,7 @@ impl LoopDriver for MultiDeviceLoopDriver {
             }
             .map_err(|error| format!("permission capture: {error}"))?;
         }
+        self.suspended = suspended;
         self.keys = DeviceKeys::default();
         self.captured = CapturedKeys::default();
         self.hotkeys = PopupHotkeys::default();
@@ -630,7 +832,10 @@ impl LoopDriver for MultiDeviceLoopDriver {
 
     fn wait(&mut self, timeout: Duration) -> Result<bool, String> {
         use nix::poll::{PollFd, PollFlags, PollTimeout, poll};
-        self.reconnect_mouse();
+        if !self.suspended {
+            self.reconnect_mouse();
+            self.reconnect_selected();
+        }
 
         // Round *up* to whole milliseconds. `poll` takes millisecond
         // granularity; truncating a sub-millisecond remainder to 0 makes
@@ -689,7 +894,7 @@ impl LoopDriver for MultiDeviceLoopDriver {
             .fetch_inputs()?
             .into_iter()
             .filter_map(|input| match input {
-                DriverInput::Key { key, down, at } => Some((key, down, at)),
+                DriverInput::Key { key, down, at, .. } => Some((key, down, at)),
                 _ => None,
             })
             .collect())
@@ -750,8 +955,8 @@ impl LoopDriver for MultiDeviceLoopDriver {
                         .release_source(source, &mut events, event_clock_now()?);
                     self.next_mouse_retry = Instant::now() + MOUSE_RETRY;
                 }
-                Err(e) if source == 1 => {
-                    log::warn!("[mapper] read mouse: {e}");
+                Err(e) if source != 0 => {
+                    log::warn!("[mapper] read input source {source}: {e}");
                     disconnected = Some(super::super::mouse::MouseStatus::from_error(&e));
                     self.keys
                         .release_source(source, &mut events, event_clock_now()?);
@@ -761,9 +966,20 @@ impl LoopDriver for MultiDeviceLoopDriver {
             };
             if let Some(status) = disconnected {
                 *slot = None;
-                self.mouse_status.set(status);
+                if source == 1 {
+                    self.mouse_status.set(status);
+                } else {
+                    let node = &mut self.selected[source - 2];
+                    node.grab = None;
+                    node.status = status;
+                    self.extra_outputs
+                        .lock()
+                        .unwrap_or_else(|e| e.into_inner())
+                        .remove(&source);
+                }
             }
         }
+        self.update_selected_mouse_status();
         if self.devices[1].is_none() && self.grabbed_mouse.take().is_some() {
             // Destroying the clone releases touches and tools that passed
             // through outside the engine.
@@ -776,8 +992,13 @@ impl LoopDriver for MultiDeviceLoopDriver {
             .keys
             .merge(&mut events, wall, now, &mut self.last_event)
             .into_iter()
-            .filter_map(|(key, down, at)| {
-                (!self.captured.intercept(key, down)).then_some(DriverInput::Key { key, down, at })
+            .filter_map(|(key, down, at, source)| {
+                (!self.captured.intercept(key, down)).then_some(DriverInput::Key {
+                    key,
+                    down,
+                    at,
+                    source: Some(source),
+                })
             })
             .collect();
         for (source, event) in pointer {
@@ -888,7 +1109,7 @@ impl DeviceKeys {
         wall: SystemTime,
         now: Instant,
         last: &mut Instant,
-    ) -> Vec<(KeyCode, bool, Instant)> {
+    ) -> Vec<(KeyCode, bool, Instant, usize)> {
         events.sort_by_key(|(at, ..)| *at);
         let mut out = Vec::new();
         for &(at, source, key, down) in events.iter() {
@@ -896,7 +1117,7 @@ impl DeviceKeys {
             let at = now.checked_sub(age).unwrap_or(*last).max(*last).min(now);
             *last = at;
             if self.transition(source, key, down) {
-                out.push((key, down, at));
+                out.push((key, down, at, source));
             }
         }
         out
@@ -911,11 +1132,12 @@ impl DeviceKeys {
             *owners += 1;
             *owners == 1
         } else {
-            if self.held.remove(&(source, key)) {
-                let owners = self.owners.entry(key).or_default();
-                *owners = owners.saturating_sub(1);
+            if !self.held.remove(&(source, key)) {
+                return false;
             }
-            self.owners.get(&key).copied().unwrap_or(0) == 0
+            let owners = self.owners.entry(key).or_default();
+            *owners -= 1;
+            *owners == 0
         }
     }
 }
@@ -927,7 +1149,7 @@ pub(super) fn process_iteration<D: LoopDriver>(
     virt: &mut OutputDevices,
     out_buf: &mut Vec<EngineOutput>,
 ) -> Result<(), String> {
-    let mut sink = VirtualEventSink { virt };
+    let mut sink = VirtualEventSink { virt, input: None };
     let mut effects = RuntimeSideEffects;
     process_iteration_with(driver, engine, hold, &mut sink, &mut effects, out_buf)
 }
@@ -936,7 +1158,7 @@ pub(super) fn flush_out(
     virt: &mut OutputDevices,
     buf: &mut Vec<EngineOutput>,
 ) -> Result<(), String> {
-    let mut sink = VirtualEventSink { virt };
+    let mut sink = VirtualEventSink { virt, input: None };
     let mut effects = RuntimeSideEffects;
     flush_out_with(&mut sink, &mut effects, buf)
 }
@@ -1355,11 +1577,11 @@ mod tests {
         let out = keys.merge(&mut events, wall, now, &mut last);
         assert!(
             out.iter()
-                .any(|&(key, down, _)| key == KeyCode::BTN_LEFT && !down)
+                .any(|&(key, down, _, _)| key == KeyCode::BTN_LEFT && !down)
         );
         assert!(
             !out.iter()
-                .any(|&(key, down, _)| key == KeyCode::KEY_A && !down)
+                .any(|&(key, down, _, _)| key == KeyCode::KEY_A && !down)
         );
         assert!(!keys.held.iter().any(|&(owner, _)| owner == 1));
         assert!(keys.held.contains(&(0, KeyCode::KEY_A)));
@@ -1587,6 +1809,8 @@ mod tests {
             keyboard,
             keyboard_axes: None,
             mouse: driver.mouse_output.clone(),
+            extra_outputs: driver.extra_outputs.clone(),
+            native_button_sources: HashMap::new(),
             action_pointer: virtual_pointer(None, true).unwrap(),
             action_buttons_down: HashSet::new(),
         };
@@ -1613,7 +1837,10 @@ mod tests {
         };
         let mut native = capture_output(output.mouse.lock().unwrap().as_mut().unwrap());
         let mut actions = capture_output(&mut output.action_pointer);
-        let mut sink = VirtualEventSink { virt: &mut output };
+        let mut sink = VirtualEventSink {
+            virt: &mut output,
+            input: None,
+        };
         sink.emit(&[(KeyCode::BTN_LEFT, true), (KeyCode::BTN_LEFT, false)])
             .unwrap();
         sink.emit_action(KeyCode::BTN_TASK, true).unwrap();
@@ -1651,9 +1878,9 @@ mod tests {
         assert_eq!(
             events,
             vec![
-                (KeyCode::KEY_A, true, now - Duration::from_millis(40)),
-                (KeyCode::BTN_SIDE, true, now - Duration::from_millis(25)),
-                (KeyCode::KEY_A, false, now - Duration::from_millis(5)),
+                (KeyCode::KEY_A, true, now - Duration::from_millis(40), 0),
+                (KeyCode::BTN_SIDE, true, now - Duration::from_millis(25), 1),
+                (KeyCode::KEY_A, false, now - Duration::from_millis(5), 0),
             ]
         );
     }

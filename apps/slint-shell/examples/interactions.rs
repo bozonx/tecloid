@@ -61,6 +61,8 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let document = Document::load(paths.clone())?;
     let ui = SettingsWindow::new()?;
     bind_document(&ui, &document);
+    ui.global::<AppState>()
+        .set_is_linux(cfg!(target_os = "linux"));
     slint_shell::bind_game_mode(&ui);
     tecloid_core::gamemode::set_settings(&document.read().settings().game_mode, true);
     let settings = ui.global::<SettingsEditor>();
@@ -165,17 +167,54 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         }
         settings.invoke_select_device("".into());
         settings.invoke_select_mouse("".into());
-        assert!(document.read().settings().input_device_path.is_none());
-        assert!(document.read().settings().input_mouse_device_path.is_none());
+        assert!(document.read().settings().input_device_paths.is_empty());
+        assert!(
+            document
+                .read()
+                .settings()
+                .input_mouse_device_paths
+                .is_empty()
+        );
         // A path typed by hand is kept even when no such device exists.
         settings.invoke_select_device(" /dev/input/test-keyboard ".into());
         settings.invoke_select_mouse("/dev/input/test-mouse".into());
         settings.invoke_refresh_devices();
         assert_eq!(
-            document.read().settings().input_device_path.as_deref(),
+            document
+                .read()
+                .settings()
+                .input_device_paths
+                .first()
+                .map(String::as_str),
             Some("/dev/input/test-keyboard")
         );
         assert_eq!(settings.get_mouse_device_path(), "/dev/input/test-mouse");
+    }
+
+    if cfg!(target_os = "linux") {
+        let dialog = ui.global::<DeviceDialog>();
+        let composite = "/dev/input/test-composite";
+        let nodes = ["/dev/input/test-extra-a", "/dev/input/test-extra-b"].map(|path| InputNode {
+            path: path.into(),
+            label: path.into(),
+            group_id: composite.into(),
+            group_label: "Test composite HID".into(),
+            bulk: true,
+            keyboard: true,
+            supported: true,
+            ..Default::default()
+        });
+        dialog.set_nodes(slint::ModelRc::new(slint::VecModel::from(nodes.to_vec())));
+        dialog.invoke_begin();
+        let group = dialog.get_rows().iter().find(|row| row.header).unwrap();
+        assert_eq!(group.node.label, "Test composite HID");
+        dialog.invoke_expand(composite.into());
+        assert_eq!(dialog.get_rows().iter().filter(|row| row.nested).count(), 2);
+        dialog.invoke_toggle(group);
+        assert!(dialog.invoke_apply());
+        dialog.set_open(false);
+        assert_eq!(document.read().settings().input_device_paths.len(), 3);
+        settings.invoke_select_device("/dev/input/test-keyboard".into());
     }
 
     // Changes through the document refresh the settings form.
@@ -655,25 +694,30 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             }
             -4 => {
                 snapshot(&ui, "settings-keyboard-narrow");
-                if !cfg!(target_os = "windows") {
+                if cfg!(target_os = "linux") {
                     // The picker is disabled where the mapper is unsupported.
                     ui.global::<AppState>().set_mapper_supported(true);
-                    accessible_position(&ui, i_slint_core::items::AccessibleRole::Combobox, "Мышь (необязательно)", false);
-                    let position = accessible_position(&ui, i_slint_core::items::AccessibleRole::Combobox, "Устройство клавиатуры", false);
+                    let position = accessible_position(&ui, i_slint_core::items::AccessibleRole::Button, "Изменить", false);
                     for event in [slint::platform::WindowEvent::PointerPressed { position, button: slint::platform::PointerEventButton::Left }, slint::platform::WindowEvent::PointerReleased { position, button: slint::platform::PointerEventButton::Left }] { ui.window().dispatch_event(event); }
                     assert!(ui.global::<DeviceDialog>().get_open());
                 }
             }
             -3 => {
-                if !cfg!(target_os = "windows") {
-                    snapshot(&ui, "device-dialog-suggested");
-                    let position = accessible_position(&ui, i_slint_core::items::AccessibleRole::RadioButton, "Все устройства", false);
+                if cfg!(target_os = "linux") {
+                    snapshot(&ui, "device-dialog-all");
+                    let dialog = ui.global::<DeviceDialog>();
+                    if let Some(group) = dialog.get_rows().iter().find(|row| row.header && row.node.bulk) {
+                        dialog.invoke_expand(group.node.group_id.clone());
+                        snapshot(&ui, "device-dialog-expanded");
+                        dialog.invoke_expand(group.node.group_id);
+                    }
+                    let position = accessible_position(&ui, i_slint_core::items::AccessibleRole::RadioButton, "Клавиатуры", false);
                     for event in [slint::platform::WindowEvent::PointerPressed { position, button: slint::platform::PointerEventButton::Left }, slint::platform::WindowEvent::PointerReleased { position, button: slint::platform::PointerEventButton::Left }] { ui.window().dispatch_event(event); }
                 }
             }
             -2 => {
-                if !cfg!(target_os = "windows") {
-                    snapshot(&ui, "device-dialog-all");
+                if cfg!(target_os = "linux") {
+                    snapshot(&ui, "device-dialog-keyboards");
                     let position = accessible_position(&ui, i_slint_core::items::AccessibleRole::RadioButton, "Указать путь", false);
                     for event in [slint::platform::WindowEvent::PointerPressed { position, button: slint::platform::PointerEventButton::Left }, slint::platform::WindowEvent::PointerReleased { position, button: slint::platform::PointerEventButton::Left }] { ui.window().dispatch_event(event); }
                     snapshot(&ui, "device-dialog-manual");

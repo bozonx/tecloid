@@ -5,15 +5,15 @@ results of a run apply to the sources it recorded, not automatically to HEAD.
 
 ## Levels
 
-| Level | What | Where | When |
-| --- | --- | --- | --- |
-| L0 | Unit / component / integration tests: core, config → engine, IPC, i18n, Slint pages on a test platform | CI (`ci.yml`), Linux/Windows/macOS | Every push/PR |
-| L0+ | UI scenarios (`examples/`) under headless Weston: real pointer/key events, geometry, navigation, themes. Does not cover KDE, tray, Spell, portal | CI | Every push/PR |
-| L1 | Mapper e2e: evdev → engine → uinput without a desktop | Host; CI (missing `uinput` fails the job) | Every PR |
-| L2 | Package smoke: install/remove in containers | CI (`release.yml`), Docker | Release tag |
-| L3 | Desktop scenarios in a real KDE Wayland session + L1 | Developer machine | Before a release, after UI changes |
-| L4 | Disposable KVM/QEMU VMs: package install, permissions, relogin, autostart, tray, mapper, portal, upgrade, removal | Local VMs | Before a release, after packaging/permissions/autostart/tray/portal changes |
-| L5 | Manual acceptance on physical hardware | Real machines | Before a release |
+| Level | What                                                                                                                                             | Where                                     | When                                                                        |     |
+| ----- | ------------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------- | --------------------------------------------------------------------------- | --- |
+| L0    | Unit / component / integration tests: core, config → engine, IPC, i18n, Slint pages on a test platform                                           | CI (`ci.yml`), Linux/Windows/macOS        | Every push/PR                                                               |     |
+| L0+   | UI scenarios (`examples/`) under headless Weston: real pointer/key events, geometry, navigation, themes. Does not cover KDE, tray, Spell, portal | CI                                        | Every push/PR                                                               |     |
+| L1    | Mapper e2e: evdev → engine → uinput without a desktop                                                                                            | Host; CI (missing `uinput` fails the job) | Every PR                                                                    |     |
+| L2    | Package smoke: install/remove in containers                                                                                                      | CI (`release.yml`), Docker                | Release tag                                                                 |     |
+| L3    | Desktop scenarios in a real KDE Wayland session + L1                                                                                             | Developer machine                         | Before a release, after UI changes                                          |     |
+| L4    | Disposable KVM/QEMU VMs: package install, permissions, relogin, autostart, tray, mapper, portal, upgrade, removal                                | Local VMs                                 | Before a release, after packaging/permissions/autostart/tray/portal changes |     |
+| L5    | Manual acceptance on physical hardware                                                                                                           | Real machines                             | Before a release                                                            |     |
 
 Desktop e2e (L3–L5) never run on GitHub: cloud runners have no Plasma session,
 tray or portal, and a self-hosted runner would let fork PRs execute code locally.
@@ -509,6 +509,8 @@ physical KDE Plasma 6 Wayland (and Windows 11 if its backend is shipped) when:
 
 About 15–20 minutes on a **physical** KDE Plasma 6 Wayland machine with the
 `Manual acceptance` test keymap ([assignments](manual-acceptance.md#prepare-one-run)):
+
+
 
 
 

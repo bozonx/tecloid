@@ -880,8 +880,8 @@ pub struct AppSettings {
     pub default_macro_modifier_delay_ms: u64,
     /// A macro run still going after this time is aborted.
     pub macro_timeout_ms: u64,
-    pub input_device_path: Option<String>,
-    pub input_mouse_device_path: Option<String>,
+    pub input_device_paths: Vec<String>,
+    pub input_mouse_device_paths: Vec<String>,
     /// Keymap open for editing in this process; never persisted to config.json.
     pub editing_keymap_id: Option<String>,
     pub keymap_mode: KeymapMode,
@@ -959,8 +959,8 @@ impl Default for AppSettings {
             default_macro_step_pause_ms: timing::DEFAULT_MACRO_STEP_PAUSE_MS,
             default_macro_modifier_delay_ms: timing::DEFAULT_MACRO_MODIFIER_DELAY_MS,
             macro_timeout_ms: timing::DEFAULT_MACRO_TIMEOUT_MS,
-            input_device_path: Some(String::new()),
-            input_mouse_device_path: None,
+            input_device_paths: Vec::new(),
+            input_mouse_device_paths: Vec::new(),
             editing_keymap_id: None,
             keymap_mode: KeymapMode::Manual,
             manual_keymap_id: None,

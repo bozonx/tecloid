@@ -51,41 +51,32 @@ tool codes (`BTN_TOUCH`, `BTN_TOOL_*`) and misc data stay in their `SYN_REPORT`
 frame. Touchscreens, pen tablets and game controllers are rejected as mice.
 Clicks are never held behind macros, text or popups, since pointer motion is not.
 
-Devices: one event node takes one role. `mapper::linux::capabilities` decides
-from the node's capability bitmaps which roles the mapper can run it in; the
-pickers list only those nodes, and the mapper refuses the rest with the same
-checks. A keyboard node must have keys. Auxiliary nodes can expose wheel and
-volume axes, which are replayed on a separate clone. A mouse node needs
-`REL_X`/`REL_Y` or a touchpad's absolute axes. The roles are disjoint (test `no_node_fits_both_roles`), so one node can never be both: the
-keyboard's node selected as the mouse is reported as no mouse, and there is no
-separate "in use" check. A node with keys and a touchpad is therefore only a
-mouse, whose keys go through the engine too. Multi-interface devices
-(receivers, keyboards with a touchpad) offer their keyboard node as the
-keyboard and their pointer node as the mouse. A Consumer Control node that
-reports only wheel or volume axes is available under All devices. System
-Control nodes with other axes or controller buttons remain with the desktop.
+Devices: the Linux device dialog selects multiple input nodes. It labels and
+filters them using capability bitmaps. A keyboard node has keys, and an
+auxiliary node can also expose wheel or volume axes. A pointer node has
+`REL_X` and `REL_Y` or touchpad axes. On a combined keyboard and touchpad
+node, keys go to the engine and touch frames go to the virtual clone.
 
-Discovery and the mouse status read the bitmaps, name, bus and `phys` from
-sysfs and check access with `faccessat`; nodes are not opened, so no driver
-wakes up and the UI thread never blocks on a device. A denied node is listed
-(and reported as an access problem) only if it is one the udev rule opens to
-the session: a keyboard with letter keys, a mouse or a touchpad
-(`Capabilities::wants_access`). Denied power buttons and hotkey nodes are
-expected and stay hidden. Discovery stores the `by-id` link of a node, else its
-`by-path` link, else `/dev/input/eventN`; a saved path that is another link to
-a listed node (for example a typed `eventN`) is shown as that device.
+Discovery groups USB nodes using their nearest USB device ancestor and any
+HID identity (`uniq`). A shared nonempty identity allows a group to be
+selected together. A receiver without distinct identities has expandable
+rows for individual nodes. USB ports help form the display groups. Saving
+keeps the selected nodes, using stable by-id or by-path links when available.
+A new node in the same group requires an explicit selection. The manual path
+option accepts a connected Linux input node and checks the same capabilities.
 
-Selected devices: Linux can start with just a mouse or touchpad. A selected
-keyboard that is absent when the mapper starts, or that disconnects, is waited
-for ("Waiting for keyboard"). A device with another identity at the same path
-is not taken (`by-id` paths ignore the port). The mouse is
-attached by `MultiDeviceLoopDriver` at the start and retried every second with
-the same checks; it is remembered across keyboard reconnects, so another
-device later at its path is reported as changed. A node at the mouse path
-that was refused (not a mouse, another device) is not opened again until a
-different device appears there, since opening runs the driver's open hook.
-A failing mouse never stops keyboard mapping. Ids of another system
-(`windows:…`) name no device on Linux.
+Discovery reads sysfs and checks access with `faccessat`. Consumer Control
+nodes with wheel or volume axes can be selected when the session can read
+them. The dialog marks denied and disconnected nodes and keeps saved entries
+visible. Unsupported pointer devices such as touchscreens, tablets and game
+controllers remain available to the desktop.
+
+Each selected node is grabbed once and retried independently. A removed
+keyboard releases its own keys while other selected inputs keep working.
+Linux can also start with a mouse or touchpad alone. If every selected node
+is absent, the mapper reports that it is waiting for input. Once a node has
+connected, replacement at the same path requires the same device identity.
+Ids from another platform are retained in the config and ignored on Linux.
 
 Distribution: tar.gz into `~/.local`, deb and rpm (nfpm), built on Ubuntu 22.04
 (glibc 2.35). Flathub/Snap are not possible: a sandbox cannot install the udev

@@ -3243,8 +3243,8 @@ msgstr "Otvara se radnjama app:showQuickMenuN, gdje je N položaj stranice: prom
 msgid "In the popup, click a cell or press its key: the cells follow the keyboard rows Q–T, A–G and Z–B. PgUp/PgDn switch pages; digits open a page by its number."
 msgstr "U skočnom prozoru kliknite ćeliju ili pritisnite njezinu tipku: ćelije slijede redove tipkovnice Q–T, A–G i Z–B. PgUp/PgDn mijenjaju stranice; znamenke otvaraju stranicu svojim brojem."
 
-msgid "Waiting for keyboard"
-msgstr "Čeka se tipkovnica"
+msgid "Waiting for input device"
+msgstr "Čekanje ulaznog uređaja"
 
 
 msgid "The text was not typed: the destination window changed or could not be identified."
@@ -3721,3 +3721,6 @@ msgstr "Ovo je sučelje tipkovnice bez pokazivača. Odaberite ga kao tipkovnicu,
 
 msgid "On selected devices"
 msgstr "Na odabranim uređajima"
+
+msgid "Touchpad"
+msgstr "Dodirna ploha"

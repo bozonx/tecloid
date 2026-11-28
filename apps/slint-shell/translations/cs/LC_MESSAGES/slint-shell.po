@@ -3237,8 +3237,8 @@ msgstr "Otevírá se akcemi app:showQuickMenuN, kde N je pozice stránky: změna
 msgid "In the popup, click a cell or press its key: the cells follow the keyboard rows Q–T, A–G and Z–B. PgUp/PgDn switch pages; digits open a page by its number."
 msgstr "Ve vyskakovacím okně klikněte na buňku nebo stiskněte její klávesu: buňky následují řádky klávesnice Q–T, A–G a Z–B. PgUp/PgDn přepínají stránky; číslice otevírají stránku podle jejího čísla."
 
-msgid "Waiting for keyboard"
-msgstr "Čekání na klávesnici"
+msgid "Waiting for input device"
+msgstr "Čekání na vstupní zařízení"
 
 
 msgid "The text was not typed: the destination window changed or could not be identified."
@@ -3715,3 +3715,6 @@ msgstr "Toto je rozhraní klávesnice bez ukazatele. Vyberte ho jako klávesnici
 
 msgid "On selected devices"
 msgstr "Na vybraných zařízeních"
+
+msgid "Touchpad"
+msgstr "Touchpad"

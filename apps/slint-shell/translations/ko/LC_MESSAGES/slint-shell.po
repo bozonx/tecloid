@@ -3171,8 +3171,8 @@ msgstr "app:showQuickMenuN 동작으로 열립니다. 여기서 N은 페이지 �
 msgid "In the popup, click a cell or press its key: the cells follow the keyboard rows Q–T, A–G and Z–B. PgUp/PgDn switch pages; digits open a page by its number."
 msgstr "팝업에서 셀을 클릭하거나 해당 키를 누릅니다. 셀은 키보드 행 Q–T, A–G 및 Z–B를 따릅니다. PgUp/PgDn은 페이지를 전환합니다. 숫자는 해당 번호로 페이지를 엽니다."
 
-msgid "Waiting for keyboard"
-msgstr "키보드를 기다리는 중"
+msgid "Waiting for input device"
+msgstr "입력 장치를 기다리는 중"
 
 
 msgid "The text was not typed: the destination window changed or could not be identified."
@@ -3649,3 +3649,6 @@ msgstr "포인터가 없는 키보드 인터페이스입니다. 키보드로 선
 
 msgid "On selected devices"
 msgstr "선택한 장치의 키"
+
+msgid "Touchpad"
+msgstr "터치패드"

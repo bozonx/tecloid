@@ -3171,8 +3171,8 @@ msgstr "由 app:showQuickMenuN 操作開啟，其中 N 是頁面位置：重新�
 msgid "In the popup, click a cell or press its key: the cells follow the keyboard rows Q–T, A–G and Z–B. PgUp/PgDn switch pages; digits open a page by its number."
 msgstr "在彈出視窗中，點選單元格或按下其對應按鍵：單元格對應鍵盤的 Q–T、A–G 和 Z–B 行。PgUp/PgDn 切換頁面；數字鍵按頁碼開啟頁面。"
 
-msgid "Waiting for keyboard"
-msgstr "等待鍵盤"
+msgid "Waiting for input device"
+msgstr "等待輸入裝置"
 
 
 msgid "The text was not typed: the destination window changed or could not be identified."
@@ -3648,3 +3648,6 @@ msgstr "這是不含指標的鍵盤介面。請將其選為鍵盤，並在此處
 
 msgid "On selected devices"
 msgstr "所選裝置上的按鍵"
+
+msgid "Touchpad"
+msgstr "觸控板"

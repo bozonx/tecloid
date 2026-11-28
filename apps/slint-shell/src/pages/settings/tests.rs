@@ -47,6 +47,7 @@ fn input_device(
         keyboard_issue,
         mouse_issue,
         access_denied: false,
+        ..Default::default()
     }
 }
 
@@ -356,7 +357,7 @@ fn invalid_numbers_are_rejected() {
 #[test]
 fn empty_device_paths_are_none() {
     let mut settings = AppSettings {
-        input_mouse_device_path: Some("/dev/old".into()),
+        input_mouse_device_paths: vec!["/dev/old".into()],
         ..AppSettings::default()
     };
     let base = Form::from_settings(&settings);
@@ -365,10 +366,10 @@ fn empty_device_paths_are_none() {
     form.mouse = " ".into();
     form.apply(&base, &mut settings).unwrap();
     assert_eq!(
-        settings.input_device_path.as_deref(),
+        settings.input_device_paths.first().map(String::as_str),
         Some("/dev/input/event3")
     );
-    assert_eq!(settings.input_mouse_device_path, None);
+    assert!(settings.input_mouse_device_paths.is_empty());
 }
 
 #[test]
@@ -546,7 +547,12 @@ fn device_selection_retries_write_errors_and_applies_only_saved_changes() {
     assert!(e.invoke_select_device("/dev/input/new".into()));
     assert_eq!(changes.get(), 1);
     assert_eq!(
-        document.read().settings().input_device_path.as_deref(),
+        document
+            .read()
+            .settings()
+            .input_device_paths
+            .first()
+            .map(String::as_str),
         Some("/dev/input/new")
     );
     e.set_hold_timeout("350".into());

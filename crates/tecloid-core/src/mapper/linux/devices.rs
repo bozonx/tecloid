@@ -4,7 +4,7 @@
 use super::capabilities::Capabilities;
 use super::{VIRTUAL_DEVICE_NAME, VIRTUAL_POINTER_NAME};
 use crate::mapper::InputDevice;
-use crate::mapper::devices::{DeviceDiscovery, UnavailableDevice};
+use crate::mapper::devices::{DeviceDiscovery, PhysicalGroup, UnavailableDevice};
 use crate::platform::INPUT_DIR;
 use evdev::Device;
 use std::collections::HashMap;
@@ -48,6 +48,47 @@ fn stable_path(event: &Path, stable: &HashMap<PathBuf, PathBuf>) -> String {
         .map_or(event, PathBuf::as_path)
         .to_string_lossy()
         .into_owned()
+}
+
+/// Group direct USB devices by their nearest USB device ancestor, retaining
+/// a nonempty HID identity when a transport exposes one. Receivers without
+/// per-device identity are expandable but cannot be selected in bulk.
+fn physical_group(path: &Path, name: &str) -> Option<PhysicalGroup> {
+    let input = std::fs::canonicalize(super::capabilities::sysfs_device(path)?).ok()?;
+    physical_group_at(&input, name)
+}
+
+fn physical_group_at(input: &Path, name: &str) -> Option<PhysicalGroup> {
+    let uniq = std::fs::read_to_string(input.join("uniq")).unwrap_or_default();
+    let uniq = uniq.trim();
+    if let Some(usb) = input
+        .ancestors()
+        .find(|parent| parent.join("idVendor").is_file() && parent.join("idProduct").is_file())
+    {
+        let label = std::fs::read_to_string(usb.join("product")).unwrap_or_default();
+        let label = label.trim();
+        return Some(PhysicalGroup {
+            id: format!("{}/{uniq}", usb.display()),
+            label: if label.is_empty() { name } else { label }.into(),
+            select_together: !uniq.is_empty(),
+        });
+    }
+    if !uniq.is_empty() {
+        // Include the HID bus and product to scope hardware serials that may
+        // be reused across different protocols or models.
+        let ids = ["bustype", "vendor", "product"].map(|field| {
+            std::fs::read_to_string(input.join("id").join(field))
+                .unwrap_or_default()
+                .trim()
+                .to_owned()
+        });
+        return Some(PhysicalGroup {
+            id: format!("{}/{}/{}/{uniq}", ids[0], ids[1], ids[2]),
+            label: name.into(),
+            select_together: true,
+        });
+    }
+    None
 }
 
 /// What discovery needs from an event device.
@@ -181,6 +222,19 @@ pub fn selected_key_names<'a>(
         .collect()
 }
 
+pub fn input_node_at(path: &Path) -> Option<InputDevice> {
+    let event = std::fs::canonicalize(path).ok()?;
+    if event.parent() != Some(Path::new(INPUT_DIR)) {
+        return None;
+    }
+    let stable = stable_paths();
+    discover_in(vec![event], &stable, probe_sysfs)
+        .ok()?
+        .devices
+        .into_iter()
+        .next()
+}
+
 fn discover_in(
     paths: Vec<PathBuf>,
     stable: &HashMap<PathBuf, PathBuf>,
@@ -224,7 +278,17 @@ fn discover_in(
         }
         // A denied switch, power button or hotkey node is no reason to ask
         // for access: the udev rule does not open it either.
-        if dev.access_denied && !dev.capabilities.wants_access() {
+        let consumer_axes = dev
+            .capabilities
+            .relative
+            .has(evdev::RelativeAxisCode::REL_HWHEEL.0)
+            || dev
+                .capabilities
+                .absolute
+                .has(evdev::AbsoluteAxisCode::ABS_VOLUME.0);
+        let show_denied =
+            dev.capabilities.wants_access() || (keyboard_issue.is_none() && consumer_axes);
+        if dev.access_denied && !show_denied {
             continue;
         }
         let path_to_store = stable_path(&path, stable);
@@ -232,6 +296,9 @@ fn discover_in(
         let is_virtual =
             dev.bus_virtual || (path_to_store == path.to_string_lossy() && !dev.has_physical_path);
         out.devices.push(InputDevice {
+            physical_group: physical_group(&path, &dev.name),
+            is_touchpad: dev.capabilities.is_touchpad(),
+            has_typing_keys: dev.capabilities.has_typing_keys(),
             path: path_to_store,
             name: dev.name,
             is_keyboard: dev.capabilities.looks_like_keyboard(),
@@ -313,6 +380,36 @@ mod tests {
             mapper_output: false,
             access_denied: false,
         }
+    }
+
+    #[test]
+    fn usb_group_uses_hardware_identity_and_keeps_ambiguous_children_manual() {
+        let tmp = tempfile::tempdir().unwrap();
+        let usb = tmp.path().join("usb");
+        std::fs::create_dir(&usb).unwrap();
+        for (file, value) in [
+            ("idVendor", "1234"),
+            ("idProduct", "5678"),
+            ("product", "Composite HID"),
+        ] {
+            std::fs::write(usb.join(file), value).unwrap();
+        }
+        let input = |interface: &str, uniq: &str| {
+            let path = usb.join(interface).join("input").join("input0");
+            std::fs::create_dir_all(&path).unwrap();
+            std::fs::write(path.join("uniq"), uniq).unwrap();
+            super::physical_group_at(&path, "Generic input").unwrap()
+        };
+        let first = input("0", "serial-a");
+        let sibling = input("1", "serial-a");
+        let other = input("2", "serial-b");
+        assert_eq!(first, sibling);
+        assert_ne!(first.id, other.id);
+        assert!(first.select_together);
+        let receiver_a = input("3", "");
+        let receiver_b = input("4", "");
+        assert_eq!(receiver_a, receiver_b);
+        assert!(!receiver_a.select_together);
     }
 
     #[test]

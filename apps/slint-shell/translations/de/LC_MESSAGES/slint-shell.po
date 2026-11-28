@@ -3288,8 +3288,8 @@ msgstr "Wird durch die Aktionen app:showQuickMenuN geöffnet, wobei N die Positi
 msgid "In the popup, click a cell or press its key: the cells follow the keyboard rows Q–T, A–G and Z–B. PgUp/PgDn switch pages; digits open a page by its number."
 msgstr "Klicken Sie im Popup auf eine Zelle oder drücken Sie ihre Taste: Die Zellen folgen den Tastaturreihen Q–T, A–G und Z–B. PgUp/PgDn wechseln die Seiten; Ziffern öffnen eine Seite über ihre Nummer."
 
-msgid "Waiting for keyboard"
-msgstr "Warten auf Tastatur"
+msgid "Waiting for input device"
+msgstr "Warte auf ein Eingabegerät"
 
 
 msgid "The text was not typed: the destination window changed or could not be identified."
@@ -3766,3 +3766,6 @@ msgstr "Dies ist eine Tastaturschnittstelle ohne Zeiger. Wählen Sie sie als Tas
 
 msgid "On selected devices"
 msgstr "Auf ausgewählten Geräten"
+
+msgid "Touchpad"
+msgstr "Touchpad"

@@ -74,9 +74,17 @@ fn check_modal(ui: &SettingsWindow) {
                 });
         }
         for _ in 0..180 {
+            let previous = label(ui);
             key(ui, Key::Tab);
             let name = label(ui);
-            let mut current = Some(focused(ui));
+            let mut current = WindowInner::from_pub(ui.window())
+                .focus_item
+                .borrow()
+                .upgrade();
+            assert!(
+                current.is_some(),
+                "modal lost focus after {previous:?} (backwards={backwards})"
+            );
             let mut inside = false;
             while let Some(item) = current {
                 if item == boundary {
@@ -117,6 +125,8 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     ))?;
     let ui = SettingsWindow::new()?;
     bind_document(&ui, &document);
+    ui.global::<AppState>()
+        .set_is_linux(cfg!(target_os = "linux"));
     ui.global::<AppState>().set_mapper_supported(true);
     ui.global::<AppState>().set_in_development(true);
     ui.global::<SettingsEditor>().set_in_development(true);
@@ -162,12 +172,13 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             1 => {
                 tab_to(&ui, "Settings");
                 *initiator.borrow_mut() = Some(focused(&ui).downgrade());
-                ui.global::<SettingsEditor>().set_input_devices(slint::ModelRc::new(slint::VecModel::from(vec![DeviceChoice {
-                    label: "Regression keyboard".into(), path: "/dev/input/regression-not-real".into(), group: DeviceGroup::Suggested, ..Default::default()
-                }, DeviceChoice {
-                    label: "Second regression keyboard".into(), path: "/dev/input/regression-second-not-real".into(), group: DeviceGroup::Suggested, ..Default::default()
+                let dialog = ui.global::<DeviceDialog>();
+                dialog.set_nodes(slint::ModelRc::new(slint::VecModel::from(vec![InputNode {
+                    label: "Regression keyboard".into(), path: "/dev/input/regression-not-real".into(), keyboard: true, supported: true, ..Default::default()
+                }, InputNode {
+                    label: "Second regression keyboard".into(), path: "/dev/input/regression-second-not-real".into(), keyboard: true, supported: true, ..Default::default()
                 }])));
-                ui.global::<DeviceDialog>().set_open(true);
+                dialog.invoke_begin();
             }
             2 => {
                 check_modal(&ui);
@@ -203,19 +214,16 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                 assert!(ui.global::<DeviceDialog>().get_open());
                 assert!(ui.global::<SettingsEditor>().get_keyboard_device_path().is_empty());
                 tab_to(&ui, "Regression keyboard");
-                key(&ui, Key::DownArrow);
-                assert_eq!(label(&ui), "Second regression keyboard");
-                assert_eq!(nearest_accessible_item(focused(&ui)).accessible_string_property(AccessibleStringProperty::ItemSelected).as_deref(), Some("true"));
-                key(&ui, Key::DownArrow);
-                assert_eq!(label(&ui), "Second regression keyboard", "Down stays inside the device list");
-                key(&ui, Key::UpArrow);
-                assert_eq!(label(&ui), "Regression keyboard");
-                key(&ui, Key::UpArrow);
-                assert_eq!(label(&ui), "Regression keyboard", "Up stays inside the device list");
+                key(&ui, Key::Space);
+                assert!(ui.global::<DeviceDialog>().get_rows().iter().any(|row| row.node.label == "Regression keyboard" && row.selected));
+                tab_to(&ui, "Second regression keyboard");
+                key(&ui, Key::Space);
+                assert_eq!(ui.global::<DeviceDialog>().get_rows().iter().filter(|row| row.selected).count(), 2);
+                assert!(ui.global::<SettingsEditor>().get_keyboard_device_path().is_empty());
                 let mut close = Vec::new();
                 for _ in 0..80 {
                     key(&ui, Key::Tab);
-                    if label(&ui) == "Close" && !close.contains(&focused(&ui)) {
+                    if matches!(label(&ui).as_str(), "Close" | "Cancel") && !close.contains(&focused(&ui)) {
                         close.push(focused(&ui));
                     }
                 }
