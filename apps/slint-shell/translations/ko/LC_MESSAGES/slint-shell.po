@@ -3625,3 +3625,27 @@ msgstr "이 단축키는 붙여넣기 동작에 사용됩니다. EIS는 터미�
 
 msgid "Sends up to 254 UTF-8 bytes directly. Requires a KDE Wayland session with EIS text support and portal permission."
 msgstr "최대 254바이트의 UTF-8 텍스트를 직접 보냅니다. EIS 텍스트를 지원하는 KDE Wayland와 포털 권한이 필요합니다."
+
+msgid "Not suitable"
+msgstr "사용할 수 없음"
+
+msgid "No access"
+msgstr "접근 권한 없음"
+
+msgid "Not suitable · {}"
+msgstr "사용할 수 없음 · {}"
+
+msgid "No access · {}"
+msgstr "접근 권한 없음 · {}"
+
+msgid "This device has no keys, so it cannot be the keyboard."
+msgstr "이 장치에는 키가 없어 키보드로 사용할 수 없습니다."
+
+msgid "This is a mouse or touchpad interface, so it cannot be the keyboard. Select it as the mouse: its keys are remapped there too."
+msgstr "마우스 또는 터치패드 인터페이스이므로 키보드로 사용할 수 없습니다. 마우스로 선택하세요. 그 키도 거기서 다시 매핑됩니다."
+
+msgid "This device reports pointer movement or controller buttons, so it cannot be the keyboard."
+msgstr "이 장치는 포인터 이동이나 컨트롤러 버튼을 보고하므로 키보드로 사용할 수 없습니다."
+
+msgid "This is a keyboard interface without a pointer. Select it as the keyboard, and choose the mouse interface of the device here."
+msgstr "포인터가 없는 키보드 인터페이스입니다. 키보드로 선택하고, 여기서는 이 장치의 마우스 인터페이스를 선택하세요."

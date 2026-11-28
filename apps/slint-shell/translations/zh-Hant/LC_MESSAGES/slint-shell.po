@@ -3624,3 +3624,27 @@ msgstr "這些快捷鍵用於「貼上」動作。EIS 會直接傳送文字，�
 
 msgid "Sends up to 254 UTF-8 bytes directly. Requires a KDE Wayland session with EIS text support and portal permission."
 msgstr "直接傳送最多 254 位元組的 UTF-8 文字。需要支援 EIS 文字的 KDE Wayland 工作階段與入口網站權限。"
+
+msgid "Not suitable"
+msgstr "不適用"
+
+msgid "No access"
+msgstr "無存取權限"
+
+msgid "Not suitable · {}"
+msgstr "不適用 · {}"
+
+msgid "No access · {}"
+msgstr "無存取權限 · {}"
+
+msgid "This device has no keys, so it cannot be the keyboard."
+msgstr "此裝置沒有按鍵，因此不能作為鍵盤。"
+
+msgid "This is a mouse or touchpad interface, so it cannot be the keyboard. Select it as the mouse: its keys are remapped there too."
+msgstr "這是滑鼠或觸控板介面，因此不能作為鍵盤。請將其選為滑鼠：它的按鍵在那裡同樣會被重新對應。"
+
+msgid "This device reports pointer movement or controller buttons, so it cannot be the keyboard."
+msgstr "此裝置會回報指標移動或控制器按鈕，因此不能作為鍵盤。"
+
+msgid "This is a keyboard interface without a pointer. Select it as the keyboard, and choose the mouse interface of the device here."
+msgstr "這是不含指標的鍵盤介面。請將其選為鍵盤，並在此處選擇該裝置的滑鼠介面。"

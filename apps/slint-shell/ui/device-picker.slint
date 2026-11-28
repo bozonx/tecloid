@@ -7,13 +7,16 @@ import { ScrollView } from "scroll.slint";
 import { Locale, Message } from "i18n.slint";
 import { Theme } from "theme.slint";
 
-/// `missing`: the saved device, not connected now. `suggested` passes the
+/// `missing`: the saved device, not connected now. `unsuitable`: the saved
+/// device, which the mapper cannot use in this role. `suggested` passes the
 /// keyboard or mouse heuristic; `other` and `virtual-device` show only
-/// under "All devices".
-export enum DeviceGroup { missing, suggested, other, virtual-device }
+/// under "All devices". `excluded` devices cannot take the role and are
+/// never listed; a typed path still finds them, to say why.
+export enum DeviceGroup { missing, unsuitable, suggested, other, virtual-device, excluded }
 /// `detail` is the shortened path; `ambiguous` rows share their name with
-/// another suggested row, so the path is shown there too.
-export struct DeviceChoice { label: string, detail: string, path: string, group: DeviceGroup, ambiguous: bool }
+/// another suggested row, so the path is shown there too. `issue` says why
+/// the device cannot take the role; `denied`: this user may not open it.
+export struct DeviceChoice { label: string, detail: string, path: string, group: DeviceGroup, ambiguous: bool, issue: Message, denied: bool }
 /// Row a typed path opens, or -1; `exact` when it is the row's own path
 /// rather than another link to the same device.
 export struct DeviceMatch { index: int, exact: bool }
@@ -27,6 +30,12 @@ export global DeviceChoices {
     pure callback position([DeviceChoice], string) -> int;
     /// Row for the device a typed path opens, following symlinks.
     pure callback find-device([DeviceChoice], string) -> DeviceMatch;
+    /// Why the device at `path` cannot take the role; `id` is empty when it can.
+    pure public function issue(choices: [DeviceChoice], path: string) -> Message {
+        let index = path == "" ? -1 : self.position(choices, path);
+        return index >= 0 ? choices[index].issue : self.no-issue;
+    }
+    out property <Message> no-issue;
     out property <length> row-height: 44px;
     out property <length> heading-height: 28px;
 }
@@ -47,6 +56,9 @@ export component DevicePicker inherits Rectangle {
     callback open();
     private property <int> position: root.path == "" ? -1 : DeviceChoices.position(root.choices, root.path);
     private property <bool> missing: root.position >= 0 && root.choices[root.position].group == DeviceGroup.missing;
+    private property <bool> unsuitable: root.position >= 0 && root.choices[root.position].issue.id != "";
+    private property <bool> denied: root.position >= 0 && root.choices[root.position].denied;
+    private property <string> state-text: root.missing ? @tr("Not connected") : root.unsuitable ? @tr("Not suitable") : root.denied ? @tr("No access") : "";
     private property <string> selected-text: root.position >= 0 ? root.choices[root.position].label : root.placeholder;
     min-width: 0px;
     height: Theme.control-height-l;
@@ -59,7 +71,7 @@ export component DevicePicker inherits Rectangle {
     accessible-role: combobox;
     accessible-label: root.label;
     accessible-value: root.selected-text;
-    accessible-description: root.missing ? @tr("Not connected") : "";
+    accessible-description: root.state-text;
     accessible-enabled: root.enabled;
     accessible-action-default => { if root.enabled { root.open(); } }
     forward-focus: focus;
@@ -71,7 +83,7 @@ export component DevicePicker inherits Rectangle {
             color: root.position >= 0 ? Theme.text : Theme.muted;
             vertical-alignment: center;
         }
-        if root.missing: Text { text: @tr("Not connected"); color: Theme.warning; font-size: Theme.font-body; vertical-alignment: center; }
+        if root.state-text != "": Text { text: root.state-text; color: Theme.warning; font-size: Theme.font-body; vertical-alignment: center; }
         VerticalLayout { alignment: center;
             Image { width: 12px; height: 12px; source: @image-url("icons/chevron-down.svg"); colorize: Theme.muted; }
         }
@@ -107,7 +119,10 @@ export component DeviceDialogOverlay inherits DialogFrame {
     private property <string> manual-path;
     private property <DeviceMatch> manual-match: root.tab == 2 ? DeviceChoices.find-device(root.choices, root.manual-path) : { index: -1, exact: false };
     private property <bool> manual-connected: root.manual-match.index >= 0 && root.choices[root.manual-match.index].group != DeviceGroup.missing;
-    private property <bool> manual-changed: root.manual-path != "" && root.manual-path != root.current;
+    /// Why the connected device at the typed path cannot take the role.
+    private property <Message> no-issue;
+    private property <Message> manual-issue: root.manual-connected ? root.choices[root.manual-match.index].issue : root.no-issue;
+    private property <bool> manual-changed: root.manual-path != "" && root.manual-path != root.current && root.manual-issue.id == "";
     // Search exists only on the "All devices" tab.
     private property <[DeviceChoice]> filtered: DeviceChoices.filter(root.choices, root.all ? root.query : "", root.all);
     private property <int> highlighted: max(0, DeviceChoices.position(root.filtered, root.current));
@@ -191,7 +206,10 @@ export component DeviceDialogOverlay inherits DialogFrame {
                                 border-color: Theme.accent;
                                 accessible-role: button;
                                 accessible-label: choice.label;
-                                accessible-description: choice.group == DeviceGroup.missing ? @tr("Not connected · {}", choice.path) : choice.path;
+                                property <string> state-text: choice.group == DeviceGroup.missing ? @tr("Not connected") : choice.issue.id != "" ? @tr("Not suitable") : choice.denied ? @tr("No access") : "";
+                                accessible-description: choice.group == DeviceGroup.missing ? @tr("Not connected · {}", choice.path)
+                                    : choice.issue.id != "" ? @tr("Not suitable · {}", choice.path)
+                                    : choice.denied ? @tr("No access · {}", choice.path) : choice.path;
                                 accessible-checkable: true;
                                 accessible-checked: self.current;
                                 accessible-item-selectable: true;
@@ -208,11 +226,14 @@ export component DeviceDialogOverlay inherits DialogFrame {
                                             color: Theme.text;
                                             font-weight: row.current ? Theme.weight-semibold : 400;
                                         }
-                                        if choice.group == DeviceGroup.missing || row.show-detail: Text {
+                                        if row.state-text != "" || row.show-detail: Text {
                                             min-width: 0px; overflow: elide;
-                                            text: choice.group != DeviceGroup.missing ? choice.detail
-                                                : row.show-detail ? @tr("Not connected · {}", choice.detail) : @tr("Not connected");
-                                            color: choice.group == DeviceGroup.missing ? Theme.warning : Theme.muted;
+                                            text: row.state-text == "" ? choice.detail
+                                                : !row.show-detail ? row.state-text
+                                                : choice.group == DeviceGroup.missing ? @tr("Not connected · {}", choice.detail)
+                                                : choice.issue.id != "" ? @tr("Not suitable · {}", choice.detail)
+                                                : @tr("No access · {}", choice.detail);
+                                            color: row.state-text != "" ? Theme.warning : Theme.muted;
                                             font-size: Theme.font-caption;
                                         }
                                     }
@@ -254,8 +275,8 @@ export component DeviceDialogOverlay inherits DialogFrame {
                         VerticalLayout { alignment: center;
                             Image {
                                 width: 14px; height: 14px;
-                                source: root.manual-connected ? @image-url("icons/check.svg") : @image-url("icons/triangle-alert.svg");
-                                colorize: root.manual-connected ? Theme.success : Theme.warning;
+                                source: root.manual-connected && root.manual-issue.id == "" ? @image-url("icons/check.svg") : @image-url("icons/triangle-alert.svg");
+                                colorize: root.manual-connected && root.manual-issue.id == "" ? Theme.success : Theme.warning;
                             }
                         }
                         Text {
@@ -265,7 +286,12 @@ export component DeviceDialogOverlay inherits DialogFrame {
                             color: root.manual-connected ? Theme.text : Theme.warning;
                         }
                     }
-                    if root.manual-connected && !root.manual-match.exact: HorizontalLayout { spacing: Theme.space-m;
+                    if root.manual-issue.id != "": Text {
+                        accessible-live-region: polite;
+                        text: Locale.text(root.manual-issue);
+                        color: Theme.warning; font-size: Theme.font-body; wrap: word-wrap;
+                    }
+                    if root.manual-connected && root.manual-issue.id == "" && !root.manual-match.exact: HorizontalLayout { spacing: Theme.space-m;
                         Text {
                             min-width: 0px; horizontal-stretch: 1; wrap: word-wrap; vertical-alignment: center;
                             text: @tr("This path may change after reconnecting.");

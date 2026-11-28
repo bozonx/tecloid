@@ -3707,3 +3707,27 @@ msgstr "Estes atalhos aplicam-se à ação «Colar». O EIS envia texto diretame
 
 msgid "Sends up to 254 UTF-8 bytes directly. Requires a KDE Wayland session with EIS text support and portal permission."
 msgstr "Envia diretamente até 254 bytes UTF-8. Requer KDE Wayland com suporte a texto EIS e permissão do portal."
+
+msgid "Not suitable"
+msgstr "Não adequado"
+
+msgid "No access"
+msgstr "Sem acesso"
+
+msgid "Not suitable · {}"
+msgstr "Não adequado · {}"
+
+msgid "No access · {}"
+msgstr "Sem acesso · {}"
+
+msgid "This device has no keys, so it cannot be the keyboard."
+msgstr "Este dispositivo não tem teclas, por isso não pode ser o teclado."
+
+msgid "This is a mouse or touchpad interface, so it cannot be the keyboard. Select it as the mouse: its keys are remapped there too."
+msgstr "Esta é uma interface de rato ou touchpad, por isso não pode ser o teclado. Selecione-a como rato: as suas teclas também são remapeadas aí."
+
+msgid "This device reports pointer movement or controller buttons, so it cannot be the keyboard."
+msgstr "Este dispositivo comunica movimento do ponteiro ou botões de comando, por isso não pode ser o teclado."
+
+msgid "This is a keyboard interface without a pointer. Select it as the keyboard, and choose the mouse interface of the device here."
+msgstr "Esta é uma interface de teclado sem ponteiro. Selecione-a como teclado e escolha aqui a interface de rato do dispositivo."

@@ -32,24 +32,45 @@ impl MouseStatus {
     }
 }
 
-/// Check access without grabbing the mouse or touching its event stream.
-pub fn probe(path: Option<&str>) -> MouseStatus {
+/// Check the selected mouse without grabbing it. On Linux it is described
+/// from sysfs and not opened, so the check never wakes or blocks on the
+/// device; it may run on the UI thread. `keyboard` is the selected keyboard:
+/// one node cannot be both.
+pub fn probe(path: Option<&str>, keyboard: Option<&str>) -> MouseStatus {
     let Some(path) = path.filter(|path| !path.is_empty()) else {
         return MouseStatus::NotSelected;
     };
     #[cfg(target_os = "linux")]
     {
-        match evdev::Device::open(path) {
-            Ok(device) if super::linux::validate_mouse_capabilities(&device).is_err() => {
-                MouseStatus::Unsupported
-            }
-            Ok(_) => MouseStatus::Ready,
+        let node = std::path::Path::new(path);
+        if !node.exists() {
+            return MouseStatus::Missing;
+        }
+        if keyboard
+            .filter(|keyboard| !keyboard.is_empty())
+            .is_some_and(|keyboard| super::devices::same_device(keyboard, path))
+        {
+            return MouseStatus::InUse;
+        }
+        let fits = match super::linux::capabilities::of_path(node) {
+            Ok(capabilities) => capabilities.mouse().is_ok(),
+            // No sysfs entry (a sandbox, or not an input node): ask the device.
+            Err(_) => match evdev::Device::open(node) {
+                Ok(device) => super::linux::validate_mouse_capabilities(&device).is_ok(),
+                Err(error) => return MouseStatus::from_error(&error),
+            },
+        };
+        if !fits {
+            return MouseStatus::Unsupported;
+        }
+        match super::linux::readable(node) {
+            Ok(()) => MouseStatus::Ready,
             Err(error) => MouseStatus::from_error(&error),
         }
     }
     #[cfg(not(target_os = "linux"))]
     {
-        let _ = path;
+        let _ = (path, keyboard);
         MouseStatus::NotSelected
     }
 }
@@ -95,15 +116,19 @@ mod tests {
             MouseStatus::from_error(&ErrorKind::Other.into()),
             MouseStatus::Unavailable
         );
-        assert_eq!(probe(None), MouseStatus::NotSelected);
+        assert_eq!(probe(None, None), MouseStatus::NotSelected);
         #[cfg(target_os = "linux")]
         {
             let dir = tempfile::tempdir().unwrap();
             let path = dir.path().join("mouse");
-            assert_eq!(probe(path.to_str()), MouseStatus::Missing);
+            assert_eq!(probe(path.to_str(), None), MouseStatus::Missing);
             // A readable file that is no input device cannot be the mouse.
             std::fs::write(&path, "").unwrap();
-            assert_eq!(probe(path.to_str()), MouseStatus::Unavailable);
+            assert_eq!(probe(path.to_str(), None), MouseStatus::Unavailable);
+            // The keyboard's own node, under another name.
+            let link = dir.path().join("link");
+            std::os::unix::fs::symlink(&path, &link).unwrap();
+            assert_eq!(probe(link.to_str(), path.to_str()), MouseStatus::InUse);
         }
     }
 

@@ -8,14 +8,35 @@ pub struct KeyboardDevice {
     pub name: String,
 }
 
+/// Why the mapper cannot use an input device in a role.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
+pub enum RoleIssue {
+    /// No key to remap: a lid switch, a speaker, a jack sensor.
+    NoKeys,
+    /// Reports pointer movement or mouse or controller buttons, which the
+    /// keyboard grab would block.
+    PointerInput,
+    /// Not a relative pointer or touchpad: a keyboard interface, a
+    /// touchscreen, a pen tablet or a game controller.
+    NotPointer,
+}
+
 #[derive(Debug, Clone, Serialize)]
 pub struct InputDevice {
     pub path: String,
     pub name: String,
+    /// Suggested as a keyboard: it can be one and has letter keys.
     pub is_keyboard: bool,
+    /// Suggested as a mouse: it can be one and has left and right buttons.
     pub is_mouse: bool,
     /// Created by software (uinput) rather than attached hardware.
     pub is_virtual: bool,
+    /// Why the mapper cannot run it as the keyboard; `None` when it can.
+    pub keyboard_issue: Option<RoleIssue>,
+    /// Why the mapper cannot run it as the mouse; `None` when it can.
+    pub mouse_issue: Option<RoleIssue>,
+    /// Exists, but this user may not open it.
+    pub access_denied: bool,
 }
 
 /// An input device that exists but could not be opened.
@@ -28,9 +49,9 @@ pub struct UnavailableDevice {
     pub denied: bool,
 }
 
-/// Result of device discovery: the devices that could be opened together
-/// with those that could not, so a partial failure is not mistaken for an
-/// absent device.
+/// Result of device discovery: the devices that could be described, denied
+/// ones included, together with those that could not, so a partial failure
+/// is not mistaken for an absent device.
 #[derive(Debug, Clone, Default)]
 pub struct DeviceDiscovery {
     pub devices: Vec<InputDevice>,
@@ -38,9 +59,10 @@ pub struct DeviceDiscovery {
 }
 
 impl DeviceDiscovery {
-    /// Whether some device was hidden because access to it was denied.
+    /// Whether some device cannot be opened because access to it was denied.
     pub fn access_denied(&self) -> bool {
-        self.unavailable.iter().any(|device| device.denied)
+        self.devices.iter().any(|device| device.access_denied)
+            || self.unavailable.iter().any(|device| device.denied)
     }
 }
 

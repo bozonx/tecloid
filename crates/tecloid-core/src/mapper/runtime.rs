@@ -705,6 +705,9 @@ mod tests {
                     is_keyboard: true,
                     is_mouse: false,
                     is_virtual: false,
+                    keyboard_issue: None,
+                    mouse_issue: None,
+                    access_denied: false,
                 })
                 .collect())
         }

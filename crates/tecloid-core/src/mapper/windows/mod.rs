@@ -18,6 +18,7 @@ pub use guard::{dispatch as dispatch_input_guard, pid as input_guard_pid};
 pub use input::{type_unicode, type_unicode_with_progress};
 
 use super::config::MapperConfig;
+use super::devices::RoleIssue;
 use super::engine::{Engine, EngineOutput};
 use super::key_code::KeyCode;
 use super::output::{
@@ -52,6 +53,9 @@ pub fn list_input_devices() -> Result<Vec<InputDevice>, String> {
             is_keyboard: true,
             is_mouse: false,
             is_virtual: false,
+            keyboard_issue: None,
+            mouse_issue: Some(RoleIssue::NotPointer),
+            access_denied: false,
         },
         InputDevice {
             path: MOUSE_PATH.into(),
@@ -59,6 +63,9 @@ pub fn list_input_devices() -> Result<Vec<InputDevice>, String> {
             is_keyboard: false,
             is_mouse: true,
             is_virtual: false,
+            keyboard_issue: Some(RoleIssue::PointerInput),
+            mouse_issue: None,
+            access_denied: false,
         },
     ])
 }

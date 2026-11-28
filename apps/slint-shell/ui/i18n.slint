@@ -247,6 +247,10 @@ export global Locale {
         if m.id == "mouse-unsupported" { return @tr("This device is not a mouse or touchpad. Touchscreens, pen tablets and game controllers cannot be selected."); }
         if m.id == "mouse-in-use" { return @tr("The selected mouse is being intercepted as a keyboard. Select a different device."); }
         if m.id == "mouse-unavailable" { return @tr("Mouse input is unavailable. See the application log."); }
+        if m.id == "device-no-keys" { return @tr("This device has no keys, so it cannot be the keyboard."); }
+        if m.id == "device-select-as-mouse" { return @tr("This is a mouse or touchpad interface, so it cannot be the keyboard. Select it as the mouse: its keys are remapped there too."); }
+        if m.id == "device-pointer-input" { return @tr("This device reports pointer movement or controller buttons, so it cannot be the keyboard."); }
+        if m.id == "device-select-as-keyboard" { return @tr("This is a keyboard interface without a pointer. Select it as the keyboard, and choose the mouse interface of the device here."); }
         if m.id == "typing-discarded" { return @tr("Text insertion took too long. Keys typed meanwhile were discarded."); }
         if m.id == "retro-tap-invalid" { return @tr("Enter a late tap from 0 to 5000 ms."); }
         if m.id == "long-hold-invalid" { return @tr("Enter a long hold from 100 to 60000 ms."); }

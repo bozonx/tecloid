@@ -3691,3 +3691,27 @@ msgstr "Tyto zkratky platí pro akci Vložit. EIS odesílá text přímo, a to i
 
 msgid "Sends up to 254 UTF-8 bytes directly. Requires a KDE Wayland session with EIS text support and portal permission."
 msgstr "Odesílá přímo až 254 bajtů UTF-8. Vyžaduje KDE Wayland s podporou textu EIS a oprávnění portálu."
+
+msgid "Not suitable"
+msgstr "Nevhodné"
+
+msgid "No access"
+msgstr "Bez přístupu"
+
+msgid "Not suitable · {}"
+msgstr "Nevhodné · {}"
+
+msgid "No access · {}"
+msgstr "Bez přístupu · {}"
+
+msgid "This device has no keys, so it cannot be the keyboard."
+msgstr "Toto zařízení nemá klávesy, a proto nemůže být klávesnicí."
+
+msgid "This is a mouse or touchpad interface, so it cannot be the keyboard. Select it as the mouse: its keys are remapped there too."
+msgstr "Toto je rozhraní myši nebo touchpadu, a proto nemůže být klávesnicí. Vyberte ho jako myš: jeho klávesy se přemapují i tam."
+
+msgid "This device reports pointer movement or controller buttons, so it cannot be the keyboard."
+msgstr "Toto zařízení hlásí pohyb ukazatele nebo tlačítka ovladače, a proto nemůže být klávesnicí."
+
+msgid "This is a keyboard interface without a pointer. Select it as the keyboard, and choose the mouse interface of the device here."
+msgstr "Toto je rozhraní klávesnice bez ukazatele. Vyberte ho jako klávesnici a zde zvolte rozhraní myši tohoto zařízení."

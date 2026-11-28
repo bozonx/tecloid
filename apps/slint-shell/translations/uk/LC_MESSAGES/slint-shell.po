@@ -3707,3 +3707,27 @@ msgstr "Ці сполучення клавіш використовуються 
 
 msgid "Sends up to 254 UTF-8 bytes directly. Requires a KDE Wayland session with EIS text support and portal permission."
 msgstr "Надсилає до 254 байтів UTF-8 напряму. Потрібні KDE Wayland із підтримкою тексту EIS і дозвіл порталу."
+
+msgid "Not suitable"
+msgstr "Не підходить"
+
+msgid "No access"
+msgstr "Немає доступу"
+
+msgid "Not suitable · {}"
+msgstr "Не підходить · {}"
+
+msgid "No access · {}"
+msgstr "Немає доступу · {}"
+
+msgid "This device has no keys, so it cannot be the keyboard."
+msgstr "Цей пристрій не має клавіш, тому не може бути клавіатурою."
+
+msgid "This is a mouse or touchpad interface, so it cannot be the keyboard. Select it as the mouse: its keys are remapped there too."
+msgstr "Це інтерфейс миші або тачпада, тому він не може бути клавіатурою. Виберіть його як мишу: його клавіші перепризначаються й там."
+
+msgid "This device reports pointer movement or controller buttons, so it cannot be the keyboard."
+msgstr "Цей пристрій передає рух вказівника або кнопки контролера, тому не може бути клавіатурою."
+
+msgid "This is a keyboard interface without a pointer. Select it as the keyboard, and choose the mouse interface of the device here."
+msgstr "Це інтерфейс клавіатури без вказівника. Виберіть його як клавіатуру, а тут укажіть інтерфейс миші цього пристрою."

@@ -511,8 +511,25 @@ fn refresh_commands(ui: &SettingsWindow, document: &Document, state: &mut State)
     });
 }
 
-/// Picker rows for `devices`; a `saved` path that is not connected is kept
-/// as its own row so the choice is not lost.
+/// Why `device` cannot take the picker's role, as a message; `None` when it
+/// can.
+fn role_issue(device: &tecloid_core::mapper::devices::InputDevice, mouse: bool) -> Option<Msg> {
+    let (issue, other) = if mouse {
+        (device.mouse_issue, device.keyboard_issue)
+    } else {
+        (device.keyboard_issue, device.mouse_issue)
+    };
+    issue.map(|issue| Msg::DeviceUnsuitable {
+        mouse,
+        issue,
+        other_role: other.is_none(),
+    })
+}
+
+/// Picker rows for `devices`. Only devices the mapper accepts in this role
+/// are listed; the others stay as `Excluded` rows, so a typed path can say
+/// why it does not fit. A `saved` path that is not connected or does not
+/// fit is kept as its own row, so the choice is not lost.
 fn device_choices(
     devices: &[tecloid_core::mapper::devices::InputDevice],
     mouse: bool,
@@ -520,19 +537,35 @@ fn device_choices(
 ) -> Vec<DeviceChoice> {
     let mut choices = Vec::new();
     let saved = saved.trim();
-    if !saved.is_empty() && !devices.iter().any(|device| device.path == saved) {
-        choices.push(DeviceChoice {
+    let row = |device: &tecloid_core::mapper::devices::InputDevice, group| DeviceChoice {
+        label: devices::label(&device.name, &device.path).into(),
+        detail: devices::short_path(&device.path).into(),
+        path: device.path.clone().into(),
+        group,
+        issue: role_issue(device, mouse).unwrap_or(Msg::None).to_ui(),
+        denied: device.access_denied,
+        ..Default::default()
+    };
+    match devices.iter().find(|device| device.path == saved) {
+        _ if saved.is_empty() => {}
+        None => choices.push(DeviceChoice {
             label: devices::label("", saved).into(),
             detail: devices::short_path(saved).into(),
             path: saved.into(),
             group: DeviceGroup::Missing,
             ..Default::default()
-        });
+        }),
+        Some(device) if role_issue(device, mouse).is_some() => {
+            choices.push(row(device, DeviceGroup::Unsuitable));
+        }
+        Some(_) => {}
     }
     // Virtual devices (ydotoold, other remappers) also pass the keyboard
     // heuristic, but are never the keyboard the user types on.
     let group_of = |device: &tecloid_core::mapper::devices::InputDevice| {
-        if device.is_virtual {
+        if role_issue(device, mouse).is_some() {
+            DeviceGroup::Excluded
+        } else if device.is_virtual {
             DeviceGroup::VirtualDevice
         } else if if mouse {
             device.is_mouse
@@ -548,20 +581,21 @@ fn device_choices(
         DeviceGroup::Suggested,
         DeviceGroup::Other,
         DeviceGroup::VirtualDevice,
+        DeviceGroup::Excluded,
     ] {
         for device in devices.iter().filter(|device| group_of(device) == group) {
-            choices.push(DeviceChoice {
-                label: devices::label(&device.name, &device.path).into(),
-                detail: devices::short_path(&device.path).into(),
-                path: device.path.clone().into(),
-                group,
-                ..Default::default()
-            });
+            if group == DeviceGroup::Excluded && device.path == saved {
+                continue;
+            }
+            choices.push(row(device, group));
         }
     }
     // The suggested tab hides paths, so rows sharing a name keep theirs.
     let shown = |choice: &DeviceChoice| {
-        matches!(choice.group, DeviceGroup::Missing | DeviceGroup::Suggested)
+        matches!(
+            choice.group,
+            DeviceGroup::Missing | DeviceGroup::Unsuitable | DeviceGroup::Suggested
+        )
     };
     let labels: Vec<_> = choices
         .iter()
@@ -578,8 +612,8 @@ fn device_choices(
     choices
 }
 
-/// Rows matching `query`: the suggested devices and a missing saved one,
-/// or every device when `all`.
+/// Rows matching `query`: the suggested devices and a saved one that is
+/// missing or does not fit, or every listed device when `all`.
 fn filtered_devices(
     choices: ModelRc<DeviceChoice>,
     query: &str,
@@ -590,7 +624,12 @@ fn filtered_devices(
         choices
             .iter()
             .filter(|choice| {
-                (all || matches!(choice.group, DeviceGroup::Missing | DeviceGroup::Suggested))
+                choice.group != DeviceGroup::Excluded
+                    && (all
+                        || matches!(
+                            choice.group,
+                            DeviceGroup::Missing | DeviceGroup::Unsuitable | DeviceGroup::Suggested
+                        ))
                     && (choice.label.to_lowercase().contains(&query)
                         || choice.path.to_lowercase().contains(&query))
             })
@@ -622,6 +661,14 @@ fn find_device(choices: ModelRc<DeviceChoice>, path: &str) -> DeviceMatch {
         index: index.unwrap_or(-1),
         exact: false,
     }
+}
+
+/// Why the connected device `path` opens cannot take the picker's role.
+/// A missing device can still be chosen: it is checked once connected.
+fn unsuitable_choice(choices: ModelRc<DeviceChoice>, path: &str) -> Option<crate::ui::Message> {
+    let found = find_device(choices.clone(), path);
+    let choice = choices.row_data(usize::try_from(found.index).ok()?)?;
+    (!choice.issue.id.is_empty()).then_some(choice.issue)
 }
 
 /// Whether rows of `group` sit under a heading.
@@ -777,6 +824,7 @@ pub(crate) fn check_input_access(ui: &SettingsWindow) -> Vec<InputAccessIssue> {
         e.set_mouse_status(
             Msg::MouseStatus(tecloid_core::mapper::mouse::probe(
                 path(&e.get_mouse_device_path()).as_deref(),
+                path(&e.get_keyboard_device_path()).as_deref(),
             ))
             .to_ui(),
         );
@@ -969,6 +1017,10 @@ pub(super) fn bind(ui: &SettingsWindow, document: &Rc<Document>) {
 
     on!(ui, e.on_select_device, doc = document => |ui, value| {
         let e = ui.global::<SettingsEditor>();
+        if let Some(issue) = unsuitable_choice(e.get_input_devices(), &value) {
+            e.set_message(issue);
+            return false;
+        }
         e.set_keyboard_device_path(value.trim().into());
         e.invoke_save();
         let saved = doc.read().settings().input_device_path.clone();
@@ -981,6 +1033,10 @@ pub(super) fn bind(ui: &SettingsWindow, document: &Rc<Document>) {
 
     on!(ui, e.on_select_mouse, doc = document => |ui, value| {
         let e = ui.global::<SettingsEditor>();
+        if let Some(issue) = unsuitable_choice(e.get_mouse_devices(), &value) {
+            e.set_message(issue);
+            return false;
+        }
         e.set_mouse_device_path(value.trim().into());
         e.invoke_save();
         let saved = doc.read().settings().input_mouse_device_path.clone();

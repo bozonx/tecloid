@@ -50,6 +50,19 @@ tool codes (`BTN_TOUCH`, `BTN_TOOL_*`) and misc data stay in their `SYN_REPORT`
 frame. Touchscreens, pen tablets and game controllers are rejected as mice.
 Clicks are never held behind macros, text or popups, since pointer motion is not.
 
+Devices: one event node takes one role. `mapper::linux::capabilities` decides
+from the node's capability bitmaps which roles the mapper can run it in; the
+pickers list only those nodes, and the mapper refuses the rest with the same
+checks. A keyboard node must have keys and no pointer axes or `BTN_*` buttons;
+a node with keys and a touchpad is therefore only a mouse, whose keys go
+through the engine too. Multi-interface devices (receivers, keyboards with a
+touchpad) offer their keyboard node as the keyboard and their pointer node as
+the mouse. Discovery and the mouse status read the bitmaps, name, bus and
+`phys` from sysfs and check access with `faccessat`; nodes are not opened, so no
+driver wakes up and the UI thread never blocks on a device. A mouse path that
+is the keyboard's node is not grabbed as the mouse; the keyboard runs and the
+mouse status reports it.
+
 Distribution: tar.gz into `~/.local`, deb and rpm (nfpm), built on Ubuntu 22.04
 (glibc 2.35). Flathub/Snap are not possible: a sandbox cannot install the udev
 rule or open `/dev/uinput`.

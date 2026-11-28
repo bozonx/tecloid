@@ -306,6 +306,13 @@ pub enum Msg {
     /// Why the mapper cannot use the input devices.
     InputAccess(InputAccessIssue),
     MouseStatus(tecloid_core::mapper::mouse::MouseStatus),
+    /// Why a device cannot be the keyboard (`mouse` false) or the mouse.
+    DeviceUnsuitable {
+        mouse: bool,
+        issue: tecloid_core::mapper::devices::RoleIssue,
+        /// It fits the other role, so the message can point there.
+        other_role: bool,
+    },
     GameModeAutoDisabled,
     GameModeAutoUnavailable,
     GameModeAutoInactive,
@@ -482,6 +489,24 @@ impl Msg {
                 empty(),
                 0,
             ),
+            Self::DeviceUnsuitable {
+                mouse,
+                issue,
+                other_role,
+            } => {
+                use tecloid_core::mapper::devices::RoleIssue;
+                (
+                    match (mouse, issue, other_role) {
+                        (false, RoleIssue::NoKeys, _) => "device-no-keys",
+                        (false, _, true) => "device-select-as-mouse",
+                        (false, _, false) => "device-pointer-input",
+                        (true, _, true) => "device-select-as-keyboard",
+                        (true, _, false) => "mouse-unsupported",
+                    },
+                    empty(),
+                    0,
+                )
+            }
             Self::InputAccess(issue) => (
                 match issue {
                     InputAccessIssue::NoInputDevices => "input-access-no-devices",

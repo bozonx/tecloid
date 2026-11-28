@@ -3669,3 +3669,27 @@ msgstr "Бұл перне тіркесімдері «Қою» әрекетіне
 
 msgid "Sends up to 254 UTF-8 bytes directly. Requires a KDE Wayland session with EIS text support and portal permission."
 msgstr "254 байтқа дейінгі UTF-8 мәтінін тікелей жібереді. EIS мәтінін қолдайтын KDE Wayland және портал рұқсаты қажет."
+
+msgid "Not suitable"
+msgstr "Жарамсыз"
+
+msgid "No access"
+msgstr "Қатынау жоқ"
+
+msgid "Not suitable · {}"
+msgstr "Жарамсыз · {}"
+
+msgid "No access · {}"
+msgstr "Қатынау жоқ · {}"
+
+msgid "This device has no keys, so it cannot be the keyboard."
+msgstr "Бұл құрылғыда пернелер жоқ, сондықтан ол пернетақта бола алмайды."
+
+msgid "This is a mouse or touchpad interface, so it cannot be the keyboard. Select it as the mouse: its keys are remapped there too."
+msgstr "Бұл тінтуір немесе тачпад интерфейсі, сондықтан ол пернетақта бола алмайды. Оны тінтуір ретінде таңдаңыз: оның пернелері сол жерде де қайта тағайындалады."
+
+msgid "This device reports pointer movement or controller buttons, so it cannot be the keyboard."
+msgstr "Бұл құрылғы меңзер қозғалысын немесе контроллер батырмаларын жібереді, сондықтан ол пернетақта бола алмайды."
+
+msgid "This is a keyboard interface without a pointer. Select it as the keyboard, and choose the mouse interface of the device here."
+msgstr "Бұл меңзерсіз пернетақта интерфейсі. Оны пернетақта ретінде таңдаңыз, ал мұнда осы құрылғының тінтуір интерфейсін көрсетіңіз."

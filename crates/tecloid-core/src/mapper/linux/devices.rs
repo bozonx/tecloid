@@ -1,11 +1,12 @@
 //! Enumeration of Linux input devices (keyboards, mice) with stable
 //! `/dev/input/by-id` paths.
 
+use super::capabilities::Capabilities;
 use super::{VIRTUAL_DEVICE_NAME, VIRTUAL_POINTER_NAME};
 use crate::mapper::devices::{DeviceDiscovery, UnavailableDevice};
 use crate::mapper::{InputDevice, KeyboardDevice};
 use crate::platform::INPUT_DIR;
-use evdev::{Device, KeyCode};
+use evdev::Device;
 use std::collections::HashMap;
 use std::path::{Path, PathBuf};
 
@@ -49,27 +50,87 @@ fn stable_path(event: &Path, stable: &HashMap<PathBuf, PathBuf>) -> String {
         .into_owned()
 }
 
-/// What discovery needs from an opened event device.
+/// What discovery needs from an event device.
 struct ProbedDevice {
     name: String,
-    is_keyboard: bool,
-    is_mouse: bool,
+    capabilities: Capabilities,
     bus_virtual: bool,
     has_physical_path: bool,
     /// One of the mapper's own output devices.
     mapper_output: bool,
+    /// This user may not open it.
+    access_denied: bool,
 }
 
+/// Describe the node at `path` from sysfs, without opening it: opening runs
+/// the driver's open hook, which can wake a suspended device or, with a
+/// broken driver, block. The node is opened only where sysfs is missing.
 fn probe(path: &Path) -> std::io::Result<ProbedDevice> {
-    let dev = Device::open(path)?;
+    match probe_sysfs(path) {
+        Ok(device) => Ok(device),
+        Err(error) if error.kind() == std::io::ErrorKind::NotFound && !path.exists() => Err(error),
+        Err(error) => {
+            log::debug!("[mapper]   {}: sysfs: {error}; opening", path.display());
+            probe_open(path)
+        }
+    }
+}
+
+fn probe_sysfs(path: &Path) -> std::io::Result<ProbedDevice> {
+    let device = super::capabilities::sysfs_device(path)
+        .ok_or_else(|| std::io::Error::from(std::io::ErrorKind::NotFound))?;
+    let capabilities = Capabilities::from_sysfs(&device)?;
+    let text = |name: &str| {
+        std::fs::read_to_string(device.join(name))
+            .map(|text| text.trim().to_owned())
+            .unwrap_or_default()
+    };
+    let name = Some(text("name"))
+        .filter(|name| !name.is_empty())
+        .unwrap_or_else(|| "(unknown)".into());
+    let bus = u16::from_str_radix(&text("id/bustype"), 16).ok();
+    let access_denied = match readable(path) {
+        Ok(()) => false,
+        Err(error) if error.kind() == std::io::ErrorKind::PermissionDenied => true,
+        Err(error) => return Err(error),
+    };
     Ok(ProbedDevice {
-        name: dev.name().unwrap_or("(unknown)").to_string(),
-        is_keyboard: is_keyboard(&dev),
-        is_mouse: is_mouse(&dev),
+        mapper_output: is_mapper_output(path, &name),
+        name,
+        capabilities,
+        bus_virtual: bus == Some(evdev::BusType::BUS_VIRTUAL.0),
+        has_physical_path: !text("phys").is_empty(),
+        access_denied,
+    })
+}
+
+fn probe_open(path: &Path) -> std::io::Result<ProbedDevice> {
+    let dev = Device::open(path)?;
+    let name = dev.name().unwrap_or("(unknown)").to_string();
+    Ok(ProbedDevice {
+        mapper_output: is_mapper_output(path, &name),
+        name,
+        capabilities: Capabilities::of(&dev),
         bus_virtual: dev.input_id().bus_type() == evdev::BusType::BUS_VIRTUAL,
         has_physical_path: dev.physical_path().is_some_and(|path| !path.is_empty()),
-        mapper_output: is_mapper_output(path, &dev),
+        access_denied: false,
     })
+}
+
+/// Whether this user may open `path` for reading, checked without opening
+/// it (the permission bits and ACLs `open` would apply).
+pub(crate) fn readable(path: &Path) -> std::io::Result<()> {
+    use std::os::unix::ffi::OsStrExt;
+    let path = std::ffi::CString::new(path.as_os_str().as_bytes())
+        .map_err(|_| std::io::Error::from(std::io::ErrorKind::InvalidInput))?;
+    // SAFETY: `path` is a valid NUL-terminated string for the call's duration.
+    let rc =
+        unsafe { libc::faccessat(libc::AT_FDCWD, path.as_ptr(), libc::R_OK, libc::AT_EACCESS) };
+    if rc == 0 {
+        Ok(())
+    } else {
+        Err(std::io::Error::last_os_error())
+    }
 }
 
 /// `event*` nodes of `dir`, sorted.
@@ -88,8 +149,8 @@ fn event_paths(dir: &Path) -> Result<Vec<PathBuf>, String> {
     Ok(paths)
 }
 
-/// Every input device with the ones that could not be opened. Fails only
-/// when the directory is unreadable or no device at all could be opened.
+/// Every input device with the ones that could not be described. Fails only
+/// when the directory is unreadable or no device at all could be described.
 pub fn discover_input_devices() -> Result<DeviceDiscovery, String> {
     discover_in(event_paths(Path::new(INPUT_DIR))?, &stable_paths(), probe)
 }
@@ -122,14 +183,21 @@ fn discover_in(
                 continue;
             }
         };
+        let keyboard_issue = dev.capabilities.keyboard().err();
+        let mouse_issue = dev.capabilities.mouse().err();
         log::debug!(
-            "[mapper]   {}: name='{}' is_keyboard={} is_mouse={}",
+            "[mapper]   {}: name='{}' keyboard={:?} mouse={:?} denied={}",
             path.display(),
             dev.name,
-            dev.is_keyboard,
-            dev.is_mouse
+            keyboard_issue,
+            mouse_issue,
+            dev.access_denied
         );
         if dev.mapper_output {
+            continue;
+        }
+        // A denied switch or speaker is no reason to ask for access.
+        if dev.access_denied && keyboard_issue.is_some() && mouse_issue.is_some() {
             continue;
         }
         let path_to_store = stable_path(&path, stable);
@@ -139,9 +207,12 @@ fn discover_in(
         out.devices.push(InputDevice {
             path: path_to_store,
             name: dev.name,
-            is_keyboard: dev.is_keyboard,
-            is_mouse: dev.is_mouse,
+            is_keyboard: dev.capabilities.looks_like_keyboard(),
+            is_mouse: dev.capabilities.looks_like_mouse(),
             is_virtual,
+            keyboard_issue,
+            mouse_issue,
+            access_denied: dev.access_denied,
         });
     }
     if out.devices.is_empty()
@@ -152,6 +223,9 @@ fn discover_in(
     for device in &out.unavailable {
         log::warn!("[mapper] input device unavailable: {}", device.error);
     }
+    for device in out.devices.iter().filter(|device| device.access_denied) {
+        log::warn!("[mapper] input device access denied: {}", device.path);
+    }
     log::debug!(
         "[mapper] discover_input_devices -> {} devices, {} unavailable",
         out.devices.len(),
@@ -160,8 +234,15 @@ fn discover_in(
     Ok(out)
 }
 
+/// Devices this user can open.
 pub fn list_input_devices() -> Result<Vec<InputDevice>, String> {
-    discover_input_devices().map(|discovery| discovery.devices)
+    discover_input_devices().map(|discovery| {
+        discovery
+            .devices
+            .into_iter()
+            .filter(|device| !device.access_denied)
+            .collect()
+    })
 }
 
 pub fn list_keyboards() -> Result<Vec<KeyboardDevice>, String> {
@@ -186,47 +267,11 @@ pub fn list_mice() -> Result<Vec<KeyboardDevice>, String> {
         .collect())
 }
 
-/// Whether `dev` at `path` is one of the mapper's output devices. A pointer
-/// cloned from the selected mouse has that mouse's name; it is known by its
-/// device.
-fn is_mapper_output(path: &Path, dev: &Device) -> bool {
-    let name = dev.name();
-    name == Some(VIRTUAL_DEVICE_NAME)
-        || name == Some(VIRTUAL_POINTER_NAME)
-        || super::is_own_pointer(path)
-}
-
-fn is_keyboard(dev: &Device) -> bool {
-    let Some(keys) = dev.supported_keys() else {
-        return false;
-    };
-    // Heuristic: considered a keyboard if it reports several letter keys
-    // plus space and enter. Excludes mice, power buttons, sleep keys, etc.
-    let required = [
-        KeyCode::KEY_A,
-        KeyCode::KEY_S,
-        KeyCode::KEY_D,
-        KeyCode::KEY_F,
-        KeyCode::KEY_SPACE,
-        KeyCode::KEY_ENTER,
-    ];
-    // A node that also reports pointer input cannot run as the keyboard
-    // (the grab would block its pointer); it is offered as a mouse.
-    required.iter().all(|k| keys.contains(*k))
-        && super::validate_keyboard_capabilities(dev.supported_events(), Some(keys)).is_ok()
-}
-
-fn is_mouse(dev: &Device) -> bool {
-    let Some(keys) = dev.supported_keys() else {
-        return false;
-    };
-    // Heuristic: a pointer with left/right buttons. A node that also has
-    // letter keys (a gaming mouse's macro keys) is a mouse too: the keyboard
-    // backend cannot grab it, while its keys are still remapped as a mouse.
-    keys.contains(KeyCode::BTN_LEFT)
-        && keys.contains(KeyCode::BTN_RIGHT)
-        && !is_keyboard(dev)
-        && super::validate_mouse_capabilities(dev).is_ok()
+/// Whether the node at `path` named `name` is one of the mapper's output
+/// devices. A pointer cloned from the selected mouse has that mouse's name;
+/// it is known by its device.
+fn is_mapper_output(path: &Path, name: &str) -> bool {
+    name == VIRTUAL_DEVICE_NAME || name == VIRTUAL_POINTER_NAME || super::is_own_pointer(path)
 }
 
 #[cfg(test)]
@@ -238,13 +283,29 @@ mod tests {
     use std::path::PathBuf;
 
     fn device(name: &str, is_keyboard: bool) -> ProbedDevice {
+        use super::super::capabilities::Bits;
+        // EV_KEY with KEY_A, or EV_KEY + EV_REL with BTN_LEFT and REL_X/Y.
+        let capabilities = if is_keyboard {
+            super::Capabilities {
+                events: Bits::from_codes([1]),
+                keys: Bits::from_codes([30]),
+                ..Default::default()
+            }
+        } else {
+            super::Capabilities {
+                events: Bits::from_codes([1, 2]),
+                keys: Bits::from_codes([0x110, 0x111]),
+                relative: Bits::from_codes([0, 1]),
+                ..Default::default()
+            }
+        };
         ProbedDevice {
             name: name.into(),
-            is_keyboard,
-            is_mouse: !is_keyboard,
+            capabilities,
             bus_virtual: false,
             has_physical_path: true,
             mapper_output: false,
+            access_denied: false,
         }
     }
 
@@ -265,6 +326,47 @@ mod tests {
         })
         .unwrap();
         assert_eq!(discovery.devices.len(), 1);
+    }
+
+    #[test]
+    fn every_role_issue_and_denied_device_is_reported() {
+        let paths = ["event0", "event1", "event2", "event3"]
+            .map(|name| PathBuf::from("/x").join(name))
+            .to_vec();
+        let discovery = discover_in(paths, &HashMap::new(), |path| {
+            let name = path.file_name().unwrap().to_str().unwrap();
+            Ok(match name {
+                // Accessible, but no role fits: still listed, for its reason.
+                "event0" => ProbedDevice {
+                    capabilities: Default::default(),
+                    ..device("Lid Switch", true)
+                },
+                "event1" => ProbedDevice {
+                    access_denied: true,
+                    ..device("Keyboard", true)
+                },
+                // Denied and of no use: not worth asking for access.
+                "event2" => ProbedDevice {
+                    capabilities: Default::default(),
+                    access_denied: true,
+                    ..device("PC Speaker", true)
+                },
+                _ => device("Mouse", false),
+            })
+        })
+        .unwrap();
+        let names: Vec<_> = discovery.devices.iter().map(|d| d.name.as_str()).collect();
+        assert_eq!(names, ["Lid Switch", "Keyboard", "Mouse"]);
+        let [lid, keyboard, mouse] = &discovery.devices[..] else {
+            unreachable!()
+        };
+        use crate::mapper::devices::RoleIssue;
+        assert_eq!(lid.keyboard_issue, Some(RoleIssue::NoKeys));
+        assert_eq!(lid.mouse_issue, Some(RoleIssue::NotPointer));
+        assert!(keyboard.access_denied && keyboard.keyboard_issue.is_none());
+        assert_eq!(mouse.keyboard_issue, Some(RoleIssue::PointerInput));
+        assert!(mouse.mouse_issue.is_none() && mouse.is_mouse && !mouse.is_keyboard);
+        assert!(discovery.access_denied());
     }
 
     #[test]

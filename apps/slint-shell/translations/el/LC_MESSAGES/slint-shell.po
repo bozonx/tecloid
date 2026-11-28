@@ -3696,3 +3696,27 @@ msgstr "Αυτές οι συντομεύσεις ισχύουν για την ε
 
 msgid "Sends up to 254 UTF-8 bytes directly. Requires a KDE Wayland session with EIS text support and portal permission."
 msgstr "Στέλνει απευθείας έως 254 byte UTF-8. Απαιτεί KDE Wayland με υποστήριξη κειμένου EIS και άδεια από την πύλη."
+
+msgid "Not suitable"
+msgstr "Ακατάλληλο"
+
+msgid "No access"
+msgstr "Χωρίς πρόσβαση"
+
+msgid "Not suitable · {}"
+msgstr "Ακατάλληλο · {}"
+
+msgid "No access · {}"
+msgstr "Χωρίς πρόσβαση · {}"
+
+msgid "This device has no keys, so it cannot be the keyboard."
+msgstr "Αυτή η συσκευή δεν έχει πλήκτρα, άρα δεν μπορεί να είναι το πληκτρολόγιο."
+
+msgid "This is a mouse or touchpad interface, so it cannot be the keyboard. Select it as the mouse: its keys are remapped there too."
+msgstr "Αυτή είναι διεπαφή ποντικιού ή επιφάνειας αφής, άρα δεν μπορεί να είναι το πληκτρολόγιο. Επιλέξτε την ως ποντίκι: τα πλήκτρα της αντιστοιχίζονται και εκεί."
+
+msgid "This device reports pointer movement or controller buttons, so it cannot be the keyboard."
+msgstr "Αυτή η συσκευή αναφέρει κίνηση δείκτη ή κουμπιά χειριστηρίου, άρα δεν μπορεί να είναι το πληκτρολόγιο."
+
+msgid "This is a keyboard interface without a pointer. Select it as the keyboard, and choose the mouse interface of the device here."
+msgstr "Αυτή είναι διεπαφή πληκτρολογίου χωρίς δείκτη. Επιλέξτε την ως πληκτρολόγιο και εδώ επιλέξτε τη διεπαφή ποντικιού της συσκευής."

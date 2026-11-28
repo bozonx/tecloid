@@ -6,6 +6,9 @@ New entries go under `[Unreleased]`; `cargo release` turns it into a dated versi
 
 ## [Unreleased]
 
+- On Linux, the keyboard and mouse pickers list only devices the mapper can use in that role, so a device chosen from the list is never refused for its kind. A saved or typed device that does not fit is marked "Not suitable" with the reason, such as a touchpad interface that must be chosen as the mouse; devices without access are listed and marked "No access".
+- On Linux, choosing the keyboard's own device as the mouse no longer stops the mapper: the keyboard keeps working and the mouse status says why the mouse is not used. Devices without keys (lid switches, speakers) can no longer be chosen as the keyboard.
+- On Linux, finding input devices and checking the mouse no longer open the devices, so they do not wake suspended devices or wait on a slow driver.
 - The EIS settings explain that paste shortcuts control the Paste action, and typing method descriptions wrap without clipping.
 - The app icon has a friendlier expression, and the tray shows the same hand mascot in both active and paused states.
 - Linux text input settings list primary methods first and clipboard methods last. The wider selector shows the default marker, and the direct UTF-8 mode names the EIS request it uses (ei_text.utf8).

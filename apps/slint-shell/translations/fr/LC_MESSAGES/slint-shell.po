@@ -3728,3 +3728,27 @@ msgstr "Ces raccourcis servent à l’action « Coller ». EIS envoie le texte d
 
 msgid "Sends up to 254 UTF-8 bytes directly. Requires a KDE Wayland session with EIS text support and portal permission."
 msgstr "Envoie directement jusqu’à 254 octets UTF-8. Nécessite KDE Wayland avec la prise en charge du texte EIS et l’autorisation du portail."
+
+msgid "Not suitable"
+msgstr "Non adapté"
+
+msgid "No access"
+msgstr "Pas d’accès"
+
+msgid "Not suitable · {}"
+msgstr "Non adapté · {}"
+
+msgid "No access · {}"
+msgstr "Pas d’accès · {}"
+
+msgid "This device has no keys, so it cannot be the keyboard."
+msgstr "Cet appareil n’a pas de touches, il ne peut donc pas être le clavier."
+
+msgid "This is a mouse or touchpad interface, so it cannot be the keyboard. Select it as the mouse: its keys are remapped there too."
+msgstr "Ceci est une interface de souris ou de pavé tactile, elle ne peut donc pas être le clavier. Choisissez-la comme souris : ses touches y sont aussi remappées."
+
+msgid "This device reports pointer movement or controller buttons, so it cannot be the keyboard."
+msgstr "Cet appareil signale des mouvements de pointeur ou des boutons de manette, il ne peut donc pas être le clavier."
+
+msgid "This is a keyboard interface without a pointer. Select it as the keyboard, and choose the mouse interface of the device here."
+msgstr "Ceci est une interface de clavier sans pointeur. Choisissez-la comme clavier, et choisissez ici l’interface souris de l’appareil."

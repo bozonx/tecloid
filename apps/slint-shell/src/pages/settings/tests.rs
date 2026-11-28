@@ -30,44 +30,167 @@ fn found(
     }
 }
 
+use tecloid_core::mapper::devices::RoleIssue;
+
+fn input_device(
+    name: &str,
+    path: &str,
+    keyboard_issue: Option<RoleIssue>,
+    mouse_issue: Option<RoleIssue>,
+) -> tecloid_core::mapper::devices::InputDevice {
+    tecloid_core::mapper::devices::InputDevice {
+        name: name.into(),
+        path: path.into(),
+        is_keyboard: false,
+        is_mouse: false,
+        is_virtual: false,
+        keyboard_issue,
+        mouse_issue,
+        access_denied: false,
+    }
+}
+
+/// A power button (a keyboard, not suggested), a mouse, a keyboard.
 fn input_devices() -> Vec<tecloid_core::mapper::devices::InputDevice> {
-    [
-        ("Power button", "/dev/input/event0", false, false),
-        ("Mouse", "/dev/input/event1", false, true),
-        ("Клавиатура", "/dev/input/event2", true, false),
-    ]
-    .into_iter()
-    .map(
-        |(name, path, is_keyboard, is_mouse)| tecloid_core::mapper::devices::InputDevice {
-            name: name.into(),
-            path: path.into(),
-            is_keyboard,
-            is_mouse,
-            is_virtual: false,
+    vec![
+        input_device(
+            "Power button",
+            "/dev/input/event0",
+            None,
+            Some(RoleIssue::NotPointer),
+        ),
+        tecloid_core::mapper::devices::InputDevice {
+            is_mouse: true,
+            ..input_device(
+                "Mouse",
+                "/dev/input/event1",
+                Some(RoleIssue::PointerInput),
+                None,
+            )
         },
-    )
-    .collect()
+        tecloid_core::mapper::devices::InputDevice {
+            is_keyboard: true,
+            ..input_device(
+                "Клавиатура",
+                "/dev/input/event2",
+                None,
+                Some(RoleIssue::NotPointer),
+            )
+        },
+    ]
 }
 
 #[test]
-fn pickers_suggest_matching_devices_and_list_the_rest_under_all() {
+fn pickers_list_only_devices_the_role_accepts() {
     let devices = input_devices();
-    for (mouse, expected_path) in [(false, "/dev/input/event2"), (true, "/dev/input/event1")] {
-        let choices = device_choices(&devices, mouse, "");
-        let groups: Vec<_> = choices.iter().map(|choice| choice.group).collect();
-        assert_eq!(
-            groups,
-            [
-                DeviceGroup::Suggested,
-                DeviceGroup::Other,
-                DeviceGroup::Other
-            ]
-        );
-        assert_eq!(choices[0].path, expected_path);
+    let keyboards = device_choices(&devices, false, "");
+    let groups: Vec<_> = keyboards
+        .iter()
+        .map(|choice| (choice.group, choice.path.as_str()))
+        .collect();
+    assert_eq!(
+        groups,
+        [
+            (DeviceGroup::Suggested, "/dev/input/event2"),
+            (DeviceGroup::Other, "/dev/input/event0"),
+            (DeviceGroup::Excluded, "/dev/input/event1"),
+        ]
+    );
+    let mice = device_choices(&devices, true, "");
+    let groups: Vec<_> = mice.iter().map(|choice| choice.group).collect();
+    assert_eq!(
+        groups,
+        [
+            DeviceGroup::Suggested,
+            DeviceGroup::Excluded,
+            DeviceGroup::Excluded
+        ]
+    );
+    assert_eq!(mice[0].path, "/dev/input/event1");
+    for (choices, all) in [(keyboards, 2), (mice, 1)] {
         let model = ModelRc::new(VecModel::from(choices));
         assert_eq!(filtered_devices(model.clone(), "", false).row_count(), 1);
-        assert_eq!(filtered_devices(model, "", true).row_count(), 3);
+        // Excluded devices are never listed, not even under all devices.
+        assert_eq!(filtered_devices(model, "", true).row_count(), all);
     }
+}
+
+#[test]
+fn unsuitable_devices_say_why_and_the_saved_one_stays_visible() {
+    let mut devices = input_devices();
+    // One node with keys and a touchpad: only a mouse.
+    devices.push(input_device(
+        "Mini keyboard",
+        "/dev/input/event3",
+        Some(RoleIssue::PointerInput),
+        None,
+    ));
+    let issue = |mouse, path: &str| {
+        let choices = device_choices(&devices, mouse, "");
+        let model = ModelRc::new(VecModel::from(choices));
+        unsuitable_choice(model, path).map(|issue| issue.id.to_string())
+    };
+    assert_eq!(
+        issue(false, "/dev/input/event3").as_deref(),
+        Some("device-select-as-mouse")
+    );
+    assert_eq!(
+        issue(true, "/dev/input/event2").as_deref(),
+        Some("device-select-as-keyboard")
+    );
+    assert_eq!(
+        issue(true, "/dev/input/event0").as_deref(),
+        Some("device-select-as-keyboard")
+    );
+    assert_eq!(issue(true, "/dev/input/event3"), None);
+    assert_eq!(issue(false, "/dev/input/event2"), None);
+    // Missing devices are checked once connected.
+    assert_eq!(issue(false, "/dev/input/gone"), None);
+
+    // A saved choice that no longer fits stays first, with its reason.
+    let choices = device_choices(&devices, false, "/dev/input/event3");
+    assert_eq!(choices[0].group, DeviceGroup::Unsuitable);
+    assert_eq!(choices[0].issue.id, "device-select-as-mouse");
+    assert_eq!(
+        choices
+            .iter()
+            .filter(|c| c.path == "/dev/input/event3")
+            .count(),
+        1
+    );
+    let model = ModelRc::new(VecModel::from(choices));
+    for all in [false, true] {
+        let filtered = filtered_devices(model.clone(), "", all);
+        assert_eq!(filtered.row_data(0).unwrap().path, "/dev/input/event3");
+    }
+
+    let lid = input_device(
+        "Lid",
+        "/dev/input/event4",
+        Some(RoleIssue::NoKeys),
+        Some(RoleIssue::NotPointer),
+    );
+    let choices = device_choices(std::slice::from_ref(&lid), false, "");
+    assert_eq!(choices[0].issue.id, "device-no-keys");
+    let choices = device_choices(std::slice::from_ref(&lid), true, "");
+    assert_eq!(choices[0].issue.id, "mouse-unsupported");
+    let pad = input_device(
+        "Gamepad",
+        "/dev/input/event5",
+        Some(RoleIssue::PointerInput),
+        Some(RoleIssue::NotPointer),
+    );
+    let choices = device_choices(std::slice::from_ref(&pad), false, "");
+    assert_eq!(choices[0].issue.id, "device-pointer-input");
+}
+
+#[test]
+fn denied_devices_are_listed_and_marked() {
+    let mut devices = input_devices();
+    devices[2].access_denied = true;
+    let choices = device_choices(&devices, false, "");
+    assert_eq!(choices[0].path, "/dev/input/event2");
+    assert!(choices[0].denied && choices[0].group == DeviceGroup::Suggested);
 }
 
 #[test]
@@ -94,9 +217,14 @@ fn search_matches_names_and_paths_within_the_tab() {
         filtered_devices(model.clone(), "mouse", false).row_count(),
         0
     );
-    let filtered = filtered_devices(model, "mouse", true);
+    // The mouse cannot be the keyboard, so it is not found at all.
+    assert_eq!(
+        filtered_devices(model.clone(), "mouse", true).row_count(),
+        0
+    );
+    let filtered = filtered_devices(model, "power", true);
     assert_eq!(filtered.row_count(), 1);
-    assert_eq!(filtered.row_data(0).unwrap().path, "/dev/input/event1");
+    assert_eq!(filtered.row_data(0).unwrap().path, "/dev/input/event0");
 }
 
 #[test]
@@ -107,7 +235,7 @@ fn saved_unavailable_path_stays_listed_as_not_connected() {
     let model = ModelRc::new(VecModel::from(choices));
     // Shown in both tabs, so the current choice is never hidden.
     assert_eq!(filtered_devices(model.clone(), "", false).row_count(), 2);
-    assert_eq!(filtered_devices(model, "", true).row_count(), 4);
+    assert_eq!(filtered_devices(model, "", true).row_count(), 3);
     let connected = device_choices(&input_devices(), false, "/dev/input/event2");
     assert!(connected.iter().all(|c| c.group != DeviceGroup::Missing));
 }
@@ -158,8 +286,15 @@ fn suggested_rows_sharing_a_name_keep_their_path() {
 #[test]
 fn virtual_group_rows_start_under_a_heading() {
     let mut devices = input_devices();
+    devices.push(input_device(
+        "Other keypad",
+        "/dev/input/event9",
+        None,
+        None,
+    ));
     devices[0].is_virtual = true;
     let model = ModelRc::new(VecModel::from(device_choices(&devices, false, "")));
+    let model = filtered_devices(model, "", true);
     // Suggested, other, then the virtual group with its heading.
     assert_eq!(device_offset(model.clone(), 2, 44, 28), 88);
     assert_eq!(device_offset(model, 3, 44, 28), 88 + 44 + 28);

@@ -411,11 +411,12 @@ impl App {
         let mouse = if status.running && !status.waiting_for_device {
             status.mouse_status
         } else {
-            let path = self
-                .settings
-                .global::<crate::ui::SettingsEditor>()
-                .get_mouse_device_path();
-            tecloid_core::mapper::mouse::probe(Some(path.as_str()))
+            let editor = self.settings.global::<crate::ui::SettingsEditor>();
+            let (path, keyboard) = (
+                editor.get_mouse_device_path(),
+                editor.get_keyboard_device_path(),
+            );
+            tecloid_core::mapper::mouse::probe(Some(path.as_str()), Some(keyboard.as_str()))
         };
         self.settings
             .global::<crate::ui::SettingsEditor>()

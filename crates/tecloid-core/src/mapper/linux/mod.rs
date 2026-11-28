@@ -1,6 +1,7 @@
 //! Linux mapper backend: grabs keyboards through evdev, runs the engine and
 //! emits through uinput.
 
+pub(crate) mod capabilities;
 mod devices;
 mod io;
 
@@ -26,6 +27,7 @@ impl PopupTextTarget {
     }
 }
 
+pub(crate) use devices::readable;
 pub use devices::{discover_input_devices, list_input_devices, list_keyboards, list_mice};
 
 use super::config::MapperConfig;
@@ -695,15 +697,19 @@ fn run_device(
     ready: &AtomicBool,
     wake_rx: OwnedFd,
 ) -> Result<(), String> {
-    validate_keyboard_capabilities(device.supported_events(), device.supported_keys())?;
+    validate_keyboard_capabilities(&device)?;
     let keyboard = std::fs::metadata(device_path).map_err(|e| format!("stat keyboard: {e}"))?;
-    if let Some(mouse_path) = mouse_path
-        && let Ok(mouse) = std::fs::metadata(mouse_path)
-        && keyboard.rdev() == mouse.rdev()
-        && keyboard.ino() == mouse.ino()
-    {
-        return Err("Keyboard and mouse must use different input devices".into());
-    }
+    // One node cannot run in both roles. The keyboard keeps working and the
+    // mouse reports why it is not used.
+    let mouse_path = mouse_path.filter(|mouse_path| {
+        let same = std::fs::metadata(mouse_path)
+            .is_ok_and(|mouse| keyboard.rdev() == mouse.rdev() && keyboard.ino() == mouse.ino());
+        if same {
+            log::warn!("[mapper] mouse {mouse_path} is the keyboard device; not used as the mouse");
+            mouse_status.set(super::mouse::MouseStatus::InUse);
+        }
+        !same
+    });
     wait_for_released_keys(&device, &stop);
     device.grab().map_err(|e| {
         format!("grab {device_path} (check device permissions and active local session): {e}")
@@ -846,56 +852,24 @@ fn virtual_keyboard_bus(physical: BusType) -> BusType {
     }
 }
 
-fn validate_keyboard_capabilities(
-    events: &evdev::AttributeSetRef<evdev::EventType>,
-    keys: Option<&evdev::AttributeSetRef<KeyCode>>,
-) -> Result<(), String> {
-    if events.contains(evdev::EventType::RELATIVE)
-        || events.contains(evdev::EventType::ABSOLUTE)
-        || keys.is_some_and(|keys| {
-            keys.iter()
-                .any(|key| NON_KEYBOARD_BUTTON_CODES.contains(&key.code()))
+/// Refuse a keyboard node the mapper cannot run (see
+/// [`capabilities::Capabilities::keyboard`]).
+fn validate_keyboard_capabilities(device: &Device) -> Result<(), String> {
+    use crate::mapper::devices::RoleIssue;
+    capabilities::Capabilities::of(device)
+        .keyboard()
+        .map_err(|issue| match issue {
+            RoleIssue::NoKeys => "This input device has no keys to remap; select a keyboard".into(),
+            _ => "This input device also provides pointer movement or non-keyboard buttons; select its separate keyboard interface to avoid blocking those inputs".into(),
         })
-    {
-        return Err("This input device also provides pointer movement or non-keyboard buttons; select its separate keyboard interface to avoid blocking those inputs".into());
-    }
-    Ok(())
 }
 
-/// A selected mouse must be a relative pointer or a touchpad. Touchscreens,
-/// tablets and joysticks report absolute positions or tools that a
-/// grab-and-replay pointer cannot forward faithfully, so they stay with the
-/// desktop.
+/// A selected mouse must be a relative pointer or a touchpad (see
+/// [`capabilities::Capabilities::mouse`]).
 pub(crate) fn validate_mouse_capabilities(mouse: &Device) -> Result<(), String> {
-    pointer_capabilities(
-        mouse.properties(),
-        mouse.supported_keys(),
-        mouse.supported_relative_axes(),
-        mouse.supported_absolute_axes(),
-    )
-}
-
-fn pointer_capabilities(
-    properties: &evdev::AttributeSetRef<evdev::PropType>,
-    keys: Option<&evdev::AttributeSetRef<KeyCode>>,
-    relative: Option<&evdev::AttributeSetRef<evdev::RelativeAxisCode>>,
-    absolute: Option<&evdev::AttributeSetRef<evdev::AbsoluteAxisCode>>,
-) -> Result<(), String> {
-    use evdev::{AbsoluteAxisCode as Abs, RelativeAxisCode as Rel};
-    let has_key = |key| keys.is_some_and(|keys| keys.contains(key));
-    let relative_pointer =
-        relative.is_some_and(|axes| axes.contains(Rel::REL_X) && axes.contains(Rel::REL_Y));
-    let touchpad = has_key(KeyCode::BTN_TOOL_FINGER)
-        && absolute.is_some_and(|axes| axes.contains(Abs::ABS_X) && axes.contains(Abs::ABS_Y));
-    if properties.contains(evdev::PropType::DIRECT)
-        || has_key(KeyCode::BTN_TOOL_PEN)
-        || has_key(KeyCode::BTN_STYLUS)
-        || !has_key(KeyCode::BTN_LEFT)
-        || !(relative_pointer || touchpad)
-    {
-        return Err("this device is not a mouse or touchpad (touchscreens, pen tablets and game controllers cannot be selected)".into());
-    }
-    Ok(())
+    capabilities::Capabilities::of(mouse).mouse().map_err(|_| {
+        "this device is not a mouse or touchpad (touchscreens, pen tablets and game controllers cannot be selected)".into()
+    })
 }
 
 fn run_loop<D: LoopDriver>(
@@ -1114,21 +1088,6 @@ mod tests {
     }
 
     #[test]
-    fn pointer_interfaces_are_rejected_before_grabbing() {
-        let mut events = evdev::AttributeSet::new();
-        events.insert(evdev::EventType::KEY);
-        assert!(super::validate_keyboard_capabilities(&events, None).is_ok());
-        let mut keys = evdev::AttributeSet::new();
-        keys.insert(evdev::KeyCode::BTN_LEFT);
-        assert!(super::validate_keyboard_capabilities(&events, Some(&keys)).is_err());
-        for axis in [evdev::EventType::RELATIVE, evdev::EventType::ABSOLUTE] {
-            let mut pointer = events.clone();
-            pointer.insert(axis);
-            assert!(super::validate_keyboard_capabilities(&pointer, None).is_err());
-        }
-    }
-
-    #[test]
     fn built_in_keyboard_stays_built_in_for_touchpad_pairing() {
         use evdev::BusType;
         assert_eq!(
@@ -1142,51 +1101,6 @@ mod tests {
         ] {
             assert_eq!(super::virtual_keyboard_bus(other), BusType::BUS_USB);
         }
-    }
-
-    #[test]
-    fn only_pointers_and_touchpads_are_accepted_as_mice() {
-        use evdev::{
-            AbsoluteAxisCode as Abs, AttributeSet, KeyCode as K, PropType, RelativeAxisCode as Rel,
-        };
-        let keys = |codes: &[K]| codes.iter().copied().collect::<AttributeSet<K>>();
-        let rel: AttributeSet<Rel> = [Rel::REL_X, Rel::REL_Y].into_iter().collect();
-        let abs: AttributeSet<Abs> = [Abs::ABS_X, Abs::ABS_Y].into_iter().collect();
-        let none = AttributeSet::<PropType>::new();
-        let check = |props: &AttributeSet<PropType>, k: &[K], r: bool, a: bool| {
-            super::pointer_capabilities(
-                props,
-                Some(&keys(k)),
-                r.then_some(&*rel),
-                a.then_some(&*abs),
-            )
-            .is_ok()
-        };
-        assert!(check(&none, &[K::BTN_LEFT, K::BTN_RIGHT], true, false));
-        let mut buttonpad = AttributeSet::new();
-        buttonpad.insert(PropType::BUTTONPAD);
-        assert!(check(
-            &buttonpad,
-            &[K::BTN_LEFT, K::BTN_TOOL_FINGER],
-            false,
-            true
-        ));
-        // Pen tablet, touchscreen, gamepad.
-        assert!(!check(
-            &none,
-            &[K::BTN_LEFT, K::BTN_TOOL_PEN, K::BTN_STYLUS],
-            false,
-            true
-        ));
-        let mut direct = AttributeSet::new();
-        direct.insert(PropType::DIRECT);
-        assert!(!check(
-            &direct,
-            &[K::BTN_LEFT, K::BTN_TOOL_FINGER],
-            false,
-            true
-        ));
-        assert!(!check(&none, &[K::BTN_SOUTH], false, true));
     }
 
     /// Scripted device opens for [`super::reconnect_loop`]: each entry is

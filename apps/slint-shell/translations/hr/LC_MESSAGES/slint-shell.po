@@ -3697,3 +3697,27 @@ msgstr "Ovi prečaci vrijede za radnju „Zalijepi”. EIS šalje tekst izravno,
 
 msgid "Sends up to 254 UTF-8 bytes directly. Requires a KDE Wayland session with EIS text support and portal permission."
 msgstr "Izravno šalje do 254 bajta UTF-8. Potreban je KDE Wayland s podrškom za EIS tekst i dopuštenje portala."
+
+msgid "Not suitable"
+msgstr "Nije prikladno"
+
+msgid "No access"
+msgstr "Nema pristupa"
+
+msgid "Not suitable · {}"
+msgstr "Nije prikladno · {}"
+
+msgid "No access · {}"
+msgstr "Nema pristupa · {}"
+
+msgid "This device has no keys, so it cannot be the keyboard."
+msgstr "Ovaj uređaj nema tipke pa ne može biti tipkovnica."
+
+msgid "This is a mouse or touchpad interface, so it cannot be the keyboard. Select it as the mouse: its keys are remapped there too."
+msgstr "Ovo je sučelje miša ili dodirne plohe pa ne može biti tipkovnica. Odaberite ga kao miš: njegove se tipke i ondje preslikavaju."
+
+msgid "This device reports pointer movement or controller buttons, so it cannot be the keyboard."
+msgstr "Ovaj uređaj javlja pomicanje pokazivača ili tipke kontrolera pa ne može biti tipkovnica."
+
+msgid "This is a keyboard interface without a pointer. Select it as the keyboard, and choose the mouse interface of the device here."
+msgstr "Ovo je sučelje tipkovnice bez pokazivača. Odaberite ga kao tipkovnicu, a ovdje odaberite sučelje miša tog uređaja."

@@ -3674,3 +3674,27 @@ msgstr "Ezek a gyorsbillentyűk a Beillesztés művelethez tartoznak. Az EIS kö
 
 msgid "Sends up to 254 UTF-8 bytes directly. Requires a KDE Wayland session with EIS text support and portal permission."
 msgstr "Közvetlenül küld legfeljebb 254 bájt UTF-8 szöveget. EIS-szövegtámogatással rendelkező KDE Wayland és portálengedély szükséges."
+
+msgid "Not suitable"
+msgstr "Nem megfelelő"
+
+msgid "No access"
+msgstr "Nincs hozzáférés"
+
+msgid "Not suitable · {}"
+msgstr "Nem megfelelő · {}"
+
+msgid "No access · {}"
+msgstr "Nincs hozzáférés · {}"
+
+msgid "This device has no keys, so it cannot be the keyboard."
+msgstr "Ennek az eszköznek nincsenek billentyűi, ezért nem lehet a billentyűzet."
+
+msgid "This is a mouse or touchpad interface, so it cannot be the keyboard. Select it as the mouse: its keys are remapped there too."
+msgstr "Ez egér- vagy érintőpad-interfész, ezért nem lehet a billentyűzet. Válassza egérként: a billentyűi ott is átkiosztásra kerülnek."
+
+msgid "This device reports pointer movement or controller buttons, so it cannot be the keyboard."
+msgstr "Ez az eszköz mutatómozgást vagy játékvezérlő-gombokat jelez, ezért nem lehet a billentyűzet."
+
+msgid "This is a keyboard interface without a pointer. Select it as the keyboard, and choose the mouse interface of the device here."
+msgstr "Ez mutató nélküli billentyűzet-interfész. Válassza billentyűzetként, itt pedig az eszköz egérinterfészét válassza."

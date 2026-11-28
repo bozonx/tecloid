@@ -103,36 +103,10 @@ pub(crate) fn remappable_input(path: &Path) -> bool {
     if path.parent() != Some(Path::new(INPUT_DIR)) {
         return true;
     }
-    let Some(name) = path.file_name() else {
-        return true;
-    };
-    let Ok(bitmap) = fs::read_to_string(
-        Path::new("/sys/class/input")
-            .join(name)
-            .join("device/capabilities/key"),
-    ) else {
-        return true;
-    };
-    remappable_keys(&bitmap)
-}
-
-#[cfg(target_os = "linux")]
-fn remappable_keys(bitmap: &str) -> bool {
-    let words: Option<Vec<usize>> = bitmap
-        .split_whitespace()
-        .rev()
-        .map(|word| usize::from_str_radix(word, 16).ok())
-        .collect();
-    let Some(words) = words else {
-        return true;
-    };
-    let has = |bit: usize| {
-        words
-            .get(bit / usize::BITS as usize)
-            .is_some_and(|word| word & (1usize << (bit % usize::BITS as usize)) != 0)
-    };
-    // KEY_A/S/D/F, SPACE, ENTER; BTN_LEFT/RIGHT, matching discovery.
-    [30, 31, 32, 33, 57, 28].into_iter().all(has) || (has(272) && has(273))
+    // Keyboards and mice the pickers would suggest, as in discovery.
+    crate::mapper::linux::capabilities::of_path(&path).map_or(true, |capabilities| {
+        capabilities.looks_like_keyboard() || capabilities.looks_like_mouse()
+    })
 }
 
 /// Check the device access the mapper needs before it is started. With a
@@ -163,14 +137,11 @@ fn input_access_issues_at(
 ) -> Vec<InputAccessIssue> {
     let mut issues = Vec::new();
     let input = match keyboard {
-        Some(path) => OpenOptions::new()
-            .read(true)
-            .open(path)
-            .map(|_| ())
-            .map_err(|error| match error.kind() {
-                ErrorKind::NotFound => InputAccessIssue::KeyboardMissing,
-                _ => InputAccessIssue::InputDenied,
-            }),
+        // Permissions are checked without opening: no driver is woken.
+        Some(path) => crate::mapper::linux::readable(path).map_err(|error| match error.kind() {
+            ErrorKind::NotFound => InputAccessIssue::KeyboardMissing,
+            _ => InputAccessIssue::InputDenied,
+        }),
         None => {
             let events: Vec<_> = fs::read_dir(input_dir)
                 .into_iter()
@@ -186,12 +157,9 @@ fn input_access_issues_at(
             if events.is_empty() {
                 Err(InputAccessIssue::NoInputDevices)
             } else if events.iter().any(|path| {
-                OpenOptions::new()
-                    .read(true)
-                    .open(path)
-                    .is_err_and(|error| {
-                        error.kind() == ErrorKind::PermissionDenied && remappable_input(path)
-                    })
+                crate::mapper::linux::readable(path).is_err_and(|error| {
+                    error.kind() == ErrorKind::PermissionDenied && remappable_input(path)
+                })
             }) {
                 Err(InputAccessIssue::InputDenied)
             } else {
@@ -212,28 +180,6 @@ fn input_access_issues_at(
 #[cfg(all(test, target_os = "linux"))]
 mod tests {
     use super::{InputAccessIssue, input_access_issues_at};
-
-    #[test]
-    fn denied_nodes_are_classified_without_opening_them() {
-        fn bitmap(bits: &[usize]) -> String {
-            let mut words = vec![0usize; 274usize.div_ceil(usize::BITS as usize)];
-            for bit in bits {
-                words[bit / usize::BITS as usize] |= 1usize << (bit % usize::BITS as usize);
-            }
-            words
-                .iter()
-                .rev()
-                .map(|word| format!("{word:x}"))
-                .collect::<Vec<_>>()
-                .join(" ")
-        }
-        assert!(super::remappable_keys(&bitmap(&[30, 31, 32, 33, 57, 28])));
-        assert!(super::remappable_keys(&bitmap(&[272, 273])));
-        for bits in [&[116][..], &[113, 114, 115], &[], &[272]] {
-            assert!(!super::remappable_keys(&bitmap(bits)));
-        }
-        assert!(super::remappable_keys("invalid"));
-    }
 
     use std::fs;
     use std::path::PathBuf;

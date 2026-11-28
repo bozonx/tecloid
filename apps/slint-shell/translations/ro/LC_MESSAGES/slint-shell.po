@@ -3714,3 +3714,27 @@ msgstr "Aceste scurtături se aplică acțiunii „Lipește”. EIS trimite text
 
 msgid "Sends up to 254 UTF-8 bytes directly. Requires a KDE Wayland session with EIS text support and portal permission."
 msgstr "Trimite direct până la 254 de octeți UTF-8. Necesită KDE Wayland cu suport pentru text EIS și permisiunea portalului."
+
+msgid "Not suitable"
+msgstr "Nepotrivit"
+
+msgid "No access"
+msgstr "Fără acces"
+
+msgid "Not suitable · {}"
+msgstr "Nepotrivit · {}"
+
+msgid "No access · {}"
+msgstr "Fără acces · {}"
+
+msgid "This device has no keys, so it cannot be the keyboard."
+msgstr "Acest dispozitiv nu are taste, deci nu poate fi tastatura."
+
+msgid "This is a mouse or touchpad interface, so it cannot be the keyboard. Select it as the mouse: its keys are remapped there too."
+msgstr "Aceasta este o interfață de mouse sau touchpad, deci nu poate fi tastatura. Selectați-o ca mouse: tastele sale sunt remapate și acolo."
+
+msgid "This device reports pointer movement or controller buttons, so it cannot be the keyboard."
+msgstr "Acest dispozitiv raportează mișcarea cursorului sau butoane de controler, deci nu poate fi tastatura."
+
+msgid "This is a keyboard interface without a pointer. Select it as the keyboard, and choose the mouse interface of the device here."
+msgstr "Aceasta este o interfață de tastatură fără cursor. Selectați-o ca tastatură și alegeți aici interfața de mouse a dispozitivului."
