@@ -7,7 +7,7 @@ import { PageContent, ScrollView } from "scroll.slint";
 import { AppState } from "app-state.slint";
 import { Alert, Badge, Divider, FieldLabel, IconButton, InfoTip, ButtonGroup } from "controls.slint";
 import { KeymapLibrary } from "library.slint";
-import { DeviceChoice, DeviceDialog, InputNodeLabels } from "device-picker.slint";
+import { DeviceChoice, DeviceDialog, InputNodeIcon, InputNodeLabels } from "device-picker.slint";
 import { Theme } from "theme.slint";
 import { Locale, Message } from "i18n.slint";
 import { Button, CheckBox } from "std-widgets.slint";
@@ -593,18 +593,51 @@ export component SettingsPage inherits PageLayout {
                             color: Theme.warning; wrap: word-wrap;
                         }
                         if AppState.is-linux: VerticalLayout { spacing: Theme.space-s;
-                            for node in DeviceDialog.summary: HorizontalLayout { spacing: Theme.space-m;
-                                ElidedText { text: node.label; color: Theme.text; }
-                                InputNodeLabels { node: node; vertical-alignment: center; }
-                                if node.missing || node.denied || !node.supported: Text {
-                                    text: node.missing ? @tr("Not connected") : node.denied ? @tr("No access") : @tr("Not suitable");
-                                    color: Theme.warning; vertical-alignment: center;
+                            if DeviceDialog.summary.length > 0: Rectangle {
+                                border-radius: Theme.radius;
+                                border-width: 1px;
+                                border-color: Theme.divider;
+                                VerticalLayout { padding: Theme.space-xs;
+                                    for node[index] in DeviceDialog.summary: VerticalLayout {
+                                        if index > 0: Rectangle { height: 1px; background: Theme.divider; }
+                                        HorizontalLayout { spacing: Theme.space-m; padding-left: Theme.space-m; padding-right: Theme.space-2xs; min-height: 36px;
+                                            VerticalLayout { alignment: center; InputNodeIcon { node: node; } }
+                                            ElidedText { text: node.label; color: Theme.text; vertical-alignment: center; horizontal-stretch: 1; }
+                                            InputNodeLabels { node: node; vertical-alignment: center; width: 96px; horizontal-stretch: 0; }
+                                            HorizontalLayout { spacing: Theme.space-xs; width: 130px; horizontal-stretch: 0;
+                                                VerticalLayout { alignment: center;
+                                                    Rectangle {
+                                                        width: 8px; height: 8px; border-radius: 4px;
+                                                        background: node.missing || node.denied || !node.supported ? transparent : Theme.success;
+                                                        border-width: 1px;
+                                                        border-color: node.missing || node.denied || !node.supported ? Theme.warning : Theme.success;
+                                                    }
+                                                }
+                                                Text {
+                                                    text: node.missing ? @tr("Not connected") : node.denied ? @tr("No access") : !node.supported ? @tr("Not suitable") : @tr("Connected");
+                                                    color: node.missing || node.denied || !node.supported ? Theme.warning : Theme.muted;
+                                                    font-size: Theme.font-caption;
+                                                    vertical-alignment: center;
+                                                }
+                                            }
+                                            VerticalLayout { alignment: center;
+                                                IconButton {
+                                                    icon: @image-url("icons/x.svg");
+                                                    label: @tr("Remove device");
+                                                    size: 28px;
+                                                    enabled: AppState.mapper-supported && !AppState.mapper-busy;
+                                                    clicked => { DeviceDialog.remove(node.path); }
+                                                }
+                                            }
+                                        }
+                                    }
                                 }
                             }
                             if DeviceDialog.summary.length == 0: Text { text: @tr("Not selected"); color: Theme.muted; }
                             HorizontalLayout { alignment: start;
                                 Button {
-                                    text: @tr("Change");
+                                    text: DeviceDialog.summary.length == 0 ? @tr("Select devices") : @tr("Change");
+                                    primary: DeviceDialog.summary.length == 0;
                                     enabled: AppState.mapper-supported && !AppState.mapper-busy;
                                     clicked => { DeviceDialog.begin(); }
                                 }

@@ -3651,3 +3651,30 @@ msgstr "所選裝置上的按鍵"
 
 msgid "Touchpad"
 msgstr "觸控板"
+
+msgid "Selected devices"
+msgstr "已選裝置"
+
+msgid "Other devices"
+msgstr "其他裝置"
+
+msgid "System devices"
+msgstr "系統裝置"
+
+msgid "Interfaces: {}"
+msgstr "介面：{}"
+
+msgid "Show paths"
+msgstr "顯示路徑"
+
+msgid "Add by path…"
+msgstr "依路徑新增…"
+
+msgid "Connected"
+msgstr "已連線"
+
+msgid "Remove device"
+msgstr "移除裝置"
+
+msgid "Select devices"
+msgstr "選擇裝置"

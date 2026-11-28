@@ -3652,3 +3652,30 @@ msgstr "선택한 장치의 키"
 
 msgid "Touchpad"
 msgstr "터치패드"
+
+msgid "Selected devices"
+msgstr "선택한 장치"
+
+msgid "Other devices"
+msgstr "기타 장치"
+
+msgid "System devices"
+msgstr "시스템 장치"
+
+msgid "Interfaces: {}"
+msgstr "인터페이스: {}"
+
+msgid "Show paths"
+msgstr "경로 표시"
+
+msgid "Add by path…"
+msgstr "경로로 추가…"
+
+msgid "Connected"
+msgstr "연결됨"
+
+msgid "Remove device"
+msgstr "장치 제거"
+
+msgid "Select devices"
+msgstr "장치 선택"

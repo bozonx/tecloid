@@ -3741,3 +3741,30 @@ msgstr "Pe dispozitivele selectate"
 
 msgid "Touchpad"
 msgstr "Touchpad"
+
+msgid "Selected devices"
+msgstr "Dispozitive selectate"
+
+msgid "Other devices"
+msgstr "Alte dispozitive"
+
+msgid "System devices"
+msgstr "Dispozitive de sistem"
+
+msgid "Interfaces: {}"
+msgstr "Interfețe: {}"
+
+msgid "Show paths"
+msgstr "Afișează căile"
+
+msgid "Add by path…"
+msgstr "Adaugă după cale…"
+
+msgid "Connected"
+msgstr "Conectat"
+
+msgid "Remove device"
+msgstr "Elimină dispozitivul"
+
+msgid "Select devices"
+msgstr "Alege dispozitive"

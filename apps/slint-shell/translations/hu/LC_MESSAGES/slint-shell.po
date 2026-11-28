@@ -3701,3 +3701,30 @@ msgstr "A kiválasztott eszközökön"
 
 msgid "Touchpad"
 msgstr "Érintőpad"
+
+msgid "Selected devices"
+msgstr "Kiválasztott eszközök"
+
+msgid "Other devices"
+msgstr "Egyéb eszközök"
+
+msgid "System devices"
+msgstr "Rendszereszközök"
+
+msgid "Interfaces: {}"
+msgstr "Interfészek: {}"
+
+msgid "Show paths"
+msgstr "Útvonalak megjelenítése"
+
+msgid "Add by path…"
+msgstr "Hozzáadás útvonal alapján…"
+
+msgid "Connected"
+msgstr "Csatlakoztatva"
+
+msgid "Remove device"
+msgstr "Eszköz eltávolítása"
+
+msgid "Select devices"
+msgstr "Eszközök kiválasztása"

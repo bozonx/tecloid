@@ -3769,3 +3769,30 @@ msgstr "Auf ausgewählten Geräten"
 
 msgid "Touchpad"
 msgstr "Touchpad"
+
+msgid "Selected devices"
+msgstr "Ausgewählte Geräte"
+
+msgid "Other devices"
+msgstr "Weitere Geräte"
+
+msgid "System devices"
+msgstr "Systemgeräte"
+
+msgid "Interfaces: {}"
+msgstr "Schnittstellen: {}"
+
+msgid "Show paths"
+msgstr "Pfade anzeigen"
+
+msgid "Add by path…"
+msgstr "Über Pfad hinzufügen…"
+
+msgid "Connected"
+msgstr "Verbunden"
+
+msgid "Remove device"
+msgstr "Gerät entfernen"
+
+msgid "Select devices"
+msgstr "Geräte auswählen"

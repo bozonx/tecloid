@@ -3422,3 +3422,30 @@ msgstr "На выбранных устройствах"
 
 msgid "Touchpad"
 msgstr "Тачпад"
+
+msgid "Selected devices"
+msgstr "Выбранные устройства"
+
+msgid "Other devices"
+msgstr "Другие устройства"
+
+msgid "System devices"
+msgstr "Системные устройства"
+
+msgid "Interfaces: {}"
+msgstr "Интерфейсов: {}"
+
+msgid "Show paths"
+msgstr "Показать пути"
+
+msgid "Add by path…"
+msgstr "Добавить по пути…"
+
+msgid "Connected"
+msgstr "Подключено"
+
+msgid "Remove device"
+msgstr "Убрать устройство"
+
+msgid "Select devices"
+msgstr "Выбрать устройства"

@@ -3753,3 +3753,30 @@ msgstr "Sur les périphériques sélectionnés"
 
 msgid "Touchpad"
 msgstr "Pavé tactile"
+
+msgid "Selected devices"
+msgstr "Périphériques sélectionnés"
+
+msgid "Other devices"
+msgstr "Autres périphériques"
+
+msgid "System devices"
+msgstr "Périphériques système"
+
+msgid "Interfaces: {}"
+msgstr "Interfaces : {}"
+
+msgid "Show paths"
+msgstr "Afficher les chemins"
+
+msgid "Add by path…"
+msgstr "Ajouter par chemin…"
+
+msgid "Connected"
+msgstr "Connecté"
+
+msgid "Remove device"
+msgstr "Retirer le périphérique"
+
+msgid "Select devices"
+msgstr "Choisir des périphériques"

@@ -3734,3 +3734,30 @@ msgstr "На вибраних пристроях"
 
 msgid "Touchpad"
 msgstr "Тачпад"
+
+msgid "Selected devices"
+msgstr "Вибрані пристрої"
+
+msgid "Other devices"
+msgstr "Інші пристрої"
+
+msgid "System devices"
+msgstr "Системні пристрої"
+
+msgid "Interfaces: {}"
+msgstr "Інтерфейсів: {}"
+
+msgid "Show paths"
+msgstr "Показати шляхи"
+
+msgid "Add by path…"
+msgstr "Додати за шляхом…"
+
+msgid "Connected"
+msgstr "Підключено"
+
+msgid "Remove device"
+msgstr "Прибрати пристрій"
+
+msgid "Select devices"
+msgstr "Вибрати пристрої"

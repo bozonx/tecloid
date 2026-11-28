@@ -3699,3 +3699,30 @@ msgstr "Seçili cihazlarda"
 
 msgid "Touchpad"
 msgstr "Dokunmatik yüzey"
+
+msgid "Selected devices"
+msgstr "Seçili aygıtlar"
+
+msgid "Other devices"
+msgstr "Diğer aygıtlar"
+
+msgid "System devices"
+msgstr "Sistem aygıtları"
+
+msgid "Interfaces: {}"
+msgstr "Arayüzler: {}"
+
+msgid "Show paths"
+msgstr "Yolları göster"
+
+msgid "Add by path…"
+msgstr "Yol ile ekle…"
+
+msgid "Connected"
+msgstr "Bağlı"
+
+msgid "Remove device"
+msgstr "Aygıtı kaldır"
+
+msgid "Select devices"
+msgstr "Aygıt seç"

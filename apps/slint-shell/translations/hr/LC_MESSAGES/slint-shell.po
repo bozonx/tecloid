@@ -3724,3 +3724,30 @@ msgstr "Na odabranim uređajima"
 
 msgid "Touchpad"
 msgstr "Dodirna ploha"
+
+msgid "Selected devices"
+msgstr "Odabrani uređaji"
+
+msgid "Other devices"
+msgstr "Ostali uređaji"
+
+msgid "System devices"
+msgstr "Sustavski uređaji"
+
+msgid "Interfaces: {}"
+msgstr "Sučelja: {}"
+
+msgid "Show paths"
+msgstr "Prikaži putanje"
+
+msgid "Add by path…"
+msgstr "Dodaj putanjom…"
+
+msgid "Connected"
+msgstr "Povezano"
+
+msgid "Remove device"
+msgstr "Ukloni uređaj"
+
+msgid "Select devices"
+msgstr "Odaberi uređaje"

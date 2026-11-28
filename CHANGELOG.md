@@ -7,6 +7,7 @@ New entries go under `[Unreleased]`; `cargo release` turns it into a dated versi
 ## [Unreleased]
 
 - On Linux, select multiple input devices in one dialog. Related interfaces appear together, and receivers with ambiguous child devices offer individual selection. Each selected node can reconnect independently.
+- The device dialog lists selected devices first, folds power buttons and hotkey devices under "System devices", hides device paths unless "Show paths" is on, and adds a device by path from a link below the list. The settings card shows each selected device with its icon, kind and connection status, and removes it with one click.
 
 - On Linux, trigger and layer key pickers can filter the catalog to keys reported by the selected input devices. Capture uses the original key or side button before remapping while the mapper is running.
 

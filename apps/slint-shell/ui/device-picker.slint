@@ -1,6 +1,6 @@
 import { ActionFocus } from "focus.slint";
-import { Button } from "std-widgets.slint";
-import { ButtonGroup, DialogFrame, FocusRing, SearchField, TextField } from "controls.slint";
+import { Button, CheckBox } from "std-widgets.slint";
+import { ButtonGroup, DialogFrame, FocusRing, IconButton, LinkButton, SearchField, TextField } from "controls.slint";
 import { ScrollView } from "scroll.slint";
 import { Locale, Message } from "i18n.slint";
 import { Theme } from "theme.slint";
@@ -51,8 +51,13 @@ export struct InputNode {
     supported: bool,
     denied: bool,
     missing: bool,
+    /// Neither a keyboard, a mouse nor a touchpad: folded under "System devices".
+    system: bool,
 }
 
+/// `heading`: 0 a device or group row; 1 "Selected devices", 2 "Other
+/// devices", 3 the foldable "System devices" header. `count` is the
+/// section size, or the number of interfaces in a group header.
 export struct InputNodeRow {
     node: InputNode,
     header: bool,
@@ -60,12 +65,18 @@ export struct InputNodeRow {
     expanded: bool,
     selected: bool,
     partial: bool,
+    heading: int,
+    count: int,
 }
 
 export global DeviceDialog {
     in-out property <bool> open;
     in-out property <int> tab;
     in-out property <string> query;
+    in-out property <bool> show-system;
+    in-out property <bool> show-paths;
+    /// The "Add by path" field is shown.
+    in-out property <bool> adding;
     in property <[InputNode]> nodes;
     in property <[InputNodeRow]> rows;
     in property <[InputNode]> summary;
@@ -75,6 +86,8 @@ export global DeviceDialog {
     callback toggle(InputNodeRow);
     callback add-path(string) -> bool;
     callback apply() -> bool;
+    /// Removes a saved device right away (the settings card's ✕).
+    callback remove(string);
 }
 
 export component InputNodeLabels inherits Text {
@@ -86,49 +99,108 @@ export component InputNodeLabels inherits Text {
     color: Theme.muted;
 }
 
+/// Icon for a device kind.
+export component InputNodeIcon inherits Image {
+    in property <InputNode> node;
+    in property <bool> group;
+    width: 16px; height: 16px;
+    source: root.group ? @image-url("icons/usb.svg")
+        : root.node.mouse ? @image-url("icons/mouse.svg")
+        : root.node.keyboard ? @image-url("icons/keyboard.svg")
+        : @image-url("icons/usb.svg");
+    colorize: Theme.muted;
+}
+
+/// Problem with a device, or empty.
+export component InputNodeIssue inherits Text {
+    in property <InputNode> node;
+    text: root.node.missing ? @tr("Not connected") : root.node.denied ? @tr("No access") : !root.node.supported ? @tr("Not suitable") : "";
+    font-size: Theme.font-caption;
+    color: Theme.warning;
+}
+
+/// One list row: checkbox, icon, name (with an optional path below) and
+/// trailing children. Without `checkable` the box is hidden and a click only
+/// fires `toggled`.
 component DeviceToggle inherits Rectangle {
     in property <string> label;
-    in property <string> description;
+    in property <string> detail;
+    in property <image> icon;
+    in property <bool> has-icon;
     in property <bool> selected;
     in property <bool> partial;
     in property <bool> enabled;
+    in property <bool> checkable: true;
+    in property <bool> strong;
+    in property <length> indent;
     callback toggled();
-    height: Theme.control-height;
-    min-width: layout.min-width;
+    min-height: 36px;
+    // The name elides instead of widening the list past the dialog.
+    min-width: 200px;
     border-radius: Theme.radius-small;
+    background: touch.has-hover && root.enabled ? Theme.hover : transparent;
     accessible-role: checkbox;
-    accessible-label: root.description;
+    accessible-label: root.label;
     accessible-enabled: root.enabled;
-    accessible-checkable: true;
+    accessible-checkable: root.checkable;
     accessible-checked: root.selected;
     accessible-action-default => { if root.enabled { root.toggled(); } }
     forward-focus: keys;
 
+    touch := TouchArea { enabled: root.enabled; mouse-cursor: pointer; clicked => { keys.focus(); root.toggled(); } }
     layout := HorizontalLayout {
-        padding-left: Theme.space-xs;
-        padding-right: Theme.space-s;
-        spacing: Theme.space-s;
-        VerticalLayout {
+        padding-left: Theme.space-s + root.indent;
+        // Clears the vertical scrollbar.
+        padding-right: Theme.space-l;
+        padding-top: Theme.space-xs;
+        padding-bottom: Theme.space-xs;
+        spacing: Theme.space-m;
+        if root.checkable: VerticalLayout {
             alignment: center;
             Rectangle {
                 width: 16px; height: 16px;
                 border-radius: 3px; border-width: 1px;
                 border-color: root.selected || root.partial ? Theme.accent : Theme.border;
                 background: root.selected || root.partial ? Theme.accent : Theme.surface;
+                opacity: root.enabled ? 1.0 : 0.45;
                 if root.selected: Image { width: 12px; height: 12px; source: @image-url("icons/check.svg"); colorize: Theme.surface; }
                 if root.partial: Rectangle { width: 8px; height: 2px; background: Theme.surface; }
             }
         }
-        if root.label != "": Text {
-            min-width: 0px; overflow: elide;
-            text: root.label;
-            color: root.enabled ? Theme.text : Theme.muted;
-            vertical-alignment: center;
+        if root.has-icon: VerticalLayout { alignment: center; Image { width: 16px; height: 16px; source: root.icon; colorize: Theme.muted; } }
+        VerticalLayout {
+            alignment: center;
+            horizontal-stretch: 1;
+            spacing: Theme.space-2xs;
+            Text {
+                min-width: 0px; overflow: elide;
+                text: root.label;
+                color: root.enabled ? Theme.text : Theme.muted;
+                font-weight: root.strong ? Theme.weight-semibold : 400;
+            }
+            if root.detail != "": Text {
+                min-width: 0px; overflow: elide;
+                text: root.detail;
+                color: Theme.muted;
+                font-size: Theme.font-caption;
+            }
         }
+        @children
     }
     keys := ActionFocus { enabled: root.enabled; activated => { root.toggled(); } }
     FocusRing { focused: keys.has-focus; border-radius: Theme.radius-small; }
-    TouchArea { enabled: root.enabled; mouse-cursor: pointer; clicked => { keys.focus(); root.toggled(); } }
+}
+
+component SectionHeading inherits HorizontalLayout {
+    in property <string> text;
+    in property <int> count;
+    padding-left: Theme.space-s;
+    padding-top: Theme.space-m;
+    padding-bottom: Theme.space-2xs;
+    spacing: Theme.space-s;
+    alignment: start;
+    Text { text: root.text; color: Theme.muted; font-size: Theme.font-caption; font-weight: Theme.weight-semibold; accessible-role: none; }
+    Text { text: root.count; color: Theme.muted; font-size: Theme.font-caption; accessible-role: none; }
 }
 
 export component DeviceDialogOverlay inherits DialogFrame {
@@ -140,7 +212,8 @@ export component DeviceDialogOverlay inherits DialogFrame {
     private property <string> manual-path;
     private property <bool> manual-error;
     title: @tr("Devices");
-    card-height: 540px;
+    card-width: 620px;
+    card-height: 560px;
     escape => { root.close(); }
     focus-content => { refresh-button.focus(); }
     changed enabled => { if !root.enabled { root.close(); } }
@@ -151,75 +224,87 @@ export component DeviceDialogOverlay inherits DialogFrame {
 
     function add-path() {
         root.manual-error = !DeviceDialog.add-path(root.manual-path);
-        if !root.manual-error { root.manual-path = ""; }
+        if !root.manual-error { root.manual-path = ""; DeviceDialog.adding = false; }
     }
 
-    HorizontalLayout { alignment: start; vertical-stretch: 0;
+    HorizontalLayout { vertical-stretch: 0; spacing: Theme.space-m;
         ButtonGroup {
-            labels: [@tr("All devices"), @tr("Keyboards"), @tr("Mice"), @tr("Enter path")];
+            horizontal-stretch: 0;
+            labels: [@tr("All devices"), @tr("Keyboards"), @tr("Mice")];
             selected-index: DeviceDialog.tab;
             selected(index) => { DeviceDialog.tab = index; DeviceDialog.rebuild(); }
         }
+        SearchField {
+            horizontal-stretch: 1;
+            min-width: 140px;
+            text <=> DeviceDialog.query;
+            placeholder-text: @tr("Search devices");
+            accessible-label: @tr("Search devices");
+            edited => { DeviceDialog.rebuild(); }
+        }
     }
-    if DeviceDialog.tab != 3: SearchField {
-        text <=> DeviceDialog.query;
-        placeholder-text: @tr("Search devices");
-        accessible-label: @tr("Search devices");
-        edited => { DeviceDialog.rebuild(); }
-    }
-    if DeviceDialog.tab != 3: ScrollView {
+    device-list := ScrollView {
         vertical-stretch: 1;
         viewport-width: self.visible-width;
-        accessible-role: list;
+                accessible-role: list;
         accessible-label: @tr("Devices");
-        VerticalLayout { width: parent.width; spacing: Theme.space-xs;
+        VerticalLayout { x: 0px; width: device-list.visible-width; spacing: Theme.space-2xs;
             if DeviceDialog.rows.length == 0: Text {
                 text: DeviceDialog.query == "" ? @tr("No devices found") : @tr("No matching items");
                 color: Theme.muted;
             }
-            for row in DeviceDialog.rows: HorizontalLayout {
-                padding-left: Theme.space-s + (row.nested ? Theme.space-xl : 0px);
-                padding-right: Theme.space-m;
-                spacing: Theme.space-s;
-                vertical-stretch: 0;
-                if !row.header || row.node.bulk: VerticalLayout {
-                    horizontal-stretch: row.header ? 0 : 1;
-                    spacing: Theme.space-2xs;
+            for row in DeviceDialog.rows: VerticalLayout {
+                if row.heading == 1: SectionHeading { text: @tr("Selected devices"); count: row.count; }
+                if row.heading == 2: SectionHeading { text: @tr("Other devices"); count: row.count; }
+                if row.heading == 3: VerticalLayout { padding-top: Theme.space-s;
                     DeviceToggle {
-                        min-width: row.header ? 36px : 0px;
-                        label: row.header ? "" : row.node.label;
-                        description: row.node.label;
-                        selected: row.selected;
-                        partial: row.partial;
-                        enabled: root.enabled && (row.selected || (row.node.supported && !row.node.denied));
-                        toggled => { DeviceDialog.toggle(row); }
-                    }
-                    if !row.header: HorizontalLayout {
-                        padding-left: Theme.space-l;
-                        spacing: Theme.space-m;
-                        InputNodeLabels { node: row.node; }
-                        Text {
-                            min-width: 0px;
-                            overflow: elide;
-                            text: row.node.missing ? @tr("Not connected") : row.node.denied ? @tr("No access") : !row.node.supported ? @tr("Not suitable") : row.node.detail;
-                            color: row.node.missing || row.node.denied || !row.node.supported ? Theme.warning : Theme.muted;
-                            font-size: Theme.font-caption;
-                        }
+                        checkable: false;
+                        enabled: DeviceDialog.query == "";
+                        has-icon: true;
+                        icon: row.expanded ? @image-url("icons/chevron-down.svg") : @image-url("icons/chevron-right.svg");
+                        label: @tr("System devices");
+                        toggled => { DeviceDialog.show-system = !DeviceDialog.show-system; DeviceDialog.rebuild(); }
+                        Text { text: row.count; color: Theme.muted; font-size: Theme.font-caption; vertical-alignment: center; }
                     }
                 }
-                if row.header: Button {
-                    text: (row.expanded ? "▾  " : "▸  ") + row.node.label;
-                    accessible-label: row.node.label;
-                    horizontal-stretch: 1;
-                    clicked => { DeviceDialog.expand(row.node.group-id); }
+                if row.heading == 0: DeviceToggle {
+                    indent: row.nested ? 24px : 0px;
+                    checkable: !row.header || row.node.bulk;
+                    has-icon: true;
+                    icon: row.header ? @image-url("icons/usb.svg")
+                        : row.node.mouse ? @image-url("icons/mouse.svg")
+                        : row.node.keyboard ? @image-url("icons/keyboard.svg")
+                        : @image-url("icons/usb.svg");
+                    label: row.node.label;
+                    detail: DeviceDialog.show-paths && !row.header ? row.node.path : "";
+                    selected: row.selected;
+                    partial: row.partial;
+                    enabled: root.enabled && (row.header ? (!row.node.bulk || row.node.supported || row.selected || row.partial)
+                        : (row.selected || (row.node.supported && !row.node.denied)));
+                    toggled => {
+                        if row.header && !row.node.bulk { DeviceDialog.expand(row.node.group-id); }
+                        else { DeviceDialog.toggle(row); }
+                    }
+                    if !row.header: VerticalLayout { alignment: center;
+                        InputNodeIssue { node: row.node; horizontal-alignment: right; }
+                    }
+                    if !row.header: VerticalLayout { alignment: center;
+                        InputNodeLabels { node: row.node; min-width: 96px; horizontal-alignment: right; }
+                    }
+                    if row.header: VerticalLayout { alignment: center;
+                        Text { text: @tr("Interfaces: {}", row.count); color: Theme.muted; font-size: Theme.font-caption; }
+                    }
+                    if row.header: IconButton {
+                        icon: row.expanded ? @image-url("icons/chevron-up.svg") : @image-url("icons/chevron-down.svg");
+                        label: row.node.label;
+                        size: 28px;
+                        clicked => { DeviceDialog.expand(row.node.group-id); }
+                    }
                 }
             }
         }
     }
-    if DeviceDialog.tab == 3: VerticalLayout {
-        vertical-stretch: 1;
-        alignment: start;
-        spacing: Theme.space-m;
+    if DeviceDialog.adding: VerticalLayout { vertical-stretch: 0; spacing: Theme.space-s;
         HorizontalLayout {
             spacing: Theme.space-m;
             TextField {
@@ -233,6 +318,11 @@ export component DeviceDialogOverlay inherits DialogFrame {
             Button { text: @tr("Add"); enabled: root.enabled && root.manual-path != ""; clicked => { root.add-path(); } }
         }
         if root.manual-error: Text { text: @tr("Not suitable"); color: Theme.warning; accessible-live-region: polite; }
+    }
+    HorizontalLayout { vertical-stretch: 0; spacing: Theme.space-l;
+        if !DeviceDialog.adding: LinkButton { text: @tr("Add by path…"); enabled: root.enabled; clicked => { DeviceDialog.adding = true; } }
+        Rectangle { horizontal-stretch: 1; }
+        CheckBox { text: @tr("Show paths"); checked <=> DeviceDialog.show-paths; }
     }
     HorizontalLayout { spacing: Theme.space-m;
         refresh-button := Button { text: @tr("Refresh"); clicked => { root.refresh(); } }

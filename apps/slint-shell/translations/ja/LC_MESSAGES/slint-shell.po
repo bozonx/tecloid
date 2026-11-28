@@ -3663,3 +3663,30 @@ msgstr "選択したデバイス上のキー"
 
 msgid "Touchpad"
 msgstr "タッチパッド"
+
+msgid "Selected devices"
+msgstr "選択したデバイス"
+
+msgid "Other devices"
+msgstr "その他のデバイス"
+
+msgid "System devices"
+msgstr "システムデバイス"
+
+msgid "Interfaces: {}"
+msgstr "インターフェース: {}"
+
+msgid "Show paths"
+msgstr "パスを表示"
+
+msgid "Add by path…"
+msgstr "パスで追加…"
+
+msgid "Connected"
+msgstr "接続済み"
+
+msgid "Remove device"
+msgstr "デバイスを外す"
+
+msgid "Select devices"
+msgstr "デバイスを選択"

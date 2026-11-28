@@ -3696,3 +3696,30 @@ msgstr "არჩეულ მოწყობილობებზე"
 
 msgid "Touchpad"
 msgstr "სენსორული პანელი"
+
+msgid "Selected devices"
+msgstr "არჩეული მოწყობილობები"
+
+msgid "Other devices"
+msgstr "სხვა მოწყობილობები"
+
+msgid "System devices"
+msgstr "სისტემური მოწყობილობები"
+
+msgid "Interfaces: {}"
+msgstr "ინტერფეისები: {}"
+
+msgid "Show paths"
+msgstr "ბილიკების ჩვენება"
+
+msgid "Add by path…"
+msgstr "ბილიკით დამატება…"
+
+msgid "Connected"
+msgstr "დაკავშირებულია"
+
+msgid "Remove device"
+msgstr "მოწყობილობის მოშორება"
+
+msgid "Select devices"
+msgstr "მოწყობილობების არჩევა"

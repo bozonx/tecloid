@@ -3718,3 +3718,30 @@ msgstr "Na vybraných zařízeních"
 
 msgid "Touchpad"
 msgstr "Touchpad"
+
+msgid "Selected devices"
+msgstr "Vybraná zařízení"
+
+msgid "Other devices"
+msgstr "Další zařízení"
+
+msgid "System devices"
+msgstr "Systémová zařízení"
+
+msgid "Interfaces: {}"
+msgstr "Rozhraní: {}"
+
+msgid "Show paths"
+msgstr "Zobrazit cesty"
+
+msgid "Add by path…"
+msgstr "Přidat podle cesty…"
+
+msgid "Connected"
+msgstr "Připojeno"
+
+msgid "Remove device"
+msgstr "Odebrat zařízení"
+
+msgid "Select devices"
+msgstr "Vybrat zařízení"

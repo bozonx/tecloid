@@ -18,6 +18,9 @@ type Selection = Vec<(String, DeviceRole)>;
 struct Draft {
     selection: Selection,
     expanded: HashSet<String>,
+    /// Devices listed under "Selected devices": the selection when the dialog
+    /// opened plus paths added by hand, so rows do not jump while toggling.
+    pinned: Selection,
 }
 
 fn saved(document: &Document) -> Selection {
@@ -58,6 +61,8 @@ fn node(device: &InputDevice) -> InputNode {
         supported: mouse || device.keyboard_issue.is_none(),
         denied: device.access_denied,
         missing: false,
+        // Power buttons, lid switches, hotkey nodes: listed but folded away.
+        system: !(device.is_keyboard || device.is_mouse || device.is_touchpad),
     }
 }
 
@@ -145,7 +150,8 @@ fn rebuild(dialog: &DeviceDialog, draft: &Draft) {
                     .into_iter()
                     .any(|text| text.to_lowercase().contains(&query)))
     });
-    let mut rows = Vec::new();
+    // One entry per single device or physical group, sorted into sections.
+    let mut items: Vec<(Vec<InputNodeRow>, bool, bool)> = Vec::new();
     let mut shown = HashSet::new();
     for node in &nodes {
         if !shown.insert(node.path.clone()) {
@@ -164,7 +170,11 @@ fn rebuild(dialog: &DeviceDialog, draft: &Draft) {
             let selected_count = eligible
                 .filter(|child| selected(&draft.selection, &child.path))
                 .count();
-            rows.push(InputNodeRow {
+            let pinned = children
+                .iter()
+                .any(|child| selected(&draft.pinned, &child.path));
+            let system = children.iter().all(|child| child.system);
+            let mut rows = vec![InputNodeRow {
                 node: InputNode {
                     group_id: node.group_id.clone(),
                     label: node.group_label.clone(),
@@ -176,8 +186,9 @@ fn rebuild(dialog: &DeviceDialog, draft: &Draft) {
                 expanded,
                 selected: available_count != 0 && available_count == selected_count,
                 partial: selected_count != 0 && selected_count != available_count,
+                count: children.len() as i32,
                 ..Default::default()
-            });
+            }];
             for child in children {
                 shown.insert(child.path.clone());
                 if expanded {
@@ -189,12 +200,43 @@ fn rebuild(dialog: &DeviceDialog, draft: &Draft) {
                     });
                 }
             }
+            items.push((rows, pinned, system));
         } else {
-            rows.push(InputNodeRow {
-                node: node.clone(),
-                selected: selected(&draft.selection, &node.path),
-                ..Default::default()
-            });
+            let pinned = selected(&draft.pinned, &node.path);
+            items.push((
+                vec![InputNodeRow {
+                    node: node.clone(),
+                    selected: selected(&draft.selection, &node.path),
+                    ..Default::default()
+                }],
+                pinned,
+                node.system,
+            ));
+        }
+    }
+    let heading = |heading, count: usize| InputNodeRow {
+        heading,
+        count: count as i32,
+        expanded: heading == 3 && (dialog.get_show_system() || !query.is_empty()),
+        ..Default::default()
+    };
+    let (pinned, rest): (Vec<_>, Vec<_>) = items.into_iter().partition(|item| item.1);
+    let (system, other): (Vec<_>, Vec<_>) = rest.into_iter().partition(|item| item.2);
+    let mut rows = Vec::new();
+    if !pinned.is_empty() {
+        rows.push(heading(1, pinned.len()));
+        rows.extend(pinned.into_iter().flat_map(|item| item.0));
+        if !other.is_empty() {
+            rows.push(heading(2, other.len()));
+        }
+    }
+    rows.extend(other.into_iter().flat_map(|item| item.0));
+    if !system.is_empty() {
+        let section = heading(3, system.len());
+        let expanded = section.expanded;
+        rows.push(section);
+        if expanded {
+            rows.extend(system.into_iter().flat_map(|item| item.0));
         }
     }
     let current = dialog.get_rows();
@@ -202,6 +244,7 @@ fn rebuild(dialog: &DeviceDialog, draft: &Draft) {
         && existing.row_count() == rows.len()
         && existing.iter().zip(&rows).all(|(old, new)| {
             old.header == new.header
+                && old.heading == new.heading
                 && old.node.path == new.node.path
                 && old.node.group_id == new.node.group_id
         })
@@ -237,11 +280,15 @@ pub(super) fn bind(ui: &SettingsWindow, document: &Rc<Document>) {
     dialog.on_begin(move || {
         let Some(ui) = weak.upgrade() else { return };
         let dialog = ui.global::<DeviceDialog>();
+        let selection = saved(&doc);
         *shared.borrow_mut() = Draft {
-            selection: saved(&doc),
+            pinned: selection.clone(),
+            selection,
             ..Draft::default()
         };
         dialog.set_query("".into());
+        dialog.set_show_system(false);
+        dialog.set_adding(false);
         dialog.set_tab(0);
         rebuild(&dialog, &shared.borrow());
         dialog.set_open(true);
@@ -318,6 +365,11 @@ pub(super) fn bind(ui: &SettingsWindow, document: &Rc<Document>) {
             }
             let mut draft = shared.borrow_mut();
             select(&mut draft, &node);
+            if !selected(&draft.pinned, &node.path) {
+                draft
+                    .pinned
+                    .push((node.path.to_string(), DeviceRole::Keyboard));
+            }
             let dialog = ui.global::<DeviceDialog>();
             if !dialog
                 .get_nodes()
@@ -333,6 +385,28 @@ pub(super) fn bind(ui: &SettingsWindow, document: &Rc<Document>) {
             true
         });
     }
+
+    let weak = ui.as_weak();
+    let doc = document.clone();
+    dialog.on_remove(move |path| {
+        let Some(ui) = weak.upgrade() else { return };
+        let result = doc.edit(View::Settings, |config| {
+            config.update_settings(|settings| {
+                for paths in [
+                    &mut settings.input_device_paths,
+                    &mut settings.input_mouse_device_paths,
+                ] {
+                    paths.retain(|saved| !devices::same_device(saved, &path));
+                }
+            })
+        });
+        let message = crate::pages::outcome(&result, Msg::None);
+        ui.global::<SettingsEditor>().set_message(message.to_ui());
+        if result.is_ok() {
+            super::refresh_devices(&ui);
+            ui.global::<AppState>().invoke_devices_changed();
+        }
+    });
 
     let weak = ui.as_weak();
     let doc = document.clone();

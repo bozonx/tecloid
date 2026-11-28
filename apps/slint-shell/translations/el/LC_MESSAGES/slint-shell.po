@@ -3723,3 +3723,30 @@ msgstr "Στις επιλεγμένες συσκευές"
 
 msgid "Touchpad"
 msgstr "Επιφάνεια αφής"
+
+msgid "Selected devices"
+msgstr "Επιλεγμένες συσκευές"
+
+msgid "Other devices"
+msgstr "Άλλες συσκευές"
+
+msgid "System devices"
+msgstr "Συσκευές συστήματος"
+
+msgid "Interfaces: {}"
+msgstr "Διεπαφές: {}"
+
+msgid "Show paths"
+msgstr "Εμφάνιση διαδρομών"
+
+msgid "Add by path…"
+msgstr "Προσθήκη μέσω διαδρομής…"
+
+msgid "Connected"
+msgstr "Συνδεδεμένη"
+
+msgid "Remove device"
+msgstr "Αφαίρεση συσκευής"
+
+msgid "Select devices"
+msgstr "Επιλογή συσκευών"
