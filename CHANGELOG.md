@@ -6,6 +6,7 @@ New entries go under `[Unreleased]`; `cargo release` turns it into a dated versi
 
 ## [Unreleased]
 
+- The EIS settings explain that paste shortcuts control the Paste action, and typing method descriptions wrap without clipping.
 - The app icon has a friendlier expression, and the tray shows the same hand mascot in both active and paused states.
 - Linux text input settings list primary methods first and clipboard methods last. The wider selector shows the default marker, and the direct UTF-8 mode names the EIS request it uses (ei_text.utf8).
 - Linux text input settings always show the paste shortcuts, since the Paste action uses them with every typing method. The permission reset button explains itself in an info tip instead of a separate heading and paragraph.

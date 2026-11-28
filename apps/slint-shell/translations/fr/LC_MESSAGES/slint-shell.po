@@ -3723,5 +3723,8 @@ msgstr "EIS (ei_text.utf8)"
 msgid "The saved text input method is unavailable in this session."
 msgstr "La méthode de saisie de texte enregistrée est indisponible dans cette session."
 
+msgid "These shortcuts apply to the Paste action. EIS sends text directly, including in terminals."
+msgstr "Ces raccourcis servent à l’action « Coller ». EIS envoie le texte directement, y compris dans les terminaux."
+
 msgid "Sends up to 254 UTF-8 bytes directly. Requires a KDE Wayland session with EIS text support and portal permission."
 msgstr "Envoie directement jusqu’à 254 octets UTF-8. Nécessite KDE Wayland avec la prise en charge du texte EIS et l’autorisation du portail."
