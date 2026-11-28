@@ -28,7 +28,7 @@ impl PopupTextTarget {
 }
 
 pub(crate) use devices::readable;
-pub use devices::{discover_input_devices, list_input_devices, list_keyboards, list_mice};
+pub use devices::{discover_input_devices, list_input_devices};
 
 use super::config::MapperConfig;
 use super::engine::{Engine, EngineOutput};
@@ -102,7 +102,7 @@ const START_TIMEOUT: Duration = Duration::from_secs(5);
 static GRABBED_KEYBOARD: Mutex<Option<u64>> = Mutex::new(None);
 
 /// Whether `rdev` is the keyboard the running mapper grabbed.
-pub(crate) fn is_grabbed_keyboard(rdev: u64) -> bool {
+fn is_grabbed_keyboard(rdev: u64) -> bool {
     *GRABBED_KEYBOARD.lock().unwrap_or_else(|e| e.into_inner()) == Some(rdev)
 }
 
@@ -545,23 +545,19 @@ fn run(
     // However the mapper ends, its queued system actions must not run later.
     let _dbus_calls = DbusCallsOwner;
     let mut cfg = cfg;
+    let mouse_identity = io::MouseIdentity::default();
     reconnect_loop(
         &stop,
         &device_path,
-        || Device::open(&device_path).map_err(|error| error.to_string()),
+        || Device::open(&device_path),
+        |device| DeviceIdentity::at(device, &device_path),
         |device| {
-            let mut identity = DeviceIdentity::of(device);
-            if stable_device_path(&device_path) {
-                identity.physical = None;
-            }
-            identity
-        },
-        |device| {
-            let result = run_device(
+            run_device(
                 device,
                 &device_path,
                 mouse_path.as_deref(),
                 mouse.clone(),
+                mouse_identity.clone(),
                 &mut cfg,
                 stop.clone(),
                 &ready_tx,
@@ -571,20 +567,24 @@ fn run(
                 wake_rx
                     .try_clone()
                     .map_err(|e| format!("clone wake pipe: {e}"))?,
-            );
-            if matches!(&result, Err(error) if error == DEVICE_DISCONNECTED) {
-                let dropped = control_rx
-                    .lock()
-                    .unwrap_or_else(|e| e.into_inner())
-                    .disconnect();
-                set_waiting(&waiting, true);
-                if dropped {
-                    crate::events::emit(crate::events::CoreEvent::MapperActionFailed(
-                        "pending actions cancelled because the keyboard disconnected".into(),
-                    ));
-                }
+            )
+        },
+        || {
+            let dropped = control_rx
+                .lock()
+                .unwrap_or_else(|e| e.into_inner())
+                .disconnect();
+            set_waiting(&waiting, true);
+            if dropped {
+                crate::events::emit(crate::events::CoreEvent::MapperActionFailed(
+                    "pending actions cancelled because the keyboard disconnected".into(),
+                ));
             }
-            result
+            // A keyboard that is not plugged in yet is waited for like a
+            // disconnected one: the start succeeds and reports the wait.
+            if !ready.swap(true, Ordering::SeqCst) {
+                let _ = ready_tx.send(Ok(()));
+            }
         },
         || thread::sleep(RECONNECT_RETRY),
     )
@@ -602,15 +602,17 @@ impl Drop for DbusCallsOwner {
 /// How long to wait before looking for a disconnected keyboard again.
 const RECONNECT_RETRY: Duration = Duration::from_millis(100);
 
-/// Run the device until it fails. After a disconnect, wait for a device
-/// with the same identity at the same path and run it again; any other
+/// Run the device until it fails. While it is absent (not plugged in at the
+/// start, or disconnected later) call `absent` once and wait for a device
+/// with the same identity at the same path, then run it again; any other
 /// failure ends the loop.
 fn reconnect_loop<D, I: PartialEq>(
     stop: &AtomicBool,
     device_path: &str,
-    mut open: impl FnMut() -> Result<D, String>,
+    mut open: impl FnMut() -> std::io::Result<D>,
     identity: impl Fn(&D) -> I,
     mut run_device: impl FnMut(D) -> Result<(), String>,
+    mut absent: impl FnMut(),
     mut wait: impl FnMut(),
 ) -> Result<(), String> {
     let mut expected = None;
@@ -622,6 +624,13 @@ fn reconnect_loop<D, I: PartialEq>(
         let device = match open() {
             Ok(device) => device,
             Err(_) if reconnecting => {
+                wait();
+                continue;
+            }
+            Err(error) if error.kind() == std::io::ErrorKind::NotFound => {
+                log::info!("[mapper] waiting for {device_path}");
+                absent();
+                reconnecting = true;
                 wait();
                 continue;
             }
@@ -643,10 +652,12 @@ fn reconnect_loop<D, I: PartialEq>(
             return result;
         }
         log::info!("[mapper] input disconnected; waiting for {device_path}");
+        absent();
         reconnecting = true;
     }
 }
 
+/// What tells one input device from another that later takes its path.
 #[derive(Debug, PartialEq, Eq)]
 struct DeviceIdentity {
     id: InputId,
@@ -666,20 +677,23 @@ fn stable_device_path(path: &str) -> bool {
 }
 
 impl DeviceIdentity {
-    fn matches(&self, current: &Self, path: &str) -> bool {
-        self.id == current.id
-            && self.name == current.name
-            && self.unique == current.unique
-            && (self.physical == current.physical || stable_device_path(path))
-    }
-
-    fn of(device: &Device) -> Self {
+    /// Identity of `device` opened at `path`. A `by-id` link follows its
+    /// device to another port, so there the port is not part of it.
+    fn at(device: &Device, path: &str) -> Self {
         Self {
             id: device.input_id(),
             name: device.name().map(str::to_owned),
             physical: device.physical_path().map(str::to_owned),
             unique: device.unique_name().map(str::to_owned),
         }
+        .for_path(path)
+    }
+
+    fn for_path(mut self, path: &str) -> Self {
+        if stable_device_path(path) {
+            self.physical = None;
+        }
+        self
     }
 }
 
@@ -689,6 +703,7 @@ fn run_device(
     device_path: &str,
     mouse_path: Option<&str>,
     mouse_status: super::mouse::Monitor,
+    mouse_identity: io::MouseIdentity,
     cfg: &mut MapperConfig,
     stop: Arc<AtomicBool>,
     ready_tx: &mpsc::Sender<Result<(), String>>,
@@ -698,43 +713,16 @@ fn run_device(
     wake_rx: OwnedFd,
 ) -> Result<(), String> {
     validate_keyboard_capabilities(&device)?;
-    let keyboard = std::fs::metadata(device_path).map_err(|e| format!("stat keyboard: {e}"))?;
-    // One node cannot run in both roles. The keyboard keeps working and the
-    // mouse reports why it is not used.
-    let mouse_path = mouse_path.filter(|mouse_path| {
-        let same = std::fs::metadata(mouse_path)
-            .is_ok_and(|mouse| keyboard.rdev() == mouse.rdev() && keyboard.ino() == mouse.ino());
-        if same {
-            log::warn!("[mapper] mouse {mouse_path} is the keyboard device; not used as the mouse");
-            mouse_status.set(super::mouse::MouseStatus::InUse);
-        }
-        !same
-    });
+    let rdev = io::device_rdev(&device).ok_or("stat keyboard failed")?;
     wait_for_released_keys(&device, &stop);
     device.grab().map_err(|e| {
         format!("grab {device_path} (check device permissions and active local session): {e}")
     })?;
     // Declared before the loop driver, so it is cleared after the grab ends.
-    let _grabbed = GrabbedKeyboard::register(keyboard.rdev());
+    let _grabbed = GrabbedKeyboard::register(rdev);
 
     let all_keys = virtual_keyboard_keys(device.supported_keys());
     let keyboard_bus = virtual_keyboard_bus(device.input_id().bus_type());
-    let mut devices = vec![device];
-    if let Some(mp) = mouse_path {
-        match Device::open(mp) {
-            Ok(mouse) => match validate_mouse_capabilities(&mouse) {
-                Ok(()) => devices.push(mouse),
-                Err(error) => {
-                    log::warn!("[mapper] mouse {mp}: {error}");
-                    mouse_status.set(super::mouse::MouseStatus::Unsupported);
-                }
-            },
-            Err(error) => {
-                log::warn!("[mapper] open mouse {mp}: {error}");
-                mouse_status.set(super::mouse::MouseStatus::from_error(&error));
-            }
-        }
-    }
 
     let virt = VirtualDevice::builder()
         .map_err(|e| format!("uinput builder (need /dev/uinput access?): {e}"))?
@@ -767,8 +755,15 @@ fn run_device(
         cfg.settings.linux_ydotool_path.as_deref(),
         cfg.settings.linux_xdotool_path.as_deref(),
     );
-    let mut driver = MultiDeviceLoopDriver::new(devices, mouse_path, Some(wake_rx))?;
-    driver.monitor_mouse(mouse_status);
+    // The keyboard role refuses every node the mouse role accepts, so the
+    // keyboard's own node selected as the mouse is refused as no mouse.
+    let driver = MultiDeviceLoopDriver::new(
+        device,
+        mouse_path,
+        mouse_identity,
+        mouse_status,
+        Some(wake_rx),
+    )?;
     let mut text_session = crate::text_input::job::Session::start();
     control_rx
         .lock()
@@ -1058,11 +1053,21 @@ mod tests {
             physical: Some(physical.into()),
             unique: Some(unique.into()),
         };
-        let original = identity("port-1", "serial-1");
-        let moved = identity("port-2", "serial-1");
-        assert!(original.matches(&moved, "/dev/input/by-id/keyboard"));
-        assert!(!original.matches(&moved, "/dev/input/event3"));
-        assert!(!original.matches(&identity("port-2", "serial-2"), "/dev/input/by-id/keyboard"));
+        let at =
+            |physical: &str, unique: &str, path: &str| identity(physical, unique).for_path(path);
+        let (by_id, event) = ("/dev/input/by-id/keyboard", "/dev/input/event3");
+        assert_eq!(
+            at("port-1", "serial-1", by_id),
+            at("port-2", "serial-1", by_id)
+        );
+        assert_ne!(
+            at("port-1", "serial-1", event),
+            at("port-2", "serial-1", event)
+        );
+        assert_ne!(
+            at("port-1", "serial-1", by_id),
+            at("port-2", "serial-2", by_id)
+        );
     }
 
     #[test]
@@ -1105,15 +1110,16 @@ mod tests {
 
     /// Scripted device opens for [`super::reconnect_loop`]: each entry is
     /// the identity of the device found, or `None` when the path is absent.
+    /// Returns the result, the devices run, the waits and the absences.
     fn reconnect(
         opens: &[Option<u32>],
         runs: &[Result<(), &str>],
-    ) -> (Result<(), String>, Vec<u32>, usize) {
+    ) -> (Result<(), String>, Vec<u32>, usize, usize) {
         let stop = std::sync::atomic::AtomicBool::new(false);
         let mut opens = opens.iter().copied();
         let mut runs = runs.iter().cloned();
         let mut ran = Vec::new();
-        let mut waits = 0;
+        let (mut waits, mut absences) = (0, 0);
         let result = super::reconnect_loop(
             &stop,
             "/dev/input/by-id/kbd",
@@ -1121,42 +1127,60 @@ mod tests {
                 opens
                     .next()
                     .flatten()
-                    .ok_or_else(|| "No such device".to_string())
+                    .ok_or_else(|| std::io::ErrorKind::NotFound.into())
             },
             |device: &u32| *device,
             |device| {
                 ran.push(device);
                 runs.next().expect("scripted run").map_err(str::to_owned)
             },
+            || absences += 1,
             || waits += 1,
         );
-        (result, ran, waits)
+        (result, ran, waits, absences)
     }
 
     #[test]
-    fn a_missing_keyboard_fails_the_start() {
-        let (result, ran, _) = reconnect(&[None], &[]);
+    fn a_keyboard_missing_at_the_start_is_awaited() {
+        let (result, ran, waits, absences) = reconnect(&[None, None, Some(7)], &[Ok(())]);
+        assert_eq!(result, Ok(()));
+        assert_eq!(ran, [7]);
+        assert_eq!((waits, absences), (2, 1));
+    }
+
+    #[test]
+    fn a_keyboard_that_cannot_be_opened_fails_the_start() {
+        let stop = std::sync::atomic::AtomicBool::new(false);
+        let result = super::reconnect_loop(
+            &stop,
+            "/dev/input/by-id/kbd",
+            || Err::<u32, _>(std::io::ErrorKind::PermissionDenied.into()),
+            |device| *device,
+            |_| Ok(()),
+            || panic!("not absent"),
+            || {},
+        );
         assert_eq!(
             result.unwrap_err(),
-            "open /dev/input/by-id/kbd: No such device"
+            "open /dev/input/by-id/kbd: permission denied"
         );
-        assert!(ran.is_empty());
     }
 
     #[test]
     fn a_disconnected_keyboard_is_awaited_and_resumed() {
         let disconnected = Err(super::DEVICE_DISCONNECTED);
-        let (result, ran, waits) =
+        let (result, ran, waits, absences) =
             reconnect(&[Some(7), None, None, Some(7)], &[disconnected, Ok(())]);
         assert_eq!(result, Ok(()));
         assert_eq!(ran, [7, 7]);
-        assert_eq!(waits, 2);
+        assert_eq!((waits, absences), (2, 1));
     }
 
     #[test]
     fn another_keyboard_on_the_same_path_is_not_grabbed() {
         let disconnected = Err(super::DEVICE_DISCONNECTED);
-        let (result, ran, waits) = reconnect(&[Some(7), Some(9), Some(7)], &[disconnected, Ok(())]);
+        let (result, ran, waits, _) =
+            reconnect(&[Some(7), Some(9), Some(7)], &[disconnected, Ok(())]);
         assert_eq!(result, Ok(()));
         assert_eq!(ran, [7, 7], "the other keyboard never runs");
         assert_eq!(waits, 1);
@@ -1164,7 +1188,7 @@ mod tests {
 
     #[test]
     fn errors_other_than_a_disconnect_stop_the_mapper() {
-        let (result, ran, waits) = reconnect(&[Some(7)], &[Err("uinput emit: broken")]);
+        let (result, ran, waits, _) = reconnect(&[Some(7)], &[Err("uinput emit: broken")]);
         assert_eq!(result.unwrap_err(), "uinput emit: broken");
         assert_eq!((ran.len(), waits), (1, 0));
     }
@@ -1180,11 +1204,12 @@ mod tests {
                 if std::mem::take(&mut first) {
                     Ok(1u32)
                 } else {
-                    Err("gone".to_string())
+                    Err(std::io::ErrorKind::NotFound.into())
                 }
             },
             |device| *device,
             |_| Err(super::DEVICE_DISCONNECTED.to_string()),
+            || {},
             || stop.store(true, std::sync::atomic::Ordering::SeqCst),
         );
         assert_eq!(result, Ok(()));

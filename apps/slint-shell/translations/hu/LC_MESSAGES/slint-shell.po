@@ -3410,9 +3410,6 @@ msgstr "A kiválasztott egér nem olvasható. Ellenőrizze a bemeneti eszközök
 msgid "A different device appeared at the mouse path. Select the mouse again."
 msgstr "Az egér elérési útján másik eszköz jelent meg. Válassza ki újra az egeret."
 
-msgid "The selected mouse is being intercepted as a keyboard. Select a different device."
-msgstr "A kiválasztott egér billentyűzetként van elfogva. Válasszon másik eszközt."
-
 msgid "Mouse input is unavailable. See the application log."
 msgstr "Az egérbemenet nem érhető el. Lásd az alkalmazás naplóját."
 

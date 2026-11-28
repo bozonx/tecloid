@@ -3450,9 +3450,6 @@ msgstr "Mouse-ul selectat nu poate fi citit. Verificați permisiunile dispozitiv
 msgid "A different device appeared at the mouse path. Select the mouse again."
 msgstr "La calea mouse-ului a apărut un alt dispozitiv. Selectați din nou mouse-ul."
 
-msgid "The selected mouse is being intercepted as a keyboard. Select a different device."
-msgstr "Mouse-ul selectat este interceptat ca tastatură. Selectați un alt dispozitiv."
-
 msgid "Mouse input is unavailable. See the application log."
 msgstr "Intrarea mouse-ului nu este disponibilă. Consultați jurnalul aplicației."
 

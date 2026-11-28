@@ -267,6 +267,33 @@ fn typed_paths_find_the_device_they_open() {
     assert_eq!(found("  "), (-1, false));
 }
 
+#[cfg(unix)]
+#[test]
+fn a_saved_link_to_a_listed_device_is_that_device() {
+    let temp = tempfile::tempdir().unwrap();
+    let event = temp.path().join("event7");
+    let link = temp.path().join("usb-Kbd-event-kbd");
+    std::fs::write(&event, "").unwrap();
+    std::os::unix::fs::symlink(&event, &link).unwrap();
+    let mut devices = input_devices();
+    devices[2].path = link.to_string_lossy().into_owned();
+    // Saved under the event node, listed under its stable link.
+    let saved = event.to_string_lossy().into_owned();
+    let choices = device_choices(&devices, false, &saved);
+    assert!(choices.iter().all(|c| c.group != DeviceGroup::Missing));
+    assert_eq!(
+        choices.iter().filter(|c| c.path == devices[2].path).count(),
+        1
+    );
+    let model = ModelRc::new(VecModel::from(choices));
+    let row = find_device(model.clone(), &saved);
+    assert!(row.index >= 0 && !row.exact);
+    assert_eq!(
+        model.row_data(row.index as usize).unwrap().group,
+        DeviceGroup::Suggested
+    );
+}
+
 #[test]
 fn suggested_rows_sharing_a_name_keep_their_path() {
     let mut devices = input_devices();

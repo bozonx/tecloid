@@ -103,15 +103,14 @@ pub(crate) fn remappable_input(path: &Path) -> bool {
     if path.parent() != Some(Path::new(INPUT_DIR)) {
         return true;
     }
-    // Keyboards and mice the pickers would suggest, as in discovery.
-    crate::mapper::linux::capabilities::of_path(&path).map_or(true, |capabilities| {
-        capabilities.looks_like_keyboard() || capabilities.looks_like_mouse()
-    })
+    // The nodes the udev rule opens, as in discovery.
+    crate::mapper::linux::capabilities::of_path(&path)
+        .map_or(true, |capabilities| capabilities.wants_access())
 }
 
-/// Check the device access the mapper needs before it is started. With a
-/// `keyboard` the check opens that device, otherwise every input device:
-/// one readable mouse must not hide a denied keyboard.
+/// Check the device access the mapper needs before it is started, without
+/// opening any device: with a `keyboard` that node, otherwise every input
+/// node worth access, so one readable mouse does not hide a denied keyboard.
 /// Empty on platforms without key interception.
 pub fn input_access_issues(keyboard: Option<&str>) -> Vec<InputAccessIssue> {
     #[cfg(target_os = "linux")]

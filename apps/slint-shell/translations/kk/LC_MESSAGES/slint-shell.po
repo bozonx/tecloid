@@ -3405,9 +3405,6 @@ msgstr "Таңдалған тінтуірді оқу мүмкін емес. Ен
 msgid "A different device appeared at the mouse path. Select the mouse again."
 msgstr "Тінтуір жолында басқа құрылғы пайда болды. Тінтуірді қайта таңдаңыз."
 
-msgid "The selected mouse is being intercepted as a keyboard. Select a different device."
-msgstr "Таңдалған тінтуір пернетақта ретінде ұсталып тұр. Басқа құрылғыны таңдаңыз."
-
 msgid "Mouse input is unavailable. See the application log."
 msgstr "Тінтуір енгізуі қолжетімсіз. Қолданба журналын қараңыз."
 

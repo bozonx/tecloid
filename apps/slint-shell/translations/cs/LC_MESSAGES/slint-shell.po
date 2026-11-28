@@ -3427,9 +3427,6 @@ msgstr "Vybranou myš nelze číst. Zkontrolujte oprávnění vstupních zaříz
 msgid "A different device appeared at the mouse path. Select the mouse again."
 msgstr "Na cestě myši se objevilo jiné zařízení. Vyberte myš znovu."
 
-msgid "The selected mouse is being intercepted as a keyboard. Select a different device."
-msgstr "Vybraná myš je zachytávána jako klávesnice. Vyberte jiné zařízení."
-
 msgid "Mouse input is unavailable. See the application log."
 msgstr "Vstup myši není dostupný. Podrobnosti najdete v protokolu aplikace."
 

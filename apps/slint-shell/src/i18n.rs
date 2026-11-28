@@ -482,7 +482,6 @@ impl Msg {
                     tecloid_core::mapper::mouse::MouseStatus::DeviceChanged => {
                         "mouse-device-changed"
                     }
-                    tecloid_core::mapper::mouse::MouseStatus::InUse => "mouse-in-use",
                     tecloid_core::mapper::mouse::MouseStatus::Unsupported => "mouse-unsupported",
                     tecloid_core::mapper::mouse::MouseStatus::Unavailable => "mouse-unavailable",
                 },

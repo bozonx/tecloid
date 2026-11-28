@@ -199,6 +199,14 @@ impl Capabilities {
     pub(crate) fn looks_like_mouse(&self) -> bool {
         self.mouse().is_ok() && self.keys.has(BTN_RIGHT)
     }
+
+    /// Whether denied access to this node is worth reporting: the
+    /// keyboards, mice and touchpads the udev rule opens to the session.
+    /// Power buttons, hotkey and media nodes stay closed under that rule,
+    /// so their denial must not look like a setup problem.
+    pub(crate) fn wants_access(&self) -> bool {
+        self.looks_like_keyboard() || self.mouse().is_ok()
+    }
 }
 
 /// The sysfs input device of an event node: `/dev/input/eventN` (or a link
@@ -373,6 +381,65 @@ mod tests {
             assert_eq!(node.keyboard(), Err(RoleIssue::PointerInput));
             assert_eq!(node.mouse(), Err(RoleIssue::NotPointer));
         }
+    }
+
+    #[test]
+    fn no_node_fits_both_roles() {
+        // The keyboard role refuses pointer axes and the mouse role needs
+        // them, so one node can never be selected as both.
+        let combinations = [
+            (&[0, EV_KEY][..], &[][..], &[][..]),
+            (&[0, EV_KEY, EV_REL], &[REL_X, REL_Y], &[]),
+            (&[0, EV_KEY, EV_ABS], &[], &[ABS_X, ABS_Y]),
+            (
+                &[0, EV_KEY, EV_REL, EV_ABS],
+                &[REL_X, REL_Y],
+                &[ABS_X, ABS_Y],
+            ),
+        ];
+        for (events, relative, absolute) in combinations {
+            for keys in [
+                KEYBOARD_KEYS,
+                MOUSE_BUTTONS,
+                &[KEYBOARD_KEYS, MOUSE_BUTTONS].concat(),
+                &[BTN_LEFT, BTN_TOOL_FINGER],
+            ] {
+                let node = read(Node {
+                    events,
+                    keys,
+                    relative,
+                    absolute,
+                    ..EMPTY
+                });
+                assert!(
+                    node.keyboard().is_err() || node.mouse().is_err(),
+                    "{node:?}"
+                );
+            }
+        }
+    }
+
+    #[test]
+    fn access_matters_for_the_nodes_the_udev_rule_opens() {
+        let keyboard = read(Node {
+            events: &[0, EV_KEY],
+            keys: KEYBOARD_KEYS,
+            ..EMPTY
+        });
+        let touchpad = read(Node {
+            events: &[0, EV_KEY, EV_ABS],
+            keys: &[BTN_LEFT, BTN_TOOL_FINGER],
+            absolute: &[ABS_X, ABS_Y],
+            ..EMPTY
+        });
+        let power_button = read(Node {
+            events: &[0, EV_KEY],
+            keys: &[116],
+            ..EMPTY
+        });
+        assert!(keyboard.wants_access() && touchpad.wants_access());
+        // It fits the keyboard role, but the rule leaves it closed.
+        assert!(power_button.keyboard().is_ok() && !power_button.wants_access());
     }
 
     #[test]

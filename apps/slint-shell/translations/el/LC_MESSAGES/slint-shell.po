@@ -3432,9 +3432,6 @@ msgstr "Δεν είναι δυνατή η ανάγνωση του επιλεγμ
 msgid "A different device appeared at the mouse path. Select the mouse again."
 msgstr "Εμφανίστηκε διαφορετική συσκευή στη διαδρομή του ποντικιού. Επιλέξτε ξανά το ποντίκι."
 
-msgid "The selected mouse is being intercepted as a keyboard. Select a different device."
-msgstr "Το επιλεγμένο ποντίκι δεσμεύεται ως πληκτρολόγιο. Επιλέξτε άλλη συσκευή."
-
 msgid "Mouse input is unavailable. See the application log."
 msgstr "Η είσοδος του ποντικιού δεν είναι διαθέσιμη. Δείτε το αρχείο καταγραφής της εφαρμογής."
 

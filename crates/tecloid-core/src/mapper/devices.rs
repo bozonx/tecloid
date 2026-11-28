@@ -2,12 +2,6 @@
 
 use serde::Serialize;
 
-#[derive(Debug, Clone, Serialize)]
-pub struct KeyboardDevice {
-    pub path: String,
-    pub name: String,
-}
-
 /// Why the mapper cannot use an input device in a role.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
 pub enum RoleIssue {

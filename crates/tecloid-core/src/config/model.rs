@@ -47,6 +47,27 @@ pub const WINDOWS_KEYBOARD_DEVICE: &str = "windows:keyboard";
 /// Device id of "every mouse of this session" on Windows (buttons only).
 pub const WINDOWS_MOUSE_DEVICE: &str = "windows:mouse";
 
+/// Role a stored device id is chosen for.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum DeviceRole {
+    Keyboard,
+    Mouse,
+}
+
+/// Whether this build can use the stored device `id` in `role`: an absolute
+/// path, or on Windows the session-wide id of that role. Other valid ids
+/// (another system's devices, unknown schemes) load and name no device.
+pub fn local_device_id(id: &str, role: DeviceRole) -> bool {
+    if cfg!(target_os = "windows") {
+        id == match role {
+            DeviceRole::Keyboard => WINDOWS_KEYBOARD_DEVICE,
+            DeviceRole::Mouse => WINDOWS_MOUSE_DEVICE,
+        }
+    } else {
+        id.len() > 1 && id.starts_with('/')
+    }
+}
+
 /// Whether `id` is a stored device id (`settings.devices`): an absolute
 /// path (`/dev/input/by-id/…`), or `<scheme>:<value>` with a scheme of two
 /// or more lowercase letters for devices that are not files. A scheme this

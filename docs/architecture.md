@@ -156,6 +156,8 @@ once in `src/app/mapper.rs` and posts to the Slint event loop.
   uinput. Interfaces that also advertise pointer axes are rejected before grab.
   A selected mouse is grabbed too: motion goes through a separate virtual
   pointer, buttons through the engine, so mod-tap modifiers precede clicks.
+  An absent keyboard is waited for, an absent or failing mouse is retried; the
+  device rules are in [platforms.md](platforms.md#linux).
 - **Runtime guarantees:** live config updates keep held virtual keys and layer
   triggers until physical release; identical configs are ignored; changed configs
   cancel the active macro, stale text jobs and pending popup side effects; stop

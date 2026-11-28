@@ -6,6 +6,11 @@ New entries go under `[Unreleased]`; `cargo release` turns it into a dated versi
 
 ## [Unreleased]
 
+- On Linux, starting the mapper while the selected keyboard is unplugged no longer fails: the mapper waits for the keyboard, as it does after a disconnect.
+- On Linux, a keyboard or mouse saved under another path to the same device (such as `/dev/input/event5`) is shown as connected in the device pickers instead of "Not connected".
+- On Linux, denied access to power buttons and hotkey devices no longer shows the input access warning; only keyboards, mice and touchpads count.
+- On Linux, a mouse path that leads to a device that is not a mouse, or to another device, is no longer opened every second while the mapper runs, and a different device at the mouse path is recognised after the keyboard reconnects too.
+- A device saved by another system (a Windows id on Linux, a Linux path on Windows) counts as not selected instead of failing the start. On Windows an unknown mouse no longer stops the mapper, and the settings show whether mouse input is active.
 - On Linux, the keyboard and mouse pickers list only devices the mapper can use in that role, so a device chosen from the list is never refused for its kind. A saved or typed device that does not fit is marked "Not suitable" with the reason, such as a touchpad interface that must be chosen as the mouse; devices without access are listed and marked "No access".
 - On Linux, choosing the keyboard's own device as the mouse no longer stops the mapper: the keyboard keeps working and the mouse status says why the mouse is not used. Devices without keys (lid switches, speakers) can no longer be chosen as the keyboard.
 - On Linux, finding input devices and checking the mouse no longer open the devices, so they do not wake suspended devices or wait on a slow driver.

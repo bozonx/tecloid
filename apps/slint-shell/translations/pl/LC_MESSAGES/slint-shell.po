@@ -3437,9 +3437,6 @@ msgstr "Nie można odczytać wybranej myszy. Sprawdź uprawnienia urządzeń wej
 msgid "A different device appeared at the mouse path. Select the mouse again."
 msgstr "Pod ścieżką myszy pojawiło się inne urządzenie. Wybierz mysz ponownie."
 
-msgid "The selected mouse is being intercepted as a keyboard. Select a different device."
-msgstr "Wybrana mysz jest przechwytywana jako klawiatura. Wybierz inne urządzenie."
-
 msgid "Mouse input is unavailable. See the application log."
 msgstr "Wejście myszy jest niedostępne. Sprawdź dziennik aplikacji."
 

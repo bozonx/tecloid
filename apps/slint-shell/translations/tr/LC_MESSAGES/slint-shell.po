@@ -3408,9 +3408,6 @@ msgstr "Seçilen fare okunamıyor. Giriş aygıtı izinlerini kontrol edin."
 msgid "A different device appeared at the mouse path. Select the mouse again."
 msgstr "Fare yolunda farklı bir aygıt belirdi. Fareyi yeniden seçin."
 
-msgid "The selected mouse is being intercepted as a keyboard. Select a different device."
-msgstr "Seçilen fare klavye olarak yakalanıyor. Başka bir aygıt seçin."
-
 msgid "Mouse input is unavailable. See the application log."
 msgstr "Fare girişi kullanılamıyor. Uygulama günlüğüne bakın."
 

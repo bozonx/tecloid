@@ -3465,9 +3465,6 @@ msgstr "Impossible de lire la souris sélectionnée. Vérifiez les permissions d
 msgid "A different device appeared at the mouse path. Select the mouse again."
 msgstr "Un autre périphérique est apparu au chemin de la souris. Sélectionnez à nouveau la souris."
 
-msgid "The selected mouse is being intercepted as a keyboard. Select a different device."
-msgstr "La souris sélectionnée est interceptée comme clavier. Sélectionnez un autre périphérique."
-
 msgid "Mouse input is unavailable. See the application log."
 msgstr "La saisie de la souris est indisponible. Consultez le journal de l’application."
 

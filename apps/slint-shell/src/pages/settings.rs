@@ -546,7 +546,21 @@ fn device_choices(
         denied: device.access_denied,
         ..Default::default()
     };
-    match devices.iter().find(|device| device.path == saved) {
+    // The saved path may be another link to a listed device: that device is
+    // the saved one, not a missing one.
+    let saved_device = (!saved.is_empty())
+        .then(|| {
+            devices
+                .iter()
+                .position(|device| device.path == saved)
+                .or_else(|| {
+                    devices
+                        .iter()
+                        .position(|device| devices::same_device(&device.path, saved))
+                })
+        })
+        .flatten();
+    match saved_device.map(|index| &devices[index]) {
         _ if saved.is_empty() => {}
         None => choices.push(DeviceChoice {
             label: devices::label("", saved).into(),
@@ -583,8 +597,12 @@ fn device_choices(
         DeviceGroup::VirtualDevice,
         DeviceGroup::Excluded,
     ] {
-        for device in devices.iter().filter(|device| group_of(device) == group) {
-            if group == DeviceGroup::Excluded && device.path == saved {
+        for (index, device) in devices
+            .iter()
+            .enumerate()
+            .filter(|(_, device)| group_of(device) == group)
+        {
+            if group == DeviceGroup::Excluded && saved_device == Some(index) {
                 continue;
             }
             choices.push(row(device, group));
@@ -703,7 +721,7 @@ fn discover_devices(
         (e.get_input_devices(), e.get_keyboard_device_path(), false),
         (e.get_mouse_devices(), e.get_mouse_device_path(), true),
     ] {
-        if !saved.is_empty() && !rows.iter().any(|row| row.path == saved) {
+        if !saved.is_empty() && find_device(rows.clone(), &saved).index < 0 {
             let mut choices: Vec<_> = rows.iter().collect();
             choices.extend(device_choices(&[], mouse, &saved));
             let choices = ModelRc::new(VecModel::from(choices));
@@ -824,15 +842,20 @@ pub(crate) fn check_input_access(ui: &SettingsWindow) -> Vec<InputAccessIssue> {
         e.set_mouse_status(
             Msg::MouseStatus(tecloid_core::mapper::mouse::probe(
                 path(&e.get_mouse_device_path()).as_deref(),
-                path(&e.get_keyboard_device_path()).as_deref(),
             ))
             .to_ui(),
         );
     }
     let keyboard = e.get_keyboard_device_path();
     let keyboard = keyboard.trim();
-    let issues =
-        tecloid_core::platform::input_access_issues((!keyboard.is_empty()).then_some(keyboard));
+    // Another system's id names no keyboard here: every device is checked.
+    let issues = tecloid_core::platform::input_access_issues(
+        tecloid_core::config::model::local_device_id(
+            keyboard,
+            tecloid_core::config::model::DeviceRole::Keyboard,
+        )
+        .then_some(keyboard),
+    );
     let messages: Vec<_> = issues
         .iter()
         .map(|issue| Msg::InputAccess(*issue).to_ui())
@@ -873,12 +896,8 @@ pub(super) fn bind(ui: &SettingsWindow, document: &Rc<Document>) {
     let row = choices.get_row_height() as i32;
     let heading = choices.get_heading_height() as i32;
     choices.on_offset(move |items, index| device_offset(items, index, row, heading));
-    choices.on_position(|items, path| {
-        items
-            .iter()
-            .position(|choice| choice.path == path)
-            .map_or(-1, |index| index as i32)
-    });
+    // A saved path may be another link to a listed device.
+    choices.on_position(|items, path| find_device(items, &path).index);
     choices.on_find_device(|items, path| find_device(items, &path));
     e.on_visible_text_methods(|methods, in_development, selected| {
         let indices = methods

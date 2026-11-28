@@ -17,6 +17,7 @@ use evdev::uinput::VirtualDevice;
 use evdev::{AttributeSet, Device, EventType, InputEvent, KeyCode, KeyEvent, RelativeAxisCode};
 use std::collections::{HashMap, HashSet};
 use std::os::unix::io::{AsRawFd, BorrowedFd};
+use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicU64, Ordering};
 use std::sync::mpsc;
 use std::sync::{Arc, Mutex, OnceLock};
@@ -124,15 +125,6 @@ enum MouseGrabError {
     /// A button is down; the next retry grabs it once it is released.
     ButtonsHeld,
     Failed(String),
-}
-
-impl std::fmt::Display for MouseGrabError {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        match self {
-            Self::ButtonsHeld => f.write_str("mouse buttons are still held"),
-            Self::Failed(error) => f.write_str(error),
-        }
-    }
 }
 
 /// Also provide an output pointer for mouse actions when no physical mouse is captured.
@@ -297,19 +289,27 @@ fn run_side_effect_worker(rx: mpsc::Receiver<SideEffectJob>) {
     }
 }
 
+/// Identity of the selected mouse, once a device at its path was seen.
+/// Shared across keyboard reconnects: a device that later takes the path
+/// must be the same mouse.
+pub(super) type MouseIdentity = Arc<Mutex<Option<super::DeviceIdentity>>>;
+
 pub(super) struct MultiDeviceLoopDriver {
+    /// The keyboard, and the mouse while it is grabbed.
     devices: Vec<Option<Device>>,
     pub(super) mouse_output: MouseOutput,
     mouse_path: Option<String>,
-    mouse_identity: Option<super::DeviceIdentity>,
+    mouse_identity: MouseIdentity,
+    /// Sysfs device of the node at the mouse path that was refused (not a
+    /// mouse, or another device). It is not opened again, since opening runs
+    /// its driver's open hook; a replugged device gets a new sysfs device.
+    mouse_refused: Option<PathBuf>,
     /// Registered while the mouse in `devices[1]` is grabbed.
     grabbed_mouse: Option<super::GrabbedMouse>,
-    /// The mouse was found but its grab waits for held buttons.
-    mouse_waiting_release: bool,
-    /// Last reconnect failure logged; a retry every second must not repeat it.
+    /// Last mouse failure logged; a retry every second must not repeat it.
     mouse_error: Option<String>,
     next_mouse_retry: Instant,
-    mouse_status: Option<super::super::mouse::Monitor>,
+    mouse_status: super::super::mouse::Monitor,
     hotkeys: PopupHotkeys,
     /// `TECLOID_HOTKEYS=off` disables the popup hotkeys; read once per start
     /// rather than on every key event.
@@ -322,7 +322,7 @@ pub(super) struct MultiDeviceLoopDriver {
     wake_rx: Option<std::os::fd::OwnedFd>,
 }
 
-fn device_rdev(device: &Device) -> Option<u64> {
+pub(super) fn device_rdev(device: &Device) -> Option<u64> {
     let mut stat = std::mem::MaybeUninit::<libc::stat>::uninit();
     // SAFETY: the device owns a valid fd and stat points to writable storage.
     if unsafe { libc::fstat(device.as_raw_fd(), stat.as_mut_ptr()) } != 0 {
@@ -332,63 +332,38 @@ fn device_rdev(device: &Device) -> Option<u64> {
 }
 
 impl MultiDeviceLoopDriver {
+    /// Drive the grabbed `keyboard`, and the mouse at `mouse_path` whenever
+    /// it can be grabbed. The mouse is attached here and on every retry by
+    /// the same checks, so a start and a reconnect accept the same devices.
     pub(super) fn new(
-        devices: Vec<Device>,
+        keyboard: Device,
         mouse_path: Option<&str>,
+        mouse_identity: MouseIdentity,
+        mouse_status: super::super::mouse::Monitor,
         wake_rx: Option<std::os::fd::OwnedFd>,
     ) -> Result<Self, String> {
-        let mut devices = devices;
-        Self::prepare_device(&devices[0])?;
-        // Remember which mouse was selected even if it cannot be grabbed now:
-        // a reconnect must not take whatever device later uses its path.
-        let mouse_identity = devices.get(1).map(super::DeviceIdentity::of);
-        let mut mouse_waiting_release = false;
-        let mouse_output = if let Some(mouse) = devices.get_mut(1) {
-            match Self::prepare_device(mouse)
-                .map_err(MouseGrabError::Failed)
-                .and_then(|()| grab_mouse(mouse))
-            {
-                Ok(output) => Some(output),
-                Err(error) => {
-                    log::warn!("[mapper] prepare mouse: {error}");
-                    mouse_waiting_release = matches!(error, MouseGrabError::ButtonsHeld);
-                    devices.truncate(1);
-                    None
-                }
-            }
-        } else {
-            None
-        };
-        let grabbed_mouse = devices
-            .get(1)
-            .map(|mouse| super::GrabbedMouse::register(device_rdev(mouse)));
-        let mouse_output = mouse_output.or_else(|| match virtual_pointer(None) {
-            Ok(output) => Some(output),
-            Err(error) => {
-                log::warn!("[mapper] create virtual pointer for mouse actions: {error}");
-                None
-            }
-        });
-        Ok(Self {
-            mouse_output: Arc::new(Mutex::new(mouse_output)),
-            mouse_identity,
-            grabbed_mouse,
-            mouse_waiting_release,
-            mouse_error: None,
-            devices: {
-                let mut slots: Vec<_> = devices.into_iter().map(Some).collect();
-                slots.resize_with(2, || None);
-                slots
-            },
+        Self::prepare_device(&keyboard)?;
+        let mut driver = Self {
+            devices: vec![Some(keyboard), None],
+            mouse_output: Arc::new(Mutex::new(None)),
             mouse_path: mouse_path.map(str::to_owned),
-            next_mouse_retry: Instant::now() + MOUSE_RETRY,
-            mouse_status: None,
+            mouse_identity,
+            mouse_refused: None,
+            grabbed_mouse: None,
+            mouse_error: None,
+            next_mouse_retry: Instant::now(),
+            mouse_status,
             hotkeys: PopupHotkeys::default(),
             hotkeys_enabled: crate::env::popup_hotkeys_enabled(),
             wake_rx,
             keys: DeviceKeys::default(),
             last_event: Instant::now(),
-        })
+        };
+        driver.reconnect_mouse();
+        if driver.devices[1].is_none() {
+            driver.replace_pointer();
+        }
+        Ok(driver)
     }
 
     fn prepare_device(device: &Device) -> Result<(), String> {
@@ -413,23 +388,13 @@ impl MultiDeviceLoopDriver {
         Ok(())
     }
 
-    pub(super) fn monitor_mouse(&mut self, monitor: super::super::mouse::Monitor) {
-        if self.devices[1].is_some() {
-            monitor.set(super::super::mouse::MouseStatus::Connected);
-        } else if self.mouse_waiting_release {
-            monitor.set(super::super::mouse::MouseStatus::Ready);
-        } else if self.mouse_path.is_some()
-            && monitor.get() == super::super::mouse::MouseStatus::NotSelected
-        {
-            monitor.set(super::super::mouse::MouseStatus::Unavailable);
-        }
-        self.mouse_status = Some(monitor);
-    }
-
-    fn set_mouse_status(&self, status: super::super::mouse::MouseStatus) {
-        if let Some(monitor) = &self.mouse_status {
-            monitor.set(status);
-        }
+    /// Output pointer for mouse actions while no mouse is grabbed. A fresh
+    /// one also ends touches and tools that were down on the clone.
+    fn replace_pointer(&mut self) {
+        let pointer = virtual_pointer(None)
+            .inspect_err(|error| log::warn!("[mapper] virtual pointer for mouse actions: {error}"))
+            .ok();
+        *self.mouse_output.lock().unwrap_or_else(|e| e.into_inner()) = pointer;
     }
 
     fn reconnect_mouse(&mut self) {
@@ -438,69 +403,77 @@ impl MultiDeviceLoopDriver {
             return;
         }
         self.next_mouse_retry = Instant::now() + MOUSE_RETRY;
-        let Some(path) = self.mouse_path.as_deref() else {
+        let Some(path) = self.mouse_path.clone() else {
             return;
         };
+        let node = super::capabilities::sysfs_device(Path::new(&path))
+            .and_then(|device| std::fs::canonicalize(device).ok());
+        if node.is_some() && node == self.mouse_refused {
+            return;
+        }
+        let status = self.attach_mouse(&path);
+        self.mouse_refused = matches!(
+            status,
+            MouseStatus::Unsupported | MouseStatus::DeviceChanged
+        )
+        .then_some(node)
+        .flatten();
+        self.mouse_status.set(status);
+    }
+
+    /// Open, check and grab the mouse at `path`.
+    fn attach_mouse(&mut self, path: &str) -> super::super::mouse::MouseStatus {
+        use super::super::mouse::MouseStatus;
+        // Known from sysfs not to fit: not opened at all.
+        if super::capabilities::of_path(Path::new(path))
+            .is_ok_and(|capabilities| capabilities.mouse().is_err())
+        {
+            return MouseStatus::Unsupported;
+        }
         let mut mouse = match Device::open(path) {
             Ok(mouse) => mouse,
-            Err(error) => {
-                self.set_mouse_status(MouseStatus::from_error(&error));
-                return;
-            }
+            Err(error) => return MouseStatus::from_error(&error),
         };
-        let identity = super::DeviceIdentity::of(&mouse);
-        if self
+        let identity = super::DeviceIdentity::at(&mouse, path);
+        let mut known = self
             .mouse_identity
-            .as_ref()
-            .is_some_and(|expected| !expected.matches(&identity, path))
-        {
-            self.set_mouse_status(MouseStatus::DeviceChanged);
-            return;
-        }
-        let Some(rdev) = device_rdev(&mouse) else {
-            self.set_mouse_status(MouseStatus::Unavailable);
-            return;
-        };
-        if super::is_grabbed_keyboard(rdev) {
-            self.set_mouse_status(MouseStatus::InUse);
-            return;
+            .lock()
+            .unwrap_or_else(|e| e.into_inner());
+        if known.as_ref().is_some_and(|known| *known != identity) {
+            return MouseStatus::DeviceChanged;
         }
         if let Err(error) = super::validate_mouse_capabilities(&mouse) {
-            log::debug!("[mapper] mouse on reconnect: {error}");
-            self.set_mouse_status(MouseStatus::Unsupported);
-            return;
+            log::debug!("[mapper] mouse {path}: {error}");
+            return MouseStatus::Unsupported;
         }
-        if let Err(error) = Self::prepare_device(&mouse) {
-            log::debug!("[mapper] prepare mouse on reconnect: {error}");
-            self.set_mouse_status(MouseStatus::Unavailable);
-            return;
-        };
-        let output = match grab_mouse(&mut mouse) {
+        let rdev = device_rdev(&mouse);
+        let output = match Self::prepare_device(&mouse)
+            .map_err(MouseGrabError::Failed)
+            .and_then(|()| grab_mouse(&mut mouse))
+        {
             Ok(output) => output,
             // Present and accessible: grabbed on a retry after the release.
             Err(MouseGrabError::ButtonsHeld) => {
-                self.set_mouse_status(MouseStatus::Ready);
-                self.mouse_identity.get_or_insert(identity);
-                return;
+                known.get_or_insert(identity);
+                return MouseStatus::Ready;
             }
-            Err(error) => {
-                let error = error.to_string();
+            Err(MouseGrabError::Failed(error)) => {
                 if self.mouse_error.as_ref() != Some(&error) {
-                    log::warn!("[mapper] reconnect mouse: {error}");
+                    log::warn!("[mapper] mouse {path}: {error}");
                     self.mouse_error = Some(error);
                 }
-                self.set_mouse_status(MouseStatus::Unavailable);
-                return;
+                return MouseStatus::Unavailable;
             }
         };
+        *known = Some(identity);
+        drop(known);
         self.mouse_error = None;
         *self.mouse_output.lock().unwrap_or_else(|e| e.into_inner()) = Some(output);
-        self.set_mouse_status(MouseStatus::Connected);
         // Drop the previous registration first: its drop clears the slot.
         self.grabbed_mouse = None;
-        self.grabbed_mouse = Some(super::GrabbedMouse::register(Some(rdev)));
+        self.grabbed_mouse = Some(super::GrabbedMouse::register(rdev));
         self.devices[1] = Some(mouse);
-        self.mouse_identity = Some(identity);
+        MouseStatus::Connected
     }
 
     fn drain_wake_pipe(&self) {
@@ -695,18 +668,13 @@ impl LoopDriver for MultiDeviceLoopDriver {
             };
             if let Some(status) = disconnected {
                 *slot = None;
-                if let Some(monitor) = &self.mouse_status {
-                    monitor.set(status);
-                }
+                self.mouse_status.set(status);
             }
         }
         if self.devices[1].is_none() && self.grabbed_mouse.take().is_some() {
             // Touches and tools pass by the engine, so nothing would release
             // them on the clone: replacing it ends whatever was down.
-            let replacement = virtual_pointer(None)
-                .inspect_err(|error| log::warn!("[mapper] recreate virtual pointer: {error}"))
-                .ok();
-            *self.mouse_output.lock().unwrap_or_else(|e| e.into_inner()) = replacement;
+            self.replace_pointer();
         }
         let wall = event_clock_now()?;
         let now = Instant::now();
@@ -1306,26 +1274,36 @@ mod tests {
     #[test]
     #[ignore = "requires /dev/uinput and access to synthetic /dev/input devices"]
     fn synthetic_devices_use_monotonic_timestamps_and_preserve_cross_device_order() {
-        fn synthetic() -> (VirtualDevice, Device) {
+        /// A synthetic keyboard, or a mouse with a key, and its event node.
+        fn synthetic(pointer: bool) -> (VirtualDevice, std::path::PathBuf) {
             let mut keys = evdev::AttributeSet::new();
             keys.insert(KeyCode::KEY_A);
             keys.insert(KeyCode::KEY_B);
-            let mut virt = VirtualDevice::builder()
+            if pointer {
+                keys.insert(KeyCode::BTN_LEFT);
+                keys.insert(KeyCode::BTN_RIGHT);
+            }
+            let mut builder = VirtualDevice::builder()
                 .unwrap()
                 .name("Tecloid isolated mapper test")
                 .with_keys(&keys)
-                .unwrap()
-                .build()
                 .unwrap();
+            if pointer {
+                let mut axes = AttributeSet::new();
+                axes.insert(RelativeAxisCode::REL_X);
+                axes.insert(RelativeAxisCode::REL_Y);
+                builder = builder.with_relative_axes(&axes).unwrap();
+            }
+            let mut virt = builder.build().unwrap();
             let deadline = Instant::now() + Duration::from_secs(2);
-            let mut device = loop {
+            let path = loop {
                 let candidate = virt
                     .enumerate_dev_nodes_blocking()
                     .unwrap()
                     .filter_map(Result::ok)
-                    .find_map(|path| Device::open(path).ok());
-                if let Some(device) = candidate {
-                    break device;
+                    .find(|path| Device::open(path).is_ok());
+                if let Some(path) = candidate {
+                    break path;
                 }
                 assert!(
                     Instant::now() < deadline,
@@ -1333,17 +1311,24 @@ mod tests {
                 );
                 thread::sleep(Duration::from_millis(10));
             };
-            // Grab our synthetic device before emitting anything: no test
-            // keystroke may reach the user's compositor or focused window.
-            device.grab().unwrap();
-            (virt, device)
+            (virt, path)
         }
-        let (mut first, first_input) = synthetic();
-        let (mut second, second_input) = synthetic();
-        let mut driver =
-            MultiDeviceLoopDriver::new(vec![first_input, second_input], None, None).unwrap();
+        let (mut first, first_path) = synthetic(false);
+        let (mut second, second_path) = synthetic(true);
+        let mut first_input = Device::open(&first_path).unwrap();
+        // Grab the synthetic keyboard before emitting anything: no test
+        // keystroke may reach the user's compositor or focused window. The
+        // driver grabs the synthetic mouse itself.
+        first_input.grab().unwrap();
         let mouse_status = super::super::super::mouse::Monitor::default();
-        driver.monitor_mouse(mouse_status.clone());
+        let mut driver = MultiDeviceLoopDriver::new(
+            first_input,
+            second_path.to_str(),
+            MouseIdentity::default(),
+            mouse_status.clone(),
+            None,
+        )
+        .unwrap();
         assert_eq!(
             mouse_status.get(),
             super::super::super::mouse::MouseStatus::Connected
@@ -1421,14 +1406,8 @@ mod tests {
             mouse_status.get(),
             super::super::super::mouse::MouseStatus::Missing
         );
-        let (mut replacement, replacement_input) = synthetic();
-        let replacement_path = replacement
-            .enumerate_dev_nodes_blocking()
-            .unwrap()
-            .next()
-            .unwrap()
-            .unwrap();
-        drop(replacement_input);
+        // The same mouse plugged in again, reached through a link.
+        let (mut replacement, replacement_path) = synthetic(true);
         let temp = tempfile::tempdir().unwrap();
         let mouse_path = temp.path().join("mouse");
         std::os::unix::fs::symlink(replacement_path, &mouse_path).unwrap();
@@ -1439,11 +1418,10 @@ mod tests {
             mouse_status.get(),
             super::super::super::mouse::MouseStatus::Connected
         );
-        driver.devices[1]
-            .as_mut()
-            .expect("mouse reconnected without keyboard input")
-            .grab()
-            .unwrap();
+        assert!(
+            driver.devices[1].is_some(),
+            "mouse reconnected without keyboard input"
+        );
         replacement
             .emit(&[*KeyEvent::new(KeyCode::KEY_B, 1)])
             .unwrap();

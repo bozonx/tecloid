@@ -12,7 +12,8 @@ mod activation;
 use crate::config::actions::{self, Action, ActionIssue};
 use crate::config::diagnostics::RuleIssue;
 use crate::config::model::{
-    AppSettings, Appearance, KeymapPreset, LocalePreference, ResolvedAppConfig,
+    AppSettings, Appearance, DeviceRole, KeymapPreset, LocalePreference, ResolvedAppConfig,
+    local_device_id,
 };
 use crate::config::names::{self, NameIssue, NameKind};
 use crate::config::{key_catalog, keymap_file, layer_grid, settings};
@@ -86,6 +87,11 @@ pub struct ConfigDocument {
     keymap: KeymapPreset,
 }
 
+/// `id` when it names a device this system can use in `role`.
+fn local_device(id: &Option<String>, role: DeviceRole) -> Option<&str> {
+    id.as_deref().filter(|id| local_device_id(id, role))
+}
+
 impl ConfigDocument {
     pub fn load(paths: StoragePaths) -> Result<Self, ConfigError> {
         paths.ensure().map_err(ConfigError::Io)?;
@@ -133,22 +139,14 @@ impl ConfigDocument {
         )
     }
 
+    /// The selected keyboard, if this system can use its id.
     pub fn input_device(&self) -> Option<&str> {
-        self.settings
-            .input_device_path
-            .as_deref()
-            .filter(|path| !path.is_empty())
+        local_device(&self.settings.input_device_path, DeviceRole::Keyboard)
     }
 
+    /// The selected mouse, if this system can use its id.
     pub fn mouse_device(&self) -> Option<&str> {
-        self.settings
-            .input_mouse_device_path
-            .as_deref()
-            .filter(|path| !path.is_empty())
-    }
-
-    pub fn set_input_device(&mut self, path: &str) -> Result<(), ConfigError> {
-        self.update_settings(|settings| settings.input_device_path = Some(path.to_owned()))
+        local_device(&self.settings.input_mouse_device_path, DeviceRole::Mouse)
     }
 
     pub fn set_appearance(&mut self, appearance: Appearance) -> Result<(), ConfigError> {
@@ -811,7 +809,10 @@ mod tests {
             json!({"settings": {"devices": {"keyboards": ["/dev/input/by-id/kbd"]}, "interface": {"appearance": "dark"}}}),
             KEYMAP,
         );
-        assert_eq!(document.input_device(), Some("/dev/input/by-id/kbd"));
+        assert_eq!(
+            document.settings().input_device_path.as_deref(),
+            Some("/dev/input/by-id/kbd")
+        );
         assert_eq!(document.settings().appearance, Appearance::Dark);
         assert_eq!(document.keymap().rules.len(), 1);
         let config = document.config();
@@ -855,7 +856,11 @@ mod tests {
         let (_dir, mut document) = document(json!({}), KEYMAP);
         let keymap_before =
             fs::read_to_string(document.paths.keymaps_dir().join("Test.json")).unwrap();
-        document.set_input_device("/dev/input/by-id/other").unwrap();
+        document
+            .update_settings(|settings| {
+                settings.input_device_path = Some("/dev/input/by-id/other".into())
+            })
+            .unwrap();
         document.set_locale(LocalePreference::English).unwrap();
         let saved: Value =
             serde_json::from_str(&fs::read_to_string(document.paths.config_path()).unwrap())
@@ -1269,6 +1274,29 @@ mod tests {
         assert!(restarted.settings().editing_keymap_id.is_none());
         restarted.load_library_for_editing("Saved").unwrap();
         assert_eq!(restarted.base_tap_action("KeyA"), Some("Enter"));
+    }
+
+    #[test]
+    fn devices_of_another_system_name_no_device() {
+        let (_dir, document) = document(
+            json!({"settings": {"devices": {
+                "keyboards": ["windows:keyboard"],
+                "mice": ["/dev/input/by-id/mouse"]
+            }}}),
+            KEYMAP,
+        );
+        // The ids load and are kept; only the system they belong to uses them.
+        assert_eq!(
+            document.settings().input_device_path.as_deref(),
+            Some("windows:keyboard")
+        );
+        if cfg!(target_os = "windows") {
+            assert_eq!(document.input_device(), Some("windows:keyboard"));
+            assert_eq!(document.mouse_device(), None);
+        } else {
+            assert_eq!(document.input_device(), None);
+            assert_eq!(document.mouse_device(), Some("/dev/input/by-id/mouse"));
+        }
     }
 
     #[test]

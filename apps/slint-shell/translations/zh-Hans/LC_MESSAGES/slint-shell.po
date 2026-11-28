@@ -3361,9 +3361,6 @@ msgstr "无法读取所选鼠标。请检查输入设备权限。"
 msgid "A different device appeared at the mouse path. Select the mouse again."
 msgstr "鼠标路径上出现了其他设备。请重新选择鼠标。"
 
-msgid "The selected mouse is being intercepted as a keyboard. Select a different device."
-msgstr "所选鼠标正被作为键盘拦截。请选择其他设备。"
-
 msgid "Mouse input is unavailable. See the application log."
 msgstr "鼠标输入不可用。请查看应用日志。"
 

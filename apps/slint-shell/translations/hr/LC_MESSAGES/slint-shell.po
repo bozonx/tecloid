@@ -3433,9 +3433,6 @@ msgstr "Nije moguće čitati odabrani miš. Provjerite dozvole ulaznih uređaja.
 msgid "A different device appeared at the mouse path. Select the mouse again."
 msgstr "Na putanji miša pojavio se drugi uređaj. Ponovno odaberite miš."
 
-msgid "The selected mouse is being intercepted as a keyboard. Select a different device."
-msgstr "Odabrani miš presreće se kao tipkovnica. Odaberite drugi uređaj."
-
 msgid "Mouse input is unavailable. See the application log."
 msgstr "Unos miša nije dostupan. Pogledajte zapisnik aplikacije."
 

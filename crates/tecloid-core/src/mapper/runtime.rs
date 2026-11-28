@@ -7,7 +7,7 @@ use super::linux;
 use super::validation;
 #[cfg(target_os = "windows")]
 use super::windows;
-use super::{InputDevice, KeyboardDevice, config};
+use super::{InputDevice, config};
 #[cfg(target_os = "linux")]
 use crate::text_input::portal;
 use serde::Serialize;
@@ -53,8 +53,6 @@ trait BackendHandle: Send {
 
 trait MapperBackend: Send + Sync + 'static {
     fn list_input_devices(&self) -> Result<Vec<InputDevice>, String>;
-    fn list_keyboards(&self) -> Result<Vec<KeyboardDevice>, String>;
-    fn list_mice(&self) -> Result<Vec<KeyboardDevice>, String>;
     fn spawn(
         &self,
         device_path: String,
@@ -110,14 +108,6 @@ impl<B> MapperRuntime<B> {
 impl<B: MapperBackend> MapperRuntime<B> {
     fn list_input_devices(&self) -> Result<Vec<InputDevice>, String> {
         self.backend.list_input_devices()
-    }
-
-    fn list_keyboards(&self) -> Result<Vec<KeyboardDevice>, String> {
-        self.backend.list_keyboards()
-    }
-
-    fn list_mice(&self) -> Result<Vec<KeyboardDevice>, String> {
-        self.backend.list_mice()
     }
 
     /// Reserve the "starting" slot. Must be paired with `finish_start`.
@@ -333,14 +323,6 @@ impl MapperBackend for LinuxBackend {
         linux::list_input_devices()
     }
 
-    fn list_keyboards(&self) -> Result<Vec<KeyboardDevice>, String> {
-        linux::list_keyboards()
-    }
-
-    fn list_mice(&self) -> Result<Vec<KeyboardDevice>, String> {
-        linux::list_mice()
-    }
-
     fn spawn(
         &self,
         device_path: String,
@@ -357,6 +339,10 @@ impl MapperBackend for LinuxBackend {
 impl BackendHandle for windows::Handle {
     fn stop(self: Box<Self>) {
         (*self).stop();
+    }
+
+    fn mouse_status(&self) -> super::mouse::MouseStatus {
+        self.mouse_status()
     }
 
     fn update_config(&self, cfg: config::MapperConfig) -> Result<(), String> {
@@ -396,14 +382,6 @@ impl MapperBackend for WindowsBackend {
         windows::list_input_devices()
     }
 
-    fn list_keyboards(&self) -> Result<Vec<KeyboardDevice>, String> {
-        windows::list_keyboards()
-    }
-
-    fn list_mice(&self) -> Result<Vec<KeyboardDevice>, String> {
-        windows::list_mice()
-    }
-
     fn spawn(
         &self,
         device_path: String,
@@ -430,14 +408,6 @@ impl UnsupportedBackend {
 impl MapperBackend for UnsupportedBackend {
     fn list_input_devices(&self) -> Result<Vec<InputDevice>, String> {
         Err(unsupported_os_msg("listing input devices"))
-    }
-
-    fn list_keyboards(&self) -> Result<Vec<KeyboardDevice>, String> {
-        Err(unsupported_os_msg("listing keyboards"))
-    }
-
-    fn list_mice(&self) -> Result<Vec<KeyboardDevice>, String> {
-        Err(unsupported_os_msg("listing mice"))
     }
 
     fn spawn(
@@ -467,10 +437,6 @@ fn lock_state() -> MutexGuard<'static, MapperRuntime<OsBackend>> {
     })
 }
 
-pub fn list_keyboards() -> Result<Vec<KeyboardDevice>, String> {
-    lock_state().list_keyboards()
-}
-
 pub fn list_input_devices() -> Result<Vec<InputDevice>, String> {
     lock_state().list_input_devices()
 }
@@ -488,10 +454,6 @@ pub fn discover_input_devices() -> Result<super::devices::DeviceDiscovery, Strin
             unavailable: Vec::new(),
         })
     }
-}
-
-pub fn list_mice() -> Result<Vec<KeyboardDevice>, String> {
-    lock_state().list_mice()
 }
 
 #[cfg(not(any(target_os = "linux", target_os = "windows")))]
@@ -626,9 +588,7 @@ pub fn set_portal_token_dir(_dir: std::path::PathBuf) {}
 
 #[cfg(test)]
 mod tests {
-    use super::{
-        BackendHandle, InputDevice, KeyboardDevice, MapperBackend, MapperPhase, MapperRuntime,
-    };
+    use super::{BackendHandle, InputDevice, MapperBackend, MapperPhase, MapperRuntime};
     use crate::mapper::config::{MapperConfig, Settings};
     use std::collections::VecDeque;
     use std::sync::{Arc, Mutex};
@@ -678,13 +638,13 @@ mod tests {
     type HandleQueue = Arc<Mutex<VecDeque<Result<Box<dyn BackendHandle>, String>>>>;
 
     struct FakeBackend {
-        devices: Vec<KeyboardDevice>,
+        devices: Vec<InputDevice>,
         next_handles: HandleQueue,
     }
 
     impl FakeBackend {
         fn new(
-            devices: Vec<KeyboardDevice>,
+            devices: Vec<InputDevice>,
             next_handles: Vec<Result<Box<dyn BackendHandle>, String>>,
         ) -> Self {
             Self {
@@ -696,28 +656,7 @@ mod tests {
 
     impl MapperBackend for FakeBackend {
         fn list_input_devices(&self) -> Result<Vec<InputDevice>, String> {
-            Ok(self
-                .devices
-                .iter()
-                .map(|device| InputDevice {
-                    path: device.path.clone(),
-                    name: device.name.clone(),
-                    is_keyboard: true,
-                    is_mouse: false,
-                    is_virtual: false,
-                    keyboard_issue: None,
-                    mouse_issue: None,
-                    access_denied: false,
-                })
-                .collect())
-        }
-
-        fn list_keyboards(&self) -> Result<Vec<KeyboardDevice>, String> {
             Ok(self.devices.clone())
-        }
-
-        fn list_mice(&self) -> Result<Vec<KeyboardDevice>, String> {
-            Ok(Vec::new())
         }
 
         fn spawn(
@@ -849,14 +788,20 @@ mod tests {
     #[test]
     fn runtime_lists_devices_via_backend() {
         let runtime = MapperRuntime::new(FakeBackend::new(
-            vec![KeyboardDevice {
+            vec![InputDevice {
                 path: "/dev/input/event3".into(),
                 name: "Test Keyboard".into(),
+                is_keyboard: true,
+                is_mouse: false,
+                is_virtual: false,
+                keyboard_issue: None,
+                mouse_issue: Some(crate::mapper::devices::RoleIssue::NotPointer),
+                access_denied: false,
             }],
             Vec::new(),
         ));
 
-        let devices = runtime.list_keyboards().expect("list keyboards");
+        let devices = runtime.list_input_devices().expect("list devices");
         assert_eq!(devices.len(), 1);
         assert_eq!(devices[0].name, "Test Keyboard");
     }

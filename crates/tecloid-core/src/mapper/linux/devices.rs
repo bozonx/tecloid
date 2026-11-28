@@ -3,8 +3,8 @@
 
 use super::capabilities::Capabilities;
 use super::{VIRTUAL_DEVICE_NAME, VIRTUAL_POINTER_NAME};
+use crate::mapper::InputDevice;
 use crate::mapper::devices::{DeviceDiscovery, UnavailableDevice};
-use crate::mapper::{InputDevice, KeyboardDevice};
 use crate::platform::INPUT_DIR;
 use evdev::Device;
 use std::collections::HashMap;
@@ -196,8 +196,9 @@ fn discover_in(
         if dev.mapper_output {
             continue;
         }
-        // A denied switch or speaker is no reason to ask for access.
-        if dev.access_denied && keyboard_issue.is_some() && mouse_issue.is_some() {
+        // A denied switch, power button or hotkey node is no reason to ask
+        // for access: the udev rule does not open it either.
+        if dev.access_denied && !dev.capabilities.wants_access() {
             continue;
         }
         let path_to_store = stable_path(&path, stable);
@@ -245,28 +246,6 @@ pub fn list_input_devices() -> Result<Vec<InputDevice>, String> {
     })
 }
 
-pub fn list_keyboards() -> Result<Vec<KeyboardDevice>, String> {
-    Ok(list_input_devices()?
-        .into_iter()
-        .filter(|device| device.is_keyboard)
-        .map(|device| KeyboardDevice {
-            path: device.path,
-            name: device.name,
-        })
-        .collect())
-}
-
-pub fn list_mice() -> Result<Vec<KeyboardDevice>, String> {
-    Ok(list_input_devices()?
-        .into_iter()
-        .filter(|device| device.is_mouse)
-        .map(|device| KeyboardDevice {
-            path: device.path,
-            name: device.name,
-        })
-        .collect())
-}
-
 /// Whether the node at `path` named `name` is one of the mapper's output
 /// devices. A pointer cloned from the selected mouse has that mouse's name;
 /// it is known by its device.
@@ -284,11 +263,12 @@ mod tests {
 
     fn device(name: &str, is_keyboard: bool) -> ProbedDevice {
         use super::super::capabilities::Bits;
-        // EV_KEY with KEY_A, or EV_KEY + EV_REL with BTN_LEFT and REL_X/Y.
+        // EV_KEY with letters, space and enter, or EV_KEY + EV_REL with
+        // BTN_LEFT, BTN_RIGHT and REL_X/Y.
         let capabilities = if is_keyboard {
             super::Capabilities {
                 events: Bits::from_codes([1]),
-                keys: Bits::from_codes([30]),
+                keys: Bits::from_codes([28, 30, 31, 32, 33, 57]),
                 ..Default::default()
             }
         } else {
@@ -330,7 +310,7 @@ mod tests {
 
     #[test]
     fn every_role_issue_and_denied_device_is_reported() {
-        let paths = ["event0", "event1", "event2", "event3"]
+        let paths = ["event0", "event1", "event2", "event3", "event4"]
             .map(|name| PathBuf::from("/x").join(name))
             .to_vec();
         let discovery = discover_in(paths, &HashMap::new(), |path| {
@@ -350,6 +330,16 @@ mod tests {
                     capabilities: Default::default(),
                     access_denied: true,
                     ..device("PC Speaker", true)
+                },
+                // Fits the keyboard role, but the udev rule keeps it closed.
+                "event4" => ProbedDevice {
+                    capabilities: super::Capabilities {
+                        events: super::super::capabilities::Bits::from_codes([1]),
+                        keys: super::super::capabilities::Bits::from_codes([116]),
+                        ..Default::default()
+                    },
+                    access_denied: true,
+                    ..device("Power Button", true)
                 },
                 _ => device("Mouse", false),
             })

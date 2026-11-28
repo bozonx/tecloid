@@ -15,8 +15,9 @@ pub enum MouseStatus {
     Missing,
     AccessDenied,
     DeviceChanged,
-    InUse,
-    /// Not a mouse or touchpad (a touchscreen, pen tablet or controller).
+    /// Not a mouse or touchpad (a keyboard, touchscreen, pen tablet or
+    /// controller). A node the keyboard role accepts never fits here, so
+    /// the keyboard's own node is reported this way too.
     Unsupported,
     Unavailable,
 }
@@ -34,10 +35,11 @@ impl MouseStatus {
 
 /// Check the selected mouse without grabbing it. On Linux it is described
 /// from sysfs and not opened, so the check never wakes or blocks on the
-/// device; it may run on the UI thread. `keyboard` is the selected keyboard:
-/// one node cannot be both.
-pub fn probe(path: Option<&str>, keyboard: Option<&str>) -> MouseStatus {
-    let Some(path) = path.filter(|path| !path.is_empty()) else {
+/// device; it may run on the UI thread. An id of another system names no
+/// mouse here.
+pub fn probe(path: Option<&str>) -> MouseStatus {
+    use crate::config::model::{DeviceRole, local_device_id};
+    let Some(path) = path.filter(|path| local_device_id(path, DeviceRole::Mouse)) else {
         return MouseStatus::NotSelected;
     };
     #[cfg(target_os = "linux")]
@@ -45,12 +47,6 @@ pub fn probe(path: Option<&str>, keyboard: Option<&str>) -> MouseStatus {
         let node = std::path::Path::new(path);
         if !node.exists() {
             return MouseStatus::Missing;
-        }
-        if keyboard
-            .filter(|keyboard| !keyboard.is_empty())
-            .is_some_and(|keyboard| super::devices::same_device(keyboard, path))
-        {
-            return MouseStatus::InUse;
         }
         let fits = match super::linux::capabilities::of_path(node) {
             Ok(capabilities) => capabilities.mouse().is_ok(),
@@ -70,8 +66,13 @@ pub fn probe(path: Option<&str>, keyboard: Option<&str>) -> MouseStatus {
     }
     #[cfg(not(target_os = "linux"))]
     {
-        let _ = (path, keyboard);
-        MouseStatus::NotSelected
+        // The Windows hooks take every mouse of the session; nothing to check.
+        let _ = path;
+        if super::runtime::SUPPORTED {
+            MouseStatus::Ready
+        } else {
+            MouseStatus::NotSelected
+        }
     }
 }
 
@@ -116,19 +117,18 @@ mod tests {
             MouseStatus::from_error(&ErrorKind::Other.into()),
             MouseStatus::Unavailable
         );
-        assert_eq!(probe(None, None), MouseStatus::NotSelected);
+        assert_eq!(probe(None), MouseStatus::NotSelected);
+        assert_eq!(probe(Some("")), MouseStatus::NotSelected);
         #[cfg(target_os = "linux")]
         {
+            // Another system's id is no mouse here, not a missing one.
+            assert_eq!(probe(Some("windows:mouse")), MouseStatus::NotSelected);
             let dir = tempfile::tempdir().unwrap();
             let path = dir.path().join("mouse");
-            assert_eq!(probe(path.to_str(), None), MouseStatus::Missing);
+            assert_eq!(probe(path.to_str()), MouseStatus::Missing);
             // A readable file that is no input device cannot be the mouse.
             std::fs::write(&path, "").unwrap();
-            assert_eq!(probe(path.to_str(), None), MouseStatus::Unavailable);
-            // The keyboard's own node, under another name.
-            let link = dir.path().join("link");
-            std::os::unix::fs::symlink(&path, &link).unwrap();
-            assert_eq!(probe(link.to_str(), path.to_str()), MouseStatus::InUse);
+            assert_eq!(probe(path.to_str()), MouseStatus::Unavailable);
         }
     }
 

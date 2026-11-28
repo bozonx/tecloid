@@ -3426,9 +3426,6 @@ msgstr "No se puede leer el ratón seleccionado. Compruebe los permisos de los d
 msgid "A different device appeared at the mouse path. Select the mouse again."
 msgstr "Ha aparecido otro dispositivo en la ruta del ratón. Seleccione el ratón de nuevo."
 
-msgid "The selected mouse is being intercepted as a keyboard. Select a different device."
-msgstr "El ratón seleccionado se está interceptando como teclado. Seleccione otro dispositivo."
-
 msgid "Mouse input is unavailable. See the application log."
 msgstr "La entrada del ratón no está disponible. Consulte el registro de la aplicación."
 

@@ -3480,9 +3480,6 @@ msgstr "Die ausgewählte Maus kann nicht gelesen werden. Prüfen Sie die Zugriff
 msgid "A different device appeared at the mouse path. Select the mouse again."
 msgstr "Unter dem Mauspfad wurde ein anderes Gerät gefunden. Wählen Sie die Maus erneut aus."
 
-msgid "The selected mouse is being intercepted as a keyboard. Select a different device."
-msgstr "Die ausgewählte Maus wird als Tastatur abgefangen. Wählen Sie ein anderes Gerät."
-
 msgid "Mouse input is unavailable. See the application log."
 msgstr "Mauseingabe ist nicht verfügbar. Siehe Anwendungsprotokoll."
 

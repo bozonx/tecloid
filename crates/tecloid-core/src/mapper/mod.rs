@@ -40,7 +40,7 @@ pub(crate) mod scancode;
 #[cfg(target_os = "windows")]
 pub mod windows;
 
-pub use devices::{InputDevice, KeyboardDevice};
+pub use devices::InputDevice;
 
 with_backend! {
     pub(crate) fn notify_mapper_stopped(error: &str) {

@@ -612,9 +612,8 @@ export component SettingsPage inherits PageLayout {
                             note: @tr("Optional");
                             if !AppState.is-windows: DevicePicker { label: @tr("Mouse (optional)"); placeholder: @tr("Not selected"); enabled: AppState.mapper-supported && !AppState.mapper-busy; choices: SettingsEditor.mouse-devices; path: SettingsEditor.mouse-device-path; open => { DeviceDialog.mouse = true; DeviceDialog.open = true; } }
                             if !AppState.is-windows && SettingsEditor.mouse-device-path != "": ElidedText { text: SettingsEditor.mouse-device-path; color: Theme.muted; font-size: Theme.font-body; }
-                            // The device's own reason is more precise than "not a mouse";
-                            // a mouse that is the keyboard says so instead.
-                            if DeviceChoices.issue(SettingsEditor.mouse-devices, SettingsEditor.mouse-device-path).id != "" && SettingsEditor.mouse-status.id != "mouse-in-use": Text {
+                            // The device's own reason is more precise than "not a mouse".
+                            if DeviceChoices.issue(SettingsEditor.mouse-devices, SettingsEditor.mouse-device-path).id != "": Text {
                                 accessible-live-region: polite;
                                 text: Locale.text(DeviceChoices.issue(SettingsEditor.mouse-devices, SettingsEditor.mouse-device-path));
                                 color: Theme.warning; wrap: word-wrap;

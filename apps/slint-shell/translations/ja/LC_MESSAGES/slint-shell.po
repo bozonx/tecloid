@@ -3372,9 +3372,6 @@ msgstr "選択したマウスを読み取れません。入力デバイスの権
 msgid "A different device appeared at the mouse path. Select the mouse again."
 msgstr "マウスのパスに別のデバイスが現れました。マウスを選択し直してください。"
 
-msgid "The selected mouse is being intercepted as a keyboard. Select a different device."
-msgstr "選択したマウスはキーボードとしてインターセプトされています。別のデバイスを選択してください。"
-
 msgid "Mouse input is unavailable. See the application log."
 msgstr "マウス入力を利用できません。アプリケーションログを確認してください。"
 

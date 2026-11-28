@@ -3131,9 +3131,6 @@ msgstr "Не удалось прочитать выбранную мышь. Пр
 msgid "A different device appeared at the mouse path. Select the mouse again."
 msgstr "По пути мыши появилось другое устройство. Выберите мышь заново."
 
-msgid "The selected mouse is being intercepted as a keyboard. Select a different device."
-msgstr "Выбранная мышь перехватывается как клавиатура. Выберите другое устройство."
-
 msgid "Mouse input is unavailable. See the application log."
 msgstr "Ввод с мыши недоступен. Подробности — в журнале приложения."
 

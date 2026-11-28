@@ -454,8 +454,12 @@ An entry of `devices.keyboards` / `devices.mice` is one of:
   per-device interception). An unknown scheme loads and names no device.
 
 Anything else (a relative path, blanks around the value) is a load error.
-Ids are taken verbatim and compared as written; on Linux two paths that
-resolve to the same event device are the same device. The known scheme ids
+An id of another system loads, is kept and written back unchanged, and names
+no device on this one: on Linux every `<scheme>:<value>` id, on Windows every
+id except `windows:keyboard` as a keyboard and `windows:mouse` as a mouse
+(`config::model::local_device_id`). A keyboard that names no device counts as
+not selected. Ids are taken verbatim and never rewritten; on Linux two paths
+that resolve to the same event device are the same device. The known scheme ids
 are listed in `schemas/names.v1.txt` as `device …`.
 
 ## Keymap file

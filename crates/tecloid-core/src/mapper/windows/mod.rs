@@ -17,6 +17,7 @@ pub mod system;
 pub use guard::{dispatch as dispatch_input_guard, pid as input_guard_pid};
 pub use input::{type_unicode, type_unicode_with_progress};
 
+use super::InputDevice;
 use super::config::MapperConfig;
 use super::devices::RoleIssue;
 use super::engine::{Engine, EngineOutput};
@@ -26,7 +27,6 @@ use super::output::{
     process_iteration_with,
 };
 use super::system::{ProcessInvocation, SystemAction};
-use super::{InputDevice, KeyboardDevice};
 use crate::events::{CoreEvent, TextInputFailure};
 use crate::text_input::job::TextRequest;
 use hook::{HookEvent, Hooks};
@@ -70,20 +70,6 @@ pub fn list_input_devices() -> Result<Vec<InputDevice>, String> {
     ])
 }
 
-pub fn list_keyboards() -> Result<Vec<KeyboardDevice>, String> {
-    Ok(vec![KeyboardDevice {
-        path: KEYBOARD_PATH.into(),
-        name: KEYBOARD_PATH.into(),
-    }])
-}
-
-pub fn list_mice() -> Result<Vec<KeyboardDevice>, String> {
-    Ok(vec![KeyboardDevice {
-        path: MOUSE_PATH.into(),
-        name: MOUSE_PATH.into(),
-    }])
-}
-
 enum MapperControl {
     Config(Box<MapperConfig>),
     Execute(String),
@@ -98,9 +84,19 @@ pub struct Handle {
     wake_tx: mpsc::Sender<HookEvent>,
     join: Option<thread::JoinHandle<()>>,
     error: Arc<Mutex<Option<String>>>,
+    /// The mouse hook is installed.
+    mouse: bool,
 }
 
 impl Handle {
+    pub fn mouse_status(&self) -> super::mouse::MouseStatus {
+        if self.mouse {
+            super::mouse::MouseStatus::Connected
+        } else {
+            super::mouse::MouseStatus::NotSelected
+        }
+    }
+
     fn send(&self, control: MapperControl) -> Result<(), String> {
         self.control_tx
             .send(control)
@@ -156,10 +152,14 @@ pub fn spawn(
     if device_path != KEYBOARD_PATH {
         return Err(format!("Unknown keyboard {device_path}"));
     }
+    // A mouse that cannot be used never stops keyboard mapping.
     let mouse = match mouse_path.as_deref() {
         None => false,
         Some(MOUSE_PATH) => true,
-        Some(other) => return Err(format!("Unknown mouse {other}")),
+        Some(other) => {
+            log::warn!("[mapper] unknown mouse {other}; not used");
+            false
+        }
     };
     let error: Arc<Mutex<Option<String>>> = Arc::new(Mutex::new(None));
     let (ready_tx, ready_rx) = mpsc::channel::<Result<(), String>>();
@@ -235,6 +235,7 @@ pub fn spawn(
         wake_tx,
         join: Some(join),
         error,
+        mouse,
     })
 }
 
@@ -736,8 +737,9 @@ mod tests {
 
     #[test]
     fn devices_are_the_whole_session() {
-        assert_eq!(list_keyboards().unwrap()[0].path, KEYBOARD_PATH);
-        assert_eq!(list_mice().unwrap()[0].path, MOUSE_PATH);
+        let devices = list_input_devices().unwrap();
+        assert_eq!(devices[0].path, KEYBOARD_PATH);
+        assert_eq!(devices[1].path, MOUSE_PATH);
         assert!(spawn("x".into(), None, empty(), Arc::default()).is_err());
     }
 
