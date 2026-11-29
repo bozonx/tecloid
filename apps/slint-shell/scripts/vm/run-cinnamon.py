@@ -94,8 +94,8 @@ def main():
                 vm.copy_to(args.ydotool_bin_dir / tool, "tecloid-e2e/")
             daemon = shlex.quote(f"{fixture}/ydotoold")
             tool_option = " --ydotool-path " + shlex.quote(f"{fixture}/ydotool")
-        version = vm.ssh(f"{daemon} --version", check=False).strip()
-        if not version.startswith("1.0.4"):
+        version = vm.ssh(f"{daemon} --version", check=False).strip().removeprefix("v")
+        if version.split("-", 1)[0] != "1.0.4":
             raise StepFailed("ydotool 1.0.4 fixture required; use --ydotool-bin-dir")
         guest("quit-app")
         guest("set-text-backend ydotool" + tool_option)
