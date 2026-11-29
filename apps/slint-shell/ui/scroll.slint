@@ -107,6 +107,16 @@ export component ScrollView {
     // auto-scroll while the pointer is near an edge. A ScrollView without a vertical
     // scrollbar (tab strips) follows horizontal drags along x; the others follow
     // vertical and free drags along y.
+    // Content that shrinks (a section collapsed, a filter applied) would keep a
+    // stale offset and, without a scrollbar, leave its top out of reach.
+    function clamp-offset() {
+        root.viewport-y = max(min(0px, root.visible-height - root.viewport-height), min(0px, root.viewport-y));
+        root.viewport-x = max(min(0px, root.visible-width - root.viewport-width), min(0px, root.viewport-x));
+    }
+    changed viewport-height => { root.clamp-offset(); }
+    changed visible-height => { root.clamp-offset(); }
+    changed viewport-width => { root.clamp-offset(); }
+    changed visible-width => { root.clamp-offset(); }
     in property <bool> drag-scroll: false;
     private property <bool> drag-x: root.vertical-scrollbar-policy == ScrollBarPolicy.always-off;
     private property <bool> drag-active: root.drag-scroll && DragDrop.dragging && DragDrop.horizontal == root.drag-x;
