@@ -3694,8 +3694,11 @@ msgstr "Таңдалған құрылғыларда"
 msgid "Touchpad"
 msgstr "Тачпад"
 
-msgid "System devices"
-msgstr "Жүйелік құрылғылар"
+msgid "Other devices"
+msgstr "Басқа құрылғылар"
+
+msgid "A keyboard or mouse often appears as several interfaces: main keys, media keys, power keys, even a mouse that the firmware declares. Usually select the whole device with the checkbox on its row; interfaces that send nothing do no harm. Pick single interfaces only to leave some keys to the system. A receiver without a serial number may serve several devices, so its interfaces are selected one by one."
+msgstr "Пернетақта не тінтуір жиі бірнеше интерфейс болып көрінеді: негізгі пернелер, медиа пернелер, қуат пернелері, тіпті микробағдарлама жариялаған тінтуір. Әдетте құрылғыны оның жолындағы құсбелгімен толық таңдаңыз; ештеңе жібермейтін интерфейстер кедергі келтірмейді. Жекелеген интерфейстерді кейбір пернелерді жүйеге қалдыру үшін ғана таңдаңыз. Сериялық нөмірі жоқ қабылдағыш бірнеше құрылғыға қызмет ете алады, сондықтан оның интерфейстері бір-бірден таңдалады."
 
 msgid "Interfaces: {}"
 msgstr "Интерфейстер: {}"

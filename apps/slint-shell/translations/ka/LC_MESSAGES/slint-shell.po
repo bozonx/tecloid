@@ -3694,8 +3694,11 @@ msgstr "არჩეულ მოწყობილობებზე"
 msgid "Touchpad"
 msgstr "სენსორული პანელი"
 
-msgid "System devices"
-msgstr "სისტემური მოწყობილობები"
+msgid "Other devices"
+msgstr "სხვა მოწყობილობები"
+
+msgid "A keyboard or mouse often appears as several interfaces: main keys, media keys, power keys, even a mouse that the firmware declares. Usually select the whole device with the checkbox on its row; interfaces that send nothing do no harm. Pick single interfaces only to leave some keys to the system. A receiver without a serial number may serve several devices, so its interfaces are selected one by one."
+msgstr "კლავიატურა ან მაუსი ხშირად რამდენიმე ინტერფეისად ჩანს: ძირითადი კლავიშები, მედიაკლავიშები, კვების კლავიშები და ფირმვერის მიერ გამოცხადებული მაუსიც კი. ჩვეულებრივ მოწყობილობა მთლიანად აირჩიეთ მის სტრიქონში მონიშვნით; ინტერფეისები, რომლებიც არაფერს აგზავნიან, ხელს არ უშლის. ცალკეული ინტერფეისები აირჩიეთ მხოლოდ ზოგიერთი კლავიშის სისტემისთვის დასატოვებლად. სერიული ნომრის გარეშე მიმღებს შეუძლია რამდენიმე მოწყობილობის მომსახურება, ამიტომ მისი ინტერფეისები სათითაოდ აირჩევა."
 
 msgid "Interfaces: {}"
 msgstr "ინტერფეისები: {}"

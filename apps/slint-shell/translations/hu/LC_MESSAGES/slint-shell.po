@@ -3699,8 +3699,11 @@ msgstr "A kiválasztott eszközökön"
 msgid "Touchpad"
 msgstr "Érintőpad"
 
-msgid "System devices"
-msgstr "Rendszereszközök"
+msgid "Other devices"
+msgstr "Egyéb eszközök"
+
+msgid "A keyboard or mouse often appears as several interfaces: main keys, media keys, power keys, even a mouse that the firmware declares. Usually select the whole device with the checkbox on its row; interfaces that send nothing do no harm. Pick single interfaces only to leave some keys to the system. A receiver without a serial number may serve several devices, so its interfaces are selected one by one."
+msgstr "Egy billentyűzet vagy egér gyakran több interfészként jelenik meg: fő billentyűk, médiabillentyűk, főkapcsoló-billentyűk, sőt a firmware által bejelentett egér is. Általában az egész eszközt jelölje ki a sorában lévő jelölőnégyzettel; a semmit sem küldő interfészek nem zavarnak. Egyes interfészeket csak akkor válasszon, ha néhány billentyűt a rendszerre hagyna. Egy sorozatszám nélküli vevő több eszközt is kiszolgálhat, ezért interfészei egyenként választhatók."
 
 msgid "Interfaces: {}"
 msgstr "Interfészek: {}"

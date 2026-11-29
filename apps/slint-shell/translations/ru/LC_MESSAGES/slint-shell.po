@@ -3420,8 +3420,11 @@ msgstr "На выбранных устройствах"
 msgid "Touchpad"
 msgstr "Тачпад"
 
-msgid "System devices"
-msgstr "Системные устройства"
+msgid "Other devices"
+msgstr "Прочие устройства"
+
+msgid "A keyboard or mouse often appears as several interfaces: main keys, media keys, power keys, even a mouse that the firmware declares. Usually select the whole device with the checkbox on its row; interfaces that send nothing do no harm. Pick single interfaces only to leave some keys to the system. A receiver without a serial number may serve several devices, so its interfaces are selected one by one."
+msgstr "Клавиатура или мышь часто видна как несколько интерфейсов: основные клавиши, медиаклавиши, клавиши питания и даже мышь, которую объявляет прошивка. Обычно выбирайте устройство целиком галочкой в его строке — интерфейсы, которые ничего не отправляют, не мешают. Отдельные интерфейсы выбирайте, только чтобы оставить часть клавиш системе. Приёмник без серийного номера может обслуживать несколько устройств, поэтому его интерфейсы выбираются по одному."
 
 msgid "Interfaces: {}"
 msgstr "Интерфейсов: {}"

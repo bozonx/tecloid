@@ -137,8 +137,10 @@ fn rebuild(dialog: &DeviceDialog, draft: &Draft) {
     let query = dialog.get_query().trim().to_lowercase();
     nodes.retain(|node| {
         let matches_tab = match dialog.get_tab() {
-            1 => node.keyboard,
-            2 => node.mouse,
+            // The kind tabs list real keyboards and mice; the rest stays
+            // under "Other devices" in "All devices".
+            1 => node.keyboard && !node.system,
+            2 => node.mouse && !node.system,
             _ => true,
         };
         matches_tab

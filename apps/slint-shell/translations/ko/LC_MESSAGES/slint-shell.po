@@ -3650,8 +3650,11 @@ msgstr "선택한 장치의 키"
 msgid "Touchpad"
 msgstr "터치패드"
 
-msgid "System devices"
-msgstr "시스템 장치"
+msgid "Other devices"
+msgstr "기타 장치"
+
+msgid "A keyboard or mouse often appears as several interfaces: main keys, media keys, power keys, even a mouse that the firmware declares. Usually select the whole device with the checkbox on its row; interfaces that send nothing do no harm. Pick single interfaces only to leave some keys to the system. A receiver without a serial number may serve several devices, so its interfaces are selected one by one."
+msgstr "키보드나 마우스는 기본 키, 미디어 키, 전원 키, 펌웨어가 선언한 마우스 등 여러 인터페이스로 나타나는 경우가 많습니다. 보통은 해당 행의 체크박스로 장치 전체를 선택하세요. 아무것도 보내지 않는 인터페이스는 문제가 없습니다. 일부 키를 시스템에 맡기려는 경우에만 개별 인터페이스를 선택하세요. 일련번호가 없는 수신기는 여러 장치를 처리할 수 있으므로 인터페이스를 하나씩 선택합니다."
 
 msgid "Interfaces: {}"
 msgstr "인터페이스: {}"

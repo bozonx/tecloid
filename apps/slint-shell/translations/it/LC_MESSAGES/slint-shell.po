@@ -3735,8 +3735,11 @@ msgstr "Sui dispositivi selezionati"
 msgid "Touchpad"
 msgstr "Touchpad"
 
-msgid "System devices"
-msgstr "Dispositivi di sistema"
+msgid "Other devices"
+msgstr "Altri dispositivi"
+
+msgid "A keyboard or mouse often appears as several interfaces: main keys, media keys, power keys, even a mouse that the firmware declares. Usually select the whole device with the checkbox on its row; interfaces that send nothing do no harm. Pick single interfaces only to leave some keys to the system. A receiver without a serial number may serve several devices, so its interfaces are selected one by one."
+msgstr "Una tastiera o un mouse appare spesso come più interfacce: tasti principali, tasti multimediali, tasti di alimentazione, persino un mouse dichiarato dal firmware. Di solito seleziona l’intero dispositivo con la casella nella sua riga; le interfacce che non inviano nulla non danno fastidio. Scegli singole interfacce solo per lasciare alcuni tasti al sistema. Un ricevitore senza numero di serie può servire più dispositivi, quindi le sue interfacce si selezionano una alla volta."
 
 msgid "Interfaces: {}"
 msgstr "Interfacce: {}"

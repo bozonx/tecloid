@@ -3649,8 +3649,11 @@ msgstr "所選裝置上的按鍵"
 msgid "Touchpad"
 msgstr "觸控板"
 
-msgid "System devices"
-msgstr "系統裝置"
+msgid "Other devices"
+msgstr "其他裝置"
+
+msgid "A keyboard or mouse often appears as several interfaces: main keys, media keys, power keys, even a mouse that the firmware declares. Usually select the whole device with the checkbox on its row; interfaces that send nothing do no harm. Pick single interfaces only to leave some keys to the system. A receiver without a serial number may serve several devices, so its interfaces are selected one by one."
+msgstr "鍵盤或滑鼠常顯示為多個介面：主要按鍵、媒體鍵、電源鍵，甚至韌體宣告的滑鼠。通常請用其所在列的核取方塊選擇整個裝置；不傳送任何內容的介面不會造成影響。只有想把部分按鍵留給系統時，才單獨選擇介面。沒有序號的接收器可能服務多個裝置，因此其介面需逐一選擇。"
 
 msgid "Interfaces: {}"
 msgstr "介面：{}"

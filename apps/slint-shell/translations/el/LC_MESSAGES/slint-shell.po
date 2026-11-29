@@ -3721,8 +3721,11 @@ msgstr "Στις επιλεγμένες συσκευές"
 msgid "Touchpad"
 msgstr "Επιφάνεια αφής"
 
-msgid "System devices"
-msgstr "Συσκευές συστήματος"
+msgid "Other devices"
+msgstr "Άλλες συσκευές"
+
+msgid "A keyboard or mouse often appears as several interfaces: main keys, media keys, power keys, even a mouse that the firmware declares. Usually select the whole device with the checkbox on its row; interfaces that send nothing do no harm. Pick single interfaces only to leave some keys to the system. A receiver without a serial number may serve several devices, so its interfaces are selected one by one."
+msgstr "Ένα πληκτρολόγιο ή ποντίκι εμφανίζεται συχνά ως πολλές διεπαφές: κύρια πλήκτρα, πλήκτρα πολυμέσων, πλήκτρα τροφοδοσίας, ακόμη και ποντίκι που δηλώνει το υλικολογισμικό. Συνήθως επιλέξτε ολόκληρη τη συσκευή με το πλαίσιο στη γραμμή της· οι διεπαφές που δεν στέλνουν τίποτα δεν ενοχλούν. Επιλέξτε μεμονωμένες διεπαφές μόνο για να αφήσετε κάποια πλήκτρα στο σύστημα. Ένας δέκτης χωρίς σειριακό αριθμό μπορεί να εξυπηρετεί πολλές συσκευές, γι’ αυτό οι διεπαφές του επιλέγονται μία μία."
 
 msgid "Interfaces: {}"
 msgstr "Διεπαφές: {}"

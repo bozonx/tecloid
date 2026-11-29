@@ -3697,8 +3697,11 @@ msgstr "Seçili cihazlarda"
 msgid "Touchpad"
 msgstr "Dokunmatik yüzey"
 
-msgid "System devices"
-msgstr "Sistem aygıtları"
+msgid "Other devices"
+msgstr "Diğer aygıtlar"
+
+msgid "A keyboard or mouse often appears as several interfaces: main keys, media keys, power keys, even a mouse that the firmware declares. Usually select the whole device with the checkbox on its row; interfaces that send nothing do no harm. Pick single interfaces only to leave some keys to the system. A receiver without a serial number may serve several devices, so its interfaces are selected one by one."
+msgstr "Bir klavye veya fare çoğu zaman birkaç arayüz olarak görünür: ana tuşlar, medya tuşları, güç tuşları, hatta yazılımın bildirdiği bir fare. Genellikle aygıtın tamamını kendi satırındaki onay kutusuyla seçin; hiçbir şey göndermeyen arayüzler zarar vermez. Tek tek arayüzleri yalnızca bazı tuşları sisteme bırakmak için seçin. Seri numarası olmayan bir alıcı birden çok aygıta hizmet edebilir, bu yüzden arayüzleri tek tek seçilir."
 
 msgid "Interfaces: {}"
 msgstr "Arayüzler: {}"

@@ -3661,8 +3661,11 @@ msgstr "選択したデバイス上のキー"
 msgid "Touchpad"
 msgstr "タッチパッド"
 
-msgid "System devices"
-msgstr "システムデバイス"
+msgid "Other devices"
+msgstr "その他のデバイス"
+
+msgid "A keyboard or mouse often appears as several interfaces: main keys, media keys, power keys, even a mouse that the firmware declares. Usually select the whole device with the checkbox on its row; interfaces that send nothing do no harm. Pick single interfaces only to leave some keys to the system. A receiver without a serial number may serve several devices, so its interfaces are selected one by one."
+msgstr "キーボードやマウスは、メインキー、メディアキー、電源キー、ファームウェアが宣言するマウスなど、複数のインターフェイスとして表示されることがよくあります。通常は行のチェックボックスでデバイス全体を選択してください。何も送信しないインターフェイスは害がありません。一部のキーをシステムに任せたいときだけ、個別のインターフェイスを選びます。シリアル番号のないレシーバーは複数のデバイスを扱うことがあるため、そのインターフェイスは1つずつ選択します。"
 
 msgid "Interfaces: {}"
 msgstr "インターフェース: {}"

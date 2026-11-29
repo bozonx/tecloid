@@ -3722,8 +3722,11 @@ msgstr "Na odabranim uređajima"
 msgid "Touchpad"
 msgstr "Dodirna ploha"
 
-msgid "System devices"
-msgstr "Sustavski uređaji"
+msgid "Other devices"
+msgstr "Ostali uređaji"
+
+msgid "A keyboard or mouse often appears as several interfaces: main keys, media keys, power keys, even a mouse that the firmware declares. Usually select the whole device with the checkbox on its row; interfaces that send nothing do no harm. Pick single interfaces only to leave some keys to the system. A receiver without a serial number may serve several devices, so its interfaces are selected one by one."
+msgstr "Tipkovnica ili miš često se prikazuje kao više sučelja: glavne tipke, medijske tipke, tipke napajanja, pa čak i miš koji najavljuje firmver. Obično odaberite cijeli uređaj potvrdnim okvirom u njegovom retku; sučelja koja ništa ne šalju ne smetaju. Pojedina sučelja birajte samo kako biste dio tipki ostavili sustavu. Prijamnik bez serijskog broja može služiti više uređaja, pa se njegova sučelja biraju jedno po jedno."
 
 msgid "Interfaces: {}"
 msgstr "Sučelja: {}"
