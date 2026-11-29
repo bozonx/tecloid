@@ -4,6 +4,7 @@ This is a trimmed copy of the Fluent widgets shipped in `i-slint-compiler =1.18.
 (`widgets/fluent`, `widgets/common`). Original copyright and SPDX headers are
 retained; these files are used under their GPL-3.0-only option, compatible with
 the application's GPL-3.0-or-later licence. This adds no Cargo dependency.
+The button, combo box and menu icon layouts incorporate upstream 1.19.1 fixes.
 
 The public Slint palette does not expose Fluent's state, stroke and focus
 colours. Keeping the palette here lets high contrast and E-ink apply to buttons,

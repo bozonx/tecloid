@@ -21,8 +21,8 @@ system tray.
   [Compatibility contract](#compatibility-contract)). 0.4.0 had no users; its
   format is not supported.
 
-Stack: Rust edition 2024 (MSRV 1.92, toolchain in `rust-toolchain.toml`), Cargo
-workspace, Slint **=1.18.1** with winit 0.30, `ksni`, `evdev`/`uinput`, `zbus`,
+Stack: Rust edition 2024 (MSRV 1.95, toolchain in `rust-toolchain.toml`), Cargo
+workspace, Slint **=1.19.1** with winit 0.30, `ksni`, `evdev`/`uinput`, `zbus`,
 vendored `spell-framework` for layer-shell popups.
 
 ## Commands
@@ -166,7 +166,7 @@ Current format versions: **`config.json` = 1, keymap = 1**
 **Vendored crates**
 - Every change in `vendor/i-slint-core` or `vendor/spell-framework` is recorded in
   that directory's `PATCHES.md`. On a Slint upgrade, port or drop patches and keep
-  the `=1.18.1` pins (`slint`, `i-slint-core`, `slint-build`) in sync.
+  the `=1.19.1` pins (`slint`, `i-slint-core`, `slint-build`) in sync.
 
 ## Definition of done
 

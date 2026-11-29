@@ -4,6 +4,7 @@ use spell_framework::{
     wayland_adapter::SpellWin,
 };
 slint::slint! {
+    #[edition = "1.19"]
     export component Panel inherits Window {
         width: 1920px; height: 48px;
         Text { text: "Reserved 48px panel fixture"; }

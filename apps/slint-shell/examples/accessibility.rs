@@ -11,6 +11,7 @@ use i_slint_core::{
 use slint::ComponentHandle;
 
 slint::slint! {
+    #[edition = "1.19"]
     import { NumericInput, InlineTextField, ButtonGroup, NavTab, Section, LinkButton } from "../ui/controls.slint";
     export { KeyboardFocus, NavigationKind, NavigationMove } from "../ui/focus.slint";
     export component Probe inherits Window {

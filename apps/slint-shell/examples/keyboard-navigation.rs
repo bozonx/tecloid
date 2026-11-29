@@ -286,19 +286,19 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                 assert!(label(&ui).len() > 100, "InfoTip is reachable by Tab");
                 *initiator.borrow_mut() = Some(focused(&ui).downgrade());
                 key(&ui, Key::Return);
-                assert!(!WindowInner::from_pub(ui.window()).active_popups.borrow().is_empty(), "InfoTip opens on Enter");
+                assert!(!WindowInner::from_pub(ui.window()).active_popups().is_empty(), "InfoTip opens on Enter");
                 snapshot(&ui, "keyboard-info-tip");
             }
             12 => { key(&ui, Key::Escape); }
             13 => {
-                assert!(WindowInner::from_pub(ui.window()).active_popups.borrow().is_empty());
+                assert!(WindowInner::from_pub(ui.window()).active_popups().is_empty());
                 assert_eq!(focused(&ui), initiator.borrow().as_ref().unwrap().upgrade().unwrap());
                 key(&ui, Key::F1);
-                assert!(!WindowInner::from_pub(ui.window()).active_popups.borrow().is_empty(), "F1 exposes full focused help");
+                assert!(!WindowInner::from_pub(ui.window()).active_popups().is_empty(), "F1 exposes full focused help");
             }
             14 => { key(&ui, Key::Escape); }
             15 => {
-                assert!(WindowInner::from_pub(ui.window()).active_popups.borrow().is_empty());
+                assert!(WindowInner::from_pub(ui.window()).active_popups().is_empty());
                 tab_to(&ui, "Game mode: Auto. ");
                 key(&ui, Key::Return);
             }
@@ -375,7 +375,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                 tab_to(&ui, &label);
                 *initiator.borrow_mut() = Some(focused(&ui).downgrade());
                 key(&ui, Key::Return);
-                assert!(!WindowInner::from_pub(ui.window()).active_popups.borrow().is_empty());
+                assert!(!WindowInner::from_pub(ui.window()).active_popups().is_empty());
             }
             22 => {
                 snapshot(&ui, "active-menu");
@@ -457,7 +457,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                     key(&ui, Key::DownArrow);
                     assert_eq!(label(&ui), "English");
                     key(&ui, if backwards { Key::Backtab } else { Key::Tab });
-                    assert!(WindowInner::from_pub(ui.window()).active_popups.borrow().is_empty());
+                    assert!(WindowInner::from_pub(ui.window()).active_popups().is_empty());
                     assert_eq!(ui.global::<SettingsEditor>().get_locale_index(), before);
                 }
                 let picker = ui.global::<ActionPicker>();

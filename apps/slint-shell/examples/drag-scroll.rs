@@ -5,6 +5,7 @@ use slint::{ComponentHandle, LogicalPosition};
 use std::{cell::Cell, rc::Rc, time::Duration};
 
 slint::slint! {
+    #[edition = "1.19"]
     import { ScrollView } from "../ui/scroll.slint";
     import { DragDrop, DragHandle, DropMarker } from "../ui/reorder.slint";
     export { DragDrop }

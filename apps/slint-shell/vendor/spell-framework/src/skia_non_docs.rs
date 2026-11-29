@@ -1,7 +1,9 @@
 // use i_slint_core::item_rendering::DirtyRegion;
 use i_slint_core::window::WindowAdapterInternal;
 use i_slint_core::{
-    cursor::MouseCursorInner, partial_renderer::DirtyRegion, platform::WindowAdapter,
+    cursor::{MouseCursorHandling, MouseCursorInner},
+    partial_renderer::DirtyRegion,
+    platform::WindowAdapter,
 };
 
 use slint::PlatformError;
@@ -142,8 +144,9 @@ impl WindowAdapterInternal for SpellSkiaWinAdapterReal {
     ///? According to the slint docs, they are planning on making it public
     ///? Both this trait impl & the MouseCursor enum are currently private, but still accessible
     ///? through the slint internal crate.
-    fn set_mouse_cursor(&self, cursor: MouseCursorInner) {
+    fn set_mouse_cursor(&self, cursor: MouseCursorInner) -> MouseCursorHandling {
         *self.current_cursor.borrow_mut() = cursor;
+        MouseCursorHandling::Platform
     }
 }
 

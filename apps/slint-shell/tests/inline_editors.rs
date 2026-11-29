@@ -7,6 +7,7 @@ use slint::{
 use std::{cell::Cell, rc::Rc};
 
 slint::slint! {
+    #[edition = "1.19"]
     import { InlineEditors as EditorState, InlineTextField, InlineTextArea } from "../ui/controls.slint";
     export { InlineEditors } from "../ui/controls.slint";
     export component InlineFixture inherits Window {

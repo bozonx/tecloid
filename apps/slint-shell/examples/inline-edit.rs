@@ -5,6 +5,7 @@ use std::{cell::Cell, rc::Rc, time::Duration};
 use support::snapshot;
 
 slint::slint! {
+    #[edition = "1.19"]
     import { InlineEditors as EditorState, InlineTextField, InlineTextArea, ConfirmDialog, InfoTip, NumericInput } from "../ui/controls.slint";
     export { InlineEditors } from "../ui/controls.slint";
     export component ControlsWindow inherits Window {

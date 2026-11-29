@@ -1,5 +1,6 @@
 use slint::ComponentHandle;
 slint::slint! {
+    #[edition = "1.19"]
     export component Fixture inherits Window {
         title: "Slint window fixture";
         preferred-width: 800px; preferred-height: 600px;

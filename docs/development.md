@@ -4,7 +4,7 @@ All commands run from the repository root; artefacts go to the shared `target/`.
 
 ## Environment
 
-Rust stable ≥ 1.92 (edition 2024; CI toolchain pinned in `rust-toolchain.toml`).
+Rust stable ≥ 1.95 (edition 2024; CI toolchain pinned in `rust-toolchain.toml`).
 Skia is built from source on the first build, so clang, cmake, ninja and Python
 are required.
 

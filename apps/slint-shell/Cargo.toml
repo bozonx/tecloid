@@ -24,8 +24,8 @@ path = "src/main.rs"
 
 [dependencies]
 tecloid-core = { path = "../../crates/tecloid-core" }
-slint = { version = "=1.18.1", default-features = false, features = ["std", "accessibility", "compat-1-2", "backend-winit", "renderer-skia", "unstable-winit-030"] }
-i-slint-core = { version = "=1.18.1", default-features = false, features = ["tr"] }
+slint = { version = "=1.19.1", default-features = false, features = ["std", "accessibility", "compat-1-2", "backend-winit", "renderer-skia", "unstable-winit-030"] }
+i-slint-core = { version = "=1.19.1", default-features = false, features = ["tr"] }
 tr = { version = "0.1.11", default-features = false, features = ["mo-translator"] }
 serde.workspace = true
 serde_json.workspace = true
@@ -76,7 +76,7 @@ optional = true
 
 [build-dependencies]
 rspolib = "0.1.2"
-slint-build = "=1.18.1"
+slint-build = "=1.19.1"
 
 [[example]]
 name = "bench-evdev"
@@ -105,5 +105,5 @@ optional = true
 
 [dev-dependencies]
 # Tests render through MinimalSoftwareWindow; the app itself uses Skia only.
-slint = { version = "=1.18.1", default-features = false, features = ["renderer-software"] }
+slint = { version = "=1.19.1", default-features = false, features = ["renderer-software"] }
 tempfile.workspace = true

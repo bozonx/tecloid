@@ -13,6 +13,7 @@ use std::{
 use support::snapshot;
 
 slint::slint! {
+    #[edition = "1.19"]
     import { TextEdit } from "std-widgets.slint";
     import { InlineTextField, InlineTextArea, TextField } from "../ui/controls.slint";
     export component EditingWindow inherits Window {
@@ -128,7 +129,7 @@ impl Drop for ClipboardRestore {
     }
 }
 
-fn verify(ui: &EditingWindow) -> ClipboardRestore {
+fn verify(ui: &EditingWindow, check_clipboard: bool) -> Option<ClipboardRestore> {
     shortcut(ui, "ф", KeyCode::KeyA, false);
     key(ui, "новый🙂");
     shortcut(ui, "я", KeyCode::KeyZ, false);
@@ -181,24 +182,7 @@ fn verify(ui: &EditingWindow) -> ClipboardRestore {
     assert_eq!(text(ui), "c");
     shortcut(ui, "я", KeyCode::KeyZ, false);
     assert_eq!(text(ui), "abc");
-    let old_clipboard = ClipboardRestore(clipboard(None));
-    clipboard(Some("вставка🙂"));
-    shortcut(ui, "ф", KeyCode::KeyA, false);
-    shortcut(ui, "м", KeyCode::KeyV, false);
-    assert_eq!(text(ui), "вставка🙂");
-    shortcut(ui, "я", KeyCode::KeyZ, false);
-    assert_eq!(text(ui), "abc");
-    shortcut(ui, "н", KeyCode::KeyY, false);
-    assert_eq!(text(ui), "вставка🙂");
-    shortcut(ui, "ф", KeyCode::KeyA, false);
-    shortcut(ui, "ч", KeyCode::KeyX, false);
-    assert_eq!(text(ui), "");
-    shortcut(ui, "я", KeyCode::KeyZ, false);
-    assert_eq!(text(ui), "вставка🙂");
-    if ui.get_active() == 0 {
-        assert_eq!((ui.get_cursor(), ui.get_anchor()), (18, 0));
-    }
-    shortcut(ui, "с", KeyCode::KeyC, false);
+    let old_clipboard = check_clipboard.then(|| verify_clipboard(ui));
     if ui.get_active() == 2 {
         reset(ui, "строка");
         key(ui, Key::End);
@@ -216,7 +200,30 @@ fn verify(ui: &EditingWindow) -> ClipboardRestore {
     old_clipboard
 }
 
+fn verify_clipboard(ui: &EditingWindow) -> ClipboardRestore {
+    let original = ClipboardRestore(clipboard(None));
+    clipboard(Some("вставка🙂"));
+    shortcut(ui, "ф", KeyCode::KeyA, false);
+    shortcut(ui, "м", KeyCode::KeyV, false);
+    assert_eq!(text(ui), "вставка🙂");
+    shortcut(ui, "я", KeyCode::KeyZ, false);
+    assert_eq!(text(ui), "abc");
+    shortcut(ui, "н", KeyCode::KeyY, false);
+    assert_eq!(text(ui), "вставка🙂");
+    shortcut(ui, "ф", KeyCode::KeyA, false);
+    shortcut(ui, "ч", KeyCode::KeyX, false);
+    assert_eq!(text(ui), "");
+    shortcut(ui, "я", KeyCode::KeyZ, false);
+    assert_eq!(text(ui), "вставка🙂");
+    if ui.get_active() == 0 {
+        assert_eq!((ui.get_cursor(), ui.get_anchor()), (18, 0));
+    }
+    shortcut(ui, "с", KeyCode::KeyC, false);
+    original
+}
+
 fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let check_clipboard = !std::env::args().any(|arg| arg == "--no-clipboard");
     let ui = EditingWindow::new()?;
     let modifiers = Cell::new(ModifiersState::empty());
     ui.window().on_winit_window_event(move |window, event| {
@@ -242,7 +249,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         let current = step.get();
         match current {
             0 | 2 | 4 => { ui.set_active(current / 2); reset(&ui, "исходный"); }
-            1 | 3 | 5 => { *pending_clipboard.borrow_mut() = Some(verify(&ui)); }
+            1 | 3 | 5 => { *pending_clipboard.borrow_mut() = verify(&ui, check_clipboard); }
             6 | 8 | 10 | 12 => ui.invoke_begin_inline(),
             7 | 11 => {
                 let original = ui.get_inline_text();
@@ -293,7 +300,8 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                 assert!(ui.get_inline_text().ends_with("EN"));
             }
             20 => {
-                println!("Undo/redo passed: TextInput, TextField, TextEdit, inline field, inline textarea, Russian shortcuts, atomic replacement, redo invalidation, selection, deletion, clipboard, read-only, multiline");
+                println!("Undo/redo passed: TextInput, TextField, TextEdit, inline field, inline textarea, Russian shortcuts, atomic replacement, redo invalidation, selection, deletion, read-only, multiline");
+                println!("Clipboard: {}", if check_clipboard { "passed" } else { "skipped (--no-clipboard)" });
                 slint::quit_event_loop().unwrap();
             }
             _ => unreachable!(),

@@ -29,8 +29,7 @@ thread_local! {
 fn focus_target_at(ui: &SettingsWindow, (x, y): (f32, f32)) -> Option<ItemRc> {
     let window = WindowInner::from_pub(ui.window());
     if window
-        .active_popups
-        .borrow()
+        .active_popups()
         .iter()
         .any(|popup| !matches!(popup.window_kind, WindowKind::ToolTip))
     {
@@ -287,8 +286,7 @@ fn restore(ui: &SettingsWindow, state: &mut State, detached: &[i32]) {
 fn reset_pointer_focus(ui: &SettingsWindow, state: &State) {
     let window = WindowInner::from_pub(ui.window());
     if window
-        .active_popups
-        .borrow()
+        .active_popups()
         .iter()
         .any(|popup| !matches!(popup.window_kind, WindowKind::ToolTip))
         || window
@@ -314,8 +312,7 @@ fn reset_pointer_focus(ui: &SettingsWindow, state: &State) {
 fn focus_window(adapter: Rc<dyn WindowAdapter>) -> Rc<dyn WindowAdapter> {
     let window = WindowInner::from_pub(adapter.window());
     let popup = window
-        .active_popups
-        .borrow()
+        .active_popups()
         .last()
         .and_then(|popup| match &popup.location {
             PopupWindowLocation::TopLevel(adapter) => Some(adapter.clone()),
@@ -544,7 +541,7 @@ pub(crate) fn bind_navigation(focus: &KeyboardFocus<'_>, window: &slint::Window)
         };
         if kind == NavigationKind::Menu {
             let window = WindowInner::from_pub(window.window());
-            if window.active_popups.borrow().is_empty() {
+            if window.active_popups().is_empty() {
                 return false;
             }
             window.close_top_popup();
@@ -633,8 +630,7 @@ pub(crate) fn bind_navigation(focus: &KeyboardFocus<'_>, window: &slint::Window)
         let window = WindowInner::from_pub(adapter.window());
         window.ensure_tree_instantiated();
         if window
-            .active_popups
-            .borrow()
+            .active_popups()
             .iter()
             .any(|popup| !matches!(popup.window_kind, WindowKind::ToolTip))
         {
@@ -800,7 +796,7 @@ pub(super) fn bind(ui: &SettingsWindow) {
     on!(ui, focus.on_focus_checked => |ui| {
         let window = WindowInner::from_pub(ui.window());
         window.ensure_tree_instantiated();
-        let root = window.active_popups.borrow().last().map(|popup| ItemRc::new_root(popup.component.clone()));
+        let root = window.active_popups().last().map(|popup| ItemRc::new_root(popup.component.clone()));
         let Some(root) = root else { return };
         let targets = group_targets(&root, NavigationKind::Menu);
         let target = targets.iter().find(|item| {
@@ -810,7 +806,7 @@ pub(super) fn bind(ui: &SettingsWindow) {
     });
     on!(ui, focus.on_step => |ui, backwards| {
         let window = WindowInner::from_pub(ui.window());
-        let popup = window.active_popups.borrow().last().and_then(|popup| match &popup.location {
+        let popup = window.active_popups().last().and_then(|popup| match &popup.location {
             PopupWindowLocation::TopLevel(adapter) => Some(adapter.clone()),
             PopupWindowLocation::ChildWindow(_) => None,
         });

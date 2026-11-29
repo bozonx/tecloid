@@ -13,6 +13,7 @@ use std::{
 };
 
 slint::slint! {
+    #[edition = "1.19"]
     export component Receiver inherits Window {
         title: "Slint input return probe";
         width: 620px; height: 220px;

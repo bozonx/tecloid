@@ -89,6 +89,9 @@ another build or test run is in progress.
 Helpers live in `examples/support/` (temp document, snapshots, accessibility
 lookup, wait-with-timeout). The same scenarios work under Live Preview.
 
+For a headless Wayland session without native keyboard input, run `undo-redo -- --no-clipboard`.
+Run the example without that flag in a graphical session to exercise the native clipboard.
+
 Diagnostic examples (not tests): `bench-evdev`, `bench-return`, `window-fixture`,
 `panel-fixture`, `focus-window`, `inspect-geometry` (features `spell` / `probes`).
 

@@ -30,7 +30,7 @@ portable build; macOS has the shell without key interception. Details:
 
 ## Build and run
 
-Rust stable ≥ 1.92. On Linux install clang, cmake, ninja, Python and the D-Bus,
+Rust stable ≥ 1.95. On Linux install clang, cmake, ninja, Python and the D-Bus,
 Fontconfig, Wayland and xkbcommon development libraries; the mapper needs
 access to `/dev/input` and `/dev/uinput`. Full setup:
 [development guide](docs/development.md).

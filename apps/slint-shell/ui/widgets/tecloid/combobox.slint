@@ -91,8 +91,11 @@ export component ComboBox {
             icon := Image {
                 colorize: FluentPalette.text-secondary;
                 width: 12px;
+                // The chevron fills the top of the image, so align it at the bottom of a taller box.
+                preferred-height: 16px;
+                cross-axis-self-alignment: center;
+                vertical-alignment: bottom;
                 source: Icons.dropdown;
-                y: 2px;
                 accessible-role: none;
 
                 animate colorize { duration: 150ms; }
