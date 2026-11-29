@@ -1,6 +1,6 @@
 import { ActionFocus } from "focus.slint";
 import { Button, CheckBox } from "std-widgets.slint";
-import { ButtonGroup, DialogFrame, FocusRing, IconButton, LinkButton, SearchField, TextField } from "controls.slint";
+import { ButtonGroup, DialogFrame, FocusRing, IconButton, SearchField } from "controls.slint";
 import { ScrollView } from "scroll.slint";
 import { Locale, Message } from "i18n.slint";
 import { Theme } from "theme.slint";
@@ -55,11 +55,12 @@ export struct InputNode {
     system: bool,
 }
 
-/// `heading`: 0 a device or group row; 1 "Selected devices", 2 "Other
-/// devices", 3 the foldable "System devices" header. `count` is the
-/// section size, or the number of interfaces in a group header.
+/// `heading`: 0 a device or group row; 1 the foldable "System devices"
+/// header. `count` is the section size, or the number of interfaces in a
+/// group header. `hint` names the physical device in the flat tabs.
 export struct InputNodeRow {
     node: InputNode,
+    hint: string,
     header: bool,
     nested: bool,
     expanded: bool,
@@ -75,8 +76,6 @@ export global DeviceDialog {
     in-out property <string> query;
     in-out property <bool> show-system;
     in-out property <bool> show-paths;
-    /// The "Add by path" field is shown.
-    in-out property <bool> adding;
     in property <[InputNode]> nodes;
     in property <[InputNodeRow]> rows;
     in property <[InputNode]> summary;
@@ -84,7 +83,6 @@ export global DeviceDialog {
     callback rebuild();
     callback expand(string);
     callback toggle(InputNodeRow);
-    callback add-path(string) -> bool;
     callback apply() -> bool;
 }
 
@@ -190,26 +188,12 @@ component DeviceToggle inherits Rectangle {
     FocusRing { focused: keys.has-focus; border-radius: Theme.radius-small; }
 }
 
-component SectionHeading inherits HorizontalLayout {
-    in property <string> text;
-    in property <int> count;
-    padding-left: Theme.space-s;
-    padding-top: Theme.space-m;
-    padding-bottom: Theme.space-2xs;
-    spacing: Theme.space-s;
-    alignment: start;
-    Text { text: root.text; color: Theme.muted; font-size: Theme.font-caption; font-weight: Theme.weight-semibold; accessible-role: none; }
-    Text { text: root.count; color: Theme.muted; font-size: Theme.font-caption; accessible-role: none; }
-}
-
 export component DeviceDialogOverlay inherits DialogFrame {
     in property <bool> loading;
     in property <Message> discovery-error;
     in property <Message> error;
     in property <bool> enabled: true;
     callback refresh();
-    private property <string> manual-path;
-    private property <bool> manual-error;
     title: @tr("Devices");
     card-width: 620px;
     card-height: 560px;
@@ -220,11 +204,6 @@ export component DeviceDialogOverlay inherits DialogFrame {
     if root.discovery-error.id != "": Text { accessible-live-region: assertive; text: Locale.text(root.discovery-error); color: Theme.warning; wrap: word-wrap; }
     if root.loading: Text { accessible-live-region: polite; text: @tr("Please wait…"); color: Theme.muted; }
     if root.error.id != "": Text { accessible-live-region: assertive; text: Locale.text(root.error); color: Theme.error; wrap: word-wrap; }
-
-    function add-path() {
-        root.manual-error = !DeviceDialog.add-path(root.manual-path);
-        if !root.manual-error { root.manual-path = ""; DeviceDialog.adding = false; }
-    }
 
     HorizontalLayout { vertical-stretch: 0; spacing: Theme.space-m;
         ButtonGroup {
@@ -253,9 +232,7 @@ export component DeviceDialogOverlay inherits DialogFrame {
                 color: Theme.muted;
             }
             for row in DeviceDialog.rows: VerticalLayout {
-                if row.heading == 1: SectionHeading { text: @tr("Selected devices"); count: row.count; }
-                if row.heading == 2: SectionHeading { text: @tr("Other devices"); count: row.count; }
-                if row.heading == 3: VerticalLayout { padding-top: Theme.space-s;
+                if row.heading == 1: VerticalLayout { padding-top: Theme.space-s;
                     DeviceToggle {
                         checkable: false;
                         enabled: DeviceDialog.query == "";
@@ -275,7 +252,8 @@ export component DeviceDialogOverlay inherits DialogFrame {
                         : row.node.keyboard ? @image-url("icons/keyboard.svg")
                         : @image-url("icons/usb.svg");
                     label: row.node.label;
-                    detail: DeviceDialog.show-paths && !row.header ? row.node.path : "";
+                    detail: row.header ? "" : DeviceDialog.show-paths && row.hint != "" ? row.hint + " · " + row.node.path
+                        : DeviceDialog.show-paths ? row.node.path : row.hint;
                     selected: row.selected;
                     partial: row.partial;
                     enabled: root.enabled && (row.header ? (!row.node.bulk || row.node.supported || row.selected || row.partial)
@@ -303,28 +281,9 @@ export component DeviceDialogOverlay inherits DialogFrame {
             }
         }
     }
-    if DeviceDialog.adding: VerticalLayout { vertical-stretch: 0; spacing: Theme.space-s;
-        HorizontalLayout {
-            spacing: Theme.space-m;
-            TextField {
-                init => { self.focus(); }
-                text <=> root.manual-path;
-                placeholder-text: @tr("Device path, e.g. /dev/input/by-id/…");
-                accessible-label: @tr("Device path, e.g. /dev/input/by-id/…");
-                edited => { root.manual-error = false; }
-                accepted => { if root.enabled && root.manual-path != "" { root.add-path(); } }
-            }
-            Button { text: @tr("Add"); enabled: root.enabled && root.manual-path != ""; clicked => { root.add-path(); } }
-        }
-        if root.manual-error: Text { text: @tr("Not suitable"); color: Theme.warning; accessible-live-region: polite; }
-    }
-    HorizontalLayout { vertical-stretch: 0; spacing: Theme.space-l;
-        if !DeviceDialog.adding: LinkButton { text: @tr("Add by path…"); enabled: root.enabled; clicked => { DeviceDialog.adding = true; } }
-        Rectangle { horizontal-stretch: 1; }
-        CheckBox { text: @tr("Show paths"); checked <=> DeviceDialog.show-paths; }
-    }
     HorizontalLayout { spacing: Theme.space-m;
         refresh-button := Button { text: @tr("Refresh"); clicked => { root.refresh(); } }
+        CheckBox { text: @tr("Show paths"); checked <=> DeviceDialog.show-paths; }
         Rectangle { horizontal-stretch: 1; }
         Button { text: @tr("Cancel"); clicked => { root.close(); } }
         Button { text: @tr("Apply"); primary: true; enabled: root.enabled; clicked => { if DeviceDialog.apply() { root.close(); } } }

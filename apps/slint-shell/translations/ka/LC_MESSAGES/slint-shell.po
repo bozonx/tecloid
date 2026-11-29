@@ -3252,9 +3252,6 @@ msgstr "ბილიკის შეყვანა"
 msgid "Refresh"
 msgstr "განახლება"
 
-msgid "Device path, e.g. /dev/input/by-id/…"
-msgstr "მოწყობილობის ბილიკი, მაგ. /dev/input/by-id/…"
-
 msgid "Intercept all keyboards"
 msgstr "ყველა კლავიატურის ჩაჭერა"
 
@@ -3697,12 +3694,6 @@ msgstr "არჩეულ მოწყობილობებზე"
 msgid "Touchpad"
 msgstr "სენსორული პანელი"
 
-msgid "Selected devices"
-msgstr "არჩეული მოწყობილობები"
-
-msgid "Other devices"
-msgstr "სხვა მოწყობილობები"
-
 msgid "System devices"
 msgstr "სისტემური მოწყობილობები"
 
@@ -3711,9 +3702,6 @@ msgstr "ინტერფეისები: {}"
 
 msgid "Show paths"
 msgstr "ბილიკების ჩვენება"
-
-msgid "Add by path…"
-msgstr "ბილიკით დამატება…"
 
 msgid "Connected"
 msgstr "დაკავშირებულია"

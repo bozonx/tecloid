@@ -3280,9 +3280,6 @@ msgstr "Unesi putanju"
 msgid "Refresh"
 msgstr "Osvježi"
 
-msgid "Device path, e.g. /dev/input/by-id/…"
-msgstr "Putanja uređaja, npr. /dev/input/by-id/…"
-
 msgid "Intercept all keyboards"
 msgstr "Presreći sve tipkovnice"
 
@@ -3725,12 +3722,6 @@ msgstr "Na odabranim uređajima"
 msgid "Touchpad"
 msgstr "Dodirna ploha"
 
-msgid "Selected devices"
-msgstr "Odabrani uređaji"
-
-msgid "Other devices"
-msgstr "Ostali uređaji"
-
 msgid "System devices"
 msgstr "Sustavski uređaji"
 
@@ -3739,9 +3730,6 @@ msgstr "Sučelja: {}"
 
 msgid "Show paths"
 msgstr "Prikaži putanje"
-
-msgid "Add by path…"
-msgstr "Dodaj putanjom…"
 
 msgid "Connected"
 msgstr "Povezano"

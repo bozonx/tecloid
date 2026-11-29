@@ -3219,9 +3219,6 @@ msgstr "パスを入力"
 msgid "Refresh"
 msgstr "更新"
 
-msgid "Device path, e.g. /dev/input/by-id/…"
-msgstr "デバイスのパス（例: /dev/input/by-id/…）"
-
 msgid "Intercept all keyboards"
 msgstr "すべてのキーボードを横取りする"
 
@@ -3664,12 +3661,6 @@ msgstr "選択したデバイス上のキー"
 msgid "Touchpad"
 msgstr "タッチパッド"
 
-msgid "Selected devices"
-msgstr "選択したデバイス"
-
-msgid "Other devices"
-msgstr "その他のデバイス"
-
 msgid "System devices"
 msgstr "システムデバイス"
 
@@ -3678,9 +3669,6 @@ msgstr "インターフェース: {}"
 
 msgid "Show paths"
 msgstr "パスを表示"
-
-msgid "Add by path…"
-msgstr "パスで追加…"
 
 msgid "Connected"
 msgstr "接続済み"

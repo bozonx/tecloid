@@ -3271,9 +3271,6 @@ msgstr "Introducir ruta"
 msgid "Refresh"
 msgstr "Actualizar"
 
-msgid "Device path, e.g. /dev/input/by-id/…"
-msgstr "Ruta del dispositivo, p. ej. /dev/input/by-id/…"
-
 msgid "Intercept all keyboards"
 msgstr "Interceptar todos los teclados"
 
@@ -3716,12 +3713,6 @@ msgstr "En los dispositivos seleccionados"
 msgid "Touchpad"
 msgstr "Panel táctil"
 
-msgid "Selected devices"
-msgstr "Dispositivos seleccionados"
-
-msgid "Other devices"
-msgstr "Otros dispositivos"
-
 msgid "System devices"
 msgstr "Dispositivos del sistema"
 
@@ -3730,9 +3721,6 @@ msgstr "Interfaces: {}"
 
 msgid "Show paths"
 msgstr "Mostrar rutas"
-
-msgid "Add by path…"
-msgstr "Añadir por ruta…"
 
 msgid "Connected"
 msgstr "Conectado"

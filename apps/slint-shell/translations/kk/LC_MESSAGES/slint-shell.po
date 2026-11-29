@@ -3252,9 +3252,6 @@ msgstr "Жолды енгізу"
 msgid "Refresh"
 msgstr "Жаңарту"
 
-msgid "Device path, e.g. /dev/input/by-id/…"
-msgstr "Құрылғы жолы, мысалы /dev/input/by-id/…"
-
 msgid "Intercept all keyboards"
 msgstr "Барлық пернетақталарды ұстап алу"
 
@@ -3697,12 +3694,6 @@ msgstr "Таңдалған құрылғыларда"
 msgid "Touchpad"
 msgstr "Тачпад"
 
-msgid "Selected devices"
-msgstr "Таңдалған құрылғылар"
-
-msgid "Other devices"
-msgstr "Басқа құрылғылар"
-
 msgid "System devices"
 msgstr "Жүйелік құрылғылар"
 
@@ -3711,9 +3702,6 @@ msgstr "Интерфейстер: {}"
 
 msgid "Show paths"
 msgstr "Жолдарды көрсету"
-
-msgid "Add by path…"
-msgstr "Жол бойынша қосу…"
 
 msgid "Connected"
 msgstr "Қосылған"

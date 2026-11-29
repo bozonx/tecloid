@@ -3297,9 +3297,6 @@ msgstr "Introduceți calea"
 msgid "Refresh"
 msgstr "Reîmprospătare"
 
-msgid "Device path, e.g. /dev/input/by-id/…"
-msgstr "Calea dispozitivului, de ex. /dev/input/by-id/…"
-
 msgid "Intercept all keyboards"
 msgstr "Interceptează toate tastaturile"
 
@@ -3742,12 +3739,6 @@ msgstr "Pe dispozitivele selectate"
 msgid "Touchpad"
 msgstr "Touchpad"
 
-msgid "Selected devices"
-msgstr "Dispozitive selectate"
-
-msgid "Other devices"
-msgstr "Alte dispozitive"
-
 msgid "System devices"
 msgstr "Dispozitive de sistem"
 
@@ -3756,9 +3747,6 @@ msgstr "Interfețe: {}"
 
 msgid "Show paths"
 msgstr "Afișează căile"
-
-msgid "Add by path…"
-msgstr "Adaugă după cale…"
 
 msgid "Connected"
 msgstr "Conectat"

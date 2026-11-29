@@ -3274,9 +3274,6 @@ msgstr "Zadat cestu"
 msgid "Refresh"
 msgstr "Obnovit"
 
-msgid "Device path, e.g. /dev/input/by-id/…"
-msgstr "Cesta k zařízení, např. /dev/input/by-id/…"
-
 msgid "Intercept all keyboards"
 msgstr "Zachytávat všechny klávesnice"
 
@@ -3719,12 +3716,6 @@ msgstr "Na vybraných zařízeních"
 msgid "Touchpad"
 msgstr "Touchpad"
 
-msgid "Selected devices"
-msgstr "Vybraná zařízení"
-
-msgid "Other devices"
-msgstr "Další zařízení"
-
 msgid "System devices"
 msgstr "Systémová zařízení"
 
@@ -3733,9 +3724,6 @@ msgstr "Rozhraní: {}"
 
 msgid "Show paths"
 msgstr "Zobrazit cesty"
-
-msgid "Add by path…"
-msgstr "Přidat podle cesty…"
 
 msgid "Connected"
 msgstr "Připojeno"

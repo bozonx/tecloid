@@ -3325,9 +3325,6 @@ msgstr "Pfad angeben"
 msgid "Refresh"
 msgstr "Aktualisieren"
 
-msgid "Device path, e.g. /dev/input/by-id/…"
-msgstr "Gerätepfad, z. B. /dev/input/by-id/…"
-
 msgid "Intercept all keyboards"
 msgstr "Alle Tastaturen abfangen"
 
@@ -3770,12 +3767,6 @@ msgstr "Auf ausgewählten Geräten"
 msgid "Touchpad"
 msgstr "Touchpad"
 
-msgid "Selected devices"
-msgstr "Ausgewählte Geräte"
-
-msgid "Other devices"
-msgstr "Weitere Geräte"
-
 msgid "System devices"
 msgstr "Systemgeräte"
 
@@ -3784,9 +3775,6 @@ msgstr "Schnittstellen: {}"
 
 msgid "Show paths"
 msgstr "Pfade anzeigen"
-
-msgid "Add by path…"
-msgstr "Über Pfad hinzufügen…"
 
 msgid "Connected"
 msgstr "Verbunden"

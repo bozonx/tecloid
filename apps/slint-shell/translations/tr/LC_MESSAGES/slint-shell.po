@@ -3255,9 +3255,6 @@ msgstr "Yolu girin"
 msgid "Refresh"
 msgstr "Yenile"
 
-msgid "Device path, e.g. /dev/input/by-id/…"
-msgstr "Aygıt yolu, ör. /dev/input/by-id/…"
-
 msgid "Intercept all keyboards"
 msgstr "Tüm klavyeleri yakala"
 
@@ -3700,12 +3697,6 @@ msgstr "Seçili cihazlarda"
 msgid "Touchpad"
 msgstr "Dokunmatik yüzey"
 
-msgid "Selected devices"
-msgstr "Seçili aygıtlar"
-
-msgid "Other devices"
-msgstr "Diğer aygıtlar"
-
 msgid "System devices"
 msgstr "Sistem aygıtları"
 
@@ -3714,9 +3705,6 @@ msgstr "Arayüzler: {}"
 
 msgid "Show paths"
 msgstr "Yolları göster"
-
-msgid "Add by path…"
-msgstr "Yol ile ekle…"
 
 msgid "Connected"
 msgstr "Bağlı"

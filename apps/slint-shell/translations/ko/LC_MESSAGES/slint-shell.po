@@ -3208,9 +3208,6 @@ msgstr "경로 입력"
 msgid "Refresh"
 msgstr "새로 고침"
 
-msgid "Device path, e.g. /dev/input/by-id/…"
-msgstr "장치 경로, 예: /dev/input/by-id/…"
-
 msgid "Intercept all keyboards"
 msgstr "모든 키보드 가로채기"
 
@@ -3653,12 +3650,6 @@ msgstr "선택한 장치의 키"
 msgid "Touchpad"
 msgstr "터치패드"
 
-msgid "Selected devices"
-msgstr "선택한 장치"
-
-msgid "Other devices"
-msgstr "기타 장치"
-
 msgid "System devices"
 msgstr "시스템 장치"
 
@@ -3667,9 +3658,6 @@ msgstr "인터페이스: {}"
 
 msgid "Show paths"
 msgstr "경로 표시"
-
-msgid "Add by path…"
-msgstr "경로로 추가…"
 
 msgid "Connected"
 msgstr "연결됨"

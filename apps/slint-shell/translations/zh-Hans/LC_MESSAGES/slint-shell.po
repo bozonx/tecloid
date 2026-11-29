@@ -3208,9 +3208,6 @@ msgstr "输入路径"
 msgid "Refresh"
 msgstr "刷新"
 
-msgid "Device path, e.g. /dev/input/by-id/…"
-msgstr "设备路径，例如 /dev/input/by-id/…"
-
 msgid "Intercept all keyboards"
 msgstr "拦截所有键盘"
 
@@ -3653,12 +3650,6 @@ msgstr "所选设备上的按键"
 msgid "Touchpad"
 msgstr "触摸板"
 
-msgid "Selected devices"
-msgstr "已选设备"
-
-msgid "Other devices"
-msgstr "其他设备"
-
 msgid "System devices"
 msgstr "系统设备"
 
@@ -3667,9 +3658,6 @@ msgstr "接口：{}"
 
 msgid "Show paths"
 msgstr "显示路径"
-
-msgid "Add by path…"
-msgstr "按路径添加…"
 
 msgid "Connected"
 msgstr "已连接"

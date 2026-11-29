@@ -3279,9 +3279,6 @@ msgstr "Εισαγωγή διαδρομής"
 msgid "Refresh"
 msgstr "Ανανέωση"
 
-msgid "Device path, e.g. /dev/input/by-id/…"
-msgstr "Διαδρομή συσκευής, π.χ. /dev/input/by-id/…"
-
 msgid "Intercept all keyboards"
 msgstr "Αναχαίτιση όλων των πληκτρολογίων"
 
@@ -3724,12 +3721,6 @@ msgstr "Στις επιλεγμένες συσκευές"
 msgid "Touchpad"
 msgstr "Επιφάνεια αφής"
 
-msgid "Selected devices"
-msgstr "Επιλεγμένες συσκευές"
-
-msgid "Other devices"
-msgstr "Άλλες συσκευές"
-
 msgid "System devices"
 msgstr "Συσκευές συστήματος"
 
@@ -3738,9 +3729,6 @@ msgstr "Διεπαφές: {}"
 
 msgid "Show paths"
 msgstr "Εμφάνιση διαδρομών"
-
-msgid "Add by path…"
-msgstr "Προσθήκη μέσω διαδρομής…"
 
 msgid "Connected"
 msgstr "Συνδεδεμένη"

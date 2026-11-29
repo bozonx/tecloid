@@ -3293,9 +3293,6 @@ msgstr "Inserisci percorso"
 msgid "Refresh"
 msgstr "Aggiorna"
 
-msgid "Device path, e.g. /dev/input/by-id/…"
-msgstr "Percorso del dispositivo, ad es. /dev/input/by-id/…"
-
 msgid "Intercept all keyboards"
 msgstr "Intercetta tutte le tastiere"
 
@@ -3738,12 +3735,6 @@ msgstr "Sui dispositivi selezionati"
 msgid "Touchpad"
 msgstr "Touchpad"
 
-msgid "Selected devices"
-msgstr "Dispositivi selezionati"
-
-msgid "Other devices"
-msgstr "Altri dispositivi"
-
 msgid "System devices"
 msgstr "Dispositivi di sistema"
 
@@ -3752,9 +3743,6 @@ msgstr "Interfacce: {}"
 
 msgid "Show paths"
 msgstr "Mostra percorsi"
-
-msgid "Add by path…"
-msgstr "Aggiungi tramite percorso…"
 
 msgid "Connected"
 msgstr "Connesso"

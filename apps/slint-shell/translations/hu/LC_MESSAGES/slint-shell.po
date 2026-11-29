@@ -3257,9 +3257,6 @@ msgstr "Elérési út megadása"
 msgid "Refresh"
 msgstr "Frissítés"
 
-msgid "Device path, e.g. /dev/input/by-id/…"
-msgstr "Eszköz elérési útja, pl. /dev/input/by-id/…"
-
 msgid "Intercept all keyboards"
 msgstr "Minden billentyűzet elfogása"
 
@@ -3702,12 +3699,6 @@ msgstr "A kiválasztott eszközökön"
 msgid "Touchpad"
 msgstr "Érintőpad"
 
-msgid "Selected devices"
-msgstr "Kiválasztott eszközök"
-
-msgid "Other devices"
-msgstr "Egyéb eszközök"
-
 msgid "System devices"
 msgstr "Rendszereszközök"
 
@@ -3716,9 +3707,6 @@ msgstr "Interfészek: {}"
 
 msgid "Show paths"
 msgstr "Útvonalak megjelenítése"
-
-msgid "Add by path…"
-msgstr "Hozzáadás útvonal alapján…"
 
 msgid "Connected"
 msgstr "Csatlakoztatva"

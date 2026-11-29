@@ -2978,9 +2978,6 @@ msgstr "Указать путь"
 msgid "Refresh"
 msgstr "Обновить"
 
-msgid "Device path, e.g. /dev/input/by-id/…"
-msgstr "Путь к устройству, например /dev/input/by-id/…"
-
 msgid "Intercept all keyboards"
 msgstr "Перехватывать все клавиатуры"
 
@@ -3423,12 +3420,6 @@ msgstr "На выбранных устройствах"
 msgid "Touchpad"
 msgstr "Тачпад"
 
-msgid "Selected devices"
-msgstr "Выбранные устройства"
-
-msgid "Other devices"
-msgstr "Другие устройства"
-
 msgid "System devices"
 msgstr "Системные устройства"
 
@@ -3437,9 +3428,6 @@ msgstr "Интерфейсов: {}"
 
 msgid "Show paths"
 msgstr "Показать пути"
-
-msgid "Add by path…"
-msgstr "Добавить по пути…"
 
 msgid "Connected"
 msgstr "Подключено"

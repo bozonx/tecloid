@@ -18,9 +18,6 @@ type Selection = Vec<(String, DeviceRole)>;
 struct Draft {
     selection: Selection,
     expanded: HashSet<String>,
-    /// Devices listed under "Selected devices": the selection when the dialog
-    /// opened plus paths added by hand, so rows do not jump while toggling.
-    pinned: Selection,
 }
 
 fn saved(document: &Document) -> Selection {
@@ -150,8 +147,34 @@ fn rebuild(dialog: &DeviceDialog, draft: &Draft) {
                     .into_iter()
                     .any(|text| text.to_lowercase().contains(&query)))
     });
-    // One entry per single device or physical group, sorted into sections.
-    let mut items: Vec<(Vec<InputNodeRow>, bool, bool)> = Vec::new();
+    // "All devices" is a tree of physical devices; the Keyboards and Mice
+    // tabs list interfaces flat, the physical device named as a hint.
+    let flat = dialog.get_tab() != 0;
+    let kind = |node: &InputNode| {
+        if flat || node.keyboard {
+            0
+        } else if node.mouse {
+            1
+        } else {
+            2
+        }
+    };
+    let name = |node: &InputNode| {
+        if node.group_label.is_empty() {
+            node.label.to_lowercase()
+        } else {
+            node.group_label.to_lowercase()
+        }
+    };
+    nodes.sort_by_cached_key(|node| {
+        (
+            name(node),
+            node.group_id.to_string(),
+            node.label.to_lowercase(),
+        )
+    });
+    // (rows, sort key, system)
+    let mut items: Vec<(Vec<InputNodeRow>, (i32, String), bool)> = Vec::new();
     let mut shown = HashSet::new();
     for node in &nodes {
         if !shown.insert(node.path.clone()) {
@@ -161,7 +184,7 @@ fn rebuild(dialog: &DeviceDialog, draft: &Draft) {
             .iter()
             .filter(|child| !node.group_id.is_empty() && child.group_id == node.group_id)
             .collect();
-        if children.len() > 1 {
+        if !flat && children.len() > 1 {
             let expanded = !query.is_empty() || draft.expanded.contains(node.group_id.as_str());
             let eligible = all_nodes.iter().filter(|child| {
                 child.group_id == node.group_id && child.supported && !child.denied
@@ -170,10 +193,8 @@ fn rebuild(dialog: &DeviceDialog, draft: &Draft) {
             let selected_count = eligible
                 .filter(|child| selected(&draft.selection, &child.path))
                 .count();
-            let pinned = children
-                .iter()
-                .any(|child| selected(&draft.pinned, &child.path));
             let system = children.iter().all(|child| child.system);
+            let rank = children.iter().map(|child| kind(child)).min().unwrap_or(2);
             let mut rows = vec![InputNodeRow {
                 node: InputNode {
                     group_id: node.group_id.clone(),
@@ -200,41 +221,38 @@ fn rebuild(dialog: &DeviceDialog, draft: &Draft) {
                     });
                 }
             }
-            items.push((rows, pinned, system));
+            items.push((rows, (rank, name(node)), system));
         } else {
-            let pinned = selected(&draft.pinned, &node.path);
+            let hint = if flat && !node.group_label.is_empty() && node.group_label != node.label {
+                node.group_label.clone()
+            } else {
+                Default::default()
+            };
             items.push((
                 vec![InputNodeRow {
                     node: node.clone(),
+                    hint,
                     selected: selected(&draft.selection, &node.path),
                     ..Default::default()
                 }],
-                pinned,
+                (kind(node), name(node)),
                 node.system,
             ));
         }
     }
-    let heading = |heading, count: usize| InputNodeRow {
-        heading,
-        count: count as i32,
-        expanded: heading == 3 && (dialog.get_show_system() || !query.is_empty()),
-        ..Default::default()
-    };
-    let (pinned, rest): (Vec<_>, Vec<_>) = items.into_iter().partition(|item| item.1);
-    let (system, other): (Vec<_>, Vec<_>) = rest.into_iter().partition(|item| item.2);
-    let mut rows = Vec::new();
-    if !pinned.is_empty() {
-        rows.push(heading(1, pinned.len()));
-        rows.extend(pinned.into_iter().flat_map(|item| item.0));
-        if !other.is_empty() {
-            rows.push(heading(2, other.len()));
-        }
-    }
-    rows.extend(other.into_iter().flat_map(|item| item.0));
+    // Stable order: by kind, then name; members of a physical device stay
+    // together. Selection never moves rows.
+    items.sort_by(|a, b| a.1.cmp(&b.1));
+    let (system, other): (Vec<_>, Vec<_>) = items.into_iter().partition(|item| item.2);
+    let mut rows: Vec<_> = other.into_iter().flat_map(|item| item.0).collect();
     if !system.is_empty() {
-        let section = heading(3, system.len());
-        let expanded = section.expanded;
-        rows.push(section);
+        let expanded = dialog.get_show_system() || !query.is_empty();
+        rows.push(InputNodeRow {
+            heading: 1,
+            count: system.len() as i32,
+            expanded,
+            ..Default::default()
+        });
         if expanded {
             rows.extend(system.into_iter().flat_map(|item| item.0));
         }
@@ -282,13 +300,11 @@ pub(super) fn bind(ui: &SettingsWindow, document: &Rc<Document>) {
         let dialog = ui.global::<DeviceDialog>();
         let selection = saved(&doc);
         *shared.borrow_mut() = Draft {
-            pinned: selection.clone(),
             selection,
             ..Draft::default()
         };
         dialog.set_query("".into());
         dialog.set_show_system(false);
-        dialog.set_adding(false);
         dialog.set_tab(0);
         rebuild(&dialog, &shared.borrow());
         dialog.set_open(true);
@@ -346,45 +362,6 @@ pub(super) fn bind(ui: &SettingsWindow, document: &Rc<Document>) {
         }
         rebuild(&dialog, &draft);
     });
-
-    #[cfg(target_os = "linux")]
-    {
-        let weak = ui.as_weak();
-        let shared = draft.clone();
-        dialog.on_add_path(move |path| {
-            let Some(ui) = weak.upgrade() else {
-                return false;
-            };
-            let path = std::path::Path::new(path.trim());
-            let Some(device) = tecloid_core::mapper::linux::input_node_at(path) else {
-                return false;
-            };
-            let node = node(&device);
-            if !node.supported || node.denied {
-                return false;
-            }
-            let mut draft = shared.borrow_mut();
-            select(&mut draft, &node);
-            if !selected(&draft.pinned, &node.path) {
-                draft
-                    .pinned
-                    .push((node.path.to_string(), DeviceRole::Keyboard));
-            }
-            let dialog = ui.global::<DeviceDialog>();
-            if !dialog
-                .get_nodes()
-                .iter()
-                .any(|known| devices::same_device(&known.path, &node.path))
-            {
-                let mut available: Vec<_> = dialog.get_nodes().iter().collect();
-                available.push(node);
-                dialog.set_nodes(model(available));
-            }
-            dialog.set_tab(0);
-            rebuild(&dialog, &draft);
-            true
-        });
-    }
 
     let weak = ui.as_weak();
     let doc = document.clone();

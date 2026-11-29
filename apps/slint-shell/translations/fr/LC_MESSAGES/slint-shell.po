@@ -3310,9 +3310,6 @@ msgstr "Saisir le chemin"
 msgid "Refresh"
 msgstr "Actualiser"
 
-msgid "Device path, e.g. /dev/input/by-id/…"
-msgstr "Chemin du périphérique, par ex. /dev/input/by-id/…"
-
 msgid "Intercept all keyboards"
 msgstr "Intercepter tous les claviers"
 
@@ -3754,12 +3751,6 @@ msgstr "Sur les périphériques sélectionnés"
 msgid "Touchpad"
 msgstr "Pavé tactile"
 
-msgid "Selected devices"
-msgstr "Périphériques sélectionnés"
-
-msgid "Other devices"
-msgstr "Autres périphériques"
-
 msgid "System devices"
 msgstr "Périphériques système"
 
@@ -3768,9 +3759,6 @@ msgstr "Interfaces : {}"
 
 msgid "Show paths"
 msgstr "Afficher les chemins"
-
-msgid "Add by path…"
-msgstr "Ajouter par chemin…"
 
 msgid "Connected"
 msgstr "Connecté"
