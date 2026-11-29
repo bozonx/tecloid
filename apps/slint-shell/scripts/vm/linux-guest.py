@@ -931,17 +931,34 @@ def test_mouse():
     return str(paths[0])
 
 
-def cmd_mouse_grabbed(args):
-    with open(test_mouse(), "rb") as device:
+def device_grabbed(path):
+    with open(path, "rb") as device:
         try:
             fcntl.ioctl(device, 0x40044590, 1)  # EVIOCGRAB
         except OSError as error:
             if error.errno == errno.EBUSY:
-                print("yes")
-                return
+                return True
             raise
         fcntl.ioctl(device, 0x40044590, 0)
-        print("no")
+        return False
+
+
+def cmd_mouse_grabbed(args):
+    print("yes" if device_grabbed(test_mouse()) else "no")
+
+
+def cmd_wait_input_grab(args):
+    def grabbed():
+        try:
+            return device_grabbed(args.device)
+        except OSError as error:
+            # The device node and its uaccess ACL are restored asynchronously.
+            if error.errno in (errno.ENOENT, errno.ENODEV, errno.EACCES):
+                return False
+            raise
+
+    wait(f"the mapper to grab {args.device}", args.timeout, grabbed)
+    print(f"grabbed {args.device}")
 
 
 def cmd_screen_locked(args):
@@ -1124,6 +1141,9 @@ def main():
     p = sub.add_parser("probe-keyboard")
     p.add_argument("--timeout", type=float, default=20)
     sub.add_parser("mouse-grabbed")
+    p = sub.add_parser("wait-input-grab")
+    p.add_argument("--device", required=True)
+    p.add_argument("--timeout", type=float, default=20)
     p = sub.add_parser("write-config")
     p.add_argument("--capture-mouse", action="store_true")
     p.add_argument("--device", required=True)

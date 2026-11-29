@@ -333,7 +333,7 @@ def main():
                 step("lock-unlock", verify_session_lock, vm, guest)
                 step("remap-after-unlock", expect, "after-unlock", "b", ("a",))
                 step("keyboard-replug", vm.qmp.replug_keyboard)
-                step("mapper-after-replug", guest, "mapper --timeout 20")
+                step("mapper-after-replug", guest, f"wait-input-grab --device {shlex.quote(state['device'])}")
                 step("remap-after-replug", expect, "after-replug", "b", ("a",))
             step("autostart-after-reinstall", upgraded_cycle, vm, guest, lambda: install("reinstall"))
             step("quit", guest, "quit-app")

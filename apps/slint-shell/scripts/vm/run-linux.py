@@ -554,9 +554,8 @@ def main():
 
     def keyboard_replug():
         vm.qmp.replug_keyboard()
-        time.sleep(2)
         try:
-            guest("mapper --timeout 20")
+            guest(f"wait-input-grab --device {shlex.quote(state['device'])}")
             return expect("after-replug", "bXc" + TEXT_UNICODE, ["a", "d", "c", "y"], settle=5)
         except StepFailed as error:
             failure = str(error)

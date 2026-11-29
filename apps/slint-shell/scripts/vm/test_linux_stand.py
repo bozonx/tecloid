@@ -1,6 +1,7 @@
 """Receiver transport failures and incomplete desktop coverage must never pass."""
 
 import contextlib
+import errno
 import importlib.util
 import io
 import json
@@ -10,9 +11,9 @@ import subprocess
 import sys
 import tempfile
 import unittest
-from unittest.mock import Mock, patch
+from unittest.mock import Mock, call, patch
 
-from vmlib import Qmp, Report, StepFailed, receiver_text
+from vmlib import Qmp, Report, StepFailed, receiver_text, verify_session_lock
 
 
 def module(name, filename):
@@ -56,6 +57,36 @@ def guest_shared_checks():
 
 
 class LinuxStandTests(unittest.TestCase):
+    def test_input_grab_waits_for_the_restored_node_and_its_access(self):
+        args = SimpleNamespace(device="/dev/input/by-id/test-keyboard", timeout=2)
+        observations = [FileNotFoundError(errno.ENOENT, "missing"),
+                        PermissionError(errno.EACCES, "not ready"), False, True]
+        with patch.object(guest, "device_grabbed", side_effect=observations) as grabbed:
+            with patch.object(guest.time, "sleep"), contextlib.redirect_stdout(io.StringIO()) as output:
+                guest.cmd_wait_input_grab(args)
+        self.assertEqual(grabbed.call_args_list, [call(args.device)] * 4)
+        self.assertIn(f"grabbed {args.device}", output.getvalue())
+
+    def test_screen_lock_activates_the_screensaver_and_retries_a_missed_signal(self):
+        vm = Mock()
+        service = vm.guest
+        service.side_effect = ["no", "no", "yes", "no"]
+
+        with patch("vmlib.time.sleep"):
+            verify_session_lock(vm, service)
+
+        self.assertEqual(vm.mock_calls, [
+            call.guest("screen-locked"),
+            call.qmp.press("shift"),
+            call.ssh("sudo loginctl lock-sessions"),
+            call.guest("screen-locked"),
+            call.ssh("sudo loginctl lock-sessions"),
+            call.guest("screen-locked"),
+            call.qmp.release("shift"),
+            call.ssh("sudo loginctl unlock-sessions"),
+            call.guest("screen-locked"),
+        ])
+
     def test_selecting_backend_preserves_other_fixture_settings(self):
         with tempfile.TemporaryDirectory() as directory:
             config = Path(directory) / "config.json"

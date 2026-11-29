@@ -428,10 +428,17 @@ def verify_popup_destination(vm, guest, open_popup):
 
 
 def verify_session_lock(vm, guest):
+    # Query first so D-Bus can activate a stopped screensaver before logind
+    # broadcasts the lock signal. It can still be subscribing to logind.
+    wait_for("initially unlocked screen", 15, lambda: guest("screen-locked") == "no")
+
+    def lock():
+        vm.ssh("sudo loginctl lock-sessions")
+        return guest("screen-locked") == "yes"
+
     vm.qmp.press("shift")
     try:
-        vm.ssh("sudo loginctl lock-sessions")
-        wait_for("screen lock", 15, lambda: guest("screen-locked") == "yes")
+        wait_for("screen lock", 15, lock)
     finally:
         vm.qmp.release("shift")
         vm.ssh("sudo loginctl unlock-sessions")
