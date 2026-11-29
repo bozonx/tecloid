@@ -144,8 +144,8 @@
         "KeyU": "F7",
         "KeyI": "F8",
         "KeyO": "F9",
-        "KeyP": "text:👍",
-        "BracketLeft": "text:👎",
+        "KeyP": "text:⬆️",
+        "BracketLeft": "text:⬇️",
         "KeyA": "text:№",
         "KeyS": "text:;",
         "KeyD": "text:‼️",
@@ -166,7 +166,8 @@
         "KeyM": "F1",
         "Comma": "F2",
         "Period": "F3",
-        "Slash": "text:\\"
+        "Slash": "text:\\",
+        "ShiftRight": "👀"
       }
     },
     {
