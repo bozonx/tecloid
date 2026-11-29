@@ -6,6 +6,7 @@ New entries go under `[Unreleased]`; `cargo release` turns it into a dated versi
 
 ## [Unreleased]
 
+- Fixed the bundled LHC1 keymap so Right Shift on the function-key layer inserts 👀.
 - On Linux, the multi-device mapper forwards extended keyboard keys and stamps replayed pointer frames at delivery so they follow their modifiers. It rejects remote actions while waiting for every selected input and releases both virtual outputs when a physical click overlaps a mapped press of the same button.
 
 - Updated Slint to 1.19.1. Building from source now requires Rust 1.95 or later.

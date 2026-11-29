@@ -1677,6 +1677,16 @@ mod tests {
             node(&alias, DeviceRole::Mouse).open(&HashSet::new()),
             Err(MouseStatus::Unavailable)
         ));
+        physical
+            .emit(&[*KeyEvent::new(KeyCode::BTN_LEFT, 1)])
+            .unwrap();
+        assert!(matches!(
+            node(&alias, DeviceRole::Mouse).open(&HashSet::new()),
+            Err(MouseStatus::Ready)
+        ));
+        physical
+            .emit(&[*KeyEvent::new(KeyCode::BTN_LEFT, 0)])
+            .unwrap();
         drop(device);
 
         assert!(
