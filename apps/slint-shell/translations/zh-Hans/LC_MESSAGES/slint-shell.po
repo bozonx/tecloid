@@ -3674,8 +3674,5 @@ msgstr "按路径添加…"
 msgid "Connected"
 msgstr "已连接"
 
-msgid "Remove device"
-msgstr "移除设备"
-
 msgid "Select devices"
 msgstr "选择设备"

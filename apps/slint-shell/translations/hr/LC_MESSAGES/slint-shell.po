@@ -3746,8 +3746,5 @@ msgstr "Dodaj putanjom…"
 msgid "Connected"
 msgstr "Povezano"
 
-msgid "Remove device"
-msgstr "Ukloni uređaj"
-
 msgid "Select devices"
 msgstr "Odaberi uređaje"

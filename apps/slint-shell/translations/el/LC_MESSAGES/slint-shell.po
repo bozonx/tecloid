@@ -3745,8 +3745,5 @@ msgstr "Προσθήκη μέσω διαδρομής…"
 msgid "Connected"
 msgstr "Συνδεδεμένη"
 
-msgid "Remove device"
-msgstr "Αφαίρεση συσκευής"
-
 msgid "Select devices"
 msgstr "Επιλογή συσκευών"

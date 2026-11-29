@@ -3775,8 +3775,5 @@ msgstr "Ajouter par chemin…"
 msgid "Connected"
 msgstr "Connecté"
 
-msgid "Remove device"
-msgstr "Retirer le périphérique"
-
 msgid "Select devices"
 msgstr "Choisir des périphériques"

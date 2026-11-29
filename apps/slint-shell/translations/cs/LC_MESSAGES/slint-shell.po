@@ -3740,8 +3740,5 @@ msgstr "Přidat podle cesty…"
 msgid "Connected"
 msgstr "Připojeno"
 
-msgid "Remove device"
-msgstr "Odebrat zařízení"
-
 msgid "Select devices"
 msgstr "Vybrat zařízení"

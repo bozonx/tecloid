@@ -3759,8 +3759,5 @@ msgstr "Aggiungi tramite percorso…"
 msgid "Connected"
 msgstr "Connesso"
 
-msgid "Remove device"
-msgstr "Rimuovi dispositivo"
-
 msgid "Select devices"
 msgstr "Scegli dispositivi"

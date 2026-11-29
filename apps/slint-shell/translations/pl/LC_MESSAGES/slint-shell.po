@@ -3749,8 +3749,5 @@ msgstr "Dodaj według ścieżki…"
 msgid "Connected"
 msgstr "Podłączone"
 
-msgid "Remove device"
-msgstr "Usuń urządzenie"
-
 msgid "Select devices"
 msgstr "Wybierz urządzenia"

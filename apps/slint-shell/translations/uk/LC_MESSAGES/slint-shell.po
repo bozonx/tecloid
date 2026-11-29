@@ -3756,8 +3756,5 @@ msgstr "Додати за шляхом…"
 msgid "Connected"
 msgstr "Підключено"
 
-msgid "Remove device"
-msgstr "Прибрати пристрій"
-
 msgid "Select devices"
 msgstr "Вибрати пристрої"

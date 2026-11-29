@@ -3763,8 +3763,5 @@ msgstr "Adaugă după cale…"
 msgid "Connected"
 msgstr "Conectat"
 
-msgid "Remove device"
-msgstr "Elimină dispozitivul"
-
 msgid "Select devices"
 msgstr "Alege dispozitive"

@@ -388,28 +388,6 @@ pub(super) fn bind(ui: &SettingsWindow, document: &Rc<Document>) {
 
     let weak = ui.as_weak();
     let doc = document.clone();
-    dialog.on_remove(move |path| {
-        let Some(ui) = weak.upgrade() else { return };
-        let result = doc.edit(View::Settings, |config| {
-            config.update_settings(|settings| {
-                for paths in [
-                    &mut settings.input_device_paths,
-                    &mut settings.input_mouse_device_paths,
-                ] {
-                    paths.retain(|saved| !devices::same_device(saved, &path));
-                }
-            })
-        });
-        let message = crate::pages::outcome(&result, Msg::None);
-        ui.global::<SettingsEditor>().set_message(message.to_ui());
-        if result.is_ok() {
-            super::refresh_devices(&ui);
-            ui.global::<AppState>().invoke_devices_changed();
-        }
-    });
-
-    let weak = ui.as_weak();
-    let doc = document.clone();
     dialog.on_apply(move || {
         let Some(ui) = weak.upgrade() else {
             return false;

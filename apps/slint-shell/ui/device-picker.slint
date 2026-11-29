@@ -86,8 +86,6 @@ export global DeviceDialog {
     callback toggle(InputNodeRow);
     callback add-path(string) -> bool;
     callback apply() -> bool;
-    /// Removes a saved device right away (the settings card's ✕).
-    callback remove(string);
 }
 
 export component InputNodeLabels inherits Text {
@@ -187,7 +185,8 @@ component DeviceToggle inherits Rectangle {
         }
         @children
     }
-    keys := ActionFocus { enabled: root.enabled; activated => { root.toggled(); } }
+    // The TouchArea focuses it; taking the press itself would swallow the click.
+    keys := ActionFocus { enabled: root.enabled; focus-on-click: false; activated => { root.toggled(); } }
     FocusRing { focused: keys.has-focus; border-radius: Theme.radius-small; }
 }
 

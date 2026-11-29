@@ -3737,8 +3737,5 @@ msgstr "Añadir por ruta…"
 msgid "Connected"
 msgstr "Conectado"
 
-msgid "Remove device"
-msgstr "Quitar dispositivo"
-
 msgid "Select devices"
 msgstr "Elegir dispositivos"

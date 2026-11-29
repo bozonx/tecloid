@@ -3721,8 +3721,5 @@ msgstr "Yol ile ekle…"
 msgid "Connected"
 msgstr "Bağlı"
 
-msgid "Remove device"
-msgstr "Aygıtı kaldır"
-
 msgid "Select devices"
 msgstr "Aygıt seç"

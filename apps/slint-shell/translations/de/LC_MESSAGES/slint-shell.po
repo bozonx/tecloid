@@ -3791,8 +3791,5 @@ msgstr "Über Pfad hinzufügen…"
 msgid "Connected"
 msgstr "Verbunden"
 
-msgid "Remove device"
-msgstr "Gerät entfernen"
-
 msgid "Select devices"
 msgstr "Geräte auswählen"

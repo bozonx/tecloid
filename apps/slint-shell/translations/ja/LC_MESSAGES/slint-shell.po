@@ -3685,8 +3685,5 @@ msgstr "パスで追加…"
 msgid "Connected"
 msgstr "接続済み"
 
-msgid "Remove device"
-msgstr "デバイスを外す"
-
 msgid "Select devices"
 msgstr "デバイスを選択"

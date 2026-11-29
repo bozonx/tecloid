@@ -3718,8 +3718,5 @@ msgstr "Жол бойынша қосу…"
 msgid "Connected"
 msgstr "Қосылған"
 
-msgid "Remove device"
-msgstr "Құрылғыны алып тастау"
-
 msgid "Select devices"
 msgstr "Құрылғыларды таңдау"

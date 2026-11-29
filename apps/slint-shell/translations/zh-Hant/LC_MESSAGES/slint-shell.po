@@ -3673,8 +3673,5 @@ msgstr "依路徑新增…"
 msgid "Connected"
 msgstr "已連線"
 
-msgid "Remove device"
-msgstr "移除裝置"
-
 msgid "Select devices"
 msgstr "選擇裝置"

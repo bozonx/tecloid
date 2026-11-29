@@ -3718,8 +3718,5 @@ msgstr "ბილიკით დამატება…"
 msgid "Connected"
 msgstr "დაკავშირებულია"
 
-msgid "Remove device"
-msgstr "მოწყობილობის მოშორება"
-
 msgid "Select devices"
 msgstr "მოწყობილობების არჩევა"

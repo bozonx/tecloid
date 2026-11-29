@@ -3754,8 +3754,5 @@ msgstr "Adicionar por caminho…"
 msgid "Connected"
 msgstr "Conectado"
 
-msgid "Remove device"
-msgstr "Remover dispositivo"
-
 msgid "Select devices"
 msgstr "Escolher dispositivos"

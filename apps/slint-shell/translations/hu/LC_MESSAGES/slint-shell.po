@@ -3723,8 +3723,5 @@ msgstr "Hozzáadás útvonal alapján…"
 msgid "Connected"
 msgstr "Csatlakoztatva"
 
-msgid "Remove device"
-msgstr "Eszköz eltávolítása"
-
 msgid "Select devices"
 msgstr "Eszközök kiválasztása"

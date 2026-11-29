@@ -3674,8 +3674,5 @@ msgstr "경로로 추가…"
 msgid "Connected"
 msgstr "연결됨"
 
-msgid "Remove device"
-msgstr "장치 제거"
-
 msgid "Select devices"
 msgstr "장치 선택"
