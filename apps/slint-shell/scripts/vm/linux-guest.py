@@ -428,7 +428,6 @@ def cmd_write_config(args):
     parsed["rules"].append({"key": "F9", "tap": "sys:closeWindow"})
     parsed["rules"].append({"key": "KeyI", "tap": "text:Привет 👩🏽‍💻"})
     parsed["rules"].append({"key": "KeyU", "tap": "text:" + TEXT_CORPUS})
-    (DATA_DIR / "keymaps/E2E.json").write_text(json.dumps(parsed, ensure_ascii=False), encoding="utf-8")
     CONFIG_DIR.mkdir(parents=True, exist_ok=True)
     environment = HOME / '.config/environment.d'
     environment.mkdir(parents=True, exist_ok=True)
@@ -445,8 +444,11 @@ def cmd_write_config(args):
             "processes": [{"name": FAKE_GAME, "foregroundOnly": False}],
         },
     }
-    if args.capture_tablet:
-        settings["devices"]["mice"] = [test_tablet()]
+    if args.capture_mouse:
+        settings["devices"]["mice"] = [test_mouse()]
+        # A modified click becomes a letter in the desktop receiver.
+        parsed["layers"][0]["keys"]["MouseLeft"] = "KeyV"
+    (DATA_DIR / "keymaps/E2E.json").write_text(json.dumps(parsed, ensure_ascii=False), encoding="utf-8")
     (CONFIG_DIR / "config.json").write_text(
         json.dumps({"version": 1, "settings": settings}, indent=2),
         encoding="utf-8")
@@ -922,15 +924,15 @@ def cmd_x11_layouts(args):
         print(x11_layouts())
 
 
-def test_tablet():
-    paths = sorted(Path("/dev/input/by-id").glob("*QEMU*Tablet*-event-*"))
+def test_mouse():
+    paths = sorted(Path("/dev/input/by-id").glob("*QEMU*Mouse*-event-mouse"))
     if len(paths) != 1:
-        fail(f"expected one QEMU tablet event device, found {paths}")
+        fail(f"expected one QEMU mouse event device, found {paths}")
     return str(paths[0])
 
 
-def cmd_tablet_grabbed(args):
-    with open(test_tablet(), "rb") as device:
+def cmd_mouse_grabbed(args):
+    with open(test_mouse(), "rb") as device:
         try:
             fcntl.ioctl(device, 0x40044590, 1)  # EVIOCGRAB
         except OSError as error:
@@ -1121,9 +1123,9 @@ def main():
     p.add_argument("--packaged", action="store_true")
     p = sub.add_parser("probe-keyboard")
     p.add_argument("--timeout", type=float, default=20)
-    sub.add_parser("tablet-grabbed")
+    sub.add_parser("mouse-grabbed")
     p = sub.add_parser("write-config")
-    p.add_argument("--capture-tablet", action="store_true")
+    p.add_argument("--capture-mouse", action="store_true")
     p.add_argument("--device", required=True)
     p.add_argument("--text-backend", choices=("libei", "clipboard", "xdotool", "gnomeCommitText"), default="libei")
     p.add_argument("--popup-mode", choices=("winit", "auto", "spell"), default="winit")

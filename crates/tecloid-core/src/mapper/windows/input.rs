@@ -225,3 +225,30 @@ pub fn type_unicode_with_progress(
     }
     Ok(())
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn keyboard_injection_keeps_keypad_and_extended_flags_distinct() {
+        for (code, scan, extended) in [
+            (KeyCode::KEY_KP7, 0x47, false),
+            (KeyCode::KEY_HOME, 0x47, true),
+            (KeyCode::KEY_RIGHTCTRL, 0x1d, true),
+        ] {
+            for down in [true, false] {
+                let event = key(code, down).unwrap();
+                assert!(event.r#type == INPUT_KEYBOARD);
+                // The type tag establishes which union field is present.
+                let keyboard = unsafe { event.Anonymous.ki };
+                assert_eq!(keyboard.wVk.0, 0);
+                assert_eq!(keyboard.wScan, scan);
+                assert_eq!(keyboard.dwExtraInfo, INJECTED_MARK);
+                assert!(keyboard.dwFlags.contains(KEYEVENTF_SCANCODE));
+                assert_eq!(keyboard.dwFlags.contains(KEYEVENTF_EXTENDEDKEY), extended);
+                assert_eq!(keyboard.dwFlags.contains(KEYEVENTF_KEYUP), !down);
+            }
+        }
+    }
+}

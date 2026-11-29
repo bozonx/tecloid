@@ -1299,29 +1299,31 @@ mod tests {
 
     #[test]
     fn devices_of_another_system_name_no_device() {
+        let keyboards = [
+            "future:keyboard",
+            "/dev/input/by-id/kbd",
+            "windows:mouse",
+            "windows:keyboard",
+        ];
+        let mice = [
+            "windows:keyboard",
+            "future:pointer",
+            "windows:mouse",
+            "/dev/input/by-id/mouse",
+        ];
         let (_dir, document) = document(
-            json!({"settings": {"devices": {
-                "keyboards": ["windows:keyboard"],
-                "mice": ["/dev/input/by-id/mouse"]
-            }}}),
+            json!({"settings": {"devices": {"keyboards": keyboards, "mice": mice}}}),
             KEYMAP,
         );
-        // The ids load and are kept; only the system they belong to uses them.
-        assert_eq!(
-            document
-                .settings()
-                .input_device_paths
-                .first()
-                .map(String::as_str),
-            Some("windows:keyboard")
-        );
-        if cfg!(target_os = "windows") {
-            assert_eq!(document.input_device(), Some("windows:keyboard"));
-            assert_eq!(document.mouse_device(), None);
+        assert_eq!(document.settings().input_device_paths, keyboards);
+        assert_eq!(document.settings().input_mouse_device_paths, mice);
+        let (keyboard, mouse) = if cfg!(target_os = "windows") {
+            ("windows:keyboard", "windows:mouse")
         } else {
-            assert_eq!(document.input_device(), None);
-            assert_eq!(document.mouse_device(), Some("/dev/input/by-id/mouse"));
-        }
+            ("/dev/input/by-id/kbd", "/dev/input/by-id/mouse")
+        };
+        assert_eq!(document.input_devices().collect::<Vec<_>>(), [keyboard]);
+        assert_eq!(document.mouse_devices().collect::<Vec<_>>(), [mouse]);
     }
 
     #[cfg(target_os = "linux")]

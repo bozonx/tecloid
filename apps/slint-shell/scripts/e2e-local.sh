@@ -78,6 +78,7 @@ run check-preferences env TECLOID_BIN="$binary" python3 apps/slint-shell/scripts
 run check-worker-crash python3 apps/slint-shell/scripts/check/check-worker-crash.py "$binary"
 run check-linux-install python3 apps/slint-shell/scripts/release/check-linux-install.py
 if $run_mapper; then
+    run mapper-driver cargo test --locked -q -p tecloid-core --lib uinput_adapter_ -- --ignored
     run mapper-e2e cargo test --locked -q -p tecloid-core --test mapper_e2e -- --ignored
 fi
 

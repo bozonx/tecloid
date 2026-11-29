@@ -75,15 +75,18 @@ impl EventSink for VirtualEventSink<'_> {
             if super::NON_KEYBOARD_BUTTON_CODES.contains(&group[0].0.code()) {
                 let mut mouse = self.virt.mouse.lock().unwrap_or_else(|e| e.into_inner());
                 for (key, down) in group {
-                    let action = if *down {
-                        self.virt.action_buttons_down.contains(key)
-                    } else {
-                        self.virt.action_buttons_down.remove(key)
-                    };
                     let event = *KeyEvent::new(*key, i32::from(*down));
-                    let source = if action {
-                        None
-                    } else if *down {
+                    if !down && self.virt.action_buttons_down.remove(key) {
+                        // A single engine release can end a button held on both outputs.
+                        self.virt
+                            .action_pointer
+                            .emit(&[event])
+                            .map_err(|e| format!("action button emit: {e}"))?;
+                        if !self.virt.native_button_sources.contains_key(key) {
+                            continue;
+                        }
+                    }
+                    let source = if *down {
                         if let Some((_, source)) = self.input.filter(|(input, _)| input == key) {
                             self.virt.native_button_sources.insert(*key, source);
                         }
@@ -106,8 +109,8 @@ impl EventSink for VirtualEventSink<'_> {
                         // releases its buttons in the compositor.
                         continue;
                     }
-                    let outlet = if action { None } else { mouse.as_mut() };
-                    outlet
+                    mouse
+                        .as_mut()
                         .unwrap_or(&mut self.virt.action_pointer)
                         .emit(&[event])
                         .map_err(|e| format!("mouse emit: {e}"))?;
@@ -132,8 +135,13 @@ impl EventSink for VirtualEventSink<'_> {
         }
         if down {
             self.virt.action_buttons_down.insert(key);
+        } else {
+            self.virt.action_buttons_down.remove(&key);
         }
-        self.emit(&[(key, down)])
+        self.virt
+            .action_pointer
+            .emit(&[*KeyEvent::new(key, i32::from(down))])
+            .map_err(|e| format!("action button emit: {e}"))
     }
 
     fn physical_input(&mut self, key: KeyCode, source: Option<usize>) {
@@ -141,6 +149,12 @@ impl EventSink for VirtualEventSink<'_> {
     }
 
     fn pointer(&mut self, source: usize, event: &[InputEvent]) -> Result<(), String> {
+        // The input timestamp ordered this frame against physical keys.
+        // uinput must timestamp its delivery after the modifiers just emitted.
+        let frame: Vec<_> = event
+            .iter()
+            .map(|event| InputEvent::new(event.event_type().0, event.code(), event.value()))
+            .collect();
         if source >= 2 {
             let mut outputs = self
                 .virt
@@ -149,13 +163,13 @@ impl EventSink for VirtualEventSink<'_> {
                 .unwrap_or_else(|e| e.into_inner());
             return outputs.get_mut(&source).map_or(Ok(()), |outlet| {
                 outlet
-                    .emit(event)
+                    .emit(&frame)
                     .map_err(|e| format!("device frame emit: {e}"))
             });
         }
         if source == 0 {
             return self.virt.keyboard_axes.as_mut().map_or(Ok(()), |axes| {
-                axes.emit(event)
+                axes.emit(&frame)
                     .map_err(|e| format!("keyboard axes emit: {e}"))
             });
         }
@@ -167,7 +181,7 @@ impl EventSink for VirtualEventSink<'_> {
             .as_mut()
         {
             mouse
-                .emit(event)
+                .emit(&frame)
                 .map_err(|e| format!("pointer emit: {e}"))?;
         }
         Ok(())
@@ -1588,50 +1602,95 @@ mod tests {
         assert!(keys.transition(0, KeyCode::KEY_A, false));
     }
 
+    /// A synthetic keyboard, or a mouse with a key, and its event node.
+    fn synthetic_input(pointer: bool) -> (VirtualDevice, std::path::PathBuf) {
+        let mut keys = evdev::AttributeSet::new();
+        keys.insert(KeyCode::KEY_A);
+        keys.insert(KeyCode::KEY_B);
+        if pointer {
+            keys.insert(KeyCode::BTN_LEFT);
+            keys.insert(KeyCode::BTN_RIGHT);
+        }
+        let mut builder = VirtualDevice::builder()
+            .unwrap()
+            .name("Tecloid isolated mapper test")
+            .with_keys(&keys)
+            .unwrap();
+        if pointer {
+            let mut axes = AttributeSet::new();
+            axes.insert(RelativeAxisCode::REL_X);
+            axes.insert(RelativeAxisCode::REL_Y);
+            builder = builder.with_relative_axes(&axes).unwrap();
+        }
+        let mut virt = builder.build().unwrap();
+        let deadline = Instant::now() + Duration::from_secs(2);
+        let path = loop {
+            let candidate = virt
+                .enumerate_dev_nodes_blocking()
+                .unwrap()
+                .filter_map(Result::ok)
+                .find(|path| Device::open(path).is_ok());
+            if let Some(path) = candidate {
+                break path;
+            }
+            assert!(
+                Instant::now() < deadline,
+                "synthetic device did not become readable"
+            );
+            thread::sleep(Duration::from_millis(10));
+        };
+        (virt, path)
+    }
+
     #[test]
     #[ignore = "requires /dev/uinput and access to synthetic /dev/input devices"]
-    fn synthetic_devices_use_monotonic_timestamps_and_preserve_cross_device_order() {
-        /// A synthetic keyboard, or a mouse with a key, and its event node.
-        fn synthetic(pointer: bool) -> (VirtualDevice, std::path::PathBuf) {
-            let mut keys = evdev::AttributeSet::new();
-            keys.insert(KeyCode::KEY_A);
-            keys.insert(KeyCode::KEY_B);
-            if pointer {
-                keys.insert(KeyCode::BTN_LEFT);
-                keys.insert(KeyCode::BTN_RIGHT);
-            }
-            let mut builder = VirtualDevice::builder()
-                .unwrap()
-                .name("Tecloid isolated mapper test")
-                .with_keys(&keys)
-                .unwrap();
-            if pointer {
-                let mut axes = AttributeSet::new();
-                axes.insert(RelativeAxisCode::REL_X);
-                axes.insert(RelativeAxisCode::REL_Y);
-                builder = builder.with_relative_axes(&axes).unwrap();
-            }
-            let mut virt = builder.build().unwrap();
-            let deadline = Instant::now() + Duration::from_secs(2);
-            let path = loop {
-                let candidate = virt
-                    .enumerate_dev_nodes_blocking()
-                    .unwrap()
-                    .filter_map(Result::ok)
-                    .find(|path| Device::open(path).is_ok());
-                if let Some(path) = candidate {
-                    break path;
-                }
-                assert!(
-                    Instant::now() < deadline,
-                    "synthetic device did not become readable"
-                );
-                thread::sleep(Duration::from_millis(10));
-            };
-            (virt, path)
-        }
-        let (mut first, first_path) = synthetic(false);
-        let (mut second, second_path) = synthetic(true);
+    fn uinput_adapter_validates_roles_and_grabs_aliased_nodes_only_once() {
+        use super::super::super::mouse::MouseStatus;
+        use crate::config::model::DeviceRole;
+
+        let (mut physical, path) = synthetic_input(true);
+        let node = |path: &Path, role| SelectedNode {
+            path: path.to_str().unwrap().to_owned(),
+            role,
+            identity: None,
+            grab: None,
+            status: MouseStatus::NotSelected,
+        };
+
+        assert!(matches!(
+            node(&path, DeviceRole::Keyboard).open(&HashSet::new()),
+            Err(MouseStatus::Unsupported)
+        ));
+        let (device, clone, id) = node(&path, DeviceRole::Mouse)
+            .open(&HashSet::new())
+            .unwrap();
+        assert!(clone.is_some());
+
+        let temp = tempfile::tempdir().unwrap();
+        let alias = temp.path().join("alias");
+        std::os::unix::fs::symlink(&path, &alias).unwrap();
+        assert!(matches!(
+            node(&alias, DeviceRole::Mouse).open(&HashSet::from([id])),
+            Err(MouseStatus::Connected)
+        ));
+        assert!(matches!(
+            node(&alias, DeviceRole::Mouse).open(&HashSet::new()),
+            Err(MouseStatus::Unavailable)
+        ));
+        drop(device);
+
+        assert!(
+            node(&alias, DeviceRole::Mouse)
+                .open(&HashSet::new())
+                .is_ok()
+        );
+    }
+
+    #[test]
+    #[ignore = "requires /dev/uinput and access to synthetic /dev/input devices"]
+    fn uinput_adapter_orders_events_and_reconnects() {
+        let (mut first, first_path) = synthetic_input(false);
+        let (mut second, second_path) = synthetic_input(true);
         let mut first_input = Device::open(&first_path).unwrap();
         // Grab the synthetic keyboard before emitting anything: no test
         // keystroke may reach the user's compositor or focused window. The
@@ -1724,7 +1783,7 @@ mod tests {
             super::super::super::mouse::MouseStatus::Missing
         );
         // The same mouse plugged in again, reached through a link.
-        let (mut replacement, replacement_path) = synthetic(true);
+        let (mut replacement, replacement_path) = synthetic_input(true);
         let temp = tempfile::tempdir().unwrap();
         let mouse_path = temp.path().join("mouse");
         std::os::unix::fs::symlink(replacement_path, &mouse_path).unwrap();
@@ -1760,9 +1819,13 @@ mod tests {
                 .iter()
                 .any(|&(key, down, _)| key == KeyCode::KEY_A && down)
         );
+    }
 
-        drop(driver);
-        let (mut second, second_path) = synthetic(true);
+    #[test]
+    #[ignore = "requires /dev/uinput and access to synthetic /dev/input devices"]
+    fn uinput_adapter_captures_original_keys_without_leaking_a_release() {
+        let (mut second, second_path) = synthetic_input(true);
+        let mouse_status = super::super::super::mouse::Monitor::default();
         let names = super::super::selected_key_names(second_path.to_str());
         assert!(names.contains("KeyA") && names.contains("MouseLeft"));
         assert!(!names.contains("MouseBack"));
@@ -1803,8 +1866,21 @@ mod tests {
             driver.fetch_key_events().unwrap(),
             vec![(KeyCode::KEY_B, true), (KeyCode::KEY_B, false)]
         );
+    }
 
-        let (keyboard, _) = synthetic(false);
+    #[test]
+    #[ignore = "requires /dev/uinput and access to synthetic /dev/input devices"]
+    fn uinput_adapter_routes_native_and_assigned_buttons_to_separate_outputs() {
+        let (_physical, path) = synthetic_input(true);
+        let driver = MultiDeviceLoopDriver::new(
+            None,
+            path.to_str(),
+            MouseIdentity::default(),
+            super::super::super::mouse::Monitor::default(),
+            None,
+        )
+        .unwrap();
+        let (keyboard, _) = synthetic_input(false);
         let mut output = OutputDevices {
             keyboard,
             keyboard_axes: None,
@@ -1841,11 +1917,13 @@ mod tests {
             virt: &mut output,
             input: None,
         };
-        sink.emit(&[(KeyCode::BTN_LEFT, true), (KeyCode::BTN_LEFT, false)])
-            .unwrap();
+        sink.physical_input(KeyCode::BTN_LEFT, Some(1));
+        sink.emit(&[(KeyCode::BTN_LEFT, true)]).unwrap();
+        sink.emit_action(KeyCode::BTN_LEFT, true).unwrap();
+        // The engine sends one final release for both owners.
+        sink.emit(&[(KeyCode::BTN_LEFT, false)]).unwrap();
         sink.emit_action(KeyCode::BTN_TASK, true).unwrap();
-        // Cleanup goes through raw output, even for a synthesized button.
-        sink.emit(&[(KeyCode::BTN_TASK, false)]).unwrap();
+        sink.emit_action(KeyCode::BTN_TASK, false).unwrap();
         let keys = |device: &mut Device| {
             device
                 .fetch_events()
@@ -1860,7 +1938,12 @@ mod tests {
         );
         assert_eq!(
             keys(&mut actions),
-            [(KeyCode::BTN_TASK.code(), 1), (KeyCode::BTN_TASK.code(), 0)]
+            [
+                (KeyCode::BTN_LEFT.code(), 1),
+                (KeyCode::BTN_LEFT.code(), 0),
+                (KeyCode::BTN_TASK.code(), 1),
+                (KeyCode::BTN_TASK.code(), 0),
+            ]
         );
     }
 
@@ -1887,13 +1970,17 @@ mod tests {
 
     #[test]
     fn independent_devices_share_ownership_without_duplicate_transitions() {
-        let mut keys = DeviceKeys::default();
-        assert!(keys.transition(0, KeyCode::KEY_A, true));
-        assert!(!keys.transition(0, KeyCode::KEY_A, true));
-        assert!(!keys.transition(1, KeyCode::KEY_A, true));
-        assert!(!keys.transition(0, KeyCode::KEY_A, false));
-        assert!(!keys.transition(0, KeyCode::KEY_A, false));
-        assert!(keys.transition(1, KeyCode::KEY_A, false));
+        for key in [KeyCode::KEY_LEFTCTRL, KeyCode::BTN_LEFT] {
+            for [first_up, last_up] in [[2, 3], [3, 2]] {
+                let mut keys = DeviceKeys::default();
+                assert!(keys.transition(2, key, true));
+                assert!(!keys.transition(2, key, true));
+                assert!(!keys.transition(3, key, true));
+                assert!(!keys.transition(first_up, key, false));
+                assert!(!keys.transition(first_up, key, false));
+                assert!(keys.transition(last_up, key, false));
+            }
+        }
     }
 
     #[test]

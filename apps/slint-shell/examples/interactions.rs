@@ -954,8 +954,53 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                 if settings.get_commands_loading() { return; }
                 assert!(settings.get_commands_loaded());
                 assert_eq!(settings.get_commands_error().id, "");
-                println!("Interactions passed: settings, rules, persistence, navigation, background command overview, caching and error recovery");
-                slint::quit_event_loop().unwrap();
+                if cfg!(target_os = "linux") {
+                    ui.global::<AppState>().set_mapper_supported(true);
+                    settings.set_tab(SettingsTab::Mapper);
+                    settings.on_refresh_devices(|| {});
+                    let dialog = ui.global::<DeviceDialog>();
+                    dialog.set_nodes(slint::ModelRc::new(slint::VecModel::from(vec![InputNode {
+                        path: "/dev/input/test-pointer".into(),
+                        label: "Test relative pointer".into(),
+                        mouse: true,
+                        supported: true,
+                        ..Default::default()
+                    }])));
+                    dialog.invoke_begin();
+                } else {
+                    slint::quit_event_loop().unwrap();
+                }
+            }
+            37 | 38 => {
+                use slint::platform::{Key, PointerEventButton, WindowEvent};
+                let dialog = ui.global::<DeviceDialog>();
+                let selected = || dialog.get_rows().iter()
+                    .find(|row| row.node.path == "/dev/input/test-pointer")
+                    .expect("pointer row")
+                    .selected;
+                assert!(!selected());
+                let position = accessible_position(
+                    &ui, i_slint_core::items::AccessibleRole::Checkbox, "Test relative pointer", false
+                );
+                for event in [
+                    WindowEvent::PointerPressed { position, button: PointerEventButton::Left },
+                    WindowEvent::PointerReleased { position, button: PointerEventButton::Left },
+                ] {
+                    ui.window().dispatch_event(event);
+                }
+                assert!(selected(), "one pointer click must toggle the selection");
+                assert!(!document.read().mouse_devices().any(|path| path == "/dev/input/test-pointer"));
+                if n == 37 {
+                    ui.window().dispatch_event(WindowEvent::KeyPressed { text: Key::Escape.into() });
+                    ui.window().dispatch_event(WindowEvent::KeyReleased { text: Key::Escape.into() });
+                    assert!(!dialog.get_open());
+                    dialog.invoke_begin();
+                } else {
+                    assert!(dialog.invoke_apply());
+                    assert!(document.read().mouse_devices().any(|path| path == "/dev/input/test-pointer"));
+                    println!("Interactions passed: settings, rules, persistence, navigation and device selection");
+                    slint::quit_event_loop().unwrap();
+                }
             }
 
             _ => {}

@@ -115,7 +115,7 @@ def main():
     required = set("""boot upload plasma-session install installed-files keyboard-probe test-config
         start-without-input keymap-loaded tray-item mapper-with-session-acl autostart-entry reboot-with-input
         autostart-launch autostart-disabled-cycle tray-after-login mapper-running portal-deny portal-consent
-        mapper-keys-and-text text-unicode terminal-paste text-unicode-corpus layer-tap-hold macro command
+        mapper-keys-and-text mouse-layer-input text-unicode terminal-paste text-unicode-corpus layer-tap-hold macro command
         system-actions russian-layout popups popup-destination close-focused-window emoji-ipc quick-menu-rule emoji-hotkey game-mode isolated-key-backends
         screen-lock suspend-resume cli second-instance text-after-second-instance keyboard-replug
         mapper-stop mapper-start stuck-keys-on-stop stuck-keys-on-kill sustained-input-lifecycle
@@ -187,7 +187,7 @@ def main():
         return state["device"]
 
     def write_config():
-        guest(f"write-config --device {shlex.quote(state['device'])} --text-backend {args.text_backend} --popup-mode {args.popup_mode}")
+        guest(f"write-config --device {shlex.quote(state['device'])} --text-backend {args.text_backend} --popup-mode {args.popup_mode} --capture-mouse")
         # Startup registration is authoritative, as in the GNOME fixture.
         desktop = "dev.bozonx.tecloid.desktop"
         source = f"~/.local/share/applications/{desktop}" if archive else f"/usr/share/applications/{desktop}"
@@ -744,6 +744,8 @@ def main():
                 if args.text_backend == "clipboard":
                     report.step("clipboard-preservation", clipboard_preservation)
                 report.step("mapper-keys-and-text", mapper_text)
+                report.step("mouse-layer-input", lambda: expect(
+                    "mouse-layer-input", "v", action=lambda: vm.qmp.relative_click_while_held("f")))
                 report.step("text-unicode", expect, "text-unicode", TEXT_UNICODE, ["y"], None, 5)
                 report.step("terminal-paste", terminal_paste)
                 report.step("text-unicode-corpus", expect, "text-corpus", TEXT_CORPUS, ["u"], None, 5)

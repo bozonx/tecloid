@@ -212,7 +212,9 @@ jobs:
       - name: Mapper e2e
         if: steps.uinput.outputs.available == 'true'
         # sg picks up the input group without a new login, for reading /dev/input.
-        run: sg input -c "cargo test --locked -p tecloid-core --test mapper_e2e -- --ignored"
+        run: |
+          sg input -c "cargo test --locked -p tecloid-core --lib uinput_adapter_ -- --ignored"
+          sg input -c "cargo test --locked -p tecloid-core --test mapper_e2e -- --ignored"
 
   deny:
     name: Rust dependency check (cargo-deny)

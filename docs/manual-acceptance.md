@@ -315,6 +315,15 @@ results separately. The acceptance fixture must not silently change host setting
 - [ ] Test two keyboards and a mouse, a USB hub/dock and Bluetooth where available.
   Unplug/replug and change ports: correct devices recover and unrelated devices
   are not captured accidentally. Verify an unselected mouse remains ordinary.
+- [ ] On a Linux laptop with both built-in inputs selected, type while brushing
+  the touchpad. With disable-while-typing enabled, confirm that motion is
+  suppressed during typing and returns afterward. Check clickpad buttons,
+  two-finger scrolling and drag release.
+- [ ] Select two identical keyboards or mice and a composite HID receiver if
+  available. Verify the dialog lists the individual interfaces for receivers
+  without unique child identities. Move one device to another USB port and
+  confirm that any replacement at the old path remains ungrabbed. Switch or
+  unplug one device while holding a button or modifier on the other.
 - [ ] Sleep/wake with the mapper active, then repeat remap, text and popup checks.
   Repeat with a dock/external monitor; no stuck keys or lost devices remain.
 - [ ] Move settings and popups across monitors with different scaling/DPI; connect

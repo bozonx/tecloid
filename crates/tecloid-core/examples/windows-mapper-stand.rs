@@ -19,7 +19,10 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         thread,
         time::{Duration, Instant},
     };
-    use tecloid_core::mapper::{runtime, windows::KEYBOARD_PATH};
+    use tecloid_core::mapper::{
+        runtime,
+        windows::{KEYBOARD_PATH, MOUSE_PATH},
+    };
 
     struct Cleanup;
     impl Drop for Cleanup {
@@ -81,7 +84,13 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         let result = match op {
             "start" => serde_json::from_value(request["config"].clone())
                 .map_err(|error| error.to_string())
-                .and_then(|config| runtime::start(KEYBOARD_PATH, None, config)),
+                .and_then(|config| {
+                    let mouse = request["mouse"]
+                        .as_bool()
+                        .unwrap_or(false)
+                        .then_some(MOUSE_PATH);
+                    runtime::start(KEYBOARD_PATH, mouse, config)
+                }),
             "config" => serde_json::from_value(request["config"].clone())
                 .map_err(|error| error.to_string())
                 .and_then(runtime::update_config),

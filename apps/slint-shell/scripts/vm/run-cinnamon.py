@@ -163,7 +163,7 @@ def main():
         if probe.returncode:
             raise StepFailed(err.strip())
         state["device"] = out.strip()
-        guest(f"write-config --device {shlex.quote(state['device'])} --popup-mode auto --text-backend xdotool")
+        guest(f"write-config --device {shlex.quote(state['device'])} --popup-mode auto --text-backend xdotool --capture-mouse")
         # Startup registration is authoritative; a JSON flag alone does not enable it.
         source = (f"~/.local/share/applications/{APP_ID}.desktop" if archive
                   else f"/usr/share/applications/{APP_ID}.desktop")
@@ -310,6 +310,8 @@ def main():
                 step("remap", expect, "remap", "b", ("a",))
                 step("chord", expect, "chord", "X", ("d",))
                 step("layer-tap-hold", layer)
+                step("mouse-layer-input", lambda: expect(
+                    "mouse-layer-input", "v", action=lambda: vm.qmp.relative_click_while_held("f")))
                 step("macro", expect, "macro", "nmacO", ("m",))
                 step("stop-restart-native", stop_keys)
                 step("system-layout-desktop", system_actions)

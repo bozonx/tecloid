@@ -714,12 +714,13 @@ mod tests {
     }
 
     #[test]
-    fn keys_held_before_the_secure_desktop_are_released_on_return() {
+    fn keys_and_buttons_held_before_the_secure_desktop_are_released_on_return() {
         static DEFAULT: AtomicBool = AtomicBool::new(true);
         let (_tx, rx) = mpsc::channel();
         let mut driver = HookDriver::with_desktop(rx, || DEFAULT.load(Ordering::SeqCst));
         hook::forget_down();
         hook::mark_down(KeyCode::KEY_F);
+        hook::mark_down(KeyCode::BTN_SIDE);
         assert!(!driver.wait(Duration::ZERO).unwrap());
         DEFAULT.store(false, Ordering::SeqCst);
         driver.next_desktop_check = Instant::now();
@@ -732,7 +733,10 @@ mod tests {
         assert!(driver.wait(Duration::ZERO).unwrap());
         assert_eq!(
             keys(driver.fetch_inputs().unwrap()),
-            vec![(KeyCode::KEY_F, Some(false))]
+            vec![
+                (KeyCode::KEY_F, Some(false)),
+                (KeyCode::BTN_SIDE, Some(false))
+            ]
         );
         assert!(hook::forget_down().is_empty());
     }

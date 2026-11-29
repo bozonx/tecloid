@@ -156,6 +156,39 @@ class WindowsMapper:
         self.text("abc")
         self.exact_keys(since, [(key, down) for key in (65, 66, 67) for down in (True, False)])
 
+    def mouse_input(self):
+        self.mapper("stop")
+        self.mapper("start", mouse=True, config={
+            "rules": [{"key": "KeyF", "tapAction": "KeyF", "holdAction": "ControlLeft",
+                       "holdTimeoutMs": 1000}],
+        })
+        try:
+            since = self.reset()
+            for button in ("left", "wheel-up"):
+                self.press("f")
+                try:
+                    time.sleep(0.05)
+                    self.vm.qmp.pointer_button(button)
+                finally:
+                    self.release("f")
+
+            def pointer_events():
+                events = [e for e in self.events()[since:] if e["event"].startswith("mouse-")]
+                return events if len(events) >= 3 else None
+
+            wait_for("modifier click and wheel at the WinForms receiver", 10, pointer_events)
+            self.text("")
+            events = pointer_events()
+            actual = [(e["event"], e["mouse_button"], e["wheel_delta"], 162 in e["modifiers_down"])
+                      for e in events]
+            expected = [("mouse-down", "Left", 0, True), ("mouse-up", "Left", 0, True),
+                        ("mouse-wheel", "None", 120, True)]
+            if actual != expected:
+                raise StepFailed(f"Unexpected pointer input: {actual}; expected {expected}")
+        finally:
+            self.mapper("stop")
+            self.mapper("start", config={})
+
     def remap(self):
         self.config({"rules": [{"key": "KeyA", "tapAction": "KeyB"},
                                {"key": "KeyB", "tapAction": "KeyC"},
@@ -670,6 +703,7 @@ class WindowsMapper:
             self.receiver("trace")
             scenarios = (
                 ("mapper-passthrough", self.passthrough),
+                ("mapper-mouse-input", self.mouse_input),
                 ("mapper-remap-swallow-recursion", self.remap),
                 ("mapper-modifiers-extended", self.modifiers),
                 ("mapper-repeat", self.repeat),

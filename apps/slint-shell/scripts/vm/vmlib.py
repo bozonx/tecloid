@@ -76,6 +76,7 @@ class Vm:
             "-smp", str(self.get("cpus", 4)), "-m", str(self.get("memory", 6144)),
             # Fixed ports: a replugged keyboard keeps its /dev/input/by-id name.
             "-device", "qemu-xhci", "-device", "usb-tablet,port=1",
+            "-device", "usb-mouse,port=3",
             "-device", f"usb-kbd,id=kbd0,port={KEYBOARD_PORT}",
             "-netdev", f"user,id=net0,hostfwd=tcp:127.0.0.1:{self.port}-:22",
             "-device", f"{self.get('nic', 'virtio-net-pci')},netdev=net0",
@@ -304,14 +305,48 @@ class Qmp:
 
     def click(self, x, y):
         """Left click at (x, y), fractions of the screen size (usb-tablet)."""
+        self.select_pointer(absolute=True)
         self.execute("input-send-event", events=[
             {"type": "abs", "data": {"axis": "x", "value": int(x * 32767)}},
             {"type": "abs", "data": {"axis": "y", "value": int(y * 32767)}}])
         time.sleep(0.2)
-        for down in (True, False):
+        self.pointer_button("left")
+
+    def select_pointer(self, *, absolute):
+        name = "QEMU HID Tablet" if absolute else "QEMU HID Mouse"
+        matches = [device for device in self.execute("query-mice") if device["name"] == name]
+        if len(matches) != 1:
+            raise StepFailed(f"Expected one {name}, got {matches}")
+        device = matches[0]
+        if not device["current"]:
+            self.execute("human-monitor-command", **{"command-line": f"mouse_set {device['index']}"})
+            if not any(item["index"] == device["index"] and item["current"]
+                       for item in self.execute("query-mice")):
+                raise StepFailed(f"QEMU did not activate {name}")
+
+    def relative_click_while_held(self, key):
+        self.select_pointer(absolute=False)
+        try:
+            self.press(key)
+            try:
+                # Let the keyboard HID report arrive before the mouse HID report.
+                time.sleep(0.05)
+                self.pointer_button("left")
+            finally:
+                self.release(key)
+        finally:
+            self.select_pointer(absolute=True)
+
+    def pointer_button(self, button):
+        """Send a click or a wheel step through the guest's HID pointer."""
+        try:
             self.execute("input-send-event", events=[
-                {"type": "btn", "data": {"down": down, "button": "left"}}])
+                {"type": "btn", "data": {"down": True, "button": button}}])
             time.sleep(0.1)
+        finally:
+            self.execute("input-send-event", events=[
+                {"type": "btn", "data": {"down": False, "button": button}}])
+        time.sleep(0.1)
 
     def replug_keyboard(self, away=3):
         """Unplug the USB keyboard and plug it back into the same port."""

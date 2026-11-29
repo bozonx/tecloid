@@ -120,58 +120,112 @@ unsafe extern "system" fn keyboard_proc(code: i32, wparam: WPARAM, lparam: LPARA
     unsafe { CallNextHookEx(None, code, wparam, lparam) }
 }
 
+fn mouse_event(message: u32, info: &MSLLHOOKSTRUCT, at: Instant) -> Option<HookEvent> {
+    if info.flags & LLMHF_INJECTED != 0 {
+        return None;
+    }
+    let data = (info.mouseData >> 16) as u16;
+    if matches!(message, WM_MOUSEWHEEL | WM_MOUSEHWHEEL) {
+        return Some(HookEvent::Scroll {
+            delta: data as i16,
+            horizontal: message == WM_MOUSEHWHEEL,
+            at,
+        });
+    }
+    let (key, down) = match message {
+        WM_LBUTTONDOWN => (KeyCode::BTN_LEFT, true),
+        WM_LBUTTONUP => (KeyCode::BTN_LEFT, false),
+        WM_RBUTTONDOWN => (KeyCode::BTN_RIGHT, true),
+        WM_RBUTTONUP => (KeyCode::BTN_RIGHT, false),
+        WM_MBUTTONDOWN => (KeyCode::BTN_MIDDLE, true),
+        WM_MBUTTONUP => (KeyCode::BTN_MIDDLE, false),
+        WM_XBUTTONDOWN | WM_XBUTTONUP => {
+            let key = match data {
+                XBUTTON1 => KeyCode::BTN_SIDE,
+                XBUTTON2 => KeyCode::BTN_EXTRA,
+                _ => return None,
+            };
+            (key, message == WM_XBUTTONDOWN)
+        }
+        _ => return None,
+    };
+    Some(HookEvent::Key { key, down, at })
+}
+
 unsafe extern "system" fn mouse_proc(code: i32, wparam: WPARAM, lparam: LPARAM) -> LRESULT {
     if code == HC_ACTION as i32 {
         // SAFETY: for HC_ACTION, lparam points to an MSLLHOOKSTRUCT.
         let info = unsafe { &*(lparam.0 as *const MSLLHOOKSTRUCT) };
-        if info.flags & LLMHF_INJECTED == 0 {
-            let x_button = || match (info.mouseData >> 16) as u16 {
-                XBUTTON1 => Some(KeyCode::BTN_SIDE),
-                XBUTTON2 => Some(KeyCode::BTN_EXTRA),
-                _ => None,
-            };
-            if matches!(wparam.0 as u32, WM_MOUSEWHEEL | WM_MOUSEHWHEEL) {
-                let delta = (info.mouseData >> 16) as i16;
-                if deliver(HookEvent::Scroll {
-                    delta,
-                    horizontal: wparam.0 as u32 == WM_MOUSEHWHEEL,
-                    at: Instant::now(),
-                }) {
-                    return LRESULT(1);
+        if let Some(event) = mouse_event(wparam.0 as u32, info, Instant::now()) {
+            if let HookEvent::Key { key, down, .. } = event {
+                // A button released on the secure desktop is released on return.
+                let mut keys = DOWN.lock().unwrap_or_else(|e| e.into_inner());
+                keys.retain(|k| *k != key);
+                if down {
+                    keys.push(key);
                 }
             }
-            let event = match wparam.0 as u32 {
-                WM_LBUTTONDOWN => Some((KeyCode::BTN_LEFT, true)),
-                WM_LBUTTONUP => Some((KeyCode::BTN_LEFT, false)),
-                WM_RBUTTONDOWN => Some((KeyCode::BTN_RIGHT, true)),
-                WM_RBUTTONUP => Some((KeyCode::BTN_RIGHT, false)),
-                WM_MBUTTONDOWN => Some((KeyCode::BTN_MIDDLE, true)),
-                WM_MBUTTONUP => Some((KeyCode::BTN_MIDDLE, false)),
-                WM_XBUTTONDOWN => x_button().map(|key| (key, true)),
-                WM_XBUTTONUP => x_button().map(|key| (key, false)),
-                _ => None,
-            };
-            if let Some((key, down)) = event {
-                // Tracked like keys, so a button released on the secure
-                // desktop is released on return (a held MouseBack layer).
-                {
-                    let mut keys = DOWN.lock().unwrap_or_else(|e| e.into_inner());
-                    keys.retain(|k| *k != key);
-                    if down {
-                        keys.push(key);
-                    }
-                }
-                if deliver(HookEvent::Key {
-                    key,
-                    down,
-                    at: Instant::now(),
-                }) {
-                    return LRESULT(1);
-                }
+            if deliver(event) {
+                return LRESULT(1);
             }
         }
     }
     unsafe { CallNextHookEx(None, code, wparam, lparam) }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn mouse_hook_decodes_buttons_including_x_buttons() {
+        let at = Instant::now();
+        for (press, release, data, expected) in [
+            (WM_LBUTTONDOWN, WM_LBUTTONUP, 0, KeyCode::BTN_LEFT),
+            (WM_RBUTTONDOWN, WM_RBUTTONUP, 0, KeyCode::BTN_RIGHT),
+            (WM_MBUTTONDOWN, WM_MBUTTONUP, 0, KeyCode::BTN_MIDDLE),
+            (WM_XBUTTONDOWN, WM_XBUTTONUP, XBUTTON1, KeyCode::BTN_SIDE),
+            (WM_XBUTTONDOWN, WM_XBUTTONUP, XBUTTON2, KeyCode::BTN_EXTRA),
+        ] {
+            let info = MSLLHOOKSTRUCT {
+                mouseData: u32::from(data) << 16,
+                ..Default::default()
+            };
+            for (message, pressed) in [(press, true), (release, false)] {
+                assert!(matches!(mouse_event(message, &info, at),
+                    Some(HookEvent::Key { key, down, at: captured })
+                    if key == expected && down == pressed && captured == at));
+            }
+        }
+        assert!(mouse_event(WM_XBUTTONDOWN, &MSLLHOOKSTRUCT::default(), at).is_none());
+    }
+
+    #[test]
+    fn mouse_hook_preserves_wheel_axis_and_signed_delta_and_ignores_injection() {
+        let at = Instant::now();
+        for (message, axis) in [(WM_MOUSEWHEEL, false), (WM_MOUSEHWHEEL, true)] {
+            for step in [-120_i16, 120] {
+                let mut info = MSLLHOOKSTRUCT {
+                    mouseData: u32::from(step as u16) << 16,
+                    ..Default::default()
+                };
+                assert!(matches!(mouse_event(message, &info, at),
+                    Some(HookEvent::Scroll { delta, horizontal, at: captured })
+                    if delta == step && horizontal == axis && captured == at));
+                info.flags = LLMHF_INJECTED;
+                assert!(mouse_event(message, &info, at).is_none());
+                assert!(mouse_event(WM_LBUTTONDOWN, &info, at).is_none());
+            }
+        }
+        assert!(
+            mouse_event(
+                windows::Win32::UI::WindowsAndMessaging::WM_MOUSEMOVE,
+                &MSLLHOOKSTRUCT::default(),
+                at
+            )
+            .is_none()
+        );
+    }
 }
 
 /// Installed hooks; dropping it removes them and stops the hook thread.

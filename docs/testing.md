@@ -119,16 +119,25 @@ show, first frame commit (not presentation), focus, first handled key.
 ## L1: mapper e2e
 
 ```sh
+cargo test --locked -p tecloid-core --lib uinput_adapter_ -- --ignored
 # Run with the desktop mapper stopped for this account.
 cargo test --locked -p tecloid-core --test mapper_e2e -- --ignored
 ```
 
-Creates a virtual "physical" keyboard via uinput, runs the mapper on it with a
-test keymap and reads its output device: passthrough, remap, chord, tap/hold,
-layer, double tap, macro with pause, stop without stuck keys, device removal.
-Both devices are grabbed, so nothing reaches the session. The test uses the
-same account-wide mapper lock as the desktop app. It needs write access to
-`/dev/uinput` and read access to `/dev/input`.
+The driver test uses uinput to check capture, event order, reconnect and output
+routing. The mapper e2e suite starts the mapper with synthetic keyboards and
+pointers and reads their virtual output through evdev. It covers extended keys,
+modifiers, stop and unplug releases, independent reconnect, pointer clones,
+modified clicks and wheel events. These tests need write access to
+`/dev/uinput` and read access to `/dev/input`. The mapper e2e suite holds the
+same account-wide lock as the desktop app.
+
+Keep capability, identity, role and event-translation cases in unit and
+adapter tests. Keep kernel capture, hotplug and output routing in the uinput
+suite. Desktop VM scenarios exercise input delivered to a guest application
+after installation. Plasma, GNOME and Cinnamon use a separate relative QEMU
+mouse to turn a layer click into text in a guest application. The Windows
+mapper suite checks Ctrl+click and Ctrl+wheel with its WinForms receiver.
 
 ## L3: local desktop run
 

@@ -89,7 +89,9 @@ const VIRTUAL_VERSION: u16 = 1;
 /// Keyboard block of evdev key codes.
 const KEYBOARD_KEY_CODES: std::ops::RangeInclusive<u16> = 1..=248;
 /// Extended `KEY_*` block above the `BTN_*` range (256..=351).
-const EXTENDED_KEY_CODES: std::ops::RangeInclusive<u16> = 352..=511;
+// BTN_TRIGGER_HAPPY starts at 0x2c0. Advertise the preceding key codes
+// even when the keyboards that send them have not connected yet.
+const EXTENDED_KEY_CODES: std::ops::RangeInclusive<u16> = 352..=0x2bf;
 /// `BTN_*` block: mouse, joystick and gamepad buttons.
 const NON_KEYBOARD_BUTTON_CODES: std::ops::RangeInclusive<u16> = 256..=351;
 /// Mouse buttons the engine handles (`BTN_LEFT`..`BTN_TASK` and the rest of
@@ -322,6 +324,9 @@ impl Handle {
     }
 
     pub fn execute_action(&self, action: String) -> Result<(), String> {
+        if self.waiting_for_device() {
+            return Err("mapper is waiting for its keyboard".into());
+        }
         self.send(MapperControl::Execute(action))
     }
 
@@ -926,9 +931,12 @@ fn virtual_keyboard_keys(
     // The BTN_* block (256..=351) is skipped on purpose so the device is
     // not classified as a mouse/joystick.
     for code in KEYBOARD_KEY_CODES.chain(EXTENDED_KEY_CODES) {
-        all_keys.insert(KeyCode::new(code));
+        // D-pad and grip buttons fall in the middle of the extended key block.
+        if !(0x220..=0x227).contains(&code) {
+            all_keys.insert(KeyCode::new(code));
+        }
     }
-    // Catalog keys beyond that block, such as KEY_TOUCHPAD_TOGGLE (0x212).
+    // Include any catalog keys defined beyond that block.
     for key in crate::config::key_catalog::CATEGORIES
         .iter()
         .flat_map(|keys| keys.iter())
@@ -1205,7 +1213,11 @@ mod tests {
                 .iter()
                 .any(|key| NON_KEYBOARD_BUTTON_CODES.contains(&key.code()))
         );
-        assert!(!virtual_keyboard_keys(None).contains(macro1));
+        let waiting = virtual_keyboard_keys(None);
+        assert!(waiting.contains(macro1));
+        assert!(waiting.contains(lcd_menu1));
+        assert!(!waiting.contains(KeyCode::BTN_TRIGGER_HAPPY1));
+        assert!(!waiting.contains(KeyCode::BTN_DPAD_UP));
     }
 
     #[test]

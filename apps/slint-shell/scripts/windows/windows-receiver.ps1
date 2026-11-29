@@ -68,7 +68,7 @@ $script:receiverElevated = ([Security.Principal.WindowsPrincipal][Security.Princ
 $script:hideOnInput = $false
 
 function Write-ReceiverState {
-    param([string]$Event, $KeyEvent = $null)
+    param([string]$Event, $KeyEvent = $null, $MouseEvent = $null)
 
     $text = $editor.Text
     $units = [System.Collections.Generic.List[int]]::new()
@@ -95,6 +95,8 @@ function Write-ReceiverState {
         modifiers_down = @(160, 161, 162, 163, 164, 165, 91, 92 | Where-Object { [tecloidKeyTrace]::IsKeyDown($_) })
         key_code = if ($KeyEvent) { [int]$KeyEvent.KeyCode } else { $null }
         modifiers = if ($KeyEvent) { [int]$KeyEvent.Modifiers } else { $null }
+        mouse_button = if ($MouseEvent) { $MouseEvent.Button.ToString() } else { $null }
+        wheel_delta = if ($MouseEvent) { $MouseEvent.Delta } else { $null }
         text = $text
         utf16 = $units
         code_points = $codePoints
@@ -136,6 +138,9 @@ $editor.Add_Leave({
 })
 $editor.Add_KeyDown({ param($sender, $eventArgs) Write-ReceiverState 'key-down' $eventArgs })
 $editor.Add_KeyUp({ param($sender, $eventArgs) Write-ReceiverState 'key-up' $eventArgs })
+$editor.Add_MouseDown({ param($sender, $eventArgs) Write-ReceiverState 'mouse-down' -MouseEvent $eventArgs })
+$editor.Add_MouseUp({ param($sender, $eventArgs) Write-ReceiverState 'mouse-up' -MouseEvent $eventArgs })
+$editor.Add_MouseWheel({ param($sender, $eventArgs) Write-ReceiverState 'mouse-wheel' -MouseEvent $eventArgs })
 $editor.Add_TextChanged({
     Write-ReceiverState 'text-changed'
     if ($script:hideOnInput -and $editor.Text.Length -gt 0) {

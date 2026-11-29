@@ -668,7 +668,7 @@ fn emit_chord_release<S: EventSink, E: SideEffects>(
     mod_delay: Duration,
 ) -> Result<(), String> {
     let mod_delay = mod_delay.min(MAX_BLOCKING_MOD_DELAY);
-    sink.emit_action(key, false)?;
+    sink.emit(&[(key, false)])?;
 
     if !mods.is_empty() {
         effects.sleep(mod_delay);
@@ -1196,6 +1196,35 @@ mod tests {
         fn fetch_inputs(&mut self) -> Result<Vec<DriverInput>, String> {
             Ok(std::mem::take(&mut self.0))
         }
+    }
+
+    #[cfg(target_os = "linux")]
+    #[test]
+    fn pointer_motion_does_not_resolve_a_pending_tap_as_hold() {
+        let cfg = serde_json::from_value(serde_json::json!({
+            "rules": [{"key": "KeyA", "tapAction": "Escape", "holdAction": "ControlLeft"}]
+        })).unwrap();
+        let at = Instant::now();
+        let key = |down, ms| DriverInput::Key {
+            key: KeyCode::KEY_A, down, at: at + Duration::from_millis(ms), source: Some(2)
+        };
+        let motion = DriverInput::Pointer {
+            source: 3,
+            at: at + Duration::from_millis(10),
+            event: vec![evdev::InputEvent::new(
+                evdev::EventType::RELATIVE.0, evdev::RelativeAxisCode::REL_X.0, 4,
+            )],
+        };
+        let mut sink = FakeSink::default();
+        process_iteration_with(
+            &mut InputDriver(vec![key(true, 0), motion, key(false, 20)]),
+            &mut Engine::new(&cfg),
+            &mut OutputHold::default(),
+            &mut sink,
+            &mut FakeEffects::default(),
+            &mut Vec::new(),
+        ).unwrap();
+        assert_eq!(sink.batches.into_iter().flatten().collect::<Vec<_>>(), [(KeyCode::KEY_ESC.code(), 1), (KeyCode::KEY_ESC.code(), 0)]);
     }
 
     #[cfg(target_os = "linux")]

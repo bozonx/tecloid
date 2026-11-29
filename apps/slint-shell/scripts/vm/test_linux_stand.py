@@ -12,7 +12,7 @@ import tempfile
 import unittest
 from unittest.mock import Mock, patch
 
-from vmlib import Report, StepFailed, receiver_text
+from vmlib import Qmp, Report, StepFailed, receiver_text
 
 
 def module(name, filename):
@@ -33,6 +33,22 @@ receiver_probe = module("receiver_probe", "check-linux-receiver.py")
 
 manual_launcher = module("manual_linux", "manual-linux.py")
 
+
+
+class PointerInput(unittest.TestCase):
+    def test_relative_click_restores_the_tablet_and_releases_the_key_on_error(self):
+        qmp = Qmp(None, None)
+        qmp.select_pointer = Mock()
+        qmp.press = Mock()
+        qmp.release = Mock()
+        qmp.pointer_button = Mock(side_effect=StepFailed("input unavailable"))
+        with self.assertRaisesRegex(StepFailed, "input unavailable"):
+            qmp.relative_click_while_held("f")
+        self.assertEqual([entry.kwargs for entry in qmp.select_pointer.call_args_list],
+                         [{"absolute": False}, {"absolute": True}])
+        qmp.press.assert_called_once_with("f")
+        qmp.release.assert_called_once_with("f")
+        qmp.pointer_button.assert_called_once_with("left")
 
 def guest_shared_checks():
     from manual_acceptance import MANUAL_CHECKS

@@ -544,25 +544,27 @@ fn passed_through_click_is_released_by_a_dialog_and_not_under_a_mapped_click() {
         [(KeyCode::BTN_LEFT, true), (KeyCode::BTN_LEFT, false)]
     );
 
-    // A layer key sends the same button while the physical one is held:
-    // the first release must not lift the button under the other.
-    let mut engine = Engine::new(&cfg);
-    let out = run(
-        &mut engine,
-        &[
-            (KeyCode::KEY_CAPSLOCK, true),
-            (KeyCode::BTN_LEFT, true),
-            (KeyCode::KEY_J, true),
-            (KeyCode::KEY_J, false),
-            (KeyCode::BTN_LEFT, false),
-        ],
-    );
-    let left: Vec<_> = transitions(&out)
-        .into_iter()
-        .filter(|(key, _)| *key == KeyCode::BTN_LEFT)
-        .collect();
-    assert_eq!(
-        left,
-        [(KeyCode::BTN_LEFT, true), (KeyCode::BTN_LEFT, true), (KeyCode::BTN_LEFT, false)]
-    );
+    // Both release orders must hold the button until its last owner releases.
+    for releases in [
+        [KeyCode::KEY_J, KeyCode::BTN_LEFT],
+        [KeyCode::BTN_LEFT, KeyCode::KEY_J],
+    ] {
+        let mut engine = Engine::new(&cfg);
+        let now = Instant::now();
+        let presses = [KeyCode::KEY_CAPSLOCK, KeyCode::BTN_LEFT, KeyCode::KEY_J];
+        let mut out = Vec::new();
+        for (index, key) in presses.into_iter().enumerate() {
+            engine.handle_key_event(key, true, now + Duration::from_millis(index as u64 * 10), &mut out);
+        }
+        let left = |out: &[EngineOutput]| {
+            transitions(out).into_iter().filter(|(key, _)| *key == KeyCode::BTN_LEFT)
+                .map(|(_, down)| down).collect::<Vec<_>>()
+        };
+        assert_eq!(left(&out), [true, true]);
+        out.clear();
+        engine.handle_key_event(releases[0], false, now + Duration::from_millis(30), &mut out);
+        assert!(left(&out).is_empty(), "{releases:?}");
+        engine.handle_key_event(releases[1], false, now + Duration::from_millis(40), &mut out);
+        assert_eq!(left(&out), [false], "{releases:?}");
+    }
 }

@@ -114,7 +114,7 @@ def main():
         if probe.returncode:
             raise StepFailed(err.strip())
         state["device"] = out.strip()
-        guest(f"write-config --capture-tablet --device {shlex.quote(state['device'])}")
+        guest(f"write-config --capture-mouse --device {shlex.quote(state['device'])}")
         # Startup registration is authoritative; a JSON flag alone does not enable it.
         vm.ssh(f"mkdir -p ~/.config/autostart && "
                f"cp ~/.local/share/applications/{APP_ID}.desktop ~/.config/autostart/{APP_ID}.desktop")
@@ -316,13 +316,13 @@ def main():
         return "new owner retained" if mode == "replace" else "pending paste cancelled on mapper stop; clipboard restored"
 
     def consent():
-        wait_for("Tecloid to grab the configured tablet", lambda: guest("tablet-grabbed") == "yes")
+        wait_for("Tecloid to grab the configured mouse", lambda: guest("mouse-grabbed") == "yes")
 
         def keys():
             vm.qmp.tap("t")
             time.sleep(4)
             vm.qmp.screendump(vm.logs / "portal-consent.png")
-            wait_for("the portal to release the tablet", lambda: guest("tablet-grabbed") == "no")
+            wait_for("the portal to release the mouse", lambda: guest("mouse-grabbed") == "no")
             clicks = vm.get("portal_clicks", [])
             if clicks:
                 for x, y in clicks:
@@ -332,7 +332,7 @@ def main():
                 vm.qmp.tap(*vm.get("portal_keys", ["ret"]))
             time.sleep(4)
         result = expect("text-ascii", "tecloid-ok", action=keys)
-        wait_for("Tecloid to reclaim the tablet", lambda: guest("tablet-grabbed") == "yes")
+        wait_for("Tecloid to reclaim the mouse", lambda: guest("mouse-grabbed") == "yes")
         return result
 
     def quick_popup():
@@ -442,6 +442,8 @@ def main():
                 step("remap", expect, "remap", "b", ("a",))
                 step("chord", expect, "chord", "X", ("d",))
                 step("layer-tap-hold", layer)
+                step("mouse-layer-input", lambda: expect(
+                    "mouse-layer-input", "v", action=lambda: vm.qmp.relative_click_while_held("f")))
                 step("stop-restart-native", stop_keys)
                 step("system-layout-workspace", system_actions)
                 step("gnome-bridge-lifecycle", bridge_recovery)

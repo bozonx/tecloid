@@ -833,6 +833,23 @@ mod tests {
         assert!(runtime.begin_start().is_ok());
     }
 
+    #[cfg(target_os = "macos")]
+    #[test]
+    fn macos_reports_the_missing_mapper_and_stays_stopped() {
+        let mut runtime = MapperRuntime::new(super::UnsupportedBackend);
+        assert!(runtime.list_input_devices().unwrap_err().contains("macOS"));
+        assert!(
+            runtime
+                .start("/dev/keyboard", None, empty_cfg())
+                .unwrap_err()
+                .contains("macOS")
+        );
+        let status = runtime.status();
+        assert_eq!(status.phase, MapperPhase::Stopped);
+        assert!(!status.running);
+        assert!(status.last_error.unwrap().contains("macOS"));
+    }
+
     #[test]
     fn runtime_lists_devices_via_backend() {
         let runtime = MapperRuntime::new(FakeBackend::new(

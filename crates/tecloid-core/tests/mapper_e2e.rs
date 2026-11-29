@@ -53,6 +53,28 @@ fn wait_until<T>(what: &str, timeout: Duration, mut probe: impl FnMut() -> Optio
     }
 }
 
+fn drain_pointer(device: &mut Device, collected: &mut Vec<InputEvent>) {
+    match device.fetch_events() {
+        Ok(events) => collected.extend(events.filter(|event| {
+            matches!(
+                event.event_type(),
+                EventType::KEY | EventType::RELATIVE | EventType::ABSOLUTE
+            )
+        })),
+        Err(error) if error.kind() == std::io::ErrorKind::WouldBlock => {}
+        Err(error) => panic!("read virtual pointer: {error}"),
+    }
+}
+
+fn read_pointer(device: &mut Device, count: usize) -> Vec<InputEvent> {
+    let mut events = Vec::new();
+    wait_until("virtual pointer events", Duration::from_secs(2), || {
+        drain_pointer(device, &mut events);
+        (events.len() >= count).then_some(())
+    });
+    events
+}
+
 /// A synthetic physical keyboard the mapper grabs.
 struct Keyboard {
     device: VirtualDevice,
@@ -122,15 +144,29 @@ impl Mapper {
         mouse: Option<&str>,
         config: serde_json::Value,
     ) -> Self {
+        Self::start_selected(
+            std::slice::from_ref(&keyboard.path),
+            &mouse.map(str::to_owned).into_iter().collect::<Vec<_>>(),
+            config,
+        )
+    }
+
+    fn start_selected(keyboards: &[String], mice: &[String], config: serde_json::Value) -> Self {
+        Self::attach_after(|| {
+            runtime::start_selected(keyboards, mice, serde_json::from_value(config).unwrap())
+        })
+    }
+
+    // The single-device API has a separate reconnect loop and replaces its output.
+    fn start_legacy(keyboard: &Keyboard) -> Self {
+        Self::attach_after(|| runtime::start(&keyboard.path, None, Default::default()))
+    }
+
+    fn attach_after(start: impl FnOnce() -> Result<(), String>) -> Self {
         // A running desktop instance has a virtual keyboard with the same
         // name; only the node that appears now belongs to this mapper.
         let existing: Vec<_> = mapper_devices().map(|(path, _)| path).collect();
-        runtime::start(
-            &keyboard.path,
-            mouse,
-            serde_json::from_value(config).unwrap(),
-        )
-        .expect("start mapper");
+        start().expect("start mapper");
         // Created before any wait: a failed wait still stops the mapper, so
         // the next scenario does not fail on a mapper left running.
         let mut mapper = Self { output: None };
@@ -177,16 +213,22 @@ impl Mapper {
         keys
     }
 
-    /// Wait for `count` key events however long the output holds them back,
-    /// then make sure nothing else follows.
-    fn wait_keys(&mut self, count: usize) -> Vec<(KeyCode, bool)> {
+    /// Wait for delayed output while keeping its timestamps for pointer comparisons.
+    fn wait_key_events(&mut self, count: usize) -> Vec<Key> {
         let deadline = Instant::now() + Duration::from_secs(5);
+        let quiet = Duration::from_millis(150);
         let mut keys = Vec::new();
         while keys.len() < count && Instant::now() < deadline {
-            keys.extend(self.keys());
+            keys.extend(self.read(quiet, deadline.saturating_duration_since(Instant::now())));
         }
-        keys.extend(self.keys());
         keys
+    }
+
+    fn wait_keys(&mut self, count: usize) -> Vec<(KeyCode, bool)> {
+        self.wait_key_events(count)
+            .into_iter()
+            .map(|key| (key.code, key.down))
+            .collect()
     }
 
     fn keys(&mut self) -> Vec<(KeyCode, bool)> {
@@ -402,7 +444,7 @@ fn mapper_e2e_unplugged_keyboard_waits_until_explicit_stop() {
 fn mapper_e2e_unplug_releases_held_keys() {
     let _serial = serial();
     let mut keyboard = Keyboard::new();
-    let mut mapper = Mapper::start(&keyboard, json!({}));
+    let mut mapper = Mapper::start_legacy(&keyboard);
     keyboard.send(KeyCode::KEY_LEFTCTRL, true);
     assert_eq!(mapper.keys(), [down(KeyCode::KEY_LEFTCTRL)]);
     let reader = read_until_disconnected(mapper.output.take().unwrap());
@@ -443,7 +485,7 @@ fn mapper_e2e_replug_ignores_unrelated_device_and_uses_latest_config() {
     let existing: Vec<_> = mapper_devices().map(|(path, _)| path).collect();
     let linked = LinkedKeyboard::new();
     let keyboard = linked.plug("Tecloid e2e physical keyboard");
-    let mut mapper = Mapper::start(&keyboard, json!({}));
+    let mut mapper = Mapper::start_legacy(&keyboard);
     mapper.output = None;
     drop(keyboard);
     wait_until("disconnected mapper", Duration::from_secs(2), || {
@@ -548,6 +590,8 @@ fn captured_mouse_orders_modifier_click_and_relays_movement_without_original_sid
     axes.insert(evdev::RelativeAxisCode::REL_X);
     axes.insert(evdev::RelativeAxisCode::REL_Y);
     axes.insert(evdev::RelativeAxisCode::REL_WHEEL);
+    axes.insert(evdev::RelativeAxisCode::REL_HWHEEL);
+    axes.insert(evdev::RelativeAxisCode::REL_WHEEL_HI_RES);
     let mut physical = VirtualDevice::builder()
         .unwrap()
         .name("Tecloid e2e physical mouse")
@@ -577,7 +621,8 @@ fn captured_mouse_orders_modifier_click_and_relays_movement_without_original_sid
             "settings": {"inDevelopment": false},
             "rules":[{"key":"Space","tapAction":"Space","holdAction":"ShiftLeft"},
                      {"key":"CapsLock","layerId":"nav","tapAction":null},
-                     {"key":"KeyB","tapAction":"Mouse8"}],
+                     {"key":"KeyB","tapAction":"Mouse8"},
+                     {"key":"KeyC","tapAction":"Escape","holdAction":"ControlLeft","holdTimeoutMs":1000}],
             "layerKeymaps":{"nav":{"keys":{"MouseBack":"KeyA", "MouseForward":null}}}
         }),
     );
@@ -615,27 +660,94 @@ fn captured_mouse_orders_modifier_click_and_relays_movement_without_original_sid
     physical
         .emit(&[*KeyEvent::new(KeyCode::BTN_TOUCH, 0)])
         .unwrap();
-    let keyboard_events = mapper.read(Duration::from_millis(30), Duration::from_secs(2));
-    let pointer_events: Vec<_> = pointer.fetch_events().unwrap().collect();
+    let keyboard_events = mapper.wait_key_events(2);
+    let pointer_events = read_pointer(&mut pointer, 4);
     let shift = keyboard_events
         .iter()
         .find(|key| key.code == KeyCode::KEY_LEFTSHIFT && key.down)
         .unwrap();
     let click = pointer_events
         .iter()
-        .find(|event| event.event_type() == EventType::KEY && event.value() == 1)
+        .find(|event| {
+            event.event_type() == EventType::KEY
+                && event.code() == KeyCode::BTN_LEFT.code()
+                && event.value() == 1
+        })
         .unwrap();
     assert!(
         shift.time <= click.timestamp(),
         "first click preceded its modifier"
     );
     assert_eq!(
+        keyboard_events
+            .iter()
+            .map(|key| (key.code, key.down))
+            .collect::<Vec<_>>(),
+        [down(KeyCode::KEY_LEFTSHIFT), up(KeyCode::KEY_LEFTSHIFT)]
+    );
+    assert_eq!(
         pointer_events
             .iter()
-            .filter(|event| event.event_type() == EventType::KEY)
-            .count(),
-        4
+            .map(|event| (event.event_type(), event.code(), event.value()))
+            .collect::<Vec<_>>(),
+        [
+            (EventType::KEY, KeyCode::BTN_LEFT.code(), 1),
+            (EventType::KEY, KeyCode::BTN_LEFT.code(), 0),
+            (EventType::KEY, KeyCode::BTN_TOUCH.code(), 1),
+            (EventType::KEY, KeyCode::BTN_TOUCH.code(), 0),
+        ]
     );
+
+    keyboard.send(KeyCode::KEY_C, true);
+    physical
+        .emit(&[
+            InputEvent::new(
+                EventType::RELATIVE.0,
+                evdev::RelativeAxisCode::REL_WHEEL_HI_RES.0,
+                120,
+            ),
+            InputEvent::new(
+                EventType::RELATIVE.0,
+                evdev::RelativeAxisCode::REL_WHEEL.0,
+                1,
+            ),
+            InputEvent::new(
+                EventType::RELATIVE.0,
+                evdev::RelativeAxisCode::REL_HWHEEL.0,
+                -1,
+            ),
+        ])
+        .unwrap();
+    let wheel = read_pointer(&mut pointer, 3);
+    keyboard.send(KeyCode::KEY_C, false);
+    let ctrl = mapper.wait_key_events(2);
+    assert_eq!(
+        ctrl.iter()
+            .map(|key| (key.code, key.down))
+            .collect::<Vec<_>>(),
+        [down(KeyCode::KEY_LEFTCTRL), up(KeyCode::KEY_LEFTCTRL)]
+    );
+    assert_eq!(
+        wheel
+            .iter()
+            .map(|event| (event.event_type(), event.code(), event.value()))
+            .collect::<Vec<_>>(),
+        [
+            (
+                EventType::RELATIVE,
+                evdev::RelativeAxisCode::REL_WHEEL_HI_RES.0,
+                120
+            ),
+            (EventType::RELATIVE, evdev::RelativeAxisCode::REL_WHEEL.0, 1),
+            (
+                EventType::RELATIVE,
+                evdev::RelativeAxisCode::REL_HWHEEL.0,
+                -1
+            ),
+        ]
+    );
+    assert!(ctrl[0].time <= wheel[0].timestamp());
+    assert!(wheel[2].timestamp() <= ctrl[1].time);
 
     keyboard.tap(KeyCode::KEY_B);
     let mut buttons = Vec::new();
@@ -684,13 +796,11 @@ fn captured_mouse_orders_modifier_click_and_relays_movement_without_original_sid
         ])
         .unwrap();
     keyboard.send(KeyCode::KEY_CAPSLOCK, false);
-    let keyboard_events = mapper.read(Duration::from_millis(30), Duration::from_secs(2));
-    assert!(
-        keyboard_events
-            .iter()
-            .any(|key| key.code == KeyCode::KEY_A && key.down)
+    assert_eq!(
+        mapper.wait_keys(2),
+        [down(KeyCode::KEY_A), up(KeyCode::KEY_A)]
     );
-    let pointer_events: Vec<_> = pointer.fetch_events().unwrap().collect();
+    let pointer_events = read_pointer(&mut pointer, 4);
     assert!(
         !pointer_events
             .iter()
@@ -699,7 +809,9 @@ fn captured_mouse_orders_modifier_click_and_relays_movement_without_original_sid
     assert!(
         pointer_events
             .iter()
-            .any(|event| event.event_type() == EventType::ABSOLUTE && event.value() == 42)
+            .any(|event| event.event_type() == EventType::ABSOLUTE
+                && event.code() == evdev::AbsoluteAxisCode::ABS_X.0
+                && event.value() == 42)
     );
     assert_eq!(
         pointer
@@ -753,6 +865,75 @@ fn selected_keyboards_keep_shared_modifiers_when_one_disconnects() {
             up(KeyCode::KEY_LEFTCTRL)
         ]
     );
+}
+
+#[test]
+#[ignore = "requires /dev/uinput and /dev/input access"]
+fn selected_keyboards_recover_independently_when_all_devices_are_missing() {
+    let _serial = serial();
+    let first = LinkedKeyboard::new();
+    let second = LinkedKeyboard::new();
+    let paths = [&first.link, &second.link].map(|path| path.to_string_lossy().into_owned());
+    let mut mapper = Mapper::start_selected(&paths, &[], json!({}));
+    assert!(runtime::status().waiting_for_device);
+
+    let wait_for_grab = |keyboard: &Keyboard| {
+        let mut observer = Device::open(&keyboard.path).unwrap();
+        wait_until(
+            "selected keyboard grab",
+            Duration::from_secs(3),
+            || match observer.grab() {
+                Ok(()) => {
+                    observer.ungrab().unwrap();
+                    None
+                }
+                Err(error) if error.raw_os_error() == Some(libc::EBUSY) => Some(()),
+                Err(error) => panic!("check keyboard grab: {error}"),
+            },
+        );
+    };
+    let mut first_device = first.plug("Tecloid e2e reconnect first");
+    wait_for_grab(&first_device);
+    first_device.tap(KeyCode::KEY_A);
+    assert_eq!(
+        mapper.wait_keys(2),
+        [down(KeyCode::KEY_A), up(KeyCode::KEY_A)]
+    );
+    assert!(!runtime::status().waiting_for_device);
+
+    let mut second_device = second.plug("Tecloid e2e reconnect second");
+    wait_for_grab(&second_device);
+    second_device.tap(KeyCode::KEY_B);
+    assert_eq!(
+        mapper.wait_keys(2),
+        [down(KeyCode::KEY_B), up(KeyCode::KEY_B)]
+    );
+    drop(first_device);
+    second_device.tap(KeyCode::KEY_C);
+    assert_eq!(
+        mapper.wait_keys(2),
+        [down(KeyCode::KEY_C), up(KeyCode::KEY_C)]
+    );
+    drop(second_device);
+    wait_until(
+        "all selected nodes disconnected",
+        Duration::from_secs(3),
+        || runtime::status().waiting_for_device.then_some(()),
+    );
+
+    let unrelated = first.plug("Tecloid e2e unrelated replacement");
+    thread::sleep(Duration::from_millis(1200));
+    assert!(runtime::status().waiting_for_device);
+    drop(unrelated);
+
+    let mut restored = first.plug("Tecloid e2e reconnect first");
+    wait_for_grab(&restored);
+    restored.tap(KeyCode::KEY_D);
+    assert_eq!(
+        mapper.wait_keys(2),
+        [down(KeyCode::KEY_D), up(KeyCode::KEY_D)]
+    );
+    assert!(!runtime::status().waiting_for_device);
 }
 
 #[test]
@@ -819,26 +1000,55 @@ fn selected_mice_keep_motion_and_clicks_on_their_own_clones() {
         physical
             .emit(&[*KeyEvent::new(KeyCode::BTN_LEFT, 0)])
             .unwrap();
-        let mut events = Vec::new();
-        wait_until("routed motion and click", Duration::from_secs(2), || {
-            events.extend(
-                outputs[index]
-                    .fetch_events()
-                    .ok()?
-                    .filter(|event| {
-                        event.event_type() == EventType::RELATIVE || is_key_change(event)
-                    })
-                    .map(|event| (event.event_type(), event.value())),
-            );
-            (events.len() >= 3).then_some(())
-        });
+        let events = read_pointer(&mut outputs[index], 3);
         assert_eq!(
-            events,
+            events
+                .iter()
+                .map(|event| (event.event_type(), event.code(), event.value()))
+                .collect::<Vec<_>>(),
             [
-                (EventType::RELATIVE, motion),
-                (EventType::KEY, 1),
-                (EventType::KEY, 0)
+                (
+                    EventType::RELATIVE,
+                    evdev::RelativeAxisCode::REL_X.0,
+                    motion
+                ),
+                (EventType::KEY, KeyCode::BTN_LEFT.code(), 1),
+                (EventType::KEY, KeyCode::BTN_LEFT.code(), 0)
             ]
         );
+        let mut other = Vec::new();
+        drain_pointer(&mut outputs[1 - index], &mut other);
+        assert!(
+            other.is_empty(),
+            "events reached the wrong clone: {other:?}"
+        );
     }
+
+    let left = KeyCode::BTN_LEFT;
+    first.emit(&[*KeyEvent::new(left, 1)]).unwrap();
+    assert_eq!(read_pointer(&mut outputs[0], 1)[0].code(), left.code());
+    drop(first);
+    wait_until(
+        "disconnected pointer clone",
+        Duration::from_secs(3),
+        || match outputs[0].fetch_events() {
+            Err(error) if error.raw_os_error() == Some(libc::ENODEV) => Some(()),
+            Err(error) if error.kind() == std::io::ErrorKind::WouldBlock => None,
+            Err(error) => panic!("read disconnected pointer clone: {error}"),
+            Ok(_) => None,
+        },
+    );
+
+    second.emit(&[*KeyEvent::new(left, 1)]).unwrap();
+    second.emit(&[*KeyEvent::new(left, 0)]).unwrap();
+    assert_eq!(
+        read_pointer(&mut outputs[1], 2)
+            .iter()
+            .map(|event| (event.event_type(), event.code(), event.value()))
+            .collect::<Vec<_>>(),
+        [
+            (EventType::KEY, left.code(), 1),
+            (EventType::KEY, left.code(), 0),
+        ]
+    );
 }
