@@ -3731,6 +3731,9 @@ msgstr "Tipkovnica ili miš često se prikazuje kao više sučelja: glavne tipke
 msgid "Interfaces: {}"
 msgstr "Sučelja: {}"
 
+msgid "Selected {} of {}"
+msgstr "Odabrano {} od {}"
+
 msgid "Show paths"
 msgstr "Prikaži putanje"
 

@@ -3734,6 +3734,9 @@ msgstr "Klawiatura lub mysz często widoczna jest jako kilka interfejsów: głó
 msgid "Interfaces: {}"
 msgstr "Interfejsy: {}"
 
+msgid "Selected {} of {}"
+msgstr "Wybrano {} z {}"
+
 msgid "Show paths"
 msgstr "Pokaż ścieżki"
 

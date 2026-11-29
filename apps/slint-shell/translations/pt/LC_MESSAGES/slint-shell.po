@@ -3739,6 +3739,9 @@ msgstr "Um teclado ou rato aparece muitas vezes como várias interfaces: teclas 
 msgid "Interfaces: {}"
 msgstr "Interfaces: {}"
 
+msgid "Selected {} of {}"
+msgstr "{} de {} selecionados"
+
 msgid "Show paths"
 msgstr "Mostrar caminhos"
 

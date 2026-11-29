@@ -3658,6 +3658,9 @@ msgstr "鍵盤或滑鼠常顯示為多個介面：主要按鍵、媒體鍵、電
 msgid "Interfaces: {}"
 msgstr "介面：{}"
 
+msgid "Selected {} of {}"
+msgstr "已選 {}/{}"
+
 msgid "Show paths"
 msgstr "顯示路徑"
 

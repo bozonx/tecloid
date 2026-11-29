@@ -3741,6 +3741,9 @@ msgstr "Клавіатура чи миша часто видна як кільк
 msgid "Interfaces: {}"
 msgstr "Інтерфейсів: {}"
 
+msgid "Selected {} of {}"
+msgstr "Вибрано {} з {}"
+
 msgid "Show paths"
 msgstr "Показати шляхи"
 

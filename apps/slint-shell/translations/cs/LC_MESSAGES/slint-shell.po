@@ -3725,6 +3725,9 @@ msgstr "Klávesnice nebo myš se často zobrazuje jako několik rozhraní: hlavn
 msgid "Interfaces: {}"
 msgstr "Rozhraní: {}"
 
+msgid "Selected {} of {}"
+msgstr "Vybráno {} z {}"
+
 msgid "Show paths"
 msgstr "Zobrazit cesty"
 

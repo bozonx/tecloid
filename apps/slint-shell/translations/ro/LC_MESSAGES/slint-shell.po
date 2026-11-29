@@ -3748,6 +3748,9 @@ msgstr "O tastatură sau un mouse apare adesea ca mai multe interfețe: taste pr
 msgid "Interfaces: {}"
 msgstr "Interfețe: {}"
 
+msgid "Selected {} of {}"
+msgstr "{} din {} selectate"
+
 msgid "Show paths"
 msgstr "Afișează căile"
 

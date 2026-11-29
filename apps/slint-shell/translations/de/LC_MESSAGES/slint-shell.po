@@ -3776,6 +3776,9 @@ msgstr "Eine Tastatur oder Maus erscheint oft als mehrere Schnittstellen: Hauptt
 msgid "Interfaces: {}"
 msgstr "Schnittstellen: {}"
 
+msgid "Selected {} of {}"
+msgstr "{} von {} ausgewählt"
+
 msgid "Show paths"
 msgstr "Pfade anzeigen"
 

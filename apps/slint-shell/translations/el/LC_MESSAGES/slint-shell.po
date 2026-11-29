@@ -3730,6 +3730,9 @@ msgstr "Ένα πληκτρολόγιο ή ποντίκι εμφανίζεται
 msgid "Interfaces: {}"
 msgstr "Διεπαφές: {}"
 
+msgid "Selected {} of {}"
+msgstr "Επιλεγμένα {} από {}"
+
 msgid "Show paths"
 msgstr "Εμφάνιση διαδρομών"
 

@@ -3703,6 +3703,9 @@ msgstr "კლავიატურა ან მაუსი ხშირად
 msgid "Interfaces: {}"
 msgstr "ინტერფეისები: {}"
 
+msgid "Selected {} of {}"
+msgstr "არჩეულია {} / {}"
+
 msgid "Show paths"
 msgstr "ბილიკების ჩვენება"
 

@@ -3760,6 +3760,9 @@ msgstr "Un clavier ou une souris apparaît souvent comme plusieurs interfaces : 
 msgid "Interfaces: {}"
 msgstr "Interfaces : {}"
 
+msgid "Selected {} of {}"
+msgstr "{} sur {} sélectionnés"
+
 msgid "Show paths"
 msgstr "Afficher les chemins"
 

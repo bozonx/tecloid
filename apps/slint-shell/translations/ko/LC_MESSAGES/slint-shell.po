@@ -3659,6 +3659,9 @@ msgstr "키보드나 마우스는 기본 키, 미디어 키, 전원 키, 펌웨�
 msgid "Interfaces: {}"
 msgstr "인터페이스: {}"
 
+msgid "Selected {} of {}"
+msgstr "{}/{}개 선택됨"
+
 msgid "Show paths"
 msgstr "경로 표시"
 

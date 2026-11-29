@@ -3722,6 +3722,9 @@ msgstr "Un teclado o ratón suele aparecer como varias interfaces: teclas princi
 msgid "Interfaces: {}"
 msgstr "Interfaces: {}"
 
+msgid "Selected {} of {}"
+msgstr "{} de {} seleccionados"
+
 msgid "Show paths"
 msgstr "Mostrar rutas"
 

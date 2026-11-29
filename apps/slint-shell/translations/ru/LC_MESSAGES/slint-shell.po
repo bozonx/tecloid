@@ -3429,6 +3429,9 @@ msgstr "Клавиатура или мышь часто видна как нес
 msgid "Interfaces: {}"
 msgstr "Интерфейсов: {}"
 
+msgid "Selected {} of {}"
+msgstr "Выбрано {} из {}"
+
 msgid "Show paths"
 msgstr "Показать пути"
 

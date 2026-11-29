@@ -3659,6 +3659,9 @@ msgstr "键盘或鼠标常显示为多个接口：主按键、媒体键、电源
 msgid "Interfaces: {}"
 msgstr "接口：{}"
 
+msgid "Selected {} of {}"
+msgstr "已选 {}/{}"
+
 msgid "Show paths"
 msgstr "显示路径"
 

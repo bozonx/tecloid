@@ -3708,6 +3708,9 @@ msgstr "Egy billentyűzet vagy egér gyakran több interfészként jelenik meg: 
 msgid "Interfaces: {}"
 msgstr "Interfészek: {}"
 
+msgid "Selected {} of {}"
+msgstr "{}/{} kijelölve"
+
 msgid "Show paths"
 msgstr "Útvonalak megjelenítése"
 

@@ -3706,6 +3706,9 @@ msgstr "Bir klavye veya fare çoğu zaman birkaç arayüz olarak görünür: ana
 msgid "Interfaces: {}"
 msgstr "Arayüzler: {}"
 
+msgid "Selected {} of {}"
+msgstr "{}/{} seçili"
+
 msgid "Show paths"
 msgstr "Yolları göster"
 

@@ -3703,6 +3703,9 @@ msgstr "Пернетақта не тінтуір жиі бірнеше инте�
 msgid "Interfaces: {}"
 msgstr "Интерфейстер: {}"
 
+msgid "Selected {} of {}"
+msgstr "{} / {} таңдалды"
+
 msgid "Show paths"
 msgstr "Жолдарды көрсету"
 

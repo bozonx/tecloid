@@ -3744,6 +3744,9 @@ msgstr "Una tastiera o un mouse appare spesso come più interfacce: tasti princi
 msgid "Interfaces: {}"
 msgstr "Interfacce: {}"
 
+msgid "Selected {} of {}"
+msgstr "{} di {} selezionati"
+
 msgid "Show paths"
 msgstr "Mostra percorsi"
 

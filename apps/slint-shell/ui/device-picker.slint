@@ -69,6 +69,8 @@ export struct InputNodeRow {
     partial: bool,
     heading: int,
     count: int,
+    /// Selected interfaces in a group header.
+    picked: int,
 }
 
 export global DeviceDialog {
@@ -276,7 +278,11 @@ export component DeviceDialogOverlay inherits DialogFrame {
                         Text { text: row.hint; max-width: 180px; overflow: elide; color: Theme.muted; font-size: Theme.font-caption; horizontal-alignment: right; }
                     }
                     if row.header: VerticalLayout { alignment: center;
-                        Text { text: @tr("Interfaces: {}", row.count); color: Theme.muted; font-size: Theme.font-caption; }
+                        Text {
+                            text: row.picked > 0 ? @tr("Selected {} of {}", row.picked, row.count) : @tr("Interfaces: {}", row.count);
+                            color: row.picked > 0 ? Theme.accent : Theme.muted;
+                            font-size: Theme.font-caption;
+                        }
                     }
                     if row.header: IconButton {
                         icon: row.expanded ? @image-url("icons/chevron-up.svg") : @image-url("icons/chevron-down.svg");

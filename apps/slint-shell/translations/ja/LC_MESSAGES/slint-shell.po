@@ -3670,6 +3670,9 @@ msgstr "キーボードやマウスは、メインキー、メディアキー、
 msgid "Interfaces: {}"
 msgstr "インターフェース: {}"
 
+msgid "Selected {} of {}"
+msgstr "{} / {} 個を選択"
+
 msgid "Show paths"
 msgstr "パスを表示"
 
