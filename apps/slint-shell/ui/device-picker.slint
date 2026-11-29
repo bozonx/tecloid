@@ -1,6 +1,6 @@
 import { ActionFocus } from "focus.slint";
 import { Button, CheckBox } from "std-widgets.slint";
-import { ButtonGroup, DialogFrame, FocusRing, IconButton, SearchField } from "controls.slint";
+import { ButtonGroup, DialogFrame, FocusRing, SearchField } from "controls.slint";
 import { ScrollView } from "scroll.slint";
 import { Locale, Message } from "i18n.slint";
 import { Theme } from "theme.slint";
@@ -57,7 +57,8 @@ export struct InputNode {
 
 /// `heading`: 0 a device or group row; 1 the foldable "System devices"
 /// header. `count` is the section size, or the number of interfaces in a
-/// group header. `hint` names the physical device in the flat tabs.
+/// group header. `hint` names the physical device, shown on the right in
+/// the flat tabs.
 export struct InputNodeRow {
     node: InputNode,
     hint: string,
@@ -117,7 +118,8 @@ export component InputNodeIssue inherits Text {
 
 /// One list row: checkbox, icon, name (with an optional path below) and
 /// trailing children. Without `checkable` the box is hidden and a click only
-/// fires `toggled`.
+/// fires `toggled`. With `separate-box` the row click fires `toggled` (e.g.
+/// expand a group) and only the box itself fires `box-toggled`.
 component DeviceToggle inherits Rectangle {
     in property <string> label;
     in property <string> detail;
@@ -128,8 +130,10 @@ component DeviceToggle inherits Rectangle {
     in property <bool> enabled;
     in property <bool> checkable: true;
     in property <bool> strong;
+    in property <bool> separate-box;
     in property <length> indent;
     callback toggled();
+    callback box-toggled();
     min-height: 36px;
     // The name elides instead of widening the list past the dialog.
     min-width: 200px;
@@ -138,8 +142,8 @@ component DeviceToggle inherits Rectangle {
     accessible-role: checkbox;
     accessible-label: root.label;
     accessible-enabled: root.enabled;
-    accessible-checkable: root.checkable;
-    accessible-checked: root.selected;
+    accessible-checkable: root.checkable && !root.separate-box;
+    accessible-checked: root.selected && !root.separate-box;
     accessible-action-default => { if root.enabled { root.toggled(); } }
     forward-focus: keys;
 
@@ -161,6 +165,22 @@ component DeviceToggle inherits Rectangle {
                 opacity: root.enabled ? 1.0 : 0.45;
                 if root.selected: Image { width: 12px; height: 12px; source: @image-url("icons/check.svg"); colorize: Theme.surface; }
                 if root.partial: Rectangle { width: 8px; height: 2px; background: Theme.surface; }
+                if root.separate-box: Rectangle {
+                    accessible-role: checkbox;
+                    accessible-label: root.label;
+                    accessible-enabled: root.enabled;
+                    accessible-checkable: true;
+                    accessible-checked: root.selected;
+                    accessible-action-default => { if root.enabled { root.box-toggled(); } }
+                    // A larger hit area than the 16px box.
+                    TouchArea {
+                        x: -6px; y: -6px; width: parent.width + 12px; height: parent.height + 12px;
+                        enabled: root.enabled; mouse-cursor: pointer;
+                        clicked => { box-keys.focus(); root.box-toggled(); }
+                    }
+                    box-keys := ActionFocus { enabled: root.enabled; focus-on-click: false; activated => { root.box-toggled(); } }
+                    FocusRing { x: -3px; y: -3px; width: parent.width + 6px; height: parent.height + 6px; focused: box-keys.has-focus; border-radius: 4px; }
+                }
             }
         }
         if root.has-icon: VerticalLayout { alignment: center; Image { width: 16px; height: 16px; source: root.icon; colorize: Theme.muted; } }
@@ -226,7 +246,7 @@ export component DeviceDialogOverlay inherits DialogFrame {
         viewport-width: self.visible-width;
                 accessible-role: list;
         accessible-label: @tr("Devices");
-        VerticalLayout { x: 0px; width: device-list.visible-width; spacing: Theme.space-2xs;
+        VerticalLayout { x: 0px; width: device-list.visible-width; spacing: Theme.space-2xs; alignment: start;
             if DeviceDialog.rows.length == 0: Text {
                 text: DeviceDialog.query == "" ? @tr("No devices found") : @tr("No matching items");
                 color: Theme.muted;
@@ -246,36 +266,39 @@ export component DeviceDialogOverlay inherits DialogFrame {
                 if row.heading == 0: DeviceToggle {
                     indent: row.nested ? 24px : 0px;
                     checkable: !row.header || row.node.bulk;
-                    has-icon: true;
+                    separate-box: row.header && row.node.bulk;
+                    // The flat tabs show only one kind: no kind icon or label.
+                    has-icon: row.header || DeviceDialog.tab == 0;
                     icon: row.header ? @image-url("icons/usb.svg")
                         : row.node.mouse ? @image-url("icons/mouse.svg")
                         : row.node.keyboard ? @image-url("icons/keyboard.svg")
                         : @image-url("icons/usb.svg");
                     label: row.node.label;
-                    detail: row.header ? "" : DeviceDialog.show-paths && row.hint != "" ? row.hint + " · " + row.node.path
-                        : DeviceDialog.show-paths ? row.node.path : row.hint;
+                    detail: DeviceDialog.show-paths && !row.header ? row.node.path : "";
                     selected: row.selected;
                     partial: row.partial;
                     enabled: root.enabled && (row.header ? (!row.node.bulk || row.node.supported || row.selected || row.partial)
                         : (row.selected || (row.node.supported && !row.node.denied)));
                     toggled => {
-                        if row.header && !row.node.bulk { DeviceDialog.expand(row.node.group-id); }
+                        if row.header { DeviceDialog.expand(row.node.group-id); }
                         else { DeviceDialog.toggle(row); }
                     }
+                    box-toggled => { DeviceDialog.toggle(row); }
                     if !row.header: VerticalLayout { alignment: center;
                         InputNodeIssue { node: row.node; horizontal-alignment: right; }
                     }
-                    if !row.header: VerticalLayout { alignment: center;
+                    if !row.header && DeviceDialog.tab == 0: VerticalLayout { alignment: center;
                         InputNodeLabels { node: row.node; min-width: 96px; horizontal-alignment: right; }
+                    }
+                    if !row.header && DeviceDialog.tab != 0 && row.hint != "": VerticalLayout { alignment: center;
+                        Text { text: row.hint; max-width: 180px; overflow: elide; color: Theme.muted; font-size: Theme.font-caption; horizontal-alignment: right; }
                     }
                     if row.header: VerticalLayout { alignment: center;
                         Text { text: @tr("Interfaces: {}", row.count); color: Theme.muted; font-size: Theme.font-caption; }
                     }
-                    if row.header: IconButton {
-                        icon: row.expanded ? @image-url("icons/chevron-up.svg") : @image-url("icons/chevron-down.svg");
-                        label: row.node.label;
-                        size: 28px;
-                        clicked => { DeviceDialog.expand(row.node.group-id); }
+                    if row.header: VerticalLayout { alignment: center;
+                        Image { width: 16px; height: 16px; colorize: Theme.muted; accessible-role: none;
+                            source: row.expanded ? @image-url("icons/chevron-up.svg") : @image-url("icons/chevron-down.svg"); }
                     }
                 }
             }
