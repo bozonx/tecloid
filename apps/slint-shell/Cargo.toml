@@ -45,10 +45,9 @@ wayland-backend = { version = "0.3", features = ["client_system"] }
 wayland-protocols = { workspace = true, features = ["client", "staging"] }
 
 [target.'cfg(any(target_os = "windows", target_os = "macos"))'.dependencies]
-global-hotkey = "0.8"
+global-hotkey = "0.10"
 dirs.workspace = true
-# 0.24 shares muda 0.19 with the Slint winit backend; 0.25+ adds a second muda.
-tray-icon = "0.24"
+tray-icon = "0.27"
 
 [target.'cfg(target_os = "macos")'.dependencies]
 enigo = "0.6"

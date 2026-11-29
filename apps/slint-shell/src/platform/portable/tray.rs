@@ -4,7 +4,7 @@ use crate::{
     command::{Command, Dispatch, Source},
     i18n::{self, Language, TrayItem},
 };
-use std::{cell::Cell, collections::HashMap, time::Instant};
+use std::{cell::Cell, collections::HashMap, sync::Arc, time::Instant};
 use tecloid_core::gamemode::GameModeStatus;
 use tray_icon::{
     Icon, TrayIcon, TrayIconBuilder,
@@ -113,11 +113,11 @@ pub fn start(dispatch: Dispatch) -> Result<Handle, Box<dyn std::error::Error>> {
     for (_, item) in &items {
         menu.append(item)?;
     }
-    MenuEvent::set_event_handler(Some(move |event: MenuEvent| {
+    MenuEvent::set_event_handler(Some(Arc::new(move |event: MenuEvent| {
         if let Some(command) = commands.get(&event.id) {
             let _ = dispatch(command.clone(), Source::Tray, Instant::now(), None);
         }
-    }));
+    })));
     let icon = TrayIconBuilder::new()
         .with_tooltip(i18n::application_name(Language::English))
         .with_icon(icon(false)?)
