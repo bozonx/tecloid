@@ -3055,8 +3055,8 @@ msgid ""
 "The text was not typed: the input tool failed. See the application log."
 msgstr "Text nebyl napsán: nástroj pro zadávání selhal. Viz protokol aplikace."
 
-msgid "Changes saved, but the mapper is still using the previous settings. Restart the mapper."
-msgstr "Změny byly uloženy, ale mapovač stále používá předchozí nastavení. Restartujte mapovač."
+msgid "Changes saved, but the mapper could not apply them. Details are in the application log."
+msgstr "Změny byly uloženy, ale mapper je nemohl použít. Podrobnosti jsou v protokolu aplikace."
 
 msgid "The operation failed. See the application log."
 msgstr "Operace se nezdařila. Viz protokol aplikace."

@@ -360,8 +360,11 @@ impl super::autosave::Draft for State {
     fn save(&mut self, ui: &SettingsWindow, document: &Document) {
         self.autosave.cancel();
         let message = save(ui, document, self);
+        let shown = crate::notifications::report(ui, &message);
+        // A mapper that missed the change is a one-off toast, not a lasting page status.
+        let lasting = !matches!(message, Msg::SavedMapperNotUpdated(_));
         ui.global::<SettingsEditor>()
-            .set_message(crate::notifications::report(ui, &message));
+            .set_message(if lasting { shown } else { Msg::None.to_ui() });
     }
 }
 

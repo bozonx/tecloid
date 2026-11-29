@@ -3070,8 +3070,8 @@ msgstr ""
 "Il testo non è stato digitato: lo strumento di immissione non è riuscito. "
 "Consulta il registro dell'applicazione."
 
-msgid "Changes saved, but the mapper is still using the previous settings. Restart the mapper."
-msgstr "Modifiche salvate, ma il mapper usa ancora le impostazioni precedenti. Riavvia il mapper."
+msgid "Changes saved, but the mapper could not apply them. Details are in the application log."
+msgstr "Modifiche salvate, ma il mapper non è riuscito ad applicarle. I dettagli sono nel registro dell’applicazione."
 
 msgid "The operation failed. See the application log."
 msgstr "L'operazione è fallita. Consulta il registro dell'applicazione."

@@ -2991,8 +2991,8 @@ msgid ""
 "The text was not typed: the input tool failed. See the application log."
 msgstr "未输入文本：输入工具出错。请查看应用日志。"
 
-msgid "Changes saved, but the mapper is still using the previous settings. Restart the mapper."
-msgstr "更改已保存，但映射器仍在使用之前的设置。请重启映射器。"
+msgid "Changes saved, but the mapper could not apply them. Details are in the application log."
+msgstr "更改已保存，但映射器无法应用这些更改。详细信息见应用日志。"
 
 msgid "The operation failed. See the application log."
 msgstr "操作失败。请查看应用日志。"

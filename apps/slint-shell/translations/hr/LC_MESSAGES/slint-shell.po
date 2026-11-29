@@ -3063,8 +3063,8 @@ msgid ""
 "The text was not typed: the input tool failed. See the application log."
 msgstr "Tekst nije upisan: alat za unos nije uspio. Pogledajte zapisnik aplikacije."
 
-msgid "Changes saved, but the mapper is still using the previous settings. Restart the mapper."
-msgstr "Promjene su spremljene, ali maper i dalje koristi prethodne postavke. Ponovno pokrenite maper."
+msgid "Changes saved, but the mapper could not apply them. Details are in the application log."
+msgstr "Promjene su spremljene, ali mapper ih nije mogao primijeniti. Pojedinosti su u zapisniku aplikacije."
 
 msgid "The operation failed. See the application log."
 msgstr "Operacija nije uspjela. Pogledajte zapisnik aplikacije."

@@ -3066,8 +3066,8 @@ msgstr ""
 "O texto não foi digitado: a ferramenta de entrada falhou. Consulte o log do "
 "aplicativo."
 
-msgid "Changes saved, but the mapper is still using the previous settings. Restart the mapper."
-msgstr "Alterações salvas, mas o mapeador ainda está usando as configurações anteriores. Reinicie o mapeador."
+msgid "Changes saved, but the mapper could not apply them. Details are in the application log."
+msgstr "Alterações guardadas, mas o mapeador não conseguiu aplicá-las. Os detalhes estão no registo da aplicação."
 
 msgid "The operation failed. See the application log."
 msgstr "A operação falhou. Consulte o log do aplicativo."

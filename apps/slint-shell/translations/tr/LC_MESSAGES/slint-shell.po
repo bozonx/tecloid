@@ -3037,8 +3037,8 @@ msgid ""
 "The text was not typed: the input tool failed. See the application log."
 msgstr "Metin yazılmadı: giriş aracı başarısız oldu. Uygulama günlüğüne bakın."
 
-msgid "Changes saved, but the mapper is still using the previous settings. Restart the mapper."
-msgstr "Değişiklikler kaydedildi ancak eşleyici önceki ayarları kullanmaya devam ediyor. Eşleyiciyi yeniden başlatın."
+msgid "Changes saved, but the mapper could not apply them. Details are in the application log."
+msgstr "Değişiklikler kaydedildi ancak eşleyici bunları uygulayamadı. Ayrıntılar uygulama günlüğünde."
 
 msgid "The operation failed. See the application log."
 msgstr "İşlem başarısız oldu. Uygulama günlüğüne bakın."

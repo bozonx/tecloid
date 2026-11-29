@@ -3071,8 +3071,8 @@ msgid ""
 "The text was not typed: the input tool failed. See the application log."
 msgstr "Текст не введено: помилка інструмента введення. Перегляньте журнал програми."
 
-msgid "Changes saved, but the mapper is still using the previous settings. Restart the mapper."
-msgstr "Зміни збережено, але мапер продовжує використовувати попередні налаштування. Перезапустіть мапер."
+msgid "Changes saved, but the mapper could not apply them. Details are in the application log."
+msgstr "Зміни збережено, але мапер не зміг їх застосувати. Подробиці в журналі застосунку."
 
 msgid "The operation failed. See the application log."
 msgstr "Операція не вдалася. Перегляньте журнал програми."

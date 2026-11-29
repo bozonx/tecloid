@@ -311,7 +311,8 @@ export component SettingsPage inherits PageLayout {
     max-width: Theme.unbounded;
     path-clipboard := TextInput { visible: false; width: 0px; height: 0px; }
     function copy-path(value: string) { path-clipboard.text = value; path-clipboard.select-all(); path-clipboard.copy(); NotificationCenter.send({ id: "copied" }); }
-    if SettingsEditor.message.id != "": Text { accessible-live-region: assertive; text: Locale.text(SettingsEditor.message); color: Theme.error; wrap: word-wrap; }
+    // Lasting problems already appear in the window banner above the page.
+    if SettingsEditor.message.id != "" && !NotificationCenter.is-problem(SettingsEditor.message.id): Text { accessible-live-region: assertive; text: Locale.text(SettingsEditor.message); color: Theme.error; wrap: word-wrap; }
     HorizontalLayout {
         padding: 0px;
         spacing: Theme.space-xl;

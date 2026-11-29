@@ -3035,8 +3035,8 @@ msgid ""
 "The text was not typed: the input tool failed. See the application log."
 msgstr "A szöveg nem lett begépelve: a beviteli eszköz hibát jelzett. Lásd az alkalmazásnaplót."
 
-msgid "Changes saved, but the mapper is still using the previous settings. Restart the mapper."
-msgstr "A módosítások mentve, de a leképező továbbra is a korábbi beállításokat használja. Indítsa újra a leképezőt."
+msgid "Changes saved, but the mapper could not apply them. Details are in the application log."
+msgstr "A módosítások mentve, de a leképező nem tudta alkalmazni őket. A részletek az alkalmazás naplójában találhatók."
 
 msgid "The operation failed. See the application log."
 msgstr "A művelet meghiúsult. Lásd az alkalmazásnaplót."

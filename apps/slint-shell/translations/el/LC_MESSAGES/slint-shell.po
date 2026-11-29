@@ -3054,8 +3054,8 @@ msgstr ""
 "Το κείμενο δεν πληκτρολογήθηκε: το εργαλείο εισαγωγής απέτυχε. Δείτε το "
 "αρχείο καταγραφής της εφαρμογής."
 
-msgid "Changes saved, but the mapper is still using the previous settings. Restart the mapper."
-msgstr "Οι αλλαγές αποθηκεύτηκαν, αλλά ο αντιστοιχιστής εξακολουθεί να χρησιμοποιεί τις προηγούμενες ρυθμίσεις. Επανεκκινήστε τον αντιστοιχιστή."
+msgid "Changes saved, but the mapper could not apply them. Details are in the application log."
+msgstr "Οι αλλαγές αποθηκεύτηκαν, αλλά ο mapper δεν μπόρεσε να τις εφαρμόσει. Λεπτομέρειες στο αρχείο καταγραφής της εφαρμογής."
 
 msgid "The operation failed. See the application log."
 msgstr "Η λειτουργία απέτυχε. Δείτε το αρχείο καταγραφής της εφαρμογής."

@@ -3105,8 +3105,8 @@ msgstr ""
 "Der Text wurde nicht eingegeben: Das Eingabetool ist fehlgeschlagen. Siehe "
 "Anwendungsprotokoll."
 
-msgid "Changes saved, but the mapper is still using the previous settings. Restart the mapper."
-msgstr "Änderungen gespeichert, aber der Mapper verwendet noch die vorherigen Einstellungen. Starten Sie den Mapper neu."
+msgid "Changes saved, but the mapper could not apply them. Details are in the application log."
+msgstr "Änderungen gespeichert, aber der Mapper konnte sie nicht übernehmen. Details stehen im Anwendungsprotokoll."
 
 msgid "The operation failed. See the application log."
 msgstr "Der Vorgang ist fehlgeschlagen. Siehe Anwendungsprotokoll."

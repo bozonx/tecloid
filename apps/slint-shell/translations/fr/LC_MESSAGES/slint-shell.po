@@ -3091,8 +3091,8 @@ msgid ""
 "The text was not typed: the input tool failed. See the application log."
 msgstr "Le texte n'a pas été saisi : l'outil de saisie a échoué. Consultez le journal de l'application."
 
-msgid "Changes saved, but the mapper is still using the previous settings. Restart the mapper."
-msgstr "Modifications enregistrées, mais le mappeur utilise toujours les anciens paramètres. Redémarrez le mappeur."
+msgid "Changes saved, but the mapper could not apply them. Details are in the application log."
+msgstr "Modifications enregistrées, mais le mapper n’a pas pu les appliquer. Détails dans le journal de l’application."
 
 msgid "The operation failed. See the application log."
 msgstr "L'opération a échoué. Consultez le journal de l'application."

@@ -3071,8 +3071,8 @@ msgstr ""
 "Textul nu a fost introdus: instrumentul de introducere a eșuat. Vedeți "
 "jurnalul aplicației."
 
-msgid "Changes saved, but the mapper is still using the previous settings. Restart the mapper."
-msgstr "Modificările au fost salvate, dar mapperul folosește în continuare setările anterioare. Reporniți mapperul."
+msgid "Changes saved, but the mapper could not apply them. Details are in the application log."
+msgstr "Modificările au fost salvate, dar mapperul nu le-a putut aplica. Detalii în jurnalul aplicației."
 
 msgid "The operation failed. See the application log."
 msgstr "Operația a eșuat. Vedeți jurnalul aplicației."

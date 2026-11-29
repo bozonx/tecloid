@@ -2999,8 +2999,8 @@ msgid ""
 "The text was not typed: the input tool failed. See the application log."
 msgstr "テキストは入力されませんでした: 入力ツールでエラーが発生しました。アプリのログを参照してください。"
 
-msgid "Changes saved, but the mapper is still using the previous settings. Restart the mapper."
-msgstr "変更は保存されましたが、マッパーは以前の設定を使用しています。マッパーを再起動してください。"
+msgid "Changes saved, but the mapper could not apply them. Details are in the application log."
+msgstr "変更は保存されましたが、マッパーに適用できませんでした。詳細はアプリのログを確認してください。"
 
 msgid "The operation failed. See the application log."
 msgstr "操作に失敗しました。アプリのログを参照してください。"

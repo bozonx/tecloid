@@ -3048,8 +3048,8 @@ msgid ""
 "The text was not typed: the input tool failed. See the application log."
 msgstr "No se escribió el texto: falló la herramienta de entrada. Consulte el registro de la aplicación."
 
-msgid "Changes saved, but the mapper is still using the previous settings. Restart the mapper."
-msgstr "Los cambios se han guardado, pero el mapeador sigue usando la configuración anterior. Reinicie el mapeador."
+msgid "Changes saved, but the mapper could not apply them. Details are in the application log."
+msgstr "Cambios guardados, pero el mapeador no pudo aplicarlos. Los detalles están en el registro de la aplicación."
 
 msgid "The operation failed. See the application log."
 msgstr "La operación falló. Consulte el registro de la aplicación."

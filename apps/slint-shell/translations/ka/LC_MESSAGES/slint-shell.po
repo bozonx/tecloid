@@ -3034,8 +3034,8 @@ msgid ""
 "The text was not typed: the input tool failed. See the application log."
 msgstr "ტექსტი არ აიკრიფა: შეყვანის ხელსაწყომ შეცდომა დაუშვა. ნახეთ აპლიკაციის ჟურნალი."
 
-msgid "Changes saved, but the mapper is still using the previous settings. Restart the mapper."
-msgstr "ცვლილებები შენახულია, მაგრამ მაპერი კვლავ წინა პარამეტრებს იყენებს. გადატვირთეთ მაპერი."
+msgid "Changes saved, but the mapper could not apply them. Details are in the application log."
+msgstr "ცვლილებები შენახულია, მაგრამ მეპერმა ვერ გამოიყენა ისინი. დეტალები აპლიკაციის ჟურნალშია."
 
 msgid "The operation failed. See the application log."
 msgstr "ოპერაცია ვერ შესრულდა. ნახეთ აპლიკაციის ჟურნალი."

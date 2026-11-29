@@ -3065,8 +3065,8 @@ msgid ""
 "The text was not typed: the input tool failed. See the application log."
 msgstr "Tekst nie został wpisany: narzędzie wprowadzania zawiodło. Zobacz dziennik aplikacji."
 
-msgid "Changes saved, but the mapper is still using the previous settings. Restart the mapper."
-msgstr "Zmiany zapisano, ale maper nadal używa poprzednich ustawień. Uruchom maper ponownie."
+msgid "Changes saved, but the mapper could not apply them. Details are in the application log."
+msgstr "Zmiany zapisano, ale mapper nie mógł ich zastosować. Szczegóły są w dzienniku aplikacji."
 
 msgid "The operation failed. See the application log."
 msgstr "Operacja nie powiodła się. Zobacz dziennik aplikacji."
