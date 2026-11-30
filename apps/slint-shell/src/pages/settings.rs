@@ -729,7 +729,7 @@ fn device_offset(choices: ModelRc<DeviceChoice>, index: i32, row: i32, heading: 
         .sum()
 }
 
-fn refresh_devices(ui: &SettingsWindow) {
+pub(crate) fn refresh_devices(ui: &SettingsWindow) {
     discover_devices(ui, tecloid_core::mapper::runtime::discover_input_devices);
 }
 
@@ -1055,6 +1055,12 @@ pub(super) fn bind(ui: &SettingsWindow, document: &Rc<Document>) {
 
     on!(ui, e.on_refresh_devices => |ui| {
         refresh_devices(&ui);
+    });
+
+    on!(ui, e.on_refresh_visible_devices => |ui| {
+        if ui.window().is_visible() {
+            ui.global::<SettingsEditor>().invoke_refresh_devices();
+        }
     });
 
     on!(ui, e.on_select_device, doc = document => |ui, value| {

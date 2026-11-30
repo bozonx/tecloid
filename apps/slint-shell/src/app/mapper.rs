@@ -58,7 +58,10 @@ pub(super) fn forward_core_events() -> Result<tecloid_core::events::Subscription
                 }
             }
         }),
-        CoreEvent::MapperDeviceChanged => post(|app| app.refresh_mapper_status()),
+        CoreEvent::MapperDeviceChanged => post(|app| {
+            app.refresh_mapper_status();
+            pages::refresh_devices(&app.settings);
+        }),
         CoreEvent::MapperStopped(error) => {
             let error = error.clone();
             post(move |app| {

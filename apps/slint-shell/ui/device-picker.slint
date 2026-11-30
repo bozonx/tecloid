@@ -110,12 +110,11 @@ export component InputNodeIcon inherits Image {
     colorize: Theme.muted;
 }
 
-/// Problem with a device, or empty.
-export component InputNodeIssue inherits Text {
+export component InputNodeStatus inherits Text {
     in property <InputNode> node;
-    text: root.node.missing ? @tr("Not connected") : root.node.denied ? @tr("No access") : !root.node.supported ? @tr("Not suitable") : "";
+    text: root.node.missing ? @tr("Not connected") : root.node.denied ? @tr("No access") : !root.node.supported ? @tr("Not suitable") : @tr("Connected");
     font-size: Theme.font-caption;
-    color: Theme.warning;
+    color: root.node.missing || root.node.denied || !root.node.supported ? Theme.warning : Theme.muted;
 }
 
 /// One list row: checkbox, icon, name (with an optional path below) and
@@ -269,7 +268,7 @@ export component DeviceDialogOverlay inherits DialogFrame {
                         else { DeviceDialog.toggle(row); }
                     }
                     if !row.header: VerticalLayout { alignment: center;
-                        InputNodeIssue { node: row.node; horizontal-alignment: right; }
+                        InputNodeStatus { node: row.node; horizontal-alignment: right; }
                     }
                     if !row.header && DeviceDialog.tab == 0: VerticalLayout { alignment: center;
                         InputNodeLabels { node: row.node; min-width: 96px; horizontal-alignment: right; }

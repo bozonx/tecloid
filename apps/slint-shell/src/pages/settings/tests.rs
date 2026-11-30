@@ -676,6 +676,30 @@ fn quitting_can_retry_a_write_failure_or_discard_only_unsaved_settings() {
 }
 
 #[test]
+#[cfg(target_os = "linux")]
+fn discovery_updates_the_selected_device_summary() {
+    let (_dir, document, ui) = bound_settings();
+    document
+        .edit(View::Settings, |config| {
+            config.update_settings(|settings| {
+                settings.input_device_paths = vec!["/dev/input/event2".into()];
+            })
+        })
+        .unwrap();
+    let dialog = ui.global::<crate::ui::DeviceDialog>();
+    for (devices, missing) in [
+        (input_devices(), false),
+        (Vec::new(), true),
+        (input_devices(), false),
+    ] {
+        publish_devices(&ui, Ok(found(devices)));
+        let row = dialog.get_summary().row_data(0).unwrap();
+        assert_eq!(row.path, "/dev/input/event2");
+        assert_eq!(row.missing, missing);
+    }
+}
+
+#[test]
 fn discovery_failure_preserves_last_success_and_recovery_clears_the_error() {
     let (_dir, _document, ui) = bound_settings();
     let e = ui.global::<SettingsEditor>();
