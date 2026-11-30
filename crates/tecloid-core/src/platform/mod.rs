@@ -103,9 +103,7 @@ pub(crate) fn remappable_input(path: &Path) -> bool {
     if path.parent() != Some(Path::new(INPUT_DIR)) {
         return true;
     }
-    // The nodes the udev rule opens, as in discovery.
-    crate::mapper::linux::capabilities::of_path(&path)
-        .map_or(true, |capabilities| capabilities.wants_access())
+    crate::mapper::linux::expects_access(&path)
 }
 
 /// Check the device access the mapper needs before it is started, without

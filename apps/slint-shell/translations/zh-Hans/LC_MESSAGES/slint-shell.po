@@ -3676,3 +3676,12 @@ msgstr "设备发送了系统无法识别的代码。请使用 udev hwdb 定义�
 
 msgid "If the window does not receive the button, start the mapper and select this device to capture it."
 msgstr "如果窗口没有收到按钮事件，请启动映射器并选择此设备来捕获该按钮。"
+
+msgid "No access · Install rules"
+msgstr "无法访问 · 安装规则"
+
+msgid "No access · Check session"
+msgstr "无法访问 · 检查会话"
+
+msgid "No access · Outside Tecloid rules"
+msgstr "无法访问 · 不在 Tecloid 规则范围内"

@@ -3739,3 +3739,12 @@ msgstr "El dispositivo envía un código que el sistema no reconoce. Defínelo c
 
 msgid "If the window does not receive the button, start the mapper and select this device to capture it."
 msgstr "Si la ventana no recibe el botón, inicia el mapeador y selecciona este dispositivo para capturarlo."
+
+msgid "No access · Install rules"
+msgstr "Sin acceso · Instala las reglas"
+
+msgid "No access · Check session"
+msgstr "Sin acceso · Comprueba la sesión"
+
+msgid "No access · Outside Tecloid rules"
+msgstr "Sin acceso · Fuera de las reglas de Tecloid"

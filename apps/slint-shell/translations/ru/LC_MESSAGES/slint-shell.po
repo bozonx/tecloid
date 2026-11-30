@@ -3446,3 +3446,12 @@ msgstr "Устройство отправляет неизвестный сис�
 
 msgid "If the window does not receive the button, start the mapper and select this device to capture it."
 msgstr "Если окно не получает нажатие, запустите маппер и выберите это устройство, чтобы захватить кнопку."
+
+msgid "No access · Install rules"
+msgstr "Нет доступа · Установите правила"
+
+msgid "No access · Check session"
+msgstr "Нет доступа · Проверьте сессию"
+
+msgid "No access · Outside Tecloid rules"
+msgstr "Нет доступа · Вне правил Tecloid"

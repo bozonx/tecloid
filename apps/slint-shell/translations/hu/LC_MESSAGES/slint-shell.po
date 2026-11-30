@@ -3725,3 +3725,12 @@ msgstr "Az eszköz a rendszer számára ismeretlen kódot küld. Adja meg a kód
 
 msgid "If the window does not receive the button, start the mapper and select this device to capture it."
 msgstr "Ha az ablak nem érzékeli a gombnyomást, indítsa el a leképezőt, és válassza ki ezt az eszközt a rögzítéshez."
+
+msgid "No access · Install rules"
+msgstr "Nincs hozzáférés · Telepítse a szabályokat"
+
+msgid "No access · Check session"
+msgstr "Nincs hozzáférés · Ellenőrizze a munkamenetet"
+
+msgid "No access · Outside Tecloid rules"
+msgstr "Nincs hozzáférés · A Tecloid szabályai nem vonatkoznak rá"

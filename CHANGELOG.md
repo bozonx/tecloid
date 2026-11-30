@@ -6,6 +6,9 @@ New entries go under `[Unreleased]`; `cargo release` turns it into a dated versi
 
 ## [Unreleased]
 
+- On Linux, list HID macro pads and other keyboard interfaces even when access is denied. The picker explains whether to install the permissions rules or check the local session. Updated udev rules cover separate HID key interfaces.
+- On Linux, overlapping clicks on different pointers reach their own virtual devices. Disconnecting one pointer leaves the other pointer's held button in place.
+
 - On Linux, capture and remap the full evdev mouse button block and uncatalogued keyboard keys, including gaming-device macro keys.
 
 - On KDE Plasma Wayland, GNOME Wayland with the Tecloid extension, and X11, clicking the tray icon brings an open settings window to the current desktop. Clicking again hides it.

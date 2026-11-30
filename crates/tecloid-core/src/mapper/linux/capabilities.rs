@@ -229,10 +229,8 @@ impl Capabilities {
         self.mouse().is_ok() && self.keys.has(BTN_RIGHT)
     }
 
-    /// Whether denied access to this node is worth reporting: the
-    /// keyboards, mice and touchpads the udev rule opens to the session.
-    /// Power buttons, hotkey and media nodes stay closed under that rule,
-    /// so their denial must not look like a setup problem.
+    /// Common candidates for access diagnostics, including when udev metadata
+    /// is unavailable. Separate HID keyboard interfaces are handled by discovery.
     pub(crate) fn wants_access(&self) -> bool {
         self.looks_like_keyboard() || self.mouse().is_ok()
     }

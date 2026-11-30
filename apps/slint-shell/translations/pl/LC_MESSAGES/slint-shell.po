@@ -3751,3 +3751,12 @@ msgstr "Urządzenie wysyła kod nieznany systemowi. Zdefiniuj go za pomocą udev
 
 msgid "If the window does not receive the button, start the mapper and select this device to capture it."
 msgstr "Jeśli okno nie odbiera naciśnięcia przycisku, uruchom mapowanie i wybierz to urządzenie, aby je przechwycić."
+
+msgid "No access · Install rules"
+msgstr "Brak dostępu · Zainstaluj reguły"
+
+msgid "No access · Check session"
+msgstr "Brak dostępu · Sprawdź sesję"
+
+msgid "No access · Outside Tecloid rules"
+msgstr "Brak dostępu · Poza regułami Tecloid"

@@ -50,6 +50,7 @@ export struct InputNode {
     touchpad: bool,
     supported: bool,
     denied: bool,
+    access-hint: Message,
     missing: bool,
     /// Neither a keyboard, a mouse nor a touchpad: folded under "Other devices".
     system: bool,
@@ -112,7 +113,10 @@ export component InputNodeIcon inherits Image {
 
 export component InputNodeStatus inherits Text {
     in property <InputNode> node;
-    text: root.node.missing ? @tr("Not connected") : root.node.denied ? @tr("No access") : !root.node.supported ? @tr("Not suitable") : @tr("Connected");
+    in property <bool> compact;
+    text: root.node.missing ? @tr("Not connected")
+        : root.node.denied ? (root.compact || root.node.access-hint.id == "" ? @tr("No access") : Locale.text(root.node.access-hint))
+        : !root.node.supported ? @tr("Not suitable") : @tr("Connected");
     font-size: Theme.font-caption;
     color: root.node.missing || root.node.denied || !root.node.supported ? Theme.warning : Theme.muted;
 }

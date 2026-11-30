@@ -3720,3 +3720,12 @@ msgstr "მოწყობილობა აგზავნის სისტ�
 
 msgid "If the window does not receive the button, start the mapper and select this device to capture it."
 msgstr "თუ ფანჯარა ღილაკის დაჭერას ვერ იღებს, გაუშვით გადამსახველი და აირჩიეთ ეს მოწყობილობა დაჭერის დასაფიქსირებლად."
+
+msgid "No access · Install rules"
+msgstr "წვდომა არ არის · დააყენეთ წესები"
+
+msgid "No access · Check session"
+msgstr "წვდომა არ არის · შეამოწმეთ სესია"
+
+msgid "No access · Outside Tecloid rules"
+msgstr "წვდომა არ არის · Tecloid-ის წესების მიღმა"

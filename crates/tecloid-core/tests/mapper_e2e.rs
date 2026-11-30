@@ -962,9 +962,10 @@ fn selected_mice_keep_motion_and_clicks_on_their_own_clones() {
     let _serial = serial();
 
     let mouse = |name: &str| {
-        let keys: AttributeSet<KeyCode> = [KeyCode::BTN_LEFT, KeyCode::BTN_RIGHT]
-            .into_iter()
-            .collect();
+        let keys: AttributeSet<KeyCode> =
+            [KeyCode::BTN_LEFT, KeyCode::BTN_RIGHT, KeyCode::BTN_SIDE]
+                .into_iter()
+                .collect();
         let axes: AttributeSet<evdev::RelativeAxisCode> = [
             evdev::RelativeAxisCode::REL_X,
             evdev::RelativeAxisCode::REL_Y,
@@ -993,8 +994,12 @@ fn selected_mice_keep_motion_and_clicks_on_their_own_clones() {
     let (mut first, first_path) = mouse(names[0]);
     let (mut second, second_path) = mouse(names[1]);
     let existing: Vec<_> = evdev::enumerate().map(|(path, _)| path).collect();
-    runtime::start_selected(&[], &[first_path, second_path], Default::default()).unwrap();
-    let _mapper = Mapper { output: None };
+    let mut keyboard = Keyboard::new();
+    let mut mapper = Mapper::start_selected(
+        std::slice::from_ref(&keyboard.path),
+        &[first_path, second_path],
+        json!({ "rules": [{ "key": "MouseBack", "tapAction": "KeyA" }] }),
+    );
     let mut outputs = names.map(|name| {
         let mut output = wait_until("pointer clone", Duration::from_secs(2), || {
             evdev::enumerate()
@@ -1044,9 +1049,38 @@ fn selected_mice_keep_motion_and_clicks_on_their_own_clones() {
         );
     }
 
+    // Both physical presses belong to one rule invocation. Neither clone
+    // receives a side-button event.
+    let side = KeyCode::BTN_SIDE;
+    first.emit(&[*KeyEvent::new(side, 1)]).unwrap();
+    second.emit(&[*KeyEvent::new(side, 1)]).unwrap();
+    for mouse in [&mut first, &mut second] {
+        mouse.emit(&[*KeyEvent::new(side, 0)]).unwrap();
+    }
+    assert_eq!(mapper.keys(), [down(KeyCode::KEY_A), up(KeyCode::KEY_A)]);
+    for output in &mut outputs {
+        let mut unexpected = Vec::new();
+        drain_pointer(output, &mut unexpected);
+        assert!(
+            unexpected.is_empty(),
+            "mapped button reached a clone: {unexpected:?}"
+        );
+    }
+
+    keyboard.send(KeyCode::KEY_LEFTCTRL, true);
     let left = KeyCode::BTN_LEFT;
     first.emit(&[*KeyEvent::new(left, 1)]).unwrap();
     assert_eq!(read_pointer(&mut outputs[0], 1)[0].code(), left.code());
+    second.emit(&[*KeyEvent::new(left, 1)]).unwrap();
+    let down = read_pointer(&mut outputs[1], 1);
+    assert_eq!((down[0].code(), down[0].value()), (left.code(), 1));
+    let ctrl_down = mapper.wait_key_events(1);
+    assert_eq!(ctrl_down.len(), 1);
+    assert_eq!(
+        (ctrl_down[0].code, ctrl_down[0].down),
+        (KeyCode::KEY_LEFTCTRL, true)
+    );
+    assert!(ctrl_down[0].time <= down[0].timestamp());
     drop(first);
     wait_until(
         "disconnected pointer clone",
@@ -1059,16 +1093,15 @@ fn selected_mice_keep_motion_and_clicks_on_their_own_clones() {
         },
     );
 
-    second.emit(&[*KeyEvent::new(left, 1)]).unwrap();
-    second.emit(&[*KeyEvent::new(left, 0)]).unwrap();
-    assert_eq!(
-        read_pointer(&mut outputs[1], 2)
-            .iter()
-            .map(|event| (event.event_type(), event.code(), event.value()))
-            .collect::<Vec<_>>(),
-        [
-            (EventType::KEY, left.code(), 1),
-            (EventType::KEY, left.code(), 0),
-        ]
+    let mut premature = Vec::new();
+    drain_pointer(&mut outputs[1], &mut premature);
+    assert!(
+        premature.is_empty(),
+        "surviving clone changed: {premature:?}"
     );
+    second.emit(&[*KeyEvent::new(left, 0)]).unwrap();
+    let release = read_pointer(&mut outputs[1], 1);
+    assert_eq!((release[0].code(), release[0].value()), (left.code(), 0));
+    keyboard.send(KeyCode::KEY_LEFTCTRL, false);
+    assert_eq!(mapper.keys(), [up(KeyCode::KEY_LEFTCTRL)]);
 }

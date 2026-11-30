@@ -3765,3 +3765,12 @@ msgstr "Dispozitivul trimite un cod necunoscut sistemului. Definiți-l folosind 
 
 msgid "If the window does not receive the button, start the mapper and select this device to capture it."
 msgstr "Dacă fereastra nu primește apăsarea butonului, porniți mapatorul și selectați acest dispozitiv pentru a o captura."
+
+msgid "No access · Install rules"
+msgstr "Fără acces · Instalați regulile"
+
+msgid "No access · Check session"
+msgstr "Fără acces · Verificați sesiunea"
+
+msgid "No access · Outside Tecloid rules"
+msgstr "Fără acces · În afara regulilor Tecloid"

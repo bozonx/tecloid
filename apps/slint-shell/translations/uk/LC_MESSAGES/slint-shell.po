@@ -3758,3 +3758,12 @@ msgstr "Пристрій надсилає невідомий системі ко
 
 msgid "If the window does not receive the button, start the mapper and select this device to capture it."
 msgstr "Якщо вікно не отримує натискання кнопки, запустіть мапер і виберіть цей пристрій, щоб захопити натискання."
+
+msgid "No access · Install rules"
+msgstr "Немає доступу · Установіть правила"
+
+msgid "No access · Check session"
+msgstr "Немає доступу · Перевірте сеанс"
+
+msgid "No access · Outside Tecloid rules"
+msgstr "Немає доступу · Поза правилами Tecloid"

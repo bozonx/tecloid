@@ -28,7 +28,7 @@ Platform code stays behind `#[cfg]` and target-specific dependencies.
 
 ## Linux
 
-Runtime requirements: keyboard/mouse/touchpad event-node read and `/dev/uinput` write (group
+Runtime requirements: keyboard/mouse/touchpad event-node read and `/dev/uinput` write (tag
 `uaccess` in an active local session; `input` is a fallback, see [development.md](development.md#device-access-linux));
 `xdg-desktop-portal` with the DE backend for `text:` on Wayland; `hyprctl` /
 `swaymsg` on Hyprland / Sway; on X11 `xdotool` (text, title conditions),
@@ -36,6 +36,11 @@ Runtime requirements: keyboard/mouse/touchpad event-node read and `/dev/uinput` 
 recommend (`xdotool`, `x11-utils`/`xprop`, `x11-xserver-utils`/`xset`). KDE Wayland
 needs nothing extra (a persistent KWin script reports focus over D-Bus; calls not
 from KWin are ignored).
+
+Separate HID key interfaces such as macro pads, keypads and media controls use
+the same session permissions when udev marks them as key devices. Tecloid maps
+events exported through evdev. Controls exposed exclusively through hidraw,
+including vendor-specific macro keys, are outside this backend's scope.
 
 Mouse: the selected mouse or touchpad is grabbed and replayed through a virtual
 pointer with the physical name and bus/vendor/product id (udev hwdb, libinput

@@ -3761,3 +3761,12 @@ msgstr "Il dispositivo invia un codice sconosciuto al sistema. Definiscilo con u
 
 msgid "If the window does not receive the button, start the mapper and select this device to capture it."
 msgstr "Se la finestra non riceve il pulsante, avvia il mappatore e seleziona questo dispositivo per acquisirlo."
+
+msgid "No access · Install rules"
+msgstr "Nessun accesso · Installa le regole"
+
+msgid "No access · Check session"
+msgstr "Nessun accesso · Controlla la sessione"
+
+msgid "No access · Outside Tecloid rules"
+msgstr "Nessun accesso · Fuori dalle regole di Tecloid"

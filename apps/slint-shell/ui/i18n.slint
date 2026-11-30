@@ -33,6 +33,9 @@ export global Locale {
         if m.id == "capability-unsupported" { return @tr("Not implemented"); }
         if m.id == "input-discovery-failed" { return @tr("Cannot list input devices. Check device access and see the application log."); }
         if m.id == "mapper-unsupported" { return @tr("Keyboard interception is not implemented on this operating system."); }
+        if m.id == "device-access-install" { return @tr("No access · Install rules"); }
+        if m.id == "device-access-session" { return @tr("No access · Check session"); }
+        if m.id == "device-access-outside" { return @tr("No access · Outside Tecloid rules"); }
         if m.id == "input-access-no-devices" { return @tr("No input devices were found in /dev/input."); }
         if m.id == "input-access-keyboard-missing" { return @tr("The selected keyboard is not connected."); }
         if m.id == "input-access-input-denied" { return @tr("No access to the keyboard. Install the device permissions and use an active local session."); }

@@ -350,6 +350,10 @@ pub(super) trait EventSink {
     fn emit(&mut self, events: &[(KeyCode, bool)]) -> Result<(), String>;
     #[cfg(target_os = "linux")]
     fn physical_input(&mut self, _key: KeyCode, _source: Option<usize>) {}
+    #[cfg(target_os = "linux")]
+    fn overlapping_button(&mut self, _source: usize, _key: KeyCode, _down: bool) -> Result<(), String> {
+        Ok(())
+    }
     fn emit_action(&mut self, key: KeyCode, down: bool) -> Result<(), String> {
         self.emit(&[(key, down)])
     }
@@ -395,6 +399,13 @@ pub(super) enum DriverInput {
     /// keys itself.
     #[cfg_attr(not(target_os = "windows"), allow(dead_code))]
     Repeat(KeyCode),
+    #[cfg(target_os = "linux")]
+    OverlappingButton {
+        source: usize,
+        key: KeyCode,
+        down: bool,
+        at: Instant,
+    },
     #[cfg(target_os = "linux")]
     Pointer {
         source: usize,
@@ -507,7 +518,7 @@ pub(super) fn process_iteration_with<D: LoopDriver, S: EventSink, E: SideEffects
                 DriverInput::Key { at, .. } => (*at).max(now),
                 DriverInput::Repeat(_) => now,
                 #[cfg(target_os = "linux")]
-                DriverInput::Pointer { at, .. } => (*at).max(now),
+                DriverInput::Pointer { at, .. } | DriverInput::OverlappingButton { at, .. } => (*at).max(now),
                 #[cfg(target_os = "windows")]
                 DriverInput::Scroll { at, .. } => (*at).max(now),
             };
@@ -543,6 +554,14 @@ pub(super) fn process_iteration_with<D: LoopDriver, S: EventSink, E: SideEffects
                     hold.flush_pointer_modifiers(out_buf);
                     flush_out_with(sink, effects, out_buf)?;
                     sink.scroll(delta, horizontal)?;
+                    continue;
+                }
+                #[cfg(target_os = "linux")]
+                DriverInput::OverlappingButton { source, key, down, .. } => {
+                    hold.gate(out_buf, arrived, effects.text_pending());
+                    hold.flush_pointer_modifiers(out_buf);
+                    flush_out_with(sink, effects, out_buf)?;
+                    sink.overlapping_button(source, key, down)?;
                     continue;
                 }
                 #[cfg(target_os = "linux")]

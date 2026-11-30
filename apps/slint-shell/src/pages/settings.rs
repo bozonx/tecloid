@@ -771,10 +771,14 @@ fn publish_devices(ui: &SettingsWindow, result: Result<devices::DeviceDiscovery,
     e.set_devices_loading(false);
     let devices = match result {
         Ok(discovery) => {
-            // Listed devices stay usable; the hidden ones are explained by
-            // their real cause instead of looking disconnected.
+            // Devices with a specific access hint show it on their own row.
             e.set_device_discovery_error(
-                if discovery.access_denied() {
+                if discovery.unavailable.iter().any(|node| node.denied)
+                    || discovery
+                        .devices
+                        .iter()
+                        .any(|node| node.access_denied && node.access_hint.is_none())
+                {
                     Msg::InputAccess(InputAccessIssue::InputDenied)
                 } else {
                     Msg::None

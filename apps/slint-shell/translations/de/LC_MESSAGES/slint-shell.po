@@ -3793,3 +3793,12 @@ msgstr "Das Gerät sendet einen dem System unbekannten Code. Definieren Sie ihn 
 
 msgid "If the window does not receive the button, start the mapper and select this device to capture it."
 msgstr "Wenn das Fenster den Tastendruck nicht empfängt, starten Sie den Mapper und wählen Sie dieses Gerät aus, um ihn zu erfassen."
+
+msgid "No access · Install rules"
+msgstr "Kein Zugriff · Regeln installieren"
+
+msgid "No access · Check session"
+msgstr "Kein Zugriff · Sitzung prüfen"
+
+msgid "No access · Outside Tecloid rules"
+msgstr "Kein Zugriff · Nicht von Tecloid-Regeln erfasst"

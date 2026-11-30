@@ -60,9 +60,15 @@ fn node(device: &InputDevice) -> InputNode {
         touchpad: device.is_touchpad,
         supported: mouse || device.keyboard_issue.is_none(),
         denied: device.access_denied,
+        access_hint: device
+            .access_hint
+            .map_or_else(Default::default, |hint| Msg::DeviceAccess(hint).to_ui()),
         missing: false,
         // Power buttons, lid switches, hotkey nodes: listed but folded away.
-        system: !(device.is_keyboard || device.is_mouse || device.is_touchpad),
+        system: !(device.is_keyboard
+            || device.is_mouse
+            || device.is_touchpad
+            || device.hid_keyboard),
     }
 }
 

@@ -3676,3 +3676,12 @@ msgstr "장치가 시스템에서 인식할 수 없는 코드를 보냅니다. u
 
 msgid "If the window does not receive the button, start the mapper and select this device to capture it."
 msgstr "창에서 버튼 입력을 받지 못하면 매퍼를 시작하고 이 장치를 선택하여 버튼을 캡처하세요."
+
+msgid "No access · Install rules"
+msgstr "접근 불가 · 규칙 설치"
+
+msgid "No access · Check session"
+msgstr "접근 불가 · 세션 확인"
+
+msgid "No access · Outside Tecloid rules"
+msgstr "접근 불가 · Tecloid 규칙 적용 대상 아님"

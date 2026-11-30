@@ -307,6 +307,7 @@ pub enum Msg {
     InputAccess(InputAccessIssue),
     MouseStatus(tecloid_core::mapper::mouse::MouseStatus),
     /// Why a device cannot be the keyboard (`mouse` false) or the mouse.
+    DeviceAccess(tecloid_core::mapper::devices::AccessHint),
     DeviceUnsuitable {
         mouse: bool,
         issue: tecloid_core::mapper::devices::RoleIssue,
@@ -487,6 +488,21 @@ impl Msg {
                     }
                     tecloid_core::mapper::mouse::MouseStatus::Unsupported => "mouse-unsupported",
                     tecloid_core::mapper::mouse::MouseStatus::Unavailable => "mouse-unavailable",
+                },
+                empty(),
+                0,
+            ),
+            Self::DeviceAccess(hint) => (
+                match hint {
+                    tecloid_core::mapper::devices::AccessHint::InstallRules => {
+                        "device-access-install"
+                    }
+                    tecloid_core::mapper::devices::AccessHint::CheckSession => {
+                        "device-access-session"
+                    }
+                    tecloid_core::mapper::devices::AccessHint::OutsideRules => {
+                        "device-access-outside"
+                    }
                 },
                 empty(),
                 0,

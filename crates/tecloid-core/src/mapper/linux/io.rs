@@ -53,7 +53,7 @@ pub(super) struct OutputDevices {
     pub(super) keyboard_axes: Option<VirtualDevice>,
     pub(super) mouse: MouseOutput,
     pub(super) extra_outputs: ExtraOutputs,
-    pub(super) native_button_sources: HashMap<KeyCode, usize>,
+    pub(super) native_button_sources: HashMap<KeyCode, HashSet<usize>>,
     pub(super) action_pointer: VirtualDevice,
     /// The outlet used on press also receives a raw cleanup release.
     pub(super) action_buttons_down: HashSet<KeyCode>,
@@ -73,42 +73,34 @@ impl EventSink for VirtualEventSink<'_> {
                 == super::NON_KEYBOARD_BUTTON_CODES.contains(&b.0.code())
         }) {
             if super::NON_KEYBOARD_BUTTON_CODES.contains(&group[0].0.code()) {
-                let mut mouse = self.virt.mouse.lock().unwrap_or_else(|e| e.into_inner());
-                for (key, down) in group {
-                    let event = *KeyEvent::new(*key, i32::from(*down));
-                    if !down && self.virt.action_buttons_down.remove(key) {
-                        // A single engine release can end a button held on both outputs.
+                for &(key, down) in group {
+                    let event = *KeyEvent::new(key, i32::from(down));
+                    if !down && self.virt.action_buttons_down.remove(&key) {
                         self.virt
                             .action_pointer
                             .emit(&[event])
                             .map_err(|e| format!("action button emit: {e}"))?;
-                        if !self.virt.native_button_sources.contains_key(key) {
+                        if !self.virt.native_button_sources.contains_key(&key) {
                             continue;
                         }
                     }
-                    let source = if *down {
-                        if let Some((_, source)) = self.input.filter(|(input, _)| input == key) {
-                            self.virt.native_button_sources.insert(*key, source);
+                    if down {
+                        if let Some((_, source)) = self.input.filter(|(input, _)| *input == key) {
+                            self.virt
+                                .native_button_sources
+                                .entry(key)
+                                .or_default()
+                                .insert(source);
+                            self.pointer(source, &[event])?;
+                            continue;
                         }
-                        self.virt.native_button_sources.get(key).copied()
-                    } else {
-                        self.virt.native_button_sources.remove(key)
-                    };
-                    if let Some(source) = source.filter(|source| *source >= 2) {
-                        let mut outputs = self
-                            .virt
-                            .extra_outputs
-                            .lock()
-                            .unwrap_or_else(|e| e.into_inner());
-                        if let Some(outlet) = outputs.get_mut(&source) {
-                            outlet
-                                .emit(&[event])
-                                .map_err(|e| format!("device button emit: {e}"))?;
+                    } else if let Some(sources) = self.virt.native_button_sources.remove(&key) {
+                        for source in sources {
+                            self.pointer(source, &[event])?;
                         }
-                        // The virtual device is destroyed on disconnect, which
-                        // releases its buttons in the compositor.
                         continue;
                     }
+                    let mut mouse = self.virt.mouse.lock().unwrap_or_else(|e| e.into_inner());
                     mouse
                         .as_mut()
                         .unwrap_or(&mut self.virt.action_pointer)
@@ -146,6 +138,27 @@ impl EventSink for VirtualEventSink<'_> {
 
     fn physical_input(&mut self, key: KeyCode, source: Option<usize>) {
         self.input = source.map(|source| (key, source));
+    }
+
+    fn overlapping_button(
+        &mut self,
+        source: usize,
+        key: KeyCode,
+        down: bool,
+    ) -> Result<(), String> {
+        // Only a logical press that the engine passed through opens this route.
+        let Some(sources) = self.virt.native_button_sources.get_mut(&key) else {
+            return Ok(());
+        };
+        let changed = if down {
+            sources.insert(source)
+        } else {
+            sources.remove(&source)
+        };
+        if changed {
+            self.pointer(source, &[*KeyEvent::new(key, i32::from(down))])?;
+        }
+        Ok(())
     }
 
     fn pointer(&mut self, source: usize, event: &[InputEvent]) -> Result<(), String> {
@@ -1006,7 +1019,15 @@ impl LoopDriver for MultiDeviceLoopDriver {
             .keys
             .merge(&mut events, wall, now, &mut self.last_event)
             .into_iter()
-            .filter_map(|(key, down, at, source)| {
+            .filter_map(|(key, down, at, source, logical)| {
+                if !logical {
+                    return Some(DriverInput::OverlappingButton {
+                        key,
+                        down,
+                        at,
+                        source,
+                    });
+                }
                 (!self.captured.intercept(key, down)).then_some(DriverInput::Key {
                     key,
                     down,
@@ -1031,7 +1052,7 @@ impl LoopDriver for MultiDeviceLoopDriver {
         // clickpad decides left or right click from where the finger is).
         inputs.sort_by_key(|input| match input {
             DriverInput::Pointer { at, .. } => (*at, 0),
-            DriverInput::Key { at, .. } => (*at, 1),
+            DriverInput::Key { at, .. } | DriverInput::OverlappingButton { at, .. } => (*at, 1),
             DriverInput::Repeat(_) => (now, 1),
         });
         Ok(inputs)
@@ -1123,15 +1144,17 @@ impl DeviceKeys {
         wall: SystemTime,
         now: Instant,
         last: &mut Instant,
-    ) -> Vec<(KeyCode, bool, Instant, usize)> {
+    ) -> Vec<(KeyCode, bool, Instant, usize, bool)> {
         events.sort_by_key(|(at, ..)| *at);
         let mut out = Vec::new();
         for &(at, source, key, down) in events.iter() {
             let age = wall.duration_since(at).unwrap_or_default();
             let at = now.checked_sub(age).unwrap_or(*last).max(*last).min(now);
             *last = at;
-            if self.transition(source, key, down) {
-                out.push((key, down, at, source));
+            let changed = self.held.contains(&(source, key)) != down;
+            let logical = self.transition(source, key, down);
+            if logical || (changed && super::MOUSE_BUTTON_CODES.contains(&key.code())) {
+                out.push((key, down, at, source, logical));
             }
         }
         out
@@ -1592,11 +1615,11 @@ mod tests {
         let out = keys.merge(&mut events, wall, now, &mut last);
         assert!(
             out.iter()
-                .any(|&(key, down, _, _)| key == KeyCode::BTN_LEFT && !down)
+                .any(|&(key, down, _, _, _)| key == KeyCode::BTN_LEFT && !down)
         );
         assert!(
             !out.iter()
-                .any(|&(key, down, _, _)| key == KeyCode::KEY_A && !down)
+                .any(|&(key, down, _, _, _)| key == KeyCode::KEY_A && !down)
         );
         assert!(!keys.held.iter().any(|&(owner, _)| owner == 1));
         assert!(keys.held.contains(&(0, KeyCode::KEY_A)));
@@ -1923,6 +1946,9 @@ mod tests {
             input
         };
         let mut native = capture_output(output.mouse.lock().unwrap().as_mut().unwrap());
+        let (mut second_clone, _) = synthetic_input(true);
+        let mut second_native = capture_output(&mut second_clone);
+        output.extra_outputs.lock().unwrap().insert(2, second_clone);
         let mut actions = capture_output(&mut output.action_pointer);
         let mut sink = VirtualEventSink {
             virt: &mut output,
@@ -1931,7 +1957,11 @@ mod tests {
         sink.physical_input(KeyCode::BTN_LEFT, Some(1));
         sink.emit(&[(KeyCode::BTN_LEFT, true)]).unwrap();
         sink.emit_action(KeyCode::BTN_LEFT, true).unwrap();
-        // The engine sends one final release for both owners.
+        sink.overlapping_button(2, KeyCode::BTN_LEFT, true).unwrap();
+        sink.overlapping_button(1, KeyCode::BTN_LEFT, false)
+            .unwrap();
+        // The engine sends one final release for the remaining native
+        // source and for the synthetic button.
         sink.emit(&[(KeyCode::BTN_LEFT, false)]).unwrap();
         sink.emit_action(KeyCode::BTN_TASK, true).unwrap();
         sink.emit_action(KeyCode::BTN_TASK, false).unwrap();
@@ -1945,6 +1975,10 @@ mod tests {
         };
         assert_eq!(
             keys(&mut native),
+            [(KeyCode::BTN_LEFT.code(), 1), (KeyCode::BTN_LEFT.code(), 0)]
+        );
+        assert_eq!(
+            keys(&mut second_native),
             [(KeyCode::BTN_LEFT.code(), 1), (KeyCode::BTN_LEFT.code(), 0)]
         );
         assert_eq!(
@@ -1972,9 +2006,27 @@ mod tests {
         assert_eq!(
             events,
             vec![
-                (KeyCode::KEY_A, true, now - Duration::from_millis(40), 0),
-                (KeyCode::BTN_SIDE, true, now - Duration::from_millis(25), 1),
-                (KeyCode::KEY_A, false, now - Duration::from_millis(5), 0),
+                (
+                    KeyCode::KEY_A,
+                    true,
+                    now - Duration::from_millis(40),
+                    0,
+                    true
+                ),
+                (
+                    KeyCode::BTN_SIDE,
+                    true,
+                    now - Duration::from_millis(25),
+                    1,
+                    true
+                ),
+                (
+                    KeyCode::KEY_A,
+                    false,
+                    now - Duration::from_millis(5),
+                    0,
+                    true
+                ),
             ]
         );
     }

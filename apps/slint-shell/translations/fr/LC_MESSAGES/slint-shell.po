@@ -3777,3 +3777,12 @@ msgstr "Le périphérique envoie un code inconnu du système. Définissez-le ave
 
 msgid "If the window does not receive the button, start the mapper and select this device to capture it."
 msgstr "Si la fenêtre ne reçoit pas le bouton, démarrez le mappeur et sélectionnez ce périphérique pour le capturer."
+
+msgid "No access · Install rules"
+msgstr "Accès refusé · Installer les règles"
+
+msgid "No access · Check session"
+msgstr "Accès refusé · Vérifier la session"
+
+msgid "No access · Outside Tecloid rules"
+msgstr "Accès refusé · Hors des règles de Tecloid"

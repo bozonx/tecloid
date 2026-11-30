@@ -3742,3 +3742,12 @@ msgstr "Zařízení odesílá kód, který systém nezná. Definujte jej pomocí
 
 msgid "If the window does not receive the button, start the mapper and select this device to capture it."
 msgstr "Pokud okno nepřijme stisk tlačítka, spusťte mapovač a vyberte toto zařízení."
+
+msgid "No access · Install rules"
+msgstr "Bez přístupu · Nainstalujte pravidla"
+
+msgid "No access · Check session"
+msgstr "Bez přístupu · Zkontrolujte relaci"
+
+msgid "No access · Outside Tecloid rules"
+msgstr "Bez přístupu · Mimo pravidla Tecloid"

@@ -4,7 +4,7 @@
 use super::capabilities::Capabilities;
 use super::{VIRTUAL_DEVICE_NAME, VIRTUAL_POINTER_NAME};
 use crate::mapper::InputDevice;
-use crate::mapper::devices::{DeviceDiscovery, PhysicalGroup, UnavailableDevice};
+use crate::mapper::devices::{AccessHint, DeviceDiscovery, PhysicalGroup, UnavailableDevice};
 use crate::platform::INPUT_DIR;
 use evdev::Device;
 use std::collections::HashMap;
@@ -101,6 +101,8 @@ struct ProbedDevice {
     mapper_output: bool,
     /// This user may not open it.
     access_denied: bool,
+    access_hint: Option<AccessHint>,
+    hid_keyboard: bool,
 }
 
 /// Describe the node at `path` from sysfs, without opening it: opening runs
@@ -135,6 +137,9 @@ fn probe_sysfs(path: &Path) -> std::io::Result<ProbedDevice> {
         Err(error) if error.kind() == std::io::ErrorKind::PermissionDenied => true,
         Err(error) => return Err(error),
     };
+    let hid = has_hid_parent(&device);
+    let hid_keyboard = hid && capabilities.keyboard().is_ok();
+    let access_hint = access_denied.then(|| access_hint(path, hid)).flatten();
     Ok(ProbedDevice {
         mapper_output: is_mapper_output(path, &name),
         name,
@@ -142,6 +147,8 @@ fn probe_sysfs(path: &Path) -> std::io::Result<ProbedDevice> {
         bus_virtual: bus == Some(evdev::BusType::BUS_VIRTUAL.0),
         has_physical_path: !text("phys").is_empty(),
         access_denied,
+        access_hint,
+        hid_keyboard,
     })
 }
 
@@ -155,7 +162,83 @@ fn probe_open(path: &Path) -> std::io::Result<ProbedDevice> {
         bus_virtual: dev.input_id().bus_type() == evdev::BusType::BUS_VIRTUAL,
         has_physical_path: dev.physical_path().is_some_and(|path| !path.is_empty()),
         access_denied: false,
+        access_hint: None,
+        hid_keyboard: false,
     })
+}
+
+fn has_hid_parent(device: &Path) -> bool {
+    let Ok(device) = std::fs::canonicalize(device) else {
+        return false;
+    };
+    device.ancestors().any(|parent| {
+        std::fs::read_link(parent.join("subsystem"))
+            .is_ok_and(|link| link.file_name().is_some_and(|name| name == "hid"))
+    })
+}
+
+fn access_hint(path: &Path, hid: bool) -> Option<AccessHint> {
+    // Query the udev database without opening the input node.
+    let output = std::process::Command::new("udevadm")
+        .args(["info", "--query=property", "--name"])
+        .arg(path)
+        .output()
+        .ok()?;
+    if !output.status.success() {
+        return None;
+    }
+    Some(classify_access(
+        &String::from_utf8_lossy(&output.stdout),
+        hid,
+    ))
+}
+
+pub(crate) fn expects_access(path: &Path) -> bool {
+    let Some(device) = super::capabilities::sysfs_device(path) else {
+        return true;
+    };
+    let Ok(capabilities) = Capabilities::from_sysfs(&device) else {
+        return true;
+    };
+    if capabilities.keyboard().is_err() && capabilities.mouse().is_err() {
+        return false;
+    }
+    match access_hint(path, has_hid_parent(&device)) {
+        Some(hint) => hint != AccessHint::OutsideRules,
+        None => capabilities.wants_access(),
+    }
+}
+
+fn classify_access(properties: &str, hid: bool) -> AccessHint {
+    let has = |property| properties.lines().any(|line| line == property);
+    if properties.lines().any(|line| {
+        line.strip_prefix("CURRENT_TAGS=")
+            .is_some_and(|tags| tags.split(':').any(|tag| tag == "uaccess"))
+    }) {
+        return AccessHint::CheckSession;
+    }
+    if [
+        "ID_INPUT_KEYBOARD=1",
+        "ID_INPUT_MOUSE=1",
+        "ID_INPUT_TOUCHPAD=1",
+    ]
+    .into_iter()
+    .any(has)
+        || (hid
+            && has("ID_INPUT_KEY=1")
+            && ![
+                "ID_INPUT_JOYSTICK=1",
+                "ID_INPUT_TABLET=1",
+                "ID_INPUT_TABLET_PAD=1",
+                "ID_INPUT_TOUCHSCREEN=1",
+            ]
+            .into_iter()
+            .any(has))
+    {
+        AccessHint::InstallRules
+    } else {
+        AccessHint::OutsideRules
+    }
 }
 
 /// Whether this user may open `path` for reading, checked without opening
@@ -276,18 +359,14 @@ fn discover_in(
         if dev.mapper_output {
             continue;
         }
-        // A denied switch, power button or hotkey node is no reason to ask
-        // for access: the udev rule does not open it either.
-        let consumer_axes = dev
-            .capabilities
-            .relative
-            .has(evdev::RelativeAxisCode::REL_HWHEEL.0)
-            || dev
-                .capabilities
-                .absolute
-                .has(evdev::AbsoluteAxisCode::ABS_VOLUME.0);
-        let show_denied =
-            dev.capabilities.wants_access() || (keyboard_issue.is_none() && consumer_axes);
+        let usable = keyboard_issue.is_none() || mouse_issue.is_none();
+        let show_denied = usable
+            && (dev.hid_keyboard
+                || dev.capabilities.wants_access()
+                || matches!(
+                    dev.access_hint,
+                    Some(AccessHint::InstallRules | AccessHint::CheckSession)
+                ));
         if dev.access_denied && !show_denied {
             continue;
         }
@@ -307,6 +386,8 @@ fn discover_in(
             keyboard_issue,
             mouse_issue,
             access_denied: dev.access_denied,
+            access_hint: dev.access_hint,
+            hid_keyboard: dev.hid_keyboard,
         });
     }
     if out.devices.is_empty()
@@ -379,6 +460,8 @@ mod tests {
             has_physical_path: true,
             mapper_output: false,
             access_denied: false,
+            access_hint: None,
+            hid_keyboard: false,
         }
     }
 
@@ -480,6 +563,48 @@ mod tests {
         assert_eq!(mouse.keyboard_issue, Some(RoleIssue::PointerInput));
         assert!(mouse.mouse_issue.is_none() && mouse.is_mouse && !mouse.is_keyboard);
         assert!(discovery.access_denied());
+    }
+
+    #[test]
+    fn denied_hid_macro_key_is_visible_with_or_without_udev_classification() {
+        use super::{AccessHint, classify_access};
+        use crate::mapper::linux::capabilities::Bits;
+        assert_eq!(
+            classify_access("ID_INPUT_KEY=1", true),
+            AccessHint::InstallRules
+        );
+        assert_eq!(
+            classify_access("ID_INPUT_KEY=1", false),
+            AccessHint::OutsideRules
+        );
+        assert_eq!(
+            classify_access("ID_INPUT_KEY=1\nID_INPUT_JOYSTICK=1", true),
+            AccessHint::OutsideRules
+        );
+        assert_eq!(
+            classify_access("ID_INPUT_KEY=1\nCURRENT_TAGS=:uaccess:", true),
+            AccessHint::CheckSession
+        );
+        for hint in [AccessHint::InstallRules, AccessHint::OutsideRules] {
+            let discovery = discover_in(vec![PathBuf::from("/x/event0")], &HashMap::new(), |_| {
+                Ok(ProbedDevice {
+                    capabilities: super::Capabilities {
+                        events: Bits::from_codes([1]),
+                        keys: Bits::from_codes([0x290]),
+                        ..Default::default()
+                    },
+                    access_denied: true,
+                    hid_keyboard: true,
+                    access_hint: Some(hint),
+                    ..device("Macro pad", true)
+                })
+            })
+            .unwrap();
+            assert_eq!(discovery.devices.len(), 1);
+            let device = &discovery.devices[0];
+            assert!(device.keyboard_issue.is_none() && device.access_denied);
+            assert_eq!(device.access_hint, Some(hint));
+        }
     }
 
     #[test]

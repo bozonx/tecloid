@@ -24,6 +24,14 @@ pub struct PhysicalGroup {
     pub select_together: bool,
 }
 
+/// What to check when a Linux event node denies access.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum AccessHint {
+    InstallRules,
+    CheckSession,
+    OutsideRules,
+}
+
 #[derive(Debug, Clone, Default, Serialize)]
 pub struct InputDevice {
     pub path: String,
@@ -40,6 +48,10 @@ pub struct InputDevice {
     pub mouse_issue: Option<RoleIssue>,
     /// Exists, but this user may not open it.
     pub access_denied: bool,
+    #[serde(skip)]
+    pub access_hint: Option<AccessHint>,
+    #[serde(skip)]
+    pub hid_keyboard: bool,
     #[serde(skip)]
     pub physical_group: Option<PhysicalGroup>,
     #[serde(skip)]

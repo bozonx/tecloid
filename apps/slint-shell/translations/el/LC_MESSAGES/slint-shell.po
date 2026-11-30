@@ -3747,3 +3747,12 @@ msgstr "Η συσκευή στέλνει έναν κωδικό άγνωστο σ
 
 msgid "If the window does not receive the button, start the mapper and select this device to capture it."
 msgstr "Αν το παράθυρο δεν λάβει το πάτημα του κουμπιού, εκκινήστε την αντιστοίχιση και επιλέξτε αυτή τη συσκευή για να το καταγράψετε."
+
+msgid "No access · Install rules"
+msgstr "Χωρίς πρόσβαση · Εγκαταστήστε τους κανόνες"
+
+msgid "No access · Check session"
+msgstr "Χωρίς πρόσβαση · Ελέγξτε τη συνεδρία"
+
+msgid "No access · Outside Tecloid rules"
+msgstr "Χωρίς πρόσβαση · Εκτός κανόνων Tecloid"

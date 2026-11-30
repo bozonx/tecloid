@@ -3748,3 +3748,12 @@ msgstr "Uređaj šalje kod koji sustav ne prepoznaje. Definirajte ga pomoću ude
 
 msgid "If the window does not receive the button, start the mapper and select this device to capture it."
 msgstr "Ako prozor ne primi pritisak gumba, pokrenite preslikavanje i odaberite ovaj uređaj kako biste ga zabilježili."
+
+msgid "No access · Install rules"
+msgstr "Nema pristupa · Instalirajte pravila"
+
+msgid "No access · Check session"
+msgstr "Nema pristupa · Provjerite sesiju"
+
+msgid "No access · Outside Tecloid rules"
+msgstr "Nema pristupa · Izvan pravila Tecloida"

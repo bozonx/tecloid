@@ -3723,3 +3723,12 @@ msgstr "Aygıt, sistemin tanımadığı bir kod gönderiyor. Kodu udev hwdb ile 
 
 msgid "If the window does not receive the button, start the mapper and select this device to capture it."
 msgstr "Pencere düğmeye basıldığını algılamazsa yakalamak için eşleyiciyi başlatıp bu aygıtı seçin."
+
+msgid "No access · Install rules"
+msgstr "Erişim yok · Kuralları yükleyin"
+
+msgid "No access · Check session"
+msgstr "Erişim yok · Oturumu kontrol edin"
+
+msgid "No access · Outside Tecloid rules"
+msgstr "Erişim yok · Tecloid kuralları kapsamında değil"

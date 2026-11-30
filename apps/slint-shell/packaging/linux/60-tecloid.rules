@@ -4,3 +4,5 @@ KERNEL=="uinput", SUBSYSTEM=="misc", OPTIONS+="static_node=uinput", TAG+="uacces
 SUBSYSTEM=="input", KERNEL=="event*", ENV{ID_INPUT_KEYBOARD}=="1", TAG+="uaccess"
 SUBSYSTEM=="input", KERNEL=="event*", ENV{ID_INPUT_MOUSE}=="1", TAG+="uaccess"
 SUBSYSTEM=="input", KERNEL=="event*", ENV{ID_INPUT_TOUCHPAD}=="1", TAG+="uaccess"
+# Separate HID key interfaces (macro pads, keypads and media controls).
+SUBSYSTEM=="input", KERNEL=="event*", ENV{ID_INPUT_KEY}=="1", SUBSYSTEMS=="hid", ENV{ID_INPUT_JOYSTICK}!="1", ENV{ID_INPUT_TABLET}!="1", ENV{ID_INPUT_TABLET_PAD}!="1", ENV{ID_INPUT_TOUCHSCREEN}!="1", TAG+="uaccess"

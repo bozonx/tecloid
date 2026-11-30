@@ -3675,3 +3675,12 @@ msgstr "裝置傳送了系統無法辨識的代碼。請使用 udev hwdb 定義�
 
 msgid "If the window does not receive the button, start the mapper and select this device to capture it."
 msgstr "如果視窗沒有收到按鈕事件，請啟動映射器並選取此裝置來擷取該按鈕。"
+
+msgid "No access · Install rules"
+msgstr "無法存取 · 安裝規則"
+
+msgid "No access · Check session"
+msgstr "無法存取 · 檢查工作階段"
+
+msgid "No access · Outside Tecloid rules"
+msgstr "無法存取 · 不在 Tecloid 規則範圍內"

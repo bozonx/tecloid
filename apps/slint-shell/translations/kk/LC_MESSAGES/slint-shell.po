@@ -3720,3 +3720,12 @@ msgstr "Құрылғы жүйеге белгісіз код жібереді. О
 
 msgid "If the window does not receive the button, start the mapper and select this device to capture it."
 msgstr "Терезе батырманың басылуын қабылдамаса, оны тіркеу үшін мапперді іске қосып, осы құрылғыны таңдаңыз."
+
+msgid "No access · Install rules"
+msgstr "Қолжетім жоқ · Ережелерді орнатыңыз"
+
+msgid "No access · Check session"
+msgstr "Қолжетім жоқ · Сеансты тексеріңіз"
+
+msgid "No access · Outside Tecloid rules"
+msgstr "Қолжетім жоқ · Tecloid ережелерінен тыс"
