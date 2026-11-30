@@ -85,6 +85,25 @@ for (var i = 0; i < list.length; i++) {
 callDBus(SERVICE, PATH, IFACE, "Windows", JSON.stringify(out));
 "#;
 
+/// Move only the caller's settings window, leaving all-desktop windows in place.
+const MOVE_SCRIPT_BODY: &str = r#"
+var moved = false;
+var desktop = workspace.currentDesktop;
+for (var w of workspace.windowList()) {
+  if (w.pid !== PID || !w.normalWindow || String(w.resourceClass) !== APP_ID) continue;
+  if (!w.onAllDesktops && !w.desktops.some(d => d.id === desktop.id)) {
+    w.desktops = [desktop];
+    moved = w.desktops.some(d => d.id === desktop.id);
+    if (moved) {
+      w.minimized = false;
+      workspace.activeWindow = w;
+    }
+  }
+  break;
+}
+callDBus(SERVICE, PATH, IFACE, "SettingsMoved", JSON.stringify(moved));
+"#;
+
 /// What the script reported last; `None` before the first report.
 #[derive(Default)]
 struct Focus {
@@ -172,6 +191,7 @@ struct Service {
     /// Unique bus name of KWin, the only accepted caller; known once the
     /// connection is up.
     kwin: Arc<OnceLock<String>>,
+    reply: Option<mpsc::Sender<String>>,
 }
 
 // Calls must apply in arrival order: a focus change sends `{}` and the new
@@ -195,6 +215,14 @@ impl Service {
             *pushed = Some(window);
         }
         super::wake();
+    }
+
+    fn settings_moved(&self, json: String, #[zbus(header)] header: Header<'_>) {
+        if self.sent_by_kwin(&header)
+            && let Some(reply) = &self.reply
+        {
+            let _ = reply.send(json);
+        }
     }
 
     fn windows(&self, json: String, #[zbus(header)] header: Header<'_>) {
@@ -262,17 +290,25 @@ fn open_connection(
 fn connect() -> Result<(Connection, String), String> {
     connect_builder(
         zbus::blocking::connection::Builder::session().map_err(|error| error.to_string())?,
+        None,
     )
 }
 
 fn connect_builder(
     builder: zbus::blocking::connection::Builder<'_>,
+    reply: Option<mpsc::Sender<String>>,
 ) -> Result<(Connection, String), String> {
     let kwin = Arc::new(OnceLock::new());
     // Serving through the builder keeps zbus inside its own runtime when
     // another crate enabled its `tokio` feature.
     let connection = builder
-        .serve_at(OBJECT_PATH, Service { kwin: kwin.clone() })
+        .serve_at(
+            OBJECT_PATH,
+            Service {
+                kwin: kwin.clone(),
+                reply,
+            },
+        )
         .and_then(|builder| builder.build())
         .map_err(|error| error.to_string())?;
     let name = BusName::try_from(dbus::KWIN_SERVICE).map_err(|error| error.to_string())?;
@@ -415,6 +451,29 @@ pub(super) fn open_windows() -> Option<Vec<ActiveWindow>> {
             .filter_map(|item| super::linux::window_from_json(item, "title", "appId"))
             .collect(),
     )
+}
+
+pub(crate) fn move_settings_to_current_desktop() -> Result<bool, String> {
+    let (sender, receiver) = mpsc::channel();
+    let builder = zbus::blocking::connection::Builder::session()
+        .map_err(|error| error.to_string())?
+        .method_timeout(LIST_TIMEOUT);
+    let (connection, _) = connect_builder(builder, Some(sender))?;
+    let file = script_path("move-settings");
+    let name = "tecloid-move-settings";
+    let body = format!(
+        "var PID = {}, APP_ID = {};{MOVE_SCRIPT_BODY}",
+        std::process::id(),
+        json_string(crate::storage::APP_ID)
+    );
+    let result = load_script(&connection, &file, name, &body, false).and_then(|()| {
+        receiver
+            .recv_timeout(LIST_TIMEOUT)
+            .map_err(|error| error.to_string())
+    });
+    unload_script(&connection, name);
+    let _ = std::fs::remove_file(&file);
+    serde_json::from_str(&result?).map_err(|error| error.to_string())
 }
 
 fn script_path(kind: &str) -> PathBuf {
@@ -601,8 +660,10 @@ mod tests {
                 .unwrap()
         };
         let open = |titles| {
-            let connection =
-                connect_builder(zbus::blocking::connection::Builder::address(address).unwrap())?;
+            let connection = connect_builder(
+                zbus::blocking::connection::Builder::address(address).unwrap(),
+                None,
+            )?;
             open_connection(connection, directory.path().join("active.js"), titles)
         };
         let now = Instant::now();
@@ -644,8 +705,11 @@ mod tests {
         let primary = slot.as_ref().unwrap().connection.clone();
         let primary_name = script_name(&primary, ACTIVE_SCRIPT).unwrap();
         let other = open_connection(
-            connect_builder(zbus::blocking::connection::Builder::address(address).unwrap())
-                .unwrap(),
+            connect_builder(
+                zbus::blocking::connection::Builder::address(address).unwrap(),
+                None,
+            )
+            .unwrap(),
             directory.path().join("second.js"),
             false,
         )

@@ -125,6 +125,12 @@ pub(crate) fn action(name: &str) -> Result<(), String> {
         .map_err(|error| format!("GNOME action {name}: {error}"))
 }
 
+pub(super) fn move_window_to_current_workspace(title: &str) -> Result<bool, String> {
+    proxy()?
+        .call("MoveToCurrentWorkspace", &(title,))
+        .map_err(|error| format!("GNOME move window: {error}"))
+}
+
 /// Request focus for one of this process's own GNOME windows, identified by title.
 /// The Shell checks the authenticated caller PID; mapping retries stay off the UI thread.
 pub fn request_window_activation(title: String) -> Result<(), String> {

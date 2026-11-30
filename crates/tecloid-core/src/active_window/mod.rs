@@ -20,7 +20,7 @@ use std::time::Duration;
 #[cfg(target_os = "linux")]
 mod gnome;
 #[cfg(target_os = "linux")]
-mod kwin;
+pub(crate) mod kwin;
 #[cfg(target_os = "linux")]
 mod linux;
 #[cfg(any(target_os = "linux", target_os = "windows"))]

@@ -79,6 +79,24 @@ fn unsupported_on_macos(action: &str) -> bool {
 }
 
 impl App {
+    #[cfg(target_os = "linux")]
+    fn move_tray_settings_to_current_desktop(&self) -> bool {
+        use slint::winit_030::WinitWindowAccessor as _;
+
+        match self
+            .settings
+            .window()
+            .with_winit_window(focus::move_settings_to_current_desktop)
+        {
+            Some(Ok(moved)) => moved,
+            Some(Err(error)) => {
+                log::warn!("tray settings move: {error}");
+                false
+            }
+            None => false,
+        }
+    }
+
     /// Shrink the settings window when it is larger than its screen.
     fn fit_settings(&self) {
         let min = slint::LogicalSize::new(
@@ -145,6 +163,10 @@ impl App {
             }
             ShellCommand::ToggleSettings => {
                 if self.settings.window().is_visible() {
+                    #[cfg(target_os = "linux")]
+                    if source == Source::Tray && self.move_tray_settings_to_current_desktop() {
+                        return;
+                    }
                     self.hide(Window::Settings);
                 } else {
                     self.show(Window::Settings, source, start, token, None);

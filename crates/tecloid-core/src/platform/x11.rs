@@ -95,10 +95,14 @@ impl Display {
     }
 
     fn root_cardinal(&self, name: &str, kind: AtomEnum) -> Result<Option<u32>, String> {
+        self.cardinal(self.root, name, kind)
+    }
+
+    fn cardinal(&self, window: Window, name: &str, kind: AtomEnum) -> Result<Option<u32>, String> {
         let atom = self.atom(name)?;
         let reply = self
             .conn
-            .get_property(false, self.root, atom, kind, 0, 1)
+            .get_property(false, window, atom, kind, 0, 1)
             .map_err(err)?
             .reply()
             .map_err(err)?;
@@ -140,6 +144,22 @@ impl Display {
             .map_err(err)?
             .check()
             .map_err(err)
+    }
+
+    /// Move the given window here and request activation in the same event stream.
+    pub fn move_to_current_desktop(&self, window: Window) -> Result<bool, String> {
+        let Some(current) = self.root_cardinal("_NET_CURRENT_DESKTOP", AtomEnum::CARDINAL)? else {
+            return Ok(false);
+        };
+        let Some(desktop) = self.cardinal(window, "_NET_WM_DESKTOP", AtomEnum::CARDINAL)? else {
+            return Ok(false);
+        };
+        if desktop == current || desktop == u32::MAX {
+            return Ok(false);
+        }
+        self.message(window, "_NET_WM_DESKTOP", [current, SOURCE_PAGER, 0, 0, 0])?;
+        self.message(window, "_NET_ACTIVE_WINDOW", [SOURCE_PAGER, 0, 0, 0, 0])?;
+        Ok(true)
     }
 
     fn desktops(&self) -> Result<(u32, u32), String> {

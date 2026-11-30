@@ -961,12 +961,12 @@ pub(super) fn bind(ui: &SettingsWindow, document: &Rc<Document>) {
                 let indices = [
                     TextMode::LibeiText,
                     TextMode::GnomeCommitText,
+                    TextMode::LibeiWithClipboardFallback,
+                    TextMode::Clipboard,
                     TextMode::Xdotool,
                     TextMode::LibeiOnly,
                     TextMode::Keycode,
                     TextMode::Ydotool,
-                    TextMode::Clipboard,
-                    TextMode::LibeiWithClipboardFallback,
                 ]
                 .iter()
                 .filter(|mode| methods.supported.contains(mode))

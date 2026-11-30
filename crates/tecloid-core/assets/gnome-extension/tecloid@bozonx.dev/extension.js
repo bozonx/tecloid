@@ -14,6 +14,7 @@ const XML = `<node><interface name="${IFACE}">
 <method name="CommitText"><arg type="s" direction="in"/><arg type="s" direction="in"/></method>
 <method name="Windows"><arg type="s" direction="out"/></method>
 <method name="Activate"><arg type="s" direction="in"/></method>
+<method name="MoveToCurrentWorkspace"><arg type="s" direction="in"/><arg type="b" direction="out"/></method>
 <method name="Action"><arg type="s" direction="in"/></method>
 <signal name="Changed"/>
 </interface></node>`;
@@ -170,6 +171,26 @@ export default class Bridge extends Extension {
     }
 
     ActivateAsync([title], invocation) {
+        this._withCallerWindow(title, invocation, window => {
+            Main.activateWindow(window);
+            return null;
+        });
+    }
+
+    MoveToCurrentWorkspaceAsync([title], invocation) {
+        this._withCallerWindow(title, invocation, window => {
+            const workspace = global.workspace_manager.get_active_workspace();
+            if (window.located_on_workspace(workspace))
+                return new GLib.Variant('(b)', [false]);
+            window.change_workspace(workspace);
+            const moved = window.located_on_workspace(workspace);
+            if (moved)
+                Main.activateWindow(window);
+            return new GLib.Variant('(b)', [moved]);
+        });
+    }
+
+    _withCallerWindow(title, invocation, operation) {
         Gio.DBus.session.call('org.freedesktop.DBus', '/org/freedesktop/DBus',
             'org.freedesktop.DBus', 'GetConnectionUnixProcessID',
             new GLib.Variant('(s)', [invocation.get_sender()]),
@@ -185,8 +206,7 @@ export default class Bridge extends Extension {
                             error.dbusName = `${IFACE}.NotMapped`;
                             throw error;
                         }
-                        Main.activateWindow(window);
-                        return null;
+                        return operation(window);
                     });
                 } catch (error) {
                     invocation.return_dbus_error(`${IFACE}.Unavailable`, error.message);

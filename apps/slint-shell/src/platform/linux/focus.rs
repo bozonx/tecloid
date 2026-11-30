@@ -35,6 +35,25 @@ impl Dispatch<XdgActivationV1, ()> for State {
     }
 }
 
+pub fn move_settings_to_current_desktop(window: &winit::window::Window) -> Result<bool, String> {
+    use tecloid_core::platform::{linux, x11};
+
+    let handle = window.window_handle().map_err(|error| error.to_string())?;
+    match handle.as_raw() {
+        RawWindowHandle::Wayland(_) => linux::move_settings_to_current_desktop(&window.title()),
+        RawWindowHandle::Xlib(handle) => x11::Display::open()?.move_to_current_desktop(
+            handle
+                .window
+                .try_into()
+                .map_err(|_| "invalid X11 window ID")?,
+        ),
+        RawWindowHandle::Xcb(handle) => {
+            x11::Display::open()?.move_to_current_desktop(handle.window.get())
+        }
+        _ => Ok(false),
+    }
+}
+
 #[derive(Default)]
 pub struct Activation {
     wayland: Option<(Connection, EventQueue<State>, XdgActivationV1)>,
