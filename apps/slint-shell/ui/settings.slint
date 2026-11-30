@@ -406,9 +406,7 @@ export component SettingsWindow inherits Window {
     if DeviceDialog.open: DeviceDialogOverlay {
         error: SettingsEditor.message;
         discovery-error: SettingsEditor.device-discovery-error;
-        loading: SettingsEditor.devices-loading;
         enabled: AppState.mapper-supported && !AppState.mapper-busy;
-        refresh => { SettingsEditor.refresh-devices(); }
         close => { DeviceDialog.open = false; }
     }
     if root.page == Page.menus && MenuEditor.preview-visible: MenuPreview { width: 100%; height: 100%; }

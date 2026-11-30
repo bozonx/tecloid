@@ -195,21 +195,18 @@ component DeviceToggle inherits Rectangle {
 }
 
 export component DeviceDialogOverlay inherits DialogFrame {
-    in property <bool> loading;
     in property <Message> discovery-error;
     in property <Message> error;
     in property <bool> enabled: true;
-    callback refresh();
     title: @tr("Devices");
     info: @tr("A keyboard or mouse often appears as several interfaces: main keys, media keys, power keys, even a mouse that the firmware declares. Usually select the whole device with the checkbox on its row; interfaces that send nothing do no harm. Pick single interfaces only to leave some keys to the system. A receiver without a serial number may serve several devices, so its interfaces are selected one by one.");
     card-width: 620px;
     card-height: 560px;
     escape => { root.close(); }
-    focus-content => { refresh-button.focus(); }
+    focus-content => { device-search.focus(); }
     changed enabled => { if !root.enabled { root.close(); } }
 
     if root.discovery-error.id != "": Text { accessible-live-region: assertive; text: Locale.text(root.discovery-error); color: Theme.warning; wrap: word-wrap; }
-    if root.loading: Text { accessible-live-region: polite; text: @tr("Please wait…"); color: Theme.muted; }
     if root.error.id != "": Text { accessible-live-region: assertive; text: Locale.text(root.error); color: Theme.error; wrap: word-wrap; }
 
     HorizontalLayout { vertical-stretch: 0; spacing: Theme.space-m;
@@ -219,7 +216,7 @@ export component DeviceDialogOverlay inherits DialogFrame {
             selected-index: DeviceDialog.tab;
             selected(index) => { DeviceDialog.tab = index; DeviceDialog.rebuild(); }
         }
-        SearchField {
+        device-search := SearchField {
             horizontal-stretch: 1;
             min-width: 140px;
             text <=> DeviceDialog.query;
@@ -298,7 +295,6 @@ export component DeviceDialogOverlay inherits DialogFrame {
         }
     }
     HorizontalLayout { spacing: Theme.space-m;
-        refresh-button := Button { text: @tr("Refresh"); clicked => { root.refresh(); } }
         CheckBox { text: @tr("Show paths"); checked <=> DeviceDialog.show-paths; }
         Rectangle { horizontal-stretch: 1; }
         Button { text: @tr("Cancel"); clicked => { root.close(); } }
