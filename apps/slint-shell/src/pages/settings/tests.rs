@@ -700,6 +700,56 @@ fn discovery_updates_the_selected_device_summary() {
 }
 
 #[test]
+#[cfg(target_os = "linux")]
+fn denied_hid_macropad_in_keyboard_tab_becomes_selectable() {
+    use tecloid_core::mapper::devices::AccessHint;
+
+    let (_dir, _document, ui) = bound_settings();
+    let dialog = ui.global::<crate::ui::DeviceDialog>();
+    dialog.set_open(true);
+    dialog.set_tab(1);
+
+    let mut macropad = input_device(
+        "Macro pad",
+        "/dev/input/event90",
+        None,
+        Some(RoleIssue::NotPointer),
+    );
+    macropad.hid_keyboard = true;
+    for (denied, hint, message) in [
+        (
+            true,
+            Some(AccessHint::InstallRules),
+            "device-access-install",
+        ),
+        (
+            true,
+            Some(AccessHint::CheckSession),
+            "device-access-session",
+        ),
+        (
+            true,
+            Some(AccessHint::OutsideRules),
+            "device-access-outside",
+        ),
+        (false, None, ""),
+    ] {
+        macropad.access_denied = denied;
+        macropad.access_hint = hint;
+        publish_devices(&ui, Ok(found(vec![macropad.clone()])));
+        let rows = dialog.get_rows();
+        assert_eq!(rows.row_count(), 1);
+        let row = rows.row_data(0).unwrap();
+        assert_eq!(row.node.path, macropad.path.as_str());
+        assert_eq!(row.node.access_hint.id, message);
+        assert_eq!(row.node.denied, denied);
+        assert!(row.node.supported && !row.selected);
+        dialog.invoke_toggle(row);
+        assert_eq!(dialog.get_rows().row_data(0).unwrap().selected, !denied);
+    }
+}
+
+#[test]
 fn discovery_failure_preserves_last_success_and_recovery_clears_the_error() {
     let (_dir, _document, ui) = bound_settings();
     let e = ui.global::<SettingsEditor>();

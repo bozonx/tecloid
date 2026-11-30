@@ -228,6 +228,20 @@ Tecloid log for a missing D-Bus method error. After enabling the extension, it
 verifies that the workspace stayed put and that the same Tecloid process can
 switch to workspace 2 and back without relogin.
 
+### Fedora HID access regression
+
+Run against a prepared Fedora KDE stand with a guest-compatible binary built
+from the current checkout. Use the binary from the release build if the host
+build requires a newer glibc than Fedora provides. The runner boots a disposable overlay and creates the HID devices
+through UHID in the guest. It compares udev tags and read access before and
+after installing the current rule, then checks that the session user can
+remap the programmable HID button.
+
+```sh
+python3 apps/slint-shell/scripts/vm/test-hid-access.py \
+  --vm "$TECLOID_VM_ROOT/tecloid-plasma6-fedora44" --binary /path/to/tecloid
+```
+
 ### Manual KDE, GNOME and Cinnamon acceptance
 
 Use the [manual acceptance checklist](#manual-acceptance-checklist) for the

@@ -319,6 +319,9 @@ results separately. The acceptance fixture must not silently change host setting
   the touchpad. With disable-while-typing enabled, confirm that motion is
   suppressed during typing and returns afterward. Check clickpad buttons,
   two-finger scrolling and drag release.
+- [ ] Select a mouse and a clickpad. Hold the mouse's left button and press
+  the clickpad's right-click zone. Verify the test application receives a
+  right-button press and release while the mouse's left button stays held.
 - [ ] Select two identical keyboards or mice and a composite HID receiver if
   available. Verify the dialog lists the individual interfaces for receivers
   without unique child identities. Move one device to another USB port and
