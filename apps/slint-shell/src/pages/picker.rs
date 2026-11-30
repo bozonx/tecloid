@@ -19,7 +19,7 @@ mod request;
 mod session;
 
 #[cfg(target_os = "linux")]
-pub(super) use capture::record_key;
+pub(super) use capture::record_evdev;
 pub(super) use capture::{CaptureState, capture};
 #[cfg(test)]
 use capture::{key_name, physical_key_name};
@@ -115,7 +115,7 @@ pub(super) fn bind(
         let Some(ui) = weak.upgrade() else { return };
         let picker = ui.global::<ActionPicker>();
         picker.set_capture_keys("".into());
-        picker.set_capture_unsupported(false);
+        picker.set_capture_warning(Msg::None.to_ui());
         picker.set_capture_status(CaptureStatus::None);
         picker.set_cancel_armed(false);
         if !picker.get_capturing() {

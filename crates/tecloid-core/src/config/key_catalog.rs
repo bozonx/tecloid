@@ -236,6 +236,14 @@ pub const CATEGORIES: &[&[&str]] = &[
         "Mouse6",
         "Mouse7",
         "Mouse8",
+        "Mouse9",
+        "Mouse10",
+        "Mouse11",
+        "Mouse12",
+        "Mouse13",
+        "Mouse14",
+        "Mouse15",
+        "Mouse16",
     ],
     // Legacy editing, office, programmable, international and CD keys.
     &[
@@ -321,6 +329,10 @@ pub fn canonical_key(value: &str) -> Option<&'static str> {
         .copied()
         .chain(TRIGGER_MODIFIERS.iter().copied())
         .find(|key| key.eq_ignore_ascii_case(value))
+        .or_else(|| {
+            use crate::mapper::keys::{evdev_to_code, unnamed_evdev_key};
+            evdev_to_code(unnamed_evdev_key(value)?.code())
+        })
 }
 
 /// Canonical spelling of a complete key chord: canonical key names,
@@ -376,6 +388,7 @@ pub fn normalize_trigger(value: &str) -> Option<String> {
 
 pub fn valid_key(value: &str) -> bool {
     CATEGORIES.iter().any(|keys| keys.contains(&value))
+        || crate::mapper::keys::unnamed_evdev_key(value).is_some()
 }
 
 /// Key code a chord modifier stands for: a side-neutral `Ctrl`, `Shift`,
@@ -594,7 +607,7 @@ mod tests {
     fn complete_catalog_has_unique_key_codes() {
         assert_eq!(
             CATEGORIES.iter().map(|c| c.len()).collect::<Vec<_>>(),
-            [48, 9, 35, 29, 36, 44, 8, 69]
+            [48, 9, 35, 29, 36, 44, 16, 69]
         );
         let keys: Vec<_> = CATEGORIES
             .iter()

@@ -12,6 +12,9 @@ export struct Message {
 export global Locale {
 
     public pure function text(m: Message) -> string {
+        if m.id == "capture-unsupported" { return @tr("This key is not supported."); }
+        if m.id == "capture-unknown-evdev" { return @tr("The device sends a code unknown to the system. Define it using udev hwdb."); }
+        if m.id == "capture-start-mapper" { return @tr("If the window does not receive the button, start the mapper and select this device to capture it."); }
         if m.id == "command-help-linux" { return @tr("Commands run with sh -lc in the background. The mapper does not wait for completion or collect output. An empty name uses the command itself as its label. The working directory defaults to your home folder; scripts need execute permission. Command execution must be enabled in settings."); }
         if m.id == "command-help-windows" { return @tr("Commands run with PowerShell in the background, without a console window. The mapper does not wait for completion or collect output. An empty name uses the command itself as its label. The working directory defaults to your home folder. Command execution must be enabled in settings."); }
         if m.id == "command-help-macos" { return @tr("The name is optional: an empty name uses the command itself as its label. Command execution by the mapper is not implemented on macOS."); }

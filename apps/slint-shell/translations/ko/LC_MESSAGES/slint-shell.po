@@ -3670,3 +3670,9 @@ msgstr "연결됨"
 
 msgid "Select devices"
 msgstr "장치 선택"
+
+msgid "The device sends a code unknown to the system. Define it using udev hwdb."
+msgstr "장치가 시스템에서 인식할 수 없는 코드를 보냅니다. udev hwdb에서 해당 코드를 정의하세요."
+
+msgid "If the window does not receive the button, start the mapper and select this device to capture it."
+msgstr "창에서 버튼 입력을 받지 못하면 매퍼를 시작하고 이 장치를 선택하여 버튼을 캡처하세요."

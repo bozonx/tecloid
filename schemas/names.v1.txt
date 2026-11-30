@@ -354,9 +354,17 @@ key MetaLeft
 key MetaRight
 key MicrophoneMuteToggle
 key Minus
+key Mouse10
+key Mouse11
+key Mouse12
+key Mouse13
+key Mouse14
+key Mouse15
+key Mouse16
 key Mouse6
 key Mouse7
 key Mouse8
+key Mouse9
 key MouseBack
 key MouseForward
 key MouseLeft

@@ -3717,3 +3717,9 @@ msgstr "Bağlı"
 
 msgid "Select devices"
 msgstr "Aygıt seç"
+
+msgid "The device sends a code unknown to the system. Define it using udev hwdb."
+msgstr "Aygıt, sistemin tanımadığı bir kod gönderiyor. Kodu udev hwdb ile tanımlayın."
+
+msgid "If the window does not receive the button, start the mapper and select this device to capture it."
+msgstr "Pencere düğmeye basıldığını algılamazsa yakalamak için eşleyiciyi başlatıp bu aygıtı seçin."

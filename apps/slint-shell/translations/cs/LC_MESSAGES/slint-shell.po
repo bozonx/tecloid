@@ -3736,3 +3736,9 @@ msgstr "Připojeno"
 
 msgid "Select devices"
 msgstr "Vybrat zařízení"
+
+msgid "The device sends a code unknown to the system. Define it using udev hwdb."
+msgstr "Zařízení odesílá kód, který systém nezná. Definujte jej pomocí udev hwdb."
+
+msgid "If the window does not receive the button, start the mapper and select this device to capture it."
+msgstr "Pokud okno nepřijme stisk tlačítka, spusťte mapovač a vyberte toto zařízení."

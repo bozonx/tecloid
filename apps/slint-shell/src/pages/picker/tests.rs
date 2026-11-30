@@ -101,20 +101,29 @@ fn capture_records_side_mouse_buttons_as_triggers() {
     use slint::winit_030::winit::event::ElementState::{Pressed, Released};
     use slint::winit_030::winit::event::MouseButton;
     assert_eq!(
-        capture::mouse_button_name(MouseButton::Back).as_deref(),
+        capture::mouse_button_name(MouseButton::Back, || false).as_deref(),
         Some("MouseBack")
     );
     assert_eq!(
-        capture::mouse_button_name(MouseButton::Forward).as_deref(),
+        capture::mouse_button_name(MouseButton::Forward, || false).as_deref(),
         Some("MouseForward")
     );
-    #[cfg(target_os = "linux")]
+    for code in 0x117..=0x11f {
+        assert_eq!(
+            capture::mouse_button_name(MouseButton::Other(code), || true),
+            Some(format!("Mouse{}", code - 0x10f))
+        );
+        assert_eq!(
+            capture::mouse_button_name(MouseButton::Other(code), || false),
+            None
+        );
+    }
     assert_eq!(
-        capture::mouse_button_name(MouseButton::Other(0x117)).as_deref(),
-        Some("Mouse8")
+        capture::mouse_button_name(MouseButton::Other(0x120), || true),
+        None
     );
     // The primary buttons still operate the dialog.
-    assert_eq!(capture::mouse_button_name(MouseButton::Left), None);
+    assert_eq!(capture::mouse_button_name(MouseButton::Left, || true), None);
     let mut state = CaptureState::default();
     assert_eq!(state.update("MouseBack", Pressed, true, false), None);
     assert_eq!(

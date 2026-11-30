@@ -675,7 +675,8 @@ pub fn execution_issue(action: &Action, config: &ResolvedAppConfig) -> Option<Ex
                 if cfg!(target_os = "windows")
                     && keys
                         .split('+')
-                        .any(|key| matches!(key.trim(), "Mouse6" | "Mouse7" | "Mouse8")) =>
+                        .filter_map(|key| crate::mapper::keys::code_to_key(key.trim()))
+                        .any(|key| (0x115..=0x11f).contains(&key.code())) =>
             {
                 Some(ExecutionIssue::Unavailable)
             }
@@ -926,6 +927,8 @@ mod tests {
         }
         assert_eq!(issue(&config, "MouseLeft"), None);
         assert_eq!(issue(&config, "Ctrl+MouseLeft"), None);
+        let extra_mouse = cfg!(target_os = "windows").then_some(ExecutionIssue::Unavailable);
+        assert_eq!(issue(&config, "Ctrl+Mouse16"), extra_mouse);
         assert_eq!(issue(&config, "KeyA"), None);
         if !crate::mapper::runtime::SUPPORTED {
             assert_eq!(
@@ -945,6 +948,8 @@ mod tests {
             ResolvedAppConfig::from_parts(AppSettings::default(), KeymapPreset::initial(), None);
         let check = |raw: &str| validate(&Action::parse(Some(raw)), &config);
         assert_eq!(check("Ctrl+KeyC"), None);
+        assert_eq!(check("Ctrl+Mouse16"), None);
+        assert_eq!(check("Evdev0x290"), None);
         assert_eq!(check("Ctrl+"), Some(ActionIssue::InvalidSyntax));
         assert_eq!(check("NotAKey"), Some(ActionIssue::InvalidSyntax));
         assert_eq!(check("KeyA+KeyB"), Some(ActionIssue::InvalidSyntax));

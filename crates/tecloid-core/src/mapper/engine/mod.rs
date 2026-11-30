@@ -1242,7 +1242,7 @@ fn is_modifier_key(key: KeyCode) -> bool {
 }
 
 fn is_mouse_button(key: KeyCode) -> bool {
-    (272..=281).contains(&key.code())
+    super::keys::MOUSE_BUTTON_CODES.contains(&key.code())
 }
 
 #[cfg(test)]

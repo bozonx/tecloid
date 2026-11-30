@@ -1,5 +1,6 @@
 //! Physical keyboard capture for the action picker.
 
+use crate::i18n::Msg;
 use crate::ui::{ActionPicker, CaptureStatus, SettingsWindow};
 use slint::ComponentHandle;
 use std::cell::RefCell;
@@ -25,27 +26,57 @@ pub(in crate::pages) fn capture(
             if event.repeat {
                 return true;
             }
+            #[cfg(target_os = "linux")]
+            if let slint::winit_030::winit::keyboard::PhysicalKey::Unidentified(
+                slint::winit_030::winit::keyboard::NativeKeyCode::Xkb(code),
+            ) = event.physical_key
+                && code == u32::from(tecloid_core::mapper::key_code::KeyCode::KEY_UNKNOWN.code())
+            {
+                return record_key(ui, capture, None, event.state, Msg::CaptureUnknownEvdev);
+            }
             (physical_key_name(event.physical_key), event.state)
         }
         // The side buttons are valid rule triggers; the primary buttons keep
         // operating the dialog.
         WindowEvent::MouseInput { state, button, .. } => {
-            let Some(name) = mouse_button_name(*button) else {
+            let Some(name) = mouse_button_name(*button, || is_wayland(ui)) else {
                 return false;
             };
             (Some(name), *state)
         }
         _ => return false,
     };
-    record_key(ui, capture, key, event_state)
+    record_key(ui, capture, key, event_state, Msg::CaptureUnsupported)
 }
 
-/// Feed either a window event or an event from the active mapper.
-pub(in crate::pages) fn record_key(
+#[cfg(target_os = "linux")]
+pub(in crate::pages) fn record_evdev(
+    ui: &SettingsWindow,
+    capture: &RefCell<CaptureState>,
+    code: u16,
+    state: slint::winit_030::winit::event::ElementState,
+) -> bool {
+    use tecloid_core::mapper::{key_code::KeyCode, keys::evdev_to_code};
+    let warning = if code == KeyCode::KEY_UNKNOWN.code() {
+        Msg::CaptureUnknownEvdev
+    } else {
+        Msg::CaptureUnsupported
+    };
+    record_key(
+        ui,
+        capture,
+        evdev_to_code(code).map(str::to_owned),
+        state,
+        warning,
+    )
+}
+
+fn record_key(
     ui: &SettingsWindow,
     capture: &RefCell<CaptureState>,
     key: Option<String>,
     event_state: slint::winit_030::winit::event::ElementState,
+    warning: Msg,
 ) -> bool {
     let picker = ui.global::<ActionPicker>();
     let pressed = event_state == slint::winit_030::winit::event::ElementState::Pressed;
@@ -53,7 +84,7 @@ pub(in crate::pages) fn record_key(
         if pressed {
             capture.borrow().cancel_timer.stop();
             picker.set_cancel_armed(false);
-            picker.set_capture_unsupported(true);
+            picker.set_capture_warning(warning.to_ui());
         }
         return true;
     };
@@ -72,11 +103,13 @@ pub(in crate::pages) fn record_key(
             picker.get_trigger_chords(),
             picker.get_key_only(),
         );
-        picker.set_capture_keys(state.held.join("+").into());
+        let held = state.held.join("+");
+        let label = crate::keyboard::evdev_label(&held).unwrap_or(held);
+        picker.set_capture_keys(label.into());
         (known, value)
     };
     if pressed {
-        picker.set_capture_unsupported(!known);
+        picker.set_capture_warning(if known { Msg::None } else { warning }.to_ui());
     }
     picker.set_cancel_armed(capture.borrow().cancel_timer.running());
     if let Some(value) = value {
@@ -116,7 +149,7 @@ pub(super) fn cancel(picker: &ActionPicker) {
     }
     picker.set_capturing(false);
     picker.set_cancel_armed(false);
-    picker.set_capture_unsupported(false);
+    picker.set_capture_warning(Msg::None.to_ui());
     picker.set_capture_keys("".into());
     picker.set_capture_status(CaptureStatus::Cancelled);
 }
@@ -128,19 +161,34 @@ pub(super) fn abort(picker: &ActionPicker, capture: &RefCell<CaptureState>) {
     cancel(picker);
 }
 
-/// Config key code of a mouse button capture records: only the side
-/// buttons, which winit names on every platform.
+fn is_wayland(_ui: &SettingsWindow) -> bool {
+    #[cfg(target_os = "linux")]
+    {
+        use raw_window_handle::{HasWindowHandle, RawWindowHandle};
+        use slint::winit_030::WinitWindowAccessor;
+
+        _ui.window().with_winit_window(|window| {
+            window
+                .window_handle()
+                .is_ok_and(|handle| matches!(handle.as_raw(), RawWindowHandle::Wayland(_)))
+        }) == Some(true)
+    }
+    #[cfg(not(target_os = "linux"))]
+    false
+}
+
+/// Side buttons available through winit. Only Wayland uses evdev values for Other.
 pub(super) fn mouse_button_name(
     button: slint::winit_030::winit::event::MouseButton,
+    is_wayland: impl FnOnce() -> bool,
 ) -> Option<String> {
     use slint::winit_030::winit::event::MouseButton;
     match button {
         MouseButton::Back => Some("MouseBack".into()),
         MouseButton::Forward => Some("MouseForward".into()),
-        // Wayland passes BTN_TASK here. winit merges BTN_FORWARD and BTN_BACK
-        // into its named buttons. X11 Other values are X button numbers.
-        #[cfg(target_os = "linux")]
-        MouseButton::Other(0x117) => Some("Mouse8".into()),
+        MouseButton::Other(code @ 0x117..=0x11f) if is_wayland() => {
+            tecloid_core::mapper::keys::evdev_to_code(code).map(str::to_owned)
+        }
         _ => None,
     }
 }
@@ -182,7 +230,7 @@ pub(super) fn finish(picker: &ActionPicker, value: String) {
     picker.set_value(value.into());
     picker.set_capturing(false);
     picker.set_cancel_armed(false);
-    picker.set_capture_unsupported(false);
+    picker.set_capture_warning(Msg::None.to_ui());
     picker.set_capture_status(CaptureStatus::Captured);
     picker.invoke_refresh();
 }

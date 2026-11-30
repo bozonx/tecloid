@@ -3742,3 +3742,9 @@ msgstr "Povezano"
 
 msgid "Select devices"
 msgstr "Odaberi uređaje"
+
+msgid "The device sends a code unknown to the system. Define it using udev hwdb."
+msgstr "Uređaj šalje kod koji sustav ne prepoznaje. Definirajte ga pomoću udev hwdb."
+
+msgid "If the window does not receive the button, start the mapper and select this device to capture it."
+msgstr "Ako prozor ne primi pritisak gumba, pokrenite preslikavanje i odaberite ovaj uređaj kako biste ga zabilježili."

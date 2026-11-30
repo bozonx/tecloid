@@ -315,7 +315,7 @@ fn preserve_released_modifiers(held: &mut Vec<EngineOutput>, release: &EngineOut
 /// so a click held behind a macro, text or popup would replay at wherever
 /// the pointer went meanwhile; it goes out at once instead.
 fn is_mouse_button(out: &EngineOutput) -> bool {
-    matches!(out, EngineOutput::KeyRaw { key, .. } if (272..=281).contains(&key.code()))
+    matches!(out, EngineOutput::KeyRaw { key, .. } if super::keys::MOUSE_BUTTON_CODES.contains(&key.code()))
 }
 
 fn is_release(out: &EngineOutput) -> bool {
@@ -518,7 +518,7 @@ pub(super) fn process_iteration_with<D: LoopDriver, S: EventSink, E: SideEffects
                 DriverInput::Key { key, down, at, #[cfg(target_os = "linux")] source } => {
                     #[cfg(target_os = "linux")]
                     sink.physical_input(key, source);
-                    click = (down || cfg!(target_os = "linux")) && (272..=281).contains(&key.code());
+                    click = (down || cfg!(target_os = "linux")) && super::keys::MOUSE_BUTTON_CODES.contains(&key.code());
                     if trace_enabled() {
                         log::debug!(
                             target: TRACE,

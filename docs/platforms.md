@@ -281,3 +281,20 @@ there is no desktop acceptance.
   `mapper/macos.rs` mirroring `mapper::windows` (`list_keyboards()`, `spawn()`,
   `Handle`, an `EventSink` and a `LoopDriver` for `mapper::output`) using
   `CGEventTapCreate` + `CGEventPost`.
+
+### Extra keyboard and mouse buttons
+
+On Linux, select the device in the mapper and start it before capturing an
+unusual button. If `evtest` reports a `KEY_*` code in `1..=248` or
+`0x160..=0x2bf`, or a mouse button in the `BTN_LEFT`–`0x11f` range, Tecloid
+can handle it. The three primary mouse buttons remain available for operating
+the editor. `KEY_UNKNOWN` needs a system key assignment through `udev hwdb`.
+Uncatalogued keyboard codes are stored as `Evdev0xNNN` with three lowercase
+hex digits and shown with their kernel names when available.
+
+Vendor-specific HID reports exposed only through `hidraw` require a tool such
+as Solaar, OpenRazer or libratbag, or an onboard profile that emits standard
+events. DPI and profile buttons handled entirely by the device, joystick and
+gamepad buttons (including `BTN_0` and `BTN_TRIGGER_HAPPY*` on pedals and
+remotes), and Bluetooth headset call controls (HFP) are outside this support.
+Windows exposes mouse buttons through XBUTTON1 and XBUTTON2.

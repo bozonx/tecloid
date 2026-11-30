@@ -3745,3 +3745,9 @@ msgstr "Podłączone"
 
 msgid "Select devices"
 msgstr "Wybierz urządzenia"
+
+msgid "The device sends a code unknown to the system. Define it using udev hwdb."
+msgstr "Urządzenie wysyła kod nieznany systemowi. Zdefiniuj go za pomocą udev hwdb."
+
+msgid "If the window does not receive the button, start the mapper and select this device to capture it."
+msgstr "Jeśli okno nie odbiera naciśnięcia przycisku, uruchom mapowanie i wybierz to urządzenie, aby je przechwycić."

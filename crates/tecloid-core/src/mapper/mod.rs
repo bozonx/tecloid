@@ -16,6 +16,7 @@ pub mod commands;
 pub mod config;
 pub mod devices;
 pub mod key_code;
+pub mod keys;
 pub mod layer_hint;
 pub mod layer_state;
 pub mod mouse;
@@ -24,7 +25,6 @@ pub mod runtime;
 with_backend! {
     pub mod action;
     pub mod engine;
-    pub mod keys;
     mod output;
     pub mod shortcuts;
     pub mod system;

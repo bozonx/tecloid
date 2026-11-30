@@ -426,6 +426,8 @@ mod tests {
             "newKind:x",
             "Ctrl+a:b",
             "Key:A",
+            "Ctrl+Evdev0x290",
+            "Mouse16",
             "",
         ] {
             let action = actions::Action::parse(Some(raw));
@@ -613,6 +615,12 @@ mod tests {
             "KEYA",
             "NotAKey",
             "MouseLeft",
+            "Mouse9",
+            "Evdev0x290",
+            "Evdev0x01e",
+            "Evdev0x0f0",
+            "Evdev0x220",
+            "Evdev0x2c0",
         ] {
             lines.push(json!([
                 "triggerKey",

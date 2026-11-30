@@ -3714,3 +3714,9 @@ msgstr "დაკავშირებულია"
 
 msgid "Select devices"
 msgstr "მოწყობილობების არჩევა"
+
+msgid "The device sends a code unknown to the system. Define it using udev hwdb."
+msgstr "მოწყობილობა აგზავნის სისტემისთვის უცნობ კოდს. განსაზღვრეთ ის udev hwdb-ის საშუალებით."
+
+msgid "If the window does not receive the button, start the mapper and select this device to capture it."
+msgstr "თუ ფანჯარა ღილაკის დაჭერას ვერ იღებს, გაუშვით გადამსახველი და აირჩიეთ ეს მოწყობილობა დაჭერის დასაფიქსირებლად."

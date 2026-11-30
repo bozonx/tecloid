@@ -581,7 +581,12 @@ fn stable_mouse_output_works_without_a_selected_mouse() {
 fn captured_mouse_orders_modifier_click_and_relays_movement_without_original_side_click() {
     let _serial = serial();
     let mut keyboard = Keyboard::new();
+    let mouse16 = KeyCode::new(0x11f);
+    let mouse12 = KeyCode::new(0x11b);
+    let macro1 = KeyCode::new(0x290);
     let mut keys = AttributeSet::<KeyCode>::new();
+    keys.insert(mouse16);
+    keys.insert(macro1);
     keys.insert(KeyCode::BTN_LEFT);
     keys.insert(KeyCode::BTN_TOUCH);
     keys.insert(KeyCode::BTN_SIDE);
@@ -621,7 +626,9 @@ fn captured_mouse_orders_modifier_click_and_relays_movement_without_original_sid
             "settings": {"inDevelopment": false},
             "rules":[{"key":"Space","tapAction":"Space","holdAction":"ShiftLeft"},
                      {"key":"CapsLock","layerId":"nav","tapAction":null},
-                     {"key":"KeyB","tapAction":"Mouse8"},
+                     {"key":"KeyB","tapAction":"Mouse12"},
+                     {"key":"Mouse16","tapAction":"Evdev0x290"},
+                     {"key":"Evdev0x290","tapAction":"KeyD"},
                      {"key":"KeyC","tapAction":"Escape","holdAction":"ControlLeft","holdTimeoutMs":1000}],
             "layerKeymaps":{"nav":{"keys":{"MouseBack":"KeyA", "MouseForward":null}}}
         }),
@@ -752,7 +759,7 @@ fn captured_mouse_orders_modifier_click_and_relays_movement_without_original_sid
     keyboard.tap(KeyCode::KEY_B);
     let mut buttons = Vec::new();
     wait_until(
-        "synthetic Mouse8 on the action pointer",
+        "synthetic Mouse12 on the action pointer",
         Duration::from_secs(2),
         || {
             for event in action_pointer.fetch_events().ok()?.filter(is_key_change) {
@@ -761,7 +768,20 @@ fn captured_mouse_orders_modifier_click_and_relays_movement_without_original_sid
             (buttons.len() >= 2).then_some(())
         },
     );
-    assert_eq!(buttons, [down(KeyCode::BTN_TASK), up(KeyCode::BTN_TASK)]);
+    assert_eq!(buttons, [down(mouse12), up(mouse12)]);
+
+    for (input, output) in [(mouse16, macro1), (macro1, KeyCode::KEY_D)] {
+        physical.emit(&[*KeyEvent::new(input, 1)]).unwrap();
+        physical.emit(&[*KeyEvent::new(input, 0)]).unwrap();
+        let actual = mapper.wait_key_events(2);
+        assert_eq!(
+            actual
+                .iter()
+                .map(|event| (event.code, event.down))
+                .collect::<Vec<_>>(),
+            [down(output), up(output)]
+        );
+    }
 
     keyboard.send(KeyCode::KEY_CAPSLOCK, true);
     physical

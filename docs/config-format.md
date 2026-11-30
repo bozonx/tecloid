@@ -246,13 +246,15 @@ diagnostics report it and the mapper does not start with it.
   PascalCase, acronyms written as words like the spec's `IntlRo`: `Wlan`,
   `Wwan`, `Uwb`, `PlayCd`, `EjectCloseCd`, `VideoPrevious`. Of the spec's
   alternatives the catalog uses the primary name (`Lang3`, not the legacy
-  `Katakana`). Mouse buttons: `MouseLeft`,
-  `MouseRight`, `MouseMiddle`, `MouseBack` (`BTN_SIDE`), `MouseForward`
-  (`BTN_EXTRA`) — the side buttons of ordinary mice — and `Mouse6`, `Mouse7`,
-  `Mouse8` for the further buttons (`BTN_FORWARD`, `BTN_BACK`, `BTN_TASK` in
-  that order; despite their kernel names they are not the usual back/forward).
-  Mouse buttons are available as triggers, layer keys and actions in regular
-  mode. Windows exposes the three primary buttons and two side buttons.
+  `Katakana`). Uncatalogued evdev keyboard codes use `Evdev0xNNN` with
+  exactly three lowercase hex digits, for example `Evdev0x290`. This spelling
+  is accepted for `1..=248` and `0x160..=0x2bf`, excluding codes with catalog
+  names, `KEY_UNKNOWN`, and the D-pad and grip button codes `0x220..=0x227`.
+  The mouse names are `MouseLeft`, `MouseRight`, `MouseMiddle`,
+  `MouseBack` (`BTN_SIDE`), `MouseForward` (`BTN_EXTRA`), and `Mouse6`
+  through `Mouse16` for `0x115..=0x11f`. The first three of those extra
+  buttons correspond to `BTN_FORWARD`, `BTN_BACK`, and `BTN_TASK`.
+  Windows exposes the three primary buttons and two side buttons.
   `ScrollUp` and `ScrollDown` are keyboard keys (`KEY_SCROLLUP`,
   `KEY_SCROLLDOWN`), not the mouse wheel. `WheelUp`, `WheelDown`, `WheelLeft`
   and `WheelRight` are reserved for the wheel and never name a key.

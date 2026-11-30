@@ -6,6 +6,8 @@ New entries go under `[Unreleased]`; `cargo release` turns it into a dated versi
 
 ## [Unreleased]
 
+- On Linux, capture and remap the full evdev mouse button block and uncatalogued keyboard keys, including gaming-device macro keys.
+
 - On KDE Plasma Wayland, GNOME Wayland with the Tecloid extension, and X11, clicking the tray icon brings an open settings window to the current desktop. Clicking again hides it.
 - The typing method list shows direct EIS and GNOME input first, then libei with clipboard fallback, clipboard paste, and the remaining methods.
 

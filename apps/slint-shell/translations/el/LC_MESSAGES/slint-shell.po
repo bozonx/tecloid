@@ -3741,3 +3741,9 @@ msgstr "Συνδεδεμένη"
 
 msgid "Select devices"
 msgstr "Επιλογή συσκευών"
+
+msgid "The device sends a code unknown to the system. Define it using udev hwdb."
+msgstr "Η συσκευή στέλνει έναν κωδικό άγνωστο στο σύστημα. Ορίστε τον με το udev hwdb."
+
+msgid "If the window does not receive the button, start the mapper and select this device to capture it."
+msgstr "Αν το παράθυρο δεν λάβει το πάτημα του κουμπιού, εκκινήστε την αντιστοίχιση και επιλέξτε αυτή τη συσκευή για να το καταγράψετε."

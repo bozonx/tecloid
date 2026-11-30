@@ -3719,3 +3719,9 @@ msgstr "Csatlakoztatva"
 
 msgid "Select devices"
 msgstr "Eszközök kiválasztása"
+
+msgid "The device sends a code unknown to the system. Define it using udev hwdb."
+msgstr "Az eszköz a rendszer számára ismeretlen kódot küld. Adja meg a kódot az udev hwdb segítségével."
+
+msgid "If the window does not receive the button, start the mapper and select this device to capture it."
+msgstr "Ha az ablak nem érzékeli a gombnyomást, indítsa el a leképezőt, és válassza ki ezt az eszközt a rögzítéshez."

@@ -3669,3 +3669,9 @@ msgstr "已連線"
 
 msgid "Select devices"
 msgstr "選擇裝置"
+
+msgid "The device sends a code unknown to the system. Define it using udev hwdb."
+msgstr "裝置傳送了系統無法辨識的代碼。請使用 udev hwdb 定義該代碼。"
+
+msgid "If the window does not receive the button, start the mapper and select this device to capture it."
+msgstr "如果視窗沒有收到按鈕事件，請啟動映射器並選取此裝置來擷取該按鈕。"

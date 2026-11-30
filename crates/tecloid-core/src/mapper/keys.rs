@@ -1,7 +1,15 @@
 //! Mapping between configuration key codes (following KeyboardEvent.code)
 //! and Linux evdev `KeyCode` values.
 
+use std::{borrow::Cow, ops::RangeInclusive, sync::OnceLock};
+
 use crate::mapper::key_code::KeyCode;
+
+pub(crate) const KEYBOARD_KEY_CODES: RangeInclusive<u16> = 1..=248;
+pub(crate) const EXTENDED_KEY_CODES: RangeInclusive<u16> = 0x160..=0x2bf;
+// D-pad and grip buttons sit inside the extended keyboard range.
+pub(crate) const GAMEPAD_BUTTON_CODES: RangeInclusive<u16> = 0x220..=0x227;
+pub(crate) const MOUSE_BUTTON_CODES: RangeInclusive<u16> = 0x110..=0x11f;
 
 // Codes and canonical names newer than the `evdev` crate's constants
 // (linux/input-event-codes.h).
@@ -14,6 +22,19 @@ const KEY_ACCESSIBILITY: KeyCode = KeyCode::new(0x24e);
 const KEY_DO_NOT_DISTURB: KeyCode = KeyCode::new(0x24f);
 
 pub fn code_to_key(code: &str) -> Option<KeyCode> {
+    named_key(code).or_else(|| unnamed_evdev_key(code))
+}
+
+pub(crate) fn unnamed_evdev_key(name: &str) -> Option<KeyCode> {
+    let hex = name.strip_prefix("Evdev0x")?;
+    let code = u16::from_str_radix(hex, 16).ok()?;
+    match evdev_names().get(usize::from(code))? {
+        Some(Cow::Owned(canonical)) if canonical == name => Some(KeyCode::new(code)),
+        _ => None,
+    }
+}
+
+fn named_key(code: &str) -> Option<KeyCode> {
     Some(match code {
         // Letters
         "KeyA" => KeyCode::KEY_A,
@@ -160,6 +181,14 @@ pub fn code_to_key(code: &str) -> Option<KeyCode> {
         "Mouse6" => KeyCode::BTN_FORWARD,
         "Mouse7" => KeyCode::BTN_BACK,
         "Mouse8" => KeyCode::BTN_TASK,
+        "Mouse9" => KeyCode::new(0x118),
+        "Mouse10" => KeyCode::new(0x119),
+        "Mouse11" => KeyCode::new(0x11a),
+        "Mouse12" => KeyCode::new(0x11b),
+        "Mouse13" => KeyCode::new(0x11c),
+        "Mouse14" => KeyCode::new(0x11d),
+        "Mouse15" => KeyCode::new(0x11e),
+        "Mouse16" => KeyCode::new(0x11f),
 
         // Media, browser and launch
         "AudioVolumeUp" => KeyCode::KEY_VOLUMEUP,
@@ -325,17 +354,97 @@ pub fn code_to_key(code: &str) -> Option<KeyCode> {
     })
 }
 
-/// Config key code of an evdev key code, if the catalog has one.
+/// Config key name of an evdev key or mouse button.
 pub fn evdev_to_code(code: u16) -> Option<&'static str> {
-    crate::config::key_catalog::CATEGORIES
-        .iter()
-        .flat_map(|keys| keys.iter().copied())
-        .find(|name| code_to_key(name).is_some_and(|key| key.code() == code))
+    evdev_names().get(usize::from(code))?.as_deref()
+}
+
+const EVDEV_NAME_COUNT: usize = 0x2c0;
+
+fn evdev_names() -> &'static [Option<Cow<'static, str>>; EVDEV_NAME_COUNT] {
+    static NAMES: OnceLock<[Option<Cow<'static, str>>; EVDEV_NAME_COUNT]> = OnceLock::new();
+    NAMES.get_or_init(|| {
+        let mut names = std::array::from_fn(|_| None);
+        for &name in crate::config::key_catalog::CATEGORIES
+            .iter()
+            .flat_map(|keys| keys.iter())
+        {
+            if let Some(key) = named_key(name) {
+                names[usize::from(key.code())].get_or_insert(Cow::Borrowed(name));
+            }
+        }
+        for code in KEYBOARD_KEY_CODES.chain(EXTENDED_KEY_CODES) {
+            if code != KeyCode::KEY_UNKNOWN.code() && !GAMEPAD_BUTTON_CODES.contains(&code) {
+                names[usize::from(code)]
+                    .get_or_insert_with(|| Cow::Owned(format!("Evdev0x{code:03x}")));
+            }
+        }
+        names
+    })
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn raw_evdev_keys_round_trip_through_the_catalog_and_keymap() {
+        use crate::config::{key_catalog, keymap_file};
+
+        for code in KEYBOARD_KEY_CODES
+            .chain(EXTENDED_KEY_CODES)
+            .chain(MOUSE_BUTTON_CODES)
+        {
+            if code == KeyCode::KEY_UNKNOWN.code() || GAMEPAD_BUTTON_CODES.contains(&code) {
+                continue;
+            }
+            let name = evdev_to_code(code).expect("supported evdev code");
+            assert_eq!(code_to_key(name), Some(KeyCode::new(code)));
+            assert!(key_catalog::valid_key(name), "{name}");
+        }
+        assert_eq!(evdev_to_code(0x290), Some("Evdev0x290"));
+        assert_eq!(evdev_to_code(0x11f), Some("Mouse16"));
+        assert!(key_catalog::valid_trigger("Ctrl+Evdev0x290+Mouse16"));
+        assert!(crate::config::actions::valid_held_key("Ctrl+Evdev0x290"));
+        assert!(crate::config::actions::valid_held_key("Mouse16"));
+        let keymap = keymap_file::parse(
+            r#"{"version":1,"rules":[{"key":["Evdev0x290","Mouse16"],"tap":"Ctrl+Evdev0x290"}]}"#,
+        )
+        .expect("loadable on every platform")
+        .expect("keymap");
+        assert_eq!(keymap.rules[0].key, "Evdev0x290+Mouse16");
+        assert_eq!(
+            keymap.rules[0].tap_action.as_deref(),
+            Some("Ctrl+Evdev0x290")
+        );
+    }
+
+    #[test]
+    fn raw_evdev_spellings_reject_aliases_and_out_of_range_codes() {
+        use crate::config::key_catalog;
+        for name in [
+            "Evdev0x000",
+            "Evdev0x01e",
+            "Evdev0x0f0",
+            "Evdev0x0f9",
+            "Evdev0x118",
+            "Evdev0x15f",
+            "Evdev0x2c0",
+            "Evdev0x220",
+            "Evdev0x0290",
+            "Evdev0x+01",
+            "Evdev0x2BF",
+            "evdev0x290",
+            "Evdev0xzzz",
+        ] {
+            assert_eq!(code_to_key(name), None, "{name}");
+            assert!(!key_catalog::valid_key(name), "{name}");
+            assert!(!key_catalog::valid_trigger(name), "{name}");
+        }
+        for code in [0, 240, 249, 0x120, 0x15f, 0x220, 0x227, 0x2c0, u16::MAX] {
+            assert_eq!(evdev_to_code(code), None, "{code:#x}");
+        }
+    }
 
     #[test]
     fn letters_map_correctly() {

@@ -83,7 +83,16 @@ impl WindowInput {
         {
             let ui = _ui;
             self.end_raw_capture();
-            if !tecloid_core::mapper::runtime::status().running {
+            use crate::i18n::Msg;
+            let running = tecloid_core::mapper::runtime::status().running;
+            let hint = if running {
+                Msg::None
+            } else {
+                Msg::CaptureStartMapper
+            };
+            ui.global::<crate::ui::ActionPicker>()
+                .set_capture_hint(hint.to_ui());
+            if !running {
                 return;
             }
             *self.raw_capture.borrow_mut() =
@@ -116,13 +125,12 @@ impl WindowInput {
                 .as_ref()
                 .and_then(|capture| capture.try_next());
             let Some((code, down)) = next else { return };
-            let name = tecloid_core::mapper::keys::evdev_to_code(code).map(str::to_owned);
             let state = if down {
                 ElementState::Pressed
             } else {
                 ElementState::Released
             };
-            picker::record_key(ui, &self.capture, name, state);
+            picker::record_evdev(ui, &self.capture, code, state);
         }
         self.end_raw_capture();
     }

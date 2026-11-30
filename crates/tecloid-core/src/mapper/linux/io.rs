@@ -242,7 +242,7 @@ pub(super) fn virtual_pointer(
     let buttonpad =
         source.is_some_and(|mouse| mouse.properties().contains(evdev::PropType::BUTTONPAD));
     if extend_mouse_buttons && !buttonpad {
-        for code in 0x110..=0x117 {
+        for code in super::MOUSE_BUTTON_CODES {
             keys.insert(KeyCode::new(code));
         }
     }
@@ -1523,6 +1523,7 @@ mod tests {
         // Mouse buttons and keys of a gaming mouse go to the engine.
         assert!(!super::pointer_frame_event(&key(KeyCode::BTN_LEFT)));
         assert!(!super::pointer_frame_event(&key(KeyCode::BTN_TASK)));
+        assert!(!super::pointer_frame_event(&key(KeyCode::new(0x11f))));
         assert!(!super::pointer_frame_event(&key(KeyCode::KEY_A)));
         let misc = |code: MiscCode| InputEvent::new(EventType::MISC.0, code.0, 7);
         assert!(super::pointer_frame_event(&misc(MiscCode::MSC_TIMESTAMP)));

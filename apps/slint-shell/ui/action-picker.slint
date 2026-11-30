@@ -40,8 +40,9 @@ export global ActionPicker {
     in property <bool> trigger-chords;
     in-out property <bool> capturing;
     in-out property <string> capture-keys;
-    /// The last key pressed during capture cannot be assigned.
-    in property <bool> capture-unsupported;
+    in property <Message> capture-warning;
+    in property <Message> capture-hint;
+    in property <string> evdev-value-label;
     /// How the last capture ended; cleared when a new capture starts.
     in-out property <CaptureStatus> capture-status;
     /// Escape is held alone: capture is cancelled when it stays held.
@@ -269,8 +270,10 @@ export component PickerOverlay inherits DialogFrame {
             }
             if AppState.in-development && ActionPicker.behavior == PickerBehavior.action && ActionPicker.value-category == PickerCategory.commands && !ActionPicker.commands-enabled: Text { text: ActionPicker.command-name != "" ? ActionPicker.command-name : ActionPicker.command-script; color: Theme.text; wrap: word-wrap; }
             if ActionPicker.capturing && ActionPicker.capture-keys != "": Text { text: ActionPicker.capture-keys; color: Theme.accent; wrap: word-wrap; }
-            if ActionPicker.capturing && ActionPicker.capture-unsupported: Text { accessible-live-region: polite; text: @tr("This key is not supported."); color: Theme.warning; wrap: word-wrap; }
+            if ActionPicker.capturing && ActionPicker.capture-warning.id != "": Text { accessible-live-region: polite; text: Locale.text(ActionPicker.capture-warning); color: Theme.warning; wrap: word-wrap; }
             if ActionPicker.capturing: Text { accessible-live-region: polite; text: ActionPicker.trigger-chords ? @tr("Press a key or combination, then release all keys to finish capture.") : ActionPicker.key-only ? @tr("Press and release a key (including modifiers or Escape).") : @tr("Press a key or shortcut, then release all keys to finish capture."); color: Theme.accent; wrap: word-wrap; }
+            if ActionPicker.capturing && ActionPicker.capture-hint.id != "": Text { text: Locale.text(ActionPicker.capture-hint); color: Theme.muted; wrap: word-wrap; }
+            if !ActionPicker.capturing && ActionPicker.capture-status != CaptureStatus.captured && ActionPicker.evdev-value-label != "": Text { text: ActionPicker.evdev-value-label; color: Theme.muted; wrap: word-wrap; }
             if ActionPicker.capturing: Text { accessible-live-region: polite; text: @tr("Hold Escape for 2 seconds to cancel capture."); color: Theme.muted; wrap: word-wrap; }
             // Fills while Escape is held, so releasing too early is visible.
             if ActionPicker.capturing: Rectangle { height: 3px; background: Theme.border; border-radius: 1.5px;
@@ -281,7 +284,7 @@ export component PickerOverlay inherits DialogFrame {
             }
             if !ActionPicker.capturing && ActionPicker.capture-status != CaptureStatus.none: Text {
                 accessible-live-region: polite;
-                text: ActionPicker.capture-status == CaptureStatus.cancelled ? @tr("Capture cancelled.") : @tr("Captured: {}", ActionPicker.value);
+                text: ActionPicker.capture-status == CaptureStatus.cancelled ? @tr("Capture cancelled.") : @tr("Captured: {}", ActionPicker.evdev-value-label == "" ? ActionPicker.value : ActionPicker.evdev-value-label);
                 color: Theme.muted; wrap: word-wrap;
             }
             if ActionPicker.behavior == PickerBehavior.action && ActionPicker.notice.id != "": Text { accessible-live-region: polite; text: Locale.text(ActionPicker.notice); color: Theme.warning; wrap: word-wrap; }

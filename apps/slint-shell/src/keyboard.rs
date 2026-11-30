@@ -3,6 +3,8 @@
 //! Key codes follow `KeyboardEvent.code`; every grid lists
 //! codes only, labels come from [`label`].
 
+mod evdev_names;
+
 /// Base keyboard page: 5 rows × 16 caps.
 pub const BASE_COLUMNS: usize = 16;
 pub const BASE: [&str; 80] = [
@@ -106,6 +108,28 @@ pub fn base_key(index: i32) -> Option<&'static str> {
         .and_then(|index| BASE.get(index).copied())
 }
 
+/// Display a key or chord containing an uncatalogued evdev code.
+pub fn evdev_label(value: &str) -> Option<String> {
+    if !value.contains("Evdev0x") {
+        return None;
+    }
+    use tecloid_core::{config::key_catalog::canonical_key, mapper::keys::code_to_key};
+    let mut has_evdev = false;
+    let mut labels = Vec::new();
+    for part in value.split('+') {
+        let key = canonical_key(part.trim())?;
+        if key.starts_with("Evdev0x") {
+            let code = code_to_key(key)?.code();
+            let label = evdev_names::name(code).unwrap_or("evdev");
+            labels.push(format!("{label} (0x{code:03x})"));
+            has_evdev = true;
+        } else {
+            labels.push(key.to_owned());
+        }
+    }
+    has_evdev.then(|| labels.join("+"))
+}
+
 /// Short US-layout label of a key code.
 pub fn label(code: &str) -> &str {
     if let Some(letter) = code.strip_prefix("Key") {
@@ -152,6 +176,17 @@ pub fn label(code: &str) -> &str {
 mod tests {
     use super::*;
     use tecloid_core::config::key_catalog::CATEGORIES;
+
+    #[test]
+    fn uncatalogued_keys_show_the_kernel_name_and_code() {
+        assert_eq!(
+            evdev_label("Ctrl+Evdev0x290").as_deref(),
+            Some("Ctrl+KEY_MACRO1 (0x290)")
+        );
+        assert_eq!(evdev_label("Evdev0x2bf").as_deref(), Some("evdev (0x2bf)"));
+        assert_eq!(evdev_label("Evdev0x01e"), None);
+        assert_eq!(evdev_label("text: example+Evdev0x290"), None);
+    }
 
     #[test]
     fn grids_use_catalog_keys_once() {

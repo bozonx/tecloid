@@ -271,7 +271,7 @@ pub(super) fn open(
     picker.set_command_notice(Msg::None.to_ui());
     picker.set_command_error(Msg::None.to_ui());
     picker.set_choosing_file(false);
-    picker.set_capture_unsupported(false);
+    picker.set_capture_warning(Msg::None.to_ui());
     picker.set_capture_status(crate::ui::CaptureStatus::None);
     picker.set_dialog_title(request.title);
     picker.set_layer_action(request.mode == PickerMode::LayerAction);
@@ -391,6 +391,11 @@ pub(super) fn refresh(
         picker.set_command_directory(command.working_directory.clone().unwrap_or_default().into());
     }
     picker.set_command_notice(command_notice(&picker).to_ui());
+    picker.set_evdev_value_label(
+        crate::keyboard::evdev_label(&value)
+            .unwrap_or_default()
+            .into(),
+    );
     picker.set_value_category(category_for_value(&value));
     let action = Action::parse(Some(value.as_str()));
     let text = match &action {

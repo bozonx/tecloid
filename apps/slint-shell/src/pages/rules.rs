@@ -259,14 +259,24 @@ fn refresh(ui: &SettingsWindow, document: &Document, fields: bool) {
                 .max_by_key(|issue| issue.code.is_error())
                 .map(|issue| Msg::Rule(issue.clone()).to_ui())
                 .unwrap_or_default(),
-            key: rule.key.clone().into(),
-            tap: super::one_line(rule.tap_action.as_deref().unwrap_or_default()).into(),
-            hold: rule.hold_action.clone().unwrap_or_default().into(),
-            long_hold: super::one_line(&rule.long_hold_action).into(),
+            key: crate::keyboard::evdev_label(&rule.key)
+                .unwrap_or_else(|| rule.key.clone())
+                .into(),
+            tap: crate::keyboard::evdev_label(rule.tap_action.as_deref().unwrap_or_default())
+                .unwrap_or_else(|| super::one_line(rule.tap_action.as_deref().unwrap_or_default()))
+                .into(),
+            hold: crate::keyboard::evdev_label(rule.hold_action.as_deref().unwrap_or_default())
+                .unwrap_or_else(|| rule.hold_action.clone().unwrap_or_default())
+                .into(),
+            long_hold: crate::keyboard::evdev_label(&rule.long_hold_action)
+                .unwrap_or_else(|| super::one_line(&rule.long_hold_action))
+                .into(),
             long_hold_timeout: timeout_text(rule.long_hold_timeout_ms).into(),
             hold_mode: hold_mode(rule),
             is_chord: rule.key.contains('+'),
-            double_tap: super::one_line(&rule.double_tap_action).into(),
+            double_tap: crate::keyboard::evdev_label(&rule.double_tap_action)
+                .unwrap_or_else(|| super::one_line(&rule.double_tap_action))
+                .into(),
             layer: layer_name(keymap, &rule.layer_id).into(),
             has_conditions: has_conditions(rule),
             game: game_condition(rule.condition_game_mode.as_deref()),

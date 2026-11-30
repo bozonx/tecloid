@@ -27,6 +27,9 @@ impl PopupTextTarget {
     }
 }
 
+use super::keys::{
+    EXTENDED_KEY_CODES, GAMEPAD_BUTTON_CODES, KEYBOARD_KEY_CODES, MOUSE_BUTTON_CODES,
+};
 pub(crate) use devices::readable;
 pub use devices::{discover_input_devices, input_node_at, list_input_devices, selected_key_names};
 pub use io::{EditorCapture, begin_editor_capture};
@@ -86,17 +89,8 @@ fn is_own_pointer(event: &std::path::Path) -> bool {
 const VIRTUAL_VENDOR_ID: u16 = 0x1d6b;
 const VIRTUAL_PRODUCT_ID: u16 = 0x0104;
 const VIRTUAL_VERSION: u16 = 1;
-/// Keyboard block of evdev key codes.
-const KEYBOARD_KEY_CODES: std::ops::RangeInclusive<u16> = 1..=248;
-/// Extended `KEY_*` block above the `BTN_*` range (256..=351).
-// BTN_TRIGGER_HAPPY starts at 0x2c0. Advertise the preceding key codes
-// even when the keyboards that send them have not connected yet.
-const EXTENDED_KEY_CODES: std::ops::RangeInclusive<u16> = 352..=0x2bf;
-/// `BTN_*` block: mouse, joystick and gamepad buttons.
+/// `BTN_*` block containing mouse, joystick and gamepad buttons.
 const NON_KEYBOARD_BUTTON_CODES: std::ops::RangeInclusive<u16> = 256..=351;
-/// Mouse buttons the engine handles (`BTN_LEFT`..`BTN_TASK` and the rest of
-/// the `BTN_MOUSE` block); the same range as the engine's mouse buttons.
-const MOUSE_BUTTON_CODES: std::ops::RangeInclusive<u16> = 272..=281;
 const DEVICE_DISCONNECTED: &str = "mapper input device disconnected";
 const START_TIMEOUT: Duration = Duration::from_secs(5);
 
@@ -932,7 +926,7 @@ fn virtual_keyboard_keys(
     // not classified as a mouse/joystick.
     for code in KEYBOARD_KEY_CODES.chain(EXTENDED_KEY_CODES) {
         // D-pad and grip buttons fall in the middle of the extended key block.
-        if !(0x220..=0x227).contains(&code) {
+        if !GAMEPAD_BUTTON_CODES.contains(&code) {
             all_keys.insert(KeyCode::new(code));
         }
     }

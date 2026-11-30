@@ -3670,3 +3670,9 @@ msgstr "已连接"
 
 msgid "Select devices"
 msgstr "选择设备"
+
+msgid "The device sends a code unknown to the system. Define it using udev hwdb."
+msgstr "设备发送了系统无法识别的代码。请使用 udev hwdb 定义该代码。"
+
+msgid "If the window does not receive the button, start the mapper and select this device to capture it."
+msgstr "如果窗口没有收到按钮事件，请启动映射器并选择此设备来捕获该按钮。"

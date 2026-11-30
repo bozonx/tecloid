@@ -3714,3 +3714,9 @@ msgstr "Қосылған"
 
 msgid "Select devices"
 msgstr "Құрылғыларды таңдау"
+
+msgid "The device sends a code unknown to the system. Define it using udev hwdb."
+msgstr "Құрылғы жүйеге белгісіз код жібереді. Оны udev hwdb арқылы анықтаңыз."
+
+msgid "If the window does not receive the button, start the mapper and select this device to capture it."
+msgstr "Терезе батырманың басылуын қабылдамаса, оны тіркеу үшін мапперді іске қосып, осы құрылғыны таңдаңыз."

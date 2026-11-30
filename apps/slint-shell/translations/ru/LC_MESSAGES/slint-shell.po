@@ -3440,3 +3440,9 @@ msgstr "Подключено"
 
 msgid "Select devices"
 msgstr "Выбрать устройства"
+
+msgid "The device sends a code unknown to the system. Define it using udev hwdb."
+msgstr "Устройство отправляет неизвестный системе код. Опишите его через udev hwdb."
+
+msgid "If the window does not receive the button, start the mapper and select this device to capture it."
+msgstr "Если окно не получает нажатие, запустите маппер и выберите это устройство, чтобы захватить кнопку."
