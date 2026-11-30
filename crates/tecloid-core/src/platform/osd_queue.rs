@@ -9,12 +9,12 @@ struct Pending {
 }
 
 #[derive(Default)]
-struct Queue {
+pub(super) struct Queue {
     pending: Mutex<Pending>,
 }
 
 impl Queue {
-    fn submit(
+    pub(super) fn submit(
         self: &Arc<Self>,
         text: String,
         show: impl Fn(&str) -> Result<(), String> + Send + 'static,

@@ -88,6 +88,29 @@ def main():
         (vm.logs / "environment.txt").write_text(info)
         return info.strip()
 
+    def shell_hints():
+        # Keep one sender alive across show and hide, as the application does.
+        script = """
+import json
+from gi.repository import Gio, GLib
+
+bus = Gio.bus_get_sync(Gio.BusType.SESSION, None)
+def call(method, signature, *args):
+    bus.call_sync("org.gnome.Shell", "/dev/bozonx/Tecloid/Gnome",
+                  "dev.bozonx.Tecloid.Gnome", method,
+                  GLib.Variant(signature, args), None,
+                  Gio.DBusCallFlags.NONE, 3000, None)
+
+call("ShowOsd", "(s)", "Keymap: Test")
+call("ShowOsd", "(s)", "Copied")
+hint = {"name": "Navigation", "left": [{"label": "H", "action": "Left"}], "right": []}
+call("ShowLayerHint", "(su)", json.dumps(hint), 6)
+call("ShowLayerHint", "(su)", "null", 6)
+"""
+        vm.ssh("DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/$(id -u)/bus "
+               f"python3 -c {shlex.quote(script)}")
+        return "GNOME Shell accepted keymap, copy, layer show and layer hide"
+
     def ui_example(name):
         vm.copy_to(args.examples / name, "tecloid-e2e/")
         arguments = " --smoke" if name == "editor" else ""
@@ -434,6 +457,7 @@ def main():
             step("mapper-start", guest, "mapper")
             step("tray", guest, "tray")
             if not args.autostart_only:
+                step("shell-hints", shell_hints)
                 step("tray-host-lifecycle", tray_recovery)
                 if args.examples:
                     step("editor-smoke", ui_example, "editor")

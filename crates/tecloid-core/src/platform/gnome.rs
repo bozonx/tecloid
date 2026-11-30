@@ -1,6 +1,6 @@
 //! Narrow GNOME Shell extension API, served by the authenticated Shell bus owner.
 
-use std::sync::OnceLock;
+use std::sync::{Arc, OnceLock};
 use std::time::Duration;
 
 use serde::Deserialize;
@@ -61,6 +61,28 @@ fn connection() -> Result<&'static Connection, String> {
 pub(crate) fn proxy() -> Result<Proxy<'static>, String> {
     Proxy::new(connection()?, SERVICE, PATH, INTERFACE)
         .map_err(|error| format!("GNOME bridge: {error}"))
+}
+
+pub fn uses_shell_hints() -> bool {
+    let session = super::linux::detect();
+    matches!(session.desktop, super::linux::Desktop::Gnome)
+        && matches!(session.session_type, super::linux::SessionType::Wayland)
+}
+
+pub fn enqueue_layer_hint(json: String) -> Result<(), String> {
+    static QUEUE: OnceLock<Arc<super::osd_queue::Queue>> = OnceLock::new();
+    QUEUE.get_or_init(Arc::default).submit(json, |json| {
+        let columns = crate::config::layer_grid::LEFT_COLUMNS as u32;
+        proxy()?
+            .call("ShowLayerHint", &(json, columns))
+            .map_err(|error| format!("GNOME ShowLayerHint: {error}"))
+    })
+}
+
+pub(crate) fn show_osd(text: &str) -> Result<(), String> {
+    proxy()?
+        .call("ShowOsd", &(text,))
+        .map_err(|error| format!("GNOME ShowOsd: {error}"))
 }
 
 pub(crate) fn supports_commit_text() -> bool {

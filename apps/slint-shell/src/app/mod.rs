@@ -377,6 +377,9 @@ impl App {
         if self.shutting_down.replace(true) {
             return;
         }
+        if layer_hint::uses_gnome_hint() {
+            self.hide_layer_hint();
+        }
         self.supervisor.borrow_mut().shutdown();
     }
 }
@@ -587,7 +590,7 @@ pub fn run(start: Instant) -> Result<(), Box<dyn std::error::Error>> {
     popups::bind(&app);
     app.settings
         .global::<crate::ui::SettingsEditor>()
-        .set_layer_hint_available(layer_shell);
+        .set_layer_hint_available(layer_shell || layer_hint::uses_gnome_hint());
     if use_spell {
         app.start_worker(false);
     }

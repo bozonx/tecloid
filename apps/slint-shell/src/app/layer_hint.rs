@@ -15,10 +15,18 @@ const RETRY_DELAY: Duration = Duration::from_millis(100);
 
 #[derive(Default)]
 pub(super) struct LayerHint {
+    enabled: std::cell::Cell<bool>,
     state: RefCell<LayerHintState>,
-    /// Last command accepted by this worker's ordered sender, not an acknowledgement.
+    /// Last desired state accepted by the backend’s ordered sender.
     sent: RefCell<Option<Option<Hint>>>,
     timer: slint::Timer,
+}
+
+pub(super) fn uses_gnome_hint() -> bool {
+    #[cfg(target_os = "linux")]
+    return tecloid_core::platform::gnome::uses_shell_hints();
+    #[cfg(not(target_os = "linux"))]
+    false
 }
 
 impl LayerHint {
@@ -45,9 +53,11 @@ impl App {
             let config = document.read();
             config.settings().in_development && config.settings().layer_hint
         });
-        let changed = self.supervisor.borrow().hint != enabled;
-        self.supervisor.borrow_mut().hint = enabled;
-        if changed && enabled {
+        let worker_enabled = enabled && !uses_gnome_hint();
+        let changed = self.supervisor.borrow().hint != worker_enabled;
+        self.supervisor.borrow_mut().hint = worker_enabled;
+        self.layer_hint.enabled.set(enabled);
+        if changed && worker_enabled {
             self.start_worker(true);
         }
         self.sync_held_layer();
@@ -60,14 +70,14 @@ impl App {
     pub(super) fn sync_held_layer(&self) {
         let now = Instant::now();
         let held = layer_state::current();
-        let enabled = self.supervisor.borrow().hint;
+        let enabled = self.layer_hint.enabled.get();
         let new_hold =
             held.layer.is_some() && self.layer_hint.state.borrow().hold_id() != held.hold_id;
         self.layer_hint
             .state
             .borrow_mut()
             .observe(held, enabled, now);
-        if enabled && new_hold {
+        if enabled && new_hold && !uses_gnome_hint() {
             self.start_worker(true);
         }
         self.update_layer_hint();
@@ -105,6 +115,32 @@ impl App {
                 .allows_hint(&id, hold_id)
                 .then_some(hint)
         });
+        #[cfg(target_os = "linux")]
+        if uses_gnome_hint() {
+            let mut sent = self.layer_hint.sent.borrow_mut();
+            let retry = if sent
+                .as_ref()
+                .map_or(hint.is_some(), |previous| previous != &hint)
+            {
+                let result = serde_json::to_string(&hint)
+                    .map_err(|error| error.to_string())
+                    .and_then(tecloid_core::platform::gnome::enqueue_layer_hint);
+                match result {
+                    Ok(()) => {
+                        *sent = Some(hint);
+                        false
+                    }
+                    Err(error) => {
+                        log::warn!("layer hint: {error}");
+                        true
+                    }
+                }
+            } else {
+                false
+            };
+            self.schedule_layer_hint(now, retry);
+            return;
+        }
         let running = self.supervisor.borrow().running();
         let retry = running
             && self
@@ -114,6 +150,10 @@ impl App {
                 })
                 .map_err(|error| log::warn!("layer hint: {error:?}"))
                 .is_err();
+        self.schedule_layer_hint(now, retry);
+    }
+
+    fn schedule_layer_hint(&self, now: Instant, retry: bool) {
         let remaining = self.layer_hint.state.borrow().remaining(now);
         let delay = match (remaining, retry) {
             (Some(delay), true) => Some(delay.min(RETRY_DELAY)),
@@ -131,7 +171,9 @@ impl App {
 
     /// A new worker starts hidden and must receive the latest desired state.
     pub(super) fn resend_layer_hint(&self) {
-        self.layer_hint.sent.borrow_mut().take();
+        if !uses_gnome_hint() {
+            self.layer_hint.sent.borrow_mut().take();
+        }
         self.sync_held_layer();
     }
 

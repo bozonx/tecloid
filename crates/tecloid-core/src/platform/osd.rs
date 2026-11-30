@@ -1,6 +1,6 @@
 //! Short on-screen display messages, such as the name of the layout that
-//! just became active. KDE Plasma shows them in its own OSD; other
-//! desktops get a transient desktop notification.
+//! just became active. KDE Plasma and the GNOME bridge use native OSDs.
+//! A transient desktop notification is the fallback.
 
 pub use super::osd_queue::enqueue;
 
@@ -23,6 +23,12 @@ static LAST_NOTIFICATION: Mutex<u32> = Mutex::new(0);
 
 /// Show `text` on screen. Blocks on D-Bus; call it off the UI thread.
 pub fn show(text: &str) -> Result<(), String> {
+    if super::gnome::uses_shell_hints() {
+        match super::gnome::show_osd(text) {
+            Ok(()) => return Ok(()),
+            Err(error) => log::debug!("[osd] {error}; using a notification"),
+        }
+    }
     let conn = zbus::blocking::connection::Builder::session()
         .and_then(|builder| builder.method_timeout(METHOD_TIMEOUT).build())
         .map_err(|e| format!("session bus: {e}"))?;

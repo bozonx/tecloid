@@ -2,6 +2,8 @@
 import Gio from 'gi://Gio';
 import GLib from 'gi://GLib';
 import Meta from 'gi://Meta';
+import St from 'gi://St';
+import Clutter from 'gi://Clutter';
 import Shell from 'gi://Shell';
 import {Extension} from 'resource:///org/gnome/shell/extensions/extension.js';
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
@@ -16,6 +18,8 @@ const XML = `<node><interface name="${IFACE}">
 <method name="Activate"><arg type="s" direction="in"/></method>
 <method name="MoveToCurrentWorkspace"><arg type="s" direction="in"/><arg type="b" direction="out"/></method>
 <method name="Action"><arg type="s" direction="in"/></method>
+<method name="ShowOsd"><arg type="s" direction="in"/></method>
+<method name="ShowLayerHint"><arg type="s" direction="in"/><arg type="u" direction="in"/></method>
 <signal name="Changed"/>
 </interface></node>`;
 
@@ -35,6 +39,7 @@ export default class Bridge extends Extension {
     }
 
     disable() {
+        this._hideLayerHint();
         this._changed();
         this._disconnectWindow();
         global.display.disconnect(this._focusId);
@@ -45,6 +50,82 @@ export default class Bridge extends Extension {
         this._object.unexport();
         this._object = null;
         this._sources = null;
+    }
+
+    ShowOsdAsync([text], invocation) {
+        this._authorized(invocation, () => {
+            const icon = new Gio.ThemedIcon({name: 'input-keyboard-symbolic'});
+            const manager = Main.osdWindowManager;
+            const monitor = global.display.get_current_monitor();
+            if (manager.showOne)
+                manager.showOne(monitor, icon, text, null, null);
+            else
+                manager.show(monitor, icon, text, null, null);
+            return null;
+        });
+    }
+
+    ShowLayerHintAsync([json, columns], invocation) {
+        this._authorized(invocation, () => {
+            const hint = JSON.parse(json);
+            this._hideLayerHint();
+            if (hint === null)
+                return null;
+            if (typeof hint.name !== 'string' || columns < 1 || columns > 12 ||
+                ![hint.left, hint.right].every(keys => Array.isArray(keys) && keys.length <= 72 &&
+                    keys.every(key => key === null ||
+                        (typeof key?.label === 'string' && typeof key.action === 'string'))))
+                throw new Error('Invalid layer hint grid');
+
+            const monitor = Main.layoutManager.focusMonitor ?? Main.layoutManager.currentMonitor;
+            if (!monitor)
+                return null;
+            const keyWidth = Math.min(74, Math.floor((monitor.width - 80) / (2 * columns)));
+            const panel = new St.BoxLayout({vertical: true, style_class: 'osd-window',
+                style: 'spacing: 8px; padding: 12px; border-radius: 16px;'});
+            this._layerHint = panel;
+            panel.add_child(new St.Label({text: hint.name, x_align: Clutter.ActorAlign.CENTER}));
+            const hands = new St.BoxLayout({style: 'spacing: 12px;'});
+            panel.add_child(hands);
+            for (const keys of [hint.left, hint.right]) {
+                const hand = new St.BoxLayout({vertical: true, style: 'spacing: 4px;'});
+                hands.add_child(hand);
+                for (let offset = 0; offset < keys.length; offset += columns) {
+                    const row = new St.BoxLayout({style: 'spacing: 4px;'});
+                    hand.add_child(row);
+                    for (const key of keys.slice(offset, offset + columns)) {
+                        const cell = new St.BoxLayout({vertical: true, width: keyWidth, height: 40,
+                            style: key ? 'background-color: rgba(128,128,128,0.25); border-radius: 4px; padding: 2px;' : ''});
+                        row.add_child(cell);
+                        if (key) {
+                            cell.add_child(new St.Label({text: key.label, x_align: Clutter.ActorAlign.CENTER}));
+                            if (key.action) {
+                                cell.add_child(new St.Label({text: key.action, x_align: Clutter.ActorAlign.CENTER,
+                                    style: 'font-size: 11px;'}));
+                            }
+                        }
+                    }
+                }
+            }
+            Main.uiGroup.add_child(panel);
+            const [, width] = panel.get_preferred_width(-1);
+            const [, height] = panel.get_preferred_height(width);
+            panel.set_position(monitor.x + Math.round((monitor.width - width) / 2),
+                monitor.y + monitor.height - height - 32);
+            this._layerHintWatch = Gio.bus_watch_name_on_connection(Gio.DBus.session,
+                invocation.get_sender(), Gio.BusNameWatcherFlags.NONE, null,
+                () => this._hideLayerHint());
+            return null;
+        });
+    }
+
+    _hideLayerHint() {
+        if (this._layerHintWatch) {
+            Gio.bus_unwatch_name(this._layerHintWatch);
+            this._layerHintWatch = 0;
+        }
+        this._layerHint?.destroy();
+        this._layerHint = null;
     }
 
     _disconnectWindow() {

@@ -127,7 +127,10 @@ Requires the bundled Shell extension `tecloid@bozonx.dev`
 installed with `install-gnome-extension.sh` (bundle, `~/.local/lib/dev.bozonx.tecloid/`
 or `/usr/share/tecloid/`), enabled after a new login. The tray needs an
 AppIndicator host; the app keeps its tray service alive across host restarts and
-opens settings while no host exists. No layer-shell: popups use winit.
+opens settings while no host exists. Popups use winit. Extension version 3
+renders the held-layer grid in GNOME Shell and uses the native OSD for keymap
+changes and copy commands. Update the extension and log in again to enable
+these hints.
 
 Bridge: object `/dev/bozonx/Tecloid/Gnome`, interface `dev.bozonx.Tecloid.Gnome`
 on the `org.gnome.Shell` bus name. Every method verifies the caller's uid; no

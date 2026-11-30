@@ -6,6 +6,8 @@ New entries go under `[Unreleased]`; `cargo release` turns it into a dated versi
 
 ## [Unreleased]
 
+- GNOME Wayland shows the held-layer key grid and native on-screen hints for keymap changes and copy commands through the Tecloid Shell extension.
+
 - The Linux device picker refreshes automatically in the background without shifting the list to show a progress message. The Refresh button has been removed.
 
 - On Linux, the Devices card has a help icon in its header that explains which devices to select and how the mapper uses mouse input.
