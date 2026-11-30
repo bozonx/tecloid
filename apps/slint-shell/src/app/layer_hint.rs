@@ -19,6 +19,8 @@ pub(super) struct LayerHint {
     state: RefCell<LayerHintState>,
     /// Last desired state accepted by the backend’s ordered sender.
     sent: RefCell<Option<Option<Hint>>>,
+    #[cfg(target_os = "linux")]
+    gnome_sent: RefCell<Option<String>>,
     timer: slint::Timer,
 }
 
@@ -117,22 +119,21 @@ impl App {
         });
         #[cfg(target_os = "linux")]
         if uses_gnome_hint() {
-            let mut sent = self.layer_hint.sent.borrow_mut();
-            let retry = if sent
-                .as_ref()
-                .map_or(hint.is_some(), |previous| previous != &hint)
-            {
-                let result = serde_json::to_string(&hint)
-                    .map_err(|error| error.to_string())
-                    .and_then(tecloid_core::platform::gnome::enqueue_layer_hint);
-                match result {
-                    Ok(()) => {
-                        *sent = Some(hint);
-                        false
-                    }
-                    Err(error) => {
-                        log::warn!("layer hint: {error}");
-                        true
+            let mut sent = self.layer_hint.gnome_sent.borrow_mut();
+            let retry = if hint.is_some() || sent.is_some() {
+                let payload = self.gnome_layer_payload(hint.as_ref());
+                if sent.as_ref() == Some(&payload) {
+                    false
+                } else {
+                    match tecloid_core::platform::gnome::enqueue_layer_hint(payload.clone()) {
+                        Ok(()) => {
+                            *sent = Some(payload);
+                            false
+                        }
+                        Err(error) => {
+                            log::warn!("layer hint: {error}");
+                            true
+                        }
                     }
                 }
             } else {
@@ -151,6 +152,44 @@ impl App {
                 .map_err(|error| log::warn!("layer hint: {error:?}"))
                 .is_err();
         self.schedule_layer_hint(now, retry);
+    }
+
+    #[cfg(target_os = "linux")]
+    fn gnome_layer_payload(&self, hint: Option<&Hint>) -> String {
+        use slint::ComponentHandle;
+
+        let Some(hint) = hint else {
+            return "null".into();
+        };
+        let theme = self.settings.global::<crate::ui::Theme>();
+        let rgb = |color: slint::Color| {
+            format!(
+                "#{:02x}{:02x}{:02x}",
+                color.red(),
+                color.green(),
+                color.blue()
+            )
+        };
+        serde_json::json!({
+            "name": hint.name,
+            "left": hint.left,
+            "right": hint.right,
+            "palette": {
+                "surface": rgb(theme.get_surface()),
+                "card": rgb(theme.get_card()),
+                "text": rgb(theme.get_text()),
+                "accent": rgb(theme.get_accent()),
+                "border": rgb(theme.get_border()),
+                "divider": rgb(theme.get_divider()),
+            },
+        })
+        .to_string()
+    }
+
+    pub(super) fn refresh_gnome_layer_hint(&self) {
+        if uses_gnome_hint() && self.layer_hint.enabled.get() {
+            self.sync_held_layer();
+        }
     }
 
     fn schedule_layer_hint(&self, now: Instant, retry: bool) {

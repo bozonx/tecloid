@@ -6,6 +6,8 @@ New entries go under `[Unreleased]`; `cargo release` turns it into a dated versi
 
 ## [Unreleased]
 
+- The held-layer key grid on GNOME Wayland follows Tecloid’s appearance and high-contrast settings.
+
 - GNOME Wayland shows the held-layer key grid and native on-screen hints for keymap changes and copy commands through the Tecloid Shell extension.
 
 - The Linux device picker refreshes automatically in the background without shifting the list to show a progress message. The Refresh button has been removed.

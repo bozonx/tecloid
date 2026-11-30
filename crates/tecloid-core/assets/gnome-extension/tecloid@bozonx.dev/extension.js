@@ -77,12 +77,19 @@ export default class Bridge extends Extension {
                         (typeof key?.label === 'string' && typeof key.action === 'string'))))
                 throw new Error('Invalid layer hint grid');
 
+            const palette = hint.palette;
+            if (palette !== undefined &&
+                !['surface', 'card', 'text', 'accent', 'border', 'divider'].every(
+                    role => typeof palette?.[role] === 'string' && /^#[0-9a-f]{6}$/i.test(palette[role])))
+                throw new Error('Invalid layer hint palette');
+
             const monitor = Main.layoutManager.focusMonitor ?? Main.layoutManager.currentMonitor;
             if (!monitor)
                 return null;
             const keyWidth = Math.min(74, Math.floor((monitor.width - 80) / (2 * columns)));
             const panel = new St.BoxLayout({vertical: true, style_class: 'osd-window',
-                style: 'spacing: 8px; padding: 12px; border-radius: 16px;'});
+                style: 'spacing: 8px; padding: 12px; border-radius: 16px;' +
+                    (palette ? `background-color: ${palette.surface}; color: ${palette.text}; border: 1px solid ${palette.divider};` : '')});
             this._layerHint = panel;
             panel.add_child(new St.Label({text: hint.name, x_align: Clutter.ActorAlign.CENTER}));
             const hands = new St.BoxLayout({style: 'spacing: 12px;'});
@@ -95,10 +102,13 @@ export default class Bridge extends Extension {
                     hand.add_child(row);
                     for (const key of keys.slice(offset, offset + columns)) {
                         const cell = new St.BoxLayout({vertical: true, width: keyWidth, height: 40,
-                            style: key ? 'background-color: rgba(128,128,128,0.25); border-radius: 4px; padding: 2px;' : ''});
+                            style: key ? 'border-radius: 4px; padding: 2px;' +
+                                (palette ? `background-color: ${palette.card}; border: 1px solid ${palette.border};` :
+                                    'background-color: rgba(128,128,128,0.25);') : ''});
                         row.add_child(cell);
                         if (key) {
-                            cell.add_child(new St.Label({text: key.label, x_align: Clutter.ActorAlign.CENTER}));
+                            cell.add_child(new St.Label({text: key.label, x_align: Clutter.ActorAlign.CENTER,
+                                style: palette ? `color: ${palette.accent};` : null}));
                             if (key.action) {
                                 cell.add_child(new St.Label({text: key.action, x_align: Clutter.ActorAlign.CENTER,
                                     style: 'font-size: 11px;'}));

@@ -105,11 +105,21 @@ call("ShowOsd", "(s)", "Keymap: Test")
 call("ShowOsd", "(s)", "Copied")
 hint = {"name": "Navigation", "left": [{"label": "H", "action": "Left"}], "right": []}
 call("ShowLayerHint", "(su)", json.dumps(hint), 6)
+for surface, card, text, accent, border, divider in [
+    ("#f4f4f5", "#ffffff", "#18181b", "#0069a9", "#8a8a93", "#e4e4e7"),
+    ("#141416", "#1c1c1f", "#f4f4f5", "#4dccff", "#71717a", "#2e2e33"),
+    ("#ffffff", "#ffffff", "#000000", "#000000", "#000000", "#000000"),
+]:
+    hint["palette"] = dict(zip(
+        ("surface", "card", "text", "accent", "border", "divider"),
+        (surface, card, text, accent, border, divider),
+    ))
+    call("ShowLayerHint", "(su)", json.dumps(hint), 6)
 call("ShowLayerHint", "(su)", "null", 6)
 """
         vm.ssh("DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/$(id -u)/bus "
                f"python3 -c {shlex.quote(script)}")
-        return "GNOME Shell accepted keymap, copy, layer show and layer hide"
+        return "GNOME Shell accepted keymap, copy, layer palettes and layer hide"
 
     def ui_example(name):
         vm.copy_to(args.examples / name, "tecloid-e2e/")

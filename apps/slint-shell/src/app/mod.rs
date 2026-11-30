@@ -312,6 +312,7 @@ impl App {
                 None,
             );
         }
+        self.refresh_gnome_layer_hint();
         // Action names on the pages are translated in Rust.
         if changed_language && let Some(document) = self.document() {
             document.refresh_all();

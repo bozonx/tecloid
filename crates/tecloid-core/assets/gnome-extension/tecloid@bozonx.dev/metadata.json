@@ -3,7 +3,7 @@
   "name": "Tecloid bridge",
   "description": "Window identity and keyboard input sources for Tecloid",
   "shell-version": ["46", "47", "48", "49", "50", "51"],
-  "version": 3,
+  "version": 4,
   "url": "https://github.com/bozonx/tecloid",
   "session-modes": ["user"]
 }
