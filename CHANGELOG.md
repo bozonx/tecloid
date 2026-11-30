@@ -6,6 +6,8 @@ New entries go under `[Unreleased]`; `cargo release` turns it into a dated versi
 
 ## [Unreleased]
 
+- On Linux, the Devices card has a help icon in its header that explains which devices to select and how the mapper uses mouse input.
+
 - On Linux, list HID macro pads and other keyboard interfaces even when access is denied. The picker explains whether to install the permissions rules or check the local session. Updated udev rules cover separate HID key interfaces.
 - On Linux, overlapping clicks on different pointers reach their own virtual devices. Disconnecting one pointer leaves the other pointer's held button in place.
 

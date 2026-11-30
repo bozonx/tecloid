@@ -1343,8 +1343,8 @@ msgstr "აირჩიეთ ფიზიკური მოწყობილ�
 msgid "Select the mouse so dual-role and layer keys react to its clicks and wheel, and so its extra buttons can be remapped."
 msgstr "აირჩიეთ მაუსი, რომ ორმაგი როლის კლავიშები და ფენის კლავიშები რეაგირებდნენ მის დაწკაპუნებებსა და ბორბალზე და მისი დამატებითი ღილაკების ხელახლა მინიჭება შესაძლებელი იყოს."
 
-msgid "Without a mouse, a click right after pressing a dual-role or layer key arrives without its modifier, and the key may still type afterwards."
-msgstr "არჩეული მაუსის გარეშე დაწკაპუნება ორმაგი როლის ან ფენის კლავიშის დაჭერისთანავე მოდიფიკატორის გარეშე მიდის, ხოლო კლავიშმა შემდეგ შეიძლება სიმბოლოც აკრიფოს."
+msgid "Select the keyboards you want to remap. You can also select a mouse or touchpad."
+msgstr "აირჩიეთ კლავიატურები, რომელთა კლავიშების გადანიშვნაც გსურთ. ასევე შეგიძლიათ აირჩიოთ მაუსი ან სენსორული პანელი."
 
 msgid "This device is not a mouse or touchpad. Touchscreens, pen tablets and game controllers cannot be selected."
 msgstr "ეს მოწყობილობა არც მაუსია და არც სენსორული პანელი. სენსორული ეკრანების, გრაფიკული პლანშეტების და სათამაშო კონტროლერების არჩევა შეუძლებელია."

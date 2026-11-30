@@ -595,14 +595,24 @@ export component SettingsPage inherits PageLayout {
                         MapperStatusCard { horizontal-stretch: 1; }
                         // Takes only what is left once the card reaches its max width.
                         Rectangle { horizontal-stretch: 0.0001; min-width: 0px; }
-                        VerticalLayout { alignment: center; InfoTip { text: @tr("The mapper intercepts keyboard input, applies layers, rules and macros, and emits output through a virtual device.") + "\n\n" + @tr("Select the mouse so dual-role and layer keys react to its clicks and wheel, and so its extra buttons can be remapped."); } }
+                        VerticalLayout { alignment: center; InfoTip { text: @tr("The mapper intercepts keyboard input, applies layers, rules and macros, and emits output through a virtual device.") + (AppState.is-linux ? "" : "\n\n" + @tr("Select the mouse so dual-role and layer keys react to its clicks and wheel, and so its extra buttons can be remapped.")); } }
                     }
                     if AppState.mapper-supported: TitledCard {
                         accessible-name: @tr("Mapper");
                         CheckBox { text: @tr("Start the mapper on launch"); checked <=> SettingsEditor.start-mapper-on-launch; toggled => { SettingsEditor.save(); } }
                     }
                     TitledCard {
-                        title: @tr("Devices");
+                        title: AppState.is-linux ? "" : @tr("Devices");
+                        accessible-name: @tr("Devices");
+                        if AppState.is-linux: HorizontalLayout {
+                            alignment: start;
+                            spacing: Theme.space-s;
+                            SubsectionTitle { text: @tr("Devices"); vertical-alignment: center; }
+                            VerticalLayout {
+                                alignment: center;
+                                InfoTip { text: @tr("Select the keyboards you want to remap. You can also select a mouse or touchpad.") + "\n\n" + @tr("Select the mouse so dual-role and layer keys react to its clicks and wheel, and so its extra buttons can be remapped."); }
+                            }
+                        }
                         if AppState.mapper-supported && SettingsEditor.device-discovery-error.id != "": Text {
                             text: Locale.text(SettingsEditor.device-discovery-error);
                             color: Theme.warning; wrap: word-wrap;
@@ -654,7 +664,6 @@ export component SettingsPage inherits PageLayout {
                                 color: Theme.warning;
                                 wrap: word-wrap;
                             }
-                            if SettingsEditor.mouse-device-path == "": Text { text: @tr("Without a mouse, a click right after pressing a dual-role or layer key arrives without its modifier, and the key may still type afterwards."); color: Theme.muted; font-size: Theme.font-body; wrap: word-wrap; }
                         }
                         if AppState.is-windows: DeviceField {
                             icon: @image-url("icons/keyboard.svg");

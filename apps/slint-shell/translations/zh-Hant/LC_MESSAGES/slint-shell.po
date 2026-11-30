@@ -1322,8 +1322,8 @@ msgstr "選擇要攔截其事件的物理裝置。"
 msgid "Select the mouse so dual-role and layer keys react to its clicks and wheel, and so its extra buttons can be remapped."
 msgstr "選擇滑鼠，使雙功能按鍵和層按鍵能回應其點選和滾輪，並可重新分配其額外按鈕。"
 
-msgid "Without a mouse, a click right after pressing a dual-role or layer key arrives without its modifier, and the key may still type afterwards."
-msgstr "未選擇滑鼠時，按下雙功能按鍵或層按鍵後緊接著的點選會在沒有修飾鍵的情況下到達，之後該按鍵仍可能輸入字元。"
+msgid "Select the keyboards you want to remap. You can also select a mouse or touchpad."
+msgstr "選擇要重新對應按鍵的鍵盤。也可以選擇滑鼠或觸控板。"
 
 msgid "This device is not a mouse or touchpad. Touchscreens, pen tablets and game controllers cannot be selected."
 msgstr "此裝置不是滑鼠或觸控板。無法選擇觸控螢幕、繪圖板和遊戲控制器。"

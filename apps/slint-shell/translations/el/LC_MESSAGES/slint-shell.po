@@ -1343,8 +1343,8 @@ msgstr "Επιλέξτε τη φυσική συσκευή της οποίας τ
 msgid "Select the mouse so dual-role and layer keys react to its clicks and wheel, and so its extra buttons can be remapped."
 msgstr "Επιλέξτε το ποντίκι ώστε τα πλήκτρα διπλού ρόλου και τα πλήκτρα επιπέδων να αντιδρούν στα κλικ και στη ροδέλα του, και ώστε να μπορούν να αντιστοιχιστούν ξανά τα επιπλέον κουμπιά του."
 
-msgid "Without a mouse, a click right after pressing a dual-role or layer key arrives without its modifier, and the key may still type afterwards."
-msgstr "Χωρίς επιλεγμένο ποντίκι, ένα κλικ αμέσως μετά το πάτημα πλήκτρου διπλού ρόλου ή πλήκτρου επιπέδου φτάνει χωρίς τον τροποποιητή του, και το πλήκτρο μπορεί μετά να πληκτρολογήσει ακόμη χαρακτήρα."
+msgid "Select the keyboards you want to remap. You can also select a mouse or touchpad."
+msgstr "Επιλέξτε τα πληκτρολόγια των οποίων θέλετε να αντιστοιχίσετε εκ νέου τα πλήκτρα. Μπορείτε επίσης να επιλέξετε ποντίκι ή επιφάνεια αφής."
 
 msgid "This device is not a mouse or touchpad. Touchscreens, pen tablets and game controllers cannot be selected."
 msgstr "Αυτή η συσκευή δεν είναι ποντίκι ούτε επιφάνεια αφής. Οθόνες αφής, ταμπλέτες γραφίδας και χειριστήρια παιχνιδιών δεν μπορούν να επιλεγούν."

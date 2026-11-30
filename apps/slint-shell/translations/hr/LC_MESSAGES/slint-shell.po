@@ -1338,8 +1338,8 @@ msgstr "Odaberite fizički uređaj čije događaje treba presresti."
 msgid "Select the mouse so dual-role and layer keys react to its clicks and wheel, and so its extra buttons can be remapped."
 msgstr "Odaberite miš kako bi tipke s dvostrukom ulogom i tipke slojeva reagirale na njegove klikove i kotačić te kako bi se njegovi dodatni gumbi mogli preraspodijeliti."
 
-msgid "Without a mouse, a click right after pressing a dual-role or layer key arrives without its modifier, and the key may still type afterwards."
-msgstr "Bez odabranog miša klik odmah nakon pritiska tipke s dvostrukom ulogom ili tipke sloja stiže bez njezina modifikatora, a tipka poslije svejedno može upisati znak."
+msgid "Select the keyboards you want to remap. You can also select a mouse or touchpad."
+msgstr "Odaberite tipkovnice čije tipke želite premapirati. Možete odabrati i miš ili dodirnu pločicu."
 
 msgid "This device is not a mouse or touchpad. Touchscreens, pen tablets and game controllers cannot be selected."
 msgstr "Ovaj uređaj nije miš ni dodirna ploča. Zasloni osjetljivi na dodir, grafički tableti i kontroleri za igre ne mogu se odabrati."

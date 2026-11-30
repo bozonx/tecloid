@@ -1340,8 +1340,8 @@ msgstr "Vyberte fyzické zařízení, jehož události mají být zachyceny."
 msgid "Select the mouse so dual-role and layer keys react to its clicks and wheel, and so its extra buttons can be remapped."
 msgstr "Vyberte myš, aby klávesy s dvojí funkcí a klávesy vrstev reagovaly na její kliknutí a kolečko a aby bylo možné přemapovat její další tlačítka."
 
-msgid "Without a mouse, a click right after pressing a dual-role or layer key arrives without its modifier, and the key may still type afterwards."
-msgstr "Bez vybrané myši dorazí kliknutí hned po stisku klávesy s dvojí funkcí nebo klávesy vrstvy bez jejího modifikátoru a klávesa pak může přesto napsat znak."
+msgid "Select the keyboards you want to remap. You can also select a mouse or touchpad."
+msgstr "Vyberte klávesnice, jejichž klávesy chcete přemapovat. Můžete vybrat také myš nebo touchpad."
 
 msgid "This device is not a mouse or touchpad. Touchscreens, pen tablets and game controllers cannot be selected."
 msgstr "Toto zařízení není myš ani touchpad. Dotykové obrazovky, grafické tablety a herní ovladače nelze vybrat."

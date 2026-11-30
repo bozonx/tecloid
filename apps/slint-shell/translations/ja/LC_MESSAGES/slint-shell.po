@@ -1327,8 +1327,8 @@ msgstr "イベントをインターセプトする物理デバイスを選択し
 msgid "Select the mouse so dual-role and layer keys react to its clicks and wheel, and so its extra buttons can be remapped."
 msgstr "デュアルロールキーとレイヤーキーがマウスのクリックとホイールに反応し、マウスの追加ボタンを割り当て直せるように、マウスを選択してください。"
 
-msgid "Without a mouse, a click right after pressing a dual-role or layer key arrives without its modifier, and the key may still type afterwards."
-msgstr "マウスを選択していないと、デュアルロールキーやレイヤーキーを押した直後のクリックは修飾キーなしで届き、その後キーの文字が入力されることもあります。"
+msgid "Select the keyboards you want to remap. You can also select a mouse or touchpad."
+msgstr "キーを再割り当てするキーボードを選択します。マウスやタッチパッドも選択できます。"
 
 msgid "This device is not a mouse or touchpad. Touchscreens, pen tablets and game controllers cannot be selected."
 msgstr "このデバイスはマウスでもタッチパッドでもありません。タッチスクリーン、ペンタブレット、ゲームコントローラーは選択できません。"

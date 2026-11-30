@@ -1333,8 +1333,8 @@ msgstr "Olayları yakalanacak fiziksel cihazı seçin."
 msgid "Select the mouse so dual-role and layer keys react to its clicks and wheel, and so its extra buttons can be remapped."
 msgstr "Çift görevli tuşların ve katman tuşlarının farenin tıklamalarına ve tekerleğine tepki vermesi ve ek düğmelerinin yeniden atanabilmesi için fareyi seçin."
 
-msgid "Without a mouse, a click right after pressing a dual-role or layer key arrives without its modifier, and the key may still type afterwards."
-msgstr "Fare seçilmeden, çift görevli bir tuşa veya katman tuşuna basıldıktan hemen sonraki tıklama değiştiricisi olmadan ulaşır ve tuş ardından yine de karakter yazabilir."
+msgid "Select the keyboards you want to remap. You can also select a mouse or touchpad."
+msgstr "Tuşlarını yeniden eşlemek istediğiniz klavyeleri seçin. Fare veya dokunmatik yüzey de seçebilirsiniz."
 
 msgid "This device is not a mouse or touchpad. Touchscreens, pen tablets and game controllers cannot be selected."
 msgstr "Bu aygıt fare veya dokunmatik yüzey değil. Dokunmatik ekranlar, grafik tabletler ve oyun denetleyicileri seçilemez."

@@ -1344,8 +1344,8 @@ msgstr ""
 msgid "Select the mouse so dual-role and layer keys react to its clicks and wheel, and so its extra buttons can be remapped."
 msgstr "Wybierz mysz, aby klawisze o podwójnej funkcji i klawisze warstw reagowały na jej kliknięcia i kółko oraz aby można było przypisać na nowo jej dodatkowe przyciski."
 
-msgid "Without a mouse, a click right after pressing a dual-role or layer key arrives without its modifier, and the key may still type afterwards."
-msgstr "Bez wybranej myszy kliknięcie tuż po naciśnięciu klawisza o podwójnej funkcji lub klawisza warstwy dociera bez jego modyfikatora, a sam klawisz może potem i tak wpisać znak."
+msgid "Select the keyboards you want to remap. You can also select a mouse or touchpad."
+msgstr "Wybierz klawiatury, których klawisze chcesz przemapować. Możesz też wybrać mysz lub panel dotykowy."
 
 msgid "This device is not a mouse or touchpad. Touchscreens, pen tablets and game controllers cannot be selected."
 msgstr "To urządzenie nie jest myszą ani touchpadem. Nie można wybrać ekranów dotykowych, tabletów graficznych ani kontrolerów do gier."

@@ -1339,8 +1339,8 @@ msgstr "Оқиғалары ұсталуы керек физикалық құры
 msgid "Select the mouse so dual-role and layer keys react to its clicks and wheel, and so its extra buttons can be remapped."
 msgstr "Екі рөлді пернелер мен қабат пернелері тінтуірдің шертулері мен дөңгелегіне жауап беруі және оның қосымша түймелерін қайта тағайындауға болуы үшін тінтуірді таңдаңыз."
 
-msgid "Without a mouse, a click right after pressing a dual-role or layer key arrives without its modifier, and the key may still type afterwards."
-msgstr "Тінтуір таңдалмаса, екі рөлді пернені немесе қабат пернесін басқаннан кейін бірден жасалған шерту оның модификаторынсыз жетеді, ал перне кейін бәрібір таңба теруі мүмкін."
+msgid "Select the keyboards you want to remap. You can also select a mouse or touchpad."
+msgstr "Пернелерін қайта тағайындағыңыз келетін пернетақталарды таңдаңыз. Тінтуірді немесе сенсорлық тақтаны да таңдауға болады."
 
 msgid "This device is not a mouse or touchpad. Touchscreens, pen tablets and game controllers cannot be selected."
 msgstr "Бұл құрылғы тінтуір де, сенсорлық тақта да емес. Сенсорлық экрандарды, графикалық планшеттерді және ойын контроллерлерін таңдау мүмкін емес."

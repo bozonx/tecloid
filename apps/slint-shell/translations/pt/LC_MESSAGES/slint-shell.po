@@ -1344,8 +1344,8 @@ msgstr "Escolha o dispositivo físico cujos eventos devem ser interceptados."
 msgid "Select the mouse so dual-role and layer keys react to its clicks and wheel, and so its extra buttons can be remapped."
 msgstr "Selecione o mouse para que as teclas de dupla função e as teclas de camada reajam aos cliques e à roda dele, e para que os botões extras dele possam ser reatribuídos."
 
-msgid "Without a mouse, a click right after pressing a dual-role or layer key arrives without its modifier, and the key may still type afterwards."
-msgstr "Sem um mouse selecionado, um clique logo após pressionar uma tecla de dupla função ou de camada chega sem o modificador dela, e a tecla ainda pode digitar depois."
+msgid "Select the keyboards you want to remap. You can also select a mouse or touchpad."
+msgstr "Selecione os teclados cujas teclas quer remapear. Também pode selecionar um rato ou um painel tátil."
 
 msgid "This device is not a mouse or touchpad. Touchscreens, pen tablets and game controllers cannot be selected."
 msgstr "Este dispositivo não é um mouse nem um touchpad. Telas sensíveis ao toque, mesas digitalizadoras e controles de jogo não podem ser selecionados."

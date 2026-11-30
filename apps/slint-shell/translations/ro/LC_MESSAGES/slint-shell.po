@@ -1340,8 +1340,8 @@ msgstr ""
 msgid "Select the mouse so dual-role and layer keys react to its clicks and wheel, and so its extra buttons can be remapped."
 msgstr "Selectați mouse-ul pentru ca tastele cu rol dublu și tastele de strat să reacționeze la clicurile și rotița lui și pentru ca butoanele lui suplimentare să poată fi reatribuite."
 
-msgid "Without a mouse, a click right after pressing a dual-role or layer key arrives without its modifier, and the key may still type afterwards."
-msgstr "Fără un mouse selectat, un clic imediat după apăsarea unei taste cu rol dublu sau de strat ajunge fără modificatorul ei, iar tasta poate totuși să scrie după aceea."
+msgid "Select the keyboards you want to remap. You can also select a mouse or touchpad."
+msgstr "Selectează tastaturile ale căror taste vrei să le remapezi. Poți selecta și un mouse sau un touchpad."
 
 msgid "This device is not a mouse or touchpad. Touchscreens, pen tablets and game controllers cannot be selected."
 msgstr "Acest dispozitiv nu este mouse sau touchpad. Ecranele tactile, tabletele grafice și controlerele de joc nu pot fi selectate."

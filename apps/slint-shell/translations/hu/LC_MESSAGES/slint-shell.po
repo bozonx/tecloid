@@ -1340,8 +1340,8 @@ msgstr "Válassza ki azt a fizikai eszközt, amelynek eseményeit el kell fogni.
 msgid "Select the mouse so dual-role and layer keys react to its clicks and wheel, and so its extra buttons can be remapped."
 msgstr "Válassza ki az egeret, hogy a kettős szerepű billentyűk és a rétegbillentyűk reagáljanak a kattintásaira és a görgőjére, és hogy az extra gombjai átkiosztathatók legyenek."
 
-msgid "Without a mouse, a click right after pressing a dual-role or layer key arrives without its modifier, and the key may still type afterwards."
-msgstr "Kiválasztott egér nélkül a kettős szerepű vagy rétegbillentyű lenyomása utáni azonnali kattintás a módosítója nélkül érkezik, és a billentyű utána még karaktert is beírhat."
+msgid "Select the keyboards you want to remap. You can also select a mouse or touchpad."
+msgstr "Válaszd ki azokat a billentyűzeteket, amelyeknek a billentyűit át szeretnéd képezni. Egeret vagy érintőpadot is választhatsz."
 
 msgid "This device is not a mouse or touchpad. Touchscreens, pen tablets and game controllers cannot be selected."
 msgstr "Ez az eszköz nem egér és nem érintőpad. Érintőképernyő, rajztábla és játékvezérlő nem választható."

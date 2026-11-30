@@ -1285,8 +1285,8 @@ msgstr "Выберите физическое устройство, событи
 msgid "Select the mouse so dual-role and layer keys react to its clicks and wheel, and so its extra buttons can be remapped."
 msgstr "Выберите мышь, чтобы клавиши с двумя ролями и клавиши слоёв реагировали на её клики и колесо, а её дополнительные кнопки можно было переназначить."
 
-msgid "Without a mouse, a click right after pressing a dual-role or layer key arrives without its modifier, and the key may still type afterwards."
-msgstr "Без выбранной мыши клик сразу после нажатия клавиши с двумя ролями или клавиши слоя приходит без её модификатора, а сама клавиша может потом ещё и напечататься."
+msgid "Select the keyboards you want to remap. You can also select a mouse or touchpad."
+msgstr "Выберите клавиатуры, на которых хотите переназначить клавиши. Также можно выбрать мышь или тачпад."
 
 msgid "This device is not a mouse or touchpad. Touchscreens, pen tablets and game controllers cannot be selected."
 msgstr "Это устройство — не мышь и не тачпад. Сенсорные экраны, графические планшеты и игровые контроллеры выбрать нельзя."

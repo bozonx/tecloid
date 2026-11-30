@@ -1355,8 +1355,8 @@ msgstr "Choisissez le périphérique physique dont les événements doivent êtr
 msgid "Select the mouse so dual-role and layer keys react to its clicks and wheel, and so its extra buttons can be remapped."
 msgstr "Sélectionnez la souris pour que les touches à double rôle et les touches de calque réagissent à ses clics et à sa molette, et pour pouvoir réaffecter ses boutons supplémentaires."
 
-msgid "Without a mouse, a click right after pressing a dual-role or layer key arrives without its modifier, and the key may still type afterwards."
-msgstr "Sans souris sélectionnée, un clic juste après l'appui sur une touche à double rôle ou de calque arrive sans son modificateur, et la touche peut quand même saisir son caractère ensuite."
+msgid "Select the keyboards you want to remap. You can also select a mouse or touchpad."
+msgstr "Sélectionnez les claviers dont vous souhaitez réaffecter les touches. Vous pouvez aussi sélectionner une souris ou un pavé tactile."
 
 msgid "This device is not a mouse or touchpad. Touchscreens, pen tablets and game controllers cannot be selected."
 msgstr "Cet appareil n'est ni une souris ni un pavé tactile. Les écrans tactiles, les tablettes graphiques et les manettes ne peuvent pas être sélectionnés."

@@ -1324,8 +1324,8 @@ msgstr "이벤트를 가로챌 물리적 장치를 선택하세요."
 msgid "Select the mouse so dual-role and layer keys react to its clicks and wheel, and so its extra buttons can be remapped."
 msgstr "이중 역할 키와 레이어 키가 마우스 클릭과 휠에 반응하고 마우스의 추가 버튼을 다시 지정할 수 있도록 마우스를 선택하세요."
 
-msgid "Without a mouse, a click right after pressing a dual-role or layer key arrives without its modifier, and the key may still type afterwards."
-msgstr "마우스를 선택하지 않으면 이중 역할 키나 레이어 키를 누른 직후의 클릭은 수정자 키 없이 도착하고, 이후 키가 문자를 입력할 수도 있습니다."
+msgid "Select the keyboards you want to remap. You can also select a mouse or touchpad."
+msgstr "키를 다시 매핑할 키보드를 선택하세요. 마우스나 터치패드도 선택할 수 있습니다."
 
 msgid "This device is not a mouse or touchpad. Touchscreens, pen tablets and game controllers cannot be selected."
 msgstr "이 장치는 마우스나 터치패드가 아닙니다. 터치스크린, 펜 태블릿, 게임 컨트롤러는 선택할 수 없습니다."
