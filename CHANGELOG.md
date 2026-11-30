@@ -6,6 +6,8 @@ New entries go under `[Unreleased]`; `cargo release` turns it into a dated versi
 
 ## [Unreleased]
 
+- Header navigation buttons keep their backgrounds wide enough for translated labels.
+
 - When the mapper cannot apply saved changes, the settings window shows one notification instead of a toast and two identical banners. The message no longer suggests restarting the mapper, which would not help; the cause is written to the application log.
 
 - Fixed the bundled LHC1 keymap so Right Shift on the function-key layer inserts 👀.

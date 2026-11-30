@@ -80,13 +80,20 @@ export component NavButton inherits Rectangle {
     accessible-action-default => { root.clicked(); }
     row := HorizontalLayout {
         padding-left: Theme.space-l; padding-right: Theme.space-l;
-        spacing: Theme.space-s;
+        spacing: root.compact ? 0px : Theme.space-s;
         alignment: center;
         if root.icon.width > 0: VerticalLayout {
             alignment: center;
             Image { width: 16px; height: 16px; source: root.icon; colorize: root.selected ? Theme.accent : Theme.muted; }
         }
-        if !root.compact: Text { text: root.text; color: root.selected ? Theme.text : Theme.muted; font-weight: Theme.weight-semibold; vertical-alignment: center; }
+        Text {
+            // Keep the measured label in the layout when switching header modes.
+            text: root.compact ? "" : root.text;
+            color: root.selected ? Theme.text : Theme.muted;
+            font-weight: Theme.weight-semibold;
+            vertical-alignment: center;
+            wrap: no-wrap;
+        }
     }
     focus := NavigationFocus {
         kind: horizontal-tabs;
