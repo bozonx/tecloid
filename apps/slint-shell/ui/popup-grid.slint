@@ -54,7 +54,7 @@ export component PopupCell inherits Rectangle {
     }
 }
 
-/// Title, current page, the page-switching hint and the close button.
+/// Title, current page, page count and close button shared by both popups.
 export component PopupHeader inherits HorizontalLayout {
     in property <string> title;
     in property <string> page-name;
@@ -62,19 +62,19 @@ export component PopupHeader inherits HorizontalLayout {
     in property <int> page-count;
     callback dismiss();
     spacing: Theme.space-m-plus;
-    height: Theme.control-height;
+    height: max(Theme.control-height, page-title.preferred-height);
     Text { text: root.title; color: Theme.text; font-size: Theme.font-subtitle; font-weight: Theme.weight-semibold; vertical-alignment: center; }
-    if root.page-count > 0 && root.page-name != "": Text {
+    page-title := Text {
+        horizontal-stretch: 1;
         text: root.page-name; color: Theme.muted; font-size: Theme.font-default;
-        vertical-alignment: center; overflow: elide;
+        vertical-alignment: center; wrap: word-wrap; max-lines: 3; overflow: elide;
     }
-    Rectangle { horizontal-stretch: 1; }
     if root.page-count > 1: Text {
-        text: @tr("PgUp/PgDn · {}/{}", root.page + 1, root.page-count);
+        text: @tr("{}/{}", root.page + 1, root.page-count);
         color: Theme.muted; font-size: Theme.font-body; vertical-alignment: center;
     }
     Rectangle {
-        width: 28px;
+        width: Theme.control-height-s;
         border-radius: Theme.radius;
         background: close.has-hover ? Theme.hover : transparent;
         accessible-role: button;
@@ -131,7 +131,9 @@ export component PopupGridBody inherits FocusScope {
             for row in 3: HorizontalLayout {
                 spacing: Theme.space-m;
                 for col in 5: PopupCell {
-                    height: 80px;
+                    // Wrapped page names can use a little extra room above the grid.
+                    preferred-height: 80px;
+                    max-height: 80px;
                     hotkey: PopupKeys.labels[row * 5 + col];
                     content: root.items[root.item-offset + row * 5 + col];
                     emoji: root.emoji;

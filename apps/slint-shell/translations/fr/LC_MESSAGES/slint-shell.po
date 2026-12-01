@@ -45,8 +45,8 @@ msgstr "Appareil enregistré : {}"
 msgid "Emoji"
 msgstr "Emoji"
 
-msgid "PgUp/PgDn · {}/{}"
-msgstr "PgUp/PgDn · {}/{}"
+msgid "{}/{}"
+msgstr "{}/{}"
 
 msgid "Enter non-empty text"
 msgstr "Saisissez un texte non vide"

@@ -43,8 +43,8 @@ msgstr "已保存设备：{}"
 msgid "Emoji"
 msgstr "表情符号"
 
-msgid "PgUp/PgDn · {}/{}"
-msgstr "PgUp/PgDn · {}/{}"
+msgid "{}/{}"
+msgstr "{}/{}"
 
 msgid "Enter non-empty text"
 msgstr "输入非空文本"

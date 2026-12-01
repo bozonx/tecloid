@@ -43,8 +43,8 @@ msgstr "デバイスを保存しました: {}"
 msgid "Emoji"
 msgstr "絵文字"
 
-msgid "PgUp/PgDn · {}/{}"
-msgstr "PgUp/PgDn · {}/{}"
+msgid "{}/{}"
+msgstr "{}/{}"
 
 msgid "Enter non-empty text"
 msgstr "空ではないテキストを入力してください"

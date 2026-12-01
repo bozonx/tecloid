@@ -45,8 +45,8 @@ msgstr "Cihaz kaydedildi: {}"
 msgid "Emoji"
 msgstr "Emoji"
 
-msgid "PgUp/PgDn · {}/{}"
-msgstr "PgUp/PgDn · {}/{}"
+msgid "{}/{}"
+msgstr "{}/{}"
 
 msgid "Enter non-empty text"
 msgstr "Boş olmayan metin girin"

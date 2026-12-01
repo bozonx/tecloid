@@ -45,8 +45,8 @@ msgstr "Құрылғы сақталды: {}"
 msgid "Emoji"
 msgstr "Эмодзи"
 
-msgid "PgUp/PgDn · {}/{}"
-msgstr "PgUp/PgDn · {}/{}"
+msgid "{}/{}"
+msgstr "{}/{}"
 
 msgid "Enter non-empty text"
 msgstr "Бос емес мәтінді енгізіңіз"

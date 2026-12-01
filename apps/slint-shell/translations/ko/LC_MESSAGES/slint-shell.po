@@ -43,8 +43,8 @@ msgstr "장치를 저장했습니다: {}"
 msgid "Emoji"
 msgstr "이모티콘"
 
-msgid "PgUp/PgDn · {}/{}"
-msgstr "PgUp/PgDn · {}/{}"
+msgid "{}/{}"
+msgstr "{}/{}"
 
 msgid "Enter non-empty text"
 msgstr "비어 있지 않은 텍스트를 입력하세요"

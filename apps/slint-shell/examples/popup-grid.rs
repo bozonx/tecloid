@@ -50,17 +50,18 @@ fn check_modifiers(ui: &impl ComponentHandle, count: impl Fn() -> usize) {
     for text in [
         slint::SharedString::from("q"),
         Key::PageDown.into(),
+        Key::PageUp.into(),
         Key::Escape.into(),
     ] {
         press(text.clone());
         release(text);
     }
-    assert_eq!(count(), before + 3);
+    assert_eq!(count(), before + 4);
     press(Key::Shift.into());
     press("Q".into());
     release("Q".into());
     release(Key::Shift.into());
-    assert_eq!(count(), before + 4);
+    assert_eq!(count(), before + 5);
 }
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
@@ -79,7 +80,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     )));
     emoji.set_page_names(ModelRc::new(VecModel::from(vec![
         "First".into(),
-        "Second".into(),
+        "Frequently used emoji, symbols, and snippets for everyday messages".into(),
     ])));
     emoji.set_page(1);
     let quick = QuickPopup::new()?;
@@ -88,7 +89,10 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             .map(|index| format!("Action {}", index + 1).into())
             .collect::<Vec<slint::SharedString>>(),
     )));
-    quick.set_page_names(ModelRc::new(VecModel::from(vec!["Current page".into()])));
+    quick.set_page_names(ModelRc::new(VecModel::from(vec![
+        "Window management, workspace navigation, and shortcuts for frequently used applications"
+            .into(),
+    ])));
     slint_shell::popup_model::bind_navigation(&emoji, &quick);
     let keys = Rc::new(RefCell::new(Vec::new()));
     let cells = Rc::new(RefCell::new(Vec::new()));
