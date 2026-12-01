@@ -670,24 +670,19 @@ export component MenuPreview inherits DialogFrame {
     card-width: MenuEditor.kind == MenuKind.emoji ? 520px : 820px;
     close => { MenuEditor.preview-visible = false; }
     if MenuEditor.page-name != "": FieldLabel { text: MenuEditor.page-name; }
-    ScrollView {
-        min-height: 0px;
-        preferred-height: 3 * 80px + 2 * Theme.space-l;
-        viewport-width: self.visible-width;
-        VerticalLayout {
-            padding-right: Theme.scrollbar-size + Theme.scrollbar-gap;
-            spacing: Theme.space-l;
-            for row in 3: HorizontalLayout {
-                spacing: Theme.space-m;
-                for col in 5: PopupCell {
-                    interactive: false;
-                    height: 80px;
-                    hotkey: MenuEditor.cells[row * 5 + col].key;
-                    content: MenuEditor.kind == MenuKind.emoji
-                        ? MenuEditor.cells[row * 5 + col].value
-                        : MenuEditor.cells[row * 5 + col].name;
-                    emoji: MenuEditor.kind == MenuKind.emoji;
-                }
+    VerticalLayout {
+        vertical-stretch: 0;
+        spacing: Theme.space-l;
+        for row in 3: HorizontalLayout {
+            spacing: Theme.space-m;
+            for col in 5: PopupCell {
+                interactive: false;
+                height: 80px;
+                hotkey: MenuEditor.cells[row * 5 + col].key;
+                content: MenuEditor.kind == MenuKind.emoji
+                    ? MenuEditor.cells[row * 5 + col].value
+                    : MenuEditor.cells[row * 5 + col].name;
+                emoji: MenuEditor.kind == MenuKind.emoji;
             }
         }
     }
