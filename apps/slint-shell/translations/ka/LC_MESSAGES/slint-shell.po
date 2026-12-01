@@ -720,8 +720,8 @@ msgstr "კლავიშები"
 msgid "System actions"
 msgstr "სისტემის მოქმედებები"
 
-msgid "KDE shortcuts"
-msgstr "KDE-ის კლავიშთა კომბინაციები"
+msgid "KDE"
+msgstr "KDE"
 
 msgid "Pause"
 msgstr "პაუზა"
@@ -2181,8 +2181,8 @@ msgstr "„Emoji და სიმბოლოების“ მენიუს 
 msgid "Show the settings window"
 msgstr "პარამეტრების ფანჯრის ჩვენება"
 
-msgid "Activate keymap {} (switches to Single mode)"
-msgstr "Keymap {}-ის გააქტიურება (გადადის რეჟიმში „ერთი“)"
+msgid "Activate keymap {}"
+msgstr "Keymap {}-ის გააქტიურება"
 
 msgid "There is no keymap number {}"
 msgstr "Keymap ნომრით {} არ არსებობს"
@@ -3447,8 +3447,8 @@ msgstr "წინა სამუშაო მაგიდაზე გადა
 msgid "Lock screen"
 msgstr "ეკრანის ჩაკეტვა"
 
-msgid "Application actions"
-msgstr "აპლიკაციების მოქმედებები"
+msgid "XDG"
+msgstr "XDG"
 
 msgid "Actions of installed applications:"
 msgstr "დაყენებული აპლიკაციების მოქმედებები:"
@@ -3687,9 +3687,6 @@ msgstr "ეს მოწყობილობა გადასცემს მ
 
 msgid "This is a keyboard interface without a pointer. Select it as the keyboard, and choose the mouse interface of the device here."
 msgstr "ეს კლავიატურის ინტერფეისია მაჩვენებლის გარეშე. აირჩიეთ ის კლავიატურად, აქ კი მიუთითეთ ამ მოწყობილობის თაგვის ინტერფეისი."
-
-msgid "On selected devices"
-msgstr "არჩეულ მოწყობილობებზე"
 
 msgid "Touchpad"
 msgstr "სენსორული პანელი"

@@ -717,8 +717,8 @@ msgstr "Billentyűk"
 msgid "System actions"
 msgstr "Rendszerműveletek"
 
-msgid "KDE shortcuts"
-msgstr "KDE billentyűparancsok"
+msgid "KDE"
+msgstr "KDE"
 
 msgid "Pause"
 msgstr "Szünet"
@@ -2183,8 +2183,8 @@ msgstr ""
 msgid "Show the settings window"
 msgstr "Beállítások ablak megjelenítése"
 
-msgid "Activate keymap {} (switches to Single mode)"
-msgstr "A(z) {} Keymap aktiválása (Egyetlen módra vált)"
+msgid "Activate keymap {}"
+msgstr "A(z) {} Keymap aktiválása"
 
 msgid "There is no keymap number {}"
 msgstr "Nincs {}. számú Keymap"
@@ -3452,8 +3452,8 @@ msgstr "Váltás az előző asztalra"
 msgid "Lock screen"
 msgstr "Képernyő zárolása"
 
-msgid "Application actions"
-msgstr "Alkalmazásműveletek"
+msgid "XDG"
+msgstr "XDG"
 
 msgid "Actions of installed applications:"
 msgstr "Telepített alkalmazások műveletei:"
@@ -3692,9 +3692,6 @@ msgstr "Ez az eszköz mutatómozgást vagy játékvezérlő-gombokat jelez, ezé
 
 msgid "This is a keyboard interface without a pointer. Select it as the keyboard, and choose the mouse interface of the device here."
 msgstr "Ez mutató nélküli billentyűzet-interfész. Válassza billentyűzetként, itt pedig az eszköz egérinterfészét válassza."
-
-msgid "On selected devices"
-msgstr "A kiválasztott eszközökön"
 
 msgid "Touchpad"
 msgstr "Érintőpad"

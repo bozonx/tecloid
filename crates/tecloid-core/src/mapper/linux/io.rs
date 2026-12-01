@@ -1860,9 +1860,6 @@ mod tests {
     fn uinput_adapter_captures_original_keys_without_leaking_a_release() {
         let (mut second, second_path) = synthetic_input(true);
         let mouse_status = super::super::super::mouse::Monitor::default();
-        let names = super::super::selected_key_names(second_path.to_str());
-        assert!(names.contains("KeyA") && names.contains("MouseLeft"));
-        assert!(!names.contains("MouseBack"));
         let mut driver = MultiDeviceLoopDriver::new(
             None,
             second_path.to_str(),

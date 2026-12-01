@@ -719,8 +719,8 @@ msgstr "Taste"
 msgid "System actions"
 msgstr "Acțiuni de sistem"
 
-msgid "KDE shortcuts"
-msgstr "Comenzi rapide KDE"
+msgid "KDE"
+msgstr "KDE"
 
 msgid "Pause"
 msgstr "Pauză"
@@ -2199,8 +2199,8 @@ msgstr "Afișează meniul Emoji și simboluri pe ultima pagină folosită"
 msgid "Show the settings window"
 msgstr "Afișează fereastra de setări"
 
-msgid "Activate keymap {} (switches to Single mode)"
-msgstr "Activează Keymap-ul {} (comută în modul Unic)"
+msgid "Activate keymap {}"
+msgstr "Activează Keymap-ul {}"
 
 msgid "There is no keymap number {}"
 msgstr "Nu există Keymap-ul cu numărul {}"
@@ -3492,8 +3492,8 @@ msgstr "Comutați la desktopul anterior"
 msgid "Lock screen"
 msgstr "Blocați ecranul"
 
-msgid "Application actions"
-msgstr "Acțiuni ale aplicațiilor"
+msgid "XDG"
+msgstr "XDG"
 
 msgid "Actions of installed applications:"
 msgstr "Acțiunile aplicațiilor instalate:"
@@ -3732,9 +3732,6 @@ msgstr "Acest dispozitiv raportează mișcarea cursorului sau butoane de control
 
 msgid "This is a keyboard interface without a pointer. Select it as the keyboard, and choose the mouse interface of the device here."
 msgstr "Aceasta este o interfață de tastatură fără cursor. Selectați-o ca tastatură și alegeți aici interfața de mouse a dispozitivului."
-
-msgid "On selected devices"
-msgstr "Pe dispozitivele selectate"
 
 msgid "Touchpad"
 msgstr "Touchpad"

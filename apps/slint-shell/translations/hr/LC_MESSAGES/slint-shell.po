@@ -716,8 +716,8 @@ msgstr "Tipke"
 msgid "System actions"
 msgstr "Radnje sustava"
 
-msgid "KDE shortcuts"
-msgstr "KDE prečaci"
+msgid "KDE"
+msgstr "KDE"
 
 msgid "Pause"
 msgstr "Pauza"
@@ -2193,8 +2193,8 @@ msgstr "Prikaži izbornik Emoji i simboli na zadnjoj korištenoj stranici"
 msgid "Show the settings window"
 msgstr "Prikaži prozor postavki"
 
-msgid "Activate keymap {} (switches to Single mode)"
-msgstr "Aktiviraj Keymap {} (prebacuje u način Jedan)"
+msgid "Activate keymap {}"
+msgstr "Aktiviraj Keymap {}"
 
 msgid "There is no keymap number {}"
 msgstr "Ne postoji Keymap s brojem {}"
@@ -3475,8 +3475,8 @@ msgstr "Prijeđi na prethodnu radnu površinu"
 msgid "Lock screen"
 msgstr "Zaključaj zaslon"
 
-msgid "Application actions"
-msgstr "Radnje aplikacija"
+msgid "XDG"
+msgstr "XDG"
 
 msgid "Actions of installed applications:"
 msgstr "Radnje instaliranih aplikacija:"
@@ -3715,9 +3715,6 @@ msgstr "Ovaj uređaj javlja pomicanje pokazivača ili tipke kontrolera pa ne mo�
 
 msgid "This is a keyboard interface without a pointer. Select it as the keyboard, and choose the mouse interface of the device here."
 msgstr "Ovo je sučelje tipkovnice bez pokazivača. Odaberite ga kao tipkovnicu, a ovdje odaberite sučelje miša tog uređaja."
-
-msgid "On selected devices"
-msgstr "Na odabranim uređajima"
 
 msgid "Touchpad"
 msgstr "Dodirna ploha"

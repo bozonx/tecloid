@@ -53,7 +53,6 @@ struct Session {
     /// Value the picker opened with.
     initial: SharedString,
     catalog: Vec<PickerItem>,
-    input_keys: std::collections::HashSet<&'static str>,
     /// [`catalog::SHORTCUTS_GENERATION`] the catalog was built with.
     catalog_shortcuts: u64,
     /// Value an apply error refers to; editing the value clears the error.

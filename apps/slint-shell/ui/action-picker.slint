@@ -32,8 +32,6 @@ export global ActionPicker {
     in-out property <Message> error;
     in property <Message> notice;
     in-out property <bool> key-only;
-    in property <bool> can-filter-input-keys;
-    in-out property <bool> filter-input-keys;
     /// Key the chosen action is for, shown under the title; empty when the
     /// title says enough.
     in property <string> subject;
@@ -130,8 +128,8 @@ export global ActionPicker {
             : category == PickerCategory.commands ? @tr("Commands")
             : category == PickerCategory.app ? @tr("Tecloid")
             : category == PickerCategory.system-actions ? @tr("System actions")
-            : category == PickerCategory.desktop-shortcuts ? (self.shortcut-desktop == ShortcutDesktop.kde ? @tr("KDE shortcuts") : "")
-            : category == PickerCategory.app-actions ? @tr("Application actions")
+            : category == PickerCategory.desktop-shortcuts ? (self.shortcut-desktop == ShortcutDesktop.kde ? @tr("KDE") : "")
+            : category == PickerCategory.app-actions ? @tr("XDG")
             : category == PickerCategory.text ? @tr("Text")
             : category == PickerCategory.pause ? @tr("Pause")
             : "";
@@ -294,11 +292,6 @@ export component PickerOverlay inherits DialogFrame {
             if ActionPicker.behavior == PickerBehavior.action: HorizontalLayout { padding: 0px; spacing: Theme.space-l; vertical-stretch: 1;
                 VerticalLayout { padding: 0px; spacing: Theme.space-m; width: min(250px, parent.width * 0.35); horizontal-stretch: 0;
                     SearchField { text <=> ActionPicker.query; placeholder-text: ActionPicker.key-only ? @tr("Search keys") : @tr("Search keys and actions"); accessible-label: ActionPicker.key-only ? @tr("Search keys") : @tr("Search keys and actions"); edited => { ActionPicker.refresh(); } }
-                    if ActionPicker.can-filter-input-keys: CheckBox {
-                        text: @tr("On selected devices");
-                        checked <=> ActionPicker.filter-input-keys;
-                        toggled => { ActionPicker.refresh(); }
-                    }
                     ScrollView { accessible-role: tab-list; accessible-label: @tr("Actions"); viewport-width: self.visible-width;
                         VerticalLayout { spacing: 0px;
                             for entry in ActionPicker.sidebar: VerticalLayout { spacing: Theme.space-m;

@@ -725,8 +725,8 @@ msgstr "Touches"
 msgid "System actions"
 msgstr "Actions système"
 
-msgid "KDE shortcuts"
-msgstr "Raccourcis KDE"
+msgid "KDE"
+msgstr "KDE"
 
 msgid "Pause"
 msgstr "Pause"
@@ -2221,8 +2221,8 @@ msgstr "Afficher le menu Emoji et symboles à la dernière page utilisée"
 msgid "Show the settings window"
 msgstr "Afficher la fenêtre des paramètres"
 
-msgid "Activate keymap {} (switches to Single mode)"
-msgstr "Activer la Keymap {} (passe en mode Unique)"
+msgid "Activate keymap {}"
+msgstr "Activer la Keymap {}"
 
 msgid "There is no keymap number {}"
 msgstr "Il n'y a pas de Keymap numéro {}"
@@ -3505,8 +3505,8 @@ msgstr "Passer au bureau précédent"
 msgid "Lock screen"
 msgstr "Verrouiller l’écran"
 
-msgid "Application actions"
-msgstr "Actions des applications"
+msgid "XDG"
+msgstr "XDG"
 
 msgid "Actions of installed applications:"
 msgstr "Actions des applications installées :"
@@ -3744,9 +3744,6 @@ msgstr "Cet appareil signale des mouvements de pointeur ou des boutons de manett
 
 msgid "This is a keyboard interface without a pointer. Select it as the keyboard, and choose the mouse interface of the device here."
 msgstr "Ceci est une interface de clavier sans pointeur. Choisissez-la comme clavier, et choisissez ici l’interface souris de l’appareil."
-
-msgid "On selected devices"
-msgstr "Sur les périphériques sélectionnés"
 
 msgid "Touchpad"
 msgstr "Pavé tactile"

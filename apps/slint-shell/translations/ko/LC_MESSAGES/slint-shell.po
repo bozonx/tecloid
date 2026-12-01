@@ -709,8 +709,8 @@ msgstr "키"
 msgid "System actions"
 msgstr "시스템 작업"
 
-msgid "KDE shortcuts"
-msgstr "KDE 단축키"
+msgid "KDE"
+msgstr "KDE"
 
 msgid "Pause"
 msgstr "일시 정지"
@@ -2144,8 +2144,8 @@ msgstr "이모지 및 기호 메뉴를 마지막으로 사용한 페이지로 �
 msgid "Show the settings window"
 msgstr "설정 창 표시"
 
-msgid "Activate keymap {} (switches to Single mode)"
-msgstr "Keymap {} 활성화(단일 모드로 전환)"
+msgid "Activate keymap {}"
+msgstr "Keymap {} 활성화"
 
 msgid "There is no keymap number {}"
 msgstr "{}번 Keymap이 없습니다"
@@ -3403,8 +3403,8 @@ msgstr "이전 데스크톱으로 전환"
 msgid "Lock screen"
 msgstr "화면 잠금"
 
-msgid "Application actions"
-msgstr "애플리케이션 동작"
+msgid "XDG"
+msgstr "XDG"
 
 msgid "Actions of installed applications:"
 msgstr "설치된 애플리케이션의 동작:"
@@ -3643,9 +3643,6 @@ msgstr "이 장치는 포인터 이동이나 컨트롤러 버튼을 보고하므
 
 msgid "This is a keyboard interface without a pointer. Select it as the keyboard, and choose the mouse interface of the device here."
 msgstr "포인터가 없는 키보드 인터페이스입니다. 키보드로 선택하고, 여기서는 이 장치의 마우스 인터페이스를 선택하세요."
-
-msgid "On selected devices"
-msgstr "선택한 장치의 키"
 
 msgid "Touchpad"
 msgstr "터치패드"

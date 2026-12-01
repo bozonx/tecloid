@@ -717,8 +717,8 @@ msgstr "Klávesy"
 msgid "System actions"
 msgstr "Systémové akce"
 
-msgid "KDE shortcuts"
-msgstr "Zkratky KDE"
+msgid "KDE"
+msgstr "KDE"
 
 msgid "Pause"
 msgstr "Pauza"
@@ -2189,8 +2189,8 @@ msgstr "Zobrazit nabídku Emoji a symboly na poslední použité stránce"
 msgid "Show the settings window"
 msgstr "Zobrazit okno nastavení"
 
-msgid "Activate keymap {} (switches to Single mode)"
-msgstr "Aktivovat Keymap {} (přepne do režimu Jeden)"
+msgid "Activate keymap {}"
+msgstr "Aktivovat Keymap {}"
 
 msgid "There is no keymap number {}"
 msgstr "Keymap s číslem {} neexistuje"
@@ -3469,8 +3469,8 @@ msgstr "Přepnout na předchozí plochu"
 msgid "Lock screen"
 msgstr "Zamknout obrazovku"
 
-msgid "Application actions"
-msgstr "Akce aplikací"
+msgid "XDG"
+msgstr "XDG"
 
 msgid "Actions of installed applications:"
 msgstr "Akce nainstalovaných aplikací:"
@@ -3709,9 +3709,6 @@ msgstr "Toto zařízení hlásí pohyb ukazatele nebo tlačítka ovladače, a pr
 
 msgid "This is a keyboard interface without a pointer. Select it as the keyboard, and choose the mouse interface of the device here."
 msgstr "Toto je rozhraní klávesnice bez ukazatele. Vyberte ho jako klávesnici a zde zvolte rozhraní myši tohoto zařízení."
-
-msgid "On selected devices"
-msgstr "Na vybraných zařízeních"
 
 msgid "Touchpad"
 msgstr "Touchpad"

@@ -30,7 +30,7 @@ impl PopupTextTarget {
 use super::keys::{
     EXTENDED_KEY_CODES, GAMEPAD_BUTTON_CODES, KEYBOARD_KEY_CODES, MOUSE_BUTTON_CODES,
 };
-pub use devices::{discover_input_devices, input_node_at, list_input_devices, selected_key_names};
+pub use devices::{discover_input_devices, input_node_at, list_input_devices};
 pub(crate) use devices::{expects_access, readable};
 pub use io::{EditorCapture, begin_editor_capture};
 

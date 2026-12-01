@@ -720,8 +720,8 @@ msgstr "Πλήκτρα"
 msgid "System actions"
 msgstr "Ενέργειες συστήματος"
 
-msgid "KDE shortcuts"
-msgstr "Συντομεύσεις KDE"
+msgid "KDE"
+msgstr "KDE"
 
 msgid "Pause"
 msgstr "Παύση"
@@ -2184,8 +2184,8 @@ msgstr "Εμφάνιση του μενού Emoji και σύμβολα στην 
 msgid "Show the settings window"
 msgstr "Εμφάνιση του παραθύρου ρυθμίσεων"
 
-msgid "Activate keymap {} (switches to Single mode)"
-msgstr "Ενεργοποίηση της Keymap {} (μεταβαίνει στη λειτουργία Μία)"
+msgid "Activate keymap {}"
+msgstr "Ενεργοποίηση της Keymap {}"
 
 msgid "There is no keymap number {}"
 msgstr "Δεν υπάρχει Keymap με αριθμό {}"
@@ -3474,8 +3474,8 @@ msgstr "Μετάβαση στην προηγούμενη επιφάνεια ερ
 msgid "Lock screen"
 msgstr "Κλείδωμα οθόνης"
 
-msgid "Application actions"
-msgstr "Ενέργειες εφαρμογών"
+msgid "XDG"
+msgstr "XDG"
 
 msgid "Actions of installed applications:"
 msgstr "Ενέργειες εγκατεστημένων εφαρμογών:"
@@ -3714,9 +3714,6 @@ msgstr "Αυτή η συσκευή αναφέρει κίνηση δείκτη ή
 
 msgid "This is a keyboard interface without a pointer. Select it as the keyboard, and choose the mouse interface of the device here."
 msgstr "Αυτή είναι διεπαφή πληκτρολογίου χωρίς δείκτη. Επιλέξτε την ως πληκτρολόγιο και εδώ επιλέξτε τη διεπαφή ποντικιού της συσκευής."
-
-msgid "On selected devices"
-msgstr "Στις επιλεγμένες συσκευές"
 
 msgid "Touchpad"
 msgstr "Επιφάνεια αφής"

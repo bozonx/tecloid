@@ -711,8 +711,8 @@ msgstr "Tuşlar"
 msgid "System actions"
 msgstr "Sistem eylemleri"
 
-msgid "KDE shortcuts"
-msgstr "KDE kısayolları"
+msgid "KDE"
+msgstr "KDE"
 
 msgid "Pause"
 msgstr "Duraklat"
@@ -2177,8 +2177,8 @@ msgstr "Emoji ve semboller menüsünü son kullanılan sayfada göster"
 msgid "Show the settings window"
 msgstr "Ayarlar penceresini göster"
 
-msgid "Activate keymap {} (switches to Single mode)"
-msgstr "{} Keymap'ini etkinleştir (Tekli moda geçer)"
+msgid "Activate keymap {}"
+msgstr "{} Keymap'ini etkinleştir"
 
 msgid "There is no keymap number {}"
 msgstr "{} numaralı Keymap yok"
@@ -3450,8 +3450,8 @@ msgstr "Önceki masaüstüne geç"
 msgid "Lock screen"
 msgstr "Ekranı kilitle"
 
-msgid "Application actions"
-msgstr "Uygulama eylemleri"
+msgid "XDG"
+msgstr "XDG"
 
 msgid "Actions of installed applications:"
 msgstr "Yüklü uygulamaların eylemleri:"
@@ -3690,9 +3690,6 @@ msgstr "Bu aygıt işaretçi hareketi veya oyun kumandası düğmeleri bildiriyo
 
 msgid "This is a keyboard interface without a pointer. Select it as the keyboard, and choose the mouse interface of the device here."
 msgstr "Bu, işaretçisi olmayan bir klavye arabirimi. Klavye olarak seçin ve burada aygıtın fare arabirimini seçin."
-
-msgid "On selected devices"
-msgstr "Seçili cihazlarda"
 
 msgid "Touchpad"
 msgstr "Dokunmatik yüzey"

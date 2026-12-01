@@ -707,8 +707,8 @@ msgstr "按鍵"
 msgid "System actions"
 msgstr "系統操作"
 
-msgid "KDE shortcuts"
-msgstr "KDE 快速鍵"
+msgid "KDE"
+msgstr "KDE"
 
 msgid "Pause"
 msgstr "暫停"
@@ -2146,8 +2146,8 @@ msgstr "在上次使用的頁面上顯示表情符號和符號選單"
 msgid "Show the settings window"
 msgstr "顯示設定視窗"
 
-msgid "Activate keymap {} (switches to Single mode)"
-msgstr "啟用 Keymap {}（切換到單一模式）"
+msgid "Activate keymap {}"
+msgstr "啟用 Keymap {}"
 
 msgid "There is no keymap number {}"
 msgstr "不存在編號為 {} 的 Keymap"
@@ -3403,8 +3403,8 @@ msgstr "切換到上一個桌面"
 msgid "Lock screen"
 msgstr "鎖定螢幕"
 
-msgid "Application actions"
-msgstr "應用程式動作"
+msgid "XDG"
+msgstr "XDG"
 
 msgid "Actions of installed applications:"
 msgstr "已安裝應用程式的動作："
@@ -3642,9 +3642,6 @@ msgstr "此裝置會回報指標移動或控制器按鈕，因此不能作為鍵
 
 msgid "This is a keyboard interface without a pointer. Select it as the keyboard, and choose the mouse interface of the device here."
 msgstr "這是不含指標的鍵盤介面。請將其選為鍵盤，並在此處選擇該裝置的滑鼠介面。"
-
-msgid "On selected devices"
-msgstr "所選裝置上的按鍵"
 
 msgid "Touchpad"
 msgstr "觸控板"

@@ -709,8 +709,8 @@ msgstr "キー"
 msgid "System actions"
 msgstr "システムアクション"
 
-msgid "KDE shortcuts"
-msgstr "KDE ショートカット"
+msgid "KDE"
+msgstr "KDE"
 
 msgid "Pause"
 msgstr "一時停止"
@@ -2150,8 +2150,8 @@ msgstr "「絵文字と記号」メニューを最後に使ったページで表
 msgid "Show the settings window"
 msgstr "設定ウィンドウを表示"
 
-msgid "Activate keymap {} (switches to Single mode)"
-msgstr "Keymap {} を有効にする (単一モードに切り替え)"
+msgid "Activate keymap {}"
+msgstr "Keymap {} を有効にする"
 
 msgid "There is no keymap number {}"
 msgstr "{} 番の Keymap はありません"
@@ -3414,8 +3414,8 @@ msgstr "前のデスクトップに切り替える"
 msgid "Lock screen"
 msgstr "画面をロックする"
 
-msgid "Application actions"
-msgstr "アプリケーションのアクション"
+msgid "XDG"
+msgstr "XDG"
 
 msgid "Actions of installed applications:"
 msgstr "インストール済みアプリケーションのアクション:"
@@ -3654,9 +3654,6 @@ msgstr "このデバイスはポインターの移動またはコントローラ
 
 msgid "This is a keyboard interface without a pointer. Select it as the keyboard, and choose the mouse interface of the device here."
 msgstr "これはポインターのないキーボードのインターフェースです。キーボードとして選択し、ここではこのデバイスのマウスのインターフェースを選んでください。"
-
-msgid "On selected devices"
-msgstr "選択したデバイス上のキー"
 
 msgid "Touchpad"
 msgstr "タッチパッド"

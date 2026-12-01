@@ -708,8 +708,8 @@ msgstr "Клавиши"
 msgid "System actions"
 msgstr "Системные действия"
 
-msgid "KDE shortcuts"
-msgstr "Сочетания KDE"
+msgid "KDE"
+msgstr "KDE"
 
 msgid "Pause"
 msgstr "Пауза"
@@ -2057,8 +2057,8 @@ msgstr "Показать меню emoji и символов на последн�
 msgid "Show the settings window"
 msgstr "Показать окно настроек"
 
-msgid "Activate keymap {} (switches to Single mode)"
-msgstr "Активировать Keymap {} (переключает в одиночный режим)"
+msgid "Activate keymap {}"
+msgstr "Активировать Keymap {}"
 
 msgid "There is no keymap number {}"
 msgstr "Нет Keymap с номером {}"
@@ -3173,8 +3173,8 @@ msgstr "Перейти на предыдущий рабочий стол"
 msgid "Lock screen"
 msgstr "Заблокировать экран"
 
-msgid "Application actions"
-msgstr "Действия приложений"
+msgid "XDG"
+msgstr "XDG"
 
 msgid "Actions of installed applications:"
 msgstr "Действия установленных приложений:"
@@ -3413,9 +3413,6 @@ msgstr "Это устройство передаёт движение указа
 
 msgid "This is a keyboard interface without a pointer. Select it as the keyboard, and choose the mouse interface of the device here."
 msgstr "Это интерфейс клавиатуры без указателя. Выберите его как клавиатуру, а здесь укажите интерфейс мыши этого устройства."
-
-msgid "On selected devices"
-msgstr "На выбранных устройствах"
 
 msgid "Touchpad"
 msgstr "Тачпад"

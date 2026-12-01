@@ -722,8 +722,8 @@ msgstr "Klawisze"
 msgid "System actions"
 msgstr "Akcje systemowe"
 
-msgid "KDE shortcuts"
-msgstr "Skróty KDE"
+msgid "KDE"
+msgstr "KDE"
 
 msgid "Pause"
 msgstr "Pauza"
@@ -2200,8 +2200,8 @@ msgstr "Pokaż menu Emoji i symbole na ostatnio używanej stronie"
 msgid "Show the settings window"
 msgstr "Pokaż okno ustawień"
 
-msgid "Activate keymap {} (switches to Single mode)"
-msgstr "Aktywuj Keymap {} (przełącza w tryb pojedynczy)"
+msgid "Activate keymap {}"
+msgstr "Aktywuj Keymap {}"
 
 msgid "There is no keymap number {}"
 msgstr "Nie ma Keymap o numerze {}"
@@ -3479,8 +3479,8 @@ msgstr "Przełącz na poprzedni pulpit"
 msgid "Lock screen"
 msgstr "Zablokuj ekran"
 
-msgid "Application actions"
-msgstr "Akcje aplikacji"
+msgid "XDG"
+msgstr "XDG"
 
 msgid "Actions of installed applications:"
 msgstr "Akcje zainstalowanych aplikacji:"
@@ -3718,9 +3718,6 @@ msgstr "To urządzenie zgłasza ruch wskaźnika lub przyciski kontrolera, więc 
 
 msgid "This is a keyboard interface without a pointer. Select it as the keyboard, and choose the mouse interface of the device here."
 msgstr "To jest interfejs klawiatury bez wskaźnika. Wybierz go jako klawiaturę, a tutaj wskaż interfejs myszy tego urządzenia."
-
-msgid "On selected devices"
-msgstr "Na wybranych urządzeniach"
 
 msgid "Touchpad"
 msgstr "Panel dotykowy"

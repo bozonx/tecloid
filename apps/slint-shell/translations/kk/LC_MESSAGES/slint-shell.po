@@ -714,8 +714,8 @@ msgstr "Пернелер"
 msgid "System actions"
 msgstr "Жүйе әрекеттері"
 
-msgid "KDE shortcuts"
-msgstr "KDE пернелер тіркесімдері"
+msgid "KDE"
+msgstr "KDE"
 
 msgid "Pause"
 msgstr "Кідірту"
@@ -2182,8 +2182,8 @@ msgstr "Соңғы пайдаланылған бетте Эмодзилер ме
 msgid "Show the settings window"
 msgstr "Баптаулар терезесін көрсету"
 
-msgid "Activate keymap {} (switches to Single mode)"
-msgstr "{} Keymap-ын іске қосу («Жалғыз» режиміне ауысады)"
+msgid "Activate keymap {}"
+msgstr "{} Keymap-ын іске қосу"
 
 msgid "There is no keymap number {}"
 msgstr "{} нөмірлі Keymap жоқ"
@@ -3447,8 +3447,8 @@ msgstr "Алдыңғы жұмыс үстеліне ауысу"
 msgid "Lock screen"
 msgstr "Экранды құлыптау"
 
-msgid "Application actions"
-msgstr "Қолданба әрекеттері"
+msgid "XDG"
+msgstr "XDG"
 
 msgid "Actions of installed applications:"
 msgstr "Орнатылған қолданбалардың әрекеттері:"
@@ -3687,9 +3687,6 @@ msgstr "Бұл құрылғы меңзер қозғалысын немесе к�
 
 msgid "This is a keyboard interface without a pointer. Select it as the keyboard, and choose the mouse interface of the device here."
 msgstr "Бұл меңзерсіз пернетақта интерфейсі. Оны пернетақта ретінде таңдаңыз, ал мұнда осы құрылғының тінтуір интерфейсін көрсетіңіз."
-
-msgid "On selected devices"
-msgstr "Таңдалған құрылғыларда"
 
 msgid "Touchpad"
 msgstr "Тачпад"
