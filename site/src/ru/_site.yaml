@@ -19,7 +19,7 @@ themeConfig:
             link: 'getting-started'
       - text: 'Карты клавиш'
         items:
-          - text: 'Библиотека карт клавиш'
+          - text: 'Карты клавиш'
             link: 'keymaps'
           - text: 'Правила и триггеры'
             link: 'rules'
