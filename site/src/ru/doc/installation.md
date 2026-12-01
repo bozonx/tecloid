@@ -16,17 +16,17 @@ Tecloid поддерживается в **Linux** с распостраннен�
 ### Установка на Linux
 
 
-| Дистрибутив                                     | Файл      | Как установить                        |
-| ----------------------------------------------- | --------- | ------------------------------------- |
-| Debian, Ubuntu, Linux Mint, KDE neon, TUXEDO OS | `.deb`    | `sudo apt install ./tecloid_*.deb`    |
-| Fedora                                          | `.rpm`    | `sudo dnf install ./tecloid-*.rpm`    |
-| openSUSE                                        | `.rpm`    | `sudo zypper install ./tecloid-*.rpm` |
-| Arch, Manjaro, Bazzite и др.                    | `.tar.gz` | См ниже                               |
+| Дистрибутив                                                                                           | Файл      | Как установить                                   |
+| ----------------------------------------------------------------------------------------------------- | --------- | ------------------------------------------------ |
+| Debian, Ubuntu, Kubuntu, Linux Mint, Pop!\_OS, Zorin OS, Elementary OS, KDE neon, MX Linux, TUXEDO OS | `.deb`    | `sudo apt install ./tecloid_*.deb`               |
+| Fedora                                                                                                | `.rpm`    | `sudo dnf install ./tecloid-*.rpm`               |
+| openSUSE                                                                                              | `.rpm`    | `sudo zypper install ./tecloid-*.rpm`            |
+| Arch Linux, EndeavourOS, CachyOS, Manjaro, Bazzite                                                    | `.tar.gz` | См. [установку из архива](#install-from-archive) |
 
 
 Пакеты `.deb` и `.rpm` при установке автоматически настраивают доступ к устройствам для переназначения клавиш.
 
-### Установка из архива (.tar.gz)
+### Установка из архива (.tar.gz) {#install-from-archive}
 
 Распакуйте архив и запустите из распакованной папки:
 
