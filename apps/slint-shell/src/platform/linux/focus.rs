@@ -35,20 +35,20 @@ impl Dispatch<XdgActivationV1, ()> for State {
     }
 }
 
-pub fn move_settings_to_current_desktop(window: &winit::window::Window) -> Result<bool, String> {
+pub fn reveal_tray_settings(window: &winit::window::Window) -> Result<bool, String> {
     use tecloid_core::platform::{linux, x11};
 
     let handle = window.window_handle().map_err(|error| error.to_string())?;
     match handle.as_raw() {
-        RawWindowHandle::Wayland(_) => linux::move_settings_to_current_desktop(&window.title()),
-        RawWindowHandle::Xlib(handle) => x11::Display::open()?.move_to_current_desktop(
+        RawWindowHandle::Wayland(_) => linux::reveal_tray_settings(&window.title()),
+        RawWindowHandle::Xlib(handle) => x11::Display::open()?.reveal_on_current_desktop(
             handle
                 .window
                 .try_into()
                 .map_err(|_| "invalid X11 window ID")?,
         ),
         RawWindowHandle::Xcb(handle) => {
-            x11::Display::open()?.move_to_current_desktop(handle.window.get())
+            x11::Display::open()?.reveal_on_current_desktop(handle.window.get())
         }
         _ => Ok(false),
     }

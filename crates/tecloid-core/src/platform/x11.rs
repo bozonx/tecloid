@@ -167,18 +167,19 @@ impl Display {
             .map_err(err)
     }
 
-    /// Move the given window here and request activation in the same event stream.
-    pub fn move_to_current_desktop(&self, window: Window) -> Result<bool, String> {
+    /// Restore a minimized window or move a window here and activate it.
+    pub fn reveal_on_current_desktop(&self, window: Window) -> Result<bool, String> {
         let Some(current) = self.root_cardinal("_NET_CURRENT_DESKTOP", AtomEnum::CARDINAL)? else {
             return Ok(false);
         };
         let Some(desktop) = self.cardinal(window, "_NET_WM_DESKTOP", AtomEnum::CARDINAL)? else {
             return Ok(false);
         };
-        if desktop == current || desktop == u32::MAX {
+        if desktop != current && desktop != u32::MAX {
+            self.message(window, "_NET_WM_DESKTOP", [current, SOURCE_PAGER, 0, 0, 0])?;
+        } else if self.cardinal(window, "WM_STATE", AtomEnum::ANY)? != Some(ICONIC_STATE) {
             return Ok(false);
         }
-        self.message(window, "_NET_WM_DESKTOP", [current, SOURCE_PAGER, 0, 0, 0])?;
         self.message(window, "_NET_ACTIVE_WINDOW", [SOURCE_PAGER, 0, 0, 0, 0])?;
         Ok(true)
     }

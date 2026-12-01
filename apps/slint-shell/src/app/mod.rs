@@ -89,17 +89,17 @@ fn unsupported_on_macos(action: &str) -> bool {
 
 impl App {
     #[cfg(target_os = "linux")]
-    fn move_tray_settings_to_current_desktop(&self) -> bool {
+    fn reveal_tray_settings(&self) -> bool {
         use slint::winit_030::WinitWindowAccessor as _;
 
         match self
             .settings
             .window()
-            .with_winit_window(focus::move_settings_to_current_desktop)
+            .with_winit_window(focus::reveal_tray_settings)
         {
-            Some(Ok(moved)) => moved,
+            Some(Ok(revealed)) => revealed,
             Some(Err(error)) => {
-                log::warn!("tray settings move: {error}");
+                log::warn!("tray settings reveal: {error}");
                 false
             }
             None => false,
@@ -173,7 +173,7 @@ impl App {
             ShellCommand::ToggleSettings => {
                 if self.settings.window().is_visible() {
                     #[cfg(target_os = "linux")]
-                    if source == Source::Tray && self.move_tray_settings_to_current_desktop() {
+                    if source == Source::Tray && self.reveal_tray_settings() {
                         return;
                     }
                     self.hide(Window::Settings);

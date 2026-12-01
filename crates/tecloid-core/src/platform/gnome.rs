@@ -147,10 +147,10 @@ pub(crate) fn action(name: &str) -> Result<(), String> {
         .map_err(|error| format!("GNOME action {name}: {error}"))
 }
 
-pub(super) fn move_window_to_current_workspace(title: &str) -> Result<bool, String> {
+pub(super) fn reveal_window_on_current_workspace(title: &str) -> Result<bool, String> {
     proxy()?
         .call("MoveToCurrentWorkspace", &(title,))
-        .map_err(|error| format!("GNOME move window: {error}"))
+        .map_err(|error| format!("GNOME reveal window: {error}"))
 }
 
 /// Request focus for one of this process's own GNOME windows, identified by title.

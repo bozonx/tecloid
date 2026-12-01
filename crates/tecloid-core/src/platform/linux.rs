@@ -75,11 +75,11 @@ pub struct Session {
     pub sway_sock: Option<String>,
 }
 
-/// Bring the caller's Wayland settings window here if it is on another desktop.
-pub fn move_settings_to_current_desktop(title: &str) -> Result<bool, String> {
+/// Restore or move the caller's Wayland settings window to the current desktop.
+pub fn reveal_tray_settings(title: &str) -> Result<bool, String> {
     match detect().desktop {
-        Desktop::Kde => crate::active_window::kwin::move_settings_to_current_desktop(),
-        Desktop::Gnome => super::gnome::move_window_to_current_workspace(title),
+        Desktop::Kde => crate::active_window::kwin::reveal_tray_settings(),
+        Desktop::Gnome => super::gnome::reveal_window_on_current_workspace(title),
         _ => Ok(false),
     }
 }

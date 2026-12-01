@@ -87,21 +87,23 @@ callDBus(SERVICE, PATH, IFACE, "Windows", JSON.stringify(out));
 
 /// Move only the caller's settings window, leaving all-desktop windows in place.
 const MOVE_SCRIPT_BODY: &str = r#"
-var moved = false;
+var revealed = false;
 var desktop = workspace.currentDesktop;
 for (var w of workspace.windowList()) {
   if (w.pid !== PID || !w.normalWindow || String(w.resourceClass) !== APP_ID) continue;
   if (!w.onAllDesktops && !w.desktops.some(d => d.id === desktop.id)) {
     w.desktops = [desktop];
-    moved = w.desktops.some(d => d.id === desktop.id);
-    if (moved) {
-      w.minimized = false;
-      workspace.activeWindow = w;
-    }
+    revealed = w.desktops.some(d => d.id === desktop.id);
+  } else {
+    revealed = w.minimized;
+  }
+  if (revealed) {
+    w.minimized = false;
+    workspace.activeWindow = w;
   }
   break;
 }
-callDBus(SERVICE, PATH, IFACE, "SettingsMoved", JSON.stringify(moved));
+callDBus(SERVICE, PATH, IFACE, "SettingsMoved", JSON.stringify(revealed));
 "#;
 
 /// What the script reported last; `None` before the first report.
@@ -453,7 +455,7 @@ pub(super) fn open_windows() -> Option<Vec<ActiveWindow>> {
     )
 }
 
-pub(crate) fn move_settings_to_current_desktop() -> Result<bool, String> {
+pub(crate) fn reveal_tray_settings() -> Result<bool, String> {
     let (sender, receiver) = mpsc::channel();
     let builder = zbus::blocking::connection::Builder::session()
         .map_err(|error| error.to_string())?
