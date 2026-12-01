@@ -3684,3 +3684,6 @@ msgstr "無法存取 · 檢查工作階段"
 
 msgid "No access · Outside Tecloid rules"
 msgstr "無法存取 · 不在 Tecloid 規則範圍內"
+
+msgid "If Ctrl, Shift or Alt is already active, it works with the mouse even if you leave the mouse unselected."
+msgstr "如果 Ctrl、Shift 或 Alt 已生效，即使未選取滑鼠，也可以搭配滑鼠使用。"

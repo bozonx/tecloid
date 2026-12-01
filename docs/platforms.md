@@ -42,14 +42,18 @@ the same session permissions when udev marks them as key devices. Tecloid maps
 events exported through evdev. Controls exposed exclusively through hidraw,
 including vendor-specific macro keys, are outside this backend's scope.
 
-Mouse: the selected mouse or touchpad is grabbed and replayed through a virtual
+Select a mouse or touchpad to remap its buttons or to let its clicks and wheel
+steps activate a pending hold for a dual-role or layer key. For example, a wheel
+step can activate Ctrl on a tap/hold key before the scroll reaches the app.
+Once Ctrl, Shift or Alt is active, it also works with an unselected pointer.
+
+The selected mouse or touchpad is grabbed and replayed through a virtual
 pointer with the physical name and bus/vendor/product id (udev hwdb, libinput
 quirks and per-device desktop settings still match); discovery skips it by the
 sysfs device the mapper registered when creating it (evdev 0.13 cannot set a
 `phys` marker: its `UI_SET_PHYS` ioctl has the wrong size and fails with EINVAL).
 Mouse shortcuts and held mouse assignments use the separate "Tecloid Pointer",
-which works with or without a selected mouse. A click or wheel
-step decides undecided holds as held. The virtual keyboard reports the PS/2 bus
+which works with or without a selected mouse. The virtual keyboard reports the PS/2 bus
 when the grabbed keyboard is PS/2, so libinput still pairs it with the
 touchpad for disable-while-typing. Its buttons go through the engine; axes, touch and
 tool codes (`BTN_TOUCH`, `BTN_TOOL_*`) and misc data stay in their `SYN_REPORT`

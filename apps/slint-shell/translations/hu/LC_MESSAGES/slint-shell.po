@@ -3734,3 +3734,6 @@ msgstr "Nincs hozzáférés · Ellenőrizze a munkamenetet"
 
 msgid "No access · Outside Tecloid rules"
 msgstr "Nincs hozzáférés · A Tecloid szabályai nem vonatkoznak rá"
+
+msgid "If Ctrl, Shift or Alt is already active, it works with the mouse even if you leave the mouse unselected."
+msgstr "Ha a Ctrl, a Shift vagy az Alt már aktív, akkor is működik az egérrel, ha az nincs kiválasztva."

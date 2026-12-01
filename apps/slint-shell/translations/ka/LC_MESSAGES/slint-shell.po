@@ -3729,3 +3729,6 @@ msgstr "წვდომა არ არის · შეამოწმეთ �
 
 msgid "No access · Outside Tecloid rules"
 msgstr "წვდომა არ არის · Tecloid-ის წესების მიღმა"
+
+msgid "If Ctrl, Shift or Alt is already active, it works with the mouse even if you leave the mouse unselected."
+msgstr "თუ Ctrl, Shift ან Alt უკვე აქტიურია, ის მაუსთან ერთად მაშინაც მუშაობს, როცა მაუსი არჩეული არ არის."

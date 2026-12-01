@@ -3751,3 +3751,6 @@ msgstr "Bez přístupu · Zkontrolujte relaci"
 
 msgid "No access · Outside Tecloid rules"
 msgstr "Bez přístupu · Mimo pravidla Tecloid"
+
+msgid "If Ctrl, Shift or Alt is already active, it works with the mouse even if you leave the mouse unselected."
+msgstr "Pokud už je Ctrl, Shift nebo Alt aktivní, funguje s myší i bez jejího výběru."

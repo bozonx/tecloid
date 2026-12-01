@@ -3757,3 +3757,6 @@ msgstr "Nema pristupa · Provjerite sesiju"
 
 msgid "No access · Outside Tecloid rules"
 msgstr "Nema pristupa · Izvan pravila Tecloida"
+
+msgid "If Ctrl, Shift or Alt is already active, it works with the mouse even if you leave the mouse unselected."
+msgstr "Ako je Ctrl, Shift ili Alt već aktivan, radi s mišem čak i ako miš nije odabran."

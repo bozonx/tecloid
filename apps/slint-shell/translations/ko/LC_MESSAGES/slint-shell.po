@@ -3685,3 +3685,6 @@ msgstr "접근 불가 · 세션 확인"
 
 msgid "No access · Outside Tecloid rules"
 msgstr "접근 불가 · Tecloid 규칙 적용 대상 아님"
+
+msgid "If Ctrl, Shift or Alt is already active, it works with the mouse even if you leave the mouse unselected."
+msgstr "Ctrl, Shift, Alt가 이미 활성화되어 있으면 마우스를 선택하지 않아도 함께 사용할 수 있습니다."

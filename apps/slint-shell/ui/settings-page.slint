@@ -610,7 +610,7 @@ export component SettingsPage inherits PageLayout {
                             SubsectionTitle { text: @tr("Devices"); vertical-alignment: center; }
                             VerticalLayout {
                                 alignment: center;
-                                InfoTip { text: @tr("Select the keyboards you want to remap. You can also select a mouse or touchpad.") + "\n\n" + @tr("Select the mouse so dual-role and layer keys react to its clicks and wheel, and so its extra buttons can be remapped."); }
+                                InfoTip { text: @tr("Select the keyboards you want to remap. You can also select a mouse or touchpad.") + "\n\n" + @tr("Select the mouse so dual-role and layer keys react to its clicks and wheel, and so its extra buttons can be remapped.") + "\n\n" + @tr("If Ctrl, Shift or Alt is already active, it works with the mouse even if you leave the mouse unselected."); }
                             }
                         }
                         if AppState.mapper-supported && SettingsEditor.device-discovery-error.id != "": Text {

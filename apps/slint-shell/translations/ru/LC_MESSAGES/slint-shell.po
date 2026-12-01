@@ -3455,3 +3455,6 @@ msgstr "Нет доступа · Проверьте сессию"
 
 msgid "No access · Outside Tecloid rules"
 msgstr "Нет доступа · Вне правил Tecloid"
+
+msgid "If Ctrl, Shift or Alt is already active, it works with the mouse even if you leave the mouse unselected."
+msgstr "Если Ctrl, Shift или Alt уже сработал, он действует и с мышью, которую вы не выбрали."

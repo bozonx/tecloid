@@ -3760,3 +3760,6 @@ msgstr "Brak dostępu · Sprawdź sesję"
 
 msgid "No access · Outside Tecloid rules"
 msgstr "Brak dostępu · Poza regułami Tecloid"
+
+msgid "If Ctrl, Shift or Alt is already active, it works with the mouse even if you leave the mouse unselected."
+msgstr "Jeśli Ctrl, Shift lub Alt jest już aktywny, działa z myszą również wtedy, gdy jej nie wybierzesz."

@@ -3732,3 +3732,6 @@ msgstr "Erişim yok · Oturumu kontrol edin"
 
 msgid "No access · Outside Tecloid rules"
 msgstr "Erişim yok · Tecloid kuralları kapsamında değil"
+
+msgid "If Ctrl, Shift or Alt is already active, it works with the mouse even if you leave the mouse unselected."
+msgstr "Ctrl, Shift veya Alt zaten etkinse fare seçili olmasa da fareyle birlikte çalışır."

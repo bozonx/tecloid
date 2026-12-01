@@ -3685,3 +3685,6 @@ msgstr "无法访问 · 检查会话"
 
 msgid "No access · Outside Tecloid rules"
 msgstr "无法访问 · 不在 Tecloid 规则范围内"
+
+msgid "If Ctrl, Shift or Alt is already active, it works with the mouse even if you leave the mouse unselected."
+msgstr "如果 Ctrl、Shift 或 Alt 已生效，即使未选择鼠标，也可以配合鼠标使用。"

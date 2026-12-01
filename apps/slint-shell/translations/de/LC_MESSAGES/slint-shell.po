@@ -3802,3 +3802,6 @@ msgstr "Kein Zugriff · Sitzung prüfen"
 
 msgid "No access · Outside Tecloid rules"
 msgstr "Kein Zugriff · Nicht von Tecloid-Regeln erfasst"
+
+msgid "If Ctrl, Shift or Alt is already active, it works with the mouse even if you leave the mouse unselected."
+msgstr "Bereits aktive Strg-, Umschalt- oder Alt-Tasten funktionieren auch mit einer nicht ausgewählten Maus."

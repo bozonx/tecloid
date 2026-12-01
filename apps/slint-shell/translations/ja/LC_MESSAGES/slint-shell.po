@@ -3696,3 +3696,6 @@ msgstr "アクセス不可 · セッションを確認"
 
 msgid "No access · Outside Tecloid rules"
 msgstr "アクセス不可 · Tecloid ルール対象外"
+
+msgid "If Ctrl, Shift or Alt is already active, it works with the mouse even if you leave the mouse unselected."
+msgstr "Ctrl、Shift、Alt がすでに有効なら、マウスを選択しなくても組み合わせて使えます。"

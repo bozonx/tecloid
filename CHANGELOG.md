@@ -5,6 +5,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 New entries go under `[Unreleased]`; `cargo release` turns it into a dated version section.
 
 ## [Unreleased]
+- The Linux Devices tooltip explains when mouse selection is needed for modifier combinations.
 - On X11, moving the active window to the next or previous workspace wraps at the ends and follows the window.
 - Cinnamon X11 shows the held-layer key grid and uses Cinnamon’s on-screen display for keymap changes and copy commands.
 
