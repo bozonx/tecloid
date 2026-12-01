@@ -8,6 +8,7 @@
   "layers": [
     {
       "id": "edit",
+      "name": "Edit",
       "keys": {
         "MetaLeft": "sys:cut",
         "AltLeft": "Delete",
@@ -48,6 +49,7 @@
     },
     {
       "id": "select",
+      "name": "Select",
       "keys": {
         "CapsLock": "CapsLock",
         "Digit1": "sys:switchToKeyboardLayout1",
@@ -96,6 +98,7 @@
     },
     {
       "id": "symbols",
+      "name": "Symbols",
       "keys": {
         "KeyQ": "text:<",
         "KeyW": "text:{",
@@ -134,6 +137,7 @@
     },
     {
       "id": "f-keys",
+      "name": "F-Keys",
       "keys": {
         "KeyQ": "text:>",
         "KeyW": "text:}",
@@ -172,6 +176,7 @@
     },
     {
       "id": "desktop",
+      "name": "Desktop",
       "keys": {
         "Tab": {
           "action": "sys:switchWindow",

@@ -5,6 +5,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 New entries go under `[Unreleased]`; `cargo release` turns it into a dated version section.
 
 ## [Unreleased]
+- The bundled Left Hand Control keymap displays capitalized layer names.
 - The action picker offers ten keymap activation slots by default.
 - The bundled Left Hand Control keymap uses `edit` as the layer ID for Caps Lock hold.
 - Emoji and Quick actions popups give page names more room and wrap longer names. The header shows the page number, and PgUp/PgDn still switch pages.
