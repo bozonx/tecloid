@@ -6,7 +6,7 @@ title: Карты клавиш
 Каждая карта клавиш хранится в отдельном файле `<имя карты>.json`.
 
 - **Linux** — `~/.local/share/dev.bozonx.tecloid/keymaps/`. Если задана переменная `XDG_DATA_HOME`, путь будет `$XDG_DATA_HOME/dev.bozonx.tecloid/keymaps/`.
-- **Windows** — `%APPDATA%\dev.bozonx.tecloid\keymaps\`. Этот путь можно вставить в адресную строку Проводника.
+- **Windows** — `%APPDATA%\dev.bozonx.tecloid\keymaps\`
 
 Файл содержит параметры карты клавиш и все её переназначения. Чтобы перенести карту на другой компьютер или поделиться ею, скопируйте файл в папку `keymaps` на нужном компьютере и перезапустите Tecloid.
 
