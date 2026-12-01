@@ -17,10 +17,8 @@ type Selection = Vec<(String, DeviceRole)>;
 #[derive(Default)]
 struct Draft {
     selection: Selection,
-    expanded: HashSet<String>,
-    /// Groups already opened because they held a selection when the dialog
-    /// opened; a group the user collapses stays collapsed.
-    revealed: HashSet<String>,
+    /// Groups whose expansion the user toggled from the default.
+    toggled_groups: HashSet<String>,
 }
 
 fn saved(document: &Document) -> Selection {
@@ -130,7 +128,7 @@ pub(super) fn publish(ui: &SettingsWindow, devices: &[InputDevice]) {
     dialog.invoke_rebuild();
 }
 
-fn rebuild(dialog: &DeviceDialog, draft: &mut Draft) {
+fn rebuild(dialog: &DeviceDialog, draft: &Draft) {
     let all_nodes: Vec<_> = dialog.get_nodes().iter().collect();
     let mut nodes = all_nodes.clone();
     nodes.extend(
@@ -202,14 +200,8 @@ fn rebuild(dialog: &DeviceDialog, draft: &mut Draft) {
                     child.group_id == node.group_id && selected(&draft.selection, &child.path)
                 })
                 .count();
-            // Devices discovered after the dialog opened are revealed once too.
-            if !draft.revealed.contains(node.group_id.as_str()) {
-                draft.revealed.insert(node.group_id.to_string());
-                if picked != 0 {
-                    draft.expanded.insert(node.group_id.to_string());
-                }
-            }
-            let expanded = !query.is_empty() || draft.expanded.contains(node.group_id.as_str());
+            let toggled = draft.toggled_groups.contains(node.group_id.as_str());
+            let expanded = !query.is_empty() || node.bulk == toggled;
             let eligible = all_nodes.iter().filter(|child| {
                 child.group_id == node.group_id && child.supported && !child.denied
             });
@@ -329,9 +321,9 @@ pub(super) fn bind(ui: &SettingsWindow, document: &Rc<Document>) {
             ..Draft::default()
         };
         dialog.set_query("".into());
-        dialog.set_show_system(false);
+        dialog.set_show_system(true);
         dialog.set_tab(0);
-        rebuild(&dialog, &mut shared.borrow_mut());
+        rebuild(&dialog, &shared.borrow());
         dialog.set_open(true);
         ui.global::<SettingsEditor>().invoke_refresh_devices();
     });
@@ -343,7 +335,7 @@ pub(super) fn bind(ui: &SettingsWindow, document: &Rc<Document>) {
         let Some(ui) = weak.upgrade() else { return };
         let dialog = ui.global::<DeviceDialog>();
         if dialog.get_open() {
-            rebuild(&dialog, &mut shared.borrow_mut());
+            rebuild(&dialog, &shared.borrow());
         }
         show_summary(&dialog, &saved(&doc));
     });
@@ -353,10 +345,10 @@ pub(super) fn bind(ui: &SettingsWindow, document: &Rc<Document>) {
     dialog.on_expand(move |group| {
         let Some(ui) = weak.upgrade() else { return };
         let mut draft = shared.borrow_mut();
-        if !draft.expanded.remove(group.as_str()) {
-            draft.expanded.insert(group.to_string());
+        if !draft.toggled_groups.remove(group.as_str()) {
+            draft.toggled_groups.insert(group.to_string());
         }
-        rebuild(&ui.global::<DeviceDialog>(), &mut draft);
+        rebuild(&ui.global::<DeviceDialog>(), &draft);
     });
 
     let weak = ui.as_weak();
@@ -385,7 +377,7 @@ pub(super) fn bind(ui: &SettingsWindow, document: &Rc<Document>) {
                 select(&mut draft, &node);
             }
         }
-        rebuild(&dialog, &mut draft);
+        rebuild(&dialog, &draft);
     });
 
     let weak = ui.as_weak();

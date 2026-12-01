@@ -5,6 +5,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 New entries go under `[Unreleased]`; `cargo release` turns it into a dated version section.
 
 ## [Unreleased]
+- The Linux device picker opens groups with a shared checkbox collapsed and all other groups expanded.
 - Cut, copy and paste work after clicking cells in the Emoji and Quick actions editors.
 - On KDE Plasma Wayland, GNOME Wayland with the Tecloid extension, and X11, clicking the tray icon restores minimized settings on the current desktop in one click.
 - The Linux Devices tooltip explains when mouse selection is needed for modifier combinations.
