@@ -7,7 +7,7 @@
   },
   "layers": [
     {
-      "id": "navigation",
+      "id": "edit",
       "keys": {
         "MetaLeft": "sys:cut",
         "AltLeft": "Delete",
@@ -242,7 +242,7 @@
       "key": "CapsLock",
       "tap": "sys:paste",
       "hold": {
-        "layer": "navigation",
+        "layer": "edit",
         "timeoutMs": 250,
         "retroTapMs": 0
       }
