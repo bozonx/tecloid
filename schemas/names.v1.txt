@@ -1,8 +1,13 @@
 action app:activateKeymap1
+action app:activateKeymap10
 action app:activateKeymap2
 action app:activateKeymap3
 action app:activateKeymap4
 action app:activateKeymap5
+action app:activateKeymap6
+action app:activateKeymap7
+action app:activateKeymap8
+action app:activateKeymap9
 action app:activateKeymap<1..=999>
 action app:setGameModeAuto
 action app:setGameModeOff

@@ -2222,10 +2222,10 @@ msgid ""
 msgstr "Indisponibil: compilați cu funcționalitatea spell și folosiți un compozitor Wayland cu layer-shell (KDE Plasma, Sway, Hyprland)."
 
 msgid ""
-"The app:activateKeymap1…5 actions activate the keymap at that position in "
+"The app:activateKeymap1…10 actions activate the keymap at that position in "
 "this list: reordering the list changes which keymap a key activates. In Auto"
 " mode they switch to Single mode."
-msgstr "Acțiunile app:activateKeymap1…5 activează Keymap-ul aflat pe poziția respectivă din această listă: reordonarea listei schimbă ce Keymap activează o tastă. În modul Auto, ele comută în modul Unic."
+msgstr "Acțiunile app:activateKeymap1…10 activează Keymap-ul aflat pe poziția respectivă din această listă: reordonarea listei schimbă ce Keymap activează o tastă. În modul Auto, ele comută în modul Unic."
 
 msgid "Cut"
 msgstr "Decupează"

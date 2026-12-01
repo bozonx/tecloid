@@ -2200,10 +2200,10 @@ msgid ""
 msgstr "Kullanılamıyor: spell özelliğiyle derleyin ve layer-shell destekli bir Wayland bileşikleyicisi kullanın (KDE Plasma, Sway, Hyprland)."
 
 msgid ""
-"The app:activateKeymap1…5 actions activate the keymap at that position in "
+"The app:activateKeymap1…10 actions activate the keymap at that position in "
 "this list: reordering the list changes which keymap a key activates. In Auto"
 " mode they switch to Single mode."
-msgstr "app:activateKeymap1…5 eylemleri bu listede o konumdaki Keymap'i etkinleştirir: listenin sırasını değiştirmek, bir tuşun hangi Keymap'i etkinleştireceğini değiştirir. Otomatik modda Tekli moda geçerler."
+msgstr "app:activateKeymap1…10 eylemleri bu listede o konumdaki Keymap'i etkinleştirir: listenin sırasını değiştirmek, bir tuşun hangi Keymap'i etkinleştireceğini değiştirir. Otomatik modda Tekli moda geçerler."
 
 msgid "Cut"
 msgstr "Kes"

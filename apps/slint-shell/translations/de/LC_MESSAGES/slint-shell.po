@@ -2238,10 +2238,10 @@ msgid ""
 msgstr "Nicht verfügbar: Mit dem Feature spell bauen und einen Wayland-Compositor mit Layer-Shell verwenden (KDE Plasma, Sway, Hyprland)."
 
 msgid ""
-"The app:activateKeymap1…5 actions activate the keymap at that position in "
+"The app:activateKeymap1…10 actions activate the keymap at that position in "
 "this list: reordering the list changes which keymap a key activates. In Auto"
 " mode they switch to Single mode."
-msgstr "Die Aktionen app:activateKeymap1…5 aktivieren die Keymap an der jeweiligen Position dieser Liste: Eine andere Reihenfolge ändert, welche Keymap eine Taste aktiviert. Im Auto-Modus wechseln sie in den Einzelmodus."
+msgstr "Die Aktionen app:activateKeymap1…10 aktivieren die Keymap an der jeweiligen Position dieser Liste: Eine andere Reihenfolge ändert, welche Keymap eine Taste aktiviert. Im Auto-Modus wechseln sie in den Einzelmodus."
 
 msgid "Cut"
 msgstr "Ausschneiden"

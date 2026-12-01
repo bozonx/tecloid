@@ -2214,10 +2214,10 @@ msgid ""
 msgstr "Nedostupné: sestavte s funkcí spell a použijte kompozitor Wayland s layer-shell (KDE Plasma, Sway, Hyprland)."
 
 msgid ""
-"The app:activateKeymap1…5 actions activate the keymap at that position in "
+"The app:activateKeymap1…10 actions activate the keymap at that position in "
 "this list: reordering the list changes which keymap a key activates. In Auto"
 " mode they switch to Single mode."
-msgstr "Akce app:activateKeymap1…5 aktivují Keymap na dané pozici v tomto seznamu: změna pořadí seznamu změní, který Keymap klávesa aktivuje. V režimu Auto přepnou do režimu Jeden."
+msgstr "Akce app:activateKeymap1…10 aktivují Keymap na dané pozici v tomto seznamu: změna pořadí seznamu změní, který Keymap klávesa aktivuje. V režimu Auto přepnou do režimu Jeden."
 
 msgid "Cut"
 msgstr "Vyjmout"

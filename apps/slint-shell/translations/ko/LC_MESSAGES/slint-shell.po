@@ -2167,10 +2167,10 @@ msgid ""
 msgstr "사용할 수 없음: spell 기능을 포함해 빌드하고 layer-shell을 지원하는 Wayland 컴포지터(KDE Plasma, Sway, Hyprland)를 사용하세요."
 
 msgid ""
-"The app:activateKeymap1…5 actions activate the keymap at that position in "
+"The app:activateKeymap1…10 actions activate the keymap at that position in "
 "this list: reordering the list changes which keymap a key activates. In Auto"
 " mode they switch to Single mode."
-msgstr "app:activateKeymap1…5 동작은 이 목록의 해당 위치에 있는 Keymap을 활성화합니다. 목록 순서를 바꾸면 키가 활성화하는 Keymap도 바뀝니다. 자동 모드에서는 단일 모드로 전환합니다."
+msgstr "app:activateKeymap1…10 동작은 이 목록의 해당 위치에 있는 Keymap을 활성화합니다. 목록 순서를 바꾸면 키가 활성화하는 Keymap도 바뀝니다. 자동 모드에서는 단일 모드로 전환합니다."
 
 msgid "Cut"
 msgstr "잘라내기"

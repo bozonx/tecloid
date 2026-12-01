@@ -2075,8 +2075,8 @@ msgstr "Подсказка появляется через 2 секунды по
 msgid "Unavailable: build with the spell feature and use a Wayland compositor with layer-shell (KDE Plasma, Sway, Hyprland)."
 msgstr "Недоступно: нужна сборка с функцией spell и Wayland-композитор с layer-shell (KDE Plasma, Sway, Hyprland)."
 
-msgid "The app:activateKeymap1…5 actions activate the keymap at that position in this list: reordering the list changes which keymap a key activates. In Auto mode they switch to Single mode."
-msgstr "Действия app:activateKeymap1…5 активируют Keymap с этой позицией в списке: перестановка списка меняет, какой Keymap включает клавиша. В автоматическом режиме они переключают в одиночный режим."
+msgid "The app:activateKeymap1…10 actions activate the keymap at that position in this list: reordering the list changes which keymap a key activates. In Auto mode they switch to Single mode."
+msgstr "Действия app:activateKeymap1…10 активируют Keymap с этой позицией в списке: перестановка списка меняет, какой Keymap включает клавиша. В автоматическом режиме они переключают в одиночный режим."
 
 msgid "Cut"
 msgstr "Вырезать"

@@ -346,7 +346,7 @@ pub const SYSTEM_PICKER_COUNT: u32 = 10;
 /// Menu pages offered in the action picker (more if the keymap has more).
 pub const MENU_PAGE_PICKER_COUNT: u32 = 10;
 /// Keymap slots offered in the action picker (more if the library has more).
-pub const KEYMAP_PICKER_COUNT: u32 = 5;
+pub const KEYMAP_PICKER_COUNT: u32 = 10;
 /// How deep macros may reference other macros.
 pub const MAX_MACRO_DEPTH: usize = 10;
 /// Most steps a macro may expand to, nested macros included.
@@ -792,7 +792,18 @@ mod tests {
     #[test]
     fn catalogs_preserve_builtin_action_ids() {
         assert_eq!(system_actions().len(), 93);
-        assert_eq!(app_actions().len(), 32);
+        let apps = app_actions();
+        assert_eq!(apps.len(), 37);
+        for n in 1..=10 {
+            assert!(apps.iter().any(|entry| {
+                entry.action == Action::App(format!("activateKeymap{n}"))
+                    && entry.name
+                        == ActionName::App {
+                            id: "activateKeymap",
+                            n,
+                        }
+            }));
+        }
         assert_eq!(
             system_action_name("switchToDesktop10"),
             Some(ActionName::System {

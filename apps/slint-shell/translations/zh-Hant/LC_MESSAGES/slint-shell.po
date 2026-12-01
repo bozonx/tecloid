@@ -2169,10 +2169,10 @@ msgid ""
 msgstr "不可用：請啟用 spell 功能構建，並使用支援 layer-shell 的 Wayland 合成器（KDE Plasma、Sway、Hyprland）。"
 
 msgid ""
-"The app:activateKeymap1…5 actions activate the keymap at that position in "
+"The app:activateKeymap1…10 actions activate the keymap at that position in "
 "this list: reordering the list changes which keymap a key activates. In Auto"
 " mode they switch to Single mode."
-msgstr "app:activateKeymap1…5 操作會啟用此列表中對應位置的 Keymap：重新排序列表會改變按鍵啟用的 Keymap。在自動模式下，它們會切換到單一模式。"
+msgstr "app:activateKeymap1…10 操作會啟用此列表中對應位置的 Keymap：重新排序列表會改變按鍵啟用的 Keymap。在自動模式下，它們會切換到單一模式。"
 
 msgid "Cut"
 msgstr "剪下"

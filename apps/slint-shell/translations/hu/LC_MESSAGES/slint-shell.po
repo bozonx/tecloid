@@ -2206,10 +2206,10 @@ msgid ""
 msgstr "Nem érhető el: fordítsa a spell funkcióval, és használjon layer-shell támogatású Wayland-kompozitort (KDE Plasma, Sway, Hyprland)."
 
 msgid ""
-"The app:activateKeymap1…5 actions activate the keymap at that position in "
+"The app:activateKeymap1…10 actions activate the keymap at that position in "
 "this list: reordering the list changes which keymap a key activates. In Auto"
 " mode they switch to Single mode."
-msgstr "Az app:activateKeymap1…5 műveletek a lista adott helyén álló Keymapet aktiválják: a lista átrendezése megváltoztatja, melyik Keymapet aktiválja egy billentyű. Auto módban Egyetlen módra váltanak."
+msgstr "Az app:activateKeymap1…10 műveletek a lista adott helyén álló Keymapet aktiválják: a lista átrendezése megváltoztatja, melyik Keymapet aktiválja egy billentyű. Auto módban Egyetlen módra váltanak."
 
 msgid "Cut"
 msgstr "Kivágás"

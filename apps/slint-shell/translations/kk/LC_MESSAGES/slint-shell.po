@@ -2205,10 +2205,10 @@ msgid ""
 msgstr "Қолжетімсіз: spell мүмкіндігімен құрастырыңыз және layer-shell қолдайтын Wayland композиторын пайдаланыңыз (KDE Plasma, Sway, Hyprland)."
 
 msgid ""
-"The app:activateKeymap1…5 actions activate the keymap at that position in "
+"The app:activateKeymap1…10 actions activate the keymap at that position in "
 "this list: reordering the list changes which keymap a key activates. In Auto"
 " mode they switch to Single mode."
-msgstr "app:activateKeymap1…5 әрекеттері осы тізімнің сол орнындағы Keymap-ты іске қосады: тізім ретін өзгерту перне қай Keymap-ты іске қосатынын өзгертеді. «Автоматты» режимде олар «Жалғыз» режиміне ауыстырады."
+msgstr "app:activateKeymap1…10 әрекеттері осы тізімнің сол орнындағы Keymap-ты іске қосады: тізім ретін өзгерту перне қай Keymap-ты іске қосатынын өзгертеді. «Автоматты» режимде олар «Жалғыз» режиміне ауыстырады."
 
 msgid "Cut"
 msgstr "Қиып алу"

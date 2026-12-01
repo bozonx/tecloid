@@ -2218,10 +2218,10 @@ msgid ""
 msgstr "Non disponibile: compila con la funzionalità spell e usa un compositor Wayland con layer-shell (KDE Plasma, Sway, Hyprland)."
 
 msgid ""
-"The app:activateKeymap1…5 actions activate the keymap at that position in "
+"The app:activateKeymap1…10 actions activate the keymap at that position in "
 "this list: reordering the list changes which keymap a key activates. In Auto"
 " mode they switch to Single mode."
-msgstr "Le azioni app:activateKeymap1…5 attivano il Keymap in quella posizione dell'elenco: riordinare l'elenco cambia il Keymap attivato da un tasto. In modalità Auto passano alla modalità Singolo."
+msgstr "Le azioni app:activateKeymap1…10 attivano il Keymap in quella posizione dell'elenco: riordinare l'elenco cambia il Keymap attivato da un tasto. In modalità Auto passano alla modalità Singolo."
 
 msgid "Cut"
 msgstr "Taglia"

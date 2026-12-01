@@ -2204,10 +2204,10 @@ msgid ""
 msgstr "მიუწვდომელია: ააწყვეთ spell ფუნქციით და გამოიყენეთ Wayland კომპოზიტორი layer-shell-ით (KDE Plasma, Sway, Hyprland)."
 
 msgid ""
-"The app:activateKeymap1…5 actions activate the keymap at that position in "
+"The app:activateKeymap1…10 actions activate the keymap at that position in "
 "this list: reordering the list changes which keymap a key activates. In Auto"
 " mode they switch to Single mode."
-msgstr "app:activateKeymap1…5 მოქმედებები ააქტიურებს Keymap-ს, რომელიც ამ სიის შესაბამის პოზიციაზეა: სიის თანმიმდევრობის შეცვლა ცვლის, რომელ Keymap-ს ააქტიურებს კლავიში. ავტომატურ რეჟიმში ისინი გადართავენ რეჟიმზე „ერთი“."
+msgstr "app:activateKeymap1…10 მოქმედებები ააქტიურებს Keymap-ს, რომელიც ამ სიის შესაბამის პოზიციაზეა: სიის თანმიმდევრობის შეცვლა ცვლის, რომელ Keymap-ს ააქტიურებს კლავიში. ავტომატურ რეჟიმში ისინი გადართავენ რეჟიმზე „ერთი“."
 
 msgid "Cut"
 msgstr "ამოჭრა"

@@ -2207,10 +2207,10 @@ msgid ""
 msgstr "Μη διαθέσιμο: κάντε μεταγλώττιση με τη δυνατότητα spell και χρησιμοποιήστε συνθέτη Wayland με layer-shell (KDE Plasma, Sway, Hyprland)."
 
 msgid ""
-"The app:activateKeymap1…5 actions activate the keymap at that position in "
+"The app:activateKeymap1…10 actions activate the keymap at that position in "
 "this list: reordering the list changes which keymap a key activates. In Auto"
 " mode they switch to Single mode."
-msgstr "Οι ενέργειες app:activateKeymap1…5 ενεργοποιούν την Keymap που βρίσκεται στη συγκεκριμένη θέση αυτής της λίστας: η αλλαγή σειράς της λίστας αλλάζει ποια Keymap ενεργοποιεί ένα πλήκτρο. Στη λειτουργία Αυτόματο μεταβαίνουν στη λειτουργία Μία."
+msgstr "Οι ενέργειες app:activateKeymap1…10 ενεργοποιούν την Keymap που βρίσκεται στη συγκεκριμένη θέση αυτής της λίστας: η αλλαγή σειράς της λίστας αλλάζει ποια Keymap ενεργοποιεί ένα πλήκτρο. Στη λειτουργία Αυτόματο μεταβαίνουν στη λειτουργία Μία."
 
 msgid "Cut"
 msgstr "Αποκοπή"
