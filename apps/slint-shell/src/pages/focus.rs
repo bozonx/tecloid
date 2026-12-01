@@ -22,6 +22,8 @@ thread_local! {
     /// Control under the last click: keyboard navigation resumes from it, as in
     /// browsers and Qt, instead of from the top of the window.
     static ANCHOR: RefCell<ItemWeak> = RefCell::new(ItemWeak::default());
+    /// A clicked grid cell stays focused so its editing shortcuts work in pointer mode.
+    static POINTER_GRID_CELL: RefCell<ItemWeak> = RefCell::new(ItemWeak::default());
 }
 
 /// Deepest enabled focus target under `position` in the settings window. None while
@@ -81,10 +83,14 @@ pub(super) fn track_input_mode(ui: &SettingsWindow, event: &WindowEvent) -> bool
             state: ElementState::Pressed,
             ..
         } => {
+            POINTER_GRID_CELL.with(|cell| *cell.borrow_mut() = ItemWeak::default());
             let anchor = focus_target_at(ui, POINTER.get())
                 .map(|item| item.downgrade())
                 .unwrap_or_default();
             ANCHOR.with(|current| *current.borrow_mut() = anchor);
+        }
+        WindowEvent::Touch(touch) if touch.phase == TouchPhase::Started => {
+            POINTER_GRID_CELL.with(|cell| *cell.borrow_mut() = ItemWeak::default());
         }
         _ => {}
     }
@@ -289,11 +295,12 @@ fn reset_pointer_focus(ui: &SettingsWindow, state: &State) {
         .active_popups()
         .iter()
         .any(|popup| !matches!(popup.window_kind, WindowKind::ToolTip))
-        || window
-            .focus_item
-            .borrow()
-            .upgrade()
-            .is_some_and(|item| item.is_visible() && item.downcast::<TextInput>().is_some())
+        || window.focus_item.borrow().upgrade().is_some_and(|item| {
+            item.is_visible()
+                && (item.downcast::<TextInput>().is_some()
+                    || POINTER_GRID_CELL
+                        .with(|cell| cell.borrow().upgrade().as_ref() == Some(&item)))
+        })
     {
         return;
     }
@@ -674,6 +681,7 @@ pub(crate) fn bind_navigation(focus: &KeyboardFocus<'_>, window: &slint::Window)
             && let Some(target) = group_targets(&boundary, NavigationKind::Grid).get(index)
         {
             window.set_focus_item(target, true, FocusReason::Programmatic);
+            POINTER_GRID_CELL.with(|cell| *cell.borrow_mut() = target.downgrade());
         }
     });
     let weak = Rc::downgrade(&window);

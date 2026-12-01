@@ -39,6 +39,104 @@ fn control_center(
     panic!("menu control not found: {value}");
 }
 
+fn check_cell_shortcuts(ui: &slint_shell::ui::SettingsWindow) {
+    use i_slint_core::accessibility::AccessibleStringProperty::ItemIndex;
+    use slint::platform::{Key, PointerEventButton, WindowEvent};
+    use slint::winit_030::winit::dpi::PhysicalPosition;
+    use slint::winit_030::winit::event::{
+        DeviceId, ElementState, MouseButton, WindowEvent as NativeEvent,
+    };
+    use slint_shell::{pages::WindowInput, ui::KeyboardFocus};
+
+    let input = WindowInput::default();
+    let click = |index: i32| {
+        let (x, y) = control_center(ui, ItemIndex, &index.to_string());
+        let position = slint::LogicalPosition::new(x, y);
+        let scale = f64::from(ui.window().scale_factor());
+        input.observe(
+            ui,
+            &NativeEvent::CursorMoved {
+                device_id: DeviceId::dummy(),
+                position: PhysicalPosition::new(f64::from(x) * scale, f64::from(y) * scale),
+            },
+        );
+        ui.window()
+            .dispatch_event(WindowEvent::PointerMoved { position });
+        for (state, event) in [
+            (
+                ElementState::Pressed,
+                WindowEvent::PointerPressed {
+                    position,
+                    button: PointerEventButton::Left,
+                },
+            ),
+            (
+                ElementState::Released,
+                WindowEvent::PointerReleased {
+                    position,
+                    button: PointerEventButton::Left,
+                },
+            ),
+        ] {
+            assert!(!input.observe(
+                ui,
+                &NativeEvent::MouseInput {
+                    device_id: DeviceId::dummy(),
+                    state,
+                    button: MouseButton::Left,
+                }
+            ));
+            ui.window().dispatch_event(event);
+        }
+        // The native event observer schedules this for after pointer dispatch.
+        ui.global::<KeyboardFocus>().invoke_reset_pointer_focus();
+        assert_eq!(ui.global::<MenuEditor>().get_selected_cell(), index);
+    };
+    let shortcut = |letter: &str| {
+        for text in [Key::Control.into(), letter.into()] {
+            ui.window().dispatch_event(WindowEvent::KeyPressed { text });
+        }
+        for text in [letter.into(), Key::Control.into()] {
+            ui.window()
+                .dispatch_event(WindowEvent::KeyReleased { text });
+        }
+    };
+    let editor = ui.global::<MenuEditor>();
+    for kind in [MenuKind::Emoji, MenuKind::Quick] {
+        ui.invoke_navigate(Page::Menus, kind);
+        editor.invoke_add_page("Cell shortcut test".into());
+        editor.invoke_select_cell(0);
+        let value = if kind == MenuKind::Emoji {
+            editor.set_value("🙂".into());
+            editor.invoke_set_cell();
+            "🙂"
+        } else {
+            editor.invoke_set_action(0, "text:shortcut".into(), "Shortcut".into());
+            "text:shortcut"
+        };
+        let cell_value = |index| editor.get_cells().row_data(index).unwrap().value;
+        click(0);
+        shortcut("c");
+        click(1);
+        shortcut("v");
+        assert_eq!(cell_value(0), value);
+        assert_eq!(cell_value(1), value);
+        shortcut("x");
+        click(2);
+        shortcut("v");
+        assert_eq!(cell_value(1), "");
+        assert_eq!(cell_value(2), value);
+        shortcut("x");
+        ui.window().dispatch_event(WindowEvent::KeyPressed {
+            text: Key::Escape.into(),
+        });
+        click(1);
+        shortcut("v");
+        assert_eq!(cell_value(1), "");
+        assert_eq!(cell_value(2), value);
+    }
+}
+
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     let Fixture {
         dir: _dir,
@@ -415,7 +513,9 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         if let Ok(path) = std::env::var("TECLOID_MENUS_SNAPSHOT") {
             support::write_snapshot(&ui, std::path::Path::new(&path));
         }
-        println!("Menus smoke passed: pages, cells, drag moves, command picker, auto-save, validation and conflicts");
+        ui.global::<MenuEditor>().set_preview_visible(false);
+        check_cell_shortcuts(&ui);
+        println!("Menus smoke passed: pages, cells, drag moves, command picker, auto-save, validation, conflicts and cell shortcuts");
         slint::quit_event_loop().unwrap();
     });
     slint::run_event_loop()?;
