@@ -1,4 +1,4 @@
-//! Render the current held-layer hint and keep the Spell worker in sync.
+//! Render the current held-layer hint and keep its backend in sync.
 
 use super::App;
 use crate::{
@@ -55,7 +55,7 @@ impl App {
             let config = document.read();
             config.settings().in_development && config.settings().layer_hint
         });
-        let worker_enabled = enabled && !uses_gnome_hint();
+        let worker_enabled = enabled && !uses_gnome_hint() && self.x11_hint.is_none();
         let changed = self.supervisor.borrow().hint != worker_enabled;
         self.supervisor.borrow_mut().hint = worker_enabled;
         self.layer_hint.enabled.set(enabled);
@@ -79,7 +79,7 @@ impl App {
             .state
             .borrow_mut()
             .observe(held, enabled, now);
-        if enabled && new_hold && !uses_gnome_hint() {
+        if enabled && new_hold && !uses_gnome_hint() && self.x11_hint.is_none() {
             self.start_worker(true);
         }
         self.update_layer_hint();
@@ -117,6 +117,15 @@ impl App {
                 .allows_hint(&id, hold_id)
                 .then_some(hint)
         });
+        #[cfg(target_os = "linux")]
+        if let Some(popup) = &self.x11_hint {
+            let result = show_x11_hint(popup, hint.as_ref());
+            if let Err(error) = &result {
+                log::warn!("X11 layer hint: {error}");
+            }
+            self.schedule_layer_hint(now, result.is_err());
+            return;
+        }
         #[cfg(target_os = "linux")]
         if uses_gnome_hint() {
             let mut sent = self.layer_hint.gnome_sent.borrow_mut();
@@ -220,6 +229,66 @@ impl App {
         self.layer_hint.state.borrow_mut().dismiss();
         self.update_layer_hint();
     }
+}
+
+#[cfg(target_os = "linux")]
+fn show_x11_hint(popup: &crate::ui::LayerHintPopup, hint: Option<&Hint>) -> Result<(), String> {
+    use slint::{ComponentHandle, LogicalSize, PhysicalPosition, winit_030::WinitWindowAccessor};
+    use tecloid_core::platform::x11;
+
+    let Some(hint) = hint else {
+        popup.set_presented(false);
+        if popup.window().is_visible() {
+            popup.hide().map_err(|error| error.to_string())?;
+        }
+        return Ok(());
+    };
+    popup.set_name(hint.name.as_str().into());
+    popup.set_left_cells(hint.left_cells());
+    popup.set_right_cells(hint.right_cells());
+    if !popup.window().is_visible() {
+        popup.show().map_err(|error| error.to_string())?;
+    }
+    if !popup.get_presented() {
+        let pointer = x11::Display::open()
+            .and_then(|display| display.pointer_position())
+            .ok();
+        let positioned = popup.window().with_winit_window(|native| {
+            native
+                .set_cursor_hittest(false)
+                .map_err(|error| error.to_string())?;
+            let monitor = pointer
+                .and_then(|(x, y)| {
+                    native.available_monitors().find(|monitor| {
+                        let origin = monitor.position();
+                        let size = monitor.size();
+                        (0..i64::from(size.width)).contains(&(i64::from(x) - i64::from(origin.x)))
+                            && (0..i64::from(size.height))
+                                .contains(&(i64::from(y) - i64::from(origin.y)))
+                    })
+                })
+                .or_else(|| native.primary_monitor())
+                .ok_or_else(|| "no monitor for the layer hint".to_owned())?;
+            let screen = monitor.size();
+            let origin = monitor.position();
+            let scale = popup.window().scale_factor();
+            let size = LogicalSize::new(1290., 480.).to_physical(scale);
+            let margin = (24. * scale).round() as u32;
+            let width = size.width.min(screen.width);
+            let height = size.height.min(screen.height.saturating_sub(margin));
+            popup
+                .window()
+                .set_size(slint::PhysicalSize::new(width, height));
+            popup.window().set_position(PhysicalPosition::new(
+                origin.x + ((screen.width - width) / 2) as i32,
+                origin.y + screen.height.saturating_sub(height + margin) as i32,
+            ));
+            Ok::<_, String>(())
+        });
+        positioned.ok_or_else(|| "layer hint window is not ready".to_owned())??;
+        popup.set_presented(true);
+    }
+    Ok(())
 }
 
 #[cfg(test)]

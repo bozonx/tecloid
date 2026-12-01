@@ -1,5 +1,5 @@
 //! Short on-screen display messages, such as the name of the layout that
-//! just became active. KDE Plasma and the GNOME bridge use native OSDs.
+//! just became active. KDE Plasma, Cinnamon and the GNOME bridge use native OSDs.
 //! A transient desktop notification is the fallback.
 
 pub use super::osd_queue::enqueue;
@@ -32,15 +32,30 @@ pub fn show(text: &str) -> Result<(), String> {
     let conn = zbus::blocking::connection::Builder::session()
         .and_then(|builder| builder.method_timeout(METHOD_TIMEOUT).build())
         .map_err(|e| format!("session bus: {e}"))?;
-    if matches!(linux::detect().desktop, Desktop::Kde) {
-        match show_plasma(&conn, text) {
+    let native = match linux::detect().desktop {
+        Desktop::Kde => Some(show_plasma(&conn, text)),
+        Desktop::Cinnamon => Some(show_cinnamon(&conn, text)),
+        _ => None,
+    };
+    if let Some(result) = native {
+        match result {
             Ok(()) => return Ok(()),
             Err(error) => {
-                log::debug!("[osd] Plasma OSD unavailable, using a notification: {error}")
+                log::debug!("[osd] native OSD unavailable, using a notification: {error}")
             }
         }
     }
     notify(&conn, text)
+}
+
+fn show_cinnamon(conn: &Connection, text: &str) -> Result<(), String> {
+    let params = HashMap::from([
+        ("icon", Value::from("input-keyboard")),
+        ("label", Value::from(text)),
+    ]);
+    Proxy::new(conn, "org.Cinnamon", "/org/Cinnamon", "org.Cinnamon")
+        .and_then(|proxy| proxy.call::<_, _, ()>("ShowOSD", &(params,)))
+        .map_err(|error| format!("Cinnamon ShowOSD: {error}"))
 }
 
 fn show_plasma(conn: &Connection, text: &str) -> Result<(), String> {

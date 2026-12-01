@@ -5,6 +5,9 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 New entries go under `[Unreleased]`; `cargo release` turns it into a dated version section.
 
 ## [Unreleased]
+- On X11, moving the active window to the next or previous workspace wraps at the ends and follows the window.
+- Cinnamon X11 shows the held-layer key grid and uses Cinnamon’s on-screen display for keymap changes and copy commands.
+
 - Page previews for Quick actions and Emoji use equal margins on both sides of the grid.
 
 - The held-layer key grid on GNOME Wayland follows Tecloid’s appearance and high-contrast settings.

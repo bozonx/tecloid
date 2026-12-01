@@ -17,7 +17,7 @@ use crate::{
     i18n::{Language, Msg},
     ipc, metrics, pages,
     platform::{backend, focus, hotkey, tray},
-    ui::{AppState, EmojiPopup, QuickPopup, SettingsWindow, Theme},
+    ui::{AppState, EmojiPopup, LayerHintPopup, QuickPopup, SettingsWindow, Theme},
 };
 use slint::ComponentHandle;
 use std::{
@@ -34,10 +34,19 @@ const WORKER_POLL: Duration = Duration::from_secs(1);
 type SystemThemeTracker =
     std::pin::Pin<Box<i_slint_core::properties::PropertyTracker<false, fn()>>>;
 
+#[derive(Clone, Copy)]
+enum WindowAttributes {
+    Settings,
+    Popup,
+    #[cfg(target_os = "linux")]
+    LayerHint,
+}
+
 pub(crate) struct App {
     settings: SettingsWindow,
     emoji: EmojiPopup,
     quick: QuickPopup,
+    x11_hint: Option<LayerHintPopup>,
     document: RefCell<Option<Rc<Document>>>,
     /// Settings-window input state shared with the pages.
     input: Rc<pages::WindowInput>,
@@ -294,7 +303,10 @@ impl App {
             self.settings.global::<Theme>(),
             self.emoji.global::<Theme>(),
             self.quick.global::<Theme>(),
-        ] {
+        ]
+        .into_iter()
+        .chain(self.x11_hint.as_ref().map(|hint| hint.global::<Theme>()))
+        {
             theme.set_dark(preferences.theme == ThemeMode::Dark);
             theme.set_eink(preferences.theme == ThemeMode::EInk);
             theme.set_high_contrast(preferences.high_contrast);
@@ -378,7 +390,7 @@ impl App {
         if self.shutting_down.replace(true) {
             return;
         }
-        if layer_hint::uses_gnome_hint() {
+        if layer_hint::uses_gnome_hint() || self.x11_hint.is_some() {
             self.hide_layer_hint();
         }
         self.supervisor.borrow_mut().shutdown();
@@ -523,8 +535,8 @@ pub fn run(start: Instant) -> Result<(), Box<dyn std::error::Error>> {
     let _settings_lock = ipc::lock_settings(&StoragePaths::resolve()?)?;
     let use_spell = backend::spell_requested()?;
     let layer_shell = use_spell || backend::layer_shell_supported();
-    let popup_attributes = Rc::new(Cell::new(false));
-    select_backend(popup_attributes.clone())?;
+    let window_attributes = Rc::new(Cell::new(WindowAttributes::Settings));
+    select_backend(window_attributes.clone())?;
     // Core watchers post to the UI via `invoke_from_event_loop`, which fails
     // until a Slint platform exists.
     let _core_guard = start_core()?;
@@ -545,7 +557,7 @@ pub fn run(start: Instant) -> Result<(), Box<dyn std::error::Error>> {
         .set_autostart_supported(tecloid_core::autostart::SUPPORTED);
     let document = load_document(&settings);
     metrics.ready("settings");
-    popup_attributes.set(true);
+    window_attributes.set(WindowAttributes::Popup);
     let emoji = EmojiPopup::new()?;
     #[cfg(target_os = "linux")]
     i_slint_core::window::WindowInner::from_pub(emoji.window())
@@ -556,10 +568,28 @@ pub fn run(start: Instant) -> Result<(), Box<dyn std::error::Error>> {
     i_slint_core::window::WindowInner::from_pub(quick.window())
         .set_xdg_app_id(tecloid_core::storage::POPUP_APP_ID.into());
     metrics.ready("quick");
+    #[cfg(target_os = "linux")]
+    let x11_hint = if tecloid_core::platform::linux::detect().session_type
+        == tecloid_core::platform::linux::SessionType::X11
+    {
+        window_attributes.set(WindowAttributes::LayerHint);
+        let hint = LayerHintPopup::new()?;
+        hint.set_presented(false);
+        // Instantiate the window adapter while the hint attributes are selected.
+        hint.window();
+        window_attributes.set(WindowAttributes::Popup);
+        Some(hint)
+    } else {
+        None
+    };
     let app = Rc::new(App {
         settings,
         emoji,
         quick,
+        #[cfg(target_os = "linux")]
+        x11_hint,
+        #[cfg(not(target_os = "linux"))]
+        x11_hint: None,
         document: RefCell::new(None),
         input: Rc::default(),
         metrics: RefCell::new(metrics),
@@ -591,7 +621,9 @@ pub fn run(start: Instant) -> Result<(), Box<dyn std::error::Error>> {
     popups::bind(&app);
     app.settings
         .global::<crate::ui::SettingsEditor>()
-        .set_layer_hint_available(layer_shell || layer_hint::uses_gnome_hint());
+        .set_layer_hint_available(
+            layer_shell || layer_hint::uses_gnome_hint() || app.x11_hint.is_some(),
+        );
     if use_spell {
         app.start_worker(false);
     }
@@ -626,16 +658,16 @@ pub fn run(start: Instant) -> Result<(), Box<dyn std::error::Error>> {
 }
 
 #[cfg(target_os = "linux")]
-fn select_backend(popup_attributes: Rc<Cell<bool>>) -> Result<(), slint::PlatformError> {
+fn select_backend(
+    window_attributes: Rc<Cell<WindowAttributes>>,
+) -> Result<(), slint::PlatformError> {
     use slint::winit_030::winit::platform::x11::{WindowAttributesExtX11, WindowType};
     slint::BackendSelector::new()
         .backend_name("winit".into())
-        .with_winit_window_attributes_hook(move |attrs| {
-            if popup_attributes.get() {
-                attrs.with_x11_window_type(vec![WindowType::Utility])
-            } else {
-                attrs
-            }
+        .with_winit_window_attributes_hook(move |attrs| match window_attributes.get() {
+            WindowAttributes::Settings => attrs,
+            WindowAttributes::Popup => attrs.with_x11_window_type(vec![WindowType::Utility]),
+            WindowAttributes::LayerHint => attrs.with_override_redirect(true).with_active(false),
         })
         .select()?;
     // Lets the compositor match windows to the installed desktop entry and icon.
@@ -643,7 +675,7 @@ fn select_backend(popup_attributes: Rc<Cell<bool>>) -> Result<(), slint::Platfor
 }
 
 #[cfg(not(target_os = "linux"))]
-fn select_backend(_: Rc<Cell<bool>>) -> Result<(), slint::PlatformError> {
+fn select_backend(_: Rc<Cell<WindowAttributes>>) -> Result<(), slint::PlatformError> {
     slint::BackendSelector::new()
         .backend_name("winit".into())
         .select()
