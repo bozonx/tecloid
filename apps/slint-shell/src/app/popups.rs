@@ -284,6 +284,12 @@ impl App {
                     {
                         return;
                     }
+                    #[cfg(target_os = "linux")]
+                    if window.popup().is_some()
+                        && let Err(error) = crate::platform::focus::center_popup(&native)
+                    {
+                        log::warn!("popup position: {error}");
+                    }
                     if let Err(error) = app.focus.borrow_mut().activate(
                         &native,
                         token.as_deref(),

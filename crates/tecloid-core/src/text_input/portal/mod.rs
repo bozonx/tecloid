@@ -118,6 +118,7 @@ const EI_ACK_POLL_INTERVAL: Duration = Duration::from_millis(1);
 /// Deadline of a typing tool: a base plus a share per character.
 const TEXT_TOOL_BASE_TIMEOUT_MS: u64 = 5_000;
 const TEXT_TOOL_PER_CHAR_MS: u64 = 50;
+const XDOTOOL_UNICODE_DELAY_MS: u64 = 100;
 
 const STATE_RELEASED: u32 = 0;
 const STATE_PRESSED: u32 = 1;
@@ -284,6 +285,7 @@ pub(crate) fn type_text(text: &str, request: TextRequest) -> Result<(), TextInpu
             cfg.ydotool_path.as_deref().unwrap_or("ydotool"),
             &["type", "--escape=0", "--", text],
             text,
+            TEXT_TOOL_PER_CHAR_MS,
             &request,
         ),
         TextMode::Xdotool
@@ -295,17 +297,22 @@ pub(crate) fn type_text(text: &str, request: TextRequest) -> Result<(), TextInpu
             ))
         }
         TextMode::Xdotool => {
-            // Give clients time to process keymap changes inside joined emoji
-            // and emoji with skin-tone modifiers.
-            let args = if text.contains(['\u{200d}', '🏻', '🏼', '🏽', '🏾', '🏿']) {
-                vec!["type", "--clearmodifiers", "--delay", "50", "--", text]
-            } else {
-                vec!["type", "--clearmodifiers", "--", text]
-            };
+            // xdotool temporarily remaps a keycode for symbols absent from
+            // the current layout. Give X11 clients time to process the key
+            // event before xdotool restores the mapping.
+            let unicode_delay = XDOTOOL_UNICODE_DELAY_MS.to_string();
+            let mut args = vec!["type", "--clearmodifiers"];
+            let mut per_char_ms = TEXT_TOOL_PER_CHAR_MS;
+            if !text.is_ascii() {
+                args.extend(["--delay", unicode_delay.as_str()]);
+                per_char_ms = XDOTOOL_UNICODE_DELAY_MS;
+            }
+            args.extend(["--", text]);
             run_text_tool(
                 cfg.xdotool_path.as_deref().unwrap_or("xdotool"),
                 &args,
                 text,
+                per_char_ms,
                 &request,
             )
         }
@@ -368,11 +375,11 @@ fn run_text_tool(
     program: &str,
     args: &[&str],
     text: &str,
+    per_char_ms: u64,
     request: &TextRequest,
 ) -> Result<(), TextInputFailure> {
     request.check()?;
-    let timeout_ms =
-        TEXT_TOOL_BASE_TIMEOUT_MS + TEXT_TOOL_PER_CHAR_MS * text.chars().count() as u64;
+    let timeout_ms = TEXT_TOOL_BASE_TIMEOUT_MS + per_char_ms * text.chars().count() as u64;
     request.start_tool(Duration::from_millis(timeout_ms))?;
     let mut cmd = std::process::Command::new(program);
     cmd.args(args);

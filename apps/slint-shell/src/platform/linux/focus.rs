@@ -35,6 +35,37 @@ impl Dispatch<XdgActivationV1, ()> for State {
     }
 }
 
+pub fn center_popup(window: &winit::window::Window) -> Result<(), String> {
+    use tecloid_core::platform::{linux, x11};
+
+    if linux::detect().session_type != linux::SessionType::X11 {
+        return Ok(());
+    }
+    let pointer = x11::Display::open()
+        .and_then(|display| display.pointer_position())
+        .ok();
+    let monitor = pointer
+        .and_then(|(x, y)| {
+            window.available_monitors().find(|monitor| {
+                let origin = monitor.position();
+                let size = monitor.size();
+                (0..i64::from(size.width)).contains(&(i64::from(x) - i64::from(origin.x)))
+                    && (0..i64::from(size.height)).contains(&(i64::from(y) - i64::from(origin.y)))
+            })
+        })
+        .or_else(|| window.primary_monitor())
+        .or_else(|| window.current_monitor())
+        .ok_or("no monitor for the popup")?;
+    let origin = monitor.position();
+    let screen = monitor.size();
+    let popup = window.outer_size();
+    window.set_outer_position(winit::dpi::PhysicalPosition::new(
+        origin.x + (screen.width.saturating_sub(popup.width) / 2) as i32,
+        origin.y + (screen.height.saturating_sub(popup.height) / 2) as i32,
+    ));
+    Ok(())
+}
+
 pub fn reveal_tray_settings(window: &winit::window::Window) -> Result<bool, String> {
     use tecloid_core::platform::{linux, x11};
 
