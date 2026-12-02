@@ -270,9 +270,10 @@ pub const SHORTCUT_SYSTEM_ACTIONS: [&str; 31] = [
 /// Desktop actions without a number. On Windows `moveWindowToNextDesktop`
 /// and `moveWindowToPreviousDesktop` do not resolve, since like
 /// `moveWindowToDesktopN` there is no public API to move another app's
-/// window between virtual desktops; on GNOME `showDesktop`, top and bottom
-/// tiling and clipboard history have no counterpart. See
-/// [`unsupported_on_macos`] for macOS.
+/// window between virtual desktops; on GNOME `showDesktop` and top/bottom
+/// tiling have no counterpart, and `showClipboardHistory` falls back to
+/// `Meta+V` on Linux desktops without a built-in clipboard history backend.
+/// See [`unsupported_on_macos`] for macOS.
 pub const PLAIN_SYSTEM_ACTIONS: [&str; 22] = [
     "closeWindow",
     "minimizeWindow",

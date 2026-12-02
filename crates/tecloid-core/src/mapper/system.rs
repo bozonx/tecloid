@@ -232,7 +232,7 @@ fn resolve_for_desktop(
     }
 
     use crate::platform::linux::Desktop;
-    match desktop {
+    let action = match desktop {
         Desktop::Kde => kde::resolve(name),
         Desktop::Gnome => gnome::resolve(name),
         Desktop::Sway => sway::resolve(name),
@@ -242,6 +242,19 @@ fn resolve_for_desktop(
         Desktop::Cinnamon => cinnamon::resolve(name),
         // Xfce, MATE, Unknown, …: any EWMH window manager.
         _ => x11_generic::resolve(name),
+    };
+    action.or_else(|| default_fallback(name))
+}
+
+#[cfg(target_os = "linux")]
+fn default_fallback(name: &str) -> Option<SystemAction> {
+    match name {
+        // Desktops without a built-in clipboard history fall back to Meta+V
+        // so a third-party clipboard manager bound to Super+V can answer it.
+        "showClipboardHistory" => {
+            crate::mapper::action::parse_action("Meta+KeyV").map(SystemAction::Keys)
+        }
+        _ => None,
     }
 }
 
@@ -454,8 +467,17 @@ mod linux_tests {
         };
         assert_eq!(tile.mods, [crate::mapper::key_code::KeyCode::KEY_LEFTMETA]);
         assert!(resolve_for_desktop("activateTaskManagerEntry9", &Desktop::Gnome).is_some());
-        for id in ["activateTaskManagerEntry10", "tileWindowTop", "showClipboardHistory"] {
+        for id in ["activateTaskManagerEntry10", "tileWindowTop"] {
             assert!(resolve_for_desktop(id, &Desktop::Gnome).is_none(), "{id}");
+        }
+        for desktop in [Desktop::Gnome, Desktop::Cinnamon, Desktop::Sway, Desktop::Unknown] {
+            let Some(SystemAction::Keys(clip)) =
+                resolve_for_desktop("showClipboardHistory", &desktop)
+            else {
+                panic!("showClipboardHistory should fall back to Meta+V on {desktop:?}");
+            };
+            assert_eq!(clip.mods, [crate::mapper::key_code::KeyCode::KEY_LEFTMETA]);
+            assert_eq!(clip.key, crate::mapper::key_code::KeyCode::KEY_V);
         }
         let Some(SystemAction::Dbus(call)) =
             resolve_for_desktop("activateTaskManagerEntry10", &Desktop::Kde)
