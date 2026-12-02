@@ -1160,8 +1160,8 @@ msgstr "Fără acces la /dev/uinput. Rulați install-linux.sh permissions sau re
 msgid "Launch on startup"
 msgstr "Pornește la autentificare"
 
-msgid "Start the mapper on launch"
-msgstr "Pornește mapperul la lansare"
+msgid "Start the mapper when the application launches"
+msgstr "Pornește mapperul la lansarea aplicației"
 
 msgid "No keyboard is selected, so the mapper cannot start."
 msgstr "Nu este selectată nicio tastatură, așa că mapperul nu poate porni."

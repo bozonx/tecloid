@@ -1148,7 +1148,7 @@ msgstr "/dev/uinput에 접근할 수 없습니다. install-linux.sh permissions�
 msgid "Launch on startup"
 msgstr "로그인 시 실행"
 
-msgid "Start the mapper on launch"
+msgid "Start the mapper when the application launches"
 msgstr "앱 시작 시 매퍼 시작"
 
 msgid "No keyboard is selected, so the mapper cannot start."

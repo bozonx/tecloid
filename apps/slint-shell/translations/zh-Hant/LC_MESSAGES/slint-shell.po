@@ -1146,7 +1146,7 @@ msgstr "無法存取 /dev/uinput。請執行 install-linux.sh permissions 或重
 msgid "Launch on startup"
 msgstr "登入時啟動"
 
-msgid "Start the mapper on launch"
+msgid "Start the mapper when the application launches"
 msgstr "應用啟動時啟動映射器"
 
 msgid "No keyboard is selected, so the mapper cannot start."

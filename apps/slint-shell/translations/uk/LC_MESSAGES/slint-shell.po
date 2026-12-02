@@ -1160,7 +1160,7 @@ msgstr "Немає доступу до /dev/uinput. Виконайте install-l
 msgid "Launch on startup"
 msgstr "Запускати під час входу в систему"
 
-msgid "Start the mapper on launch"
+msgid "Start the mapper when the application launches"
 msgstr "Запускати мапер під час старту застосунку"
 
 msgid "No keyboard is selected, so the mapper cannot start."

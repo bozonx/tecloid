@@ -1158,7 +1158,7 @@ msgstr "/dev/uinput қатынауы жоқ. install-linux.sh permissions оры
 msgid "Launch on startup"
 msgstr "Жүйеге кіргенде іске қосу"
 
-msgid "Start the mapper on launch"
+msgid "Start the mapper when the application launches"
 msgstr "Қолданба ашылғанда мапперді іске қосу"
 
 msgid "No keyboard is selected, so the mapper cannot start."

@@ -1160,7 +1160,7 @@ msgstr "Sin acceso a /dev/uinput. Ejecute install-linux.sh permissions o reinsta
 msgid "Launch on startup"
 msgstr "Iniciar al arrancar la sesión"
 
-msgid "Start the mapper on launch"
+msgid "Start the mapper when the application launches"
 msgstr "Iniciar el mapeador al abrir la aplicación"
 
 msgid "No keyboard is selected, so the mapper cannot start."

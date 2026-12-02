@@ -1,4 +1,6 @@
 ---
+title: Выбор языка / Choose your language
+description: Выберите язык сайта Tecloid. / Select a language for the Tecloid website.
 layout: locale-selector
 navbar: false
 sidebar: false

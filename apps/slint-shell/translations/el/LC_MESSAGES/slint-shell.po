@@ -1163,7 +1163,7 @@ msgstr "Δεν υπάρχει πρόσβαση στο /dev/uinput. Εκτελέ�
 msgid "Launch on startup"
 msgstr "Εκκίνηση κατά τη σύνδεση"
 
-msgid "Start the mapper on launch"
+msgid "Start the mapper when the application launches"
 msgstr "Εκκίνηση του αντιστοιχιστή με το άνοιγμα της εφαρμογής"
 
 msgid "No keyboard is selected, so the mapper cannot start."

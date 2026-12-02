@@ -599,7 +599,7 @@ export component SettingsPage inherits PageLayout {
                     }
                     if AppState.mapper-supported: TitledCard {
                         accessible-name: @tr("Mapper");
-                        CheckBox { text: @tr("Start the mapper on launch"); checked <=> SettingsEditor.start-mapper-on-launch; toggled => { SettingsEditor.save(); } }
+                        CheckBox { text: @tr("Start the mapper when the application launches"); checked <=> SettingsEditor.start-mapper-on-launch; toggled => { SettingsEditor.save(); } }
                     }
                     TitledCard {
                         title: AppState.is-linux ? "" : @tr("Devices");

@@ -1159,7 +1159,7 @@ msgstr "Nincs hozzáférés a /dev/uinput eszközhöz. Futtassa az install-linux
 msgid "Launch on startup"
 msgstr "Indítás bejelentkezéskor"
 
-msgid "Start the mapper on launch"
+msgid "Start the mapper when the application launches"
 msgstr "Leképező indítása az alkalmazás indulásakor"
 
 msgid "No keyboard is selected, so the mapper cannot start."

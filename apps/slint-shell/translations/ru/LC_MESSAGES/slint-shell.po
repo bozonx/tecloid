@@ -1116,8 +1116,8 @@ msgstr "Нет доступа к /dev/uinput. Выполните install-linux.s
 msgid "Launch on startup"
 msgstr "Запускать вместе с системой"
 
-msgid "Start the mapper on launch"
-msgstr "Включать маппер при запуске"
+msgid "Start the mapper when the application launches"
+msgstr "Включать маппер при запуске приложения"
 
 msgid "No keyboard is selected, so the mapper cannot start."
 msgstr "Клавиатура не выбрана, поэтому маппер не может запуститься."

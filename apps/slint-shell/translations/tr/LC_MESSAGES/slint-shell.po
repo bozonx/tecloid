@@ -1154,7 +1154,7 @@ msgstr "/dev/uinput erişimi yok. install-linux.sh permissions çalıştırın v
 msgid "Launch on startup"
 msgstr "Oturum açılışında başlat"
 
-msgid "Start the mapper on launch"
+msgid "Start the mapper when the application launches"
 msgstr "Uygulama açılınca eşleyiciyi başlat"
 
 msgid "No keyboard is selected, so the mapper cannot start."

@@ -17,7 +17,7 @@ themeConfig:
             link: 'linux-support'
           - text: 'Начало работы'
             link: 'getting-started'
-      - text: 'Карты клавиш'
+      - text: 'Карта клавиш'
         items:
           - text: 'Карты клавиш'
             link: 'keymaps'
@@ -27,8 +27,6 @@ themeConfig:
             link: 'layers'
           - text: 'Действия'
             link: 'actions'
-      - text: 'Инструменты'
-        items:
           - text: 'Эмодзи'
             link: 'emoji'
           - text: 'Быстрые действия'
@@ -39,10 +37,14 @@ themeConfig:
             link: 'advanced'
           - text: 'Решение проблем'
             link: 'troubleshooting'
-      - text: 'Встроенные Keymap'
+      - text: 'Методики Айвана Кея'
         items:
           - text: 'Left Hand Control'
             link: 'lhc'
+          - text: 'Редактирование: список дел и текстов'
+            link: 'list-editing'
+          - text: 'Использование текстовых сниппетов'
+            link: 'text-snippets'
 
   nav:
     - text: '📖 Документация'

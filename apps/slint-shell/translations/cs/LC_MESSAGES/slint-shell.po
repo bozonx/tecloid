@@ -1162,7 +1162,7 @@ msgstr "Žádný přístup k /dev/uinput. Spusťte install-linux.sh permissions 
 msgid "Launch on startup"
 msgstr "Spustit po přihlášení"
 
-msgid "Start the mapper on launch"
+msgid "Start the mapper when the application launches"
 msgstr "Spustit mapovač při startu aplikace"
 
 msgid "No keyboard is selected, so the mapper cannot start."

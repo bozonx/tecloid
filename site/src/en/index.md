@@ -1,6 +1,8 @@
 ---
+title: Tecloid
 layout: home
 markdownStyles: false
+description: A desktop keyboard mapper with layers, macros, and quick menus for Linux and Windows.
 ---
 
 <script setup lang="ts">
