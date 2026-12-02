@@ -62,44 +62,44 @@ title: Поддержка дистрибутивов Linux
 
 | Дистрибутив          | Окружение      | Поддержка | Примечание                                                                                                 |
 | -------------------- | -------------- | --------- | ---------------------------------------------------------------------------------------------------------- |
-| Arch Linux           | KDE Plasma 6   | 🟢        |                                                                                                            |
 | Arch Linux           | GNOME          | 🟢        |                                                                                                            |
-| Manjaro              | KDE Plasma 6   | ✅         |                                                                                                            |
-| Manjaro              | GNOME          | 🟢        |                                                                                                            |
-| Manjaro              | XFCE (X11)     | ❌         |                                                                                                            |
-| EndeavourOS          | KDE Plasma 6   | 🟢        |                                                                                                            |
-| EndeavourOS          | GNOME          | 🟢        |                                                                                                            |
-| EndeavourOS          | Cinnamon (X11) | 🟢        | Только в сеансе X11                                                                                        |
-| CachyOS              | KDE Plasma 6   | 🟢        |                                                                                                            |
-| CachyOS              | GNOME          | 🟢        |                                                                                                            |
-| Fedora               | KDE Plasma 6   | ✅         |                                                                                                            |
-| Fedora               | GNOME          | 🟢        |                                                                                                            |
-| Fedora               | Cinnamon (X11) | 🟢        | Редакция Fedora Cinnamon Spin, только в сеансе X11                                                         |
-| Fedora Kinoite       | KDE Plasma 6   | 🟢        | Рекомендуется установка из архива                                                                          |
-| Fedora Silverblue    | GNOME          | 🟢        | Рекомендуется установка из архива                                                                          |
+| Arch Linux           | KDE Plasma 6   | 🟢        |                                                                                                            |
 | Bazzite              | KDE Plasma 6   | 🟢        | Рекомендуется установка из архива                                                                          |
 | Bazzite              | GNOME          | 🟢        | Рекомендуется установка из архива                                                                          |
-| Debian               | KDE Plasma 6   | ✅         | Debian 13 и новее (в Debian 12 — Plasma 5, не поддерживается)                                              |
+| CachyOS              | KDE Plasma 6   | 🟢        |                                                                                                            |
+| CachyOS              | GNOME          | 🟢        |                                                                                                            |
 | Debian               | GNOME          | 🟢        | Нужен GNOME Shell 46–51 (Debian 13 и новее)                                                                |
-| Ubuntu               | GNOME          | ✅         | Нужен GNOME Shell 46–51 (Ubuntu 24.04 и новее)                                                             |
-| Kubuntu              | KDE Plasma 6   | 🟢        | Версия 25.04 и новее (в 24.04 — Plasma 5, не поддерживается)                                               |
+| Debian               | KDE Plasma 6   | ✅         | Debian 13 и новее (в Debian 12 — Plasma 5, не поддерживается)                                              |
+| elementary OS        | Pantheon       | ❌         | Окружение Pantheon не поддерживается                                                                       |
+| EndeavourOS          | Cinnamon (X11) | 🟢        | Только в сеансе X11                                                                                        |
+| EndeavourOS          | GNOME          | 🟢        |                                                                                                            |
+| EndeavourOS          | KDE Plasma 6   | 🟢        |                                                                                                            |
+| Fedora               | GNOME          | 🟢        |                                                                                                            |
+| Fedora               | Cinnamon (X11) | 🟢        | Редакция Fedora Cinnamon Spin, только в сеансе X11                                                         |
+| Fedora               | KDE Plasma 6   | ✅         |                                                                                                            |
+| Fedora Kinoite       | KDE Plasma 6   | 🟢        | Рекомендуется установка из архива                                                                          |
+| Fedora Silverblue    | GNOME          | 🟢        | Рекомендуется установка из архива                                                                          |
 | KDE neon             | KDE Plasma 6   | 🟢        |                                                                                                            |
-| TUXEDO OS            | KDE Plasma 6   | 🟢        |                                                                                                            |
+| Kubuntu              | KDE Plasma 6   | 🟢        | Версия 25.04 и новее (в 24.04 — Plasma 5, не поддерживается)                                               |
 | Linux Mint           | Cinnamon (X11) | ✅         | Рекомендуется пакет `.deb`                                                                                 |
 | Linux Mint           | MATE (X11)     | ❌         | Окружение MATE не поддерживается                                                                           |
 | Linux Mint           | XFCE (X11)     | ❌         | Окружение XFCE не поддерживается                                                                           |
-| Pop!\_OS             | COSMIC         | ❌         | Окружение COSMIC не поддерживается                                                                         |
-| Zorin OS             | GNOME          | ❌         | Сильно модифицированный/устаревший GNOME; в редакции Zorin OS Lite используется XFCE                       |
-| elementary OS        | Pantheon       | ❌         | Окружение Pantheon не поддерживается                                                                       |
+| Manjaro              | GNOME          | 🟢        |                                                                                                            |
+| Manjaro              | KDE Plasma 6   | ✅         |                                                                                                            |
+| Manjaro              | XFCE (X11)     | ❌         |                                                                                                            |
 | MX Linux             | XFCE (X11)     | ❌         | Основная редакция; окружение XFCE не поддерживается, по умолчанию используется SysVinit (без systemd)      |
-| MX Linux             | KDE Plasma 6   | ❌         | По умолчанию используется SysVinit (без systemd)                                                           |
 | MX Linux             | Fluxbox (X11)  | ❌         | Окружение Fluxbox не поддерживается                                                                        |
-| openSUSE Tumbleweed  | KDE Plasma 6   | 🟢        |                                                                                                            |
-| openSUSE Tumbleweed  | GNOME          | 🟢        |                                                                                                            |
-| openSUSE Leap 16     | KDE Plasma 6   | 🟢        |                                                                                                            |
-| openSUSE Leap 16     | GNOME          | 🟢        | Поставляется с GNOME 48                                                                                    |
-| SteamOS (Steam Deck) | KDE Plasma 6   | 🟢        | Только в сеансе Wayland; по умолчанию режим рабочего стола работает на X11                                 |
+| MX Linux             | KDE Plasma 6   | ❌         | По умолчанию используется SysVinit (без systemd)                                                           |
 | NixOS                | Любое          | ❌         | Нестандартные пути без FHS и декларативная настройка udev; нет пакета Nix, установка из архива не работает |
+| openSUSE Leap 16     | GNOME          | 🟢        | Поставляется с GNOME 48                                                                                    |
+| openSUSE Leap 16     | KDE Plasma 6   | 🟢        |                                                                                                            |
+| openSUSE Tumbleweed  | GNOME          | 🟢        |                                                                                                            |
+| openSUSE Tumbleweed  | KDE Plasma 6   | 🟢        |                                                                                                            |
+| Pop!\_OS             | COSMIC         | ❌         | Окружение COSMIC не поддерживается                                                                         |
+| SteamOS (Steam Deck) | KDE Plasma 6   | 🟢        | Только в сеансе Wayland; по умолчанию режим рабочего стола работает на X11                                 |
+| TUXEDO OS            | KDE Plasma 6   | 🟢        |                                                                                                            |
+| Ubuntu               | GNOME          | ✅         | Нужен GNOME Shell 46–51 (Ubuntu 24.04 и новее)                                                             |
+| Zorin OS             | GNOME          | ❌         | Сильно модифицированный/устаревший GNOME; в редакции Zorin OS Lite используется XFCE                       |
 
 
 Если вашего дистрибутива нет в таблице, но в нём используется KDE Plasma 6 или GNOME 46–51 на Wayland либо Cinnamon на X11, Tecloid, скорее всего, будет работать без проблем. Если столкнётесь с проблемой, пожалуйста, [создайте issue](https://github.com/bozonx/tecloid/issues).
