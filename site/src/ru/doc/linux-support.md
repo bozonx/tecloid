@@ -69,29 +69,29 @@ description: Поддержка Tecloid в дистрибутивах Linux и �
 | Окружение                 | Сеанс         | Поддержка | Примечание                                                          |
 | ------------------------- | ------------- | --------- | ------------------------------------------------------------------- |
 | Budgie                    | Wayland       | ❌         | Экспериментальная сессия                                            |
+| Budgie                    | X11           | ❌         |                                                                     |
 | Cinnamon                  | Wayland       | ❌         | Экспериментальная сессия                                            |
+| Cinnamon                  | X11           | ✅         |                                                                     |
 | COSMIC                    | Wayland       | ❌         | Окружение по умолчанию в Pop!\_OS                                   |
 | Deepin (DDE)              | Wayland       | ❌         | Экспериментальная сессия (Treeland)                                 |
+| Deepin (DDE)              | X11           | ❌         |                                                                     |
 | GNOME                     | Wayland       | ✅         |                                                                     |
 | Hyprland                  | Wayland       | ❌         |                                                                     |
+| i3                        | X11           | ❌         |                                                                     |
 | KDE Plasma 5              | Wayland       | ❌         | Устаревшая версия (например, Kubuntu 24.04 и Debian 12)             |
+| KDE Plasma 5              | X11           | ❌         | Устаревшая версия (например, Kubuntu 24.04 и Debian 12)             |
 | KDE Plasma 6              | Wayland       | ✅         | Наилучший опыт с прямым вводом UTF‑8 через EIS начиная с KWin 6.8.0 |
+| KDE Plasma 6              | X11           | 🟢        | Скорее всего работает неплохо                                       |
 | LXQt                      | Wayland       | ❌         | Экспериментальная сессия                                            |
+| LXQt                      | X11           | ❌         |                                                                     |
 | MATE                      | Wayland       | ❌         | Экспериментальная сессия (Wayfire)                                  |
+| MATE                      | X11           | ❌         |                                                                     |
 | Niri                      | Wayland       | ❌         |                                                                     |
+| Openbox / Fluxbox / IceWM | X11           | ❌         |                                                                     |
 | Pantheon                  | Wayland       | ❌         | Окружение elementary OS                                             |
+| Pantheon                  | X11           | ❌         | Классическая сессия elementary OS                                   |
 | Sway                      | Wayland       | ❌         |                                                                     |
 | XFCE                      | Wayland       | ❌         | Экспериментальная сессия                                            |
-| Budgie                    | X11           | ❌         |                                                                     |
-| Cinnamon                  | X11           | ✅         |                                                                     |
-| Deepin (DDE)              | X11           | ❌         |                                                                     |
-| i3                        | X11           | ❌         |                                                                     |
-| KDE Plasma 5              | X11           | ❌         | Устаревшая версия (например, Kubuntu 24.04 и Debian 12)             |
-| KDE Plasma 6              | X11           | 🟢        | Скорее всего работает неплохо                                       |
-| LXQt                      | X11           | ❌         |                                                                     |
-| MATE                      | X11           | ❌         |                                                                     |
-| Openbox / Fluxbox / IceWM | X11           | ❌         |                                                                     |
-| Pantheon                  | X11           | ❌         | Классическая сессия elementary OS                                   |
 | XFCE                      | X11           | ❌         |                                                                     |
 
 
