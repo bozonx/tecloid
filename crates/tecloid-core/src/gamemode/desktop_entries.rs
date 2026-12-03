@@ -85,16 +85,12 @@ pub(super) fn game_window(window: &ActiveWindow) -> Option<String> {
 
 /// `applications` directories in XDG order: the user's first.
 fn application_dirs() -> Vec<PathBuf> {
-    let home = std::env::var_os("XDG_DATA_HOME")
-        .filter(|dir| !dir.is_empty())
-        .map(PathBuf::from)
-        .or_else(dirs::data_dir);
-    let system = std::env::var("XDG_DATA_DIRS")
-        .ok()
+    let system = std::env::var_os("XDG_DATA_DIRS")
         .filter(|dirs| !dirs.is_empty())
         .unwrap_or_else(|| "/usr/local/share:/usr/share".into());
-    home.into_iter()
-        .chain(std::env::split_paths(&system))
+    dirs::data_dir()
+        .into_iter()
+        .chain(std::env::split_paths(&system).filter(|dir| dir.is_absolute()))
         .map(|dir| dir.join("applications"))
         .collect()
 }
