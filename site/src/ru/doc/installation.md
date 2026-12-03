@@ -53,7 +53,15 @@ Tecloid поддерживается в **Linux** с распостраннен�
 2. Выйдите из сеанса и войдите снова.
 3. Включите расширение: `gnome-extensions enable tecloid@bozonx.dev`.
 
-Чтобы в трее появился значок Tecloid, нужно расширение AppIndicator. ❓
+##### Значок Tecloid в верхней панели GNOME
+
+Значок Tecloid и его меню в GNOME показывает отдельное расширение **AppIndicator and KStatusNotifierItem Support**. Оно нужно и при установке Tecloid из пакета, и при установке из архива. Если значок Tecloid уже виден, этот шаг можно пропустить.
+
+- **Debian и Ubuntu** — `sudo apt install gnome-shell-extension-appindicator`.
+- **Fedora** — `sudo dnf install gnome-shell-extension-appindicator`.
+- **Через браузер** — откройте [страницу AppIndicator на GNOME Extensions](https://extensions.gnome.org/extension/615/appindicator-support/) и включите переключатель на странице.
+
+Если вы установили расширение через менеджер пакетов, включите его в приложении **«Расширения»**. Если AppIndicator ещё не появился в списке, выйдите из сеанса GNOME и войдите снова.
 
 #### X11
 
