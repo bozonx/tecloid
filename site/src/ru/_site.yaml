@@ -27,6 +27,8 @@ themeConfig:
             link: 'layers'
           - text: 'Действия'
             link: 'actions'
+          - text: 'Коды клавиш, модификаторы и сочетания'
+            link: 'key-codes'
           - text: 'Эмодзи'
             link: 'emoji'
           - text: 'Быстрые действия'
