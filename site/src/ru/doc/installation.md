@@ -25,6 +25,8 @@ Tecloid поддерживается в **Linux** с распостраннен�
 
 ::: tip После установки из пакета, всё будет готово к использованию
 Пакеты `.deb` и `.rpm` при установке автоматически настраивают доступ к устройствам для переназначения клавиш, все будет работать сразу после установки без перезагрузки.
+
+Если в GNOME значок Tecloid не появился, установите или включите AppIndicator. См. [Значок Tecloid в верхней панели GNOME](#gnome-tray-icon).
 :::
 
 ### Установка из архива (.tar.gz) {#install-from-archive}
@@ -53,9 +55,9 @@ Tecloid поддерживается в **Linux** с распостраннен�
 2. Выйдите из сеанса и войдите снова.
 3. Включите расширение: `gnome-extensions enable tecloid@bozonx.dev`.
 
-##### Значок Tecloid в верхней панели GNOME
+##### Значок Tecloid в верхней панели GNOME {#gnome-tray-icon}
 
-Значок Tecloid и его меню в GNOME показывает отдельное расширение **AppIndicator and KStatusNotifierItem Support**. Оно нужно и при установке Tecloid из пакета, и при установке из архива. Если значок Tecloid уже виден, этот шаг можно пропустить.
+Значок Tecloid и его меню в GNOME показывает отдельное расширение **AppIndicator and KStatusNotifierItem Support**. При установке Tecloid из `.deb`, `.rpm` или архива AppIndicator автоматически не устанавливается. Если он уже установлен и включён, дополнительных действий не требуется.
 
 - **Debian и Ubuntu** — `sudo apt install gnome-shell-extension-appindicator`.
 - **Fedora** — `sudo dnf install gnome-shell-extension-appindicator`.
