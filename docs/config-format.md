@@ -322,8 +322,10 @@ diagnostics report it and the mapper does not start with it.
   others run the action's `Exec`.
 - **`app:`** (`config/app_action.rs`): `showQuickMenuN`, `showEmojiMenuN`
   (past the end opens the last page), `showQuickMenuRecent`,
-  `showEmojiMenuRecent`, `showSettings`, `activateKeymapN` (by
-  `settings.keymaps.order`), `toggleGameMode`, `setGameModeAuto|On|Off`.
+  `showEmojiMenuRecent` (open the menu on its last used page, rather than a
+  fixed page number; also used by the built-in Ctrl+Alt+F11/F12 hotkeys),
+  `showSettings`, `activateKeymapN` (by `settings.keymaps.order`),
+  `toggleGameMode`, `setGameModeAuto|On|Off`.
 
 **Numbered slots.** Every numbered family (`switchToDesktopN`,
 `moveWindowToDesktopN`, `switchToKeyboardLayoutN`, `showQuickMenuN`,
