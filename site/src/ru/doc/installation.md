@@ -86,7 +86,7 @@ sudo apt install xdotool x11-utils x11-xserver-utils
 ~/.local/lib/dev.bozonx.tecloid/install-linux.sh uninstall
 ```
 
-::: tip Сохранение настроек и карт клавиш
+::: tip ℹ️
 Ваши настройки и раскладки не удаляются ни при обновлении, ни при удалении.
 :::
 
