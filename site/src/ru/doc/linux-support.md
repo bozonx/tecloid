@@ -78,8 +78,8 @@ description: Поддержка Tecloid в дистрибутивах Linux и �
 | GNOME                     | Wayland       | ✅         |                                                                     |
 | Hyprland                  | Wayland       | ❌         |                                                                     |
 | i3                        | X11           | ❌         |                                                                     |
-| KDE Plasma 5              | Wayland       | ❌         | Устаревшая версия (например, Kubuntu 24.04 и Debian 12)             |
-| KDE Plasma 5              | X11           | ❌         | Устаревшая версия (например, Kubuntu 24.04 и Debian 12)             |
+| KDE Plasma 5              | Wayland       | 🟢        | Устаревшая версия (например, Kubuntu 24.04 и Debian 12)             |
+| KDE Plasma 5              | X11           | 🟢        | Устаревшая версия (например, Kubuntu 24.04 и Debian 12)             |
 | KDE Plasma 6              | Wayland       | ✅         | Наилучший опыт с прямым вводом UTF‑8 через EIS начиная с KWin 6.8.0 |
 | KDE Plasma 6              | X11           | 🟢        | Скорее всего работает неплохо                                       |
 | LXQt                      | Wayland       | ❌         | Экспериментальная сессия                                            |
