@@ -68,30 +68,31 @@ description: Поддержка Tecloid в дистрибутивах Linux и �
 
 | Окружение                 | Сеанс         | Поддержка | Примечание                                                          |
 | ------------------------- | ------------- | --------- | ------------------------------------------------------------------- |
-| KDE Plasma 6              | Wayland       | ✅         | Наилучший опыт с прямым вводом UTF‑8 через EIS начиная с KWin 6.8.0 |
-| KDE Plasma 6              | X11           | 🟢        | Скорее всего работает неплохо                                       |
-| GNOME                     | Wayland       | ✅         |                                                                     |
-| Cinnamon                  | X11           | ✅         |                                                                     |
-| Cinnamon                  | Wayland       | ❌         | Экспериментальная сессия                                            |
-| XFCE                      | X11           | ❌         |                                                                     |
-| XFCE                      | Wayland       | ❌         | Экспериментальная сессия                                            |
-| MATE                      | X11           | ❌         |                                                                     |
-| MATE                      | Wayland       | ❌         | Экспериментальная сессия (Wayfire)                                  |
-| Deepin (DDE)              | X11           | ❌         |                                                                     |
-| Deepin (DDE)              | Wayland       | ❌         | Экспериментальная сессия (Treeland)                                 |
-| LXQt                      | X11           | ❌         |                                                                     |
-| LXQt                      | Wayland       | ❌         | Экспериментальная сессия                                            |
-| Budgie                    | X11           | ❌         |                                                                     |
 | Budgie                    | Wayland       | ❌         | Экспериментальная сессия                                            |
-| Hyprland                  | Wayland       | ❌         |                                                                     |
-| Sway                      | Wayland       | ❌         |                                                                     |
-| Niri                      | Wayland       | ❌         |                                                                     |
+| Cinnamon                  | Wayland       | ❌         | Экспериментальная сессия                                            |
 | COSMIC                    | Wayland       | ❌         | Окружение по умолчанию в Pop!\_OS                                   |
+| Deepin (DDE)              | Wayland       | ❌         | Экспериментальная сессия (Treeland)                                 |
+| GNOME                     | Wayland       | ✅         |                                                                     |
+| Hyprland                  | Wayland       | ❌         |                                                                     |
+| KDE Plasma 5              | Wayland       | ❌         | Устаревшая версия (например, Kubuntu 24.04 и Debian 12)             |
+| KDE Plasma 6              | Wayland       | ✅         | Наилучший опыт с прямым вводом UTF‑8 через EIS начиная с KWin 6.8.0 |
+| LXQt                      | Wayland       | ❌         | Экспериментальная сессия                                            |
+| MATE                      | Wayland       | ❌         | Экспериментальная сессия (Wayfire)                                  |
+| Niri                      | Wayland       | ❌         |                                                                     |
 | Pantheon                  | Wayland       | ❌         | Окружение elementary OS                                             |
-| Pantheon                  | X11           | ❌         | Классическая сессия elementary OS                                   |
+| Sway                      | Wayland       | ❌         |                                                                     |
+| XFCE                      | Wayland       | ❌         | Экспериментальная сессия                                            |
+| Budgie                    | X11           | ❌         |                                                                     |
+| Cinnamon                  | X11           | ✅         |                                                                     |
+| Deepin (DDE)              | X11           | ❌         |                                                                     |
 | i3                        | X11           | ❌         |                                                                     |
+| KDE Plasma 5              | X11           | ❌         | Устаревшая версия (например, Kubuntu 24.04 и Debian 12)             |
+| KDE Plasma 6              | X11           | 🟢        | Скорее всего работает неплохо                                       |
+| LXQt                      | X11           | ❌         |                                                                     |
+| MATE                      | X11           | ❌         |                                                                     |
 | Openbox / Fluxbox / IceWM | X11           | ❌         |                                                                     |
-| KDE Plasma 5              | X11 / Wayland | ❌         | Устаревшая версия (например, Kubuntu 24.04 и Debian 12)             |
+| Pantheon                  | X11           | ❌         | Классическая сессия elementary OS                                   |
+| XFCE                      | X11           | ❌         |                                                                     |
 
 
 ## Известные ограничения
