@@ -1034,8 +1034,7 @@ pub(super) fn bind(ui: &SettingsWindow, document: &Rc<Document>) {
                 e.set_choosing_keymaps_dir(false);
                 match picked {
                     Ok(Some(path)) => {
-                        e.set_keymaps_dir(path.to_string_lossy().as_ref().into());
-                        e.invoke_save();
+                        e.set_keymaps_dir_draft(path.to_string_lossy().as_ref().into());
                     }
                     Ok(None) => {}
                     Err(error) => {

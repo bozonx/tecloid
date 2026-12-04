@@ -65,6 +65,8 @@ Tecloid поддерживается в **Linux** с распостраннен�
 
 Значок Tecloid и его меню в GNOME показывает отдельное расширение **AppIndicator and KStatusNotifierItem Support**. При установке Tecloid из `.deb`, `.rpm` или архива AppIndicator автоматически не устанавливается. Если он уже установлен и включён, дополнительных действий не требуется.
 
+Чтобы установить расширение, выполните:
+
 - **Debian и Ubuntu** — `sudo apt install gnome-shell-extension-appindicator`.
 - **Fedora** — `sudo dnf install gnome-shell-extension-appindicator`.
 - **Через браузер** — откройте [страницу AppIndicator на GNOME Extensions](https://extensions.gnome.org/extension/615/appindicator-support/) и включите переключатель на странице.

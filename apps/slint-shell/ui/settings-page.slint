@@ -111,6 +111,8 @@ export global SettingsEditor {
     in property <string> settings-dir;
     in property <string> default-keymaps-dir;
     in-out property <string> keymaps-dir;
+    in-out property <string> keymaps-dir-draft;
+    in-out property <bool> keymaps-dir-dialog-open;
     in-out property <bool> choosing-keymaps-dir;
     callback choose-keymaps-dir();
     /// Why the mapper cannot use the input devices; empty when it can.
@@ -464,39 +466,11 @@ export component SettingsPage inherits PageLayout {
                             IconButton { icon: @image-url("icons/folder.svg"); label: @tr("Open in file manager"); clicked => { SettingsEditor.open-directory(SettingsEditor.settings-dir); } }
                         }
                         Divider {}
-                        VerticalLayout { spacing: Theme.space-s; padding: 0px; vertical-stretch: 0;
-                            FormLabel { text: @tr("Keymaps folder"); }
-                            HorizontalLayout { spacing: Theme.space-s; padding: 0px; vertical-stretch: 0;
-                                TextField {
-                                    horizontal-stretch: 1;
-                                    text <=> SettingsEditor.keymaps-dir;
-                                    placeholder-text: SettingsEditor.default-keymaps-dir;
-                                    accessible-label: @tr("Keymaps folder");
-                                    edited => { SettingsEditor.schedule-save(); }
-                                    accepted => { SettingsEditor.save(); }
-                                }
-                                Button {
-                                    horizontal-stretch: 0;
-                                    text: @tr("Choose folder…");
-                                    enabled: !SettingsEditor.choosing-keymaps-dir;
-                                    clicked => { SettingsEditor.choose-keymaps-dir(); }
-                                }
-                                if SettingsEditor.keymaps-dir != "": IconButton {
-                                    icon: @image-url("icons/rotate-ccw.svg");
-                                    label: @tr("Reset {} to default", @tr("Keymaps folder"));
-                                    clicked => { SettingsEditor.keymaps-dir = ""; SettingsEditor.save(); }
-                                }
-                                IconButton {
-                                    icon: @image-url("icons/copy.svg");
-                                    label: @tr("Copy path");
-                                    clicked => { root.copy-path(SettingsEditor.keymaps-dir != "" ? SettingsEditor.keymaps-dir : SettingsEditor.default-keymaps-dir); }
-                                }
-                                IconButton {
-                                    icon: @image-url("icons/folder.svg");
-                                    label: @tr("Open in file manager");
-                                    clicked => { SettingsEditor.open-directory(SettingsEditor.keymaps-dir != "" ? SettingsEditor.keymaps-dir : SettingsEditor.default-keymaps-dir); }
-                                }
-                            }
+                        HorizontalLayout { spacing: Theme.space-m; padding: 0px; vertical-stretch: 0;
+                            Text { vertical-stretch: 0; text: @tr("Keymaps directory: {}", SettingsEditor.keymaps-dir != "" ? SettingsEditor.keymaps-dir : SettingsEditor.default-keymaps-dir); color: Theme.muted; wrap: word-wrap; horizontal-stretch: 1; }
+                            Button { horizontal-stretch: 0; text: @tr("Choose folder…"); clicked => { SettingsEditor.keymaps-dir-draft = SettingsEditor.keymaps-dir; SettingsEditor.keymaps-dir-dialog-open = true; } }
+                            IconButton { icon: @image-url("icons/copy.svg"); label: @tr("Copy path"); clicked => { root.copy-path(SettingsEditor.keymaps-dir != "" ? SettingsEditor.keymaps-dir : SettingsEditor.default-keymaps-dir); } }
+                            IconButton { icon: @image-url("icons/folder.svg"); label: @tr("Open in file manager"); clicked => { SettingsEditor.open-directory(SettingsEditor.keymaps-dir != "" ? SettingsEditor.keymaps-dir : SettingsEditor.default-keymaps-dir); } }
                         }
                     }
                     HorizontalLayout {
@@ -1098,6 +1072,60 @@ export component CommandDialogOverlay inherits FocusScope {
         HorizontalLayout { spacing: Theme.space-m; alignment: end;
             Button { text: @tr("Copy"); clicked => { full-text.select-all(); full-text.copy(); NotificationCenter.send({ id: "copied" }); } }
             Button { text: @tr("Close"); primary: true; clicked => { SettingsEditor.full-command = ""; } }
+        }
+    }
+}
+
+/// Dialog for editing or picking the custom keymaps folder.
+export component KeymapsFolderDialogOverlay inherits FocusScope {
+    focus-on-tab-navigation: false;
+    enabled: SettingsEditor.keymaps-dir-dialog-open;
+    key-pressed(event) => {
+        if event.text == Key.Escape {
+            SettingsEditor.keymaps-dir-dialog-open = false;
+            return accept;
+        }
+        return reject;
+    }
+    if SettingsEditor.keymaps-dir-dialog-open: DialogFrame {
+        title: @tr("Keymaps folder");
+        card-width: 640px;
+        close => { SettingsEditor.keymaps-dir-dialog-open = false; }
+        HorizontalLayout { spacing: Theme.space-s; padding: 0px; vertical-stretch: 0;
+            TextField {
+                horizontal-stretch: 1;
+                text <=> SettingsEditor.keymaps-dir-draft;
+                placeholder-text: SettingsEditor.default-keymaps-dir;
+                accessible-label: @tr("Keymaps folder");
+                accepted => {
+                    SettingsEditor.keymaps-dir = SettingsEditor.keymaps-dir-draft;
+                    SettingsEditor.keymaps-dir-dialog-open = false;
+                    SettingsEditor.save();
+                }
+            }
+            Button {
+                horizontal-stretch: 0;
+                text: @tr("Choose folder…");
+                enabled: !SettingsEditor.choosing-keymaps-dir;
+                clicked => { SettingsEditor.choose-keymaps-dir(); }
+            }
+            if SettingsEditor.keymaps-dir-draft != "": IconButton {
+                icon: @image-url("icons/rotate-ccw.svg");
+                label: @tr("Reset {} to default", @tr("Keymaps folder"));
+                clicked => { SettingsEditor.keymaps-dir-draft = ""; }
+            }
+        }
+        HorizontalLayout { spacing: Theme.space-m; alignment: end;
+            Button { text: @tr("Cancel"); clicked => { SettingsEditor.keymaps-dir-dialog-open = false; } }
+            Button {
+                text: @tr("Save");
+                primary: true;
+                clicked => {
+                    SettingsEditor.keymaps-dir = SettingsEditor.keymaps-dir-draft;
+                    SettingsEditor.keymaps-dir-dialog-open = false;
+                    SettingsEditor.save();
+                }
+            }
         }
     }
 }
