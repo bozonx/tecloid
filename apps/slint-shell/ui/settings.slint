@@ -178,7 +178,7 @@ export component SettingsWindow inherits Window {
                     padding-left: Theme.space-xl; padding-right: Theme.space-xl; padding-top: Theme.space-m; padding-bottom: Theme.space-m; spacing: Theme.space-m;
                     HorizontalLayout {
                         accessible-role: tab-list; accessible-label: @tr("Settings"); spacing: Theme.space-m;
-                    VerticalLayout { alignment: center; keymaps-navigation := NavButton { compact: root.compact-header; icon: @image-url("icons/library-big.svg"); text: @tr("Keymaps"); selected: root.page == Page.keymaps; tab-stop: root.page != Page.settings; clicked => { root.navigate(Page.keymaps, MenuKind.emoji); } } }
+                    VerticalLayout { alignment: center; keymaps-navigation := NavButton { compact: root.compact-header; icon: @image-url("icons/map.svg"); text: @tr("Keymaps"); selected: root.page == Page.keymaps; tab-stop: root.page != Page.settings; clicked => { root.navigate(Page.keymaps, MenuKind.emoji); } } }
                     VerticalLayout { alignment: center; settings-navigation := NavButton { compact: root.compact-header; icon: @image-url("icons/settings.svg"); text: @tr("Settings"); selected: root.page == Page.settings; clicked => { root.navigate(Page.settings, MenuKind.emoji); } } }
                     }
                     Rectangle {
@@ -207,7 +207,7 @@ export component SettingsWindow inherits Window {
                         FocusRing { focused: active-focus.has-focus; border-radius: Theme.radius; }
                         width: root.compact-header ? 150px : 180px; height: Theme.control-height-l; border-radius: Theme.radius; background: Theme.surface; border-width: 1px; border-color: Theme.border;
                         HorizontalLayout { padding: Theme.space-m; spacing: Theme.space-s;
-                            Image { width: 14px; source: @image-url("icons/library-big.svg"); colorize: Theme.muted; }
+                            Image { width: 14px; source: @image-url("icons/map.svg"); colorize: Theme.muted; }
                             ElidedText { accessible-live-region: polite; text: KeymapLibrary.active-text(); color: KeymapLibrary.active-error.id != "" ? Theme.error : Theme.text; vertical-alignment: center; }
                             if !KeymapLibrary.automatic: Image { width: 12px; source: @image-url("icons/chevron-down.svg"); colorize: Theme.muted; }
                         }

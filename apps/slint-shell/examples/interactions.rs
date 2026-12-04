@@ -697,7 +697,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                 if cfg!(target_os = "linux") {
                     // The picker is disabled where the mapper is unsupported.
                     ui.global::<AppState>().set_mapper_supported(true);
-                    let position = accessible_position(&ui, i_slint_core::items::AccessibleRole::Button, "Изменить", false);
+                    let position = accessible_position(&ui, i_slint_core::items::AccessibleRole::Button, "Выбрать устройства…", false);
                     for event in [slint::platform::WindowEvent::PointerPressed { position, button: slint::platform::PointerEventButton::Left }, slint::platform::WindowEvent::PointerReleased { position, button: slint::platform::PointerEventButton::Left }] { ui.window().dispatch_event(event); }
                     assert!(ui.global::<DeviceDialog>().get_open());
                 }

@@ -1160,7 +1160,7 @@ msgstr "Το /dev/uinput λείπει. Εκτελέστε: sudo modprobe uinput.
 msgid "No access to /dev/uinput. Run install-linux.sh permissions or reinstall the package."
 msgstr "Δεν υπάρχει πρόσβαση στο /dev/uinput. Εκτελέστε install-linux.sh permissions ή επανεγκαταστήστε το πακέτο."
 
-msgid "Launch on startup"
+msgid "Launch at login"
 msgstr "Εκκίνηση κατά τη σύνδεση"
 
 msgid "Start the mapper when the application launches"
@@ -2266,8 +2266,8 @@ msgstr "Προαιρετικό"
 msgid "Failed to start"
 msgstr "Αποτυχία εκκίνησης"
 
-msgid "Keys work as usual. Start the mapper to apply your keymaps."
-msgstr "Τα πλήκτρα λειτουργούν κανονικά. Ξεκινήστε τον αντιστοιχιστή για να εφαρμοστούν οι Keymap σας."
+msgid "Ready to start. Keys work as usual until you start the mapper."
+msgstr "Έτοιμο για εκκίνηση. Όσο ο αντιστοιχιστής είναι σταματημένος, τα πλήκτρα λειτουργούν κανονικά."
 
 msgid "Select a keyboard below to start the mapper."
 msgstr "Επιλέξτε ένα πληκτρολόγιο παρακάτω για να ξεκινήσει ο αντιστοιχιστής."
@@ -2761,8 +2761,8 @@ msgid ""
 "configured separately."
 msgstr "Καθορίζει πότε ένα πλήκτρο διπλού ρόλου θεωρείται κρατημένο αν πατηθεί άλλο πλήκτρο. Οι κανόνες μπορούν να αλλάξουν αυτή την προεπιλογή στις επιλογές για προχωρημένους. Η ανίχνευση συνδυασμών ρυθμίζεται χωριστά."
 
-msgid "After another key is released (better for typing)"
-msgstr "Αφού αφεθεί άλλο πλήκτρο (καλύτερο για πληκτρολόγηση)"
+msgid "After another key is released"
+msgstr "Αφού αφεθεί άλλο πλήκτρο"
 
 msgid ""
 "As soon as another key is pressed: useful for dedicated layer or modifier "
@@ -3736,8 +3736,8 @@ msgstr "Εμφάνιση διαδρομών"
 msgid "Connected"
 msgstr "Συνδεδεμένη"
 
-msgid "Select devices"
-msgstr "Επιλογή συσκευών"
+msgid "Select devices…"
+msgstr "Επιλογή συσκευών…"
 
 msgid "The device sends a code unknown to the system. Define it using udev hwdb."
 msgstr "Η συσκευή στέλνει έναν κωδικό άγνωστο στο σύστημα. Ορίστε τον με το udev hwdb."

@@ -1143,7 +1143,7 @@ msgstr "/dev/uinput 不存在。请运行：sudo modprobe uinput。"
 msgid "No access to /dev/uinput. Run install-linux.sh permissions or reinstall the package."
 msgstr "无法访问 /dev/uinput。请运行 install-linux.sh permissions 或重新安装软件包。"
 
-msgid "Launch on startup"
+msgid "Launch at login"
 msgstr "登录时启动"
 
 msgid "Start the mapper when the application launches"
@@ -2228,8 +2228,8 @@ msgstr "可选"
 msgid "Failed to start"
 msgstr "启动失败"
 
-msgid "Keys work as usual. Start the mapper to apply your keymaps."
-msgstr "按键照常工作。启动映射器以应用您的 Keymap。"
+msgid "Ready to start. Keys work as usual until you start the mapper."
+msgstr "已准备好启动。在启动映射器之前，按键将按常规方式工作。"
 
 msgid "Select a keyboard below to start the mapper."
 msgstr "在下方选择一个键盘以启动映射器。"
@@ -2710,8 +2710,8 @@ msgid ""
 "configured separately."
 msgstr "决定按下另一个键时，双功能按键何时算作按住。规则可以在高级选项中覆盖此默认值。组合键检测单独配置。"
 
-msgid "After another key is released (better for typing)"
-msgstr "释放另一个键后（更适合打字）"
+msgid "After another key is released"
+msgstr "释放另一个键后"
 
 msgid ""
 "As soon as another key is pressed: useful for dedicated layer or modifier "
@@ -3665,8 +3665,8 @@ msgstr "显示路径"
 msgid "Connected"
 msgstr "已连接"
 
-msgid "Select devices"
-msgstr "选择设备"
+msgid "Select devices…"
+msgstr "选择设备…"
 
 msgid "The device sends a code unknown to the system. Define it using udev hwdb."
 msgstr "设备发送了系统无法识别的代码。请使用 udev hwdb 定义该代码。"

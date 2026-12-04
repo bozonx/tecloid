@@ -1169,7 +1169,7 @@ msgstr "/dev/uinput fehlt. Führen Sie aus: sudo modprobe uinput."
 msgid "No access to /dev/uinput. Run install-linux.sh permissions or reinstall the package."
 msgstr "Kein Zugriff auf /dev/uinput. Führen Sie install-linux.sh permissions aus oder installieren Sie das Paket neu."
 
-msgid "Launch on startup"
+msgid "Launch at login"
 msgstr "Bei der Anmeldung starten"
 
 msgid "Start the mapper when the application launches"
@@ -2297,8 +2297,8 @@ msgstr "Optional"
 msgid "Failed to start"
 msgstr "Start fehlgeschlagen"
 
-msgid "Keys work as usual. Start the mapper to apply your keymaps."
-msgstr "Die Tasten funktionieren wie gewohnt. Starten Sie den Mapper, um Ihre Keymaps anzuwenden."
+msgid "Ready to start. Keys work as usual until you start the mapper."
+msgstr "Startbereit. Solange der Mapper gestoppt ist, funktionieren die Tasten wie gewohnt."
 
 msgid "Select a keyboard below to start the mapper."
 msgstr "Wählen Sie unten eine Tastatur aus, um den Mapper zu starten."
@@ -2804,8 +2804,8 @@ msgid ""
 "configured separately."
 msgstr "Legt fest, wann eine Taste mit Doppelfunktion als gehalten gilt, wenn eine andere Taste gedrückt wird. Regeln können diesen Standard in den erweiterten Optionen überschreiben. Die Erkennung von Kombinationen wird separat eingestellt."
 
-msgid "After another key is released (better for typing)"
-msgstr "Nach dem Loslassen einer anderen Taste (besser zum Tippen)"
+msgid "After another key is released"
+msgstr "Nach dem Loslassen einer anderen Taste"
 
 msgid ""
 "As soon as another key is pressed: useful for dedicated layer or modifier "
@@ -3782,8 +3782,8 @@ msgstr "Pfade anzeigen"
 msgid "Connected"
 msgstr "Verbunden"
 
-msgid "Select devices"
-msgstr "Geräte auswählen"
+msgid "Select devices…"
+msgstr "Geräte auswählen…"
 
 msgid "The device sends a code unknown to the system. Define it using udev hwdb."
 msgstr "Das Gerät sendet einen dem System unbekannten Code. Definieren Sie ihn mit udev hwdb."

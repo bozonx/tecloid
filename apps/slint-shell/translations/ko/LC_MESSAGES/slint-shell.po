@@ -1145,7 +1145,7 @@ msgstr "/dev/uinput이 없습니다. 실행: sudo modprobe uinput."
 msgid "No access to /dev/uinput. Run install-linux.sh permissions or reinstall the package."
 msgstr "/dev/uinput에 접근할 수 없습니다. install-linux.sh permissions를 실행하거나 패키지를 다시 설치하세요."
 
-msgid "Launch on startup"
+msgid "Launch at login"
 msgstr "로그인 시 실행"
 
 msgid "Start the mapper when the application launches"
@@ -2226,8 +2226,8 @@ msgstr "선택 사항"
 msgid "Failed to start"
 msgstr "시작하지 못했습니다"
 
-msgid "Keys work as usual. Start the mapper to apply your keymaps."
-msgstr "키는 평소대로 작동합니다. Keymap을 적용하려면 매퍼를 시작하세요."
+msgid "Ready to start. Keys work as usual until you start the mapper."
+msgstr "시작할 준비가 되었습니다. 매퍼를 시작하기 전까지 키는 평소대로 작동합니다."
 
 msgid "Select a keyboard below to start the mapper."
 msgstr "매퍼를 시작하려면 아래 키보드를 선택하세요."
@@ -2709,8 +2709,8 @@ msgid ""
 "configured separately."
 msgstr "규칙 키를 누르고 있는 동안 다른 키를 누르면 언제 길게 누르기로 간주할지 결정합니다. 규칙은 고급 옵션에서 이 기본값을 재정의할 수 있습니다. 동시 누르기 감지는 별도로 설정합니다."
 
-msgid "After another key is released (better for typing)"
-msgstr "다른 키를 놓은 후(입력에 적합)"
+msgid "After another key is released"
+msgstr "다른 키를 놓은 후"
 
 msgid ""
 "As soon as another key is pressed: useful for dedicated layer or modifier "
@@ -3665,8 +3665,8 @@ msgstr "경로 표시"
 msgid "Connected"
 msgstr "연결됨"
 
-msgid "Select devices"
-msgstr "장치 선택"
+msgid "Select devices…"
+msgstr "장치 선택…"
 
 msgid "The device sends a code unknown to the system. Define it using udev hwdb."
 msgstr "장치가 시스템에서 인식할 수 없는 코드를 보냅니다. udev hwdb에서 해당 코드를 정의하세요."

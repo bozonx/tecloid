@@ -54,19 +54,17 @@ export component PopupCell inherits Rectangle {
     }
 }
 
-/// Title, current page, page count and close button shared by both popups.
+/// Current page, page count and close button shared by both popups.
 export component PopupHeader inherits HorizontalLayout {
-    in property <string> title;
     in property <string> page-name;
     in property <int> page;
     in property <int> page-count;
     callback dismiss();
     spacing: Theme.space-m-plus;
     height: max(Theme.control-height, page-title.preferred-height);
-    Text { text: root.title; color: Theme.text; font-size: Theme.font-subtitle; font-weight: Theme.weight-semibold; vertical-alignment: center; }
     page-title := Text {
         horizontal-stretch: 1;
-        text: root.page-name; color: Theme.muted; font-size: Theme.font-default;
+        text: root.page-name; color: Theme.text; font-size: Theme.font-subtitle; font-weight: Theme.weight-semibold;
         vertical-alignment: center; wrap: word-wrap; max-lines: 3; overflow: elide;
     }
     if root.page-count > 1: Text {
@@ -119,7 +117,6 @@ export component PopupGridBody inherits FocusScope {
             padding: Theme.space-xl;
             spacing: Theme.space-l;
             PopupHeader {
-                title: root.title;
                 page-name: root.page-names.length == 0 ? "" : root.page-names[root.page];
                 page: root.page;
                 page-count: root.page-names.length;

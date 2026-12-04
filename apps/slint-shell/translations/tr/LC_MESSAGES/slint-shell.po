@@ -1151,8 +1151,8 @@ msgstr "/dev/uinput yok. Şunu çalıştırın: sudo modprobe uinput."
 msgid "No access to /dev/uinput. Run install-linux.sh permissions or reinstall the package."
 msgstr "/dev/uinput erişimi yok. install-linux.sh permissions çalıştırın veya paketi yeniden kurun."
 
-msgid "Launch on startup"
-msgstr "Oturum açılışında başlat"
+msgid "Launch at login"
+msgstr "Oturum açıldığında başlat"
 
 msgid "Start the mapper when the application launches"
 msgstr "Uygulama açılınca eşleyiciyi başlat"
@@ -2259,8 +2259,8 @@ msgstr "İsteğe bağlı"
 msgid "Failed to start"
 msgstr "Başlatılamadı"
 
-msgid "Keys work as usual. Start the mapper to apply your keymaps."
-msgstr "Tuşlar her zamanki gibi çalışır. Keymap'lerinizi uygulamak için eşleyiciyi başlatın."
+msgid "Ready to start. Keys work as usual until you start the mapper."
+msgstr "Başlatmaya hazır. Eşleyiciyi başlatana kadar tuşlar normal şekilde çalışır."
 
 msgid "Select a keyboard below to start the mapper."
 msgstr "Eşleyiciyi başlatmak için aşağıdan bir klavye seçin."
@@ -2752,8 +2752,8 @@ msgid ""
 "configured separately."
 msgstr "Başka bir tuşa basıldığında çift görevli bir tuşun ne zaman basılı tutma sayılacağını belirler. Kurallar bu varsayılanı gelişmiş seçeneklerde değiştirebilir. Kombinasyon algılama ayrıca yapılandırılır."
 
-msgid "After another key is released (better for typing)"
-msgstr "Başka bir tuş bırakıldıktan sonra (yazmak için daha iyi)"
+msgid "After another key is released"
+msgstr "Başka bir tuş bırakıldıktan sonra"
 
 msgid ""
 "As soon as another key is pressed: useful for dedicated layer or modifier "
@@ -3712,8 +3712,8 @@ msgstr "Yolları göster"
 msgid "Connected"
 msgstr "Bağlı"
 
-msgid "Select devices"
-msgstr "Aygıt seç"
+msgid "Select devices…"
+msgstr "Aygıt seç…"
 
 msgid "The device sends a code unknown to the system. Define it using udev hwdb."
 msgstr "Aygıt, sistemin tanımadığı bir kod gönderiyor. Kodu udev hwdb ile tanımlayın."

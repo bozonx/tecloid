@@ -1157,7 +1157,7 @@ msgstr "/dev/uinput lipsește. Rulați: sudo modprobe uinput."
 msgid "No access to /dev/uinput. Run install-linux.sh permissions or reinstall the package."
 msgstr "Fără acces la /dev/uinput. Rulați install-linux.sh permissions sau reinstalați pachetul."
 
-msgid "Launch on startup"
+msgid "Launch at login"
 msgstr "Pornește la autentificare"
 
 msgid "Start the mapper when the application launches"
@@ -2281,8 +2281,8 @@ msgstr "Opțional"
 msgid "Failed to start"
 msgstr "Nu s-a putut porni"
 
-msgid "Keys work as usual. Start the mapper to apply your keymaps."
-msgstr "Tastele funcționează ca de obicei. Porniți mapperul pentru a aplica Keymap-urile."
+msgid "Ready to start. Keys work as usual until you start the mapper."
+msgstr "Gata de pornire. Tastele funcționează normal până când pornești mapper-ul."
 
 msgid "Select a keyboard below to start the mapper."
 msgstr "Selectați o tastatură mai jos pentru a porni mapperul."
@@ -2775,8 +2775,8 @@ msgid ""
 "configured separately."
 msgstr "Decide când o tastă cu rol dublu contează ca ținută dacă se apasă altă tastă. Regulile pot înlocui această valoare implicită în opțiunile avansate. Detectarea combinațiilor se configurează separat."
 
-msgid "After another key is released (better for typing)"
-msgstr "După eliberarea altei taste (mai bine pentru tastare)"
+msgid "After another key is released"
+msgstr "După eliberarea altei taste"
 
 msgid ""
 "As soon as another key is pressed: useful for dedicated layer or modifier "
@@ -3754,8 +3754,8 @@ msgstr "Afișează căile"
 msgid "Connected"
 msgstr "Conectat"
 
-msgid "Select devices"
-msgstr "Alege dispozitive"
+msgid "Select devices…"
+msgstr "Alege dispozitive…"
 
 msgid "The device sends a code unknown to the system. Define it using udev hwdb."
 msgstr "Dispozitivul trimite un cod necunoscut sistemului. Definiți-l folosind udev hwdb."

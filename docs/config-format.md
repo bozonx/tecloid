@@ -7,8 +7,9 @@ Tecloid stores two kinds of files:
 
 Paths come from `StoragePaths::resolve()` (see [development.md](development.md#paths)).
 Both files are written only by the application, atomically, with mode `0600`.
-Manual editing is unsupported: it applies after a restart at best and may be
-overwritten by the next save.
+Manual editing is unsupported: changes to `config.json` apply after a restart at
+best and may be overwritten by the next save; files in `keymaps/` are re-read
+from disk when opening the Keymaps page or the top-bar keymap switcher.
 
 Readers live in `crates/tecloid-core/src/config/` (`settings.rs`,
 `keymap_file.rs`); versions in `config/schema.rs`. **Current versions:

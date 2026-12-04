@@ -1169,8 +1169,8 @@ msgstr "/dev/uinput est absent. Exécutez : sudo modprobe uinput."
 msgid "No access to /dev/uinput. Run install-linux.sh permissions or reinstall the package."
 msgstr "Pas d'accès à /dev/uinput. Exécutez install-linux.sh permissions ou réinstallez le paquet."
 
-msgid "Launch on startup"
-msgstr "Lancer au démarrage"
+msgid "Launch at login"
+msgstr "Lancer à la connexion"
 
 msgid "Start the mapper when the application launches"
 msgstr "Démarrer le mappeur au lancement de l’application"
@@ -2303,8 +2303,8 @@ msgstr "Facultatif"
 msgid "Failed to start"
 msgstr "Échec du démarrage"
 
-msgid "Keys work as usual. Start the mapper to apply your keymaps."
-msgstr "Les touches fonctionnent normalement. Démarrez le mappeur pour appliquer vos Keymaps."
+msgid "Ready to start. Keys work as usual until you start the mapper."
+msgstr "Prêt à démarrer. Les touches fonctionnent normalement tant que le mappeur n'est pas lancé."
 
 msgid "Select a keyboard below to start the mapper."
 msgstr "Sélectionnez un clavier ci-dessous pour démarrer le mappeur."
@@ -2798,8 +2798,8 @@ msgid ""
 "configured separately."
 msgstr "Détermine quand une touche à double rôle compte comme un maintien si une autre touche est appuyée. Les règles peuvent remplacer cette valeur dans les options avancées. La détection des combinaisons se configure séparément."
 
-msgid "After another key is released (better for typing)"
-msgstr "Après le relâchement d'une autre touche (mieux pour la frappe)"
+msgid "After another key is released"
+msgstr "Après le relâchement d'une autre touche"
 
 msgid ""
 "As soon as another key is pressed: useful for dedicated layer or modifier "
@@ -3766,8 +3766,8 @@ msgstr "Afficher les chemins"
 msgid "Connected"
 msgstr "Connecté"
 
-msgid "Select devices"
-msgstr "Choisir des périphériques"
+msgid "Select devices…"
+msgstr "Choisir des périphériques…"
 
 msgid "The device sends a code unknown to the system. Define it using udev hwdb."
 msgstr "Le périphérique envoie un code inconnu du système. Définissez-le avec udev hwdb."

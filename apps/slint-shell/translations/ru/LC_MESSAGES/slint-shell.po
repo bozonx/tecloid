@@ -541,7 +541,7 @@ msgid "The keymap file will be deleted. This cannot be undone."
 msgstr "Файл Keymap будет удалён. Это действие нельзя отменить."
 
 msgid "Duplicate…"
-msgstr "Создать копию…"
+msgstr "Дублировать…"
 
 msgid "Edit keymap"
 msgstr "Редактировать Keymap"
@@ -1119,8 +1119,8 @@ msgstr "Нет /dev/uinput. Выполните: sudo modprobe uinput."
 msgid "No access to /dev/uinput. Run install-linux.sh permissions or reinstall the package."
 msgstr "Нет доступа к /dev/uinput. Выполните install-linux.sh permissions или переустановите пакет."
 
-msgid "Launch on startup"
-msgstr "Запускать вместе с системой"
+msgid "Launch at login"
+msgstr "Запускать при входе в систему"
 
 msgid "Start the mapper when the application launches"
 msgstr "Включать маппер при запуске приложения"
@@ -2140,8 +2140,8 @@ msgstr "Не удалось запустить"
 
 
 
-msgid "Keys work as usual. Start the mapper to apply your keymaps."
-msgstr "Клавиши работают как обычно. Запустите маппер, чтобы применить Keymap."
+msgid "Ready to start. Keys work as usual until you start the mapper."
+msgstr "Готов к запуску. Пока маппер остановлен, клавиши работают как обычно."
 
 msgid "Select a keyboard below to start the mapper."
 msgstr "Выберите клавиатуру ниже, чтобы запустить маппер."
@@ -2529,8 +2529,8 @@ msgstr "Лаунчеры и игровые утилиты — не считаю�
 msgid "Decides when a dual-role key counts as a hold if another key is pressed. Rules can override this default in advanced options. Chord detection is configured separately."
 msgstr "Определяет, когда клавиша с двумя ролями считается удерживаемой при нажатии другой клавиши. Для отдельного правила режим можно изменить в дополнительных параметрах. Распознавание аккордов настраивается отдельно."
 
-msgid "After another key is released (better for typing)"
-msgstr "После отпускания другой клавиши (лучше для набора текста)"
+msgid "After another key is released"
+msgstr "После отпускания другой клавиши"
 
 msgid "As soon as another key is pressed: useful for dedicated layer or modifier keys. Reacts faster, but overlapping letters while typing can trigger the hold by mistake."
 msgstr "Сразу при нажатии другой клавиши: удобно для выделенных клавиш слоя или модификаторов. Реагирует быстрее, но перекрытие букв при наборе может вызвать удержание по ошибке."
@@ -3441,8 +3441,8 @@ msgstr "Показать пути"
 msgid "Connected"
 msgstr "Подключено"
 
-msgid "Select devices"
-msgstr "Выбрать устройства"
+msgid "Select devices…"
+msgstr "Выбрать устройства…"
 
 msgid "The device sends a code unknown to the system. Define it using udev hwdb."
 msgstr "Устройство отправляет неизвестный системе код. Опишите его через udev hwdb."

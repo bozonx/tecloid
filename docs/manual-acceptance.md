@@ -278,7 +278,7 @@ extract the candidate ZIP and generate a checklist with the package identity.
   display and back. Switch input layouts and confirm the next character uses
   the selected layout. Check volume up/down and mute/unmute on the default
   output. Mark unsupported virtual-desktop actions N/A and check the notice.
-- [ ] Enable **Launch on startup** in Tecloid Settings and check
+- [ ] Enable **Launch at login** in Tecloid Settings and check
   `HKCU\Software\Microsoft\Windows\CurrentVersion\Run` for the quoted path to
   `tecloid.exe` under `dev.bozonx.tecloid`. Sign out and sign back in. Verify
   Tecloid starts hidden with a tray icon, working IPC and a working mapper.

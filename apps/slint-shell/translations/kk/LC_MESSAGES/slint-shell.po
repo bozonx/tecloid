@@ -1155,7 +1155,7 @@ msgstr "/dev/uinput жоқ. Орындаңыз: sudo modprobe uinput."
 msgid "No access to /dev/uinput. Run install-linux.sh permissions or reinstall the package."
 msgstr "/dev/uinput қатынауы жоқ. install-linux.sh permissions орындаңыз немесе буманы қайта орнатыңыз."
 
-msgid "Launch on startup"
+msgid "Launch at login"
 msgstr "Жүйеге кіргенде іске қосу"
 
 msgid "Start the mapper when the application launches"
@@ -2264,8 +2264,8 @@ msgstr "Міндетті емес"
 msgid "Failed to start"
 msgstr "Бастау сәтсіз аяқталды"
 
-msgid "Keys work as usual. Start the mapper to apply your keymaps."
-msgstr "Пернелер әдеттегідей жұмыс істейді. Keymap-тарыңызды қолдану үшін мапперді іске қосыңыз."
+msgid "Ready to start. Keys work as usual until you start the mapper."
+msgstr "Іске қосуға дайын. Мапперді іске қосқанша пернелер әдеттегідей жұмыс істейді."
 
 msgid "Select a keyboard below to start the mapper."
 msgstr "Мапперді іске қосу үшін төменнен пернетақтаны таңдаңыз."
@@ -2753,8 +2753,8 @@ msgid ""
 "configured separately."
 msgstr "Басқа перне басылғанда, екі рөлді перне қашан ұстап тұру деп саналатынын анықтайды. Ережелер бұл әдепкі мәнді кеңейтілген опцияларда өзгерте алады. Тіркесімдерді анықтау бөлек бапталады."
 
-msgid "After another key is released (better for typing)"
-msgstr "Басқа перне жіберілгеннен кейін (теру үшін жақсырақ)"
+msgid "After another key is released"
+msgstr "Басқа перне жіберілгеннен кейін"
 
 msgid ""
 "As soon as another key is pressed: useful for dedicated layer or modifier "
@@ -3709,8 +3709,8 @@ msgstr "Жолдарды көрсету"
 msgid "Connected"
 msgstr "Қосылған"
 
-msgid "Select devices"
-msgstr "Құрылғыларды таңдау"
+msgid "Select devices…"
+msgstr "Құрылғыларды таңдау…"
 
 msgid "The device sends a code unknown to the system. Define it using udev hwdb."
 msgstr "Құрылғы жүйеге белгісіз код жібереді. Оны udev hwdb арқылы анықтаңыз."

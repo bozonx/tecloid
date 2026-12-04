@@ -1159,8 +1159,8 @@ msgstr "/dev/uinput chybí. Spusťte: sudo modprobe uinput."
 msgid "No access to /dev/uinput. Run install-linux.sh permissions or reinstall the package."
 msgstr "Žádný přístup k /dev/uinput. Spusťte install-linux.sh permissions nebo přeinstalujte balíček."
 
-msgid "Launch on startup"
-msgstr "Spustit po přihlášení"
+msgid "Launch at login"
+msgstr "Spustit při přihlášení"
 
 msgid "Start the mapper when the application launches"
 msgstr "Spustit mapovač při startu aplikace"
@@ -2273,8 +2273,8 @@ msgstr "Volitelné"
 msgid "Failed to start"
 msgstr "Spuštění se nezdařilo"
 
-msgid "Keys work as usual. Start the mapper to apply your keymaps."
-msgstr "Klávesy fungují jako obvykle. Spusťte mapovač, aby se použily vaše Keymapy."
+msgid "Ready to start. Keys work as usual until you start the mapper."
+msgstr "Připraveno ke spuštění. Dokud mapper nespustíte, klávesy fungují jako obvykle."
 
 msgid "Select a keyboard below to start the mapper."
 msgstr "Chcete-li spustit mapovač, vyberte níže klávesnici."
@@ -2765,8 +2765,8 @@ msgid ""
 "configured separately."
 msgstr "Určuje, kdy se klávesa s dvojí funkcí počítá jako podržení, pokud je stisknuta jiná klávesa. Pravidla mohou tuto výchozí hodnotu změnit v pokročilých možnostech. Detekce kombinací se nastavuje zvlášť."
 
-msgid "After another key is released (better for typing)"
-msgstr "Po uvolnění další klávesy (lepší pro psaní)"
+msgid "After another key is released"
+msgstr "Po uvolnění další klávesy"
 
 msgid ""
 "As soon as another key is pressed: useful for dedicated layer or modifier "
@@ -3731,8 +3731,8 @@ msgstr "Zobrazit cesty"
 msgid "Connected"
 msgstr "Připojeno"
 
-msgid "Select devices"
-msgstr "Vybrat zařízení"
+msgid "Select devices…"
+msgstr "Vybrat zařízení…"
 
 msgid "The device sends a code unknown to the system. Define it using udev hwdb."
 msgstr "Zařízení odesílá kód, který systém nezná. Definujte jej pomocí udev hwdb."

@@ -1148,7 +1148,7 @@ msgstr "/dev/uinput がありません。実行してください: sudo modprobe
 msgid "No access to /dev/uinput. Run install-linux.sh permissions or reinstall the package."
 msgstr "/dev/uinput にアクセスできません。install-linux.sh permissions を実行するか、パッケージを再インストールしてください。"
 
-msgid "Launch on startup"
+msgid "Launch at login"
 msgstr "ログイン時に起動"
 
 msgid "Start the mapper when the application launches"
@@ -2232,8 +2232,8 @@ msgstr "任意"
 msgid "Failed to start"
 msgstr "開始に失敗しました"
 
-msgid "Keys work as usual. Start the mapper to apply your keymaps."
-msgstr "キーは通常どおり動作します。Keymap を適用するにはマッパーを起動してください。"
+msgid "Ready to start. Keys work as usual until you start the mapper."
+msgstr "開始する準備ができています。マッパーを開始するまでキーは通常どおり動作します。"
 
 msgid "Select a keyboard below to start the mapper."
 msgstr "マッパーを起動するには、下からキーボードを選択してください。"
@@ -2716,8 +2716,8 @@ msgid ""
 "configured separately."
 msgstr "別のキーが押されたときに、デュアルロールキーをいつ長押しと判定するかを決めます。ルールは詳細オプションでこの既定値を上書きできます。組み合わせの検出は別に設定します。"
 
-msgid "After another key is released (better for typing)"
-msgstr "別のキーを放した後 (入力しやすくなります)"
+msgid "After another key is released"
+msgstr "別のキーを放した後"
 
 msgid ""
 "As soon as another key is pressed: useful for dedicated layer or modifier "
@@ -3676,8 +3676,8 @@ msgstr "パスを表示"
 msgid "Connected"
 msgstr "接続済み"
 
-msgid "Select devices"
-msgstr "デバイスを選択"
+msgid "Select devices…"
+msgstr "デバイスを選択…"
 
 msgid "The device sends a code unknown to the system. Define it using udev hwdb."
 msgstr "デバイスがシステムで認識されないコードを送信しています。udev hwdb で定義してください。"

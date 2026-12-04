@@ -1157,7 +1157,7 @@ msgstr "Немає /dev/uinput. Виконайте: sudo modprobe uinput."
 msgid "No access to /dev/uinput. Run install-linux.sh permissions or reinstall the package."
 msgstr "Немає доступу до /dev/uinput. Виконайте install-linux.sh permissions або перевстановіть пакет."
 
-msgid "Launch on startup"
+msgid "Launch at login"
 msgstr "Запускати під час входу в систему"
 
 msgid "Start the mapper when the application launches"
@@ -2281,8 +2281,8 @@ msgstr "Необов'язково"
 msgid "Failed to start"
 msgstr "Не вдалося запустити"
 
-msgid "Keys work as usual. Start the mapper to apply your keymaps."
-msgstr "Клавіші працюють як зазвичай. Запустіть мапер, щоб застосувати ваші Keymap."
+msgid "Ready to start. Keys work as usual until you start the mapper."
+msgstr "Готовий до запуску. Поки мапер зупинено, клавіші працюють як зазвичай."
 
 msgid "Select a keyboard below to start the mapper."
 msgstr "Виберіть клавіатуру нижче, щоб запустити мапер."
@@ -2779,8 +2779,8 @@ msgid ""
 "configured separately."
 msgstr "Визначає, коли клавіша з подвійною роллю вважається утримуваною, якщо натиснуто іншу клавішу. Правила можуть змінити це значення в розширених параметрах. Визначення комбінацій налаштовується окремо."
 
-msgid "After another key is released (better for typing)"
-msgstr "Після відпускання іншої клавіші (краще для введення)"
+msgid "After another key is released"
+msgstr "Після відпускання іншої клавіші"
 
 msgid ""
 "As soon as another key is pressed: useful for dedicated layer or modifier "
@@ -3747,8 +3747,8 @@ msgstr "Показати шляхи"
 msgid "Connected"
 msgstr "Підключено"
 
-msgid "Select devices"
-msgstr "Вибрати пристрої"
+msgid "Select devices…"
+msgstr "Вибрати пристрої…"
 
 msgid "The device sends a code unknown to the system. Define it using udev hwdb."
 msgstr "Пристрій надсилає невідомий системі код. Опишіть його через udev hwdb."

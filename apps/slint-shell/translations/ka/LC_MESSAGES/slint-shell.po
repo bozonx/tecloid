@@ -1160,7 +1160,7 @@ msgstr "/dev/uinput არ არსებობს. გაუშვით: sudo
 msgid "No access to /dev/uinput. Run install-linux.sh permissions or reinstall the package."
 msgstr "/dev/uinput-ზე წვდომა არ არის. გაუშვით install-linux.sh permissions ან ხელახლა დააყენეთ პაკეტი."
 
-msgid "Launch on startup"
+msgid "Launch at login"
 msgstr "გაშვება სისტემაში შესვლისას"
 
 msgid "Start the mapper when the application launches"
@@ -2263,8 +2263,8 @@ msgstr "არასავალდებულო"
 msgid "Failed to start"
 msgstr "დაწყება ვერ მოხერხდა"
 
-msgid "Keys work as usual. Start the mapper to apply your keymaps."
-msgstr "კლავიშები ჩვეულებრივ მუშაობს. თქვენი Keymap-ების გამოსაყენებლად გაუშვით მაპერი."
+msgid "Ready to start. Keys work as usual until you start the mapper."
+msgstr "მზადაა გასაშვებად. მაპერის გაშვებამდე კლავიშები ჩვეულებრივად მუშაობს."
 
 msgid "Select a keyboard below to start the mapper."
 msgstr "მაპერის გასაშვებად ქვემოთ აირჩიეთ კლავიატურა."
@@ -2750,8 +2750,8 @@ msgid ""
 "configured separately."
 msgstr "განსაზღვრავს, როდის ჩაითვლება ორმაგი როლის კლავიში შეკავებად, თუ სხვა კლავიშს დააჭერთ. წესებს შეუძლიათ ამ ნაგულისხმევის შეცვლა გაფართოებულ პარამეტრებში. კომბინაციების ამოცნობა ცალკე რეგულირდება."
 
-msgid "After another key is released (better for typing)"
-msgstr "სხვა კლავიშის აშვების შემდეგ (უკეთესია აკრეფისთვის)"
+msgid "After another key is released"
+msgstr "სხვა კლავიშის აშვების შემდეგ"
 
 msgid ""
 "As soon as another key is pressed: useful for dedicated layer or modifier "
@@ -3709,8 +3709,8 @@ msgstr "ბილიკების ჩვენება"
 msgid "Connected"
 msgstr "დაკავშირებულია"
 
-msgid "Select devices"
-msgstr "მოწყობილობების არჩევა"
+msgid "Select devices…"
+msgstr "მოწყობილობების არჩევა…"
 
 msgid "The device sends a code unknown to the system. Define it using udev hwdb."
 msgstr "მოწყობილობა აგზავნის სისტემისთვის უცნობ კოდს. განსაზღვრეთ ის udev hwdb-ის საშუალებით."

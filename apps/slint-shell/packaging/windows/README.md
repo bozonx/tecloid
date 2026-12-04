@@ -10,8 +10,8 @@ the tray or with `tecloid.exe show settings`. Settings are stored in your user
 profile, not next to the executable.
 
 Update: quit (`tecloid.exe quit`), extract the new ZIP into a new folder and
-start it once so "Launch on startup" points at it. Uninstall: turn off
-"Launch on startup", quit and delete the folder. Configuration is kept.
+start it once so "Launch at login" points at it. Uninstall: turn off
+"Launch at login", quit and delete the folder. Configuration is kept.
 
 Input to elevated windows and the secure desktop (UAC, lock screen) is not
 intercepted.

@@ -46,14 +46,14 @@ try {
         }
     }
     $checkboxType = [Windows.Automation.ControlType]::CheckBox
-    $checkbox = Find-ByName $window 'Launch on startup' $checkboxType
+    $checkbox = Find-ByName $window 'Launch at login' $checkboxType
     if (-not $checkbox) {
         $settings = Wait-Ui 'Settings navigation' {
             Find-ByName $window 'Settings' ([Windows.Automation.ControlType]::TabItem)
         }
         $settings.GetCurrentPattern([Windows.Automation.SelectionItemPattern]::Pattern).Select()
-        $checkbox = Wait-Ui 'Launch on startup checkbox' {
-            Find-ByName $window 'Launch on startup' $checkboxType
+        $checkbox = Wait-Ui 'Launch at login checkbox' {
+            Find-ByName $window 'Launch at login' $checkboxType
         }
     }
     $checkbox.GetCurrentPattern([Windows.Automation.TogglePattern]::Pattern).Toggle()

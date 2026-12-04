@@ -1156,7 +1156,7 @@ msgstr "A /dev/uinput hiányzik. Futtassa: sudo modprobe uinput."
 msgid "No access to /dev/uinput. Run install-linux.sh permissions or reinstall the package."
 msgstr "Nincs hozzáférés a /dev/uinput eszközhöz. Futtassa az install-linux.sh permissions parancsot, vagy telepítse újra a csomagot."
 
-msgid "Launch on startup"
+msgid "Launch at login"
 msgstr "Indítás bejelentkezéskor"
 
 msgid "Start the mapper when the application launches"
@@ -2265,8 +2265,8 @@ msgstr "Nem kötelező"
 msgid "Failed to start"
 msgstr "Nem sikerült elindítani"
 
-msgid "Keys work as usual. Start the mapper to apply your keymaps."
-msgstr "A billentyűk a megszokott módon működnek. Indítsa el a leképezőt a Keymapjei alkalmazásához."
+msgid "Ready to start. Keys work as usual until you start the mapper."
+msgstr "Indításra kész. A billentyűk a megszokott módon működnek, amíg el nem indítja a mappert."
 
 msgid "Select a keyboard below to start the mapper."
 msgstr "A leképező indításához válasszon alább egy billentyűzetet."
@@ -2753,8 +2753,8 @@ msgid ""
 "configured separately."
 msgstr "Meghatározza, mikor számít egy kettős szerepű billentyű nyomva tartásnak, ha egy másik billentyűt is lenyomnak. A szabályok a speciális beállításokban felülírhatják ezt az alapértéket. A kombinációk észlelése külön állítható be."
 
-msgid "After another key is released (better for typing)"
-msgstr "Másik billentyű felengedése után (gépeléshez jobb)"
+msgid "After another key is released"
+msgstr "Másik billentyű felengedése után"
 
 msgid ""
 "As soon as another key is pressed: useful for dedicated layer or modifier "
@@ -3714,8 +3714,8 @@ msgstr "Útvonalak megjelenítése"
 msgid "Connected"
 msgstr "Csatlakoztatva"
 
-msgid "Select devices"
-msgstr "Eszközök kiválasztása"
+msgid "Select devices…"
+msgstr "Eszközök kiválasztása…"
 
 msgid "The device sends a code unknown to the system. Define it using udev hwdb."
 msgstr "Az eszköz a rendszer számára ismeretlen kódot küld. Adja meg a kódot az udev hwdb segítségével."

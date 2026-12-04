@@ -516,7 +516,7 @@ the current user's Run registration: enabled launch with working IPC and no
 visible main window, disabled login observed for 120 seconds, and re-enabled
 launch. After enabled logins, QEMU keyboard input must be remapped from A to B
 in the native WinForms receiver; UI Automation must also find the Tecloid
-notification icon in the tray or overflow. The test changes **Launch on startup**
+notification icon in the tray or overflow. The test changes **Launch at login**
 through Windows UI Automation and checks the resulting Run value before each reboot. With
 `--suite full --previous-package`, it also starts the previous ZIP executable,
 replaces it in place with the current release, checks that Run registration is

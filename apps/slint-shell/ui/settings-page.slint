@@ -10,7 +10,7 @@ import { KeymapLibrary } from "library.slint";
 import { DeviceChoice, DeviceDialog, InputNodeIcon, InputNodeLabels, InputNodeStatus } from "device-picker.slint";
 import { Theme } from "theme.slint";
 import { Locale, Message } from "i18n.slint";
-import { Button, CheckBox } from "std-widgets.slint";
+import { Button, CheckBox, ComboBox } from "std-widgets.slint";
 import { DialogFrame, FormLabel, DurationInput, SelectField, PageLayout, Section, SubsectionTitle, TitledCard, SectionTitle } from "controls.slint";
 import { GameAppEntry, GameAppsField } from "conditions.slint";
 import { AppearanceChoice, CommandPlace, GameModeControl, SettingsTab, SettingsField } from "types.slint";
@@ -232,7 +232,7 @@ component DeviceField inherits HorizontalLayout {
     }
 }
 
-/// Mapper state with the one action that changes it.
+/// Mapper state and any issues preventing startup.
 component MapperStatusCard inherits Rectangle {
     private property <bool> running: AppState.mapper-running;
     private property <bool> busy: AppState.mapper-busy;
@@ -240,16 +240,16 @@ component MapperStatusCard inherits Rectangle {
     private property <bool> ready: AppState.mapper-supported && SettingsEditor.keyboard-device-path != "";
     /// The mapper had been running and stopped by itself.
     private property <bool> crashed: root.failed && AppState.mapper-ran >= 0;
-    /// A known cause replaces the generic failure text.
+    /// A known cause replaces the generic failure or ready text.
     private property <bool> has-issues: !root.running && !root.busy && SettingsEditor.input-issues.length > 0;
-    private property <color> tone: root.busy ? Theme.warning : root.running ? Theme.success : root.failed ? Theme.error : Theme.muted;
+    private property <color> tone: root.busy ? Theme.warning : root.running ? Theme.success : root.failed ? Theme.error : root.has-issues ? Theme.warning : Theme.muted;
     vertical-stretch: 0;
     max-width: Theme.text-column;
     min-height: content.preferred-height;
     border-radius: Theme.radius-large;
     border-width: 1px;
-    border-color: root.failed ? Theme.error.transparentize(0.5) : root.running ? Theme.success.transparentize(0.5) : Theme.divider;
-    background: root.failed ? Theme.error.transparentize(0.9) : root.running ? Theme.success.transparentize(0.9) : Theme.card;
+    border-color: root.failed ? Theme.error.transparentize(0.5) : root.running ? Theme.success.transparentize(0.5) : root.has-issues ? Theme.warning.transparentize(0.5) : Theme.divider;
+    background: root.failed ? Theme.error.transparentize(0.9) : root.running ? Theme.success.transparentize(0.9) : root.has-issues ? Theme.warning.transparentize(0.9) : Theme.card;
     function duration(minutes: int) -> string {
         return minutes < 1 ? @tr("less than a minute")
             : minutes < 60 ? @tr("{} min", minutes)
@@ -259,21 +259,32 @@ component MapperStatusCard inherits Rectangle {
         padding: Theme.space-l;
         padding-left: Theme.space-l-plus;
         spacing: Theme.space-l;
-        VerticalLayout { alignment: start; padding-top: Theme.space-xs;
+        VerticalLayout { alignment: root.running ? center : start; padding-top: root.running ? 0px : Theme.space-xs;
             Rectangle { width: 10px; height: 10px; border-radius: self.height / 2; background: root.tone; }
         }
-        VerticalLayout { horizontal-stretch: 1; min-width: 0px; spacing: Theme.space-xs; alignment: center;
+        if root.running: Text {
+            accessible-live-region: polite;
+            horizontal-stretch: 1;
+            text: @tr("Running");
+            color: Theme.text; font-weight: Theme.weight-bold;
+            vertical-alignment: center;
+        }
+        if root.running: Text {
+            text: root.duration(Math.max(AppState.mapper-uptime, 0));
+            color: Theme.muted; font-size: Theme.font-body;
+            vertical-alignment: center;
+        }
+        if !root.running: VerticalLayout { horizontal-stretch: 1; min-width: 0px; spacing: Theme.space-xs; alignment: center;
             Text {
                 accessible-live-region: polite;
-                text: root.busy ? @tr("Please wait…") : root.running ? @tr("Running") : root.crashed ? @tr("Stopped unexpectedly") : root.failed ? @tr("Failed to start") : @tr("Stopped");
+                text: root.busy ? @tr("Please wait…") : root.crashed ? @tr("Stopped unexpectedly") : root.failed ? @tr("Failed to start") : @tr("Stopped");
                 color: Theme.text; font-weight: Theme.weight-bold;
             }
-            if !root.busy && !(root.failed && root.has-issues): Text {
+            if !root.busy && !(root.has-issues && (root.failed || root.ready)): Text {
                 text: !AppState.mapper-supported ? Locale.text({ id: "mapper-unsupported" })
-                    : root.running ? @tr("Running for {}", root.duration(Math.max(AppState.mapper-uptime, 0)))
                     : root.crashed ? Locale.text({ id: "mapper-stopped-error" })
                     : root.failed ? Locale.text(AppState.mapper-error)
-                    : root.ready ? @tr("Keys work as usual. Start the mapper to apply your keymaps.")
+                    : root.ready ? @tr("Ready to start. Keys work as usual until you start the mapper.")
                     : @tr("Select a keyboard below to start the mapper.");
                 color: root.failed ? Theme.text : Theme.muted; font-size: Theme.font-body; wrap: word-wrap;
             }
@@ -286,16 +297,6 @@ component MapperStatusCard inherits Rectangle {
                 accessible-live-region: assertive;
                 text: "⚠ " + Locale.text(issue);
                 color: Theme.warning; font-size: Theme.font-body; wrap: word-wrap;
-            }
-        }
-        VerticalLayout { alignment: center;
-            Button {
-                text: root.running ? @tr("Stop") : @tr("Start");
-                primary: !root.running;
-                icon: root.running ? @image-url("icons/square.svg") : @image-url("icons/play.svg");
-                colorize-icon: true;
-                enabled: !root.busy && (root.running || root.ready);
-                clicked => { AppState.toggle-mapper(); }
             }
         }
     }
@@ -450,7 +451,7 @@ export component SettingsPage inherits PageLayout {
                     }
                     if AppState.is-linux || AppState.autostart-supported: TitledCard {
                         accessible-name: @tr("Main");
-                        if AppState.autostart-supported: CheckBox { text: @tr("Launch on startup"); checked <=> SettingsEditor.launch-on-startup; toggled => { SettingsEditor.save(); } }
+                        if AppState.autostart-supported: CheckBox { text: @tr("Launch at login"); checked <=> SettingsEditor.launch-on-startup; toggled => { SettingsEditor.save(); } }
                         if AppState.in-development && AppState.is-linux: CheckBox { text: @tr("Show the Tecloid keymap name when it changes"); checked <=> SettingsEditor.keymap-osd; toggled => { SettingsEditor.save(); } }
                         if AppState.in-development && AppState.is-linux: CheckBox { text: @tr("Show a hint when Tecloid sends a copy command"); checked <=> SettingsEditor.copy-osd; toggled => { SettingsEditor.save(); } }
                         if AppState.in-development && AppState.is-linux: HorizontalLayout { vertical-stretch: 0; alignment: start; spacing: Theme.space-s;
@@ -658,7 +659,7 @@ export component SettingsPage inherits PageLayout {
                             if DeviceDialog.summary.length == 0: Text { text: @tr("Not selected"); color: Theme.muted; }
                             HorizontalLayout { alignment: start;
                                 Button {
-                                    text: DeviceDialog.summary.length == 0 ? @tr("Select devices") : @tr("Change");
+                                    text: @tr("Select devices…");
                                     primary: DeviceDialog.summary.length == 0;
                                     enabled: AppState.mapper-supported && !AppState.mapper-busy;
                                     clicked => { DeviceDialog.begin(); }
@@ -833,14 +834,12 @@ export component SettingsPage inherits PageLayout {
                         SubsectionTitle { text: @tr("Hold"); }
                         VerticalLayout { padding: 0px; vertical-stretch: 0; spacing: Theme.space-m;
                             FormLabel {
-                                text: @tr("Hold detection");
+                                text: @tr("Hold detection when another key is pressed");
                                 info: @tr("Decides when a dual-role key counts as a hold if another key is pressed. Rules can override this default in advanced options. Chord detection is configured separately.")
                                 + "\n\n" + @tr("After another key is released: the key becomes a hold once another key is pressed and released while it is down, or when the hold threshold passes. Fast rolls while typing stay taps.")
                                 + "\n\n" + @tr("As soon as another key is pressed: useful for dedicated layer or modifier keys. Reacts faster, but overlapping letters while typing can trigger the hold by mistake.");
                             }
-                            HorizontalLayout { alignment: start;
-                                SelectField { accessible-label: @tr("Hold detection"); min-width: 0px; max-width: 500px; horizontal-stretch: 1; height: Theme.control-height; vertical-stretch: 0; model: [@tr("After another key is released (better for typing)"), @tr("As soon as another key is pressed")]; current-index: SettingsEditor.tap-decision-index; selected(value) => { SettingsEditor.tap-decision-index = self.current-index; SettingsEditor.save(); } }
-                            }
+                            ComboBox { accessible-label: @tr("Hold detection when another key is pressed"); height: Theme.control-height; vertical-stretch: 0; model: [@tr("After another key is released"), @tr("As soon as another key is pressed")]; current-index: SettingsEditor.tap-decision-index; selected(value) => { SettingsEditor.tap-decision-index = self.current-index; SettingsEditor.save(); } }
                         }
                         HorizontalLayout { vertical-stretch: 0; spacing: Theme.space-xl; alignment: start;
                             TimingField {
