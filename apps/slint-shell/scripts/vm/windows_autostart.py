@@ -18,6 +18,35 @@ RUN = r'HKCU:\Software\Microsoft\Windows\CurrentVersion\Run'
 APPROVED = r'HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\StartupApproved\Run'
 
 
+def boot_id(ps):
+    return ps('(Get-CimInstance Win32_OperatingSystem).LastBootUpTime.ToFileTimeUtc()', timeout=20).strip()
+
+
+def wait_for_reboot(vm, ps, before):
+    multiplex = vm.ssh_multiplex
+    vm.close_ssh_master()
+    vm.ssh_multiplex = False
+
+    def ready():
+        try:
+            return boot_id(ps) != before
+        except (StepFailed, subprocess.SubprocessError, OSError):
+            return False
+
+    def desktop_ready():
+        try:
+            return 'True' in ps('[bool](Get-Process explorer -ErrorAction SilentlyContinue)', timeout=20)
+        except (StepFailed, subprocess.SubprocessError, OSError):
+            return False
+
+    try:
+        # Pending Windows updates can keep shutdown/boot busy for several minutes.
+        wait_for('Windows reboot (including OS updates)', 900, ready, interval=3)
+        wait_for('interactive desktop after reboot', 900, desktop_ready, interval=3)
+    finally:
+        vm.ssh_multiplex = multiplex
+
+
 def cycle(vm, ps, work, previous=None):
     # Release startup must use the guest's session directories; this VM is disposable.
     # Complete setup so showing settings at first run is not mistaken for a bug.
@@ -54,29 +83,10 @@ def cycle(vm, ps, work, previous=None):
        f"Remove-ItemProperty '{APPROVED}' -Name '{APP_ID}' -ErrorAction SilentlyContinue; "
        f"Set-ItemProperty '{RUN}' -Name '{APP_ID}' -Value '\"{executable}\"'")
 
-    def boot_id():
-        return ps('(Get-CimInstance Win32_OperatingSystem).LastBootUpTime.ToFileTimeUtc()', timeout=20).strip()
-
     def reboot():
-        before = boot_id()
+        before = boot_id(ps)
         ps("shutdown.exe /r /t 3; if ($LASTEXITCODE) { throw 'Windows restart request failed' }")
-
-        def ready():
-            try:
-                return boot_id() != before
-            except (StepFailed, subprocess.SubprocessError, OSError):
-                return False
-
-        # Pending Windows updates can keep shutdown/boot busy for several minutes.
-        wait_for('Windows reboot (including OS updates)', 900, ready, interval=3)
-
-        def desktop_ready():
-            try:
-                return 'True' in ps('[bool](Get-Process explorer -ErrorAction SilentlyContinue)', timeout=20)
-            except (StepFailed, subprocess.SubprocessError, OSError):
-                return False
-
-        wait_for('interactive desktop after reboot', 900, desktop_ready, interval=3)
+        wait_for_reboot(vm, ps, before)
 
     def running():
         return 'True' in ps("[bool](Get-Process tecloid -ErrorAction SilentlyContinue)")

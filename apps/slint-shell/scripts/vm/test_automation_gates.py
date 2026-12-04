@@ -5,6 +5,7 @@ from pathlib import Path
 import struct
 import tarfile
 import tempfile
+from types import SimpleNamespace
 import unittest
 from unittest.mock import Mock
 import zipfile
@@ -30,6 +31,15 @@ windows_spec.loader.exec_module(windows_runner)
 
 
 class AutomationGates(unittest.TestCase):
+    def test_windows_release_acceptance_requires_s3_even_with_an_explicit_exclusion(self):
+        args = SimpleNamespace(acceptance=False, suite='full', extended=True,
+                               mapper_from=None, mapper_only=None, stress_seconds=180,
+                               previous_package=None, first_release=True)
+        windows_runner.validate_acceptance(args, 'Graphics driver disables S3')
+        args.acceptance = True
+        with self.assertRaisesRegex(StepFailed, 'use an S3-capable VM'):
+            windows_runner.validate_acceptance(args, 'Graphics driver disables S3')
+
     def test_guest_clock_does_not_change_an_already_synchronized_clock(self):
         from unittest.mock import patch
         ps = Mock(return_value='1000')

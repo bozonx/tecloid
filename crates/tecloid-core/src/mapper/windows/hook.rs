@@ -173,61 +173,6 @@ unsafe extern "system" fn mouse_proc(code: i32, wparam: WPARAM, lparam: LPARAM) 
     unsafe { CallNextHookEx(None, code, wparam, lparam) }
 }
 
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn mouse_hook_decodes_buttons_including_x_buttons() {
-        let at = Instant::now();
-        for (press, release, data, expected) in [
-            (WM_LBUTTONDOWN, WM_LBUTTONUP, 0, KeyCode::BTN_LEFT),
-            (WM_RBUTTONDOWN, WM_RBUTTONUP, 0, KeyCode::BTN_RIGHT),
-            (WM_MBUTTONDOWN, WM_MBUTTONUP, 0, KeyCode::BTN_MIDDLE),
-            (WM_XBUTTONDOWN, WM_XBUTTONUP, XBUTTON1, KeyCode::BTN_SIDE),
-            (WM_XBUTTONDOWN, WM_XBUTTONUP, XBUTTON2, KeyCode::BTN_EXTRA),
-        ] {
-            let info = MSLLHOOKSTRUCT {
-                mouseData: u32::from(data) << 16,
-                ..Default::default()
-            };
-            for (message, pressed) in [(press, true), (release, false)] {
-                assert!(matches!(mouse_event(message, &info, at),
-                    Some(HookEvent::Key { key, down, at: captured })
-                    if key == expected && down == pressed && captured == at));
-            }
-        }
-        assert!(mouse_event(WM_XBUTTONDOWN, &MSLLHOOKSTRUCT::default(), at).is_none());
-    }
-
-    #[test]
-    fn mouse_hook_preserves_wheel_axis_and_signed_delta_and_ignores_injection() {
-        let at = Instant::now();
-        for (message, axis) in [(WM_MOUSEWHEEL, false), (WM_MOUSEHWHEEL, true)] {
-            for step in [-120_i16, 120] {
-                let mut info = MSLLHOOKSTRUCT {
-                    mouseData: u32::from(step as u16) << 16,
-                    ..Default::default()
-                };
-                assert!(matches!(mouse_event(message, &info, at),
-                    Some(HookEvent::Scroll { delta, horizontal, at: captured })
-                    if delta == step && horizontal == axis && captured == at));
-                info.flags = LLMHF_INJECTED;
-                assert!(mouse_event(message, &info, at).is_none());
-                assert!(mouse_event(WM_LBUTTONDOWN, &info, at).is_none());
-            }
-        }
-        assert!(
-            mouse_event(
-                windows::Win32::UI::WindowsAndMessaging::WM_MOUSEMOVE,
-                &MSLLHOOKSTRUCT::default(),
-                at
-            )
-            .is_none()
-        );
-    }
-}
-
 /// Installed hooks; dropping it removes them and stops the hook thread.
 pub(super) struct Hooks {
     thread_id: u32,
@@ -315,4 +260,59 @@ fn run(ready: mpsc::Sender<Result<u32, String>>, mouse: bool) {
 /// Wake the mapper loop without input.
 pub(super) fn wake(sink: &mpsc::Sender<HookEvent>) {
     let _ = sink.send(HookEvent::Wake);
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn mouse_hook_decodes_buttons_including_x_buttons() {
+        let at = Instant::now();
+        for (press, release, data, expected) in [
+            (WM_LBUTTONDOWN, WM_LBUTTONUP, 0, KeyCode::BTN_LEFT),
+            (WM_RBUTTONDOWN, WM_RBUTTONUP, 0, KeyCode::BTN_RIGHT),
+            (WM_MBUTTONDOWN, WM_MBUTTONUP, 0, KeyCode::BTN_MIDDLE),
+            (WM_XBUTTONDOWN, WM_XBUTTONUP, XBUTTON1, KeyCode::BTN_SIDE),
+            (WM_XBUTTONDOWN, WM_XBUTTONUP, XBUTTON2, KeyCode::BTN_EXTRA),
+        ] {
+            let info = MSLLHOOKSTRUCT {
+                mouseData: u32::from(data) << 16,
+                ..Default::default()
+            };
+            for (message, pressed) in [(press, true), (release, false)] {
+                assert!(matches!(mouse_event(message, &info, at),
+                    Some(HookEvent::Key { key, down, at: captured })
+                    if key == expected && down == pressed && captured == at));
+            }
+        }
+        assert!(mouse_event(WM_XBUTTONDOWN, &MSLLHOOKSTRUCT::default(), at).is_none());
+    }
+
+    #[test]
+    fn mouse_hook_preserves_wheel_axis_and_signed_delta_and_ignores_injection() {
+        let at = Instant::now();
+        for (message, axis) in [(WM_MOUSEWHEEL, false), (WM_MOUSEHWHEEL, true)] {
+            for step in [-120_i16, 120] {
+                let mut info = MSLLHOOKSTRUCT {
+                    mouseData: u32::from(step as u16) << 16,
+                    ..Default::default()
+                };
+                assert!(matches!(mouse_event(message, &info, at),
+                    Some(HookEvent::Scroll { delta, horizontal, at: captured })
+                    if delta == step && horizontal == axis && captured == at));
+                info.flags = LLMHF_INJECTED;
+                assert!(mouse_event(message, &info, at).is_none());
+                assert!(mouse_event(WM_LBUTTONDOWN, &info, at).is_none());
+            }
+        }
+        assert!(
+            mouse_event(
+                windows::Win32::UI::WindowsAndMessaging::WM_MOUSEMOVE,
+                &MSLLHOOKSTRUCT::default(),
+                at
+            )
+            .is_none()
+        );
+    }
 }

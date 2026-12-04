@@ -493,6 +493,12 @@ lifecycle (100 popup cycles, resources) and crash-with-held-keys. `--extended`
 adds lock/unlock, S3, stress, process-tree kill, Notepad, elevated target. Host
 part self-test: `python3 -m unittest discover -s apps/slint-shell/scripts/vm -p test_windows_stand.py`.
 
+For a development VM where `powercfg /a` reports that S3 is unavailable,
+set `suspend_skip_reason` in `vm.json` to record the reason. The extended
+suite reports suspend/resume as skipped on that VM. A focused
+`--suite mapper --extended --mapper-only mapper-suspend-resume` still runs the
+scenario. Release acceptance requires an S3-capable VM.
+
 Windows `run-windows.py --suite full` and `--suite release` also reboot to check
 the current user's Run registration: enabled launch with working IPC and no
 visible main window, disabled login observed for 120 seconds, and re-enabled
@@ -503,8 +509,8 @@ notification icon in the tray or overflow. The settings checkbox is not exercise
 replaces it in place with the current release, checks that Run registration is
 unchanged and reboots into the new shell. Without that ZIP, version upgrade
 coverage is explicitly NOT RUN. The debug smoke suite skips startup checks.
-`--suite autostart` builds only the release shell and runs this focused cycle
-without the full hardware/mapper acceptance suite.
+`--suite autostart` uses the same release build as the full suite and runs the
+focused startup cycle without the full hardware/mapper acceptance suite.
 
 #### Manual Windows acceptance
 

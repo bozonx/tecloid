@@ -300,40 +300,6 @@ fn transition(event: &INPUT) -> Option<(Key, bool)> {
     ))
 }
 
-#[cfg(test)]
-mod tests {
-    use super::*;
-    use crate::mapper::key_code::KeyCode;
-
-    #[test]
-    fn journal_tracks_each_mouse_button_and_ignores_both_wheel_axes() {
-        let mut held = BTreeSet::new();
-        let buttons = [
-            KeyCode::BTN_LEFT,
-            KeyCode::BTN_RIGHT,
-            KeyCode::BTN_MIDDLE,
-            KeyCode::BTN_SIDE,
-            KeyCode::BTN_EXTRA,
-        ];
-        for key in buttons {
-            let event = input::key(key, true).unwrap();
-            assert!(finish(&mut held, transition(&event)));
-        }
-        assert_eq!(held.len(), buttons.len());
-        for horizontal in [false, true] {
-            let event = input::scroll(-120, horizontal);
-            assert!(transition(&event).is_none());
-            // SAFETY: scroll creates an INPUT_MOUSE.
-            assert_eq!(unsafe { event.Anonymous.mi }.mouseData as i32, -120);
-        }
-        for key in buttons {
-            let event = input::key(key, false).unwrap();
-            assert!(finish(&mut held, transition(&event)));
-        }
-        assert!(held.is_empty());
-    }
-}
-
 pub(super) struct Session;
 
 impl Session {
@@ -389,4 +355,38 @@ pub fn pid() -> Option<u32> {
         .unwrap_or_else(|e| e.into_inner())
         .as_ref()
         .map(|guard| guard.child.pid)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::mapper::key_code::KeyCode;
+
+    #[test]
+    fn journal_tracks_each_mouse_button_and_ignores_both_wheel_axes() {
+        let mut held = BTreeSet::new();
+        let buttons = [
+            KeyCode::BTN_LEFT,
+            KeyCode::BTN_RIGHT,
+            KeyCode::BTN_MIDDLE,
+            KeyCode::BTN_SIDE,
+            KeyCode::BTN_EXTRA,
+        ];
+        for key in buttons {
+            let event = input::key(key, true).unwrap();
+            assert!(finish(&mut held, transition(&event)));
+        }
+        assert_eq!(held.len(), buttons.len());
+        for horizontal in [false, true] {
+            let event = input::scroll(-120, horizontal);
+            assert!(transition(&event).is_none());
+            // SAFETY: scroll creates an INPUT_MOUSE.
+            assert_eq!(unsafe { event.Anonymous.mi }.mouseData as i32, -120);
+        }
+        for key in buttons {
+            let event = input::key(key, false).unwrap();
+            assert!(finish(&mut held, transition(&event)));
+        }
+        assert!(held.is_empty());
+    }
 }

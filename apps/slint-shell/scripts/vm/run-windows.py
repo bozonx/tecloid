@@ -26,7 +26,7 @@ import tarfile
 import threading
 import time
 
-from windows_autostart import cycle as autostart_cycle
+from windows_autostart import boot_id, cycle as autostart_cycle, wait_for_reboot
 from windows_mapper import WindowsMapper, retry_guest_io
 from windows_popups import check_popups
 from vmlib import REPO, Report, StepFailed, Vm, commit, environment_ok, result_path, wait_for
@@ -51,8 +51,9 @@ def synchronize_clock(ps):
 class GuestCompletion:
     """Test-only callback over QEMU user networking when guest SSH is exhausted."""
 
-    def __init__(self):
+    def __init__(self, needs_reboot=None):
         self.result = None
+        self.reboot_requested = False
         token = secrets.token_urlsafe(32)
         owner = self
 
@@ -74,8 +75,9 @@ class GuestCompletion:
                     self.send_error(400)
                     return
                 if owner.result is None:
+                    owner.reboot_requested = bool(result['status'] == '0' and needs_reboot and needs_reboot())
                     owner.result = result
-                self.send_response(204)
+                self.send_response(202 if owner.reboot_requested else 204)
                 self.end_headers()
 
             def log_message(self, *_args):
@@ -125,6 +127,7 @@ class GuestWatch:
         self.vm = vm
         self.process = None
         self.started = 0
+        self.disconnected = False
 
     def poll(self, input_checked):
         if self.process is None:
@@ -146,10 +149,13 @@ class GuestWatch:
         if self.process.poll() is None:
             if time.monotonic() - self.started > 90:
                 print("Guest monitor stalled; reconnecting", flush=True)
+                self.disconnected = True
                 self.stop()
+                self.vm.close_ssh_master()
             return None
         process, self.process = self.process, None
         output, error = process.communicate()
+        self.disconnected = process.returncode == 255
         if process.returncode:
             print(f"Guest monitor disconnected; retrying: {error[-500:].strip()}", flush=True)
             return None
@@ -191,12 +197,14 @@ def signal_input_result(ps, report, passed):
         report.skip("signal-guest-input-failure", "SSH unavailable; original input failure preserved")
 
 
-def validate_acceptance(args):
+def validate_acceptance(args, suspend_exclusion=None):
     if args.acceptance and (args.suite != "full" or not args.extended
                             or args.mapper_from or args.mapper_only or args.stress_seconds < 180):
         raise StepFailed("acceptance requires --suite full --extended --stress-seconds >= 180 without diagnostic filters")
     if args.acceptance and bool(args.previous_package) == bool(args.first_release):
         raise StepFailed("acceptance requires --previous-package or explicit --first-release")
+    if args.acceptance and suspend_exclusion:
+        raise StepFailed("acceptance requires suspend; use an S3-capable VM")
 
 
 def main():
@@ -223,17 +231,20 @@ def main():
         parser.error("--mapper-only requires --suite mapper and excludes --mapper-from")
     if args.stress_seconds < 1:
         parser.error("--stress-seconds must be positive")
-    try:
-        validate_acceptance(args)
-    except StepFailed as error:
-        parser.error(str(error))
     if args.previous_package:
         if args.suite != "full" or not args.previous_package.is_file() or not args.previous_package.with_name("WINDOWS-SHA256SUMS").is_file():
             parser.error("--previous-package requires --suite full, an existing ZIP and adjacent WINDOWS-SHA256SUMS")
     environment_ok()
     vm = Vm(args.vm)
-    # A stalled Windows OpenSSH multiplexed connection also blocks log collection.
-    vm.ssh_multiplex = False
+    suspend_exclusion = vm.get("suspend_skip_reason")
+    if suspend_exclusion is not None and (
+        not isinstance(suspend_exclusion, str) or not suspend_exclusion.strip()
+    ):
+        parser.error("suspend_skip_reason must be a nonempty explanation or omitted")
+    try:
+        validate_acceptance(args, suspend_exclusion)
+    except StepFailed as error:
+        parser.error(str(error))
     watch = GuestWatch(vm)
     if args.memory:
         if args.memory < 4096:
@@ -385,7 +396,11 @@ Remove-Item $stage -Recurse -Force
 
     def run():
         nonlocal completion
-        completion = GuestCompletion()
+        before = boot_id(ps) if args.suite in ("full", "release", "autostart") else None
+        completion = GuestCompletion(lambda: before is not None and watch.disconnected)
+        # The long guest run uses many small requests. Starting a new Windows
+        # SSH connection per request can leave later sessions unable to connect.
+        vm.ssh_multiplex = True
         ps(f"Set-Content {WORK}\\completion-url.txt -Value '{completion.url}'")
         ps(f"$ErrorActionPreference = 'Stop'; Remove-Item {WORK}\\out\\* -Recurse -Force -ErrorAction SilentlyContinue; "
            f"Set-Content {WORK}\\suite.txt -Value {args.suite}; "
@@ -442,12 +457,17 @@ Remove-Item $stage -Recurse -Force
                 raise StepFailed("previous-version upgrade verdict is missing")
         else:
             report.skip("previous-version-upgrade", "N/A: first public release" if args.first_release else "no previous ZIP supplied")
+        if completion.reboot_requested:
+            watch.stop()
+            print("Recovering Windows SSH after the guest-requested reboot", flush=True)
+            wait_for_reboot(vm, ps, before)
 
     try:
         report.step("boot", boot, fatal=True)
         report.step("preflight", preflight, fatal=True)
         report.step("upload-source", upload, fatal=True)
         report.step(f"windows-{args.suite}", run)
+        watch.stop()
         if args.suite in ("full", "release", "autostart"):
             report.step("autostart-cycle", autostart_cycle, vm, ps, WORK,
                         f"{WORK}\\previous\\{args.previous_package.name}" if args.previous_package else None,
@@ -465,7 +485,12 @@ Remove-Item $stage -Recurse -Force
             completion.close()
         try:
             if vm.qemu and vm.qemu.poll() is None:
-                if not vm.copy_from("D:/tecloid-e2e/out", vm.logs / "guest"):
+                copied = vm.copy_from("D:/tecloid-e2e/out", vm.logs / "guest")
+                if not copied and vm.ssh_multiplex:
+                    vm.close_ssh_master()
+                    vm.ssh_multiplex = False
+                    copied = vm.copy_from("D:/tecloid-e2e/out", vm.logs / "guest")
+                if not copied:
                     report.skip("collect-guest-logs", "SSH export failed; logs remain on the persistent cache disk")
                 vm.qmp.screendump(vm.logs / "final.png")
         except (StepFailed, subprocess.SubprocessError, OSError, ValueError) as error:

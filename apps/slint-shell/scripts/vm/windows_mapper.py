@@ -754,6 +754,11 @@ class WindowsMapper:
                         self.report.skip(name, f"diagnostic run starts at {start_at}")
                         continue
                     start_at = None
+                    if name == "mapper-suspend-resume" and not only:
+                        suspend_exclusion = self.vm.get("suspend_skip_reason")
+                        if suspend_exclusion:
+                            self.report.skip(name, suspend_exclusion)
+                            continue
                     self.report.step(name, scenario)
                     self.vm.qmp.screendump(self.vm.logs / f"{name}.png")
             else:

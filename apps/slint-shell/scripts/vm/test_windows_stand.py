@@ -25,6 +25,30 @@ spec.loader.exec_module(run_windows)
 
 
 class WindowsStandTests(unittest.TestCase):
+    def test_extended_suite_skips_s3_only_for_the_configured_stand(self):
+        reason = 'Graphics driver disables S3'
+        vm = Mock(get=Mock(return_value=reason), logs=Path('test-logs'))
+        for only in (None, 'mapper-suspend-resume'):
+            with self.subTest(only=only), contextlib.redirect_stdout(io.StringIO()):
+                report = Report()
+                probe = WindowsMapper(vm, Mock(return_value='True'), report)
+                probe.mapper = Mock()
+                probe.receiver = Mock()
+                probe.command = Mock(return_value={'ok': True})
+                probe.suspend_resume = Mock(return_value='resumed')
+                for scenario in ('stress', 'unicode_corpus', 'notepad_receiver',
+                                 'elevated_uipi', 'process_tree_crash'):
+                    setattr(probe, scenario, Mock(return_value=''))
+                probe.run(start_at='mapper-suspend-resume' if only is None else None,
+                          extended=True, only=only)
+                if only is None:
+                    probe.suspend_resume.assert_not_called()
+                    self.assertIn(('mapper-suspend-resume', 'skipped', reason), report.steps)
+                    self.assertTrue(report.passed('mapper-stress'))
+                else:
+                    probe.suspend_resume.assert_called_once_with()
+                    self.assertTrue(report.passed('mapper-suspend-resume'))
+
     def test_autostart_upgrade_rejects_a_same_version_reinstall(self):
         vm = Mock()
         ps = Mock(return_value="tecloid 0.5.0")
@@ -95,6 +119,18 @@ class WindowsStandTests(unittest.TestCase):
              patch('vmlib.subprocess.Popen') as popen:
             vm.ssh('echo ready', background=True)
         self.assertEqual(popen.call_args.kwargs['stdin'], subprocess.DEVNULL)
+
+    def test_completion_requests_reboot_only_for_successful_guest_run(self):
+        for status, expected in (('0', 202), ('1', 204)):
+            callback = run_windows.GuestCompletion(needs_reboot=lambda: True)
+            try:
+                url = callback.url.replace('10.0.2.2', '127.0.0.1')
+                body = json.dumps({'status': status, 'summary': 'guest finished'}).encode()
+                with urllib.request.urlopen(urllib.request.Request(url, data=body), timeout=5) as response:
+                    self.assertEqual(response.status, expected)
+                self.assertEqual(callback.reboot_requested, status == '0')
+            finally:
+                callback.close()
 
     def test_watch_recycles_a_stalled_remote_process(self):
         vm = Mock()
@@ -180,7 +216,7 @@ class WindowsStandTests(unittest.TestCase):
             vm.base = Path(temporary) / 'base.qcow2'
             vm.logs = Path(temporary) / 'logs'
             vm.qemu = None
-            vm.get.return_value = 8192
+            vm.get.side_effect = lambda key, default=None: 8192 if key == 'memory' else default
             vm.start.side_effect = KeyboardInterrupt
             with patch.object(run_windows, 'Vm', return_value=vm), \
                  patch.object(run_windows, 'environment_ok'), \

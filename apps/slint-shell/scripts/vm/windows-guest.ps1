@@ -39,8 +39,10 @@ try {
     if ($suite -notin @('smoke', 'full', 'release', 'mapper', 'autostart')) { throw "Unknown suite: $suite" }
     if ($suite -eq 'autostart') {
         $ErrorActionPreference = 'Continue'
+        # Reuse the same release shell that the full suite and packaging build.
         & cargo build --release --locked --manifest-path (Join-Path $root 'Cargo.toml') `
-            -p slint-shell --bin tecloid *>&1 | Out-File -FilePath $log -Encoding utf8
+            -p tecloid-core -p slint-shell --bin tecloid --example windows-mapper-stand *>&1 |
+            Out-File -FilePath $log -Encoding utf8
         $code = $LASTEXITCODE
         $ErrorActionPreference = 'Stop'
         if ($code -ne 0) { throw 'Autostart release shell build failed' }
@@ -181,8 +183,13 @@ try {
             $fullLog = if (Test-Path "$out\full.log") { Get-Content "$out\full.log" -Raw -Encoding utf8 } else { '' }
             $result = @{ status = [string]$code; summary = [string](Get-Content $summary -Raw -Encoding utf8); full_log = [string]$fullLog }
             $body = [Text.Encoding]::UTF8.GetBytes(($result | ConvertTo-Json -Compress))
-            Invoke-RestMethod -Method Post -Uri ((Get-Content $callback -Raw).Trim()) `
-                -ContentType 'application/json' -Body $body -TimeoutSec 15 | Out-Null
+            $response = Invoke-WebRequest -UseBasicParsing -Method Post -Uri ((Get-Content $callback -Raw).Trim()) `
+                -ContentType 'application/json' -Body $body -TimeoutSec 15
+            if ($response.StatusCode -eq 202) {
+                # The controller received the result but Windows SSH stopped accepting requests.
+                & shutdown.exe /r /t 3
+                if ($LASTEXITCODE -ne 0) { throw 'Could not restart the VM after guest completion' }
+            }
         } catch {
             # done.txt remains authoritative for runners using SSH.
             Add-Content "$out\completion-error.log" -Value "$_" -Encoding utf8

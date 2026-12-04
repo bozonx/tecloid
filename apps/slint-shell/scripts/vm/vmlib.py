@@ -144,13 +144,16 @@ class Vm:
             ]
         return arguments
 
-    def stop(self, keep=False):
+    def close_ssh_master(self):
         if self.ssh_multiplex and (self.sockets / "ssh").exists():
             try:
                 subprocess.run(["ssh", *self._ssh_options(), "-O", "exit", "-p", str(self.port),
                                 f"{self.user}@127.0.0.1"], capture_output=True, timeout=5)
             except (OSError, subprocess.TimeoutExpired):
                 pass
+
+    def stop(self, keep=False):
+        self.close_ssh_master()
         if self.qemu and self.qemu.poll() is None:
             try:
                 self.qmp.execute("system_powerdown")
