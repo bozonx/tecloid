@@ -145,7 +145,7 @@ msgid "Tecloid"
 msgstr "Tecloid"
 
 msgid "Keymaps"
-msgstr "Mappa dei tasti"
+msgstr "Mappe dei tasti"
 
 msgid "New keymap name"
 msgstr "Nuovo nome del Keymap"

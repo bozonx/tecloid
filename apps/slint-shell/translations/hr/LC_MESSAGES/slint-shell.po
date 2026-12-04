@@ -147,7 +147,7 @@ msgid "Tecloid"
 msgstr "Tecloid"
 
 msgid "Keymaps"
-msgstr "Mapa tipki"
+msgstr "Mape tipki"
 
 msgid "New keymap name"
 msgstr "Naziv novog Keymapa"

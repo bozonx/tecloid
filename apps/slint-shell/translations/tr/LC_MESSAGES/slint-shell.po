@@ -145,7 +145,7 @@ msgid "Tecloid"
 msgstr "Tecloid"
 
 msgid "Keymaps"
-msgstr "Tuş haritası"
+msgstr "Tuş haritaları"
 
 msgid "New keymap name"
 msgstr "Yeni Keymap adı"

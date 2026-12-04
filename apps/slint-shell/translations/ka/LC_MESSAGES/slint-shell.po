@@ -146,7 +146,7 @@ msgid "Tecloid"
 msgstr "Tecloid"
 
 msgid "Keymaps"
-msgstr "კლავიშების რუკა"
+msgstr "კლავიშების რუკები"
 
 msgid "New keymap name"
 msgstr "Keymap ახალი სახელი"
