@@ -92,7 +92,7 @@ fn controls_fit(ui: &SettingsWindow, state: &str) {
     let mut toolbars = 0;
     let mut auto_controls = false;
     let mut auto_rules = false;
-    let mut auto_default_visible = false;
+    let mut auto_default_bounds = None;
     while let Some((item, mut toolbar, mut dialog, mut scrolling)) = pending.pop() {
         if !item.is_visible() {
             continue;
@@ -116,10 +116,7 @@ fn controls_fit(ui: &SettingsWindow, state: &str) {
         if element_matches(&item, "auto-default-picker")
             && let Some((x, y, width, height)) = scrolling
         {
-            auto_default_visible = rect.0 >= x - 0.5
-                && rect.1 >= y - 0.5
-                && rect.0 + rect.2 <= x + width + 0.5
-                && rect.1 + rect.3 <= y + height + 0.5;
+            auto_default_bounds = Some((rect, (x, y, width, height)));
         }
         if matches!(
             item.accessible_role(),
@@ -178,9 +175,16 @@ fn controls_fit(ui: &SettingsWindow, state: &str) {
         }
     }
     if state == "auto-default-scroll" {
+        let ((px, py, pw, ph), (x, y, width, height)) =
+            auto_default_bounds.expect("automatic default picker must have a scroll viewport");
         assert!(
-            auto_default_visible,
-            "automatic default picker must remain reachable"
+            px >= x - 0.5
+                && py >= y - 0.5
+                && px + pw <= x + width + 0.5
+                && py + ph <= y + height + 0.5,
+            "automatic default picker {:?} must remain reachable inside {:?}",
+            (px, py, pw, ph),
+            (x, y, width, height)
         );
         assert!(
             auto_controls && auto_rules,
@@ -278,7 +282,6 @@ const STEPS: &[Step] = &[
     ("auto-default-scroll", |ui| {
         ui.global::<KeymapLibrary>().invoke_cancel_dialog();
         ui.invoke_navigate(Page::Keymaps, MenuKind::Emoji);
-        scroll_auto_default(ui);
     }),
     ("auto-without-development", |ui| {
         set_development(ui, false);
@@ -467,6 +470,11 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                 // Applying settings selects the configured language again.
                 if language == "qps-ploc" {
                     select_language(&language);
+                }
+                if STEPS[n / 2].0 == "auto-default-scroll" {
+                    // Resolve the current viewport after the language and size changes.
+                    ui.window().take_snapshot().unwrap();
+                    scroll_auto_default(&ui);
                 }
             } else {
                 let logical = ui.window().size().to_logical(ui.window().scale_factor());

@@ -88,6 +88,14 @@ function Write-ReceiverState {
             $codePoints.Add([int]$first)
         }
     }
+    $peerOpen = [bool]($script:peer -and -not $script:peer.IsDisposed)
+    $peerActive = $peerOpen -and ([tecloidKeyTrace]::GetForegroundWindow() -eq $script:peer.Handle)
+    $peerState = $null
+    $peerMonitor = $null
+    if ($peerOpen) {
+        $peerState = $script:peer.WindowState.ToString()
+        $peerMonitor = [System.Windows.Forms.Screen]::FromControl($script:peer).DeviceName
+    }
     $state = [ordered]@{
         timestamp = [DateTimeOffset]::Now.ToString('o')
         event = $Event
@@ -95,13 +103,10 @@ function Write-ReceiverState {
         window_state = $form.WindowState.ToString()
         window_monitor = [System.Windows.Forms.Screen]::FromControl($form).DeviceName
         monitor_count = [System.Windows.Forms.Screen]::AllScreens.Count
-        peer_open = [bool]($script:peer -and -not $script:peer.IsDisposed)
-        peer_active = [bool]($script:peer -and -not $script:peer.IsDisposed -and
-            [tecloidKeyTrace]::GetForegroundWindow() -eq $script:peer.Handle)
-        peer_state = if ($script:peer -and -not $script:peer.IsDisposed) { $script:peer.WindowState.ToString() }
-        peer_monitor = if ($script:peer -and -not $script:peer.IsDisposed) {
-            [System.Windows.Forms.Screen]::FromControl($script:peer).DeviceName
-        }
+        peer_open = $peerOpen
+        peer_active = $peerActive
+        peer_state = $peerState
+        peer_monitor = $peerMonitor
         input_locale = [System.Windows.Forms.InputLanguage]::CurrentInputLanguage.Culture.Name
         form_active = ([tecloidKeyTrace]::GetForegroundWindow() -eq $form.Handle)
         editor_focused = $script:editorFocused
@@ -249,7 +254,6 @@ $timer.Add_Tick({
                 $session = [Diagnostics.Process]::GetCurrentProcess().SessionId
                 $shells = @(Get-Process explorer | Where-Object SessionId -eq $session)
                 if (-not $shells.Count) { throw 'No Explorer in this desktop session' }
-                $explorerPids = @($shells.Id)
                 $shells | Stop-Process -Force
                 foreach ($shell in $shells) {
                     if (-not $shell.WaitForExit(10000)) { throw 'Explorer did not exit' }
@@ -385,7 +389,6 @@ $timer.Add_Tick({
             $response.x = $trayX
             $response.y = $trayY
         }
-        if ($command.op -eq 'restart-explorer') { $response.previous_pids = $explorerPids }
         if ($command.op -eq 'session-state') { $response.locked = [tecloidKeyTrace]::IsSessionLocked() }
     } catch { $response = @{ id = $command.id; ok = $false; error = "$_" } }
     $json = $response | ConvertTo-Json -Compress

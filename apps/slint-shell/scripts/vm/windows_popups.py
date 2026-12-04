@@ -16,14 +16,16 @@ def check_popups(vm, ps, report, extended=False):
     def metrics():
         return probe.read(f"{WORK}\\popups\\metrics.csv").splitlines()
 
-    def count(stage):
-        return sum(f",{stage}," in line for line in metrics())
+    def count(stage, popup=None):
+        rows = (line.split(",") for line in metrics())
+        return sum(len(row) == 6 and row[3] == stage and (popup is None or row[1] == popup)
+                   for row in rows)
 
     def select(popup, key, expected):
         probe.reset()
-        before = count("t2_shown")
+        before = count("t2_shown", popup)
         vm.qmp.tap("ctrl-alt-f11" if popup == "emoji" else "ctrl-alt-f12")
-        wait_for("popup shown", 10, lambda: count("t2_shown") > before)
+        wait_for("popup shown", 10, lambda: count("t2_shown", popup) > before)
         wait_for("popup owns focus", 10, lambda: not probe.state()["form_active"])
         vm.qmp.screendump(vm.logs / f"popup-{popup}-{key}-shown.png")
         vm.qmp.tap(key)
@@ -98,11 +100,12 @@ def check_popups(vm, ps, report, extended=False):
             tray = wait_for("Tecloid notification icon after Explorer restart", 60, tray_ready)
             if tray["icon_count"] != 1 or not all(0 < tray[axis] < 1 for axis in ("x", "y")):
                 raise StepFailed(f"Expected one clickable Tecloid tray icon, got {tray}")
-            before = count("t2_shown")
+            before = count("t2_shown", "quick")
             vm.qmp.click(tray["x"], tray["y"], button="right")
             # Quick actions is the second entry in the native tray menu.
             vm.qmp.tap("home", "down", "ret")
-            wait_for("Quick actions from the restored tray menu", 10, lambda: count("t2_shown") > before)
+            wait_for("Quick actions from the restored tray menu", 10,
+                     lambda: count("t2_shown", "quick") > before)
             shell_command("hide")
             probe.reset()
             vm.qmp.tap("a")
@@ -134,9 +137,9 @@ def check_popups(vm, ps, report, extended=False):
             wait_for("elevated editor focus", 10, lambda: elevated_state()["form_active"])
             if not elevated_state()["elevated"]:
                 raise StepFailed("Popup target is not elevated")
-            shown = count("t2_shown")
+            shown = count("t2_shown", "quick")
             vm.qmp.tap("ctrl-alt-f12")
-            wait_for("Quick actions over elevated editor", 10, lambda: count("t2_shown") > shown)
+            wait_for("Quick actions over elevated editor", 10, lambda: count("t2_shown", "quick") > shown)
             wait_for("popup takes focus", 10, lambda: not elevated_state()["form_active"])
             vm.qmp.tap("q")
             wait_for("native injection refusal", 10,

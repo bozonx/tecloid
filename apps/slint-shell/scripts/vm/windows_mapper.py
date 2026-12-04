@@ -268,7 +268,7 @@ class WindowsMapper:
 
                 wait_for(f"foreground layout {locale}", 10, changed)
                 self.vm.qmp.tap("a")
-            self.text("фа")
+            self.text("фa")
         finally:
             self.receiver("locale", locale="en-US")
         return "mapped system actions switch the foreground editor to Russian and back to US"

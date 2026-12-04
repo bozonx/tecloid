@@ -13,7 +13,10 @@ function Send-Result([string]$Phase, [string]$Status, [string]$Details) {
 try {
     $tools = @(Get-Command cargo,rustc,cl,devenv -ErrorAction SilentlyContinue)
     $vs = @('C:\Program Files\Microsoft Visual Studio', 'C:\Program Files (x86)\Microsoft Visual Studio', (Join-Path $env:USERPROFILE '.rustup')) | Where-Object { Test-Path $_ }
-    if ($tools.Count -or $vs.Count) { throw 'Clean baseline contains developer tools' }
+    if ($tools.Count -or $vs.Count) {
+        $found = @($tools | ForEach-Object Source) + $vs
+        throw "Clean baseline contains developer tools: $($found -join ', ')"
+    }
     Write-Host 'Clean baseline: no Rust/Cargo/MSVC/Visual Studio toolchain'
     Get-CimInstance Win32_OperatingSystem | Select-Object Caption,Version,BuildNumber | Format-List | Out-Host
     Copy-Item (Join-Path $PSScriptRoot 'apps') $root -Recurse -Force

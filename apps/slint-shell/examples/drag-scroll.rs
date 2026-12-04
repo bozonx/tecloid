@@ -14,6 +14,8 @@ slint::slint! {
         out property <length> scroll-y: list.viewport-y;
         out property <length> other-y: other.viewport-y;
         out property <int> drops;
+        callback reset-scroll();
+        reset-scroll => { list.viewport-y = 0px; }
         // A second ScrollView on the page also observes the wheel and must leave it alone.
         other := ScrollView {
             x: 300px; width: 50px; height: 100%;
@@ -81,20 +83,23 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                 assert!(!drag.get_dragging());
                 assert_eq!(ui.get_scroll_y(), y);
                 assert_eq!(ui.get_drops(), 1);
+                // Re-anchor the next press on a handle regardless of how many edge-scroll ticks ran.
+                ui.invoke_reset_scroll();
+                window.take_snapshot().unwrap();
                 // Escape: the release after a cancel drops nothing.
-                window.dispatch_event(WindowEvent::PointerPressed { position: at(150.0), button: PointerEventButton::Left });
-                window.dispatch_event(WindowEvent::PointerMoved { position: at(230.0) });
+                window.dispatch_event(WindowEvent::PointerPressed { position: at(20.0), button: PointerEventButton::Left });
+                window.dispatch_event(WindowEvent::PointerMoved { position: at(100.0) });
                 assert!(drag.get_dragging());
                 drag.invoke_cancel();
-                window.dispatch_event(WindowEvent::PointerMoved { position: at(240.0) });
-                window.dispatch_event(WindowEvent::PointerReleased { position: at(240.0), button: PointerEventButton::Left });
+                window.dispatch_event(WindowEvent::PointerMoved { position: at(110.0) });
+                window.dispatch_event(WindowEvent::PointerReleased { position: at(110.0), button: PointerEventButton::Left });
                 assert_eq!(ui.get_drops(), 1, "cancelled drag dropped");
                 assert!(!drag.get_dragging());
                 // A release lost elsewhere leaves `dragging` set; the next click must not drop.
                 drag.set_dragging(true);
                 drag.set_target(drag.get_target() + 3);
-                window.dispatch_event(WindowEvent::PointerPressed { position: at(150.0), button: PointerEventButton::Left });
-                window.dispatch_event(WindowEvent::PointerReleased { position: at(150.0), button: PointerEventButton::Left });
+                window.dispatch_event(WindowEvent::PointerPressed { position: at(20.0), button: PointerEventButton::Left });
+                window.dispatch_event(WindowEvent::PointerReleased { position: at(20.0), button: PointerEventButton::Left });
                 assert_eq!(ui.get_drops(), 1, "click after a lost release dropped");
                 println!("Drag scroll passed: wheel during drag, edge auto-scroll, drop target follows the list, cancel, stale state");
                 slint::quit_event_loop().unwrap();

@@ -40,7 +40,7 @@ fn assert_suppressed_hold_choices(ui: &SettingsWindow) {
         if item.is_visible() && item.accessible_role() == AccessibleRole::RadioButton {
             let label = item.accessible_string_property(AccessibleStringProperty::Label);
             assert_ne!(label.as_deref(), Some("Trigger itself"));
-            if label.as_deref() == Some("Don't press") {
+            if label.as_deref() == Some("Nothing") {
                 assert_eq!(
                     item.accessible_string_property(AccessibleStringProperty::Checked)
                         .as_deref(),

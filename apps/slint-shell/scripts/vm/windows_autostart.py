@@ -107,7 +107,8 @@ def cycle(vm, ps, work, previous=None):
                 return value == (f'"{executable}"' if enable else '')
             wait_for(f'Run value after setting startup to {enable}', 15, registered)
         finally:
-            ps(f"Unregister-ScheduledTask -TaskName {task} -Confirm:$false")
+            ps(f"Stop-ScheduledTask -TaskName {task}; "
+               f"Unregister-ScheduledTask -TaskName {task} -Confirm:$false")
 
     def reboot():
         before = boot_id(ps)

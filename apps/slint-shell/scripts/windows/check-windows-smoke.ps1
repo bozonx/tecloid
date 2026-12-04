@@ -44,9 +44,10 @@ function Invoke-UiScenario([string]$Name, [string[]]$Arguments = @()) {
     $process = Start-Process @options
     try {
         $null = $process.Handle
-        if (-not $process.WaitForExit(90000)) { throw "UI scenario $logName timed out" }
-        if ($process.ExitCode -ne 0) {
+        $exited = $process.WaitForExit(90000)
+        if (-not $exited -or $process.ExitCode -ne 0) {
             Get-Content $options.RedirectStandardOutput, $options.RedirectStandardError | Write-Host
+            if (-not $exited) { throw "UI scenario $logName timed out" }
             throw "UI scenario $logName exited with $($process.ExitCode)"
         }
         Write-Host "UI scenario $logName passed"
@@ -103,15 +104,29 @@ try {
         }
     }
     Remove-Item Env:TECLOID_SMALL_LANGUAGE, Env:TECLOID_SMALL_TEXT_SCALE -ErrorAction SilentlyContinue
-    Invoke-UiScenario 'editor' @('--smoke')
-    foreach ($example in $examples | Select-Object -Skip 1) { Invoke-UiScenario $example }
+    $uiFailures = @()
+    foreach ($example in $examples) {
+        try {
+            if ($example -eq 'editor') { Invoke-UiScenario $example @('--smoke') }
+            else { Invoke-UiScenario $example }
+        } catch {
+            $uiFailures += $_.ToString()
+            Write-Host $_
+        }
+    }
     if ($AllUi -or $UiOnly) {
         $env:TECLOID_SMALL_LANGUAGE = 'qps-ploc'
         $env:TECLOID_SMALL_TEXT_SCALE = '1.3'
-        Invoke-UiScenario 'small-window'
-        Remove-Item Env:TECLOID_SMALL_LANGUAGE, Env:TECLOID_SMALL_TEXT_SCALE
-        Write-Host 'WINDOWS UI SCENARIOS PASSED'
+        try { Invoke-UiScenario 'small-window' }
+        catch {
+            $uiFailures += $_.ToString()
+            Write-Host $_
+        } finally {
+            Remove-Item Env:TECLOID_SMALL_LANGUAGE, Env:TECLOID_SMALL_TEXT_SCALE
+        }
     }
+    if ($uiFailures.Count) { throw "UI failures: $($uiFailures -join ' | ')" }
+    if ($AllUi -or $UiOnly) { Write-Host 'WINDOWS UI SCENARIOS PASSED' }
     if ($UiOnly) { return }
     Invoke-Checked $exe @('--version')
     Invoke-Checked $exe @('--help')

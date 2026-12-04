@@ -305,7 +305,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             id: reference.trim_start_matches("cmd:").into(),
             name: "Плеер".into(),
             posix_script: "playerctl play-pause".into(),
-            powershell_script: String::new(),
+            powershell_script: "Write-Output 'play-pause'".into(),
             working_directory: None,
         })
     })?;

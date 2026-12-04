@@ -112,7 +112,12 @@ def main():
         vm.qmp.screendump(vm.logs / 'before-bootstrap.png')
         vm.qmp.tap('meta_l-r')
         time.sleep(1)
-        vm.qmp.type_ascii(r'powershell -NoProfile -ExecutionPolicy Bypass -File D:\tecloid-bootstrap.ps1')
+        # A clean image can reserve D: for a disk that is absent in this run.
+        vm.qmp.type_ascii(
+            'powershell -NoProfile -ExecutionPolicy Bypass -Command '
+            '"& (Join-Path ([IO.DriveInfo]::GetDrives() | Where-Object '
+            "{$_.IsReady -and $_.VolumeLabel -eq 'Tecloid-E2E'}).Name 'tecloid-bootstrap.ps1')\""
+        )
         vm.qmp.tap('ret')
         handled = 0
 
@@ -145,17 +150,19 @@ def main():
         if not report.failed:
             report.steps.append(('controller', 'FAILED', str(error)))
     finally:
-        if vm.qemu and vm.qemu.poll() is None:
-            vm.qmp.screendump(vm.logs / 'final.png')
-        callback.close()
-        vm.stop(keep=bool(report.failed))
-    report.write([
-        f'Date: {time.strftime("%F %T %z")}', f'Commit: {commit()}',
-        f'VM: {vm.name} ({vm.base}); no cache disk',
-        f'Package: {package.name}; SHA256 {hashlib.sha256(package.read_bytes()).hexdigest()}',
-        f'VC runtime installer SHA256: {hashlib.sha256(runtime.read_bytes()).hexdigest()}',
-        f'Cycles >= {args.cycles}; duration >= {args.stress_seconds}s', f'Logs: {vm.logs}',
-    ], result_path('windows', vm.name))
+        try:
+            if vm.qemu and vm.qemu.poll() is None:
+                vm.qmp.screendump(vm.logs / 'final.png')
+            callback.close()
+            vm.stop(keep=bool(report.failed))
+        finally:
+            report.write([
+                f'Date: {time.strftime("%F %T %z")}', f'Commit: {commit()}',
+                f'VM: {vm.name} ({vm.base}); no cache disk',
+                f'Package: {package.name}; SHA256 {hashlib.sha256(package.read_bytes()).hexdigest()}',
+                f'VC runtime installer SHA256: {hashlib.sha256(runtime.read_bytes()).hexdigest()}',
+                f'Cycles >= {args.cycles}; duration >= {args.stress_seconds}s', f'Logs: {vm.logs}',
+            ], result_path('windows', vm.name))
     raise SystemExit(1 if report.failed else 0)
 
 
