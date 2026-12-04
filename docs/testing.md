@@ -508,11 +508,29 @@ without the full hardware/mapper acceptance suite.
 
 #### Manual Windows acceptance
 
-From a checkout in the interactive Windows 11 desktop, use a disposable VM
-account or a separate physical-machine test profile. Build the [portable
-ZIP](release.md#building-locally) or copy the candidate ZIP to that machine. Quit
-any running Tecloid instance in the test session. Run PowerShell as a normal
-user:
+From the repository root on the Linux host:
+
+```sh
+python3 apps/slint-shell/scripts/vm/manual-windows.py
+```
+
+The launcher uses `tecloid-windows-adapted/` under the same VM root as the
+Linux launcher (`dev-files/vm/manual.json`, `TECLOID_VM_ROOT`, or
+`--vm-root`). Use `--vm <directory>` for another prepared Windows stand.
+It looks for the current version's portable ZIP under Cargo's
+`target/release-artifacts-windows/`. Build the [ZIP on
+Windows](release.md#building-locally) and copy it to that directory, or pass
+`--package /path/to/candidate.zip --build-id <version-or-commit>` to test a
+specific file. Add `--check` to verify the paths without booting.
+
+QEMU opens a fresh overlay. When the host prints the desktop shortcut name,
+open that shortcut in Windows and record results in the host Markdown report
+printed by the launcher. You can reboot or sign out inside Windows during the
+checks. Shut down Windows or press Ctrl+C in the host terminal when finished.
+The overlay and report stay in the run directory.
+
+For a run directly on Windows, use an interactive PowerShell as a normal user
+in a separate test profile. Quit any running Tecloid instance in that session:
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File apps/slint-shell/scripts/windows/manual-windows.ps1 -Archive 'C:\path\to\candidate.zip' -Build 'version-or-commit' -Environment Physical
