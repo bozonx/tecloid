@@ -240,6 +240,7 @@ def main():
             parser.error("Windows acceptance needs at least 4096 MiB")
         vm.config["memory"] = args.memory
     report = Report()
+    source_commit = None
     if args.acceptance:
         report.require(("boot", "preflight", "upload-source", "windows-full", "autostart-cycle", "hardware-keyboard",
                         "shell-keymap-remap-restart", "shell-mapper-crash-held",
@@ -279,6 +280,7 @@ def main():
         ).strip()
 
     def upload():
+        nonlocal source_commit
         if args.previous_package:
             ps(f"New-Item -ItemType Directory -Force -Path {WORK}\\previous | Out-Null")
             # Keep the release manifest filename and ZIP name unchanged.
@@ -288,7 +290,9 @@ def main():
         else:
             ps(f"Remove-Item {WORK}\\previous-package.txt -ErrorAction SilentlyContinue; 'No previous package'")
         archive = vm.run_dir / "src.tar.gz"
+        revision = commit()
         count, digest = source_archive(archive)
+        source_commit = revision
         ps(f"$ErrorActionPreference = 'Stop'; New-Item -ItemType Directory -Force -Path {WORK}\\src, {WORK}\\out | Out-Null")
         vm.copy_to(archive, "D:/tecloid-e2e/src.tar.gz")
         # Preserve sane timestamps only when content is identical. Restamping the
@@ -470,7 +474,7 @@ Remove-Item $stage -Recurse -Force
 
     header = [
         f"Date: {time.strftime('%F %T %z')}",
-        f"Commit: {commit()}",
+        f"Commit: {source_commit or 'source snapshot not created'}",
         f"Command: {shlex.join(sys.argv)}",
         f"VM: {vm.name} ({vm.base})",
         f"Suite: {args.suite}; acceptance requested: {args.acceptance}",

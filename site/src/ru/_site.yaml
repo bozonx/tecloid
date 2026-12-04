@@ -33,12 +33,16 @@ themeConfig:
             link: 'quick-actions'
       - text: 'Справка'
         items:
+          - text: 'Настройки'
+            link: 'settings'
           - text: 'Коды клавиш, модификаторы и сочетания'
             link: 'key-codes'
           - text: 'Как работает Tecloid'
             link: 'advanced'
           - text: 'Решение проблем'
             link: 'troubleshooting'
+          - text: 'Рекомендации по составлению своих раскладок'
+            link: 'custom-keymap'
       - text: 'Методики Айвана Кея'
         items:
           - text: 'Left Hand Control'
@@ -47,6 +51,8 @@ themeConfig:
             link: 'list-editing'
           - text: 'Использование текстовых сниппетов'
             link: 'text-snippets'
+          - text: 'Карты клавиш для рабочих приложений'
+            link: 'app-keymaps'
 
   nav:
     - text: '📖 Документация'
