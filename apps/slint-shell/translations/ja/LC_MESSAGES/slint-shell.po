@@ -143,7 +143,7 @@ msgid "Tecloid"
 msgstr "Tecloid"
 
 msgid "Keymaps"
-msgstr "Keymap"
+msgstr "キーマップ"
 
 msgid "New keymap name"
 msgstr "新しい Keymap の名前"
@@ -1735,7 +1735,7 @@ msgid ""
 msgstr "自動: アプリ、システム言語、ゲームモードに応じた切り替えルールで Keymap を選択します。"
 
 msgid "Keymap"
-msgstr "Keymap"
+msgstr "キーマップ"
 
 msgid "Keymap not found"
 msgstr "Keymap が見つかりません"

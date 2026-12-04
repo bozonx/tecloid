@@ -145,7 +145,7 @@ msgid "Tecloid"
 msgstr "Tecloid"
 
 msgid "Keymaps"
-msgstr "Keymap"
+msgstr "Перне картасы"
 
 msgid "New keymap name"
 msgstr "Жаңа Keymap атауы"
@@ -1758,7 +1758,7 @@ msgid ""
 msgstr "Автоматты: Keymap қолданбаға, жүйе тіліне немесе ойын режиміне қарай ауыстыру ережелерімен таңдалады."
 
 msgid "Keymap"
-msgstr "Keymap"
+msgstr "Перне картасы"
 
 msgid "Keymap not found"
 msgstr "Keymap табылмады"

@@ -145,7 +145,7 @@ msgid "Tecloid"
 msgstr "Tecloid"
 
 msgid "Keymaps"
-msgstr "Keymap"
+msgstr "Mappa dei tasti"
 
 msgid "New keymap name"
 msgstr "Nuovo nome del Keymap"
@@ -1769,7 +1769,7 @@ msgid ""
 msgstr "Automatico: il Keymap viene scelto da regole di cambio in base all'applicazione, alla lingua di sistema o alla modalità gioco."
 
 msgid "Keymap"
-msgstr "Keymap"
+msgstr "Mappa dei tasti"
 
 msgid "Keymap not found"
 msgstr "Keymap non trovato"

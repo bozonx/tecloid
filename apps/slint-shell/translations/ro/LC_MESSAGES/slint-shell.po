@@ -147,7 +147,7 @@ msgid "Tecloid"
 msgstr "Tecloid"
 
 msgid "Keymaps"
-msgstr "Keymap-uri"
+msgstr "Hartă de taste"
 
 msgid "New keymap name"
 msgstr "Numele noului Keymap"
@@ -1769,7 +1769,7 @@ msgid ""
 msgstr "Automat: Keymap-ul este ales de regulile de comutare în funcție de aplicație, limba sistemului sau modul joc."
 
 msgid "Keymap"
-msgstr "Keymap"
+msgstr "Hartă de taste"
 
 msgid "Keymap not found"
 msgstr "Keymap-ul nu a fost găsit"

@@ -147,7 +147,7 @@ msgid "Tecloid"
 msgstr "Tecloid"
 
 msgid "Keymaps"
-msgstr "Keymapek"
+msgstr "Billentyűtérkép"
 
 msgid "New keymap name"
 msgstr "Új Keymap neve"
@@ -1755,7 +1755,7 @@ msgid ""
 msgstr "Automatikus: a Keymapet váltási szabályok választják ki az alkalmazás, a rendszernyelv vagy a játékmód alapján."
 
 msgid "Keymap"
-msgstr "Keymap"
+msgstr "Billentyűtérkép"
 
 msgid "Keymap not found"
 msgstr "A Keymap nem található"

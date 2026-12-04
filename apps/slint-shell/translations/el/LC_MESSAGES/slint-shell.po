@@ -145,7 +145,7 @@ msgid "Tecloid"
 msgstr "Tecloid"
 
 msgid "Keymaps"
-msgstr "Keymap"
+msgstr "Χάρτης πλήκτρων"
 
 msgid "New keymap name"
 msgstr "Νέο όνομα Keymap"
@@ -1759,7 +1759,7 @@ msgid ""
 msgstr "Αυτόματη: η Keymap επιλέγεται από κανόνες εναλλαγής ανάλογα με την εφαρμογή, τη γλώσσα συστήματος ή τη λειτουργία παιχνιδιού."
 
 msgid "Keymap"
-msgstr "Keymap"
+msgstr "Χάρτης πλήκτρων"
 
 msgid "Keymap not found"
 msgstr "Η Keymap δεν βρέθηκε"

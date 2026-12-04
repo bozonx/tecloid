@@ -145,7 +145,7 @@ msgid "Tecloid"
 msgstr "Tecloid"
 
 msgid "Keymaps"
-msgstr "Keymap'ler"
+msgstr "Tuş haritası"
 
 msgid "New keymap name"
 msgstr "Yeni Keymap adı"
@@ -1751,7 +1751,7 @@ msgid ""
 msgstr "Otomatik: Keymap; uygulamaya, sistem diline veya oyun moduna göre geçiş kurallarıyla seçilir."
 
 msgid "Keymap"
-msgstr "Keymap"
+msgstr "Tuş haritası"
 
 msgid "Keymap not found"
 msgstr "Keymap bulunamadı"

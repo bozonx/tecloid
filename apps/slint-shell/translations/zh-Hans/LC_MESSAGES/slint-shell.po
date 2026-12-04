@@ -143,7 +143,7 @@ msgid "Tecloid"
 msgstr "Tecloid"
 
 msgid "Keymaps"
-msgstr "Keymap"
+msgstr "键位映射"
 
 msgid "New keymap name"
 msgstr "新 Keymap 名称"
@@ -1728,7 +1728,7 @@ msgid ""
 msgstr "自动：根据应用、系统语言或游戏模式的切换规则来选择 Keymap。"
 
 msgid "Keymap"
-msgstr "Keymap"
+msgstr "键位映射"
 
 msgid "Keymap not found"
 msgstr "未找到 Keymap"

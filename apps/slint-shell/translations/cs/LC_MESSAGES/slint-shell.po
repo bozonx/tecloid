@@ -147,7 +147,7 @@ msgid "Tecloid"
 msgstr "Tecloid"
 
 msgid "Keymaps"
-msgstr "Keymapy"
+msgstr "Mapa kláves"
 
 msgid "New keymap name"
 msgstr "Název nového Keymap"
@@ -1762,7 +1762,7 @@ msgid ""
 msgstr "Automaticky: Keymap se volí podle pravidel přepínání pro aplikaci, jazyk systému nebo herní režim."
 
 msgid "Keymap"
-msgstr "Keymap"
+msgstr "Mapa kláves"
 
 msgid "Keymap not found"
 msgstr "Keymap nenalezen"

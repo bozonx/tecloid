@@ -147,7 +147,7 @@ msgid "Tecloid"
 msgstr "Tecloid"
 
 msgid "Keymaps"
-msgstr "Keymapovi"
+msgstr "Mapa tipki"
 
 msgid "New keymap name"
 msgstr "Naziv novog Keymapa"
@@ -1762,7 +1762,7 @@ msgid ""
 msgstr "Automatski: Keymap se bira pravilima prebacivanja prema aplikaciji, jeziku sustava ili načinu igre."
 
 msgid "Keymap"
-msgstr "Keymap"
+msgstr "Mapa tipki"
 
 msgid "Keymap not found"
 msgstr "Keymap nije pronađen"

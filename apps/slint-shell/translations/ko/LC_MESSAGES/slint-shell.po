@@ -143,7 +143,7 @@ msgid "Tecloid"
 msgstr "Tecloid"
 
 msgid "Keymaps"
-msgstr "Keymap"
+msgstr "키맵"
 
 msgid "New keymap name"
 msgstr "새 Keymap 이름"
@@ -1730,7 +1730,7 @@ msgid ""
 msgstr "자동: 애플리케이션, 시스템 언어 또는 게임 모드에 따른 전환 규칙으로 Keymap을 선택합니다."
 
 msgid "Keymap"
-msgstr "Keymap"
+msgstr "키맵"
 
 msgid "Keymap not found"
 msgstr "Keymap을 찾을 수 없습니다"
