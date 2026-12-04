@@ -506,6 +506,26 @@ coverage is explicitly NOT RUN. The debug smoke suite skips startup checks.
 `--suite autostart` builds only the release shell and runs this focused cycle
 without the full hardware/mapper acceptance suite.
 
+#### Manual Windows acceptance
+
+From a checkout in the interactive Windows 11 desktop, use a disposable VM
+account or a separate physical-machine test profile. Build the [portable
+ZIP](release.md#building-locally) or copy the candidate ZIP to that machine. Quit
+any running Tecloid instance in the test session. Run PowerShell as a normal
+user:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File apps/slint-shell/scripts/windows/manual-windows.ps1 -Archive 'C:\path\to\candidate.zip' -Build 'version-or-commit' -Environment Physical
+```
+
+Use `-Environment VM` for an operator run inside a guest. The script extracts the
+ZIP and writes a Markdown report with the OS build, package SHA256 and
+applicable checklist sections under `target/test-results/windows/manual-*/`.
+Launch the printed executable, follow the report, and save observations before
+rebooting or signing out. Each item starts at `NOT RUN`. For targeted testing,
+record why any remaining applicable items were omitted. Use the same extracted
+executable throughout the autostart checks.
+
 ## Manual acceptance checklist
 
 The operator checklist, scope selection and expected results live in

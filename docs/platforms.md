@@ -265,8 +265,10 @@ Windows ones (redo `Ctrl+Y`). User `Ctrl+KeyC` chords stay physical. Settings
 - Distribution: portable ZIP, not Authenticode-signed; needs the MSVC v14
   redistributable.
 
-Acceptance status: automated VM suites pass; physical hardware, multiple
-keyboards, real sleep/wake and multi-monitor DPI are not accepted yet.
+See [Windows testing](testing.md#windows) for automated coverage and the
+[manual acceptance procedure](testing.md#manual-windows-acceptance).
+Check the CI job and VM report for the candidate build. Physical hardware,
+multiple keyboards, real sleep/wake and multi-monitor DPI need operator results.
 
 ## macOS
 

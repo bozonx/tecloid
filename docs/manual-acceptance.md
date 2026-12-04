@@ -258,6 +258,9 @@ results separately. The acceptance fixture must not silently change host setting
 
 ### Windows 11
 
+Use the [PowerShell preparation script](testing.md#manual-windows-acceptance) to
+extract the candidate ZIP and generate a checklist with the package identity.
+
 - [ ] Extract the portable ZIP and launch as a normal user. Dependencies are
   present; there is no unexpected console window or missing-runtime error.
 - [ ] Run mapper checks in Notepad, a browser and another ordinary desktop app.

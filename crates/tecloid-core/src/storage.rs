@@ -841,9 +841,12 @@ mod tests {
         paths.ensure().unwrap();
         let keymaps = paths.keymaps_dir();
         std::fs::create_dir_all(&keymaps).unwrap();
-        for name in ["Main", ".hidden", "Main ", " Lead", "a:b", "dot."] {
+        for name in ["Main", ".hidden", "Main ", " Lead", "dot."] {
             std::fs::write(keymaps.join(format!("{name}.json")), "{}").unwrap();
         }
+        // On Windows a colon refers to an alternate stream, not a filename.
+        #[cfg(unix)]
+        std::fs::write(keymaps.join("a:b.json"), "{}").unwrap();
         assert_eq!(paths.list_user_keymaps().unwrap(), ["Main"]);
     }
 
@@ -854,7 +857,8 @@ mod tests {
         storage.ensure().expect("dirs");
         let dir = storage.keymaps_dir();
         std::fs::create_dir_all(&dir).unwrap();
-        for name in ["main", "Main", "Other"] {
+        // On a case-insensitive filesystem the first write sets the casing.
+        for name in ["Main", "main", "Other"] {
             std::fs::write(dir.join(format!("{name}.json")), "{}").unwrap();
         }
         assert_eq!(storage.list_user_keymaps().unwrap(), ["Main", "Other"]);

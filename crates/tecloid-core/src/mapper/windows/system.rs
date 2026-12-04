@@ -343,8 +343,8 @@ mod tests {
             );
         }
         assert!(matches!(
-            resolve("switchToKeyboardLayout3"),
-            Some(SystemAction::Windows(WindowsAction::SwitchLayout(3)))
+            resolve("switchToKeyboardLayout999"),
+            Some(SystemAction::Windows(WindowsAction::SwitchLayout(999)))
         ));
         assert!(matches!(
             resolve("activateTaskManagerEntry10"),
@@ -353,7 +353,7 @@ mod tests {
         assert!(resolve("activateTaskManagerEntry11").is_none());
         for id in [
             "switchToKeyboardLayout0",
-            "switchToKeyboardLayout11",
+            "switchToKeyboardLayout1000",
             "switchToDesktop1",
             "moveWindowToDesktop2",
         ] {

@@ -1,6 +1,13 @@
 //! Regression tests for settings.
 
 use super::*;
+use tecloid_core::config::model::{WINDOWS_KEYBOARD_DEVICE, WINDOWS_MOUSE_DEVICE};
+
+const TEST_KEYBOARD: &str = if cfg!(target_os = "windows") {
+    WINDOWS_KEYBOARD_DEVICE
+} else {
+    "/dev/input/new"
+};
 
 #[test]
 fn matchers_are_added_changed_and_kept_unique() {
@@ -355,21 +362,28 @@ fn invalid_numbers_are_rejected() {
 }
 
 #[test]
-fn empty_device_paths_are_none() {
+fn empty_device_paths_clear_the_local_selection() {
+    let foreign_mouse = "/dev/old";
     let mut settings = AppSettings {
-        input_mouse_device_paths: vec!["/dev/old".into()],
+        input_mouse_device_paths: if cfg!(target_os = "windows") {
+            vec![foreign_mouse.into(), WINDOWS_MOUSE_DEVICE.into()]
+        } else {
+            vec![foreign_mouse.into()]
+        },
         ..AppSettings::default()
     };
     let base = Form::from_settings(&settings);
     let mut form = base.clone();
-    form.keyboard = "/dev/input/event3".into();
+    form.keyboard = TEST_KEYBOARD.into();
     form.mouse = " ".into();
     form.apply(&base, &mut settings).unwrap();
-    assert_eq!(
-        settings.input_device_paths.first().map(String::as_str),
-        Some("/dev/input/event3")
-    );
-    assert!(settings.input_mouse_device_paths.is_empty());
+    assert_eq!(settings.input_device_paths, [TEST_KEYBOARD]);
+    assert!(Form::from_settings(&settings).mouse.is_empty());
+    if cfg!(target_os = "windows") {
+        assert_eq!(settings.input_mouse_device_paths, [foreign_mouse]);
+    } else {
+        assert!(settings.input_mouse_device_paths.is_empty());
+    }
 }
 
 #[test]
@@ -457,7 +471,7 @@ fn invalid_timing_does_not_block_independent_settings_and_can_be_retried() {
     let mut form = base.clone();
     form.hold = String::new();
     form.high_contrast = (base.high_contrast + 1) % 3;
-    form.keyboard = "/dev/input/new".into();
+    form.keyboard = TEST_KEYBOARD.into();
     assert_eq!(
         persist(&document, &mut state, &form),
         (true, Msg::SettingsTimingInvalid)
@@ -540,11 +554,11 @@ fn device_selection_retries_write_errors_and_applies_only_saved_changes() {
     e.set_hold_timeout(String::new().into());
     std::fs::remove_dir_all(dir.path().join("settings")).unwrap();
     std::fs::write(dir.path().join("settings"), "blocks saving").unwrap();
-    assert!(!e.invoke_select_device("/dev/input/new".into()));
+    assert!(!e.invoke_select_device(TEST_KEYBOARD.into()));
     assert_eq!(changes.get(), 0);
     assert_eq!(e.get_keyboard_device_path(), "");
     std::fs::remove_file(dir.path().join("settings")).unwrap();
-    assert!(e.invoke_select_device("/dev/input/new".into()));
+    assert!(e.invoke_select_device(TEST_KEYBOARD.into()));
     assert_eq!(changes.get(), 1);
     assert_eq!(
         document
@@ -553,7 +567,7 @@ fn device_selection_retries_write_errors_and_applies_only_saved_changes() {
             .input_device_paths
             .first()
             .map(String::as_str),
-        Some("/dev/input/new")
+        Some(TEST_KEYBOARD)
     );
     e.set_hold_timeout("350".into());
     e.invoke_save();
