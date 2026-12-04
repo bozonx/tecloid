@@ -7,11 +7,14 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
-if ([System.Diagnostics.Process]::GetCurrentProcess().SessionId -eq 0) {
+# The Linux launcher only prepares files over SSH. The operator launches
+# Tecloid from the VM desktop under the normal interactive token.
+$remotePreparation = $Environment -eq 'VM' -and [System.Diagnostics.Process]::GetCurrentProcess().SessionId -eq 0
+if ([System.Diagnostics.Process]::GetCurrentProcess().SessionId -eq 0 -and -not $remotePreparation) {
     throw 'Run from the interactive Windows desktop.'
 }
 $principal = [Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()
-if ($principal.IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)) {
+if (-not $remotePreparation -and $principal.IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)) {
     throw 'Run as a normal user in a separate test profile.'
 }
 
