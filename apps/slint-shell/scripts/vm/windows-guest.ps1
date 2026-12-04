@@ -36,7 +36,7 @@ try {
     Add-Line ''
 
     $suite = (Get-Content 'D:\tecloid-e2e\suite.txt' -Raw).Trim()
-    if ($suite -notin @('smoke', 'full', 'release', 'mapper', 'autostart')) { throw "Unknown suite: $suite" }
+    if ($suite -notin @('smoke', 'full', 'release', 'mapper', 'autostart', 'ui')) { throw "Unknown suite: $suite" }
     if ($suite -eq 'autostart') {
         $ErrorActionPreference = 'Continue'
         # Reuse the same release shell that the full suite and packaging build.
@@ -60,8 +60,12 @@ try {
             --example windows-mapper-stand *>&1 | Out-File -FilePath $log -Encoding utf8
     } elseif ($suite -ne 'release') {
         $step = 'shell-smoke'
+        $smokeArgs = @(switch ($suite) {
+            'full' { '-AllUi' }
+            'ui' { '-UiOnly' }
+        })
         & powershell -NoProfile -ExecutionPolicy Bypass -File `
-            (Join-Path $root "apps\slint-shell\scripts\$script") *>&1 |
+            (Join-Path $root "apps\slint-shell\scripts\$script") @smokeArgs *>&1 |
             Out-File -FilePath $log -Encoding utf8
     }
     $code = if ($suite -eq 'release') { 0 } else { $LASTEXITCODE }
@@ -72,6 +76,18 @@ try {
         Add-Line "- ${step}: passed"
     } else {
         Add-Line "- ${step}: FAILED (exit $code, see automated.log)"
+    }
+
+    if ($suite -in @('full', 'ui') -and $code -eq 0) {
+        Add-Line '- windows-ui-scenarios: passed'
+    }
+    if ($suite -eq 'ui') {
+        $uiLogs = Join-Path $root 'windows-runtime\smoke'
+        if (Test-Path $uiLogs) {
+            New-Item -ItemType Directory -Path "$out\ui" -Force | Out-Null
+            Copy-Item "$uiLogs\*.log" "$out\ui" -ErrorAction SilentlyContinue
+        }
+        return
     }
 
     if ($code -eq 0) {
@@ -180,7 +196,7 @@ try {
     $callback = 'D:\tecloid-e2e\completion-url.txt'
     if (Test-Path $callback) {
         try {
-            $fullLog = if (Test-Path "$out\full.log") { Get-Content "$out\full.log" -Raw -Encoding utf8 } else { '' }
+            $fullLog = if (Test-Path "$out\full.log") { Get-Content "$out\full.log" -Raw -Encoding utf8 } elseif (Test-Path $log) { Get-Content $log -Raw -Encoding utf8 } else { '' }
             $result = @{ status = [string]$code; summary = [string](Get-Content $summary -Raw -Encoding utf8); full_log = [string]$fullLog }
             $body = [Text.Encoding]::UTF8.GetBytes(($result | ConvertTo-Json -Compress))
             $response = Invoke-WebRequest -UseBasicParsing -Method Post -Uri ((Get-Content $callback -Raw).Trim()) `

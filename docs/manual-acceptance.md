@@ -272,8 +272,43 @@ extract the candidate ZIP and generate a checklist with the package identity.
   After returning, Ctrl/Alt/Shift/Win and ordinary mappings are not stuck.
 - [ ] Lock/unlock Windows and repeat remap/text/popup checks. Test Ctrl+Alt+Del
   as a secure-desktop transition, not as a remappable shortcut.
-- [ ] Verify window, monitor, volume and layout actions supported on Windows.
-  Virtual-desktop actions are unsupported: mark them N/A and check the notice.
+- [ ] Assign the Windows actions to keys. Open two ordinary windows and
+  maximize/restore, minimize and close the foreground one. Verify the other
+  window stays unchanged. On two displays, move the active window to the next
+  display and back. Switch input layouts and confirm the next character uses
+  the selected layout. Check volume up/down and mute/unmute on the default
+  output. Mark unsupported virtual-desktop actions N/A and check the notice.
+- [ ] Enable **Launch on startup** in Tecloid Settings and check
+  `HKCU\Software\Microsoft\Windows\CurrentVersion\Run` for the quoted path to
+  `tecloid.exe` under `dev.bozonx.tecloid`. Sign out and sign back in. Verify
+  Tecloid starts hidden with a tray icon, working IPC and a working mapper.
+  Disable the setting, verify the registry value is gone, and repeat the login.
+  Observe the desktop for 120 seconds to confirm Tecloid stays closed.
+- [ ] Select a German keyboard layout and type AltGr+Q and AltGr+E with the
+  mapper active. Expect exactly `@€` and no Ctrl shortcut. Switch to a second
+  window with the mouse while holding AltGr, then release it and check ordinary
+  typing in both windows. Repeat by stopping the mapper with AltGr held.
+- [ ] Restart Windows Explorer through Task Manager with Tecloid and the mapper
+  running. Verify exactly one Tecloid notification icon appears. Open Quick
+  actions from its menu, then trigger an Emoji popup from the global hotkey.
+  Check that it opens once, returns focus, and the same remap still works.
+- [ ] With two local users, give each a distinct test mapping. In the first
+  session hold a mapped modifier and switch users, then release the key.
+  Check ordinary typing and the second user's mapping. Switch back and check
+  for stuck modifiers, the original mapping, hotkeys and both popups. If RDP
+  is supported by the test environment, separately disconnect and reconnect
+  the original session and repeat the input checks. Record the transport used.
+- [ ] Focus an elevated editor with an ordinary editor also open. Open Emoji
+  or Quick using the real hotkey and choose text. Check for a delivery failure
+  and no inserted text in either editor. Focus the ordinary editor, wait for
+  delayed text, then make a different selection and verify only that text
+  arrives, once.
+- [ ] Start an uncommitted composition in Microsoft IME in an ordinary editor.
+  Open Emoji or Quick and cancel. Check focus and confirm the old composition
+  does not leak into the next input. Repeat with a popup selection and verify
+  exact insertion once. Repeat both paths with an uncommitted dead key
+  (for example US International apostrophe). Type an ordinary letter afterward
+  and check for an unexpected accent or stuck modifier.
 - [ ] With the mapper active, terminate Tecloid forcibly through Task Manager.
   Release physical keys and verify normal typing; the input guard releases
   injected held keys. Relaunch and repeat F6.
@@ -331,7 +366,9 @@ extract the candidate ZIP and generate a checklist with the package identity.
   confirm that any replacement at the old path remains ungrabbed. Switch or
   unplug one device while holding a button or modifier on the other.
 - [ ] Sleep/wake with the mapper active, then repeat remap, text and popup checks.
-  Repeat with a dock/external monitor; no stuck keys or lost devices remain.
+  On Windows, record the supported mode from `powercfg /a` (for example S3
+  or Modern Standby) and test that mode. Repeat with a dock/external monitor
+  and check for stuck keys or lost devices.
 - [ ] Move settings and popups across monitors with different scaling/DPI; connect
   and disconnect an external monitor. Controls remain accessible and focus returns.
 - [ ] In a real fullscreen/borderless game, check game mode, Alt+Tab and shortcut

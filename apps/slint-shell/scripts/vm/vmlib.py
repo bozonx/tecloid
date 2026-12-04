@@ -84,6 +84,10 @@ class Vm:
             "-qmp", f"unix:{self.sockets / 'qmp.sock'},server=on,wait=off",
             "-display", "gtk,gl=off" if show else "none",
         ]
+        if self.get("audio"):
+            # A guest HDA endpoint for volume-key tests, with silent host output.
+            command += ["-audiodev", "none,id=tecloid-audio", "-device", "intel-hda",
+                        "-device", "hda-duplex,audiodev=tecloid-audio"]
         if self.get("vga"):
             command += ["-vga", "none", "-device", self.get("vga")]
         if self.get("uefi"):
@@ -306,14 +310,14 @@ class Qmp:
             else:
                 self._keys([event[0]], event[1])
 
-    def click(self, x, y):
-        """Left click at (x, y), fractions of the screen size (usb-tablet)."""
+    def click(self, x, y, button="left"):
+        """Click at (x, y), fractions of the screen size (usb-tablet)."""
         self.select_pointer(absolute=True)
         self.execute("input-send-event", events=[
             {"type": "abs", "data": {"axis": "x", "value": int(x * 32767)}},
             {"type": "abs", "data": {"axis": "y", "value": int(y * 32767)}}])
         time.sleep(0.2)
-        self.pointer_button("left")
+        self.pointer_button(button)
 
     def select_pointer(self, *, absolute):
         name = "QEMU HID Tablet" if absolute else "QEMU HID Mouse"

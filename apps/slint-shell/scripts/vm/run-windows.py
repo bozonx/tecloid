@@ -210,8 +210,8 @@ def validate_acceptance(args, suspend_exclusion=None):
 def main():
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     parser.add_argument("--vm", required=True, help="VM directory with vm.json")
-    parser.add_argument("--suite", choices=("smoke", "full", "release", "mapper", "autostart"), default="smoke",
-                        help="smoke (default), full checks, release input/popups, mapper diagnostics, or autostart only")
+    parser.add_argument("--suite", choices=("smoke", "full", "release", "mapper", "autostart", "ui"), default="smoke",
+                        help="smoke (default), full checks, release input/popups, mapper diagnostics, autostart only, or UI scenarios only")
     parser.add_argument("--memory", type=int, help="guest RAM in MiB; overrides vm.json for this run only")
     parser.add_argument("--mapper-from", help="mapper-only diagnostics: begin at this named scenario")
     parser.add_argument("--mapper-only", help="mapper-only diagnostics: run just this named scenario")
@@ -256,7 +256,7 @@ def main():
         report.require(("boot", "preflight", "upload-source", "windows-full", "autostart-cycle", "hardware-keyboard",
                         "shell-keymap-remap-restart", "shell-mapper-crash-held",
                         "popup-bmp-focus", "popup-surrogate-focus", "popup-zwj-focus",
-                        "popup-mixed-text-focus", "popup-reopen-focus"))
+                        "popup-mixed-text-focus", "popup-reopen-focus", "popup-elevated-uipi", "shell-explorer-restart"))
     summary = io.StringIO()
     completion = None
 
@@ -426,7 +426,7 @@ Remove-Item $stage -Recurse -Force
                 try:
                     report.step("hardware-keyboard", keyboard_baseline, fatal=True)
                     if args.suite != "mapper":
-                        check_popups(vm, ps, report)
+                        check_popups(vm, ps, report, extended=args.extended)
                     WindowsMapper(vm, ps, report).run(start_at=args.mapper_from, extended=args.extended, stress_seconds=args.stress_seconds, only=args.mapper_only)
                     passed = True
                 finally:
@@ -448,10 +448,15 @@ Remove-Item $stage -Recurse -Force
         if args.suite == "autostart":
             if status != "0" or "- autostart-shell-build: passed" not in summary.getvalue():
                 raise StepFailed(summary.getvalue() or "Autostart shell build failed")
+        elif args.suite == "ui":
+            if status != "0" or "- windows-ui-scenarios: passed" not in summary.getvalue():
+                raise StepFailed(summary.getvalue() or "Windows UI scenarios failed")
         else:
             validate_guest_result(status, summary.getvalue(), input_checked)
-        if args.acceptance and "- full-native-release: passed" not in summary.getvalue():
-            raise StepFailed("full native/package acceptance verdict is missing")
+        if args.acceptance:
+            for verdict in ("full-native-release", "windows-ui-scenarios"):
+                if f"- {verdict}: passed" not in summary.getvalue():
+                    raise StepFailed(f"{verdict} acceptance verdict is missing")
         if args.previous_package:
             if "- previous-version-upgrade: passed" not in summary.getvalue():
                 raise StepFailed("previous-version upgrade verdict is missing")
@@ -505,8 +510,8 @@ Remove-Item $stage -Recurse -Force
         f"Suite: {args.suite}; acceptance requested: {args.acceptance}",
         f"Previous-version upgrade: {args.previous_package or ('N/A: first public release' if args.first_release else 'NOT RUN')}",
         "Scope: Windows developer VM; clean-package and previous-version upgrade require separate acceptance",
-        f"Mapper build: {'not included' if args.suite == 'autostart' else 'release' if args.suite in ('full', 'release') else 'debug'}",
-        f"Popup shell build: {'none' if args.suite == 'mapper' else 'release' if args.suite in ('full', 'release', 'autostart') else 'debug'}",
+        f"Mapper build: {'not included' if args.suite in ('autostart', 'ui') else 'release' if args.suite in ('full', 'release') else 'debug'}",
+        f"Popup shell build: {'none' if args.suite in ('mapper', 'ui') else 'release' if args.suite in ('full', 'release', 'autostart') else 'debug'}",
         f"Native tests/clippy/package lifecycle: {'included' if args.suite == 'full' else 'not included in this suite'}",
         f"Mapper from: {args.mapper_from or 'beginning'}",
         f"Mapper only: {args.mapper_only or 'all'}",

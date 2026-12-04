@@ -2,12 +2,13 @@
 
 import json
 import subprocess
+import time
 
 from vmlib import StepFailed, wait_for
 from windows_mapper import WindowsMapper, WORK
 
 
-def check_popups(vm, ps, report):
+def check_popups(vm, ps, report, extended=False):
     probe = WindowsMapper(vm, ps, report)
     ready = f"{WORK}\\popups\\ready.json"
     wait_for("popup shell", 45, lambda: "True" in probe.ps(f"Test-Path '{ready}'", timeout=30))
@@ -77,6 +78,80 @@ def check_popups(vm, ps, report):
         probe.text("a")
         return "application keymap -> mapper -> receiver: b; persisted game setting -> c across restart; off -> b; stopped -> a"
 
+    def explorer_restart():
+        metadata = json.loads(probe.read(ready))
+
+        def shell_command(arguments):
+            ps(f"$env:TECLOID_DEV_DIR = '{metadata['keymap']}'; "
+               f"$env:TECLOID_PORT = '{metadata['port']}'; & '{metadata['exe']}' {arguments}; "
+               "if ($LASTEXITCODE) { throw 'Shell command failed' }", timeout=30)
+
+        shell_command("toggle-mapper")
+        try:
+            probe.receiver("tray")
+            probe.receiver("restart-explorer")
+
+            def tray_ready():
+                result = probe.command("receiver", "tray")
+                return result if result["ok"] else None
+
+            tray = wait_for("Tecloid notification icon after Explorer restart", 60, tray_ready)
+            if tray["icon_count"] != 1 or not all(0 < tray[axis] < 1 for axis in ("x", "y")):
+                raise StepFailed(f"Expected one clickable Tecloid tray icon, got {tray}")
+            before = count("t2_shown")
+            vm.qmp.click(tray["x"], tray["y"], button="right")
+            # Quick actions is the second entry in the native tray menu.
+            vm.qmp.tap("home", "down", "ret")
+            wait_for("Quick actions from the restored tray menu", 10, lambda: count("t2_shown") > before)
+            shell_command("hide")
+            probe.reset()
+            vm.qmp.tap("a")
+            probe.text("b")
+        finally:
+            shell_command("toggle-mapper")
+        before = count("t2_shown")
+        select("emoji", "q", "☕")
+        if count("t2_shown") != before + 1:
+            raise StepFailed("A single global hotkey opened more than one popup after Explorer restart")
+        return "one tray icon, menu opens Quick actions, A -> B still works, one popup per global hotkey"
+
+    def elevated_popup():
+        probe.reset()
+        error_log = f"{WORK}\\popups\\stderr.log"
+        before_errors = probe.read(error_log).count("[native text] SendInput accepted 0 of")
+        probe.command("receiver", "elevate", wait_response=False)
+        try:
+            # The prepared VM grants consent on the real UAC desktop.
+            def elevated_state():
+                return json.loads(probe.read(f"{WORK}\\elevated\\snapshot.json"))
+
+            time.sleep(3)
+            vm.qmp.tap("alt-y")
+            wait_for("elevated popup receiver", 45, lambda: "True" in probe.ps(
+                f"Test-Path '{WORK}\\elevated\\snapshot.json'", timeout=30))
+            probe.command("elevated", "show")
+            vm.qmp.click(0.5, 0.5)
+            wait_for("elevated editor focus", 10, lambda: elevated_state()["form_active"])
+            if not elevated_state()["elevated"]:
+                raise StepFailed("Popup target is not elevated")
+            shown = count("t2_shown")
+            vm.qmp.tap("ctrl-alt-f12")
+            wait_for("Quick actions over elevated editor", 10, lambda: count("t2_shown") > shown)
+            wait_for("popup takes focus", 10, lambda: not elevated_state()["form_active"])
+            vm.qmp.tap("q")
+            wait_for("native injection refusal", 10,
+                     lambda: probe.read(error_log).count("[native text] SendInput accepted 0 of") > before_errors)
+            # A new snapshot must be taken after SendInput finishes.
+            probe.command("elevated", "window-state")
+            if elevated_state()["text"] or probe.state()["text"]:
+                raise StepFailed("Denied popup selection reached an editor")
+        finally:
+            probe.command("elevated", "close", wait_response=False)
+        probe.reset()
+        probe.text("")
+        select("emoji", "q", "☕")
+        return "Quick selection refused by SendInput, neither editor receives it, ordinary Emoji insertion recovers"
+
     app_crashed = False
 
     def crash_owner():
@@ -122,6 +197,12 @@ def check_popups(vm, ps, report):
         ):
             report.step(name, lambda p=popup, k=key, t=text: select(p, k, t), fatal=True)
             vm.qmp.screendump(vm.logs / f"{name}.png")
+        if extended:
+            report.step("popup-elevated-uipi", elevated_popup, fatal=True)
+            report.step("shell-explorer-restart", explorer_restart, fatal=True)
+        else:
+            for name in ("popup-elevated-uipi", "shell-explorer-restart"):
+                report.skip(name, "run with --extended")
         report.step("shell-mapper-crash-held", crash_owner, fatal=True)
         completed = True
     except BaseException:

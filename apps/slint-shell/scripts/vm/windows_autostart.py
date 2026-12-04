@@ -1,8 +1,7 @@
 """Windows session startup acceptance; runs only inside a disposable VM overlay.
 
-Uses the OS Run registration, like disabling startup outside Tecloid in Windows.
-This does not exercise the settings checkbox. With a previous ZIP, replaces its
-portable executable in place and checks startup with the current release.
+Toggles startup through Tecloid settings, checks the Run value and reboots.
+With a previous ZIP, replaces the executable in place before a second login.
 """
 
 import json
@@ -81,7 +80,34 @@ def cycle(vm, ps, work, previous=None):
        "if (Test-Path Env:TECLOID_DEV_DIR) { throw 'Startup requires non-isolated release build' }; "
        f"New-Item -Force '{RUN}' | Out-Null; "
        f"Remove-ItemProperty '{APPROVED}' -Name '{APP_ID}' -ErrorAction SilentlyContinue; "
-       f"Set-ItemProperty '{RUN}' -Name '{APP_ID}' -Value '\"{executable}\"'")
+       f"Remove-ItemProperty '{RUN}' -Name '{APP_ID}' -ErrorAction SilentlyContinue")
+
+    def toggle_startup(enable):
+        task = 'Tecloid-Autostart-Settings'
+        result = work + r'\out\autostart-ui.txt'
+        script = work + r'\src\apps\slint-shell\scripts\windows\windows-autostart-ui.ps1'
+        ps(f"$ErrorActionPreference='Stop'; Remove-Item '{result}' -ErrorAction SilentlyContinue; "
+           "$principal=(Get-ScheduledTask -TaskName Tecloid-E2E).Principal; "
+           f"$action=New-ScheduledTaskAction -Execute powershell -Argument "
+           f"'-NoProfile -ExecutionPolicy Bypass -File {script} -Exe {executable} -Result {result}'; "
+           f"Register-ScheduledTask -TaskName {task} -Action $action -Principal $principal -Force | Out-Null; "
+           f"Start-ScheduledTask -TaskName {task}")
+        try:
+            verdict = wait_for('startup checkbox UI Automation', 100, lambda: ps(
+                f"if (Test-Path '{result}') {{ Get-Content -Raw -Encoding utf8 '{result}' }}",
+                timeout=20).lstrip("\ufeff").strip())
+            if verdict != 'toggled':
+                raise StepFailed(verdict)
+
+            def registered():
+                value = ps(
+                    f"$entry=Get-ItemProperty -LiteralPath '{RUN}' -Name '{APP_ID}' "
+                    f"-ErrorAction SilentlyContinue; if ($entry) {{ $entry.'{APP_ID}' }}",
+                    timeout=20).strip()
+                return value == (f'"{executable}"' if enable else '')
+            wait_for(f'Run value after setting startup to {enable}', 15, registered)
+        finally:
+            ps(f"Unregister-ScheduledTask -TaskName {task} -Confirm:$false")
 
     def reboot():
         before = boot_id(ps)
@@ -122,6 +148,9 @@ def cycle(vm, ps, work, previous=None):
             ps('Stop-ScheduledTask -TaskName Tecloid-Autostart-Receiver')
         return result.strip()
 
+    toggle_startup(True)
+    ps(f"& '{executable}' quit; if ($LASTEXITCODE) {{ throw 'Could not quit before login test' }}")
+    wait_for('settings shell to exit', 30, lambda: not running())
     enabled()
     if previous is not None:
         ps(f"& '{executable}' quit")
@@ -131,8 +160,8 @@ def cycle(vm, ps, work, previous=None):
         if ps(f"(Get-ItemProperty '{RUN}').'{APP_ID}'").strip() != registration:
             raise StepFailed('Portable executable replacement changed startup registration')
         enabled()
-    ps(f"$ErrorActionPreference='Stop'; Remove-ItemProperty '{RUN}' -Name '{APP_ID}'; "
-       f"& '{executable}' quit")
+    toggle_startup(False)
+    ps(f"& '{executable}' quit; if ($LASTEXITCODE) {{ throw 'Could not quit before login test' }}")
     reboot()
     deadline = time.monotonic() + 120
     while time.monotonic() < deadline:
@@ -140,8 +169,9 @@ def cycle(vm, ps, work, previous=None):
             raise StepFailed('Tecloid launched with Windows startup disabled')
         time.sleep(2)
     # Re-enable and verify a second login, catching stale StartupApproved state.
-    ps(f"Set-ItemProperty '{RUN}' -Name '{APP_ID}' -Value '\"{executable}\"'")
+    toggle_startup(True)
+    ps(f"& '{executable}' quit; if ($LASTEXITCODE) {{ throw 'Could not quit before login test' }}")
     enabled()
     ps(f"& '{executable}' quit")
-    return ('Run entry: enabled login, disabled login (120s), re-enabled login, IPC, tray and QEMU A -> B mapper input'
+    return ('Settings checkbox and Run entry: enabled login, disabled login (120s), re-enabled login, IPC, tray and QEMU A -> B mapper input'
             + (f'; upgraded from {previous_version}' if previous is not None else '; version upgrade NOT RUN'))

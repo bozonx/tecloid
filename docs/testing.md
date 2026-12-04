@@ -480,7 +480,7 @@ and registers the interactive task `Tecloid-E2E`. Disable hibernation before
 saving the base image.
 
 ```sh
-apps/slint-shell/scripts/vm/run-windows.py --vm <vm-dir> [--suite smoke|full|release|mapper|autostart] [--extended]
+apps/slint-shell/scripts/vm/run-windows.py --vm <vm-dir> [--suite smoke|full|release|mapper|autostart|ui] [--extended]
 ```
 
 The runner packs the working tree (tracked + untracked, not ignored), builds in
@@ -488,9 +488,21 @@ The runner packs the working tree (tracked + untracked, not ignored), builds in
 collects logs. `smoke`: native tests, debug build, `editor --smoke`,
 `interactions`, IPC, CLI, popups via real hotkeys with exact Unicode checks in a
 WinForms receiver, then mapper scenarios through QMP → USB keyboard → hook →
-engine → `SendInput`. `full` adds release build, storage override, release
-lifecycle (100 popup cycles, resources) and crash-with-held-keys. `--extended`
-adds lock/unlock, S3, stress, process-tree kill, Notepad, elevated target. Host
+engine → `SendInput`. Mapper cases include German AltGr, layout switching
+and active-window maximize/restore, minimize and close with a second window
+as a control. Moving the window to the next and previous monitors requires
+a guest with two monitors.
+
+`full` also runs the same UI examples as Linux CI, including the native
+clipboard in `undo-redo` and the pseudo-locale at 130% text scale. Use
+`--suite ui` to run just these examples, or run
+`check-windows-smoke.ps1 -UiOnly` on a Windows desktop. Each example has
+a 90-second timeout and its own log. The full suite also adds the release build,
+storage override and package lifecycle (100 popup cycles, resource checks).
+`--extended` adds lock/unlock, S3, stress, process-tree kill, Notepad,
+mapper and popup UIPI, Explorer restart, and media keys through the default
+render endpoint when the guest exposes one. Set `"audio": true` in `vm.json`
+to attach an HDA device with silent output on the host. Host
 part self-test: `python3 -m unittest discover -s apps/slint-shell/scripts/vm -p test_windows_stand.py`.
 
 For a development VM where `powercfg /a` reports that S3 is unavailable,
@@ -504,13 +516,34 @@ the current user's Run registration: enabled launch with working IPC and no
 visible main window, disabled login observed for 120 seconds, and re-enabled
 launch. After enabled logins, QEMU keyboard input must be remapped from A to B
 in the native WinForms receiver; UI Automation must also find the Tecloid
-notification icon in the tray or overflow. The settings checkbox is not exercised. With
+notification icon in the tray or overflow. The test changes **Launch on startup**
+through Windows UI Automation and checks the resulting Run value before each reboot. With
 `--suite full --previous-package`, it also starts the previous ZIP executable,
 replaces it in place with the current release, checks that Run registration is
 unchanged and reboots into the new shell. Without that ZIP, version upgrade
 coverage is explicitly NOT RUN. The debug smoke suite skips startup checks.
 `--suite autostart` uses the same release build as the full suite and runs the
 focused startup cycle without the full hardware/mapper acceptance suite.
+
+#### Clean Windows ZIP lifecycle
+
+Run the package stand with a Windows 11 image saved before installing build
+tools and with no developer cache disk attached. Place the release's
+`WINDOWS-SHA256SUMS` beside the ZIP. The stand copies both into the ISO,
+checks the clean baseline, and exercises installation, ordinary-user launch,
+desktop lifecycle, process cleanup and config retention after removing the
+extracted application. Supply the Microsoft-signed x64 VC runtime for the
+guest to install if needed.
+
+```sh
+python3 apps/slint-shell/scripts/vm/run-windows-package.py \
+  --vm <clean-vm-dir> --package <candidate.zip> --runtime-installer <vc_redist.x64.exe>
+```
+
+For upgrade coverage, run the prepared developer VM with
+`--suite full --previous-package <previous-supported.zip>`. It checks that
+settings and keymaps survive replacement, then reboots into the replaced
+executable from the same Run entry. Record both reports with the candidate ZIP.
 
 #### Manual Windows acceptance
 

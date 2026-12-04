@@ -17,6 +17,7 @@ function Set-ReceiverLanguage([string]$Locale) {
         $identifier = switch ($Locale) {
             'en-US' { '00000409' }
             'ru-RU' { '00000419' }
+            'de-DE' { '00000407' }
             default { throw "Unsupported test input language: $Locale" }
         }
         $layout = [tecloidKeyTrace]::LoadKeyboardLayoutW($identifier, 1)
@@ -61,6 +62,8 @@ $editor.WordWrap = $false
 
 $form.Controls.Add($editor)
 $form.Controls.Add($status)
+
+$peer = $null
 $script:formActive = $false
 $script:editorFocused = $false
 $script:lastCommand = $null
@@ -89,6 +92,16 @@ function Write-ReceiverState {
         timestamp = [DateTimeOffset]::Now.ToString('o')
         event = $Event
         elevated = $script:receiverElevated
+        window_state = $form.WindowState.ToString()
+        window_monitor = [System.Windows.Forms.Screen]::FromControl($form).DeviceName
+        monitor_count = [System.Windows.Forms.Screen]::AllScreens.Count
+        peer_open = [bool]($script:peer -and -not $script:peer.IsDisposed)
+        peer_active = [bool]($script:peer -and -not $script:peer.IsDisposed -and
+            [tecloidKeyTrace]::GetForegroundWindow() -eq $script:peer.Handle)
+        peer_state = if ($script:peer -and -not $script:peer.IsDisposed) { $script:peer.WindowState.ToString() }
+        peer_monitor = if ($script:peer -and -not $script:peer.IsDisposed) {
+            [System.Windows.Forms.Screen]::FromControl($script:peer).DeviceName
+        }
         input_locale = [System.Windows.Forms.InputLanguage]::CurrentInputLanguage.Culture.Name
         form_active = ([tecloidKeyTrace]::GetForegroundWindow() -eq $form.Handle)
         editor_focused = $script:editorFocused
@@ -227,9 +240,24 @@ $timer.Add_Tick({
             }
             'elevate' {
                 $elevatedOutput = Join-Path (Split-Path $Output) 'elevated'
+                Remove-Item $elevatedOutput -Recurse -Force -ErrorAction SilentlyContinue
+                New-Item -ItemType Directory -Force $elevatedOutput | Out-Null
                 Start-Process powershell -Verb RunAs -ArgumentList @('-NoProfile', '-STA', '-ExecutionPolicy', 'Bypass', '-File', $script:receiverScript, '-Output', $elevatedOutput)
             }
             'close' { $script:closePending = $true }
+            'restart-explorer' {
+                $session = [Diagnostics.Process]::GetCurrentProcess().SessionId
+                $shells = @(Get-Process explorer | Where-Object SessionId -eq $session)
+                if (-not $shells.Count) { throw 'No Explorer in this desktop session' }
+                $explorerPids = @($shells.Id)
+                $shells | Stop-Process -Force
+                foreach ($shell in $shells) {
+                    if (-not $shell.WaitForExit(10000)) { throw 'Explorer did not exit' }
+                }
+                if (-not (Get-Process explorer -ErrorAction SilentlyContinue | Where-Object SessionId -eq $session)) {
+                    Start-Process (Join-Path $env:WINDIR 'explorer.exe')
+                }
+            }
             'tray' {
                 # Restrict UIA to Explorer's notification surfaces, avoiding our own UI thread.
                 $root = [System.Windows.Automation.AutomationElement]::RootElement
@@ -237,7 +265,7 @@ $timer.Add_Tick({
                     [System.Windows.Automation.Condition]::TrueCondition) | Where-Object {
                         $_.Current.ClassName -in @('Shell_TrayWnd', 'NotifyIconOverflowWindow', 'TopLevelWindowForOverflowXamlIsland')
                     })
-                function Find-TecloidTrayIcon {
+                function Find-TecloidTrayIcons {
                     foreach ($surface in $surfaces) {
                         foreach ($element in $surface.FindAll([System.Windows.Automation.TreeScope]::Descendants,
                             [System.Windows.Automation.Condition]::TrueCondition)) {
@@ -247,16 +275,21 @@ $timer.Add_Tick({
                                 if ($node.Current.AutomationId -like 'SystemTray*' -or
                                     $node.Current.ClassName -like '*SystemTray*' -or
                                     $node.Current.ClassName -in @('TrayNotifyWnd', 'NotifyIconOverflowWindow', 'TopLevelWindowForOverflowXamlIsland')) {
-                                    return $element
+                                    # UIA can expose the same tooltip on a child and its icon.
+                                    $walker = [System.Windows.Automation.TreeWalker]::RawViewWalker
+                                    $parent = $walker.GetParent($element)
+                                    if (-not $parent -or $parent.Current.Name.Trim() -notlike 'Tecloid*') {
+                                        $element
+                                    }
+                                    break
                                 }
                                 $node = [System.Windows.Automation.TreeWalker]::RawViewWalker.GetParent($node)
                             }
                         }
                     }
-                    return $null
                 }
-                $icon = Find-TecloidTrayIcon
-                if (-not $icon) {
+                $icons = @(Find-TecloidTrayIcons)
+                if (-not $icons.Count) {
                     $condition = [System.Windows.Automation.OrCondition]::new(
                         [System.Windows.Automation.PropertyCondition]::new(
                             [System.Windows.Automation.AutomationElement]::AutomationIdProperty, 'SystemTrayOverflowButton'),
@@ -276,9 +309,9 @@ $timer.Add_Tick({
                         [System.Windows.Automation.Condition]::TrueCondition) | Where-Object {
                             $_.Current.ClassName -in @('Shell_TrayWnd', 'NotifyIconOverflowWindow', 'TopLevelWindowForOverflowXamlIsland')
                         })
-                    $icon = Find-TecloidTrayIcon
+                    $icons = @(Find-TecloidTrayIcons)
                 }
-                if (-not $icon) {
+                if (-not $icons.Count) {
                     $tree = @(foreach ($surface in $surfaces) {
                         foreach ($element in $surface.FindAll([System.Windows.Automation.TreeScope]::Descendants,
                             [System.Windows.Automation.Condition]::TrueCondition)) {
@@ -290,6 +323,33 @@ $timer.Add_Tick({
                         ($tree | ConvertTo-Json -Depth 4), [Text.UTF8Encoding]::new($false))
                     throw 'Tecloid notification icon not found; see tray-tree.json'
                 }
+                $iconCount = $icons.Count
+                $rect = $icons[0].Current.BoundingRectangle
+                $screen = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
+                $trayX = ($rect.X + $rect.Width / 2 - $screen.X) / $screen.Width
+                $trayY = ($rect.Y + $rect.Height / 2 - $screen.Y) / $screen.Height
+            }
+            'window-state' { }
+            'layout-list' { }
+            'volume' {
+                if (-not ('TecloidAudio' -as [type])) {
+                    Add-Type -Path (Join-Path $PSScriptRoot 'windows-audio.cs')
+                }
+                $volume = [TecloidAudio]::ReadOrSet($null -ne $command.level, [float]$command.level, [bool]$command.muted)
+            }
+            'peer-show' {
+                if (-not $script:peer -or $script:peer.IsDisposed) {
+                    $script:peer = New-Object System.Windows.Forms.Form
+                    $script:peer.Text = 'Tecloid Secondary Window'
+                    $script:peer.StartPosition = 'CenterScreen'
+                    $script:peer.ClientSize = New-Object System.Drawing.Size(500, 300)
+                }
+                $script:peer.WindowState = 'Normal'
+                $script:peer.Show()
+                $script:peer.Activate()
+            }
+            'peer-close' {
+                if ($script:peer -and -not $script:peer.IsDisposed) { $script:peer.Close() }
             }
             'session-state' { }
             'lock' {
@@ -315,6 +375,17 @@ $timer.Add_Tick({
         }
         Write-ReceiverState 'command'
         $response = @{ id = $command.id; ok = $true }
+        if ($command.op -eq 'layout-list') {
+            $response.layouts = @([System.Windows.Forms.InputLanguage]::InstalledInputLanguages |
+                ForEach-Object { $_.Culture.Name })
+        }
+        if ($command.op -eq 'volume') { $response.volume = $volume }
+        if ($command.op -eq 'tray') {
+            $response.icon_count = $iconCount
+            $response.x = $trayX
+            $response.y = $trayY
+        }
+        if ($command.op -eq 'restart-explorer') { $response.previous_pids = $explorerPids }
         if ($command.op -eq 'session-state') { $response.locked = [tecloidKeyTrace]::IsSessionLocked() }
     } catch { $response = @{ id = $command.id; ok = $false; error = "$_" } }
     $json = $response | ConvertTo-Json -Compress

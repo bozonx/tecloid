@@ -218,6 +218,141 @@ class WindowsMapper:
         self.text("lrcdef")
         return "left/right Shift, Ctrl and Alt distinguished; Shift+X, Ctrl+Home, Shift+End"
 
+    def altgr(self):
+        # A physical left Ctrl still maps to X. Windows' companion Ctrl for
+        # AltGr must never reach the engine as a second physical modifier.
+        self.config({"rules": [{"key": "ControlLeft", "tapAction": "KeyX"}]})
+        self.reset()
+        try:
+            self.receiver("locale", locale="de-DE")
+            if self.state()["input_locale"] != "de-DE":
+                raise StepFailed("German AltGr layout is not active in the receiver")
+            self.vm.qmp.tap("ctrl")
+            self.text("x")
+            self.reset()
+            self.vm.qmp.tap("alt_r-q", "alt_r-e")
+            self.text("@€")
+            self.press("alt_r")
+            try:
+                self.mapper("stop")
+            finally:
+                self.release("alt_r")
+            self.vm.qmp.tap("a")
+            self.text("@€a")
+            if self.state()["modifiers_down"]:
+                raise StepFailed(f"AltGr stop left modifiers held: {self.state()}")
+        finally:
+            self.receiver("locale", locale="en-US")
+        self.mapper("start", config={"rules": [{"key": "KeyA", "tapAction": "KeyB"}]})
+        self.reset()
+        self.vm.qmp.tap("a")
+        self.text("b")
+        return "German AltGr Q/E -> @€ once, real Ctrl remaps, stop while AltGr is held, clean restart"
+
+    def layout_action(self):
+        self.reset()
+        try:
+            self.receiver("locale", locale="ru-RU")
+            self.receiver("locale", locale="en-US")
+            layouts = self.receiver("layout-list")["layouts"]
+            self.config({"rules": [
+                {"key": f"Digit{key}", "tapAction": f"sys:switchToKeyboardLayout{layouts.index(locale) + 1}"}
+                for key, locale in ((1, "ru-RU"), (2, "en-US"))
+            ]})
+            for key, locale in (("1", "ru-RU"), ("2", "en-US")):
+                self.vm.qmp.tap(key)
+
+                def changed():
+                    self.receiver("window-state")
+                    return self.state()["input_locale"] == locale
+
+                wait_for(f"foreground layout {locale}", 10, changed)
+                self.vm.qmp.tap("a")
+            self.text("фа")
+        finally:
+            self.receiver("locale", locale="en-US")
+        return "mapped system actions switch the foreground editor to Russian and back to US"
+
+    def volume_actions(self):
+        original = self.receiver("volume")["volume"]
+        if original is None:
+            self.report.skip("mapper-volume-endpoint", "guest exposes no default render endpoint")
+            return "volume actions not exercised"
+        self.config({"rules": [
+            {"key": f"Digit{index}", "tapAction": action}
+            for index, action in enumerate(("AudioVolumeUp", "AudioVolumeDown", "AudioVolumeMute"), 1)
+        ]})
+
+        def volume():
+            return self.receiver("volume")["volume"]
+
+        try:
+            self.receiver("volume", level=0.5, muted=False)
+            baseline = volume()["level"]
+            self.vm.qmp.tap("1")
+            increased = wait_for("endpoint volume increase", 10,
+                                 lambda: (current := volume()["level"]) > baseline and current)
+            self.vm.qmp.tap("2")
+            wait_for("endpoint volume decrease", 10, lambda: volume()["level"] < increased)
+            self.vm.qmp.tap("3")
+            wait_for("endpoint mute", 10, lambda: volume()["muted"])
+            self.vm.qmp.tap("3")
+            wait_for("endpoint unmute", 10, lambda: not volume()["muted"])
+        finally:
+            self.receiver("volume", level=original["level"], muted=original["muted"])
+        return "default Core Audio endpoint volume up/down, mute/unmute, original state restored"
+
+    def window_actions(self):
+        self.config({"rules": [
+            {"key": f"Key{key}", "tapAction": f"sys:{action}"}
+            for key, action in (("M", "maximizeWindow"), ("N", "minimizeWindow"),
+                                ("C", "closeWindow"), ("S", "moveWindowToNextScreen"),
+                                ("P", "moveWindowToPreviousScreen"))
+        ]})
+
+        def snapshot():
+            self.receiver("window-state")
+            return self.state()
+
+        def expect(description, predicate):
+            def check():
+                state = snapshot()
+                if state["window_state"] != "Normal" or state["window_monitor"] != primary_monitor:
+                    raise StepFailed(f"Inactive receiver was affected: {state}")
+                return predicate(state)
+            wait_for(description, 10, check)
+
+        self.reset()
+        primary_monitor = self.state()["window_monitor"]
+        try:
+            self.receiver("peer-show")
+            self.vm.qmp.click(0.5, 0.5)
+            expect("secondary window owns foreground", lambda state: state["peer_active"])
+            self.vm.qmp.tap("m")
+            expect("maximize secondary window", lambda state: state["peer_state"] == "Maximized")
+            self.vm.qmp.tap("m")
+            expect("restore secondary window", lambda state: state["peer_state"] == "Normal")
+            self.vm.qmp.tap("n")
+            expect("minimize secondary window", lambda state: state["peer_state"] == "Minimized")
+            self.receiver("peer-show")
+            self.vm.qmp.click(0.5, 0.5)
+            expect("secondary window owns foreground again", lambda state: state["peer_active"])
+            state = snapshot()
+            monitor = state["peer_monitor"]
+            if state["monitor_count"] > 1:
+                self.vm.qmp.tap("s")
+                expect("secondary window moved to another monitor", lambda state: state["peer_monitor"] != monitor)
+                self.vm.qmp.tap("p")
+                expect("secondary window returned to original monitor", lambda state: state["peer_monitor"] == monitor)
+            else:
+                self.report.skip("mapper-window-monitor", "guest exposes only one monitor")
+            self.vm.qmp.tap("c")
+            expect("close secondary window", lambda state: not state["peer_open"])
+        finally:
+            self.receiver("peer-close")
+            self.reset()
+        return "maximize/restore, minimize and close target only the active window"
+
     def repeat(self):
         self.config({"rules": [{"key": "KeyA", "tapAction": "KeyB", "holdAction": "KeyB"}]})
         since = self.reset()
@@ -706,6 +841,9 @@ class WindowsMapper:
                 ("mapper-mouse-input", self.mouse_input),
                 ("mapper-remap-swallow-recursion", self.remap),
                 ("mapper-modifiers-extended", self.modifiers),
+                ("mapper-altgr", self.altgr),
+                ("mapper-window-actions", self.window_actions),
+                ("mapper-layout-action", self.layout_action),
                 ("mapper-repeat", self.repeat),
                 ("mapper-tap-hold-layer", self.tap_hold_layer),
                 ("mapper-chord-double-tap", self.chord_and_double_tap),
@@ -722,6 +860,7 @@ class WindowsMapper:
             )
             extended_scenarios = (
                 ("mapper-lock-unlock", self.lock_unlock),
+                ("mapper-volume-actions", self.volume_actions),
                 ("mapper-suspend-resume", self.suspend_resume),
                 ("mapper-stress", lambda: self.stress(stress_seconds)),
                 ("mapper-unicode-corpus", self.unicode_corpus),

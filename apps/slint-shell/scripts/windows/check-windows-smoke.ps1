@@ -1,6 +1,7 @@
 # Fast desktop smoke suite. Run as the logged-in Windows test user, not via SSH.
-param([switch]$SkipBuild)
+param([switch]$SkipBuild, [switch]$AllUi, [switch]$UiOnly)
 $ErrorActionPreference = 'Stop'
+trap { Write-Host $_.ToString(); Write-Host $_.InvocationInfo.PositionMessage; exit 1 }
 if ([System.Diagnostics.Process]::GetCurrentProcess().SessionId -eq 0) {
     throw 'Run smoke in the interactive desktop session.'
 }
@@ -15,7 +16,7 @@ $exe = Join-Path $root 'target\debug\tecloid.exe'
 $server = $null
 $second = $null
 $peer = $null
-$variables = @('TECLOID_DEV_DIR', 'TECLOID_PORT', 'TECLOID_HOTKEYS', 'TECLOID_POPUPS', 'TECLOID_METRICS', 'SLINT_BACKEND', 'TECLOID_EDITOR_SNAPSHOTS')
+$variables = @('TECLOID_DEV_DIR', 'TECLOID_PORT', 'TECLOID_HOTKEYS', 'TECLOID_POPUPS', 'TECLOID_METRICS', 'SLINT_BACKEND', 'TECLOID_EDITOR_SNAPSHOTS', 'TECLOID_SMALL_LANGUAGE', 'TECLOID_SMALL_TEXT_SCALE')
 $saved = @{}
 foreach ($name in $variables) { $saved[$name] = [Environment]::GetEnvironmentVariable($name, 'Process') }
 
@@ -27,6 +28,31 @@ function Invoke-Checked([string]$Command, [string[]]$Arguments) {
     $code = $LASTEXITCODE
     $ErrorActionPreference = 'Stop'
     if ($code -ne 0) { throw "$Command $($Arguments -join ' ') exited with $code" }
+}
+
+function Invoke-UiScenario([string]$Name, [string[]]$Arguments = @()) {
+    $path = Join-Path $root "target\debug\examples\$Name.exe"
+    $logName = if ($env:TECLOID_SMALL_LANGUAGE) { "$Name-pseudo" } else { $Name }
+    $options = @{
+        FilePath = $path
+        WorkingDirectory = $root
+        PassThru = $true
+        RedirectStandardOutput = Join-Path $output "$logName.stdout.log"
+        RedirectStandardError = Join-Path $output "$logName.stderr.log"
+    }
+    if ($Arguments.Count) { $options.ArgumentList = $Arguments }
+    $process = Start-Process @options
+    try {
+        $null = $process.Handle
+        if (-not $process.WaitForExit(90000)) { throw "UI scenario $logName timed out" }
+        if ($process.ExitCode -ne 0) {
+            Get-Content $options.RedirectStandardOutput, $options.RedirectStandardError | Write-Host
+            throw "UI scenario $logName exited with $($process.ExitCode)"
+        }
+        Write-Host "UI scenario $logName passed"
+    } finally {
+        Stop-WindowsTestProcess $process
+    }
 }
 
 function Wait-Until([string]$Description, [scriptblock]$Condition) {
@@ -57,14 +83,36 @@ Push-Location $root
 try {
     Enable-WindowsTestDevelopment
     & (Join-Path $PSScriptRoot 'check-windows-syntax.ps1')
+    # Keep in sync with the Linux CI list. Windows has a keyboard seat, so
+    # undo-redo also exercises the native clipboard.
+    $examples = @('editor', 'interactions')
+    if ($AllUi -or $UiOnly) {
+        $examples += @('rules', 'macros', 'library', 'keyboard-navigation', 'accessibility',
+            'contrast-scaling', 'small-window', 'menus', 'layer-keys', 'undo-redo',
+            'drag-scroll', 'popup-grid', 'inline-edit', 'notifications')
+    }
     if (-not $SkipBuild) {
         # Resolve the Windows feature union once: separate core/shell builds
         # otherwise invalidate each other's core dependency and Slint output.
-        Invoke-Checked 'cargo' @('build', '--locked', '-p', 'tecloid-core', '-p', 'slint-shell', '--bin', 'tecloid', '--example', 'windows-mapper-stand', '--example', 'editor', '--example', 'interactions')
-        Invoke-Checked 'cargo' @('test', '--locked', '-p', 'tecloid-core', '-p', 'slint-shell', '--lib', '--test', 'ipc')
+        $build = @('build', '--locked', '-p', 'tecloid-core', '-p', 'slint-shell')
+        if (-not $UiOnly) { $build += @('--bin', 'tecloid', '--example', 'windows-mapper-stand') }
+        foreach ($example in $examples) { $build += @('--example', $example) }
+        Invoke-Checked 'cargo' $build
+        if (-not $UiOnly) {
+            Invoke-Checked 'cargo' @('test', '--locked', '-p', 'tecloid-core', '-p', 'slint-shell', '--lib', '--test', 'ipc')
+        }
     }
-    Invoke-Checked (Join-Path $root 'target\debug\examples\editor.exe') @('--smoke')
-    Invoke-Checked (Join-Path $root 'target\debug\examples\interactions.exe') @()
+    Remove-Item Env:TECLOID_SMALL_LANGUAGE, Env:TECLOID_SMALL_TEXT_SCALE -ErrorAction SilentlyContinue
+    Invoke-UiScenario 'editor' @('--smoke')
+    foreach ($example in $examples | Select-Object -Skip 1) { Invoke-UiScenario $example }
+    if ($AllUi -or $UiOnly) {
+        $env:TECLOID_SMALL_LANGUAGE = 'qps-ploc'
+        $env:TECLOID_SMALL_TEXT_SCALE = '1.3'
+        Invoke-UiScenario 'small-window'
+        Remove-Item Env:TECLOID_SMALL_LANGUAGE, Env:TECLOID_SMALL_TEXT_SCALE
+        Write-Host 'WINDOWS UI SCENARIOS PASSED'
+    }
+    if ($UiOnly) { return }
     Invoke-Checked $exe @('--version')
     Invoke-Checked $exe @('--help')
     $server = Start-Process $exe -WorkingDirectory $root -PassThru `
