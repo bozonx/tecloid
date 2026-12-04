@@ -3802,3 +3802,9 @@ msgstr "Kein Zugriff · Nicht von Tecloid-Regeln erfasst"
 
 msgid "If Ctrl, Shift or Alt is already active, it works with the mouse even if you leave the mouse unselected."
 msgstr "Bereits aktive Strg-, Umschalt- oder Alt-Tasten funktionieren auch mit einer nicht ausgewählten Maus."
+
+msgid "Keymaps folder"
+msgstr "Keymap-Ordner"
+
+msgid "Choose a keymaps folder"
+msgstr "Keymap-Ordner auswählen"

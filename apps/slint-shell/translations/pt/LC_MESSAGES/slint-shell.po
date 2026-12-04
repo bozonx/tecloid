@@ -3765,3 +3765,9 @@ msgstr "Sem acesso · Fora das regras do Tecloid"
 
 msgid "If Ctrl, Shift or Alt is already active, it works with the mouse even if you leave the mouse unselected."
 msgstr "Se Ctrl, Shift ou Alt já estiver ativo, funciona com o rato mesmo que este não esteja selecionado."
+
+msgid "Keymaps folder"
+msgstr "Pasta de keymaps"
+
+msgid "Choose a keymaps folder"
+msgstr "Escolher uma pasta de keymaps"

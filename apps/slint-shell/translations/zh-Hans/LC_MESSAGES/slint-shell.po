@@ -3685,3 +3685,9 @@ msgstr "无法访问 · 不在 Tecloid 规则范围内"
 
 msgid "If Ctrl, Shift or Alt is already active, it works with the mouse even if you leave the mouse unselected."
 msgstr "如果 Ctrl、Shift 或 Alt 已生效，即使未选择鼠标，也可以配合鼠标使用。"
+
+msgid "Keymaps folder"
+msgstr "键位映射文件夹"
+
+msgid "Choose a keymaps folder"
+msgstr "选择键位映射文件夹"

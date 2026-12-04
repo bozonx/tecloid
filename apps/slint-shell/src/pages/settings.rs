@@ -244,6 +244,9 @@ form! {
         load |s| s.linux_ydotool_path.clone(), store |t, v| t.linux_ydotool_path = v.trim().into();
     xdotool: String = get_xdotool_path / set_xdotool_path,
         load |s| s.linux_xdotool_path.clone(), store |t, v| t.linux_xdotool_path = v.trim().into();
+    keymaps_dir: String = get_keymaps_dir / set_keymaps_dir,
+        load |s| s.keymaps_dir.clone().unwrap_or_default(),
+        store |t, v| t.keymaps_dir = path(v);
     keyboard: String = get_keyboard_device_path / set_keyboard_device_path,
         load |s| form_device(&s.input_device_paths, DeviceRole::Keyboard).unwrap_or_default(),
         store |t, v| set_form_device(&mut t.input_device_paths, v, DeviceRole::Keyboard);
@@ -999,8 +1002,51 @@ pub(super) fn bind(ui: &SettingsWindow, document: &Rc<Document>) {
     {
         let config = document.read();
         e.set_settings_dir(config.paths().settings_dir().display().to_string().into());
-        e.set_keymaps_dir(config.paths().keymaps_dir().display().to_string().into());
+        e.set_default_keymaps_dir(
+            config
+                .paths()
+                .default_keymaps_dir()
+                .display()
+                .to_string()
+                .into(),
+        );
     }
+    let choose_weak = ui.as_weak();
+    e.on_choose_keymaps_dir(move || {
+        let Some(ui) = choose_weak.upgrade() else {
+            return;
+        };
+        let e = ui.global::<SettingsEditor>();
+        if e.get_choosing_keymaps_dir() {
+            return;
+        }
+        let title = ui
+            .global::<crate::ui::Locale>()
+            .invoke_text(Msg::ChooseKeymapsFolder.to_ui())
+            .to_string();
+        e.set_choosing_keymaps_dir(true);
+        let weak = ui.as_weak();
+        std::thread::spawn(move || {
+            let picked = tecloid_core::platform::file_chooser::pick(&title, true);
+            if let Err(error) = slint::invoke_from_event_loop(move || {
+                let Some(ui) = weak.upgrade() else { return };
+                let e = ui.global::<SettingsEditor>();
+                e.set_choosing_keymaps_dir(false);
+                match picked {
+                    Ok(Some(path)) => {
+                        e.set_keymaps_dir(path.to_string_lossy().as_ref().into());
+                        e.invoke_save();
+                    }
+                    Ok(None) => {}
+                    Err(error) => {
+                        eprintln!("Failed to choose keymaps folder: {error}");
+                    }
+                }
+            }) {
+                eprintln!("Keymaps folder choice arrived after event loop ended: {error}");
+            }
+        });
+    });
     refresh(ui, document, &mut state.borrow_mut(), true);
     refresh_devices(ui);
 

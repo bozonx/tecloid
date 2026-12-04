@@ -350,6 +350,7 @@ pub enum Msg {
     ScriptNotExecutable,
     ChooseCommandScript,
     ChooseCommandDirectory,
+    ChooseKeymapsFolder,
     ActionUnavailable,
     ActionUnavailableNamed(String),
     /// A `sys:` action macOS has no API for was ignored.
@@ -599,6 +600,7 @@ impl Msg {
             Self::ScriptNotExecutable => ("script-not-executable", empty(), 0),
             Self::ChooseCommandScript => ("choose-command-script", empty(), 0),
             Self::ChooseCommandDirectory => ("choose-command-directory", empty(), 0),
+            Self::ChooseKeymapsFolder => ("choose-keymaps-folder", empty(), 0),
             Self::ActionUnavailableNamed(action) => ("action-unavailable-named", action.clone(), 0),
             Self::ActionUnavailable => ("action-unavailable", empty(), 0),
             Self::ActionUnsupportedMacos => ("action-unsupported-macos", empty(), 0),

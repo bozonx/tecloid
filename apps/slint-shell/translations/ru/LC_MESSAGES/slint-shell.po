@@ -199,10 +199,16 @@ msgid "xdotool path"
 msgstr "Путь к xdotool"
 
 msgid "Settings directory: {}"
-msgstr "Каталог настроек: {}"
+msgstr "Папка настроек: {}"
 
 msgid "Keymaps directory: {}"
-msgstr "Каталог Keymap: {}"
+msgstr "Папка Keymap: {}"
+
+msgid "Keymaps folder"
+msgstr "Папка Keymap"
+
+msgid "Choose a keymaps folder"
+msgstr "Выберите папку Keymap"
 
 msgid "Save settings"
 msgstr "Сохранить настройки"
@@ -949,7 +955,7 @@ msgid "Quick Actions"
 msgstr "Быстрые действия"
 
 msgid "Reusable shell commands for the current keymap. On Linux they run through sh -lc after you explicitly allow them. Shell commands run one at a time, with a 30-second limit, in your home directory."
-msgstr "Переиспользуемые shell-команды текущего Keymap. На Linux они запускаются через sh -lc после явного разрешения. Shell-команды выполняются по одной, с лимитом 30 секунд, в домашнем каталоге."
+msgstr "Переиспользуемые shell-команды текущего Keymap. На Linux они запускаются через sh -lc после явного разрешения. Shell-команды выполняются по одной, с лимитом 30 секунд, в домашней папке."
 
 msgid "Shell commands are allowed for this version of the current keymap."
 msgstr "Shell-команды разрешены для текущей версии этого Keymap."

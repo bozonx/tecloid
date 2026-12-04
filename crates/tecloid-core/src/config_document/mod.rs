@@ -88,10 +88,16 @@ pub struct ConfigDocument {
 }
 
 impl ConfigDocument {
-    pub fn load(paths: StoragePaths) -> Result<Self, ConfigError> {
+    pub fn load(mut paths: StoragePaths) -> Result<Self, ConfigError> {
         paths.ensure().map_err(ConfigError::Io)?;
         let settings_text = paths.load_config().map_err(ConfigError::Io)?;
         let settings = settings::parse(&settings_text).map_err(ConfigError::Parse)?;
+        paths.set_keymaps_dir(
+            settings
+                .keymaps_dir
+                .as_deref()
+                .map(std::path::PathBuf::from),
+        );
         #[cfg(target_os = "linux")]
         let settings = if settings_text.is_empty() {
             AppSettings {
@@ -215,6 +221,8 @@ impl ConfigDocument {
         edit(&mut updated);
         settings::validate(&updated).map_err(ConfigError::Invalid)?;
         if self.staged {
+            self.paths
+                .set_keymaps_dir(updated.keymaps_dir.as_deref().map(std::path::PathBuf::from));
             self.settings = updated;
             return Ok(());
         }
@@ -235,6 +243,8 @@ impl ConfigDocument {
             return Err(ConfigError::Io(error));
         }
         crate::gamemode::set_settings(&updated.game_mode, updated.in_development);
+        self.paths
+            .set_keymaps_dir(updated.keymaps_dir.as_deref().map(std::path::PathBuf::from));
         self.settings = updated;
         Ok(())
     }

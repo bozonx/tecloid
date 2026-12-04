@@ -172,6 +172,7 @@
   "config/$defs/KeymapsDoc/properties": [
     "auto",
     "commandsAllowed",
+    "folder",
     "manualKeymap",
     "mode",
     "order"
@@ -181,6 +182,9 @@
   ],
   "config/$defs/KeymapsDoc/properties/commandsAllowed/type": [
     "array"
+  ],
+  "config/$defs/KeymapsDoc/properties/folder/type": [
+    "string"
   ],
   "config/$defs/KeymapsDoc/properties/manualKeymap/type": [
     "string"

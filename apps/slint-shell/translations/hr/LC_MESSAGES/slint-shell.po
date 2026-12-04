@@ -3757,3 +3757,9 @@ msgstr "Nema pristupa · Izvan pravila Tecloida"
 
 msgid "If Ctrl, Shift or Alt is already active, it works with the mouse even if you leave the mouse unselected."
 msgstr "Ako je Ctrl, Shift ili Alt već aktivan, radi s mišem čak i ako miš nije odabran."
+
+msgid "Keymaps folder"
+msgstr "Mapa keymapa"
+
+msgid "Choose a keymaps folder"
+msgstr "Odaberite mapu keymapa"

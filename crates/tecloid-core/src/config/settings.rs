@@ -152,6 +152,13 @@ impl DevicesDoc {
 #[derive(Serialize, Deserialize)]
 #[serde(rename_all = "camelCase", deny_unknown_fields, default)]
 struct KeymapsDoc {
+    /// Custom folder for user keymap files; missing uses the default data folder.
+    #[serde(
+        skip_serializing_if = "Option::is_none",
+        deserialize_with = "schema::non_null"
+    )]
+    #[cfg_attr(test, schemars(with = "String"))]
+    folder: Option<String>,
     mode: KeymapMode,
     /// Keymap used in manual mode; missing: none chosen yet.
     #[serde(
@@ -540,6 +547,10 @@ fn from_doc(doc: ConfigDoc) -> Result<AppSettings, String> {
         macro_timeout_ms: timing.macro_timeout_ms,
         input_device_paths: keyboard_device,
         input_mouse_device_paths: mouse_device,
+        keymaps_dir: keymaps
+            .folder
+            .map(|value| value.trim().to_owned())
+            .filter(|value| !value.is_empty()),
         editing_keymap_id: None,
         keymap_mode: keymaps.mode,
         manual_keymap_id: keymap_ref(keymaps.manual_keymap, "settings.keymaps.manualKeymap")?,
@@ -622,6 +633,7 @@ fn to_doc(settings: &AppSettings) -> ConfigDoc {
                 macro_timeout_ms: settings.macro_timeout_ms,
             },
             keymaps: KeymapsDoc {
+                folder: filled(&settings.keymaps_dir),
                 mode: settings.keymap_mode,
                 manual_keymap: filled(&settings.manual_keymap_id),
                 order: unique_ids(&settings.keymap_order),

@@ -22,6 +22,7 @@ pub const CONFIG_FILE: &str = "config.json";
 pub struct StoragePaths {
     config_dir: PathBuf,
     data_dir: PathBuf,
+    keymaps_dir_override: Option<PathBuf>,
 }
 
 impl StoragePaths {
@@ -60,7 +61,17 @@ impl StoragePaths {
         Self {
             config_dir,
             data_dir,
+            keymaps_dir_override: None,
         }
+    }
+
+    pub fn with_keymaps_dir(mut self, dir: Option<PathBuf>) -> Self {
+        self.set_keymaps_dir(dir);
+        self
+    }
+
+    pub fn set_keymaps_dir(&mut self, dir: Option<PathBuf>) {
+        self.keymaps_dir_override = dir.filter(|p| !p.as_os_str().is_empty());
     }
 
     pub fn config_path(&self) -> PathBuf {
@@ -75,8 +86,14 @@ impl StoragePaths {
         &self.data_dir
     }
 
-    pub fn keymaps_dir(&self) -> PathBuf {
+    pub fn default_keymaps_dir(&self) -> PathBuf {
         self.data_dir.join("keymaps")
+    }
+
+    pub fn keymaps_dir(&self) -> PathBuf {
+        self.keymaps_dir_override
+            .clone()
+            .unwrap_or_else(|| self.default_keymaps_dir())
     }
 
     pub fn ensure(&self) -> Result<(), String> {

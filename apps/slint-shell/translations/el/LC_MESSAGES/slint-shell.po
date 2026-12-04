@@ -3756,3 +3756,9 @@ msgstr "Χωρίς πρόσβαση · Εκτός κανόνων Tecloid"
 
 msgid "If Ctrl, Shift or Alt is already active, it works with the mouse even if you leave the mouse unselected."
 msgstr "Αν το Ctrl, το Shift ή το Alt είναι ήδη ενεργό, λειτουργεί με το ποντίκι ακόμη κι αν δεν το έχετε επιλέξει."
+
+msgid "Keymaps folder"
+msgstr "Φάκελος keymap"
+
+msgid "Choose a keymaps folder"
+msgstr "Επιλέξτε φάκελο keymap"

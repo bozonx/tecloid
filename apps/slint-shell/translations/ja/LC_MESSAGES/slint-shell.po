@@ -3696,3 +3696,9 @@ msgstr "アクセス不可 · Tecloid ルール対象外"
 
 msgid "If Ctrl, Shift or Alt is already active, it works with the mouse even if you leave the mouse unselected."
 msgstr "Ctrl、Shift、Alt がすでに有効なら、マウスを選択しなくても組み合わせて使えます。"
+
+msgid "Keymaps folder"
+msgstr "キーマップフォルダー"
+
+msgid "Choose a keymaps folder"
+msgstr "キーマップフォルダーを選択"

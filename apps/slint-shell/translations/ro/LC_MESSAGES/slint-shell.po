@@ -3774,3 +3774,9 @@ msgstr "Fără acces · În afara regulilor Tecloid"
 
 msgid "If Ctrl, Shift or Alt is already active, it works with the mouse even if you leave the mouse unselected."
 msgstr "Dacă Ctrl, Shift sau Alt este deja activă, tasta funcționează cu mouse-ul chiar dacă acesta nu este selectat."
+
+msgid "Keymaps folder"
+msgstr "Dosar keymap"
+
+msgid "Choose a keymaps folder"
+msgstr "Alegeți un dosar keymap"

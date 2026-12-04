@@ -245,6 +245,10 @@
           },
           "type": "array"
         },
+        "folder": {
+          "description": "Custom folder for user keymap files; missing uses the default data folder.",
+          "type": "string"
+        },
         "manualKeymap": {
           "description": "Keymap used in manual mode; missing: none chosen yet.",
           "type": "string"

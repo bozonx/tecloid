@@ -882,6 +882,8 @@ pub struct AppSettings {
     pub macro_timeout_ms: u64,
     pub input_device_paths: Vec<String>,
     pub input_mouse_device_paths: Vec<String>,
+    /// Custom folder for user keymap files; `None` uses the default data folder.
+    pub keymaps_dir: Option<String>,
     /// Keymap open for editing in this process; never persisted to config.json.
     pub editing_keymap_id: Option<String>,
     pub keymap_mode: KeymapMode,
@@ -961,6 +963,7 @@ impl Default for AppSettings {
             macro_timeout_ms: timing::DEFAULT_MACRO_TIMEOUT_MS,
             input_device_paths: Vec::new(),
             input_mouse_device_paths: Vec::new(),
+            keymaps_dir: None,
             editing_keymap_id: None,
             keymap_mode: KeymapMode::Manual,
             manual_keymap_id: None,

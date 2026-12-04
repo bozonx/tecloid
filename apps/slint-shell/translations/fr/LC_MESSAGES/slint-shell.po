@@ -3786,3 +3786,9 @@ msgstr "Accès refusé · Hors des règles de Tecloid"
 
 msgid "If Ctrl, Shift or Alt is already active, it works with the mouse even if you leave the mouse unselected."
 msgstr "Si Ctrl, Maj ou Alt est déjà actif, il fonctionne avec la souris même si elle n’est pas sélectionnée."
+
+msgid "Keymaps folder"
+msgstr "Dossier des keymaps"
+
+msgid "Choose a keymaps folder"
+msgstr "Choisir un dossier de keymaps"

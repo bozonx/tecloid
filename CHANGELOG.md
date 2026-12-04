@@ -5,6 +5,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 New entries go under `[Unreleased]`; `cargo release` turns it into a dated version section.
 
 ## [Unreleased]
+- The keymaps folder path can now be changed in Settings (`settings.keymaps.folder` in `config.json`), with a folder picker and reset-to-default button. Russian translations now use "папка" instead of "каталог".
 - The Mapper settings label specifies that automatic mapper activation happens when the application launches.
 - `sys:showClipboardHistory` falls back to `Meta+V` on Linux desktops without a built-in clipboard history backend.
 - On X11, center the Emoji and Quick actions popups on the monitor under the pointer.

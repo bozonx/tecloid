@@ -3729,3 +3729,9 @@ msgstr "Қолжетім жоқ · Tecloid ережелерінен тыс"
 
 msgid "If Ctrl, Shift or Alt is already active, it works with the mouse even if you leave the mouse unselected."
 msgstr "Ctrl, Shift немесе Alt белсенді болса, ол тінтуір таңдалмаса да, онымен бірге жұмыс істейді."
+
+msgid "Keymaps folder"
+msgstr "Keymap қалтасы"
+
+msgid "Choose a keymaps folder"
+msgstr "Keymap қалтасын таңдаңыз"

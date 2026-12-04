@@ -3767,3 +3767,9 @@ msgstr "Немає доступу · Поза правилами Tecloid"
 
 msgid "If Ctrl, Shift or Alt is already active, it works with the mouse even if you leave the mouse unselected."
 msgstr "Якщо Ctrl, Shift або Alt уже спрацював, він діє і з мишею, яку ви не вибрали."
+
+msgid "Keymaps folder"
+msgstr "Тека Keymap"
+
+msgid "Choose a keymaps folder"
+msgstr "Виберіть теку Keymap"
