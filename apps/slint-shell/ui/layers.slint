@@ -79,7 +79,7 @@ component ActionText inherits HorizontalLayout {
     Text {
         min-width: 0px;
         horizontal-stretch: 1;
-        text: root.kind == Assignment.transparent ? "" : root.kind == Assignment.swallow ? @tr("Suppress") : root.action;
+        text: root.kind == Assignment.transparent ? "" : root.kind == Assignment.swallow ? @tr("Swallow") : root.action;
         color: root.kind == Assignment.action ? Theme.text : Theme.muted;
         font-family: root.emoji ? Theme.emoji-font : "";
         font-size: root.emoji ? root.text-size + 3px : root.text-size;
@@ -137,7 +137,7 @@ component ExtraKeyLine inherits TouchArea {
                 min-width: 0px;
                 holds: root.item.holds && root.item.kind == Assignment.action;
                 // A row always has an assignment: removing it inherits.
-                text: root.item.kind == Assignment.swallow ? @tr("Suppress") : root.item.action;
+                text: root.item.kind == Assignment.swallow ? @tr("Swallow") : root.item.action;
                 clicked => { LayersEditor.pick-extra(root.index, false); }
             }
             VerticalLayout {
@@ -185,7 +185,7 @@ component KeyCap inherits Rectangle {
     accessible-role: button;
     accessible-label: root.cell.label + " (" + root.cell.code + ")";
     accessible-value: root.cell.code;
-    accessible-description: (root.cell.kind == Assignment.transparent ? @tr("Inherit") : root.cell.kind == Assignment.swallow ? @tr("Suppress") : root.cell.holds ? root.cell.action + ". " + @tr("Keep modifiers held until the layer is released") : root.cell.action) + ". " + @tr("Ctrl+X, then Ctrl+V on another key: swap their assignments");
+    accessible-description: (root.cell.kind == Assignment.transparent ? @tr("Inherit") : root.cell.kind == Assignment.swallow ? @tr("Swallow") : root.cell.holds ? root.cell.action + ". " + @tr("Keep modifiers held until the layer is released") : root.cell.action) + ". " + @tr("Ctrl+X, then Ctrl+V on another key: swap their assignments");
     accessible-action-default => { root.clicked(); }
     VerticalLayout {
         padding: Theme.space-xs;
@@ -234,7 +234,7 @@ component KeyCap inherits Rectangle {
         TooltipSurface {
             VerticalLayout { spacing: Theme.space-s;
                 Text { text: root.cell.code; color: Theme.text; }
-                if root.cell.kind != Assignment.transparent: HorizontalLayout { spacing: Theme.space-s; CategoryIcon { category: root.cell.category; } Text { text: root.cell.kind == Assignment.swallow ? @tr("Suppress") : root.cell.action; color: Theme.text; } }
+                if root.cell.kind != Assignment.transparent: HorizontalLayout { spacing: Theme.space-s; CategoryIcon { category: root.cell.category; } Text { text: root.cell.kind == Assignment.swallow ? @tr("Swallow") : root.cell.action; color: Theme.text; } }
                 if root.cell.holds: HorizontalLayout { spacing: Theme.space-s; VerticalLayout { alignment: center; HoldsMarker { } } Text { text: @tr("Keep modifiers held until the layer is released"); color: Theme.muted; } }
                 Text { text: @tr("Ctrl+X, then Ctrl+V on another key: swap their assignments"); color: Theme.muted; font-size: Theme.font-caption; }
             }

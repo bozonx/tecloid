@@ -256,10 +256,10 @@ msgid "Hold for"
 msgstr "Удерживать для"
 
 msgid "Swallow tap"
-msgstr "Подавлять нажатие"
+msgstr "Поглощать нажатие"
 
 msgid "Swallow hold"
-msgstr "Подавлять удержание"
+msgstr "Поглощать удержание"
 
 msgid "New layer name"
 msgstr "Имя нового слоя"
@@ -367,7 +367,7 @@ msgid "Transparent"
 msgstr "Прозрачное действие"
 
 msgid "Swallow"
-msgstr "Подавить"
+msgstr "Поглощать"
 
 msgid "Action"
 msgstr "Действие"
@@ -1555,7 +1555,7 @@ msgid "Choose a key or combination for the trigger"
 msgstr "Выберите клавишу или сочетание для триггера"
 
 msgid "Mouse buttons, media keys, and other triggers outside the main keyboard grid. Add a trigger, then choose its action, suppress it, or inherit its assignment from the lower layer."
-msgstr "Кнопки мыши, мультимедийные клавиши и другие триггеры вне основной сетки клавиатуры. Добавьте триггер и назначьте действие, подавление или наследование назначения из нижнего слоя."
+msgstr "Кнопки мыши, мультимедийные клавиши и другие триггеры вне основной сетки клавиатуры. Добавьте триггер и назначьте действие, поглощение или наследование назначения из нижнего слоя."
 
 msgid "You can enter emoji, any text, or Unicode symbols here. Drag an item from the palette onto a key to assign it."
 msgstr "Здесь можно вводить эмодзи, любой текст или символы Unicode. Перетащите символ из палитры на клавишу, чтобы назначить его."
@@ -3042,7 +3042,7 @@ msgid "Configure triggers"
 msgstr "Настроить триггеры"
 
 msgid "Mouse buttons, media keys, and other triggers outside the main keyboard grid. Add a trigger and choose its action or suppress it. Delete its row to inherit the assignment from the lower layer or base keymap."
-msgstr "Кнопки мыши, мультимедийные клавиши и другие триггеры вне основной сетки клавиатуры. Добавьте триггер и назначьте действие или подавление. Чтобы наследовать назначение из нижнего слоя или базового Keymap, удалите строку."
+msgstr "Кнопки мыши, мультимедийные клавиши и другие триггеры вне основной сетки клавиатуры. Добавьте триггер и назначьте действие или поглощение. Чтобы наследовать назначение из нижнего слоя или базового Keymap, удалите строку."
 
 msgid "Choose one key. Some keys depend on keyboard hardware and may be ignored by the system."
 msgstr "Выберите одну клавишу. Некоторые клавиши зависят от оборудования клавиатуры и могут игнорироваться системой."

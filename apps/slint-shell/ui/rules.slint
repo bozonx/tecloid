@@ -382,7 +382,7 @@ export component RulesPage inherits PageLayout {
                     HorizontalLayout { min-width: 0px; spacing: Theme.space-l; opacity: rule-active ? 1 : Theme.disabled-rule-opacity;
                         RuleCell { width: 180px; horizontal-stretch: 0; title: @tr("Trigger"); info: @tr("A trigger can be a single key or a combination, such as ShiftLeft+ControlLeft. The combination works in either press order and ends when any key is released."); value: rule.key; category: rule.key-category; clicked => { RulesEditor.open-dialog(index, RuleDialog.key); } }
                         Rectangle { width: 1px; background: Theme.divider; }
-                        RuleCell { title: @tr("Tap action"); info: @tr("Action performed when the trigger is pressed and released quickly without holding."); value: rule.tap; category: rule.tap-category; empty-text: rule.swallow-tap ? @tr("Suppress") : @tr("Do not process"); clicked => { RulesEditor.open-dialog(index, RuleDialog.tap); } }
+                        RuleCell { title: @tr("Tap action"); info: @tr("Action performed when the trigger is pressed and released quickly without holding."); value: rule.tap; category: rule.tap-category; empty-text: rule.swallow-tap ? @tr("Swallow") : @tr("Do not process"); clicked => { RulesEditor.open-dialog(index, RuleDialog.tap); } }
                         HoldField { enabled: rule.key != ""; rule-index: index; rule: rule; }
                         if !rule.is-chord || rule.double-tap != "": RuleCell { title: @tr("Double-tap action"); info: @tr("Action performed when the trigger is pressed twice quickly within the double-tap timeout."); value: rule.double-tap; category: rule.double-category; ghost-empty: true; clicked => { RulesEditor.open-dialog(index, RuleDialog.double-tap); } }
                         if rule.is-chord && rule.double-tap == "": Rectangle { horizontal-stretch: 1; min-width: 0px; preferred-width: 0px; }
@@ -437,8 +437,8 @@ export component RuleDialogOverlay inherits FocusScope {
                         private property <bool> native-hold: RulesEditor.hold-mode == HoldBehavior.none && !RulesEditor.swallow-tap;
                         enabled: held-form.active;
                         labels: self.native-hold
-                            ? [@tr("Trigger itself"), @tr("Don't press"), RulesEditor.hold != "" ? @tr("{} — change…", RulesEditor.hold) : @tr("Other key or combination…")]
-                            : [@tr("Don't press"), RulesEditor.hold != "" ? @tr("{} — change…", RulesEditor.hold) : @tr("Other key or combination…")];
+                            ? [@tr("Trigger itself"), @tr("Nothing"), RulesEditor.hold != "" ? @tr("{} — change…", RulesEditor.hold) : @tr("Other key or combination…")]
+                            : [@tr("Nothing"), RulesEditor.hold != "" ? @tr("{} — change…", RulesEditor.hold) : @tr("Other key or combination…")];
                         selected-index: RulesEditor.hold != "" ? (self.native-hold ? 2 : 1) : self.native-hold && RulesEditor.swallow-hold ? 1 : 0;
                         selected(index) => {
                             if index == (self.native-hold ? 2 : 1) {

@@ -234,11 +234,11 @@ export component PickerOverlay inherits DialogFrame {
                 Text { text: @tr("Behavior:"); color: Theme.muted; vertical-alignment: center; }
                 HorizontalLayout { padding: Theme.space-m; spacing: Theme.space-m; horizontal-stretch: 1;
                     if ActionPicker.allow-default: Button {
-                        text: ActionPicker.default-behavior == DefaultAssignmentBehavior.inherit ? @tr("Inherit") : ActionPicker.default-behavior == DefaultAssignmentBehavior.empty-cell ? @tr("Empty cell") : ActionPicker.default-behavior == DefaultAssignmentBehavior.no-action ? @tr("No separate action") : ActionPicker.default-behavior == DefaultAssignmentBehavior.layer-only ? @tr("Activate layer only") : @tr("Do not process");
+                        text: ActionPicker.default-behavior == DefaultAssignmentBehavior.inherit ? @tr("Inherit") : ActionPicker.default-behavior == DefaultAssignmentBehavior.empty-cell ? @tr("Empty cell") : ActionPicker.default-behavior == DefaultAssignmentBehavior.no-action ? @tr("Not set") : ActionPicker.default-behavior == DefaultAssignmentBehavior.layer-only ? @tr("Activate layer only") : @tr("Do not process");
                         primary: ActionPicker.behavior == PickerBehavior.native; accessible-item-selectable: true; accessible-item-selected: ActionPicker.behavior == PickerBehavior.native;
                         clicked => { ActionPicker.select-behavior(PickerBehavior.native); }
                     }
-                    if ActionPicker.allow-swallow: Button { text: @tr("Block"); primary: ActionPicker.behavior == PickerBehavior.swallow; accessible-item-selectable: true; accessible-item-selected: ActionPicker.behavior == PickerBehavior.swallow; clicked => { ActionPicker.select-behavior(PickerBehavior.swallow); } }
+                    if ActionPicker.allow-swallow: Button { text: @tr("Swallow"); primary: ActionPicker.behavior == PickerBehavior.swallow; accessible-item-selectable: true; accessible-item-selected: ActionPicker.behavior == PickerBehavior.swallow; clicked => { ActionPicker.select-behavior(PickerBehavior.swallow); } }
                     Button { text: ActionPicker.hold-action ? @tr("Assign held key") : @tr("Perform action"); primary: ActionPicker.behavior == PickerBehavior.action; accessible-item-selectable: true; accessible-item-selected: ActionPicker.behavior == PickerBehavior.action; clicked => { ActionPicker.select-behavior(PickerBehavior.action); } }
                 }
             }
