@@ -15,7 +15,7 @@ import { MenuEditor, MenusPage, MenuPreview, RemovePageDialog } from "menus.slin
 import { RuleDialogOverlay, RulesEditor, RulesPage } from "rules.slint";
 import { AppEntryDialog, AppEntryOverlay } from "conditions.slint";
 import { DragDrop, PaletteDrag } from "reorder.slint";
-import { CommandDialogOverlay, KeymapsFolderDialogOverlay, SettingsPage, SettingsEditor } from "settings-page.slint";
+import { CommandDialogOverlay, SettingsPage, SettingsEditor } from "settings-page.slint";
 import { DeviceDialog, DeviceDialogOverlay } from "device-picker.slint";
 import { ConfirmDialog, DialogFrame, IconButton, Badge, InlineEditors, MapperToggle, Divider, MenuSurface, MenuItem, NavButton, NavTab, TooltipText } from "controls.slint";
 import { Theme } from "theme.slint";
@@ -403,7 +403,6 @@ export component SettingsWindow inherits Window {
     LayerDialogOverlay {}
     AppEntryOverlay { width: 100%; height: 100%; }
     CommandDialogOverlay {}
-    KeymapsFolderDialogOverlay {}
     if DeviceDialog.open: DeviceDialogOverlay {
         error: SettingsEditor.message;
         discovery-error: SettingsEditor.device-discovery-error;

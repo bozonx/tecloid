@@ -96,6 +96,35 @@ impl StoragePaths {
             .unwrap_or_else(|| self.default_keymaps_dir())
     }
 
+    /// A new library must be listable and support creating keymap files.
+    pub(crate) fn check_keymaps_dir(&self, create_default: bool) -> Result<(), String> {
+        let dir = self.keymaps_dir();
+        if !dir.is_absolute() {
+            return Err(format!("keymaps folder is not absolute: {}", dir.display()));
+        }
+        // The library must never treat config.json as a keymap.
+        if dir == self.config_dir
+            || dir.canonicalize().ok().is_some_and(|dir| {
+                self.config_dir
+                    .canonicalize()
+                    .is_ok_and(|config| config == dir)
+            })
+        {
+            return Err("the settings folder cannot be used as the keymaps folder".into());
+        }
+        if create_default {
+            fs::create_dir_all(&dir)
+                .map_err(|error| format!("create keymaps folder {}: {error}", dir.display()))?;
+        }
+        for entry in fs::read_dir(&dir)
+            .map_err(|error| format!("read keymaps folder {}: {error}", dir.display()))?
+        {
+            entry.map_err(|error| format!("read entry in {}: {error}", dir.display()))?;
+        }
+        let _probe = TemporaryWrite::create(&dir.join(CONFIG_FILE))?;
+        Ok(())
+    }
+
     pub fn ensure(&self) -> Result<(), String> {
         fs::create_dir_all(&self.config_dir).map_err(|e| format!("create_dir_all: {e}"))?;
         fs::create_dir_all(&self.data_dir).map_err(|e| format!("create_dir_all: {e}"))?;

@@ -1,5 +1,7 @@
 //! Keymap library: creating, copying, renaming and deleting user keymaps.
 
+use std::path::{MAIN_SEPARATOR, Path, PathBuf};
+
 use crate::{
     config::{
         auto_switch,
@@ -72,6 +74,74 @@ fn normalized(text: &str) -> Option<String> {
 }
 
 impl ConfigDocument {
+    /// Switch libraries without carrying over the identity or trust of a keymap.
+    pub fn change_keymaps_dir(&mut self, folder: Option<&Path>) -> Result<(), ConfigError> {
+        self.require_external_operation()?;
+        let stored = folder
+            .map(|folder| {
+                if !folder.is_absolute() {
+                    return Err(ConfigError::Io(
+                        "the keymaps folder must be absolute".into(),
+                    ));
+                }
+                let value = folder.to_str().ok_or_else(|| {
+                    ConfigError::Io("the keymaps folder path is not valid UTF-8".into())
+                })?;
+                // Keep the last component intact through the existing config parser.
+                Ok(if value.trim_end() == value {
+                    value.to_owned()
+                } else {
+                    format!("{value}{MAIN_SEPARATOR}")
+                })
+            })
+            .transpose()?;
+        if stored == self.settings().keymaps_dir {
+            return Ok(());
+        }
+        let paths = self
+            .paths()
+            .clone()
+            .with_keymaps_dir(stored.as_ref().map(PathBuf::from));
+        let current = self.paths().keymaps_dir();
+        let next = paths.keymaps_dir();
+        let same_folder = current == next
+            || std::fs::canonicalize(&current).ok().is_some_and(|current| {
+                std::fs::canonicalize(&next).is_ok_and(|next| next == current)
+            });
+        if same_folder {
+            return self.update_settings(|settings| settings.keymaps_dir = stored);
+        }
+
+        let clean = match self.settings().editing_keymap_id.as_deref() {
+            Some(id) => self.load_keymap(id).is_ok_and(|saved| {
+                keymap_file::serialize(&saved) == keymap_file::serialize(self.keymap())
+            }),
+            None => *self.keymap() == KeymapPreset::initial(),
+        };
+        if !clean {
+            return Err(ConfigError::UnsavedKeymap);
+        }
+        paths
+            .check_keymaps_dir(stored.is_none())
+            .map_err(ConfigError::Io)?;
+
+        self.transaction(|draft| {
+            draft.update_settings(|settings| {
+                settings.keymaps_dir = stored;
+                settings.editing_keymap_id = None;
+                settings.manual_keymap_id = None;
+                settings.auto_default_keymap_id = None;
+                settings.commands_keymap_ids.clear();
+                for rule in &mut settings.auto_rules {
+                    if rule.keymap_id.is_some() {
+                        rule.enabled = false;
+                    }
+                }
+            })?;
+            draft.update_keymap(|keymap| *keymap = KeymapPreset::initial())
+        })
+    }
+
     /// Resolve a normal save without letting the shell interpret file conflicts.
     pub fn library_save_target(&self, baseline: Option<(&str, &str)>) -> LibrarySaveTarget {
         let Some(name) = self
@@ -484,6 +554,124 @@ impl ConfigDocument {
 mod tests {
     use super::*;
     use crate::config::names::NameIssue;
+
+    #[test]
+    fn switching_keymaps_folder_resets_selection_and_trust() {
+        use crate::config::model::{AutoRule, KeymapConditionSet};
+        use crate::storage::StoragePaths;
+
+        let dir = tempfile::tempdir().unwrap();
+        let paths = StoragePaths::new(dir.path().join("config"), dir.path().join("data"));
+        let next = dir.path().join("other");
+        let mut doc = ConfigDocument::load(paths.clone()).unwrap();
+        doc.save_current_keymap_as("Working").unwrap();
+        doc.load_library_for_editing("Working").unwrap();
+        let id = user_keymap_id("Working");
+        doc.update_settings(|settings| {
+            settings.manual_keymap_id = Some(id.clone());
+            settings.auto_default_keymap_id = Some(id.clone());
+            settings.set_commands_allowed(&id, true);
+            settings.auto_rules.push(AutoRule {
+                id: "one".into(),
+                keymap_id: Some(id.clone()),
+                enabled: true,
+                conditions: KeymapConditionSet::default(),
+            });
+        })
+        .unwrap();
+        let next_paths = paths.clone().with_keymaps_dir(Some(next.clone()));
+        let mut replacement = KeymapPreset::initial();
+        replacement.emoji_pages[0].name = "New library".into();
+        next_paths
+            .save_user_keymap("Working", &keymap_file::serialize(&replacement), false)
+            .unwrap();
+
+        // Reselecting the current library keeps its trust and working identity.
+        doc.change_keymaps_dir(Some(&paths.keymaps_dir())).unwrap();
+        assert!(doc.settings().commands_allowed(&id));
+        assert_eq!(
+            doc.settings().editing_keymap_id.as_deref(),
+            Some(id.as_str())
+        );
+
+        doc.change_keymaps_dir(Some(&next)).unwrap();
+        let settings = doc.settings();
+        assert_eq!(doc.paths().keymaps_dir(), next);
+        assert!(!settings.commands_allowed(&id));
+        assert!(settings.editing_keymap_id.is_none());
+        assert!(settings.manual_keymap_id.is_none());
+        assert!(settings.auto_default_keymap_id.is_none());
+        assert!(!settings.auto_rules[0].enabled);
+        assert_eq!(settings.auto_rules[0].keymap_id.as_ref(), Some(&id));
+        assert_eq!(doc.keymap(), &KeymapPreset::initial());
+        assert_eq!(
+            doc.load_keymap(&id).unwrap().emoji_pages[0].name,
+            "New library"
+        );
+        assert_eq!(
+            doc.runtime_config(&auto_switch::AutoSwitchContext::default())
+                .unwrap()
+                .keymap_id,
+            None
+        );
+
+        let reloaded = ConfigDocument::load(paths.clone()).unwrap();
+        assert_eq!(reloaded.paths().keymaps_dir(), next);
+        assert!(!reloaded.settings().commands_allowed(&id));
+        doc.change_keymaps_dir(None).unwrap();
+        assert_eq!(doc.paths().keymaps_dir(), paths.default_keymaps_dir());
+        assert_eq!(doc.keymap_ids().unwrap(), vec![id]);
+    }
+
+    #[test]
+    fn switching_keymaps_folder_rejects_bad_paths_and_unsaved_changes() {
+        use crate::storage::StoragePaths;
+
+        let dir = tempfile::tempdir().unwrap();
+        let paths = StoragePaths::new(dir.path().join("config"), dir.path().join("data"));
+        let mut doc = ConfigDocument::load(paths.clone()).unwrap();
+        doc.save_current_keymap_as("Working").unwrap();
+        doc.load_library_for_editing("Working").unwrap();
+        let config = paths.load_config().unwrap();
+        let file = paths.config_path();
+        let missing = dir.path().join("missing");
+        let config_dir = paths.settings_dir();
+        for bad in [
+            file.as_path(),
+            missing.as_path(),
+            config_dir.as_path(),
+            Path::new("relative"),
+        ] {
+            assert!(matches!(
+                doc.change_keymaps_dir(Some(bad)),
+                Err(ConfigError::Io(_))
+            ));
+        }
+        doc.update_keymap(|keymap| keymap.emoji_pages[0].name = "Unsaved".into())
+            .unwrap();
+        assert_eq!(
+            doc.change_keymaps_dir(Some(dir.path())),
+            Err(ConfigError::UnsavedKeymap)
+        );
+        assert_eq!(doc.keymap().emoji_pages[0].name, "Unsaved");
+        assert_eq!(doc.paths().keymaps_dir(), paths.default_keymaps_dir());
+        assert_eq!(paths.load_config().unwrap(), config);
+    }
+
+    #[cfg(unix)]
+    #[test]
+    fn keymaps_folder_with_trailing_space_survives_reload() {
+        use crate::storage::StoragePaths;
+
+        let dir = tempfile::tempdir().unwrap();
+        let paths = StoragePaths::new(dir.path().join("config"), dir.path().join("data"));
+        let folder = dir.path().join("keymaps ");
+        std::fs::create_dir(&folder).unwrap();
+        let mut doc = ConfigDocument::load(paths.clone()).unwrap();
+        doc.change_keymaps_dir(Some(&folder)).unwrap();
+        let reloaded = ConfigDocument::load(paths).unwrap();
+        assert_eq!(reloaded.paths().keymaps_dir(), folder);
+    }
 
     #[test]
     fn empty_library_files_are_rejected_without_changing_the_working_copy() {

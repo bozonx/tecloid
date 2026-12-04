@@ -28,8 +28,8 @@ description: Поддержка Tecloid в дистрибутивах Linux и �
 | CachyOS              | KDE Plasma 6   | 🟢        |                                                                                                            |
 | CachyOS              | GNOME          | 🟢        |                                                                                                            |
 | Debian               | GNOME          | 🟢        | Нужен GNOME Shell 46 и выше (Debian 13 и новее)                                                            |
-| Debian               | KDE Plasma 6   | ✅         | Debian 13 и новее (в Debian 12 — Plasma 5, не поддерживается)                                              |
-| Elementary OS        | Pantheon       | ❌         | Окружение Pantheon не поддерживается                                                                       |
+| Debian               | KDE Plasma 6   | ✅         | Debian 13 и новее (в Debian 12 с Plasma 5, не поддерживается)                                              |
+| Elementary OS        | Pantheon       | ❌         |                                                                                                            |
 | EndeavourOS          | Cinnamon (X11) | 🟢        | Только в сеансе X11                                                                                        |
 | EndeavourOS          | GNOME          | 🟢        |                                                                                                            |
 | EndeavourOS          | KDE Plasma 6   | 🟢        |                                                                                                            |
@@ -39,22 +39,22 @@ description: Поддержка Tecloid в дистрибутивах Linux и �
 | Fedora Kinoite       | KDE Plasma 6   | 🟢        | Рекомендуется установка из архива                                                                          |
 | Fedora Silverblue    | GNOME          | 🟢        | Рекомендуется установка из архива                                                                          |
 | KDE neon             | KDE Plasma 6   | 🟢        |                                                                                                            |
-| Kubuntu              | KDE Plasma 6   | 🟢        | Версия 25.04 и новее (в 24.04 — Plasma 5, не поддерживается)                                               |
+| Kubuntu              | KDE Plasma 6   | 🟢        | Версия 25.04 и новее (в 24.04 с Plasma 5, не поддерживается)                                               |
 | Linux Mint           | Cinnamon (X11) | ✅         |                                                                                                            |
-| Linux Mint           | MATE (X11)     | ❌         | Окружение MATE не поддерживается                                                                           |
-| Linux Mint           | XFCE (X11)     | ❌         | Окружение XFCE не поддерживается                                                                           |
+| Linux Mint           | MATE (X11)     | ❌         |                                                                                                            |
+| Linux Mint           | XFCE (X11)     | ❌         |                                                                                                            |
 | Manjaro              | GNOME          | 🟢        |                                                                                                            |
 | Manjaro              | KDE Plasma 6   | ✅         |                                                                                                            |
 | Manjaro              | XFCE (X11)     | ❌         |                                                                                                            |
-| MX Linux             | XFCE (X11)     | ❌         | Окружение XFCE не поддерживается, по умолчанию используется SysVinit (без systemd)                         |
-| MX Linux             | Fluxbox (X11)  | ❌         | Окружение Fluxbox не поддерживается                                                                        |
+| MX Linux             | XFCE (X11)     | ❌         | По умолчанию используется SysVinit (без systemd)                                                           |
+| MX Linux             | Fluxbox (X11)  | ❌         |                                                                                                            |
 | MX Linux             | KDE Plasma 6   | ❌         | По умолчанию используется SysVinit (без systemd)                                                           |
 | NixOS                | Любое          | ❌         | Нестандартные пути без FHS и декларативная настройка udev; нет пакета Nix, установка из архива не работает |
 | openSUSE Leap 16     | GNOME          | 🟢        |                                                                                                            |
 | openSUSE Leap 16     | KDE Plasma 6   | 🟢        |                                                                                                            |
 | openSUSE Tumbleweed  | GNOME          | 🟢        |                                                                                                            |
 | openSUSE Tumbleweed  | KDE Plasma 6   | 🟢        |                                                                                                            |
-| Pop!\_OS             | COSMIC         | ❌         | Окружение COSMIC не поддерживается                                                                         |
+| Pop!\_OS             | COSMIC         | ❌         |                                                                                                            |
 | SteamOS (Steam Deck) | KDE Plasma 6   | 🟢        | Только в сеансе Wayland; по умолчанию режим рабочего стола работает на X11                                 |
 | TUXEDO OS            | KDE Plasma 6   | 🟢        |                                                                                                            |
 | Ubuntu               | GNOME          | ✅         | Нужен GNOME Shell от версии 46 (Ubuntu 24.04 и новее)                                                      |

@@ -244,9 +244,6 @@ form! {
         load |s| s.linux_ydotool_path.clone(), store |t, v| t.linux_ydotool_path = v.trim().into();
     xdotool: String = get_xdotool_path / set_xdotool_path,
         load |s| s.linux_xdotool_path.clone(), store |t, v| t.linux_xdotool_path = v.trim().into();
-    keymaps_dir: String = get_keymaps_dir / set_keymaps_dir,
-        load |s| s.keymaps_dir.clone().unwrap_or_default(),
-        store |t, v| t.keymaps_dir = path(v);
     keyboard: String = get_keyboard_device_path / set_keyboard_device_path,
         load |s| form_device(&s.input_device_paths, DeviceRole::Keyboard).unwrap_or_default(),
         store |t, v| set_form_device(&mut t.input_device_paths, v, DeviceRole::Keyboard);
@@ -902,6 +899,18 @@ pub(crate) fn prepare_mapper_start(ui: &SettingsWindow) -> bool {
     false
 }
 
+fn apply_keymaps_dir(ui: &SettingsWindow, document: &Document, path: Option<&std::path::Path>) {
+    let result = document.edit_library(|config| config.change_keymaps_dir(path));
+    let folder = document
+        .read()
+        .settings()
+        .keymaps_dir
+        .clone()
+        .unwrap_or_default();
+    ui.global::<SettingsEditor>().set_keymaps_dir(folder.into());
+    crate::notifications::report(ui, &super::outcome(&result, Msg::None));
+}
+
 pub(super) fn bind(ui: &SettingsWindow, document: &Rc<Document>) {
     input_selection::bind(ui, document);
     let state = Rc::new(RefCell::new(State::default()));
@@ -1001,6 +1010,14 @@ pub(super) fn bind(ui: &SettingsWindow, document: &Rc<Document>) {
     e.set_default_macro_timeout(defaults.macro_timeout.clone().into());
     {
         let config = document.read();
+        e.set_keymaps_dir(
+            config
+                .settings()
+                .keymaps_dir
+                .as_deref()
+                .unwrap_or("")
+                .into(),
+        );
         e.set_settings_dir(config.paths().settings_dir().display().to_string().into());
         e.set_default_keymaps_dir(
             config
@@ -1027,24 +1044,34 @@ pub(super) fn bind(ui: &SettingsWindow, document: &Rc<Document>) {
         e.set_choosing_keymaps_dir(true);
         let weak = ui.as_weak();
         std::thread::spawn(move || {
-            let picked = tecloid_core::platform::file_chooser::pick(&title, true);
-            if let Err(error) = slint::invoke_from_event_loop(move || {
-                let Some(ui) = weak.upgrade() else { return };
+            let picked =
+                tecloid_core::platform::file_chooser::pick(&title, true).and_then(|path| {
+                    path.map(|path| {
+                        path.into_os_string()
+                            .into_string()
+                            .map_err(|_| "folder path cannot be represented as UTF-8".to_owned())
+                    })
+                    .transpose()
+                });
+            let _ = weak.upgrade_in_event_loop(move |ui| {
                 let e = ui.global::<SettingsEditor>();
                 e.set_choosing_keymaps_dir(false);
                 match picked {
-                    Ok(Some(path)) => {
-                        e.set_keymaps_dir_draft(path.to_string_lossy().as_ref().into());
-                    }
+                    Ok(Some(path)) => e.invoke_apply_keymaps_dir(path.into()),
                     Ok(None) => {}
                     Err(error) => {
-                        eprintln!("Failed to choose keymaps folder: {error}");
+                        log::error!("choose keymaps folder: {error}");
+                        crate::notifications::report(&ui, &Msg::ConfigIo);
                     }
                 }
-            }) {
-                eprintln!("Keymaps folder choice arrived after event loop ended: {error}");
-            }
+            });
         });
+    });
+    on!(ui, e.on_apply_keymaps_dir, doc = document => |ui, path| {
+        apply_keymaps_dir(&ui, &doc, Some(std::path::Path::new(path.as_str())));
+    });
+    on!(ui, e.on_reset_keymaps_dir, doc = document => |ui| {
+        apply_keymaps_dir(&ui, &doc, None);
     });
     refresh(ui, document, &mut state.borrow_mut(), true);
     refresh_devices(ui);

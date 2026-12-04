@@ -58,20 +58,29 @@ pub fn pick(title: &str, directory: bool) -> Result<Option<PathBuf>, String> {
         .body()
         .deserialize()
         .map_err(|e| format!("file chooser: {e}"))?;
-    if status != 0 {
-        return Ok(None);
+    match status {
+        0 => {}
+        1 => return Ok(None),
+        _ => return Err(format!("file chooser returned response {status}")),
     }
     let uris: Vec<String> = results
         .get("uris")
         .and_then(|value| value.try_clone().ok())
         .and_then(|value| value.try_into().ok())
         .unwrap_or_default();
-    Ok(uris.first().and_then(|uri| file_path(uri)))
+    uris.first()
+        .and_then(|uri| file_path(uri))
+        .map(Some)
+        .ok_or_else(|| "file chooser did not return a local path".into())
 }
 
 /// Local path of a `file://` URI, percent-decoded.
 fn file_path(uri: &str) -> Option<PathBuf> {
     let encoded = uri.strip_prefix("file://")?;
+    let encoded = encoded.strip_prefix("localhost").unwrap_or(encoded);
+    if !encoded.starts_with('/') {
+        return None;
+    }
     let bytes = encoded.as_bytes();
     let mut decoded = Vec::with_capacity(bytes.len());
     let mut i = 0;
@@ -106,6 +115,11 @@ mod tests {
             file_path("file:///tmp/%D1%84.sh"),
             Some(PathBuf::from("/tmp/ф.sh"))
         );
+        assert_eq!(
+            file_path("file://localhost/tmp/keymaps"),
+            Some(PathBuf::from("/tmp/keymaps"))
+        );
+        assert_eq!(file_path("file://server/tmp/keymaps"), None);
         assert_eq!(file_path("https://example.com"), None);
     }
 }

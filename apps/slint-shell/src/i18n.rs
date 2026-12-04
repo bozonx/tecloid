@@ -723,6 +723,7 @@ impl From<&ConfigError> for Msg {
     fn from(error: &ConfigError) -> Self {
         match error {
             ConfigError::EditConflict => Self::ConfigEditConflict,
+            ConfigError::UnsavedKeymap => Self::SaveKeymapFirst,
             ConfigError::Menu(issue) => Self::MenuIssue(*issue),
             ConfigError::Macro(issue) => Self::MacroIssue(*issue),
             ConfigError::Name(kind, issue) => Self::Name(*kind, *issue),

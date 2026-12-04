@@ -40,6 +40,8 @@ pub enum ConfigError {
     ExtraKey(ExtraKeyIssue),
     /// The edited data no longer matches the editor snapshot.
     EditConflict,
+    /// A working keymap must be saved or discarded before switching libraries.
+    UnsavedKeymap,
 }
 
 /// Why a key cannot become an extra key row of a layer.
@@ -69,6 +71,7 @@ impl fmt::Display for ConfigError {
             },
             Self::ExtraKey(issue) => write!(f, "invalid extra key: {issue:?}"),
             Self::EditConflict => write!(f, "configuration changed since editing started"),
+            Self::UnsavedKeymap => write!(f, "the working keymap has unsaved changes"),
         }
     }
 }
