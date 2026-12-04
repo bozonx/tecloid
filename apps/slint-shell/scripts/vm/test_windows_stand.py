@@ -14,7 +14,7 @@ import json
 from unittest.mock import Mock, patch
 
 import importlib.util
-from vmlib import Report, StepFailed, Vm
+from vmlib import Report, StepFailed, StepSkipped, Vm
 from windows_mapper import WindowsMapper, retry_guest_io
 import windows_autostart
 import windows_popups
@@ -25,10 +25,45 @@ spec.loader.exec_module(run_windows)
 
 
 class WindowsStandTests(unittest.TestCase):
+    def test_missing_hardware_leaves_a_required_scenario_incomplete(self):
+        report = Report()
+        report.require(("audio",))
+        skipped = Mock(side_effect=StepSkipped("no render endpoint"))
+        with contextlib.redirect_stdout(io.StringIO()):
+            self.assertFalse(report.step("audio", skipped, fatal=True))
+        self.assertEqual(report.steps, [("audio", "skipped", "no render endpoint")])
+        self.assertEqual(report.incomplete, ["audio"])
+        self.assertTrue(report.unsuccessful)
+
+    def test_focused_run_can_require_multiple_mapper_scenarios(self):
+        report = Report()
+        vm = Mock(logs=Path("test-logs"))
+        probe = WindowsMapper(vm, Mock(return_value="True"), report)
+        probe.mapper = Mock()
+        probe.receiver = Mock()
+        probe.command = Mock(return_value={"ok": True})
+        probe.window_actions = Mock(return_value="window actions verified")
+        probe.volume_actions = Mock(side_effect=StepSkipped("no render endpoint"))
+        probe.altgr = Mock()
+        names = ["mapper-window-actions", "mapper-volume-actions"]
+        with contextlib.redirect_stdout(io.StringIO()):
+            probe.run(extended=True, only=names)
+        probe.window_actions.assert_called_once_with()
+        probe.volume_actions.assert_called_once_with()
+        probe.altgr.assert_not_called()
+        self.assertEqual(report.required, set(names))
+        self.assertEqual(report.incomplete, ["mapper-volume-actions"])
+        with tempfile.TemporaryDirectory() as directory, contextlib.redirect_stdout(io.StringIO()):
+            path = Path(directory) / "result.txt"
+            report.write([], path, required_label="Selected mapper scenarios")
+            summary = path.read_text(encoding="utf-8")
+        self.assertIn("Selected mapper scenarios: INCOMPLETE", summary)
+        self.assertNotIn("Acceptance:", summary)
+
     def test_extended_suite_skips_s3_only_for_the_configured_stand(self):
         reason = 'Graphics driver disables S3'
         vm = Mock(get=Mock(return_value=reason), logs=Path('test-logs'))
-        for only in (None, 'mapper-suspend-resume'):
+        for only in (None, ['mapper-suspend-resume']):
             with self.subTest(only=only), contextlib.redirect_stdout(io.StringIO()):
                 report = Report()
                 probe = WindowsMapper(vm, Mock(return_value='True'), report)

@@ -214,7 +214,8 @@ def main():
                         help="smoke (default), full checks, release input/popups, mapper diagnostics, autostart only, or UI scenarios only")
     parser.add_argument("--memory", type=int, help="guest RAM in MiB; overrides vm.json for this run only")
     parser.add_argument("--mapper-from", help="mapper-only diagnostics: begin at this named scenario")
-    parser.add_argument("--mapper-only", help="mapper-only diagnostics: run just this named scenario")
+    parser.add_argument("--mapper-only", action="append", metavar="SCENARIO",
+                        help="run the named mapper scenario (repeat to select more than one)")
     parser.add_argument("--extended", action="store_true", help="also check lock/unlock, S3, sustained mapper load and whole-tree termination")
     parser.add_argument("--stress-seconds", type=int, default=180, help="extended mapper load duration")
     parser.add_argument("--previous-package", type=Path, help="previous released ZIP; WINDOWS-SHA256SUMS must be alongside it")
@@ -514,14 +515,17 @@ Remove-Item $stage -Recurse -Force
         f"Popup shell build: {'none' if args.suite in ('mapper', 'ui') else 'release' if args.suite in ('full', 'release', 'autostart') else 'debug'}",
         f"Native tests/clippy/package lifecycle: {'included' if args.suite == 'full' else 'not included in this suite'}",
         f"Mapper from: {args.mapper_from or 'beginning'}",
-        f"Mapper only: {args.mapper_only or 'all'}",
+        f"Mapper only: {', '.join(args.mapper_only or ()) or 'all'}",
         f"Extended: {args.extended}; stress seconds: {args.stress_seconds}",
         f"Memory: {vm.get('memory', 6144)} MiB",
         f"Logs: {vm.logs}",
         "",
         summary.getvalue().strip(),
     ]
-    report.write(header, result_path("windows", vm.name))
+    report.write(
+        header, result_path("windows", vm.name),
+        required_label="Selected mapper scenarios" if args.mapper_only else "Acceptance",
+    )
     raise SystemExit(1 if report.unsuccessful else 0)
 
 

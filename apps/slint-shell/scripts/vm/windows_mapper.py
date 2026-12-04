@@ -9,7 +9,7 @@ import subprocess
 import time
 from datetime import datetime
 
-from vmlib import KEYBOARD_PORT, StepFailed, wait_for
+from vmlib import KEYBOARD_PORT, StepFailed, StepSkipped, wait_for
 from text_corpus import TEXT_CORPUS
 
 WORK = r"D:\tecloid-e2e\out"
@@ -276,8 +276,7 @@ class WindowsMapper:
     def volume_actions(self):
         original = self.receiver("volume")["volume"]
         if original is None:
-            self.report.skip("mapper-volume-endpoint", "guest exposes no default render endpoint")
-            return "volume actions not exercised"
+            raise StepSkipped("guest exposes no default render endpoint")
         self.config({"rules": [
             {"key": f"Digit{index}", "tapAction": action}
             for index, action in enumerate(("AudioVolumeUp", "AudioVolumeDown", "AudioVolumeMute"), 1)
@@ -338,14 +337,16 @@ class WindowsMapper:
             self.vm.qmp.click(0.5, 0.5)
             expect("secondary window owns foreground again", lambda state: state["peer_active"])
             state = snapshot()
-            monitor = state["peer_monitor"]
-            if state["monitor_count"] > 1:
+            def move_between_monitors():
+                if state["monitor_count"] < 2:
+                    raise StepSkipped("guest exposes only one monitor")
+                monitor = state["peer_monitor"]
                 self.vm.qmp.tap("s")
                 expect("secondary window moved to another monitor", lambda state: state["peer_monitor"] != monitor)
                 self.vm.qmp.tap("p")
                 expect("secondary window returned to original monitor", lambda state: state["peer_monitor"] == monitor)
-            else:
-                self.report.skip("mapper-window-monitor", "guest exposes only one monitor")
+
+            self.report.step("mapper-window-monitor", move_between_monitors, fatal=True)
             self.vm.qmp.tap("c")
             expect("close secondary window", lambda state: not state["peer_open"])
         finally:
@@ -831,6 +832,8 @@ class WindowsMapper:
         return "real UAC/elevated target; synthetic marker blocked; ordinary mapper input recovers"
 
     def run(self, start_at=None, extended=False, stress_seconds=180, only=None):
+        selected = tuple(only or ())
+        selection = ", ".join(selected)
         wait_for("mapper stand", 30, lambda: "True" in self.ps(f"Test-Path {WORK}\\mapper\\ready", timeout=30))
         completed = False
         try:
@@ -870,13 +873,18 @@ class WindowsMapper:
             )
             if self.report.required:
                 self.report.require(name for name, _ in scenarios + extended_scenarios)
-            if only and only not in dict(scenarios + (extended_scenarios if extended else ())):
-                raise StepFailed(f"Unknown mapper scenario: {only}")
-            if start_at and start_at not in dict(scenarios + (extended_scenarios if extended else ())):
+                self.report.require(("mapper-window-monitor",))
+            elif selected:
+                self.report.require(selected)
+            available = dict(scenarios + (extended_scenarios if extended else ()))
+            unknown = [name for name in selected if name not in available]
+            if unknown:
+                raise StepFailed(f"Unknown mapper scenario: {', '.join(unknown)}")
+            if start_at and start_at not in available:
                 raise StepFailed(f"Unknown mapper scenario: {start_at}")
             for name, scenario in scenarios:
-                if only and name != only:
-                    self.report.skip(name, f"diagnostic run selects {only}")
+                if selected and name not in selected:
+                    self.report.skip(name, f"diagnostic run selects {selection}")
                     continue
                 if start_at and name != start_at:
                     self.report.skip(name, f"diagnostic run starts at {start_at}")
@@ -886,14 +894,14 @@ class WindowsMapper:
                 self.vm.qmp.screendump(self.vm.logs / f"{name}.png")
             if extended:
                 for name, scenario in extended_scenarios:
-                    if only and name != only:
-                        self.report.skip(name, f"diagnostic run selects {only}")
+                    if selected and name not in selected:
+                        self.report.skip(name, f"diagnostic run selects {selection}")
                         continue
                     if start_at and name != start_at:
                         self.report.skip(name, f"diagnostic run starts at {start_at}")
                         continue
                     start_at = None
-                    if name == "mapper-suspend-resume" and not only:
+                    if name == "mapper-suspend-resume" and not selected:
                         suspend_exclusion = self.vm.get("suspend_skip_reason")
                         if suspend_exclusion:
                             self.report.skip(name, suspend_exclusion)

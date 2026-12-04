@@ -99,7 +99,8 @@ try {
         if (-not $UiOnly) { $build += @('--bin', 'tecloid', '--example', 'windows-mapper-stand') }
         foreach ($example in $examples) { $build += @('--example', $example) }
         Invoke-Checked 'cargo' $build
-        if (-not $UiOnly) {
+        # The full suite runs these tests as part of cargo test --all-targets.
+        if (-not ($AllUi -or $UiOnly)) {
             Invoke-Checked 'cargo' @('test', '--locked', '-p', 'tecloid-core', '-p', 'slint-shell', '--lib', '--test', 'ipc')
         }
     }

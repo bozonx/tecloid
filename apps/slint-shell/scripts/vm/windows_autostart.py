@@ -79,8 +79,9 @@ def cycle(vm, ps, work, previous=None):
     ps(f"$ErrorActionPreference='Stop'; if (!(Test-Path '{executable}')) {{ throw 'Release shell missing' }}; "
        "if (Test-Path Env:TECLOID_DEV_DIR) { throw 'Startup requires non-isolated release build' }; "
        f"New-Item -Force '{RUN}' | Out-Null; "
-       f"Remove-ItemProperty '{APPROVED}' -Name '{APP_ID}' -ErrorAction SilentlyContinue; "
-       f"Remove-ItemProperty '{RUN}' -Name '{APP_ID}' -ErrorAction SilentlyContinue")
+       f"foreach ($key in @('{APPROVED}', '{RUN}')) {{ "
+       f"if ((Test-Path -LiteralPath $key) -and ((Get-Item -LiteralPath $key).GetValueNames() -contains '{APP_ID}')) {{ "
+       f"Remove-ItemProperty -LiteralPath $key -Name '{APP_ID}' }} }}")
 
     def toggle_startup(enable):
         task = 'Tecloid-Autostart-Settings'
@@ -101,8 +102,7 @@ def cycle(vm, ps, work, previous=None):
 
             def registered():
                 value = ps(
-                    f"$entry=Get-ItemProperty -LiteralPath '{RUN}' -Name '{APP_ID}' "
-                    f"-ErrorAction SilentlyContinue; if ($entry) {{ $entry.'{APP_ID}' }}",
+                    f"(Get-Item -LiteralPath '{RUN}').GetValue('{APP_ID}', '')",
                     timeout=20).strip()
                 return value == (f'"{executable}"' if enable else '')
             wait_for(f'Run value after setting startup to {enable}', 15, registered)

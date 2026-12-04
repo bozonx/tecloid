@@ -712,7 +712,14 @@ export component LibraryPage inherits PageLayout {
                 }
             }
         }
-        if KeymapLibrary.automatic: VerticalLayout { width: 340px; padding-bottom: Theme.page-padding; auto-rules-panel := AutoRulesPanel {} }
+        if KeymapLibrary.automatic: Rectangle {
+            width: 340px;
+            auto-rules-panel := AutoRulesPanel {
+                width: parent.width;
+                // Reserve room for the picker before adding bottom padding.
+                height: parent.height - min(Theme.page-padding, max(0px, parent.height - Theme.control-height-l));
+            }
+        }
     }
 }
 

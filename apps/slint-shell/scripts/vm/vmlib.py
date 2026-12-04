@@ -476,6 +476,10 @@ def receiver_text(raw):
     return result["text"]
 
 
+class StepSkipped(Exception):
+    """A scenario could not run because the environment lacks a prerequisite."""
+
+
 class Report:
     """Named steps with their outcome; failures do not stop later steps
     unless the caller says so."""
@@ -505,6 +509,10 @@ class Report:
             self.steps.append((name, "passed", detail or ""))
             print("passed" + (f" ({detail})" if detail else ""), flush=True)
             return True
+        except StepSkipped as error:
+            self.steps.append((name, "skipped", str(error)))
+            print(f"skipped ({error})", flush=True)
+            return False
         except (StepFailed, subprocess.SubprocessError, OSError, ValueError) as error:
             self.steps.append((name, "FAILED", str(error).strip()))
             print(f"FAILED\n    {str(error).strip()[:2000]}", flush=True)
@@ -529,7 +537,7 @@ class Report:
         return bool(self.failed or self.incomplete or
                     any(status == "BLOCKED" for _, status, _ in self.steps))
 
-    def write(self, header, path):
+    def write(self, header, path, *, required_label="Acceptance"):
         recorded = {name for name, _, _ in self.steps}
         for name in sorted(self.required - recorded):
             self.steps.append((name, "NOT RUN", "required scenario was not reached"))
@@ -542,7 +550,7 @@ class Report:
         summary = [f"Passed: {passed}, failed: {self.failed}, skipped: {skipped}, blocked/not run: {blocked}"]
         if self.required:
             status = "INCOMPLETE — " + ", ".join(self.incomplete) if self.incomplete else "FAILED" if self.failed else "COMPLETE"
-            summary.append("Acceptance: " + status)
+            summary.append(f"{required_label}: {status}")
         lines += ["", *summary]
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text("\n".join(lines) + "\n", encoding="utf-8")

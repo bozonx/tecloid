@@ -6,11 +6,14 @@ param(
 $ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName UIAutomationClient,UIAutomationTypes
 
-function Find-ByName($Parent, [string]$Name, $ControlType) {
+function Find-ByName($Windows, [string]$Name, $ControlType) {
     $condition = [Windows.Automation.AndCondition]::new(
         [Windows.Automation.PropertyCondition]::new([Windows.Automation.AutomationElement]::NameProperty, $Name),
         [Windows.Automation.PropertyCondition]::new([Windows.Automation.AutomationElement]::ControlTypeProperty, $ControlType))
-    return $Parent.FindFirst([Windows.Automation.TreeScope]::Descendants, $condition)
+    foreach ($window in $Windows) {
+        $element = $window.FindFirst([Windows.Automation.TreeScope]::Descendants, $condition)
+        if ($element) { return $element }
+    }
 }
 
 function Wait-Ui([string]$Description, [scriptblock]$Probe) {
@@ -39,26 +42,32 @@ try {
     } until ($ready -or (Get-Date) -ge $deadline)
     if (-not $ready) { throw 'Could not open Tecloid settings' }
 
-    $window = Wait-Ui 'Tecloid window' {
-        $process.Refresh()
-        if ($process.MainWindowHandle -ne 0) {
-            [Windows.Automation.AutomationElement]::FromHandle($process.MainWindowHandle)
-        }
+    $processCondition = [Windows.Automation.PropertyCondition]::new(
+        [Windows.Automation.AutomationElement]::ProcessIdProperty, $process.Id)
+    function Get-ShellWindows {
+        [Windows.Automation.AutomationElement]::RootElement.FindAll(
+            [Windows.Automation.TreeScope]::Children, $processCondition)
     }
-    $checkboxType = [Windows.Automation.ControlType]::CheckBox
-    $checkbox = Find-ByName $window 'Launch at login' $checkboxType
-    if (-not $checkbox) {
-        $settings = Wait-Ui 'Settings navigation' {
-            Find-ByName $window 'Settings' ([Windows.Automation.ControlType]::TabItem)
-        }
-        $settings.GetCurrentPattern([Windows.Automation.SelectionItemPattern]::Pattern).Select()
-        $checkbox = Wait-Ui 'Launch at login checkbox' {
-            Find-ByName $window 'Launch at login' $checkboxType
+    $checkbox = Wait-Ui 'Settings page or navigation' {
+        $windows = @(Get-ShellWindows)
+        $toggle = Find-ByName $windows 'Launch at login' ([Windows.Automation.ControlType]::CheckBox)
+        if ($toggle) { return $toggle }
+        $settings = Find-ByName $windows 'Settings' ([Windows.Automation.ControlType]::TabItem)
+        if ($settings) {
+            $settings.GetCurrentPattern([Windows.Automation.SelectionItemPattern]::Pattern).Select()
         }
     }
     $checkbox.GetCurrentPattern([Windows.Automation.TogglePattern]::Pattern).Toggle()
     Set-Content -LiteralPath $Result -Value 'toggled' -Encoding utf8
 } catch {
     Set-Content -LiteralPath $Result -Value "FAILED: $_" -Encoding utf8
+    if ($processCondition) {
+        foreach ($window in Get-ShellWindows) {
+            $window.FindAll([Windows.Automation.TreeScope]::Descendants,
+                [Windows.Automation.Condition]::TrueCondition) | ForEach-Object {
+                    "{0} {1}" -f $_.Current.ControlType.ProgrammaticName, $_.Current.Name
+                } | Add-Content -LiteralPath "$Result.tree" -Encoding utf8
+        }
+    }
     throw
 }

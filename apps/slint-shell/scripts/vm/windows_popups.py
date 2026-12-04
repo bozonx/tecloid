@@ -201,8 +201,15 @@ def check_popups(vm, ps, report, extended=False):
             report.step(name, lambda p=popup, k=key, t=text: select(p, k, t), fatal=True)
             vm.qmp.screendump(vm.logs / f"{name}.png")
         if extended:
-            report.step("popup-elevated-uipi", elevated_popup, fatal=True)
-            report.step("shell-explorer-restart", explorer_restart, fatal=True)
+            # These scenarios restore their own state. Keep collecting coverage
+            # after a failure; the report still fails the overall run.
+            for name, scenario in (("popup-elevated-uipi", elevated_popup),
+                                   ("shell-explorer-restart", explorer_restart)):
+                if not report.step(name, scenario):
+                    try:
+                        vm.qmp.screendump(vm.logs / f"{name}-failure.png")
+                    except (StepFailed, OSError):
+                        report.skip(f"{name}-diagnostics", "could not capture screenshot")
         else:
             for name in ("popup-elevated-uipi", "shell-explorer-restart"):
                 report.skip(name, "run with --extended")

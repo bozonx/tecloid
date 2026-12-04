@@ -499,6 +499,8 @@ clipboard in `undo-redo` and the pseudo-locale at 130% text scale. Use
 `check-windows-smoke.ps1 -UiOnly` on a Windows desktop. Each example has
 a 90-second timeout and its own log. The full suite also adds the release build,
 storage override and package lifecycle (100 popup cycles, resource checks).
+It runs the native unit and IPC tests once in its `cargo test --all-targets`
+step.
 `--extended` adds lock/unlock, S3, stress, process-tree kill, Notepad,
 mapper and popup UIPI, Explorer restart, and media keys through the default
 render endpoint when the guest exposes one. Set `"audio": true` in `vm.json`
@@ -509,7 +511,10 @@ For a development VM where `powercfg /a` reports that S3 is unavailable,
 set `suspend_skip_reason` in `vm.json` to record the reason. The extended
 suite reports suspend/resume as skipped on that VM. A focused
 `--suite mapper --extended --mapper-only mapper-suspend-resume` still runs the
-scenario. Release acceptance requires an S3-capable VM.
+scenario. Repeat `--mapper-only` to run several selected cases during the
+same boot. Release acceptance requires an S3-capable VM, two monitors and a
+default audio render endpoint. A skipped monitor or audio check leaves
+`--acceptance` incomplete.
 
 Windows `run-windows.py --suite full` and `--suite release` also reboot to check
 the current user's Run registration: enabled launch with working IPC and no
