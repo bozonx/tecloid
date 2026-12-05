@@ -480,7 +480,7 @@ and registers the interactive task `Tecloid-E2E`. Disable hibernation before
 saving the base image.
 
 ```sh
-apps/slint-shell/scripts/vm/run-windows.py --vm <vm-dir> [--suite smoke|full|release|mapper|autostart|ui] [--extended]
+apps/slint-shell/scripts/vm/run-windows.py --vm <vm-dir> [--suite smoke|full|release|mapper|autostart|ui|popups] [--extended]
 ```
 
 The runner packs the working tree (tracked + untracked, not ignored), builds in
@@ -503,7 +503,13 @@ It runs the native unit and IPC tests once in its `cargo test --all-targets`
 step.
 `--extended` adds lock/unlock, S3, stress, process-tree kill, Notepad,
 mapper and popup UIPI, Explorer restart, and media keys through the default
-render endpoint when the guest exposes one. Set `"audio": true` in `vm.json`
+render endpoint when the guest exposes one. To exercise popup UIPI and
+Explorer recovery on their own, use `--suite popups --extended`. It uses the
+release shell and the interactive receiver. Use `--skip-build` with this
+suite to rerun checks on the existing release executable. The report records
+its SHA-256. The UIPI check requires a visible
+refusal in the popup and verifies that ordinary text insertion still works.
+Set `"audio": true` in `vm.json`
 to attach an HDA device with silent output on the host. Host
 part self-test: `python3 -m unittest discover -s apps/slint-shell/scripts/vm -p test_windows_stand.py`.
 

@@ -6,6 +6,7 @@ New entries go under `[Unreleased]`; `cargo release` turns it into a dated versi
 
 ## [Unreleased]
 
+- Report when a Windows popup cannot type into an application that runs with higher privileges.
 - Keep the default keymap picker in automatic mode fully reachable at the minimum window size with enlarged text.
 - UI polish and copy consistency: renamed "Launch on startup" to "Launch at login", unified Russian "Duplicate…" to "Дублировать…", always label the device picker button "Select devices…", removed the duplicate Start/Stop button from the Mapper settings status card (now showing uptime on the right when running, startup blockers or readiness when stopped), removed redundant popup header titles in Emoji and Quick actions popups, replaced the Keymaps top-bar icon with a map icon, and matched the Settings hold-detection selector and label with the Rule advanced settings without the "(better for typing)" suffix.
 - The keymaps folder path can now be changed in Settings (`settings.keymaps.folder` in `config.json`), with a folder picker and reset-to-default button. Russian translations now use "папка" instead of "каталог".

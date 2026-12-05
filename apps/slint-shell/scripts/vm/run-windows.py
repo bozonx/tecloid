@@ -210,8 +210,10 @@ def validate_acceptance(args, suspend_exclusion=None):
 def main():
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     parser.add_argument("--vm", required=True, help="VM directory with vm.json")
-    parser.add_argument("--suite", choices=("smoke", "full", "release", "mapper", "autostart", "ui"), default="smoke",
-                        help="smoke (default), full checks, release input/popups, mapper diagnostics, autostart only, or UI scenarios only")
+    parser.add_argument("--suite", choices=("smoke", "full", "release", "mapper", "autostart", "ui", "popups"), default="smoke",
+                        help="smoke (default), full checks, release input/popups, mapper diagnostics, autostart only, UI scenarios only, or release popup scenarios only")
+    parser.add_argument("--skip-build", action="store_true",
+                        help="reuse the release executable already built in this VM for --suite popups")
     parser.add_argument("--memory", type=int, help="guest RAM in MiB; overrides vm.json for this run only")
     parser.add_argument("--mapper-from", help="mapper-only diagnostics: begin at this named scenario")
     parser.add_argument("--mapper-only", action="append", metavar="SCENARIO",
@@ -226,6 +228,8 @@ def main():
     parser.add_argument("--timeout", type=float, default=150,
                         help="minutes to wait for the guest run (the first build is slow)")
     args = parser.parse_args()
+    if args.skip_build and args.suite != "popups":
+        parser.error("--skip-build requires --suite popups")
     if args.mapper_from and args.suite != "mapper":
         parser.error("--mapper-from requires --suite mapper")
     if args.mapper_only and (args.suite != "mapper" or args.mapper_from):
@@ -405,6 +409,7 @@ Remove-Item $stage -Recurse -Force
         ps(f"Set-Content {WORK}\\completion-url.txt -Value '{completion.url}'")
         ps(f"$ErrorActionPreference = 'Stop'; Remove-Item {WORK}\\out\\* -Recurse -Force -ErrorAction SilentlyContinue; "
            f"Set-Content {WORK}\\suite.txt -Value {args.suite}; "
+           f"Set-Content {WORK}\\skip-build.txt -Value {int(args.skip_build)}; "
            f"Set-Content {WORK}\\stress-seconds.txt -Value {args.stress_seconds}; "
            "Start-ScheduledTask -TaskName Tecloid-E2E")
         input_checked = False
@@ -428,7 +433,8 @@ Remove-Item $stage -Recurse -Force
                     report.step("hardware-keyboard", keyboard_baseline, fatal=True)
                     if args.suite != "mapper":
                         check_popups(vm, ps, report, extended=args.extended)
-                    WindowsMapper(vm, ps, report).run(start_at=args.mapper_from, extended=args.extended, stress_seconds=args.stress_seconds, only=args.mapper_only)
+                    if args.suite != "popups":
+                        WindowsMapper(vm, ps, report).run(start_at=args.mapper_from, extended=args.extended, stress_seconds=args.stress_seconds, only=args.mapper_only)
                     passed = True
                 finally:
                     signal_input_result(ps, report, passed)
@@ -511,8 +517,9 @@ Remove-Item $stage -Recurse -Force
         f"Suite: {args.suite}; acceptance requested: {args.acceptance}",
         f"Previous-version upgrade: {args.previous_package or ('N/A: first public release' if args.first_release else 'NOT RUN')}",
         "Scope: Windows developer VM; clean-package and previous-version upgrade require separate acceptance",
-        f"Mapper build: {'not included' if args.suite in ('autostart', 'ui') else 'release' if args.suite in ('full', 'release') else 'debug'}",
-        f"Popup shell build: {'none' if args.suite in ('mapper', 'ui') else 'release' if args.suite in ('full', 'release', 'autostart') else 'debug'}",
+        f"Mapper build: {'not included' if args.suite in ('autostart', 'ui', 'popups') else 'release' if args.suite in ('full', 'release') else 'debug'}",
+        f"Reuse existing release executable: {args.skip_build}",
+        f"Popup shell build: {'none' if args.suite in ('mapper', 'ui') else 'release' if args.suite in ('full', 'release', 'autostart', 'popups') else 'debug'}",
         f"Native tests/clippy/package lifecycle: {'included' if args.suite == 'full' else 'not included in this suite'}",
         f"Mapper from: {args.mapper_from or 'beginning'}",
         f"Mapper only: {', '.join(args.mapper_only or ()) or 'all'}",

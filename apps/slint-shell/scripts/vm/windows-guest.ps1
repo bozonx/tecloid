@@ -36,7 +36,7 @@ try {
     Add-Line ''
 
     $suite = (Get-Content 'D:\tecloid-e2e\suite.txt' -Raw).Trim()
-    if ($suite -notin @('smoke', 'full', 'release', 'mapper', 'autostart', 'ui')) { throw "Unknown suite: $suite" }
+    if ($suite -notin @('smoke', 'full', 'release', 'mapper', 'autostart', 'ui', 'popups')) { throw "Unknown suite: $suite" }
     if ($suite -eq 'autostart') {
         $ErrorActionPreference = 'Continue'
         # Reuse the same release shell that the full suite and packaging build.
@@ -58,7 +58,7 @@ try {
         $step = 'core-driver-build'
         & cargo build --locked --manifest-path (Join-Path $root 'crates\tecloid-core\Cargo.toml') `
             --example windows-mapper-stand *>&1 | Out-File -FilePath $log -Encoding utf8
-    } elseif ($suite -ne 'release') {
+    } elseif ($suite -notin @('release', 'popups')) {
         $step = 'shell-smoke'
         $smokeArgs = @(switch ($suite) {
             'full' { '-AllUi' }
@@ -68,9 +68,9 @@ try {
             (Join-Path $root "apps\slint-shell\scripts\$script") @smokeArgs *>&1 |
             Out-File -FilePath $log -Encoding utf8
     }
-    $code = if ($suite -eq 'release') { 0 } else { $LASTEXITCODE }
+    $code = if ($suite -in @('release', 'popups')) { 0 } else { $LASTEXITCODE }
     $ErrorActionPreference = 'Stop'
-    if ($suite -eq 'release') {
+    if ($suite -in @('release', 'popups')) {
         Add-Line '- debug smoke/native tests/clippy/package lifecycle: not included in release input suite'
     } elseif ($code -eq 0) {
         Add-Line "- ${step}: passed"
@@ -91,18 +91,25 @@ try {
     }
 
     if ($code -eq 0) {
-        if ($suite -in @('full', 'release')) {
+        $skipBuild = $suite -eq 'popups' -and (Test-Path 'D:\tecloid-e2e\skip-build.txt') -and
+            (Get-Content 'D:\tecloid-e2e\skip-build.txt' -Raw).Trim() -eq '1'
+        if ($skipBuild) {
+            $exe = Join-Path $root 'target\release\tecloid.exe'
+            if (-not (Test-Path -LiteralPath $exe -PathType Leaf)) { throw 'No release executable to reuse' }
+            Add-Line "- release-shell-sha256: $((Get-FileHash -LiteralPath $exe).Hash)"
+        } elseif ($suite -in @('full', 'release', 'popups')) {
             $ErrorActionPreference = 'Continue'
+            # Use the same feature resolution and artifacts as the full suite.
             & cargo build --release --locked --manifest-path (Join-Path $root 'Cargo.toml') `
                 -p tecloid-core -p slint-shell --bin tecloid --example windows-mapper-stand *>&1 |
                 Out-File -FilePath (Join-Path $out 'mapper-build.log') -Encoding utf8
             $driverCode = $LASTEXITCODE
             $ErrorActionPreference = 'Stop'
             if ($driverCode -ne 0) { throw "Release mapper driver build failed (exit $driverCode)" }
-            Add-Line '- release-mapper-driver-build: passed'
+            if ($suite -ne 'popups') { Add-Line '- release-mapper-driver-build: passed' }
             Add-Line '- release-shell-build: passed'
         }
-        $driverProfile = if ($suite -in @('full', 'release')) { 'release' } else { 'debug' }
+        $driverProfile = if ($suite -in @('full', 'release', 'popups')) { 'release' } else { 'debug' }
         $receiverScript = Join-Path $root 'apps\slint-shell\scripts\windows\windows-receiver.ps1'
         $receiver = Start-Process powershell -PassThru -ArgumentList @(
             '-NoProfile', '-STA', '-ExecutionPolicy', 'Bypass', '-File', $receiverScript,
@@ -116,14 +123,16 @@ try {
             ) -RedirectStandardOutput "$out\popups-stdout.log" -RedirectStandardError "$out\popups-stderr.log"
             $null = $popupStand.Handle
         }
-        $stand = Join-Path $root "target\$driverProfile\examples\windows-mapper-stand.exe"
-        $previousDevDir = [Environment]::GetEnvironmentVariable('TECLOID_DEV_DIR', 'Process')
-        try {
-            $env:TECLOID_DEV_DIR = Join-Path $out 'mapper-keymap'
-            $mapper = Start-Process $stand -PassThru -WindowStyle Hidden -ArgumentList "$out\mapper" `
-                -RedirectStandardOutput "$out\mapper-stdout.log" -RedirectStandardError "$out\mapper-stderr.log"
-        } finally { [Environment]::SetEnvironmentVariable('TECLOID_DEV_DIR', $previousDevDir, 'Process') }
-        $null = $mapper.Handle
+        if ($suite -ne 'popups') {
+            $stand = Join-Path $root "target\$driverProfile\examples\windows-mapper-stand.exe"
+            $previousDevDir = [Environment]::GetEnvironmentVariable('TECLOID_DEV_DIR', 'Process')
+            try {
+                $env:TECLOID_DEV_DIR = Join-Path $out 'mapper-keymap'
+                $mapper = Start-Process $stand -PassThru -WindowStyle Hidden -ArgumentList "$out\mapper" `
+                    -RedirectStandardOutput "$out\mapper-stdout.log" -RedirectStandardError "$out\mapper-stderr.log"
+            } finally { [Environment]::SetEnvironmentVariable('TECLOID_DEV_DIR', $previousDevDir, 'Process') }
+            $null = $mapper.Handle
+        }
         $stressSeconds = if (Test-Path 'D:\tecloid-e2e\stress-seconds.txt') { [int](Get-Content 'D:\tecloid-e2e\stress-seconds.txt' -Raw) } else { 180 }
         if ($stressSeconds -lt 1 -or $stressSeconds -gt 604800) { throw 'Invalid stress duration' }
         $deadline = (Get-Date).AddSeconds(3600 + $stressSeconds)
@@ -131,7 +140,7 @@ try {
             if ($popupStand -and $popupStand.HasExited -and $popupStand.ExitCode -ne 0) {
                 throw "Popup acceptance stand failed (exit $($popupStand.ExitCode), see popups-stderr.log)"
             }
-            if ($mapper.HasExited) { throw 'Mapper stand exited before host checks' }
+            if ($mapper -and $mapper.HasExited) { throw "Mapper stand exited ($($mapper.ExitCode)); see mapper-stderr.log" }
             if ($receiver.HasExited) { throw 'Input receiver exited before host checks' }
             if ((Get-Date) -gt $deadline) { throw 'Host keyboard checks timed out' }
             Start-Sleep -Milliseconds 200
@@ -139,12 +148,14 @@ try {
         if ((Get-Content "$out\input-result.txt" -Raw).Trim() -ne '0') {
             throw 'Host keyboard checks failed; see host report and receiver events'
         }
-        Add-Line '- hardware-keyboard and mapper scenarios: passed (see named host steps)'
+        Add-Line '- hardware input scenarios: completed (see named host steps)'
         if ($popupStand -and (-not $popupStand.WaitForExit(10000) -or $popupStand.ExitCode -ne 0)) {
             throw 'Popup acceptance stand did not exit cleanly'
         }
-        [IO.File]::WriteAllText("$out\mapper\request.json", '{"id":"guest-shutdown","op":"shutdown"}', [Text.UTF8Encoding]::new($false))
-        if (-not $mapper.WaitForExit(10000) -or $mapper.ExitCode -ne 0) { throw 'Mapper stand did not shut down cleanly' }
+        if ($mapper) {
+            [IO.File]::WriteAllText("$out\mapper\request.json", '{"id":"guest-shutdown","op":"shutdown"}', [Text.UTF8Encoding]::new($false))
+            if (-not $mapper.WaitForExit(10000) -or $mapper.ExitCode -ne 0) { throw 'Mapper stand did not shut down cleanly' }
+        }
         $receiver.CloseMainWindow() | Out-Null
         if (-not $receiver.WaitForExit(5000)) { Stop-Process -Id $receiver.Id -Force }
 

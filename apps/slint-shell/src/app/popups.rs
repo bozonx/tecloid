@@ -269,8 +269,14 @@ impl App {
         }
         self.metrics.borrow_mut().mark(window.name(), "t2_shown");
         match window {
-            Window::EMOJI => self.emoji.invoke_prepare(),
-            Window::QUICK => self.quick.invoke_prepare(),
+            Window::EMOJI => {
+                self.emoji.set_input_error(Default::default());
+                self.emoji.invoke_prepare();
+            }
+            Window::QUICK => {
+                self.quick.set_input_error(Default::default());
+                self.quick.invoke_prepare();
+            }
             Window::Settings => {}
         }
         if let Err(error) = slint::spawn_local(async move {
@@ -339,12 +345,26 @@ impl App {
     }
 
     fn choose_action(&self, popup: Popup, action: String) {
-        self.defer_hide(Window::Popup(popup));
         #[cfg(not(target_os = "linux"))]
         if let Some(text) = crate::popup_model::typed_text(&action) {
+            #[cfg(target_os = "windows")]
+            if let Err(error) = self.return_input.borrow().check_target_privileges() {
+                log::warn!("[native text] {error}");
+                let message = crate::i18n::Msg::TextInputFailed(
+                    tecloid_core::events::TextInputFailure::NativeInput(error),
+                )
+                .to_ui();
+                match popup {
+                    Popup::Emoji => self.emoji.set_input_error(message),
+                    Popup::Quick => self.quick.set_input_error(message),
+                }
+                return;
+            }
+            self.defer_hide(Window::Popup(popup));
             self.return_input.borrow_mut().selected(text);
             return;
         }
+        self.defer_hide(Window::Popup(popup));
         #[cfg(target_os = "linux")]
         if popup_model::typed_text(&action).is_some()
             && self

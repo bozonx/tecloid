@@ -41,6 +41,14 @@ impl ReturnInput {
         self.target = None;
     }
 
+    #[cfg(target_os = "windows")]
+    pub fn check_target_privileges(&self) -> Result<(), String> {
+        if let Some(target) = &self.target {
+            tecloid_core::platform::check_text_input_access(target.process_id)?;
+        }
+        Ok(())
+    }
+
     pub fn selected(&mut self, text: String) {
         let Some(target) = self.target.take() else {
             report(

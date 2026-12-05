@@ -333,6 +333,22 @@ $timer.Add_Tick({
                 $trayX = ($rect.X + $rect.Width / 2 - $screen.X) / $screen.Width
                 $trayY = ($rect.Y + $rect.Height / 2 - $screen.Y) / $screen.Height
             }
+            'popup-message' {
+                $process = [Windows.Automation.PropertyCondition]::new(
+                    [Windows.Automation.AutomationElement]::ProcessIdProperty, [int]$command.pid)
+                $name = [Windows.Automation.PropertyCondition]::new(
+                    [Windows.Automation.AutomationElement]::NameProperty, [string]$command.message)
+                $root = [Windows.Automation.AutomationElement]::RootElement
+                $messageVisible = $false
+                foreach ($window in $root.FindAll([Windows.Automation.TreeScope]::Children, $process)) {
+                    if ($window.Current.IsOffscreen) { continue }
+                    $message = $window.FindFirst([Windows.Automation.TreeScope]::Descendants, $name)
+                    if ($message -and -not $message.Current.IsOffscreen) {
+                        $messageVisible = $true
+                        break
+                    }
+                }
+            }
             'window-state' { }
             'layout-list' { }
             'volume' {
@@ -384,6 +400,7 @@ $timer.Add_Tick({
                 ForEach-Object { $_.Culture.Name })
         }
         if ($command.op -eq 'volume') { $response.volume = $volume }
+        if ($command.op -eq 'popup-message') { $response.visible = $messageVisible }
         if ($command.op -eq 'tray') {
             $response.icon_count = $iconCount
             $response.x = $trayX

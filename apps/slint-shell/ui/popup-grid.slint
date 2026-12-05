@@ -1,3 +1,4 @@
+import { Locale, Message } from "i18n.slint";
 import { Theme } from "theme.slint";
 
 /// Shared pieces of the Emoji and Quick action popups.
@@ -93,6 +94,7 @@ export global PopupKeys {
 export component PopupGridBody inherits FocusScope {
     focus-on-tab-navigation: false;
     in property <bool> presented: true;
+    in property <Message> input-error;
     in property <string> title;
     in property <[string]> page-names;
     in property <int> page;
@@ -121,6 +123,13 @@ export component PopupGridBody inherits FocusScope {
                 page: root.page;
                 page-count: root.page-names.length;
                 dismiss => { root.dismiss(); }
+            }
+            if root.input-error.id != "": Text {
+                text: Locale.text(root.input-error);
+                accessible-live-region: assertive;
+                color: Theme.error;
+                vertical-stretch: 0;
+                wrap: word-wrap;
             }
             VerticalLayout {
             accessible-role: list; accessible-label: root.title;

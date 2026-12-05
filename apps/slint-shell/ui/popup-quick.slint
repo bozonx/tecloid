@@ -1,3 +1,4 @@
+import { Message } from "i18n.slint";
 import { PopupGridBody } from "popup-grid.slint";
 
 /// Quick actions: pages of 3 × 5 cells addressed by the left-hand hotkeys.
@@ -12,6 +13,7 @@ export component QuickPopup inherits Window {
     in property <[string]> page-names;
     in-out property <int> page;
     in property <bool> presented: true;
+    in property <Message> input-error;
     callback key(string) -> bool;
     callback choose(int);
     callback dismiss();
@@ -20,6 +22,7 @@ export component QuickPopup inherits Window {
         width: parent.width; height: parent.height;
         title: root.title;
         presented: root.presented;
+        input-error: root.input-error;
         page-names: root.page-names;
         page: root.page;
         items: root.items;

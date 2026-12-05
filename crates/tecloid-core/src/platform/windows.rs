@@ -239,6 +239,67 @@ unsafe extern "system" fn collect_window(window: HWND, data: LPARAM) -> BOOL {
     true.into()
 }
 
+/// Reject a higher-integrity destination before SendInput can silently drop text.
+pub fn check_text_input_access(pid: u32) -> Result<(), String> {
+    use windows::Win32::System::Threading::GetCurrentProcess;
+
+    // SAFETY: OpenProcess returns an owned handle; GetCurrentProcess is a
+    // borrowed pseudo-handle and is never closed.
+    let process = unsafe {
+        Owned::new(
+            OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION, false, pid)
+                .map_err(|error| format!("could not open the text destination: {error}"))?,
+        )
+    };
+    let current = process_integrity(unsafe { GetCurrentProcess() })?;
+    if process_integrity(*process)? > current {
+        return Err("the text destination has higher Windows integrity than Tecloid".into());
+    }
+    Ok(())
+}
+
+fn process_integrity(process: HANDLE) -> Result<u32, String> {
+    use windows::Win32::Security::{
+        GetSidSubAuthority, GetSidSubAuthorityCount, GetTokenInformation, TOKEN_MANDATORY_LABEL,
+        TOKEN_QUERY, TokenIntegrityLevel,
+    };
+    use windows::Win32::System::Threading::OpenProcessToken;
+
+    let mut token = HANDLE::default();
+    // SAFETY: the process handle is live and the output points to writable storage.
+    unsafe { OpenProcessToken(process, TOKEN_QUERY, &mut token) }
+        .map_err(|error| format!("could not query Windows process privileges: {error}"))?;
+    // SAFETY: a successful OpenProcessToken transferred ownership of the token.
+    let token = unsafe { Owned::new(token) };
+    let mut size = 0;
+    // SAFETY: a null output buffer requests the required size.
+    let _ = unsafe { GetTokenInformation(*token, TokenIntegrityLevel, None, 0, &mut size) };
+    if (size as usize) < std::mem::size_of::<TOKEN_MANDATORY_LABEL>() {
+        return Err("Windows did not return an integrity label size".into());
+    }
+    // The label contains an aligned pointer to a SID stored in the same buffer.
+    let mut buffer = vec![0_usize; (size as usize).div_ceil(std::mem::size_of::<usize>())];
+    // SAFETY: the aligned buffer holds at least size bytes, and remains live while
+    // reading the label and its SID. The OS returns an initialized label on success.
+    unsafe {
+        GetTokenInformation(
+            *token,
+            TokenIntegrityLevel,
+            Some(buffer.as_mut_ptr().cast()),
+            size,
+            &mut size,
+        )
+        .map_err(|error| format!("could not read the Windows integrity label: {error}"))?;
+        let label = &*buffer.as_ptr().cast::<TOKEN_MANDATORY_LABEL>();
+        let sid = label.Label.Sid;
+        let count = *GetSidSubAuthorityCount(sid);
+        if count == 0 {
+            return Err("Windows returned an integrity label without a level".into());
+        }
+        Ok(*GetSidSubAuthority(sid, u32::from(count - 1)))
+    }
+}
+
 fn process_name(pid: u32) -> Option<String> {
     let process: Owned<HANDLE> =
         unsafe { Owned::new(OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION, false, pid).ok()?) };

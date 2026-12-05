@@ -1,3 +1,4 @@
+import { Message } from "i18n.slint";
 import { PopupGridBody } from "popup-grid.slint";
 
 /// Emoji menu: pages of 3 × 5 cells addressed by the left-hand hotkeys.
@@ -14,6 +15,7 @@ export component EmojiPopup inherits Window {
     in property <[string]> page-names;
     in-out property <int> page: 0;
     in property <bool> presented: true;
+    in property <Message> input-error;
     callback key(string) -> bool;
     callback choose(int);
     callback dismiss();
@@ -22,6 +24,7 @@ export component EmojiPopup inherits Window {
         width: parent.width; height: parent.height;
         title: root.title;
         presented: root.presented;
+        input-error: root.input-error;
         page-names: root.page-names;
         page: root.page;
         items: root.emojis;

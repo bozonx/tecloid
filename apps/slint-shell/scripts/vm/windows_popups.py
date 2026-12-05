@@ -16,10 +16,10 @@ def check_popups(vm, ps, report, extended=False):
     def metrics():
         return probe.read(f"{WORK}\\popups\\metrics.csv").splitlines()
 
-    def count(stage, popup=None):
+    def count(stage, popup=None, source=None):
         rows = (line.split(",") for line in metrics())
         return sum(len(row) == 6 and row[3] == stage and (popup is None or row[1] == popup)
-                   for row in rows)
+                   and (source is None or row[2] == source) for row in rows)
 
     def select(popup, key, expected):
         probe.reset()
@@ -100,13 +100,14 @@ def check_popups(vm, ps, report, extended=False):
             tray = wait_for("Tecloid notification icon after Explorer restart", 60, tray_ready)
             if tray["icon_count"] != 1 or not all(0 < tray[axis] < 1 for axis in ("x", "y")):
                 raise StepFailed(f"Expected one clickable Tecloid tray icon, got {tray}")
-            before = count("t2_shown", "quick")
+            before = count("t2_shown", "settings", source="tray")
             vm.qmp.click(tray["x"], tray["y"], button="right")
-            # Quick actions is the second entry in the native tray menu.
+            vm.qmp.screendump(vm.logs / "explorer-restored-tray-menu.png")
+            # Settings is the first item. The metric must come from the tray.
             vm.qmp.tap("home", "down", "ret")
-            wait_for("Quick actions from the restored tray menu", 10,
-                     lambda: count("t2_shown", "quick") > before)
-            shell_command("hide")
+            wait_for("Settings from the restored tray menu", 10,
+                     lambda: count("t2_shown", "settings", source="tray") > before)
+            shell_command("toggle-settings")
             probe.reset()
             vm.qmp.tap("a")
             probe.text("b")
@@ -116,12 +117,13 @@ def check_popups(vm, ps, report, extended=False):
         select("emoji", "q", "☕")
         if count("t2_shown") != before + 1:
             raise StepFailed("A single global hotkey opened more than one popup after Explorer restart")
-        return "one tray icon, menu opens Quick actions, A -> B still works, one popup per global hotkey"
+        return "one tray icon, menu opens Settings, A -> B still works, one popup per global hotkey"
 
     def elevated_popup():
-        probe.reset()
+        since = probe.reset()
         error_log = f"{WORK}\\popups\\stderr.log"
-        before_errors = probe.read(error_log).count("[native text] SendInput accepted 0 of")
+        refusal = "[native text] the text destination has higher Windows integrity than Tecloid"
+        before_errors = probe.read(error_log).count(refusal)
         probe.command("receiver", "elevate", wait_response=False)
         try:
             # The prepared VM grants consent on the real UAC desktop.
@@ -143,8 +145,15 @@ def check_popups(vm, ps, report, extended=False):
             wait_for("popup takes focus", 10, lambda: not elevated_state()["form_active"])
             vm.qmp.tap("q")
             wait_for("native injection refusal", 10,
-                     lambda: probe.read(error_log).count("[native text] SendInput accepted 0 of") > before_errors)
-            # A new snapshot must be taken after SendInput finishes.
+                     lambda: probe.read(error_log).count(refusal) > before_errors)
+            message = ("The text was not typed: native input failed. "
+                       "Check accessibility permissions and the destination app's privileges.")
+            pid = json.loads(probe.read(ready))["pid"]
+            wait_for("visible popup refusal", 10, lambda: probe.receiver(
+                "popup-message", pid=pid, message=message)["visible"])
+            hidden = count("hidden", "quick")
+            vm.qmp.tap("esc")
+            wait_for("dismissed refusal", 10, lambda: count("hidden", "quick") > hidden)
             probe.command("elevated", "window-state")
             if elevated_state()["text"] or probe.state()["text"]:
                 raise StepFailed("Denied popup selection reached an editor")
@@ -152,8 +161,10 @@ def check_popups(vm, ps, report, extended=False):
             probe.command("elevated", "close", wait_response=False)
         probe.reset()
         probe.text("")
+        if any(event["text"] for event in probe.events()[since:]):
+            raise StepFailed("Denied popup selection reached the ordinary editor after focus returned")
         select("emoji", "q", "☕")
-        return "Quick selection refused by SendInput, neither editor receives it, ordinary Emoji insertion recovers"
+        return "Quick selection refused at the Windows integrity boundary, neither editor receives it, ordinary Emoji insertion recovers"
 
     app_crashed = False
 
