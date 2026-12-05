@@ -367,9 +367,6 @@ msgstr "액션 코드"
 msgid "Enter a layer name"
 msgstr "레이어 이름을 입력하세요"
 
-msgid "A layer with this name already exists."
-msgstr "이 이름을 가진 레이어가 이미 존재합니다."
-
 msgid "Enter a keymap name"
 msgstr "Keymap 이름을 입력하세요"
 

@@ -1,7 +1,7 @@
 //! Validation of names users give to layers and library keymaps.
 //!
-//! Names are trimmed and must be unique ignoring case, so two entries never
-//! look the same in lists and action pickers.
+//! Names are trimmed and never empty. Keymap names are file names and must be
+//! unique ignoring case; layers are referenced by id, so their names may repeat.
 
 use super::model::KeymapPreset;
 use crate::storage::validate_keymap_name;
@@ -26,25 +26,18 @@ fn same(a: &str, b: &str) -> bool {
     a.to_lowercase() == b.to_lowercase()
 }
 
-/// Trimmed `name` for a layer of `keymap`; `except` is the id of the layer
-/// being renamed.
-pub fn layer_name(
-    keymap: &KeymapPreset,
-    name: &str,
-    except: Option<&str>,
-) -> Result<String, NameIssue> {
+/// Trimmed `name` for a layer.
+pub fn layer_name(name: &str) -> Result<String, NameIssue> {
     let name = name.trim();
     if name.is_empty() {
         return Err(NameIssue::Empty);
     }
-    if keymap
-        .layers
-        .iter()
-        .any(|layer| Some(layer.id.as_str()) != except && same(&layer.name, name))
-    {
-        return Err(NameIssue::Taken);
-    }
     Ok(name.to_owned())
+}
+
+/// Whether a layer of `keymap` already uses `name`, ignoring case.
+pub fn layer_name_used(keymap: &KeymapPreset, name: &str) -> bool {
+    keymap.layers.iter().any(|layer| same(&layer.name, name))
 }
 
 /// Validate a keymap name against a previously loaded library listing.
@@ -123,11 +116,12 @@ mod tests {
     }
 
     #[test]
-    fn layer_names_are_trimmed_and_unique_ignoring_case() {
+    fn layer_names_are_trimmed_and_may_repeat() {
         let keymap = keymap();
-        assert_eq!(layer_name(&keymap, "  Num ", None), Ok("Num".into()));
-        assert_eq!(layer_name(&keymap, "   ", None), Err(NameIssue::Empty));
-        assert_eq!(layer_name(&keymap, "nav", None), Err(NameIssue::Taken));
-        assert_eq!(layer_name(&keymap, "NAV", Some("l_nav")), Ok("NAV".into()));
+        assert_eq!(layer_name("  Num "), Ok("Num".into()));
+        assert_eq!(layer_name("   "), Err(NameIssue::Empty));
+        assert_eq!(layer_name(" nav "), Ok("nav".into()));
+        assert!(layer_name_used(&keymap, "NAV"));
+        assert!(!layer_name_used(&keymap, "Num"));
     }
 }

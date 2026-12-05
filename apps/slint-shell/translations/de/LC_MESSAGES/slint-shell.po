@@ -370,9 +370,6 @@ msgstr "Aktionscode"
 msgid "Enter a layer name"
 msgstr "Geben Sie einen Ebenennamen ein"
 
-msgid "A layer with this name already exists."
-msgstr "Eine Ebene mit diesem Namen existiert bereits."
-
 msgid "Enter a keymap name"
 msgstr "Geben Sie einen Keymap-Namen ein"
 

@@ -371,9 +371,6 @@ msgstr "Kód akce"
 msgid "Enter a layer name"
 msgstr "Zadejte název vrstvy"
 
-msgid "A layer with this name already exists."
-msgstr "Vrstva s tímto názvem již existuje."
-
 msgid "Enter a keymap name"
 msgstr "Zadejte název Keymap"
 

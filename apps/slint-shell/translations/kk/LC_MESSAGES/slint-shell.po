@@ -369,9 +369,6 @@ msgstr "Әрекет коды"
 msgid "Enter a layer name"
 msgstr "Қабат атауын енгізіңіз"
 
-msgid "A layer with this name already exists."
-msgstr "Мұндай атау бар қабат бұрыннан бар."
-
 msgid "Enter a keymap name"
 msgstr "Keymap атауын енгізіңіз"
 

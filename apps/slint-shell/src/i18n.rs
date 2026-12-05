@@ -615,8 +615,8 @@ impl Msg {
             Self::MapperRequired => ("mapper-required", empty(), 0),
             Self::Name(kind, issue) => (
                 match (kind, issue) {
-                    (NameKind::Layer, NameIssue::Empty) => "layer-name-required",
-                    (NameKind::Layer, NameIssue::Taken) => "layer-name-taken",
+                    // Layer names may repeat; only an empty one is refused.
+                    (NameKind::Layer, _) => "layer-name-required",
                     (NameKind::Keymap, NameIssue::Empty) => "keymap-name-required",
                     (NameKind::Keymap, NameIssue::Taken) => "keymap-name-taken",
                     (_, NameIssue::Invalid) => "name-invalid",

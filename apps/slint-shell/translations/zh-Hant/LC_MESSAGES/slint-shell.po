@@ -367,9 +367,6 @@ msgstr "動作代碼"
 msgid "Enter a layer name"
 msgstr "輸入層名稱"
 
-msgid "A layer with this name already exists."
-msgstr "已存在同名的層。"
-
 msgid "Enter a keymap name"
 msgstr "輸入 Keymap 名稱"
 

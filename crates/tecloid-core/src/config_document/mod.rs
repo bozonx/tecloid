@@ -290,20 +290,22 @@ impl ConfigDocument {
         self.update_keymap(|keymap| keymap.set_base_tap(key, action))
     }
 
-    /// Trimmed `name` for a new layer or for renaming layer `except`.
-    pub fn layer_name(&self, name: &str, except: Option<&str>) -> Result<String, ConfigError> {
-        names::layer_name(&self.keymap, name, except)
-            .map_err(|issue| ConfigError::Name(NameKind::Layer, issue))
+    /// Trimmed `name` for a new or renamed layer. Names may repeat: layers
+    /// are referenced by id.
+    pub fn layer_name(&self, name: &str) -> Result<String, ConfigError> {
+        names::layer_name(name).map_err(|issue| ConfigError::Name(NameKind::Layer, issue))
     }
 
-    /// `name` when a new layer can use it, else the first free `name N`.
+    /// `name` when no layer uses it yet, else the first unused `name N`, so a
+    /// duplicated layer is easy to tell apart.
     pub fn free_layer_name(&self, name: &str) -> String {
-        if self.layer_name(name, None).is_ok() {
+        let used = |candidate: &str| names::layer_name_used(&self.keymap, candidate);
+        if !used(name) {
             return name.to_owned();
         }
         (2..1000)
             .map(|number| format!("{name} {number}"))
-            .find(|candidate| self.layer_name(candidate, None).is_ok())
+            .find(|candidate| !used(candidate))
             .unwrap_or_else(|| name.to_owned())
     }
 
@@ -318,7 +320,7 @@ impl ConfigDocument {
     }
 
     pub fn create_layer(&mut self, name: &str, description: &str) -> Result<String, ConfigError> {
-        let name = self.layer_name(name, None)?;
+        let name = self.layer_name(name)?;
         let id = self.new_layer_id(&name);
         self.update_keymap(|keymap| keymap.add_layer(&id, name, optional_text(description)))?;
         Ok(id)
@@ -330,14 +332,14 @@ impl ConfigDocument {
         name: &str,
         description: &str,
     ) -> Result<(), ConfigError> {
-        let name = self.layer_name(name, Some(id))?;
+        let name = self.layer_name(name)?;
         self.require_layer(id)?;
         self.update_keymap(|keymap| keymap.rename_layer(id, name, optional_text(description)))
     }
 
     /// Change only the name, keeping the stored description.
     pub fn set_layer_name(&mut self, id: &str, name: &str) -> Result<(), ConfigError> {
-        let name = self.layer_name(name, Some(id))?;
+        let name = self.layer_name(name)?;
         self.require_layer(id)?;
         self.update_keymap(|keymap| {
             if let Some(layer) = keymap.layers.iter_mut().find(|layer| layer.id == id) {
@@ -368,7 +370,7 @@ impl ConfigDocument {
         name: &str,
         description: &str,
     ) -> Result<String, ConfigError> {
-        let name = self.layer_name(name, None)?;
+        let name = self.layer_name(name)?;
         self.require_layer(source_id)?;
         let id = self.new_layer_id(&name);
         self.update_keymap(|keymap| {
@@ -1119,6 +1121,22 @@ mod tests {
         assert_eq!(document.free_layer_name("Navigation"), "Navigation 2");
         document.create_layer("Navigation 2", "").unwrap();
         assert_eq!(document.free_layer_name("Navigation"), "Navigation 3");
+    }
+
+    #[test]
+    fn layers_may_share_a_name() {
+        let (_dir, mut document) = document(json!({}), KEYMAP);
+        let first = document.create_layer("Copy", "").unwrap();
+        let second = document.create_layer(" copy ", "").unwrap();
+        assert_ne!(first, second);
+        document.set_layer_name(&second, "Copy").unwrap();
+        let names: Vec<_> = document
+            .keymap()
+            .layers
+            .iter()
+            .map(|layer| layer.name.as_str())
+            .collect();
+        assert_eq!(names.iter().filter(|name| **name == "Copy").count(), 2);
     }
 
     #[test]

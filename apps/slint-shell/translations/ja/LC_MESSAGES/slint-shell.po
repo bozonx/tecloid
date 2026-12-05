@@ -367,9 +367,6 @@ msgstr "アクションコード"
 msgid "Enter a layer name"
 msgstr "レイヤー名を入力してください"
 
-msgid "A layer with this name already exists."
-msgstr "この名前のレイヤーはすでに存在します。"
-
 msgid "Enter a keymap name"
 msgstr "Keymap 名を入力してください"
 

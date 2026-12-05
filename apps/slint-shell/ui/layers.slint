@@ -62,7 +62,7 @@ export global LayersEditor {
     callback update-description(string) -> bool;
     callback update-name(string) -> bool;
     /// Why `name` cannot be used for a new layer or, when `renaming`, for the selected one.
-    pure callback name-error(name: string, renaming: bool) -> Message;
+    pure callback name-error(name: string) -> Message;
     callback add-extra();
     callback pick-extra(int, bool);
 }
@@ -367,7 +367,7 @@ export component LayersPage inherits PageLayout {
                                 horizontal-stretch: 1; min-width: 0px;
                                 text: LayersEditor.names[LayersEditor.selected];
                                 label: @tr("Name"); text-size: Theme.font-medium; text-weight: Theme.weight-semibold;
-                                validate(value) => { return LayersEditor.name-error(value, true); }
+                                validate(value) => { return LayersEditor.name-error(value); }
                                 saved(value) => { return LayersEditor.update-name(value); }
                             }
                         }
@@ -530,8 +530,8 @@ export component LayerDialogOverlay inherits FocusScope {
                     FormField {
                         label: @tr("Name"); autofocus: true;
                         text <=> LayersEditor.dialog-name;
-                        error: LayersEditor.name-error(LayersEditor.dialog-name, false);
-                        accepted => { if LayersEditor.name-error(LayersEditor.dialog-name, false).id == "" { LayersEditor.apply-dialog(); } }
+                        error: LayersEditor.name-error(LayersEditor.dialog-name);
+                        accepted => { if LayersEditor.name-error(LayersEditor.dialog-name).id == "" { LayersEditor.apply-dialog(); } }
                     }
                     Text { text: @tr("Description"); color: Theme.text; }
                     TextEdit { text <=> LayersEditor.dialog-description; accessible-label: @tr("Layer description"); height: 100px; }
@@ -542,7 +542,7 @@ export component LayerDialogOverlay inherits FocusScope {
         HorizontalLayout { padding: Theme.space-m; vertical-stretch: 0; spacing: Theme.space-m;
             Rectangle { horizontal-stretch: 1; }
             Button { text: @tr("Cancel"); clicked => { LayersEditor.close-dialog(); } }
-            Button { text: @tr("Apply"); primary: true; enabled: LayersEditor.name-error(LayersEditor.dialog-name, false).id == ""; clicked => { LayersEditor.apply-dialog(); } }
+            Button { text: @tr("Apply"); primary: true; enabled: LayersEditor.name-error(LayersEditor.dialog-name).id == ""; clicked => { LayersEditor.apply-dialog(); } }
         }
     }
     if LayersEditor.dialog == LayerDialog.delete: ConfirmDialog {

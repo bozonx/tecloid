@@ -371,9 +371,6 @@ msgstr "Kod radnje"
 msgid "Enter a layer name"
 msgstr "Unesite naziv sloja"
 
-msgid "A layer with this name already exists."
-msgstr "Sloj s ovim imenom već postoji."
-
 msgid "Enter a keymap name"
 msgstr "Unesite naziv Keymapa"
 

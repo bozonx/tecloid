@@ -690,11 +690,11 @@ pub(super) fn bind(ui: &SettingsWindow, document: &Rc<Document>) {
     });
 
     let doc = document.clone();
-    editor.on_layer_name_error(move |name| super::name_error(doc.read().layer_name(&name, None)));
+    editor.on_layer_name_error(move |name| super::name_error(doc.read().layer_name(&name)));
 
     on!(ui, editor.on_create_layer, doc = document => |ui, name| {
         let editor = ui.global::<RulesEditor>();
-        let checked = doc.read().layer_name(&name, None);
+        let checked = doc.read().layer_name(&name);
         let name = match checked {
             Ok(name) => name,
             Err(error) => {

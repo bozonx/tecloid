@@ -371,9 +371,6 @@ msgstr "Kod akcji"
 msgid "Enter a layer name"
 msgstr "Wprowadź nazwę warstwy"
 
-msgid "A layer with this name already exists."
-msgstr "Warstwa o tej nazwie już istnieje."
-
 msgid "Enter a keymap name"
 msgstr "Wprowadź nazwę Keymap"
 

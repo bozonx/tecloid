@@ -138,7 +138,8 @@ appear unescaped in actions. Duplicates are load errors. Rules, menu pages
 (addressed by position), auto rules and game-mode processes have no `id`
 field. The editor names new layers after their name (`Navigation` → `navigation`,
 `layer` for non-Latin names), new macros the same way (`Copy line` →
-`copy-line`, `macro` for non-Latin names) and new commands `c1`, `c2`, ….
+`copy-line`, `macro` for non-Latin names) and new commands `c1`, `c2`, …. Layer names are display text only and may repeat; a
+new layer whose derived id is taken gets a number (`nav`, `nav2`).
 
 Library keymap ids are `user:<file name without .json>`. The name is 1–128
 characters (at most 250 UTF-8 bytes), no control characters or

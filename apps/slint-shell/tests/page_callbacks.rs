@@ -798,10 +798,10 @@ fn layer_editor_regressions() -> Result<(), Box<dyn std::error::Error>> {
 
     // Invalid names preserve the draft and allow a corrected retry.
     layers.invoke_open_dialog(LayerDialog::Duplicate);
-    layers.set_dialog_name("Second".into());
+    layers.set_dialog_name("  ".into());
     layers.invoke_apply_dialog();
     assert_eq!(layers.get_dialog(), LayerDialog::Duplicate);
-    assert_eq!(layers.get_dialog_name(), "Second");
+    assert_eq!(layers.get_dialog_name(), "  ");
     layers.set_dialog_name("Copy".into());
     layers.invoke_apply_dialog();
     assert_eq!(layers.get_dialog(), LayerDialog::None);

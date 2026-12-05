@@ -145,16 +145,29 @@ impl KeymapPreset {
         });
     }
 
-    /// Remove a layer, its keymap and the references of rules to it.
+    /// Remove a layer, its keymap and the references of rules to it. A rule
+    /// that held the layer is left as if its hold had been set to nothing in
+    /// the rule editor; a key it holds (Caps Lock as Ctrl) keeps working.
     pub fn remove_layer(&mut self, id: &str) {
         self.layers.retain(|layer| layer.id != id);
         self.layer_keymaps.remove(id);
         for rule in &mut self.rules {
-            if rule.layer_id == id {
-                if rule.hold_behavior() == HoldBehavior::Layer {
-                    rule.hold_behavior = Some(HoldBehavior::None);
-                }
+            if rule.layer_id != id {
+                continue;
+            }
+            if rule.hold_behavior() != HoldBehavior::Layer {
                 rule.layer_id.clear();
+                continue;
+            }
+            let held_key = rule.hold_action.clone().filter(|key| !key.is_empty());
+            let swallowed_tap = rule.tap_action.is_none();
+            rule.set_hold_behavior(HoldBehavior::None);
+            // A swallowed hold only stood in for the layer: holding the key
+            // passes it through again, unless its tap is swallowed too.
+            if held_key.is_some() {
+                rule.hold_action = held_key;
+            } else if swallowed_tap {
+                rule.hold_action = None;
             }
         }
     }
@@ -304,6 +317,53 @@ mod tests {
         }
         assert_eq!(keymap.layer_triggers("nav"), ["CapsLock", "ShiftLeft+KeyA"]);
         assert!(keymap.layer_triggers("missing").is_empty());
+    }
+
+    #[test]
+    fn removing_a_layer_leaves_its_rules_as_if_the_hold_was_cleared() {
+        let mut keymap = KeymapPreset::default();
+        keymap.add_layer("nav", "Nav".into(), None);
+        keymap.add_layer("sym", "Sym".into(), None);
+        keymap.set_layer_key("nav", "KeyJ", KeyAssignment::Action("ArrowLeft".into()));
+        // (trigger, layer, tap, held key)
+        for (key, layer, tap, hold) in [
+            ("Space", "nav", Some(""), None),
+            ("CapsLock", "nav", Some("Escape"), Some("ControlLeft")),
+            ("Tab", "nav", None, None),
+            ("KeyQ", "sym", Some(""), None),
+        ] {
+            let mut rule = KeyRule::new(key.into(), key);
+            rule.set_hold_behavior(HoldBehavior::Layer);
+            rule.layer_id = layer.into();
+            rule.tap_action = tap.map(str::to_owned);
+            rule.hold_action = hold.map(str::to_owned);
+            keymap.rules.push(rule);
+        }
+        let mut stale = KeyRule::new("KeyE".into(), "KeyE");
+        stale.set_hold_behavior(HoldBehavior::Action);
+        stale.long_hold_action = "KeyX".into();
+        stale.layer_id = "nav".into();
+        keymap.rules.push(stale);
+
+        keymap.remove_layer("nav");
+
+        assert!(!keymap.has_layer("nav"));
+        assert!(!keymap.layer_keymaps.contains_key("nav"));
+        let rule = |key: &str| keymap.rules.iter().find(|rule| rule.key == key).unwrap();
+        for key in ["Space", "CapsLock", "Tab", "KeyE"] {
+            assert!(rule(key).layer_id.is_empty(), "{key}");
+        }
+        for key in ["Space", "CapsLock", "Tab"] {
+            assert_eq!(rule(key).hold_behavior(), HoldBehavior::None, "{key}");
+        }
+        assert_eq!(rule("Space").hold_action.as_deref(), Some(""));
+        assert_eq!(rule("CapsLock").hold_action.as_deref(), Some("ControlLeft"));
+        assert_eq!(rule("CapsLock").tap_action.as_deref(), Some("Escape"));
+        assert_eq!(rule("Tab").hold_action, None);
+        assert_eq!(rule("KeyE").hold_behavior(), HoldBehavior::Action);
+        assert_eq!(rule("KeyE").long_hold_action, "KeyX");
+        assert_eq!(rule("KeyQ").layer_id, "sym");
+        assert_eq!(rule("KeyQ").hold_behavior(), HoldBehavior::Layer);
     }
 
     fn keymap(keys: &[(&str, Option<&str>)]) -> LayerKeymap {

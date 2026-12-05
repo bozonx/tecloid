@@ -6,6 +6,8 @@ New entries go under `[Unreleased]`; `cargo release` turns it into a dated versi
 
 ## [Unreleased]
 
+- Layers in a keymap may share a name; only an empty name is refused.
+- Deleting a layer clears the hold of the rules that activated it as if the hold were set to nothing: holding the trigger passes the key through again, and a held key such as Caps Lock as Ctrl keeps working.
 - Report when a Windows popup cannot type into an application that runs with higher privileges.
 - Keep the default keymap picker in automatic mode fully reachable at the minimum window size with enlarged text.
 - UI polish and copy consistency: renamed "Launch on startup" to "Launch at login", unified Russian "Duplicate…" to "Дублировать…", always label the device picker button "Select devices…", removed the duplicate Start/Stop button from the Mapper settings status card (now showing uptime on the right when running, startup blockers or readiness when stopped), removed redundant popup header titles in Emoji and Quick actions popups, replaced the Keymaps top-bar icon with a map icon, and matched the Settings hold-detection selector and label with the Rule advanced settings without the "(better for typing)" suffix.

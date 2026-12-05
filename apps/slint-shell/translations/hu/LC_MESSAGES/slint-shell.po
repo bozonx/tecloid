@@ -371,9 +371,6 @@ msgstr "Művelet kódja"
 msgid "Enter a layer name"
 msgstr "Adja meg a réteg nevét"
 
-msgid "A layer with this name already exists."
-msgstr "Már létezik ilyen nevű réteg."
-
 msgid "Enter a keymap name"
 msgstr "Adja meg a Keymap nevét"
 

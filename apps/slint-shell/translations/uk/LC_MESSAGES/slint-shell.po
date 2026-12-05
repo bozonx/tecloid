@@ -371,9 +371,6 @@ msgstr "Код дії"
 msgid "Enter a layer name"
 msgstr "Введіть назву шару"
 
-msgid "A layer with this name already exists."
-msgstr "Шар із такою назвою вже існує."
-
 msgid "Enter a keymap name"
 msgstr "Введіть назву Keymap"
 

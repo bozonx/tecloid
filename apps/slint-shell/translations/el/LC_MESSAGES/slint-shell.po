@@ -370,9 +370,6 @@ msgstr "Κωδικός ενέργειας"
 msgid "Enter a layer name"
 msgstr "Εισαγάγετε ένα όνομα επιπέδου"
 
-msgid "A layer with this name already exists."
-msgstr "Υπάρχει ήδη ένα επίπεδο με αυτό το όνομα."
-
 msgid "Enter a keymap name"
 msgstr "Εισαγάγετε ένα όνομα Keymap"
 

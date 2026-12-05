@@ -371,9 +371,6 @@ msgstr "Cod de acțiune"
 msgid "Enter a layer name"
 msgstr "Introduceți un nume de strat"
 
-msgid "A layer with this name already exists."
-msgstr "Un strat cu acest nume există deja."
-
 msgid "Enter a keymap name"
 msgstr "Introduceți un nume de Keymap"
 

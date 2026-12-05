@@ -372,9 +372,6 @@ msgstr "მოქმედების კოდი"
 msgid "Enter a layer name"
 msgstr "შეიყვანეთ ფენის სახელი"
 
-msgid "A layer with this name already exists."
-msgstr "ამ სახელის მქონე ფენა უკვე არსებობს."
-
 msgid "Enter a keymap name"
 msgstr "შეიყვანეთ Keymap სახელი"
 

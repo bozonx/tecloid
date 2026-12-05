@@ -371,9 +371,6 @@ msgstr "Codice di azione"
 msgid "Enter a layer name"
 msgstr "Inserisci un nome per il livello"
 
-msgid "A layer with this name already exists."
-msgstr "Esiste già un livello con questo nome."
-
 msgid "Enter a keymap name"
 msgstr "Inserisci un nome per il Keymap"
 

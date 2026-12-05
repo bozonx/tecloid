@@ -369,9 +369,6 @@ msgstr "Eylem kodu"
 msgid "Enter a layer name"
 msgstr "Bir katman adı girin"
 
-msgid "A layer with this name already exists."
-msgstr "Bu ada sahip bir katman zaten mevcut."
-
 msgid "Enter a keymap name"
 msgstr "Bir Keymap adı girin"
 
