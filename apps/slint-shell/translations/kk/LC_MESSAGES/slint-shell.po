@@ -2042,12 +2042,8 @@ msgstr "Жұмыс каталогы (әдепкі бойынша үй катал
 msgid "Text to type when the action is invoked:"
 msgstr "Әрекет шақырылғанда терілетін мәтін:"
 
-msgid ""
-"Enter literal text without the text: prefix. Line breaks, spaces and tabs "
-"are preserved. On Linux, text is inserted into the active application via "
-"the desktop portal; permission may be required. Text injection by the mapper"
-" is not implemented on Windows or macOS."
-msgstr "Тура мәтінді text: префиксінсіз енгізіңіз. Жол үзілімдері, бос орындар мен табуляциялар сақталады. Linux жүйесінде мәтін белсенді қолданбаға жұмыс үстелі порталы арқылы енгізіледі; рұқсат қажет болуы мүмкін. Маппердің мәтін енгізуі Windows және macOS жүйелерінде іске асырылмаған."
+msgid "Enter literal text without the text: prefix. Line breaks, spaces and tabs are preserved. On Linux, text is inserted into the active application via the desktop portal; permission may be required. Text injection by the mapper is not implemented on macOS."
+msgstr "Тура мәтінді text: префиксінсіз енгізіңіз. Жол үзілімдері, бос орындар мен табуляциялар сақталады. Linux жүйесінде мәтін белсенді қолданбаға жұмыс үстелі порталы арқылы енгізіледі; рұқсат қажет болуы мүмкін. Маппердің мәтін енгізуі macOS жүйесінде іске асырылмаған."
 
 msgid ""
 "Commands run with sh -lc in the background. The mapper does not wait for "

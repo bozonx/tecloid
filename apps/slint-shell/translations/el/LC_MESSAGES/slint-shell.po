@@ -2044,12 +2044,8 @@ msgstr "Φάκελος εργασίας (προεπιλογή ο προσωπι�
 msgid "Text to type when the action is invoked:"
 msgstr "Κείμενο που θα πληκτρολογηθεί όταν καλείται η ενέργεια:"
 
-msgid ""
-"Enter literal text without the text: prefix. Line breaks, spaces and tabs "
-"are preserved. On Linux, text is inserted into the active application via "
-"the desktop portal; permission may be required. Text injection by the mapper"
-" is not implemented on Windows or macOS."
-msgstr "Εισαγάγετε κυριολεκτικό κείμενο χωρίς το πρόθεμα text:. Οι αλλαγές γραμμής, τα κενά και οι στηλοθέτες διατηρούνται. Στο Linux, το κείμενο εισάγεται στην ενεργή εφαρμογή μέσω της πύλης επιφάνειας εργασίας· μπορεί να απαιτείται άδεια. Η εισαγωγή κειμένου από τον αντιστοιχιστή δεν έχει υλοποιηθεί σε Windows και macOS."
+msgid "Enter literal text without the text: prefix. Line breaks, spaces and tabs are preserved. On Linux, text is inserted into the active application via the desktop portal; permission may be required. Text injection by the mapper is not implemented on macOS."
+msgstr "Εισαγάγετε κυριολεκτικό κείμενο χωρίς το πρόθεμα text:. Οι αλλαγές γραμμής, τα κενά και οι στηλοθέτες διατηρούνται. Στο Linux, το κείμενο εισάγεται στην ενεργή εφαρμογή μέσω της πύλης επιφάνειας εργασίας· μπορεί να απαιτείται άδεια. Η εισαγωγή κειμένου από τον αντιστοιχιστή δεν έχει υλοποιηθεί σε macOS."
 
 msgid ""
 "Commands run with sh -lc in the background. The mapper does not wait for "

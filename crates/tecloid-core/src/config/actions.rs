@@ -87,9 +87,7 @@ impl Action {
     pub fn development_only(&self) -> bool {
         use super::app_action::AppAction;
         match self {
-            Self::Macro(_) | Self::Command(_) | Self::KdeShortcut(_) | Self::DesktopEntry(_) => {
-                true
-            }
+            Self::Macro(_) | Self::Command(_) => true,
             Self::System(id) => !LEFT_HAND_CONTROL_SYSTEM_ACTIONS.contains(&id.as_str()),
             Self::App(id) => matches!(AppAction::parse(id), Some(AppAction::GameMode(_))),
             _ => false,

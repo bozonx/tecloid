@@ -41,6 +41,8 @@ themeConfig:
             link: 'settings'
           - text: 'Коды клавиш, модификаторы и сочетания'
             link: 'key-codes'
+          - text: 'Справочник действий'
+            link: 'action-reference'
           - text: 'Как работает Tecloid'
             link: 'advanced'
           - text: 'Решение проблем'

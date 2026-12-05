@@ -182,10 +182,11 @@ must remain usable, including mouse support and built-in macros. System actions
 assigned in the bundled Left Hand Control keymap are available in both modes.
 Other system actions and mouse-button outputs beyond left, middle and right
 require opt-in. The flag also gates game mode and rules that depend on it,
-automatic keymap selection, application-scoped trigger rules, key capture in
-the action picker, user macros, commands, dynamic KDE and application
-desktop actions, long-hold actions, E-ink appearance, keymap and copy OSDs,
-held-layer hints and the separate terminal paste shortcut. Key assignments
+automatic keymap selection, application-scoped trigger rules, user macros,
+commands, long-hold actions, E-ink appearance, keymap and copy OSDs and
+held-layer hints. Dynamic KDE global shortcuts (`kde:`), application desktop
+actions (`xdg:`) and the separate terminal paste shortcut are available in
+both modes. Key assignments
 for numbered and recent Emoji and Quick Actions pages, their built-in hotkeys
 and tray entries are available in both modes.
 

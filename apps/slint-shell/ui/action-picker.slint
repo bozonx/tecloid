@@ -310,7 +310,7 @@ export component PickerOverlay inherits DialogFrame {
                     if ActionPicker.query == "" && ActionPicker.category == PickerCategory.text: VerticalLayout { spacing: Theme.space-m; padding: 0px;
                         HorizontalLayout { padding: Theme.space-m; spacing: Theme.space-m; vertical-stretch: 0;
                             Text { text: @tr("Text to type when the action is invoked:"); color: Theme.muted; wrap: word-wrap; vertical-alignment: center; }
-                            InfoTip { text: @tr("Enter literal text without the text: prefix. Line breaks, spaces and tabs are preserved. On Linux, text is inserted into the active application via the desktop portal; permission may be required. Text injection by the mapper is not implemented on Windows or macOS."); }
+                            InfoTip { text: @tr("Enter literal text without the text: prefix. Line breaks, spaces and tabs are preserved. On Linux, text is inserted into the active application via the desktop portal; permission may be required. Text injection by the mapper is not implemented on macOS."); }
                         }
                         TextEdit { text: ActionPicker.text-content; accessible-label: @tr("Text"); edited => { ActionPicker.touched = true; ActionPicker.value = "text:" + self.text; ActionPicker.refresh(); } }
                     }

@@ -6,6 +6,9 @@ New entries go under `[Unreleased]`; `cargo release` turns it into a dated versi
 
 ## [Unreleased]
 
+- KDE global shortcuts (`kde:`) and application actions (`xdg:`) are available in the action picker and run without the in-development setting.
+- The separate paste shortcut for terminals applies without the in-development setting, as the visible setting suggests.
+- The Text action hint no longer claims that text input is unavailable on Windows.
 - Layers no longer mix: when a second layer is held on top of another, only the last held layer applies, and keys it leaves unassigned work as on the base level (their rules or the plain key) instead of taking the lower layer's assignment.
 - Layers in a keymap may share a name; only an empty name is refused.
 - Deleting a layer clears the hold of the rules that activated it as if the hold were set to nothing: holding the trigger passes the key through again, and a held key such as Caps Lock as Ctrl keeps working.

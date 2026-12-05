@@ -94,9 +94,7 @@ pub(super) fn sidebar(
         .map(|category| {
             let key = is_key_category(category);
             let allowed = match category {
-                PickerCategory::Macros
-                | PickerCategory::DesktopShortcuts
-                | PickerCategory::AppActions => options.development,
+                PickerCategory::Macros => options.development,
                 PickerCategory::Commands => options.development && options.commands_enabled,
                 _ => true,
             };
@@ -194,7 +192,7 @@ pub(super) fn open(
     ui.global::<ActionPicker>()
         .set_trigger_chords(request.mode == PickerMode::Trigger);
     let config = drafts.config(doc, Some(target));
-    if config.settings.in_development && !key_only && request.mode != PickerMode::RuleHold {
+    if !key_only && request.mode != PickerMode::RuleHold {
         load_desktop_shortcuts(ui.as_weak());
     }
     let mut catalog = catalog(ui, &config);

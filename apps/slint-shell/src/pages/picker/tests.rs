@@ -371,8 +371,14 @@ fn hidden_features_cannot_be_typed_outside_development_mode() {
         initial: "macro:kept".into(),
         ..Filter::default()
     };
-    for value in ["macro:other", "cmd:x", "kde:kwin/Close", "sys:lockScreen"] {
+    for value in ["macro:other", "cmd:x", "sys:lockScreen"] {
         assert!(!filter.admits(value), "{value}");
+    }
+    for value in [
+        "kde:kwin/Close",
+        "xdg:org.mozilla.firefox/new-private-window",
+    ] {
+        assert!(filter.admits(value), "{value}");
     }
     for value in [
         "app:showQuickMenu1",
@@ -452,13 +458,14 @@ fn sidebar_offers_categories_by_target() {
     let release = shown(SidebarOptions::default(), 1);
     for hidden in [
         PickerCategory::Macros,
-        PickerCategory::DesktopShortcuts,
-        PickerCategory::AppActions,
         PickerCategory::Commands,
         PickerCategory::Pause,
     ] {
         assert!(!release.contains(&hidden), "{hidden:?}");
     }
+    // Desktop shortcuts and application actions need no development setting.
+    assert!(release.contains(&PickerCategory::DesktopShortcuts));
+    assert!(release.contains(&PickerCategory::AppActions));
     assert!(release.contains(&PickerCategory::Text));
     assert!(release.contains(&PickerCategory::Mouse));
     assert!(release.contains(&PickerCategory::SystemActions));
@@ -472,7 +479,6 @@ fn sidebar_offers_categories_by_target() {
     assert!(keys.iter().all(|category| session::is_listed(*category)));
     let empty = shown(
         SidebarOptions {
-            development: true,
             shortcuts_failed: true,
             ..SidebarOptions::default()
         },

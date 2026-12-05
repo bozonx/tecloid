@@ -17,7 +17,7 @@ Readers live in `crates/tecloid-core/src/config/` (`settings.rs`,
 0.5.0 on: user files in these versions must keep loading in every later
 build, including 1.0. Files of 0.4.0 and earlier (`schemaVersion`,
 `layouts/`) are a different, unsupported format. Features shown only in
-development mode (game mode, automatic keymaps, `when.gameMode`, `xdg:`) are
+development mode (game mode, automatic keymaps, `when.gameMode`) are
 part of version 1 under the same rules.
 
 ## Compatibility contract

@@ -340,16 +340,14 @@ pub(super) fn catalog(ui: &SettingsWindow, config: &ResolvedAppConfig) -> Vec<Pi
             notice: notice.to_ui(),
         })
     }));
-    if in_development {
-        DESKTOP_SHORTCUTS.with(|cache| {
-            items.extend(cache.borrow().iter().map(|shortcut| PickerItem {
-                value: shortcut.value.as_str().into(),
-                label: format!("{}: {}", shortcut.component, shortcut.label).into(),
-                category: shortcut.category,
-                notice: Msg::None.to_ui(),
-            }));
-        });
-    }
+    DESKTOP_SHORTCUTS.with(|cache| {
+        items.extend(cache.borrow().iter().map(|shortcut| PickerItem {
+            value: shortcut.value.as_str().into(),
+            label: format!("{}: {}", shortcut.component, shortcut.label).into(),
+            category: shortcut.category,
+            notice: Msg::None.to_ui(),
+        }));
+    });
     items
 }
 

@@ -2041,12 +2041,8 @@ msgstr "სამუშაო დირექტორია (ნაგული
 msgid "Text to type when the action is invoked:"
 msgstr "ტექსტი, რომელიც უნდა აკრიფოთ მოქმედების გამოძახებისას:"
 
-msgid ""
-"Enter literal text without the text: prefix. Line breaks, spaces and tabs "
-"are preserved. On Linux, text is inserted into the active application via "
-"the desktop portal; permission may be required. Text injection by the mapper"
-" is not implemented on Windows or macOS."
-msgstr "შეიყვანეთ ლიტერალური ტექსტი text: პრეფიქსის გარეშე. ხაზის გადატანები, ჰარები და ტაბულაციები ინახება. Linux-ზე ტექსტი აქტიურ აპლიკაციაში სამუშაო გარემოს პორტალით ჩაისმება; შეიძლება საჭირო გახდეს ნებართვა. მაპერის მიერ ტექსტის ჩასმა Windows-სა და macOS-ზე არ არის რეალიზებული."
+msgid "Enter literal text without the text: prefix. Line breaks, spaces and tabs are preserved. On Linux, text is inserted into the active application via the desktop portal; permission may be required. Text injection by the mapper is not implemented on macOS."
+msgstr "შეიყვანეთ ლიტერალური ტექსტი text: პრეფიქსის გარეშე. ხაზის გადატანები, ჰარები და ტაბულაციები ინახება. Linux-ზე ტექსტი აქტიურ აპლიკაციაში სამუშაო გარემოს პორტალით ჩაისმება; შეიძლება საჭირო გახდეს ნებართვა. მაპერის მიერ ტექსტის ჩასმა macOS-ზე არ არის რეალიზებული."
 
 msgid ""
 "Commands run with sh -lc in the background. The mapper does not wait for "

@@ -1,0 +1,103 @@
+---
+title: Справочник действий
+description: Полный список встроенных макросов, действий Tecloid и системных действий с их идентификаторами.
+---
+# Справочник действий
+
+Здесь собраны все действия из категорий **Встроенные макросы**, **Tecloid** и **Системные действия** окна выбора действия. В первой колонке — значение, которое записывается в поле **Действие** и в файл карты клавиш. Во второй — название, под которым действие показано в окне выбора.
+
+Как пользоваться окном выбора и чем различаются категории — на странице [Действия](./actions). Клавиши и сочетания описаны на странице [Коды клавиш, модификаторы и сочетания](./key-codes). Действия категорий **KDE** и **XDG** берутся из системы, поэтому их здесь нет.
+
+## Встроенные макросы
+
+Префикс `builtin:`. Макросы для редактирования текста. Работают в любых ОС и текстовых редакторах, потому что используют стандартные клавиши редакторов.
+
+| Действие | Название в окне выбора |
+| --- | --- |
+| `builtin:insertEmptyLineAbove` | Пустая строка выше |
+| `builtin:goToNextLineEnd` | В конец следующей строки |
+| `builtin:goToPreviousLineEnd` | В конец предыдущей строки |
+| `builtin:goTo5LinesUp` | Вверх на 5 строк |
+| `builtin:duplicateLine` | Дублировать строку |
+| `builtin:insertSpaceAfterNextChar` | Пробел после следующего символа |
+| `builtin:insertEmptyLineBelow` | Пустая строка ниже |
+| `builtin:cutWord` | Вырезать слово под курсором |
+| `builtin:copyWord` | Копировать слово под курсором |
+| `builtin:pasteOnNewLineAbove` | Вставить строкой выше |
+| `builtin:replaceWordWithClipboard` | Заменить слово из буфера обмена |
+| `builtin:goToNextLineStart` | В начало следующей строки |
+| `builtin:goToPreviousLineStart` | В начало предыдущей строки |
+| `builtin:goTo5LinesDown` | Вниз на 5 строк |
+| `builtin:pasteOnNewLineBelow` | Вставить строкой ниже |
+| `builtin:cutToLineStart` | Вырезать до начала строки |
+| `builtin:cutToLineEnd` | Вырезать до конца строки |
+| `builtin:cutLineText` | Вырезать текст строки |
+| `builtin:cutLine` | Вырезать строку целиком |
+| `builtin:select5LinesUp` | Выделить 5 строк вверх |
+| `builtin:copyToLineStart` | Копировать до начала строки |
+| `builtin:copyToLineEnd` | Копировать до конца строки |
+| `builtin:copyLineText` | Копировать текст строки |
+| `builtin:selectLineText` | Выделить текст строки |
+| `builtin:selectWord` | Выделить слово под курсором |
+| `builtin:replaceToLineStartWithClipboard` | Заменить до начала строки из буфера обмена |
+| `builtin:replaceToLineEndWithClipboard` | Заменить до конца строки из буфера обмена |
+| `builtin:replaceLineTextWithClipboard` | Заменить текст строки из буфера обмена |
+| `builtin:select5LinesDown` | Выделить 5 строк вниз |
+
+## Tecloid
+
+Префикс `app:`. N — номер страницы меню или номер карты клавиш в списке на странице [Карты клавиш](./keymaps). В окне выбора всегда есть номера с 1 по 10, а если страниц или карт больше — по их количеству.
+
+| Действие | Название в окне выбора |
+| --- | --- |
+| `app:showEmojiMenuN` | Показать страницу N меню emoji и символов |
+| `app:showEmojiMenuRecent` | Показать меню emoji и символов на последней открытой странице |
+| `app:showQuickMenuN` | Показать страницу N быстрого меню действий |
+| `app:showQuickMenuRecent` | Показать быстрое меню действий на последней открытой странице |
+| `app:activateKeymapN` | Активировать Keymap N |
+| `app:showSettings` | Показать окно настроек |
+
+## Системные действия
+
+Префикс `sys:`. Tecloid выполняет их так, как принято в текущей ОС и рабочем окружении. Если в вашей системе действие недоступно, в окне выбора рядом с ним показывается предупреждение. Ограничения отдельных окружений — в разделе [Поддержка Linux](./linux-support) и на странице [Установка](./installation).
+
+::: info ℹ️ Редактирование текста в терминалах
+Действия редактирования учитывают активное окно и раскладку. В терминалах Linux они используют варианты с `Ctrl+Shift` (например, `sys:copy` посылает `Ctrl+Shift+C`, а в Konsole и Yakuake — `Ctrl+Insert`), а в терминалах Windows копирование идёт через `Ctrl+Insert`. `sys:undo`, `sys:redo` и `sys:toggleComment` в терминале ничего не делают: их обычные сочетания там управляют самим терминалом.
+:::
+
+| Действие | Название в окне выбора |
+| --- | --- |
+| `sys:copy` | Копировать |
+| `sys:cut` | Вырезать |
+| `sys:paste` | Вставить |
+| `sys:undo` | Отменить |
+| `sys:redo` | Повторить |
+| `sys:selectAll` | Выделить всё |
+| `sys:toggleComment` | Закомментировать/раскомментировать |
+| `sys:moveWordLeft` | Перейти к предыдущему слову |
+| `sys:moveWordRight` | Перейти к следующему слову |
+| `sys:selectWordLeft` | Выделить до предыдущего слова |
+| `sys:selectWordRight` | Выделить до следующего слова |
+| `sys:deleteWordBackward` | Удалить предыдущее слово |
+| `sys:deleteWordForward` | Удалить следующее слово |
+| `sys:moveToDocumentStart` | Перейти в начало документа |
+| `sys:moveToDocumentEnd` | Перейти в конец документа |
+| `sys:switchWindow` | Переключить окно |
+| `sys:closeWindow` | Закрыть окно |
+| `sys:minimizeWindow` | Свернуть окно |
+| `sys:maximizeWindow` | Развернуть окно |
+| `sys:maximizeWindowVertically` | Развернуть окно по вертикали |
+| `sys:maximizeWindowHorizontally` | Развернуть окно по горизонтали |
+| `sys:tileWindowLeft` | Прикрепить окно слева |
+| `sys:tileWindowRight` | Прикрепить окно справа |
+| `sys:tileWindowTop` | Прикрепить окно сверху |
+| `sys:tileWindowBottom` | Прикрепить окно снизу |
+| `sys:keepWindowAbove` | Окно поверх остальных |
+| `sys:moveWindowToNextDesktop` | Переместить окно на следующий рабочий стол |
+| `sys:showOverview` | Обзор окон |
+| `sys:showAppLauncher` | Открыть меню запуска приложений |
+| `sys:showClipboardHistory` | Показать историю буфера обмена |
+| `sys:turnOffScreen` | Выключить экран |
+| `sys:switchToDesktopN` (N = 1…4) | Переключиться на рабочий стол N |
+| `sys:switchToKeyboardLayoutN` (N = 1…10) | Переключить раскладку клавиатуры на N |
+| `sys:activateTaskManagerEntryN` (N = 1…10) | Активировать задачу N на панели задач |

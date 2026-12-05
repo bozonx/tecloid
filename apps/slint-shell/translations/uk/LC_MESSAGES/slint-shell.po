@@ -2052,12 +2052,8 @@ msgstr "Робочий каталог (домашній за замовчува�
 msgid "Text to type when the action is invoked:"
 msgstr "Текст для введення під час виклику дії:"
 
-msgid ""
-"Enter literal text without the text: prefix. Line breaks, spaces and tabs "
-"are preserved. On Linux, text is inserted into the active application via "
-"the desktop portal; permission may be required. Text injection by the mapper"
-" is not implemented on Windows or macOS."
-msgstr "Введіть дослівний текст без префікса text:. Розриви рядків, пробіли та табуляції зберігаються. У Linux текст вставляється в активну програму через портал робочого середовища; може знадобитися дозвіл. Введення тексту мапером не реалізовано у Windows і macOS."
+msgid "Enter literal text without the text: prefix. Line breaks, spaces and tabs are preserved. On Linux, text is inserted into the active application via the desktop portal; permission may be required. Text injection by the mapper is not implemented on macOS."
+msgstr "Введіть дослівний текст без префікса text:. Розриви рядків, пробіли та табуляції зберігаються. У Linux текст вставляється в активну програму через портал робочого середовища; може знадобитися дозвіл. Введення тексту мапером не реалізовано у macOS."
 
 msgid ""
 "Commands run with sh -lc in the background. The mapper does not wait for "

@@ -187,7 +187,6 @@ pub struct Settings {
 impl Settings {
     pub(super) fn terminal_paste_override(&self) -> Option<PasteShortcut> {
         self.linux_terminal_paste_shortcut
-            .filter(|_| self.in_development.unwrap_or(true))
     }
 }
 
@@ -427,15 +426,13 @@ mod tests {
 
     #[cfg(target_os = "linux")]
     #[test]
-    fn terminal_paste_override_requires_development_mode() {
+    fn terminal_paste_override_applies_without_development_mode() {
         let shortcut = Some(PasteShortcut::ShiftInsert);
-        let mut settings = Settings {
+        let settings = Settings {
             in_development: Some(false),
             linux_terminal_paste_shortcut: shortcut,
             ..Settings::default()
         };
-        assert_eq!(settings.terminal_paste_override(), None);
-        settings.in_development = Some(true);
         assert_eq!(settings.terminal_paste_override(), shortcut);
     }
 
