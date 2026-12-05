@@ -403,10 +403,8 @@ pub(super) fn bind(ui: &SettingsWindow, document: &Rc<Document>) {
             refresh(&ui, document);
         }
     });
-    on!(ui, editor.on_name_error, doc = document => |ui, name, renaming| {
-        let except = renaming.then(|| selected_id(&ui, &doc)).flatten();
-        super::name_error(doc.read().layer_name(&name, except.as_deref()))
-    });
+    let doc = document.clone();
+    editor.on_name_error(move |name| super::name_error(doc.read().layer_name(&name)));
     on!(ui, editor.on_update_name, doc = document => |ui, name| {
         let Some(id) = selected_id(&ui, &doc) else {
             return false;
@@ -958,7 +956,7 @@ mod tests {
         assert_eq!(editor.get_dialog(), LayerDialog::Duplicate);
         assert_eq!(editor.get_dialog_description(), "About");
         let copy_name = editor.get_dialog_name();
-        assert!(document.read().layer_name(&copy_name, None).is_ok());
+        assert!(document.read().layer_name(&copy_name).is_ok());
         editor.invoke_apply_dialog();
         assert_eq!(editor.get_dialog(), LayerDialog::None);
         let layers = document.read().keymap().layers.clone();
@@ -995,14 +993,16 @@ mod tests {
 
         editor.invoke_open_dialog(LayerDialog::Create);
         assert_eq!(editor.get_dialog_name(), "");
-        editor.set_dialog_name("First".into());
+        editor.set_dialog_name("  ".into());
         editor.invoke_apply_dialog();
-        assert_eq!(editor.get_dialog(), LayerDialog::Create, "name taken");
-        editor.set_dialog_name("Third".into());
+        assert_eq!(editor.get_dialog(), LayerDialog::Create, "empty name");
+        // Layers are referenced by id, so a repeated name is accepted.
+        editor.set_dialog_name("First".into());
         editor.invoke_apply_dialog();
         assert_eq!(editor.get_dialog(), LayerDialog::None);
         assert_eq!(document.read().keymap().layers.len(), 3);
         assert_eq!(editor.get_selected(), 2);
+        assert_ne!(editor.get_selected_id(), first.as_str());
         assert!(
             document
                 .read()
@@ -1147,9 +1147,10 @@ mod tests {
         let layer = document.read().keymap().layers[1].clone();
         assert_eq!(layer.name, "Renamed");
         assert_eq!(layer.description.as_deref(), Some("About"));
-        assert!(!editor.invoke_update_name("First".into()), "taken");
         assert!(!editor.invoke_update_name("  ".into()), "empty");
         assert_eq!(document.read().keymap().layers[1].name, "Renamed");
+        assert!(editor.invoke_update_name("First".into()), "repeated name");
+        assert_eq!(document.read().keymap().layers[1].name, "First");
         assert_eq!(document.read().keymap().layers[0].id, first);
         assert_eq!(layer.id, second);
     }
