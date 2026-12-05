@@ -1638,9 +1638,6 @@ msgstr ""
 "Hier können Sie Emojis, beliebigen Text oder Unicode-Symbole eingeben. "
 "Ziehen Sie ein Element aus der Palette auf eine Taste, um es zuzuweisen."
 
-msgid "Accessibility"
-msgstr "Barrierefreiheit"
-
 msgid "High contrast"
 msgstr "Hoher Kontrast"
 

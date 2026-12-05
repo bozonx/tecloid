@@ -1610,9 +1610,6 @@ msgstr ""
 "Buraya emoji, herhangi bir metin veya Unicode sembollerini girebilirsiniz. "
 "Paletteki bir öğeyi atamak için bir tuşa sürükleyin."
 
-msgid "Accessibility"
-msgstr "Erişilebilirlik"
-
 msgid "High contrast"
 msgstr "Yüksek kontrast"
 

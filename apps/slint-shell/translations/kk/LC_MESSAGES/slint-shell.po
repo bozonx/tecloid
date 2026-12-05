@@ -1614,9 +1614,6 @@ msgid ""
 "the palette onto a key to assign it."
 msgstr "Мұнда эмодзи, кез келген мәтін немесе Юникод таңбаларын енгізуге болады. Тағайындау үшін элементті палитрадан пернеге сүйреңіз."
 
-msgid "Accessibility"
-msgstr "Арнайы мүмкіндіктер"
-
 msgid "High contrast"
 msgstr "Жоғары контраст"
 

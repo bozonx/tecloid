@@ -1613,9 +1613,6 @@ msgid ""
 "the palette onto a key to assign it."
 msgstr "Ide írhat be emojit, bármilyen szöveget vagy Unicode-szimbólumot. Húzzon egy elemet a palettáról egy billentyűre a hozzárendeléshez."
 
-msgid "Accessibility"
-msgstr "Akadálymentesség"
-
 msgid "High contrast"
 msgstr "Magas kontraszt"
 

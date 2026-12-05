@@ -1595,9 +1595,6 @@ msgid ""
 "the palette onto a key to assign it."
 msgstr "ここには絵文字、任意のテキスト、Unicode 記号を入力できます。パレットの項目をキーにドラッグして割り当てます。"
 
-msgid "Accessibility"
-msgstr "アクセシビリティ"
-
 msgid "High contrast"
 msgstr "ハイコントラスト"
 

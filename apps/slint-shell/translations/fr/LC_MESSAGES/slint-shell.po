@@ -1630,9 +1630,6 @@ msgstr ""
 "Unicode. Faites glisser un élément de la palette sur une touche pour "
 "l'attribuer."
 
-msgid "Accessibility"
-msgstr "Accessibilité"
-
 msgid "High contrast"
 msgstr "Contraste élevé"
 

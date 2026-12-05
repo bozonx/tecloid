@@ -1618,9 +1618,6 @@ msgid ""
 "the palette onto a key to assign it."
 msgstr "Zde můžete zadat emoji, libovolný text nebo symboly Unicode. Přetažením položky z palety na klávesu ji přiřadíte."
 
-msgid "Accessibility"
-msgstr "Přístupnost"
-
 msgid "High contrast"
 msgstr "Vysoký kontrast"
 

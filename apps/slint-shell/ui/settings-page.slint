@@ -348,8 +348,8 @@ export component SettingsPage inherits PageLayout {
                 padding: 0px;
                 spacing: Theme.space-s;
                 alignment: start;
-                for label[index] in [@tr("Main"), @tr("Mapper"), @tr("Key behavior"), @tr("Game mode"), @tr("Commands"), @tr("Accessibility")]: Rectangle {
-                    property <SettingsTab> tab-id: [SettingsTab.general, SettingsTab.mapper, SettingsTab.key-behavior, SettingsTab.game-mode, SettingsTab.commands, SettingsTab.accessibility][index];
+                for label[index] in [@tr("Main"), @tr("Mapper"), @tr("Key behavior"), @tr("Game mode"), @tr("Commands")]: Rectangle {
+                    property <SettingsTab> tab-id: [SettingsTab.general, SettingsTab.mapper, SettingsTab.key-behavior, SettingsTab.game-mode, SettingsTab.commands][index];
                     visible: (tab-id != SettingsTab.game-mode && tab-id != SettingsTab.commands) || AppState.in-development;
                     height: self.visible ? 38px : 0px;
                     border-radius: Theme.radius;
@@ -379,8 +379,7 @@ export component SettingsPage inherits PageLayout {
                                     : tab-id == SettingsTab.mapper ? @image-url("icons/usb.svg")
                                     : tab-id == SettingsTab.key-behavior ? @image-url("icons/timer.svg")
                                     : tab-id == SettingsTab.game-mode ? @image-url("icons/gamepad-2.svg")
-                                    : tab-id == SettingsTab.commands ? @image-url("icons/terminal.svg")
-                                    : @image-url("icons/accessibility.svg");
+                                    : @image-url("icons/terminal.svg");
                                 colorize: SettingsEditor.tab == tab-id ? Theme.accent : Theme.muted;
                             }
                         }
@@ -415,7 +414,7 @@ export component SettingsPage inherits PageLayout {
         Rectangle { width: 1px; horizontal-stretch: 0; background: Theme.divider; }
         content := ScrollView {
             accessible-role: tab-panel;
-            accessible-label: [@tr("Main"), @tr("Mapper"), @tr("Key behavior"), @tr("Game mode"), @tr("Commands"), @tr("Accessibility")][SettingsEditor.tab == SettingsTab.general ? 0 : SettingsEditor.tab == SettingsTab.mapper ? 1 : SettingsEditor.tab == SettingsTab.key-behavior ? 2 : SettingsEditor.tab == SettingsTab.game-mode ? 3 : SettingsEditor.tab == SettingsTab.commands ? 4 : 5];
+            accessible-label: [@tr("Main"), @tr("Mapper"), @tr("Key behavior"), @tr("Game mode"), @tr("Commands")][SettingsEditor.tab == SettingsTab.general ? 0 : SettingsEditor.tab == SettingsTab.mapper ? 1 : SettingsEditor.tab == SettingsTab.key-behavior ? 2 : SettingsEditor.tab == SettingsTab.game-mode ? 3 : 4];
             viewport-width: self.visible-width;
             viewport-height: settings-content.preferred-height;
             viewport-x: 0px;
@@ -438,6 +437,9 @@ export component SettingsPage inherits PageLayout {
                             FormLabel { text: @tr("Language"); }
                             SelectField { accessible-label: @tr("Language"); width: 280px; height: Theme.control-height; vertical-stretch: 0; model: [@tr("Automatic"), "English", "Русский", "Deutsch", "Français", "Español", "Italiano", "Português", "Polski", "Türkçe", "Українська", "Čeština", "Magyar", "Română", "Ελληνικά", "Hrvatski", "ქართული", "Қазақша", "简体中文", "繁體中文", "日本語", "한국어"]; current-index: SettingsEditor.locale-index; selected(value) => { SettingsEditor.locale-index = self.current-index; SettingsEditor.save(); } }
                         }
+                    }
+                    TitledCard {
+                        title: @tr("Appearance");
                         VerticalLayout { vertical-stretch: 0; spacing: Theme.space-m;
                             FormLabel { text: @tr("Theme"); }
                             HorizontalLayout { alignment: start;
@@ -447,6 +449,14 @@ export component SettingsPage inherits PageLayout {
                                     selected(index) => { SettingsEditor.appearance = index == 0 ? AppearanceChoice.system : index == 1 ? AppearanceChoice.light : index == 2 ? AppearanceChoice.dark : AppearanceChoice.e-ink; SettingsEditor.save(); }
                                 }
                             }
+                        }
+                        VerticalLayout { vertical-stretch: 0; spacing: Theme.space-m;
+                            FormLabel { text: @tr("High contrast"); }
+                            SelectField { accessible-label: @tr("High contrast"); enabled: SettingsEditor.appearance != AppearanceChoice.e-ink; width: 280px; height: Theme.control-height; vertical-stretch: 0; model: [@tr("Follow system"), @tr("Accessibility option" => "On"), @tr("Accessibility option" => "Off")]; current-index: SettingsEditor.high-contrast-index; selected(value) => { SettingsEditor.high-contrast-index = self.current-index; SettingsEditor.save(); } }
+                        }
+                        VerticalLayout { vertical-stretch: 0; spacing: Theme.space-m;
+                            FormLabel { text: @tr("Reduce animations"); }
+                            SelectField { accessible-label: @tr("Reduce animations"); width: 280px; height: Theme.control-height; vertical-stretch: 0; model: [@tr("Follow system"), @tr("Accessibility option" => "On"), @tr("Accessibility option" => "Off")]; current-index: SettingsEditor.reduce-motion-index; selected(value) => { SettingsEditor.reduce-motion-index = self.current-index; SettingsEditor.save(); } }
                         }
                     }
                     if AppState.is-linux || AppState.autostart-supported: TitledCard {
@@ -486,20 +496,6 @@ export component SettingsPage inherits PageLayout {
                         if !SettingsEditor.in-development: TouchArea {
                             width: 32px; height: Theme.control-height; horizontal-stretch: 0;
                             clicked => { SettingsEditor.in-development = true; SettingsEditor.save(); }
-                        }
-                    }
-                }
-                if SettingsEditor.tab == SettingsTab.accessibility: Section {
-                    accessible-label: @tr("Accessibility");
-                    TitledCard {
-                        accessible-name: @tr("Accessibility");
-                        VerticalLayout { vertical-stretch: 0; spacing: Theme.space-m;
-                            FormLabel { text: @tr("High contrast"); }
-                            SelectField { accessible-label: @tr("High contrast"); enabled: SettingsEditor.appearance != AppearanceChoice.e-ink; width: 280px; height: Theme.control-height; vertical-stretch: 0; model: [@tr("Follow system"), @tr("Accessibility option" => "On"), @tr("Accessibility option" => "Off")]; current-index: SettingsEditor.high-contrast-index; selected(value) => { SettingsEditor.high-contrast-index = self.current-index; SettingsEditor.save(); } }
-                        }
-                        VerticalLayout { vertical-stretch: 0; spacing: Theme.space-m;
-                            FormLabel { text: @tr("Reduce animations"); }
-                            SelectField { accessible-label: @tr("Reduce animations"); width: 280px; height: Theme.control-height; vertical-stretch: 0; model: [@tr("Follow system"), @tr("Accessibility option" => "On"), @tr("Accessibility option" => "Off")]; current-index: SettingsEditor.reduce-motion-index; selected(value) => { SettingsEditor.reduce-motion-index = self.current-index; SettingsEditor.save(); } }
                         }
                     }
                 }

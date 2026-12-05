@@ -1588,9 +1588,6 @@ msgid ""
 "the palette onto a key to assign it."
 msgstr "您可以在此輸入表情符號、任意文字或 Unicode 符號。將調色盤中的專案拖到按鍵上即可分配。"
 
-msgid "Accessibility"
-msgstr "無障礙"
-
 msgid "High contrast"
 msgstr "高對比度"
 

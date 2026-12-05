@@ -170,7 +170,7 @@ msgid "General"
 msgstr "Общие"
 
 msgid "Appearance"
-msgstr "Оформление"
+msgstr "Внешний вид"
 
 msgid "Language"
 msgstr "Язык"
@@ -1556,9 +1556,6 @@ msgstr "Кнопки мыши, мультимедийные клавиши и д
 
 msgid "You can enter emoji, any text, or Unicode symbols here. Drag an item from the palette onto a key to assign it."
 msgstr "Здесь можно вводить эмодзи, любой текст или символы Unicode. Перетащите символ из палитры на клавишу, чтобы назначить его."
-
-msgid "Accessibility"
-msgstr "Доступность"
 
 msgid "High contrast"
 msgstr "Высокая контрастность"

@@ -1621,9 +1621,6 @@ msgstr ""
 "Ovdje možete unijeti emoji, bilo koji tekst ili Unicode simbole. Povucite "
 "stavku s palete na tipku da biste je dodijelili."
 
-msgid "Accessibility"
-msgstr "Pristupačnost"
-
 msgid "High contrast"
 msgstr "Visoki kontrast"
 

@@ -1618,9 +1618,6 @@ msgid ""
 "the palette onto a key to assign it."
 msgstr "Εδώ μπορείτε να εισαγάγετε emoji, οποιοδήποτε κείμενο ή σύμβολα Unicode. Σύρετε ένα στοιχείο από την παλέτα σε ένα πλήκτρο για να το αναθέσετε."
 
-msgid "Accessibility"
-msgstr "Προσβασιμότητα"
-
 msgid "High contrast"
 msgstr "Υψηλή αντίθεση"
 

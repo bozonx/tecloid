@@ -1623,9 +1623,6 @@ msgstr ""
 "Puteți introduce emoji, orice text sau simboluri Unicode aici. Trageți un "
 "element din paletă pe o tastă pentru a-l atribui."
 
-msgid "Accessibility"
-msgstr "Accesibilitate"
-
 msgid "High contrast"
 msgstr "Contrast ridicat"
 

@@ -1590,9 +1590,6 @@ msgid ""
 "the palette onto a key to assign it."
 msgstr "여기에 이모지, 텍스트 또는 유니코드 기호를 입력할 수 있습니다. 팔레트의 항목을 키로 끌어다 놓아 할당하세요."
 
-msgid "Accessibility"
-msgstr "접근성"
-
 msgid "High contrast"
 msgstr "고대비"
 
