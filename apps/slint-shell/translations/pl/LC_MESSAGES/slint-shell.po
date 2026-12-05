@@ -3759,3 +3759,21 @@ msgstr "Folder map klawiszy"
 
 msgid "Choose a keymaps folder"
 msgstr "Wybierz folder map klawiszy"
+
+msgid "Show Quick Action Menu page {} — {}"
+msgstr "Pokaż stronę {} menu szybkich akcji — {}"
+
+msgid "Show Emoji & Symbols menu page {} — {}"
+msgstr "Pokaż stronę {} menu Emoji i symbole — {}"
+
+msgid "Activate keymap {} — {}"
+msgstr "Aktywuj Keymap {} — {}"
+
+msgid "Show Quick Action Menu page {} (no such page)"
+msgstr "Pokaż stronę {} menu szybkich akcji (brak takiej strony)"
+
+msgid "Show Emoji & Symbols menu page {} (no such page)"
+msgstr "Pokaż stronę {} menu Emoji i symbole (brak takiej strony)"
+
+msgid "Activate keymap {} (no such keymap)"
+msgstr "Aktywuj Keymap {} (brak takiej Keymap)"

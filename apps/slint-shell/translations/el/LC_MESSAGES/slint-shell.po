@@ -3755,3 +3755,21 @@ msgstr "Φάκελος keymap"
 
 msgid "Choose a keymaps folder"
 msgstr "Επιλέξτε φάκελο keymap"
+
+msgid "Show Quick Action Menu page {} — {}"
+msgstr "Εμφάνιση της σελίδας {} του μενού γρήγορων ενεργειών — {}"
+
+msgid "Show Emoji & Symbols menu page {} — {}"
+msgstr "Εμφάνιση της σελίδας {} του μενού Emoji και σύμβολα — {}"
+
+msgid "Activate keymap {} — {}"
+msgstr "Ενεργοποίηση της Keymap {} — {}"
+
+msgid "Show Quick Action Menu page {} (no such page)"
+msgstr "Εμφάνιση της σελίδας {} του μενού γρήγορων ενεργειών (δεν υπάρχει τέτοια σελίδα)"
+
+msgid "Show Emoji & Symbols menu page {} (no such page)"
+msgstr "Εμφάνιση της σελίδας {} του μενού Emoji και σύμβολα (δεν υπάρχει τέτοια σελίδα)"
+
+msgid "Activate keymap {} (no such keymap)"
+msgstr "Ενεργοποίηση της Keymap {} (δεν υπάρχει τέτοια Keymap)"

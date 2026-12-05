@@ -15,13 +15,18 @@ use tecloid_core::{
 };
 
 /// Display names of catalog actions (macros, commands, built-ins).
+/// `keymaps` are the library keymap ids in order.
 pub(crate) fn action_names(
     ui: &SettingsWindow,
     config: &ResolvedAppConfig,
+    keymaps: &[String],
 ) -> HashMap<String, String> {
-    let mut names: HashMap<String, String> = actions::catalog(config)
+    let mut names: HashMap<String, String> = actions::catalog(config, keymaps)
         .into_iter()
-        .filter_map(|entry| Some((entry.action.format()?, action_label(ui, entry.name)?)))
+        .filter_map(|entry| {
+            let label = action_label(ui, entry.name, config, keymaps)?;
+            Some((entry.action.format()?, label))
+        })
         .collect();
     crate::pages::picker::DESKTOP_SHORTCUTS.with(|cache| {
         names.extend(cache.borrow().iter().map(|shortcut| {
@@ -179,6 +184,7 @@ pub(crate) fn hint(
     let names = action_names(
         ui,
         &ResolvedAppConfig::from_parts(config.settings().clone(), keymap.clone(), None),
+        &crate::pages::picker::library_keymaps(config),
     );
     let (left, right) = hands(keymap.layer_keymaps.get(id), &names);
     Some(crate::layer_hint_model::LayerHint::from_cells(

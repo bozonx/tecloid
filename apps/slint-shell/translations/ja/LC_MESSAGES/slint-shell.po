@@ -3695,3 +3695,21 @@ msgstr "キーマップフォルダー"
 
 msgid "Choose a keymaps folder"
 msgstr "キーマップフォルダーを選択"
+
+msgid "Show Quick Action Menu page {} — {}"
+msgstr "クイックアクションメニューの {} ページ目を表示 — {}"
+
+msgid "Show Emoji & Symbols menu page {} — {}"
+msgstr "「絵文字と記号」メニューの {} ページ目を表示 — {}"
+
+msgid "Activate keymap {} — {}"
+msgstr "Keymap {} を有効にする — {}"
+
+msgid "Show Quick Action Menu page {} (no such page)"
+msgstr "クイックアクションメニューの {} ページ目を表示（このページはありません）"
+
+msgid "Show Emoji & Symbols menu page {} (no such page)"
+msgstr "「絵文字と記号」メニューの {} ページ目を表示（このページはありません）"
+
+msgid "Activate keymap {} (no such keymap)"
+msgstr "Keymap {} を有効にする（この Keymap はありません）"

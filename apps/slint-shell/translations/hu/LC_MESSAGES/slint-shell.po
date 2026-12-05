@@ -3733,3 +3733,21 @@ msgstr "Keymap mappa"
 
 msgid "Choose a keymaps folder"
 msgstr "Válasszon keymap mappát"
+
+msgid "Show Quick Action Menu page {} — {}"
+msgstr "A gyorsműveleti menü {}. oldalának megjelenítése — {}"
+
+msgid "Show Emoji & Symbols menu page {} — {}"
+msgstr "Az Emoji és szimbólumok menü {}. oldalának megjelenítése — {}"
+
+msgid "Activate keymap {} — {}"
+msgstr "A(z) {} Keymap aktiválása — {}"
+
+msgid "Show Quick Action Menu page {} (no such page)"
+msgstr "A gyorsműveleti menü {}. oldalának megjelenítése (nincs ilyen oldal)"
+
+msgid "Show Emoji & Symbols menu page {} (no such page)"
+msgstr "Az Emoji és szimbólumok menü {}. oldalának megjelenítése (nincs ilyen oldal)"
+
+msgid "Activate keymap {} (no such keymap)"
+msgstr "A(z) {} Keymap aktiválása (nincs ilyen Keymap)"

@@ -656,3 +656,59 @@ fn desktop_shortcuts_stay_fresh_for_a_while() {
         now + Duration::from_secs(60)
     ));
 }
+
+#[test]
+fn numbered_menu_and_keymap_actions_follow_existing_slots() {
+    use tecloid_core::config::model::{
+        AppSettings, EmojiPage, KeymapPreset, QuickActionPage, ResolvedAppConfig,
+    };
+    let ui = test_window();
+    let mut config =
+        ResolvedAppConfig::from_parts(AppSettings::default(), KeymapPreset::default(), None);
+    config.quick_action_pages = vec![QuickActionPage {
+        id: "q".into(),
+        name: String::new(),
+        cells: Default::default(),
+    }];
+    config.emoji_pages = vec![EmojiPage {
+        id: "e".into(),
+        name: "Arrows".into(),
+        cells: Default::default(),
+    }];
+    let keymaps = ["user:Main".to_owned()];
+    let mut items = catalog::catalog(&ui, &config, &keymaps);
+    let label = |items: &[PickerItem], value: &str| {
+        items
+            .iter()
+            .find(|item| item.value == value)
+            .map(|item| item.label.to_string())
+    };
+    assert!(
+        label(&items, "app:showEmojiMenu1")
+            .unwrap()
+            .contains("Arrows")
+    );
+    assert!(
+        label(&items, "app:activateKeymap1")
+            .unwrap()
+            .contains("Main")
+    );
+    let unnamed = label(&items, "app:showQuickMenu1").unwrap();
+    assert!(!unnamed.is_empty() && !unnamed.contains("app:"));
+    for missing in [
+        "app:showQuickMenu2",
+        "app:showEmojiMenu2",
+        "app:activateKeymap2",
+    ] {
+        assert_eq!(label(&items, missing), None, "{missing}");
+    }
+
+    // The value being edited stays selectable and says that nothing is there.
+    catalog::include_slot_value(&mut items, &ui, &config, &keymaps, "app:showEmojiMenu2");
+    let missing = label(&items, "app:showEmojiMenu2").unwrap();
+    let plain = ui
+        .global::<crate::ui::Locale>()
+        .invoke_text(Msg::PickerAction("showEmojiMenu".into(), 2).to_ui());
+    assert!(missing.contains('2') && !missing.contains("Arrows"));
+    assert!(missing.len() > plain.len() && missing.starts_with(plain.as_str()));
+}

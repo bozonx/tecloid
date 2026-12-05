@@ -3750,3 +3750,21 @@ msgstr "Složka keymap"
 
 msgid "Choose a keymaps folder"
 msgstr "Vyberte složku keymap"
+
+msgid "Show Quick Action Menu page {} — {}"
+msgstr "Zobrazit stránku {} nabídky rychlých akcí — {}"
+
+msgid "Show Emoji & Symbols menu page {} — {}"
+msgstr "Zobrazit stránku {} nabídky Emoji a symboly — {}"
+
+msgid "Activate keymap {} — {}"
+msgstr "Aktivovat Keymap {} — {}"
+
+msgid "Show Quick Action Menu page {} (no such page)"
+msgstr "Zobrazit stránku {} nabídky rychlých akcí (taková stránka neexistuje)"
+
+msgid "Show Emoji & Symbols menu page {} (no such page)"
+msgstr "Zobrazit stránku {} nabídky Emoji a symboly (taková stránka neexistuje)"
+
+msgid "Activate keymap {} (no such keymap)"
+msgstr "Aktivovat Keymap {} (taková Keymap neexistuje)"

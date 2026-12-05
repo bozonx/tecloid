@@ -3728,3 +3728,21 @@ msgstr "Keymap қалтасы"
 
 msgid "Choose a keymaps folder"
 msgstr "Keymap қалтасын таңдаңыз"
+
+msgid "Show Quick Action Menu page {} — {}"
+msgstr "Жылдам әрекет мәзірінің {} бетін көрсету — {}"
+
+msgid "Show Emoji & Symbols menu page {} — {}"
+msgstr "Эмодзилер мен таңбалар мәзірінің {} бетін көрсету — {}"
+
+msgid "Activate keymap {} — {}"
+msgstr "{} Keymap-ын іске қосу — {}"
+
+msgid "Show Quick Action Menu page {} (no such page)"
+msgstr "Жылдам әрекет мәзірінің {} бетін көрсету (мұндай бет жоқ)"
+
+msgid "Show Emoji & Symbols menu page {} (no such page)"
+msgstr "Эмодзилер мен таңбалар мәзірінің {} бетін көрсету (мұндай бет жоқ)"
+
+msgid "Activate keymap {} (no such keymap)"
+msgstr "{} Keymap-ын іске қосу (мұндай Keymap жоқ)"

@@ -335,10 +335,11 @@ diagnostics report it and the mapper does not start with it.
 (`MAX_SLOT`; may be raised, never lowered). `N` is a position — in the OS
 list, the menu page list or `keymaps.order` — on purpose: reordering changes
 what a key does and does not rewrite actions. A slot that resolves to nothing
-at run time does nothing (with a notice), it is never a load error. The
-action picker offers only the first slots (desktops and layouts 1…10, menu
-pages 1…10, keymaps 1…5), more when the keymap or library has more, and
-always the value already bound. `schemas/names.v1.txt` records each family
+is never a load error; at run time a menu number past the last page opens the
+last page, other families do nothing (keymaps with a notice). The action
+picker offers desktops and layouts 1…10, and menu pages and keymaps only as
+far as they exist, labelled with the page or keymap name; a value already
+bound to an empty slot stays listed, marked as missing. `schemas/names.v1.txt` records each family
 as `action sys:switchToDesktop<1..=999>`.
 
 ## config.json

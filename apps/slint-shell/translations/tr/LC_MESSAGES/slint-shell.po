@@ -3731,3 +3731,21 @@ msgstr "Keymap klasörü"
 
 msgid "Choose a keymaps folder"
 msgstr "Bir keymap klasörü seçin"
+
+msgid "Show Quick Action Menu page {} — {}"
+msgstr "Hızlı eylem menüsünün {}. sayfasını göster — {}"
+
+msgid "Show Emoji & Symbols menu page {} — {}"
+msgstr "Emoji ve semboller menüsünün {}. sayfasını göster — {}"
+
+msgid "Activate keymap {} — {}"
+msgstr "{} Keymap'ini etkinleştir — {}"
+
+msgid "Show Quick Action Menu page {} (no such page)"
+msgstr "Hızlı eylem menüsünün {}. sayfasını göster (böyle bir sayfa yok)"
+
+msgid "Show Emoji & Symbols menu page {} (no such page)"
+msgstr "Emoji ve semboller menüsünün {}. sayfasını göster (böyle bir sayfa yok)"
+
+msgid "Activate keymap {} (no such keymap)"
+msgstr "{} Keymap'ini etkinleştir (böyle bir Keymap yok)"

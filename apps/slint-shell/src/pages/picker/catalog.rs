@@ -11,7 +11,7 @@ use std::{
     sync::atomic::{AtomicBool, Ordering},
 };
 use tecloid_core::config::{
-    actions::{self, Action, ActionName},
+    actions::{self, Action, ActionName, SlotTarget},
     key_catalog::CATEGORIES,
     model::ResolvedAppConfig,
 };
@@ -76,22 +76,51 @@ pub fn valid_pause(ms: &str) -> bool {
     tecloid_core::config::timing::PAUSE.parse(ms).is_some()
 }
 
-/// Display name of a catalog action in the current UI language.
-pub(crate) fn action_label(ui: &SettingsWindow, name: ActionName) -> Option<String> {
-    match name {
-        ActionName::Verbatim(name) if !name.is_empty() => Some(name),
-        ActionName::BuiltinMacro { id } => Some(
-            ui.global::<Locale>()
-                .invoke_text(Msg::BuiltinMacro(id.into()).to_ui())
-                .to_string(),
-        ),
-        ActionName::System { id, n } | ActionName::App { id, n } => Some(
-            ui.global::<Locale>()
-                .invoke_text(Msg::PickerAction(id.into(), n).to_ui())
-                .to_string(),
-        ),
-        _ => None,
-    }
+/// Display name of a catalog action in the current UI language. Numbered
+/// menu and keymap actions also name what `config` and `keymaps` (library
+/// ids in order) hold at their position.
+pub(crate) fn action_label(
+    ui: &SettingsWindow,
+    name: ActionName,
+    config: &ResolvedAppConfig,
+    keymaps: &[String],
+) -> Option<String> {
+    let message = match actions::slot_target(&name, config, keymaps) {
+        Some(target) => {
+            let ActionName::App { id, n } = name else {
+                return None;
+            };
+            match target {
+                SlotTarget::Existing(page) if page.is_empty() => Msg::PickerAction(id.into(), n),
+                SlotTarget::Existing(page) => Msg::PickerSlotNamed(id, n, page),
+                SlotTarget::Missing => Msg::PickerSlotMissing(id, n),
+            }
+        }
+        None => match name {
+            ActionName::Verbatim(name) if !name.is_empty() => return Some(name),
+            ActionName::BuiltinMacro { id } => Msg::BuiltinMacro(id.into()),
+            ActionName::System { id, n } | ActionName::App { id, n } => {
+                Msg::PickerAction(id.into(), n)
+            }
+            _ => return None,
+        },
+    };
+    Some(
+        ui.global::<Locale>()
+            .invoke_text(message.to_ui())
+            .to_string(),
+    )
+}
+
+/// Library keymap ids in order, the targets of `activateKeymapN`; empty
+/// when the library cannot be listed.
+pub(crate) fn library_keymaps(
+    document: &tecloid_core::config_document::ConfigDocument,
+) -> Vec<String> {
+    document.ordered_keymap_ids().unwrap_or_else(|error| {
+        log::warn!("cannot list library keymaps: {error}");
+        Vec::new()
+    })
 }
 
 /// A native global shortcut of the desktop environment or an action of an
@@ -260,6 +289,7 @@ pub(super) fn include_slot_value(
     items: &mut Vec<PickerItem>,
     ui: &SettingsWindow,
     config: &ResolvedAppConfig,
+    keymaps: &[String],
     value: &str,
 ) {
     if items.iter().any(|item| item.value == value) {
@@ -281,7 +311,7 @@ pub(super) fn include_slot_value(
     else {
         return;
     };
-    let label = action_label(ui, name).unwrap_or_else(|| value.to_string());
+    let label = action_label(ui, name, config, keymaps).unwrap_or_else(|| value.to_string());
     items.push(PickerItem {
         value: value.into(),
         label: label.into(),
@@ -290,7 +320,14 @@ pub(super) fn include_slot_value(
     });
 }
 
-pub(super) fn catalog(ui: &SettingsWindow, config: &ResolvedAppConfig) -> Vec<PickerItem> {
+/// Picker items for `config`. Numbered menu and keymap actions are listed
+/// for existing pages and `keymaps` only; a bound number with nothing behind
+/// it is added back by [`include_slot_value`] while it is being edited.
+pub(super) fn catalog(
+    ui: &SettingsWindow,
+    config: &ResolvedAppConfig,
+    keymaps: &[String],
+) -> Vec<PickerItem> {
     let in_development = config.settings.in_development;
     let mut items: Vec<_> = CATEGORIES
         .iter()
@@ -317,29 +354,37 @@ pub(super) fn catalog(ui: &SettingsWindow, config: &ResolvedAppConfig) -> Vec<Pi
         );
     }
     let enabled = config.settings.commands_enabled();
-    items.extend(actions::catalog(config).into_iter().filter_map(|entry| {
-        if !in_development && entry.action.development_only() {
-            return None;
-        }
-        let category = match &entry.action {
-            Action::Macro(_) => PickerCategory::Macros,
-            Action::BuiltinMacro(_) => PickerCategory::BuiltinMacros,
-            Action::Command(_) if enabled => PickerCategory::Commands,
-            Action::Command(_) => return None,
-            Action::App(_) => PickerCategory::App,
-            Action::System(_) => PickerCategory::SystemActions,
-            _ => return None,
-        };
-        let value = entry.action.format()?;
-        let notice = execution_notice(&entry.action, config);
-        let label = action_label(ui, entry.name).unwrap_or_else(|| value.clone());
-        Some(PickerItem {
-            value: value.into(),
-            label: label.into(),
-            category,
-            notice: notice.to_ui(),
-        })
-    }));
+    items.extend(
+        actions::catalog(config, keymaps)
+            .into_iter()
+            .filter_map(|entry| {
+                if !in_development && entry.action.development_only() {
+                    return None;
+                }
+                if actions::slot_target(&entry.name, config, keymaps) == Some(SlotTarget::Missing) {
+                    return None;
+                }
+                let category = match &entry.action {
+                    Action::Macro(_) => PickerCategory::Macros,
+                    Action::BuiltinMacro(_) => PickerCategory::BuiltinMacros,
+                    Action::Command(_) if enabled => PickerCategory::Commands,
+                    Action::Command(_) => return None,
+                    Action::App(_) => PickerCategory::App,
+                    Action::System(_) => PickerCategory::SystemActions,
+                    _ => return None,
+                };
+                let value = entry.action.format()?;
+                let notice = execution_notice(&entry.action, config);
+                let label =
+                    action_label(ui, entry.name, config, keymaps).unwrap_or_else(|| value.clone());
+                Some(PickerItem {
+                    value: value.into(),
+                    label: label.into(),
+                    category,
+                    notice: notice.to_ui(),
+                })
+            }),
+    );
     DESKTOP_SHORTCUTS.with(|cache| {
         items.extend(cache.borrow().iter().map(|shortcut| PickerItem {
             value: shortcut.value.as_str().into(),

@@ -22,7 +22,7 @@ New entries go under `[Unreleased]`; `cargo release` turns it into a dated versi
 - On X11, center the Emoji and Quick actions popups on the monitor under the pointer.
 - On X11, give clients more time to receive Unicode characters, including emoji typed by layer actions.
 - The bundled Left Hand Control keymap displays capitalized layer names.
-- The action picker offers ten keymap activation slots by default.
+- The action picker lists "Show … menu page N" and "Activate keymap N" only for existing pages and keymaps, with their names (for example "Activate keymap 2 — Blender"), instead of always offering numbers 1–10. A binding to a number with nothing behind it keeps working as before and is marked "no such page" or "no such keymap".
 - The bundled Left Hand Control keymap uses `edit` as the layer ID for Caps Lock hold.
 - Emoji and Quick actions popups give page names more room and wrap longer names. The header shows the page number, and PgUp/PgDn still switch pages.
 - The trigger picker always shows the full key catalog. The action picker uses shorter labels for keymap activation and calls the desktop action categories KDE and XDG.

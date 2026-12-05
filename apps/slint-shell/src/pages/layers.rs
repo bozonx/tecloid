@@ -152,7 +152,11 @@ fn refresh(ui: &SettingsWindow, document: &Document) {
             .into(),
     );
     let layer_keymap = layer.and_then(|layer| keymap.layer_keymaps.get(&layer.id));
-    let names = action_names(ui, &config.config());
+    let names = action_names(
+        ui,
+        &config.config(),
+        &super::picker::library_keymaps(&config),
+    );
     let (left, right) = hands(layer_keymap, &names);
     editor.set_left_cells(update_model(editor.get_left_cells(), left));
     editor.set_right_cells(update_model(editor.get_right_cells(), right));

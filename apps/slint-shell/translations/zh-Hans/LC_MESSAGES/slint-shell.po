@@ -3684,3 +3684,21 @@ msgstr "键位映射文件夹"
 
 msgid "Choose a keymaps folder"
 msgstr "选择键位映射文件夹"
+
+msgid "Show Quick Action Menu page {} — {}"
+msgstr "显示快捷操作菜单第 {} 页 — {}"
+
+msgid "Show Emoji & Symbols menu page {} — {}"
+msgstr "显示“表情符号和符号”菜单第 {} 页 — {}"
+
+msgid "Activate keymap {} — {}"
+msgstr "激活 Keymap {} — {}"
+
+msgid "Show Quick Action Menu page {} (no such page)"
+msgstr "显示快捷操作菜单第 {} 页（无此页面）"
+
+msgid "Show Emoji & Symbols menu page {} (no such page)"
+msgstr "显示“表情符号和符号”菜单第 {} 页（无此页面）"
+
+msgid "Activate keymap {} (no such keymap)"
+msgstr "激活 Keymap {}（无此 Keymap）"

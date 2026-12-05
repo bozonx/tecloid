@@ -24,7 +24,7 @@ pub(super) use capture::{CaptureState, capture};
 #[cfg(test)]
 use capture::{key_name, physical_key_name};
 use catalog::shortcut_desktop;
-pub(crate) use catalog::{DESKTOP_SHORTCUTS, action_label, category_for_value};
+pub(crate) use catalog::{DESKTOP_SHORTCUTS, action_label, category_for_value, library_keymaps};
 #[cfg(test)]
 use request::Filter;
 pub(super) use request::{PickerMode, PickerRequest};
@@ -33,9 +33,15 @@ pub(super) use request::{PickerMode, PickerRequest};
 pub(super) fn menu_label(
     ui: &SettingsWindow,
     config: &tecloid_core::config::model::ResolvedAppConfig,
+    keymaps: &[String],
     value: &str,
 ) -> SharedString {
-    session::label_for(value, &catalog::catalog(ui, config), None, &config.commands)
+    session::label_for(
+        value,
+        &catalog::catalog(ui, config, keymaps),
+        None,
+        &config.commands,
+    )
 }
 
 /// Whether `value` is the `cmd:` action of the command `id`.

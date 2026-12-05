@@ -3801,3 +3801,21 @@ msgstr "Keymap-Ordner"
 
 msgid "Choose a keymaps folder"
 msgstr "Keymap-Ordner auswählen"
+
+msgid "Show Quick Action Menu page {} — {}"
+msgstr "Seite {} des Schnellaktionsmenüs anzeigen — {}"
+
+msgid "Show Emoji & Symbols menu page {} — {}"
+msgstr "Seite {} des Menüs „Emojis und Symbole“ anzeigen — {}"
+
+msgid "Activate keymap {} — {}"
+msgstr "Keymap {} aktivieren — {}"
+
+msgid "Show Quick Action Menu page {} (no such page)"
+msgstr "Seite {} des Schnellaktionsmenüs anzeigen (keine solche Seite)"
+
+msgid "Show Emoji & Symbols menu page {} (no such page)"
+msgstr "Seite {} des Menüs „Emojis und Symbole“ anzeigen (keine solche Seite)"
+
+msgid "Activate keymap {} (no such keymap)"
+msgstr "Keymap {} aktivieren (keine solche Keymap)"

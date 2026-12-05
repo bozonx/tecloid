@@ -3458,3 +3458,21 @@ msgstr "Нет доступа · Вне правил Tecloid"
 
 msgid "If Ctrl, Shift or Alt is already active, it works with the mouse even if you leave the mouse unselected."
 msgstr "Если Ctrl, Shift или Alt уже сработал, он действует и с мышью, которую вы не выбрали."
+
+msgid "Show Quick Action Menu page {} — {}"
+msgstr "Показать страницу {} быстрого меню действий — {}"
+
+msgid "Show Emoji & Symbols menu page {} — {}"
+msgstr "Показать страницу {} меню emoji и символов — {}"
+
+msgid "Activate keymap {} — {}"
+msgstr "Активировать Keymap {} — {}"
+
+msgid "Show Quick Action Menu page {} (no such page)"
+msgstr "Показать страницу {} быстрого меню действий (такой страницы нет)"
+
+msgid "Show Emoji & Symbols menu page {} (no such page)"
+msgstr "Показать страницу {} меню emoji и символов (такой страницы нет)"
+
+msgid "Activate keymap {} (no such keymap)"
+msgstr "Активировать Keymap {} (нет в библиотеке)"

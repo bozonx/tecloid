@@ -377,6 +377,11 @@ pub enum Msg {
     DelayRange,
     SystemActionRequired,
     PickerAction(String, u32),
+    /// `showQuickMenuN`, `showEmojiMenuN` or `activateKeymapN` with the name
+    /// of the page or keymap at that position.
+    PickerSlotNamed(&'static str, u32, String),
+    /// The same actions when nothing is at that position.
+    PickerSlotMissing(&'static str, u32),
     BuiltinMacro(String),
     UnknownKind,
     InvalidAction(ActionIssue),
@@ -637,6 +642,30 @@ impl Msg {
             Self::DelayRange => ("delay-range", empty(), 0),
             Self::BuiltinMacro(id) => ("builtin-macro", id.clone(), 0),
             Self::PickerAction(id, n) => ("picker-action", id.clone(), *n as usize),
+            Self::PickerSlotNamed(id, n, name) => (
+                slot_message(
+                    id,
+                    [
+                        "picker-quick-page-named",
+                        "picker-emoji-page-named",
+                        "picker-keymap-named",
+                    ],
+                ),
+                name.clone(),
+                *n as usize,
+            ),
+            Self::PickerSlotMissing(id, n) => (
+                slot_message(
+                    id,
+                    [
+                        "picker-quick-page-missing",
+                        "picker-emoji-page-missing",
+                        "picker-keymap-missing",
+                    ],
+                ),
+                empty(),
+                *n as usize,
+            ),
             Self::SystemActionRequired => ("system-action-required", empty(), 0),
             Self::UnknownKind => ("unknown-kind", empty(), 0),
             Self::InvalidAction(issue) => (
@@ -713,6 +742,15 @@ impl Msg {
 
 /// Id of the warning cleared once the mapper picks up the saved config.
 pub const SAVED_MAPPER_NOT_UPDATED: &str = "saved-mapper-not-updated";
+
+/// The message of a numbered app action family: `ids` follow
+/// [`NUMBERED_APP_ACTIONS`](tecloid_core::config::actions::NUMBERED_APP_ACTIONS).
+fn slot_message(family: &str, ids: [&'static str; 3]) -> &'static str {
+    tecloid_core::config::actions::NUMBERED_APP_ACTIONS
+        .iter()
+        .position(|known| *known == family)
+        .map_or(ids[2], |index| ids[index])
+}
 
 fn diagnostic(id: &'static str, detail: &str) -> (&'static str, String, usize) {
     log::error!("{id}: {detail}");

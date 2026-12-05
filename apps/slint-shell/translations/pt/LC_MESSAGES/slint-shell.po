@@ -3764,3 +3764,21 @@ msgstr "Pasta de keymaps"
 
 msgid "Choose a keymaps folder"
 msgstr "Escolher uma pasta de keymaps"
+
+msgid "Show Quick Action Menu page {} — {}"
+msgstr "Mostrar a página {} do menu de ações rápidas — {}"
+
+msgid "Show Emoji & Symbols menu page {} — {}"
+msgstr "Mostrar a página {} do menu Emoji e símbolos — {}"
+
+msgid "Activate keymap {} — {}"
+msgstr "Ativar Keymap {} — {}"
+
+msgid "Show Quick Action Menu page {} (no such page)"
+msgstr "Mostrar a página {} do menu de ações rápidas (página inexistente)"
+
+msgid "Show Emoji & Symbols menu page {} (no such page)"
+msgstr "Mostrar a página {} do menu Emoji e símbolos (página inexistente)"
+
+msgid "Activate keymap {} (no such keymap)"
+msgstr "Ativar Keymap {} (Keymap inexistente)"

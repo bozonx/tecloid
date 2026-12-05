@@ -3728,3 +3728,21 @@ msgstr "Keymap საქაღალდე"
 
 msgid "Choose a keymaps folder"
 msgstr "აირჩიეთ Keymap საქაღალდე"
+
+msgid "Show Quick Action Menu page {} — {}"
+msgstr "სწრაფი მოქმედებების მენიუს {} გვერდის ჩვენება — {}"
+
+msgid "Show Emoji & Symbols menu page {} — {}"
+msgstr "„Emoji და სიმბოლოების“ მენიუს {} გვერდის ჩვენება — {}"
+
+msgid "Activate keymap {} — {}"
+msgstr "Keymap {}-ის გააქტიურება — {}"
+
+msgid "Show Quick Action Menu page {} (no such page)"
+msgstr "სწრაფი მოქმედებების მენიუს {} გვერდის ჩვენება (ასეთი გვერდი არ არსებობს)"
+
+msgid "Show Emoji & Symbols menu page {} (no such page)"
+msgstr "„Emoji და სიმბოლოების“ მენიუს {} გვერდის ჩვენება (ასეთი გვერდი არ არსებობს)"
+
+msgid "Activate keymap {} (no such keymap)"
+msgstr "Keymap {}-ის გააქტიურება (ასეთი Keymap არ არსებობს)"

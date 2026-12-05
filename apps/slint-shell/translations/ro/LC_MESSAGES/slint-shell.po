@@ -3773,3 +3773,21 @@ msgstr "Dosar keymap"
 
 msgid "Choose a keymaps folder"
 msgstr "Alegeți un dosar keymap"
+
+msgid "Show Quick Action Menu page {} — {}"
+msgstr "Afișează pagina {} a meniului de acțiuni rapide — {}"
+
+msgid "Show Emoji & Symbols menu page {} — {}"
+msgstr "Afișează pagina {} a meniului Emoji și simboluri — {}"
+
+msgid "Activate keymap {} — {}"
+msgstr "Activează Keymap-ul {} — {}"
+
+msgid "Show Quick Action Menu page {} (no such page)"
+msgstr "Afișează pagina {} a meniului de acțiuni rapide (pagina nu există)"
+
+msgid "Show Emoji & Symbols menu page {} (no such page)"
+msgstr "Afișează pagina {} a meniului Emoji și simboluri (pagina nu există)"
+
+msgid "Activate keymap {} (no such keymap)"
+msgstr "Activează Keymap-ul {} (Keymap-ul nu există)"

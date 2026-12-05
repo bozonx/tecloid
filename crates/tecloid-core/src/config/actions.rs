@@ -5,6 +5,7 @@
 
 use super::model::ResolvedAppConfig;
 use crate::mapper::builtin_macros::BUILTIN_MACROS;
+use std::collections::BTreeSet;
 
 /// A bindable action, parsed from its canonical string form.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -330,8 +331,8 @@ const MACOS_UNSUPPORTED_SYSTEM_ACTIONS: [&str; 20] = [
 
 /// Numbered actions (`switchToDesktopN`, `showQuickMenuN`,
 /// `activateKeymapN`, …) accept any `N` in `1..=MAX_SLOT`; one rule for all
-/// families. A slot that resolves to nothing at run time does nothing. The
-/// `*_PICKER_COUNT` constants only size the action picker.
+/// families. At run time a menu number past the last page opens the last
+/// page, a keymap number past the library shows a notice.
 ///
 /// Menu pages and keymaps are addressed by position on purpose, not by id:
 /// the user binds keys to slots once and changes what a key opens by
@@ -342,10 +343,10 @@ const MACOS_UNSUPPORTED_SYSTEM_ACTIONS: [&str; 20] = [
 pub const MAX_SLOT: u32 = 999;
 /// Numbered system actions offered in the action picker.
 pub const SYSTEM_PICKER_COUNT: u32 = 10;
-/// Menu pages offered in the action picker (more if the keymap has more).
-pub const MENU_PAGE_PICKER_COUNT: u32 = 10;
-/// Keymap slots offered in the action picker (more if the library has more).
-pub const KEYMAP_PICKER_COUNT: u32 = 10;
+/// Numbered app ids listed by [`app_actions`], the snapshot published in
+/// `names.v1.txt`. The picker offers existing pages and keymaps instead
+/// (see [`catalog`]).
+const LISTED_APP_SLOTS: u32 = 10;
 /// How deep macros may reference other macros.
 pub const MAX_MACRO_DEPTH: usize = 10;
 /// Most steps a macro may expand to, nested macros included.
@@ -478,14 +479,19 @@ pub fn system_actions() -> Vec<CatalogEntry> {
         .collect()
 }
 
-/// App actions with the default picker ranges.
+/// App actions with numbered ids `1..=10`: the published name snapshot.
 pub fn app_actions() -> Vec<CatalogEntry> {
-    app_actions_up_to(0, 0, 0)
+    let listed: BTreeSet<u32> = (1..=LISTED_APP_SLOTS).collect();
+    app_actions_for(&listed, &listed, &listed)
 }
 
-/// App actions whose numbered ranges grow past the picker defaults to
-/// cover `quick_pages`, `emoji_pages` and `keymaps` existing slots.
-fn app_actions_up_to(quick_pages: usize, emoji_pages: usize, keymaps: usize) -> Vec<CatalogEntry> {
+/// App actions with the given numbers of the quick menu, emoji menu and
+/// keymap families.
+fn app_actions_for(
+    quick: &BTreeSet<u32>,
+    emoji: &BTreeSet<u32>,
+    keymaps: &BTreeSet<u32>,
+) -> Vec<CatalogEntry> {
     let plain = |id: &'static str| CatalogEntry {
         action: Action::App(id.into()),
         name: ActionName::App { id, n: 0 },
@@ -494,32 +500,61 @@ fn app_actions_up_to(quick_pages: usize, emoji_pages: usize, keymaps: usize) -> 
         action: Action::App(format!("{id}{n}")),
         name: ActionName::App { id, n },
     };
-    let range = |default: u32, count: usize| {
-        1..=u32::try_from(count)
-            .unwrap_or(MAX_SLOT)
-            .clamp(default, MAX_SLOT)
-    };
-    let quick = range(MENU_PAGE_PICKER_COUNT, quick_pages);
-    let emoji = range(MENU_PAGE_PICKER_COUNT, emoji_pages);
-    let pages = 1..=(*quick.end()).max(*emoji.end());
+    let pages: BTreeSet<u32> = quick.union(emoji).copied().collect();
     WINDOW_APP_ACTIONS
         .into_iter()
         .map(plain)
-        .chain(pages.flat_map(move |n| {
-            [("showQuickMenu", &quick), ("showEmojiMenu", &emoji)]
+        .chain(pages.into_iter().flat_map(|n| {
+            [("showQuickMenu", quick), ("showEmojiMenu", emoji)]
                 .into_iter()
-                .filter(|(_, range)| range.contains(&n))
+                .filter(|(_, numbers)| numbers.contains(&n))
                 .map(|(id, _)| numbered(id, n))
                 .collect::<Vec<_>>()
         }))
-        .chain(range(KEYMAP_PICKER_COUNT, keymaps).map(|n| numbered("activateKeymap", n)))
+        .chain(keymaps.iter().map(|n| numbered("activateKeymap", *n)))
         .chain(GAME_MODE_APP_ACTIONS.map(plain))
         .collect()
 }
 
+/// What a numbered menu or keymap action points at.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum SlotTarget {
+    /// The page or keymap at this position; its name, empty when unnamed.
+    Existing(String),
+    /// Nothing is at this position.
+    Missing,
+}
+
+/// What `showQuickMenuN`, `showEmojiMenuN` or `activateKeymapN` points at:
+/// page `N` of `config` or keymap `N` of `keymaps` (library ids in order).
+/// `None` for every other action.
+pub fn slot_target(
+    name: &ActionName,
+    config: &ResolvedAppConfig,
+    keymaps: &[String],
+) -> Option<SlotTarget> {
+    let ActionName::App { id, n } = *name else {
+        return None;
+    };
+    let index = usize::try_from(n).ok()?.checked_sub(1)?;
+    let found = match id {
+        "showQuickMenu" => config
+            .quick_action_pages
+            .get(index)
+            .map(|page| page.name.clone()),
+        "showEmojiMenu" => config.emoji_pages.get(index).map(|page| page.name.clone()),
+        "activateKeymap" => keymaps
+            .get(index)
+            .map(|id| super::model::user_keymap_name(id).unwrap_or(id).to_owned()),
+        _ => return None,
+    };
+    Some(found.map_or(SlotTarget::Missing, SlotTarget::Existing))
+}
+
 /// Every action that can be picked for `config`: user macros and
-/// commands, built-in macros, system and app actions.
-pub fn catalog(config: &ResolvedAppConfig) -> Vec<CatalogEntry> {
+/// commands, built-in macros, system and app actions. `keymaps` are the
+/// library keymap ids in order, the targets of `activateKeymapN`.
+pub fn catalog(config: &ResolvedAppConfig, keymaps: &[String]) -> Vec<CatalogEntry> {
     let mut out: Vec<CatalogEntry> = config
         .macros
         .iter()
@@ -541,11 +576,27 @@ pub fn catalog(config: &ResolvedAppConfig) -> Vec<CatalogEntry> {
         }),
     }));
     out.extend(system_actions());
-    out.extend(app_actions_up_to(
-        config.quick_action_pages.len(),
-        config.emoji_pages.len(),
-        config.settings.keymap_order.len(),
-    ));
+    // Existing pages and keymaps, plus numbers `config` binds although
+    // nothing is there, so every bound action still has a label.
+    let existing = |count: usize| -> BTreeSet<u32> {
+        (1..=u32::try_from(count).unwrap_or(MAX_SLOT).min(MAX_SLOT)).collect()
+    };
+    let mut quick = existing(config.quick_action_pages.len());
+    let mut emoji = existing(config.emoji_pages.len());
+    let mut keymap_slots = existing(keymaps.len());
+    config.for_each_action(|_, raw| {
+        if let Action::App(id) = Action::parse(Some(raw))
+            && let Some(ActionName::App { id, n: n @ 1.. }) = app_action_name(&id)
+        {
+            match id {
+                "showQuickMenu" => quick.insert(n),
+                "showEmojiMenu" => emoji.insert(n),
+                "activateKeymap" => keymap_slots.insert(n),
+                _ => false,
+            };
+        }
+    });
+    out.extend(app_actions_for(&quick, &emoji, &keymap_slots));
     out
 }
 
@@ -880,7 +931,7 @@ mod tests {
             step_pause_ms: None,
             modifier_delay_ms: None,
         });
-        let entries = catalog(&config);
+        let entries = catalog(&config, &[]);
         for builtin in BUILTIN_MACROS {
             assert!(entries.iter().any(|entry| entry.action
                 == Action::BuiltinMacro(builtin.id.into())
@@ -892,6 +943,63 @@ mod tests {
                 .any(|entry| entry.action == Action::Macro("copyLine".into())
                     && entry.name == ActionName::Verbatim("Copy line".into()))
         );
+    }
+
+    #[test]
+    fn catalog_lists_existing_slots_and_bound_numbers() {
+        use super::super::model::{EmojiPage, KeyRule, QuickActionPage};
+        let mut config =
+            ResolvedAppConfig::from_parts(AppSettings::default(), KeymapPreset::default(), None);
+        config.quick_action_pages = ["Edit", ""]
+            .map(|name| QuickActionPage {
+                id: name.into(),
+                name: name.into(),
+                cells: Default::default(),
+            })
+            .into();
+        config.emoji_pages = vec![EmojiPage {
+            id: "e".into(),
+            name: "Arrows".into(),
+            cells: Default::default(),
+        }];
+        let mut rule = KeyRule::new("r".into(), "KeyA");
+        rule.tap_action = Some("app:showEmojiMenu7".into());
+        config.rules.push(rule);
+        let keymaps = ["user:Main".to_owned(), "user:Blender".to_owned()];
+        let numbered: Vec<_> = catalog(&config, &keymaps)
+            .into_iter()
+            .filter_map(|entry| match entry.name {
+                ActionName::App { n: 1.., .. } => entry.action.format(),
+                _ => None,
+            })
+            .collect();
+        assert_eq!(
+            numbered,
+            [
+                "app:showQuickMenu1",
+                "app:showEmojiMenu1",
+                "app:showQuickMenu2",
+                "app:showEmojiMenu7",
+                "app:activateKeymap1",
+                "app:activateKeymap2",
+            ]
+        );
+        let target = |id: &str| slot_target(&app_action_name(id).unwrap(), &config, &keymaps);
+        assert_eq!(
+            target("showQuickMenu1"),
+            Some(SlotTarget::Existing("Edit".into()))
+        );
+        assert_eq!(
+            target("showQuickMenu2"),
+            Some(SlotTarget::Existing(String::new()))
+        );
+        assert_eq!(target("showEmojiMenu7"), Some(SlotTarget::Missing));
+        assert_eq!(
+            target("activateKeymap2"),
+            Some(SlotTarget::Existing("Blender".into()))
+        );
+        assert_eq!(target("activateKeymap3"), Some(SlotTarget::Missing));
+        assert_eq!(target("showEmojiMenuRecent"), None);
     }
 
     #[test]

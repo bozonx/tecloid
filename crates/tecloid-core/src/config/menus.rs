@@ -306,7 +306,7 @@ pub fn removal_affects_numbered_actions(
 ///
 /// `app:showQuickMenuN` / `app:showEmojiMenuN` open a page by position and
 /// are deliberately left as they are: moving a page changes what those keys
-/// open. See [`actions::MENU_PAGE_PICKER_COUNT`].
+/// open. See [`actions::MAX_SLOT`].
 pub fn reorder_page(keymap: &mut KeymapPreset, kind: MenuKind, from: usize, to: usize) -> bool {
     fn reorder<P>(pages: &mut Vec<P>, from: usize, to: usize) -> bool {
         if from == to || from >= pages.len() || to >= pages.len() {

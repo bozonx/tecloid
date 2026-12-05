@@ -296,6 +296,7 @@ pub(super) fn choose(
     let previous_label = selection_for_quick(&state.keymap, e.get_selected_page(), cell)
         .map(|item| {
             let settings = document.read().settings().clone();
+            let keymaps = super::picker::library_keymaps(&document.read());
             let mut config = ResolvedAppConfig::from_parts(
                 settings.clone(),
                 state.keymap.clone(),
@@ -304,7 +305,7 @@ pub(super) fn choose(
             for command in &state.commands {
                 super::stage_command(&mut config.commands, command.clone());
             }
-            super::picker::menu_label(ui, &config, &item.action)
+            super::picker::menu_label(ui, &config, &keymaps, &item.action)
         })
         .unwrap_or_default();
     tecloid_core::config::menus::set_quick_action(

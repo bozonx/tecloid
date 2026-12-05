@@ -123,25 +123,27 @@ fn key_editor() -> Result<(), Box<dyn std::error::Error>> {
         assert_ne!(russian, english, "untranslated message: {id}");
         slint_shell::select_ui_language("ru")?;
     }
-    let action_messages: Vec<_> = tecloid_core::config::actions::catalog(&document.read().config())
-        .into_iter()
-        .filter_map(|entry| {
-            use tecloid_core::config::actions::ActionName;
-            let (id, arg, count) = match entry.name {
-                ActionName::BuiltinMacro { id } => ("builtin-macro", id, 0),
-                ActionName::System { id, n } | ActionName::App { id, n } => {
-                    ("picker-action", id, n)
-                }
-                ActionName::Verbatim(_) => return None,
-            };
-            Some(Message {
-                id: id.into(),
-                arg: arg.into(),
-                count: i32::try_from(count).unwrap(),
-                diagnostic_key: Default::default(),
+    let keymaps = document.read().ordered_keymap_ids()?;
+    let action_messages: Vec<_> =
+        tecloid_core::config::actions::catalog(&document.read().config(), &keymaps)
+            .into_iter()
+            .filter_map(|entry| {
+                use tecloid_core::config::actions::ActionName;
+                let (id, arg, count) = match entry.name {
+                    ActionName::BuiltinMacro { id } => ("builtin-macro", id, 0),
+                    ActionName::System { id, n } | ActionName::App { id, n } => {
+                        ("picker-action", id, n)
+                    }
+                    ActionName::Verbatim(_) => return None,
+                };
+                Some(Message {
+                    id: id.into(),
+                    arg: arg.into(),
+                    count: i32::try_from(count).unwrap(),
+                    diagnostic_key: Default::default(),
+                })
             })
-        })
-        .collect();
+            .collect();
     let russian: Vec<_> = action_messages
         .iter()
         .map(|message| locale.invoke_text(message.clone()))

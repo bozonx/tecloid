@@ -3756,3 +3756,21 @@ msgstr "Mapa keymapa"
 
 msgid "Choose a keymaps folder"
 msgstr "Odaberite mapu keymapa"
+
+msgid "Show Quick Action Menu page {} — {}"
+msgstr "Prikaži stranicu {} izbornika brzih radnji — {}"
+
+msgid "Show Emoji & Symbols menu page {} — {}"
+msgstr "Prikaži stranicu {} izbornika Emoji i simboli — {}"
+
+msgid "Activate keymap {} — {}"
+msgstr "Aktiviraj Keymap {} — {}"
+
+msgid "Show Quick Action Menu page {} (no such page)"
+msgstr "Prikaži stranicu {} izbornika brzih radnji (nema takve stranice)"
+
+msgid "Show Emoji & Symbols menu page {} (no such page)"
+msgstr "Prikaži stranicu {} izbornika Emoji i simboli (nema takve stranice)"
+
+msgid "Activate keymap {} (no such keymap)"
+msgstr "Aktiviraj Keymap {} (nema takve Keymap)"

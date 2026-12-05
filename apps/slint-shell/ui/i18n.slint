@@ -119,6 +119,12 @@ export global Locale {
         if m.id == "picker-action" && m.arg == "showEmojiMenuRecent" { return @tr("Show Emoji & Symbols menu on the last used page"); }
         if m.id == "picker-action" && m.arg == "showSettings" { return @tr("Show the settings window"); }
         if m.id == "picker-action" && m.arg == "activateKeymap" { return @tr("Activate keymap {}", m.count); }
+        if m.id == "picker-quick-page-named" { return @tr("Show Quick Action Menu page {} — {}", m.count, m.arg); }
+        if m.id == "picker-emoji-page-named" { return @tr("Show Emoji & Symbols menu page {} — {}", m.count, m.arg); }
+        if m.id == "picker-keymap-named" { return @tr("Activate keymap {} — {}", m.count, m.arg); }
+        if m.id == "picker-quick-page-missing" { return @tr("Show Quick Action Menu page {} (no such page)", m.count); }
+        if m.id == "picker-emoji-page-missing" { return @tr("Show Emoji & Symbols menu page {} (no such page)", m.count); }
+        if m.id == "picker-keymap-missing" { return @tr("Activate keymap {} (no such keymap)", m.count); }
         if m.id == "picker-action" && m.arg == "toggleGameMode" { return @tr("Toggle game mode"); }
         if m.id == "picker-action" && m.arg == "setGameModeAuto" { return @tr("Game mode: detect automatically"); }
         if m.id == "picker-action" && m.arg == "setGameModeOn" { return @tr("Game mode: always on"); }

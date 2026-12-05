@@ -3684,3 +3684,21 @@ msgstr "키맵 폴더"
 
 msgid "Choose a keymaps folder"
 msgstr "키맵 폴더 선택"
+
+msgid "Show Quick Action Menu page {} — {}"
+msgstr "빠른 작업 메뉴 {}페이지 표시 — {}"
+
+msgid "Show Emoji & Symbols menu page {} — {}"
+msgstr "이모지 및 기호 메뉴 {}페이지 표시 — {}"
+
+msgid "Activate keymap {} — {}"
+msgstr "Keymap {} 활성화 — {}"
+
+msgid "Show Quick Action Menu page {} (no such page)"
+msgstr "빠른 작업 메뉴 {}페이지 표시 (해당 페이지 없음)"
+
+msgid "Show Emoji & Symbols menu page {} (no such page)"
+msgstr "이모지 및 기호 메뉴 {}페이지 표시 (해당 페이지 없음)"
+
+msgid "Activate keymap {} (no such keymap)"
+msgstr "Keymap {} 활성화 (해당 Keymap 없음)"

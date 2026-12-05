@@ -3683,3 +3683,21 @@ msgstr "鍵位對應資料夾"
 
 msgid "Choose a keymaps folder"
 msgstr "選擇鍵位對應資料夾"
+
+msgid "Show Quick Action Menu page {} — {}"
+msgstr "顯示快捷操作選單第 {} 頁 — {}"
+
+msgid "Show Emoji & Symbols menu page {} — {}"
+msgstr "顯示“表情符號和符號”選單第 {} 頁 — {}"
+
+msgid "Activate keymap {} — {}"
+msgstr "啟用 Keymap {} — {}"
+
+msgid "Show Quick Action Menu page {} (no such page)"
+msgstr "顯示快捷操作選單第 {} 頁（無此頁面）"
+
+msgid "Show Emoji & Symbols menu page {} (no such page)"
+msgstr "顯示“表情符號和符號”選單第 {} 頁（無此頁面）"
+
+msgid "Activate keymap {} (no such keymap)"
+msgstr "啟用 Keymap {}（無此 Keymap）"

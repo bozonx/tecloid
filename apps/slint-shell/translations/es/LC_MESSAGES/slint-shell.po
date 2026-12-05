@@ -3747,3 +3747,21 @@ msgstr "Carpeta de mapas de teclas"
 
 msgid "Choose a keymaps folder"
 msgstr "Elegir una carpeta de mapas de teclas"
+
+msgid "Show Quick Action Menu page {} — {}"
+msgstr "Mostrar la página {} del menú de acciones rápidas — {}"
+
+msgid "Show Emoji & Symbols menu page {} — {}"
+msgstr "Mostrar la página {} del menú Emojis y símbolos — {}"
+
+msgid "Activate keymap {} — {}"
+msgstr "Activar el Keymap {} — {}"
+
+msgid "Show Quick Action Menu page {} (no such page)"
+msgstr "Mostrar la página {} del menú de acciones rápidas (no existe esta página)"
+
+msgid "Show Emoji & Symbols menu page {} (no such page)"
+msgstr "Mostrar la página {} del menú Emojis y símbolos (no existe esta página)"
+
+msgid "Activate keymap {} (no such keymap)"
+msgstr "Activar el Keymap {} (no existe este Keymap)"

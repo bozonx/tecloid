@@ -4,7 +4,8 @@ use super::{
     Drafts, Session, assigns_command,
     catalog::{
         ACTION_CATEGORIES, KEY_CATEGORIES, SHORTCUTS_GENERATION, catalog, category_for_value,
-        execution_notice, include_slot_value, is_key_category, load_desktop_shortcuts,
+        execution_notice, include_slot_value, is_key_category, library_keymaps,
+        load_desktop_shortcuts,
     },
     commands::command_notice,
     request::{PickerMode, filter, request},
@@ -195,8 +196,9 @@ pub(super) fn open(
     if !key_only && request.mode != PickerMode::RuleHold {
         load_desktop_shortcuts(ui.as_weak());
     }
-    let mut catalog = catalog(ui, &config);
-    include_slot_value(&mut catalog, ui, &config, &value);
+    let keymaps = library_keymaps(&doc.read());
+    let mut catalog = catalog(ui, &config, &keymaps);
+    include_slot_value(&mut catalog, ui, &config, &keymaps, &value);
     // The catalog generation is read after building, so shortcuts arriving
     // later still trigger a rebuild.
     let category = initial_category(&value, &catalog, target);
@@ -309,9 +311,10 @@ pub(super) fn refresh(
         let shortcuts = SHORTCUTS_GENERATION.with(std::cell::Cell::get);
         if state.catalog_shortcuts != shortcuts {
             let config = drafts.config(doc, state.target.map(|(target, _)| target));
-            state.catalog = catalog(ui, &config);
+            let keymaps = library_keymaps(&doc.read());
+            state.catalog = catalog(ui, &config, &keymaps);
             let initial = state.initial.clone();
-            include_slot_value(&mut state.catalog, ui, &config, &initial);
+            include_slot_value(&mut state.catalog, ui, &config, &keymaps, &initial);
             state.catalog_shortcuts = shortcuts;
         }
         if state

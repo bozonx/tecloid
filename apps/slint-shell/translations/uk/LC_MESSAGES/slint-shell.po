@@ -3766,3 +3766,21 @@ msgstr "Тека Keymap"
 
 msgid "Choose a keymaps folder"
 msgstr "Виберіть теку Keymap"
+
+msgid "Show Quick Action Menu page {} — {}"
+msgstr "Показати сторінку {} меню швидких дій — {}"
+
+msgid "Show Emoji & Symbols menu page {} — {}"
+msgstr "Показати сторінку {} меню «Емодзі та символи» — {}"
+
+msgid "Activate keymap {} — {}"
+msgstr "Активувати Keymap {} — {}"
+
+msgid "Show Quick Action Menu page {} (no such page)"
+msgstr "Показати сторінку {} меню швидких дій (такої сторінки немає)"
+
+msgid "Show Emoji & Symbols menu page {} (no such page)"
+msgstr "Показати сторінку {} меню «Емодзі та символи» (такої сторінки немає)"
+
+msgid "Activate keymap {} (no such keymap)"
+msgstr "Активувати Keymap {} (немає в бібліотеці)"
