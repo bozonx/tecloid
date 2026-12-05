@@ -9,8 +9,12 @@ themeConfig:
     doc:
       - text: 'Начало работы'
         items:
-          - text: 'О Tecloid'
+          - text: 'О документации'
             link: ''
+          - text: 'О Tecloid'
+            link: 'about'
+          - text: 'Термины'
+            link: 'glossary'
           - text: 'Установка и поддержка операционных систем'
             link: 'installation'
           - text: 'Поддержка дистрибутивов Linux'
@@ -27,9 +31,9 @@ themeConfig:
             link: 'layers'
           - text: 'Действия'
             link: 'actions'
-          - text: 'Эмодзи'
+          - text: 'Эмодзи, символы и короткие фразы'
             link: 'emoji'
-          - text: 'Быстрые действия'
+          - text: 'Меню быстрых действий'
             link: 'quick-actions'
       - text: 'Справка'
         items:
@@ -45,9 +49,11 @@ themeConfig:
             link: 'custom-keymap'
       - text: 'Методики Айвана Кея'
         items:
+          - text: 'Методики повышения личной эффективности'
+            link: 'ivan-k-methods'
           - text: 'Left Hand Control'
             link: 'lhc'
-          - text: 'Редактирование: список дел и текстов'
+          - text: 'Работа с текстами и списками дел с помощью эмодзи'
             link: 'list-editing'
           - text: 'Использование текстовых сниппетов'
             link: 'text-snippets'
