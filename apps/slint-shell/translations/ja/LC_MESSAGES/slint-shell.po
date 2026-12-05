@@ -1409,8 +1409,8 @@ msgstr "アクションを実行"
 msgid "The key will not reach the application."
 msgstr "キーはアプリケーションに届きません。"
 
-msgid "Use the assignment from the lower layer or base keymap."
-msgstr "下位レイヤーまたはベース Keymap の割り当てを使用します。"
+msgid "Use the assignment from the base layer: the key's rule, or the key itself."
+msgstr "ベースレイヤーの割り当てを使用します（キーのルール、またはキーそのもの）。"
 
 msgid "Do not assign a separate action to this gesture."
 msgstr "このジェスチャーには個別のアクションを割り当てません。"
@@ -3273,8 +3273,8 @@ msgstr "このレイヤーを有効にするトリガーがありません。"
 msgid "Configure triggers"
 msgstr "トリガーを設定"
 
-msgid "Mouse buttons, media keys, and other triggers outside the main keyboard grid. Add a trigger and choose its action or suppress it. Delete its row to inherit the assignment from the lower layer or base keymap."
-msgstr "マウスボタン、メディアキー、メインキーボードのグリッド外にあるその他のトリガー。トリガーを追加して、そのアクションを選ぶか抑制します。行を削除すると、下位レイヤーまたはベース Keymap の割り当てを継承します。"
+msgid "Mouse buttons, media keys, and other triggers outside the main keyboard grid. Add a trigger and choose its action or suppress it. Delete its row to inherit the assignment from the base layer."
+msgstr "マウスボタン、メディアキー、メインキーボードのグリッド外にあるその他のトリガー。トリガーを追加して、そのアクションを選ぶか抑制します。行を削除すると、ベースレイヤーの割り当てを継承します。"
 
 msgid "Choose one key. Some keys depend on keyboard hardware and may be ignored by the system."
 msgstr "キーを 1 つ選択してください。一部のキーはキーボードのハードウェアに依存し、システムに無視される場合があります。"

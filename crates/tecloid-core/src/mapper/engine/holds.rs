@@ -218,7 +218,7 @@ impl Engine {
 
     /// True when `key` does nothing different inside the layer held by the
     /// undecided layer-only rule `deciding`: the layer does not map it and it
-    /// is no rule or chord key of its own (which could stack another layer).
+    /// is no rule or chord key of its own (which could switch to another layer).
     pub(super) fn layer_ignores(&self, deciding: KeyCode, key: KeyCode) -> bool {
         let Some(pending) = self.pending.get(&deciding) else {
             return false;

@@ -1438,8 +1438,8 @@ msgstr "Wykonaj akcję"
 msgid "The key will not reach the application."
 msgstr "Klawisz nie dotrze do aplikacji."
 
-msgid "Use the assignment from the lower layer or base keymap."
-msgstr "Użyj przypisania z niższej warstwy lub podstawowego Keymap."
+msgid "Use the assignment from the base layer: the key's rule, or the key itself."
+msgstr "Użyj przypisania z warstwy podstawowej: reguły klawisza lub samego klawisza."
 
 msgid "Do not assign a separate action to this gesture."
 msgstr "Nie przypisuj do tego gestu osobnej akcji."
@@ -3338,8 +3338,8 @@ msgstr "Nie aktywuje jej żaden wyzwalacz."
 msgid "Configure triggers"
 msgstr "Konfiguruj wyzwalacze"
 
-msgid "Mouse buttons, media keys, and other triggers outside the main keyboard grid. Add a trigger and choose its action or suppress it. Delete its row to inherit the assignment from the lower layer or base keymap."
-msgstr "Przyciski myszy, klawisze multimedialne i inne wyzwalacze poza główną siatką klawiatury. Dodaj wyzwalacz i wybierz jego akcję lub go zablokuj. Usuń jego wiersz, aby odziedziczyć przypisanie z niższej warstwy lub podstawowego Keymap."
+msgid "Mouse buttons, media keys, and other triggers outside the main keyboard grid. Add a trigger and choose its action or suppress it. Delete its row to inherit the assignment from the base layer."
+msgstr "Przyciski myszy, klawisze multimedialne i inne wyzwalacze poza główną siatką klawiatury. Dodaj wyzwalacz i wybierz jego akcję lub go zablokuj. Usuń jego wiersz, aby odziedziczyć przypisanie z warstwy podstawowej."
 
 msgid "Choose one key. Some keys depend on keyboard hardware and may be ignored by the system."
 msgstr "Wybierz jeden klawisz. Niektóre klawisze zależą od sprzętu klawiatury i mogą być ignorowane przez system."

@@ -521,9 +521,9 @@ impl Engine {
             self.layers.presses += 1;
             self.layers.used = true;
         }
-        // An active layer's own entry wins; a key the held layers leave out
-        // is transparent and keeps its base-level rule (including another
-        // layer's trigger, which then stacks on top).
+        // The top layer's own entry wins; a key it leaves out is transparent
+        // and keeps its base-level rule (including another layer's trigger,
+        // which then replaces it until released).
         let mapped = self.lookup_mapping(key);
         if mapped.is_none()
             && let Some(rule) = self.active_rule_for_key(key)

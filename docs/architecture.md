@@ -145,7 +145,7 @@ once in `src/app/mapper.rs` and posts to the Slint event loop.
 
 - **Engine** (`mapper/engine/`): a deterministic state machine driven by events
   with explicit `Instant`s, `next_deadline()` and `tick()`. Handles base rules,
-  layers (transparent keys fall through), tap/hold with `permissiveHold` /
+  layers (only the last held layer applies; its transparent keys use base rules), tap/hold with `permissiveHold` /
   `holdOnOtherKeyPress`, retro tap, double tap, long hold, chords, macros (one
   running + three queued, global timeout), `holdModifiers`.
 - **Key codes:** Linux key codes everywhere (`mapper::key_code`); Linux adapts to

@@ -260,8 +260,8 @@ impl Engine {
         }
     }
 
-    /// Chords, like single-key rules, are transparent through held layers:
-    /// they act unless an active layer maps one of their members. They never
+    /// Chords, like single-key rules, are transparent through a held layer:
+    /// they act unless the top layer maps one of their members. They never
     /// reuse a key owned by an active chord and obey the rule's conditions.
     pub(super) fn chord_eligible(&self, keys: &[KeyCode], rule: &RuleEntry) -> bool {
         keys.iter().all(|member| self.lookup_mapping(*member).is_none())

@@ -1428,8 +1428,8 @@ msgstr "Művelet végrehajtása"
 msgid "The key will not reach the application."
 msgstr "A billentyű nem jut el az alkalmazáshoz."
 
-msgid "Use the assignment from the lower layer or base keymap."
-msgstr "Az alsó réteg vagy az alap Keymap hozzárendelésének használata."
+msgid "Use the assignment from the base layer: the key's rule, or the key itself."
+msgstr "Az alapréteg hozzárendelésének használata: a billentyű szabálya vagy maga a billentyű."
 
 msgid "Do not assign a separate action to this gesture."
 msgstr "Ne legyen külön művelet ehhez a mozdulathoz."
@@ -3311,8 +3311,8 @@ msgstr "Egyetlen kiváltó sem aktiválja."
 msgid "Configure triggers"
 msgstr "Kiváltók beállítása"
 
-msgid "Mouse buttons, media keys, and other triggers outside the main keyboard grid. Add a trigger and choose its action or suppress it. Delete its row to inherit the assignment from the lower layer or base keymap."
-msgstr "Egérgombok, médiabillentyűk és egyéb kiváltók a fő billentyűzetrácson kívül. Adjon hozzá egy kiváltót, és válassza ki a műveletét, vagy nyomja el. A sor törlésével a hozzárendelés az alsó rétegből vagy az alap Keymapből öröklődik."
+msgid "Mouse buttons, media keys, and other triggers outside the main keyboard grid. Add a trigger and choose its action or suppress it. Delete its row to inherit the assignment from the base layer."
+msgstr "Egérgombok, médiabillentyűk és egyéb kiváltók a fő billentyűzetrácson kívül. Adjon hozzá egy kiváltót, és válassza ki a műveletét, vagy nyomja el. A sor törlésével a hozzárendelés az alaprétegből öröklődik."
 
 msgid "Choose one key. Some keys depend on keyboard hardware and may be ignored by the system."
 msgstr "Válasszon egyetlen billentyűt. Egyes billentyűk a billentyűzet hardverétől függenek, és a rendszer figyelmen kívül hagyhatja őket."

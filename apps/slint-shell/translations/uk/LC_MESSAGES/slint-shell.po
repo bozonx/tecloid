@@ -1433,8 +1433,8 @@ msgstr "Виконати дію"
 msgid "The key will not reach the application."
 msgstr "Клавіша не потрапить до програми."
 
-msgid "Use the assignment from the lower layer or base keymap."
-msgstr "Використовувати призначення з нижнього шару або базового Keymap."
+msgid "Use the assignment from the base layer: the key's rule, or the key itself."
+msgstr "Використовувати призначення базового шару: правило клавіші або саму клавішу."
 
 msgid "Do not assign a separate action to this gesture."
 msgstr "Не призначати цьому жесту окрему дію."
@@ -3344,8 +3344,8 @@ msgstr "Не активується жодним тригером."
 msgid "Configure triggers"
 msgstr "Налаштувати тригери"
 
-msgid "Mouse buttons, media keys, and other triggers outside the main keyboard grid. Add a trigger and choose its action or suppress it. Delete its row to inherit the assignment from the lower layer or base keymap."
-msgstr "Кнопки миші, мультимедійні клавіші та інші тригери поза основною сіткою клавіатури. Додайте тригер і виберіть його дію або подавіть його. Видаліть його рядок, щоб успадкувати призначення з нижнього шару або базового Keymap."
+msgid "Mouse buttons, media keys, and other triggers outside the main keyboard grid. Add a trigger and choose its action or suppress it. Delete its row to inherit the assignment from the base layer."
+msgstr "Кнопки миші, мультимедійні клавіші та інші тригери поза основною сіткою клавіатури. Додайте тригер і виберіть його дію або подавіть його. Видаліть його рядок, щоб успадкувати призначення з базового шару."
 
 msgid "Choose one key. Some keys depend on keyboard hardware and may be ignored by the system."
 msgstr "Виберіть одну клавішу. Деякі клавіші залежать від обладнання клавіатури й можуть ігноруватися системою."

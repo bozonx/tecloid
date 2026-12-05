@@ -1385,8 +1385,8 @@ msgstr "Выполнить действие"
 msgid "The key will not reach the application."
 msgstr "Нажатие не будет передано приложению."
 
-msgid "Use the assignment from the lower layer or base keymap."
-msgstr "Использовать назначение из нижележащего слоя или базового Keymap."
+msgid "Use the assignment from the base layer: the key's rule, or the key itself."
+msgstr "Использовать назначение базового слоя: правило клавиши или саму клавишу."
 
 msgid "Do not assign a separate action to this gesture."
 msgstr "Не назначать отдельное действие для этого жеста."
@@ -3038,8 +3038,8 @@ msgstr "Не активируется ни одним триггером."
 msgid "Configure triggers"
 msgstr "Настроить триггеры"
 
-msgid "Mouse buttons, media keys, and other triggers outside the main keyboard grid. Add a trigger and choose its action or suppress it. Delete its row to inherit the assignment from the lower layer or base keymap."
-msgstr "Кнопки мыши, мультимедийные клавиши и другие триггеры вне основной сетки клавиатуры. Добавьте триггер и назначьте действие или поглощение. Чтобы наследовать назначение из нижнего слоя или базового Keymap, удалите строку."
+msgid "Mouse buttons, media keys, and other triggers outside the main keyboard grid. Add a trigger and choose its action or suppress it. Delete its row to inherit the assignment from the base layer."
+msgstr "Кнопки мыши, мультимедийные клавиши и другие триггеры вне основной сетки клавиатуры. Добавьте триггер и назначьте действие или поглощение. Чтобы наследовать назначение базового слоя, удалите строку."
 
 msgid "Choose one key. Some keys depend on keyboard hardware and may be ignored by the system."
 msgstr "Выберите одну клавишу. Некоторые клавиши зависят от оборудования клавиатуры и могут игнорироваться системой."

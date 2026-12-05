@@ -512,7 +512,7 @@ are listed in `schemas/names.v1.txt` as `device …`.
 - **Layers:** `id` required, `name` defaults to `id` (an equal name is not
   written; same for macros and commands), optional `description` shown in
   the editor. In `keys`, `null` swallows the key and
-  a missing key is transparent (lower active layer, then base rules). A key is a
+  a missing key is transparent (base rules; layers held underneath do not mix in). A key is a
   string or `{ "action", "holdModifiers"? }`. `holdModifiers: true` keeps the
   chord's modifiers pressed until the layer trigger is released (Alt+Tab window
   switching). `extraKeyOrder` is editor display order only.

@@ -1431,8 +1431,8 @@ msgstr "მოქმედების შესრულება"
 msgid "The key will not reach the application."
 msgstr "კლავიში აპლიკაციამდე ვერ მივა."
 
-msgid "Use the assignment from the lower layer or base keymap."
-msgstr "ქვედა ფენის ან საბაზისო Keymap-ის მინიჭების გამოყენება."
+msgid "Use the assignment from the base layer: the key's rule, or the key itself."
+msgstr "საბაზისო ფენის მინიჭების გამოყენება: კლავიშის წესი ან თავად კლავიში."
 
 msgid "Do not assign a separate action to this gesture."
 msgstr "ამ ჟესტს ცალკე მოქმედება არ მიენიჭოს."
@@ -3306,8 +3306,8 @@ msgstr "არცერთი ტრიგერი არ ააქტიურ
 msgid "Configure triggers"
 msgstr "ტრიგერების გამართვა"
 
-msgid "Mouse buttons, media keys, and other triggers outside the main keyboard grid. Add a trigger and choose its action or suppress it. Delete its row to inherit the assignment from the lower layer or base keymap."
-msgstr "მაუსის ღილაკები, მედია კლავიშები და სხვა ტრიგერები კლავიატურის მთავარი ბადის გარეთ. დაამატეთ ტრიგერი და აირჩიეთ მისი მოქმედება ან დაბლოკეთ ის. ქვედა ფენის ან საბაზისო Keymap-ის მინიჭების მემკვიდრეობით ასაღებად წაშალეთ მისი მწკრივი."
+msgid "Mouse buttons, media keys, and other triggers outside the main keyboard grid. Add a trigger and choose its action or suppress it. Delete its row to inherit the assignment from the base layer."
+msgstr "მაუსის ღილაკები, მედია კლავიშები და სხვა ტრიგერები კლავიატურის მთავარი ბადის გარეთ. დაამატეთ ტრიგერი და აირჩიეთ მისი მოქმედება ან დაბლოკეთ ის. საბაზისო ფენის მინიჭების მემკვიდრეობით ასაღებად წაშალეთ მისი მწკრივი."
 
 msgid "Choose one key. Some keys depend on keyboard hardware and may be ignored by the system."
 msgstr "აირჩიეთ ერთი კლავიში. ზოგიერთი კლავიში დამოკიდებულია კლავიატურის აპარატურაზე და სისტემამ შეიძლება უგულებელყოს."

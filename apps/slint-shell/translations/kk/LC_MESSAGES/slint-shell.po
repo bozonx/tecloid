@@ -1427,8 +1427,8 @@ msgstr "Әрекетті орындау"
 msgid "The key will not reach the application."
 msgstr "Перне қолданбаға жетпейді."
 
-msgid "Use the assignment from the lower layer or base keymap."
-msgstr "Төменгі қабаттың немесе негізгі Keymap-тың тағайындауын пайдалану."
+msgid "Use the assignment from the base layer: the key's rule, or the key itself."
+msgstr "Негізгі қабаттың тағайындауын пайдалану: перненің ережесі немесе перненің өзі."
 
 msgid "Do not assign a separate action to this gesture."
 msgstr "Бұл қимылға бөлек әрекет тағайындамау."
@@ -3306,8 +3306,8 @@ msgstr "Ешбір триггер белсендірмейді."
 msgid "Configure triggers"
 msgstr "Триггерлерді баптау"
 
-msgid "Mouse buttons, media keys, and other triggers outside the main keyboard grid. Add a trigger and choose its action or suppress it. Delete its row to inherit the assignment from the lower layer or base keymap."
-msgstr "Тінтуір түймелері, медиа пернелері және негізгі пернетақта торынан тыс басқа триггерлер. Триггер қосып, оның әрекетін таңдаңыз немесе оны бұғаттаңыз. Төменгі қабаттың немесе негізгі Keymap-тың тағайындауын мұраға алу үшін оның жолын жойыңыз."
+msgid "Mouse buttons, media keys, and other triggers outside the main keyboard grid. Add a trigger and choose its action or suppress it. Delete its row to inherit the assignment from the base layer."
+msgstr "Тінтуір түймелері, медиа пернелері және негізгі пернетақта торынан тыс басқа триггерлер. Триггер қосып, оның әрекетін таңдаңыз немесе оны бұғаттаңыз. Негізгі қабаттың тағайындауын мұраға алу үшін оның жолын жойыңыз."
 
 msgid "Choose one key. Some keys depend on keyboard hardware and may be ignored by the system."
 msgstr "Бір пернені таңдаңыз. Кейбір пернелер пернетақта жабдығына байланысты және жүйе оларды елемеуі мүмкін."

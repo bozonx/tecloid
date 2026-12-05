@@ -1435,8 +1435,8 @@ msgstr "Esegui l'azione"
 msgid "The key will not reach the application."
 msgstr "Il tasto non raggiungerà l'applicazione."
 
-msgid "Use the assignment from the lower layer or base keymap."
-msgstr "Usa l'assegnazione del livello inferiore o del Keymap di base."
+msgid "Use the assignment from the base layer: the key's rule, or the key itself."
+msgstr "Usa l'assegnazione del livello base: la regola del tasto o il tasto stesso."
 
 msgid "Do not assign a separate action to this gesture."
 msgstr "Non assegnare un'azione separata a questo gesto."
@@ -3347,8 +3347,8 @@ msgstr "Nessun trigger lo attiva."
 msgid "Configure triggers"
 msgstr "Configura trigger"
 
-msgid "Mouse buttons, media keys, and other triggers outside the main keyboard grid. Add a trigger and choose its action or suppress it. Delete its row to inherit the assignment from the lower layer or base keymap."
-msgstr "Pulsanti del mouse, tasti multimediali e altri trigger al di fuori della griglia principale della tastiera. Aggiungi un trigger e scegli la sua azione o bloccalo. Elimina la sua riga per ereditare l'assegnazione dal livello inferiore o dal Keymap di base."
+msgid "Mouse buttons, media keys, and other triggers outside the main keyboard grid. Add a trigger and choose its action or suppress it. Delete its row to inherit the assignment from the base layer."
+msgstr "Pulsanti del mouse, tasti multimediali e altri trigger al di fuori della griglia principale della tastiera. Aggiungi un trigger e scegli la sua azione o bloccalo. Elimina la sua riga per ereditare l'assegnazione dal livello base."
 
 msgid "Choose one key. Some keys depend on keyboard hardware and may be ignored by the system."
 msgstr "Scegli un solo tasto. Alcuni tasti dipendono dall'hardware della tastiera e il sistema potrebbe ignorarli."

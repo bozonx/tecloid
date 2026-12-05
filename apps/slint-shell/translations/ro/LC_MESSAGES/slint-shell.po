@@ -1434,8 +1434,8 @@ msgstr "Efectuați acțiunea"
 msgid "The key will not reach the application."
 msgstr "Tasta nu va ajunge la aplicație."
 
-msgid "Use the assignment from the lower layer or base keymap."
-msgstr "Utilizați atribuirea din stratul inferior sau Keymap de bază."
+msgid "Use the assignment from the base layer: the key's rule, or the key itself."
+msgstr "Utilizați atribuirea din stratul de bază: regula tastei sau tasta însăși."
 
 msgid "Do not assign a separate action to this gesture."
 msgstr "Nu atribuiți o acțiune separată acestui gest."
@@ -3351,8 +3351,8 @@ msgstr "Nu este activat de niciun declanșator."
 msgid "Configure triggers"
 msgstr "Configurează declanșatoarele"
 
-msgid "Mouse buttons, media keys, and other triggers outside the main keyboard grid. Add a trigger and choose its action or suppress it. Delete its row to inherit the assignment from the lower layer or base keymap."
-msgstr "Butoanele mouse-ului, tastele media și alte declanșatoare din afara grilei principale a tastaturii. Adăugați un declanșator și alegeți-i acțiunea sau blocați-l. Ștergeți-i rândul pentru a moșteni atribuirea din stratul inferior sau din Keymap-ul de bază."
+msgid "Mouse buttons, media keys, and other triggers outside the main keyboard grid. Add a trigger and choose its action or suppress it. Delete its row to inherit the assignment from the base layer."
+msgstr "Butoanele mouse-ului, tastele media și alte declanșatoare din afara grilei principale a tastaturii. Adăugați un declanșator și alegeți-i acțiunea sau blocați-l. Ștergeți-i rândul pentru a moșteni atribuirea din stratul de bază."
 
 msgid "Choose one key. Some keys depend on keyboard hardware and may be ignored by the system."
 msgstr "Alegeți o singură tastă. Unele taste depind de hardware-ul tastaturii și pot fi ignorate de sistem."

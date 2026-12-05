@@ -1404,8 +1404,8 @@ msgstr "執行操作"
 msgid "The key will not reach the application."
 msgstr "該按鍵不會到達應用。"
 
-msgid "Use the assignment from the lower layer or base keymap."
-msgstr "使用下層或基礎 Keymap 中的分配。"
+msgid "Use the assignment from the base layer: the key's rule, or the key itself."
+msgstr "使用基礎層的分配：按鍵的規則，或按鍵本身。"
 
 msgid "Do not assign a separate action to this gesture."
 msgstr "不要為此手勢分配單獨的操作。"
@@ -3262,8 +3262,8 @@ msgstr "沒有觸發器啟用此層。"
 msgid "Configure triggers"
 msgstr "設定觸發器"
 
-msgid "Mouse buttons, media keys, and other triggers outside the main keyboard grid. Add a trigger and choose its action or suppress it. Delete its row to inherit the assignment from the lower layer or base keymap."
-msgstr "主鍵盤網格之外的滑鼠按鈕、媒體鍵和其他觸發器。新增觸發器並選擇其操作或遮蔽它。刪除其所在行即可繼承下層或基礎 Keymap 的分配。"
+msgid "Mouse buttons, media keys, and other triggers outside the main keyboard grid. Add a trigger and choose its action or suppress it. Delete its row to inherit the assignment from the base layer."
+msgstr "主鍵盤網格之外的滑鼠按鈕、媒體鍵和其他觸發器。新增觸發器並選擇其操作或遮蔽它。刪除其所在行即可繼承基礎層的分配。"
 
 msgid "Choose one key. Some keys depend on keyboard hardware and may be ignored by the system."
 msgstr "請選擇一個按鍵。某些按鍵取決於鍵盤硬體，可能會被系統忽略。"

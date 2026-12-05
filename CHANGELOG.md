@@ -6,6 +6,7 @@ New entries go under `[Unreleased]`; `cargo release` turns it into a dated versi
 
 ## [Unreleased]
 
+- Layers no longer mix: when a second layer is held on top of another, only the last held layer applies, and keys it leaves unassigned work as on the base level (their rules or the plain key) instead of taking the lower layer's assignment.
 - Layers in a keymap may share a name; only an empty name is refused.
 - Deleting a layer clears the hold of the rules that activated it as if the hold were set to nothing: holding the trigger passes the key through again, and a held key such as Caps Lock as Ctrl keeps working.
 - Report when a Windows popup cannot type into an application that runs with higher privileges.

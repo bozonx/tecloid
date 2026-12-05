@@ -49,7 +49,8 @@ pub(super) struct ChordState {
 /// Held layers and the statistics the shell shows for them.
 #[derive(Default)]
 pub(super) struct LayerStack {
-    /// Currently active layers (top = highest priority).
+    /// Held layers in activation order. Only the top one is in effect; the
+    /// rest come back when the layers above them are released.
     pub(super) active: Vec<String>,
     /// layer_id -> rules that activated it, oldest to newest
     pub(super) triggers: HashMap<String, Vec<LayerTrigger>>,
@@ -87,17 +88,18 @@ impl LayerStack {
         self.active.last().map(String::as_str)
     }
 
-    /// The action the topmost active layer that maps `key` binds to it.
+    /// The action the topmost layer binds to `key`. Layers never mix: a key
+    /// the top layer leaves out goes to the base level, not to a layer
+    /// held underneath.
     pub(super) fn lookup(
         &self,
         maps: &HashMap<String, HashMap<KeyCode, CompiledAction>>,
         key: KeyCode,
     ) -> Option<(String, CompiledAction)> {
-        self.active.iter().rev().find_map(|l| {
-            maps.get(l)
-                .and_then(|m| m.get(&key))
-                .map(|def| (l.clone(), def.clone()))
-        })
+        let layer = self.top()?;
+        maps.get(layer)
+            .and_then(|m| m.get(&key))
+            .map(|def| (layer.to_owned(), def.clone()))
     }
 }
 

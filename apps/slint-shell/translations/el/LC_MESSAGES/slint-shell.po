@@ -1431,8 +1431,8 @@ msgstr "Εκτέλεση ενέργειας"
 msgid "The key will not reach the application."
 msgstr "Το πλήκτρο δεν θα φτάσει στην εφαρμογή."
 
-msgid "Use the assignment from the lower layer or base keymap."
-msgstr "Χρήση της ανάθεσης από το κατώτερο επίπεδο ή τη βασική Keymap."
+msgid "Use the assignment from the base layer: the key's rule, or the key itself."
+msgstr "Χρήση της ανάθεσης από το βασικό επίπεδο: τον κανόνα του πλήκτρου ή το ίδιο το πλήκτρο."
 
 msgid "Do not assign a separate action to this gesture."
 msgstr "Να μην ανατεθεί ξεχωριστή ενέργεια σε αυτή την κίνηση."
@@ -3333,8 +3333,8 @@ msgstr "Δεν ενεργοποιείται από κανένα έναυσμα."
 msgid "Configure triggers"
 msgstr "Ρύθμιση εναυσμάτων"
 
-msgid "Mouse buttons, media keys, and other triggers outside the main keyboard grid. Add a trigger and choose its action or suppress it. Delete its row to inherit the assignment from the lower layer or base keymap."
-msgstr "Κουμπιά ποντικιού, πλήκτρα πολυμέσων και άλλα εναύσματα εκτός του κύριου πλέγματος του πληκτρολογίου. Προσθέστε ένα έναυσμα και επιλέξτε την ενέργειά του ή αποκλείστε το. Διαγράψτε τη γραμμή του για να κληρονομηθεί η ανάθεση από το κατώτερο επίπεδο ή τη βασική Keymap."
+msgid "Mouse buttons, media keys, and other triggers outside the main keyboard grid. Add a trigger and choose its action or suppress it. Delete its row to inherit the assignment from the base layer."
+msgstr "Κουμπιά ποντικιού, πλήκτρα πολυμέσων και άλλα εναύσματα εκτός του κύριου πλέγματος του πληκτρολογίου. Προσθέστε ένα έναυσμα και επιλέξτε την ενέργειά του ή αποκλείστε το. Διαγράψτε τη γραμμή του για να κληρονομηθεί η ανάθεση από το βασικό επίπεδο."
 
 msgid "Choose one key. Some keys depend on keyboard hardware and may be ignored by the system."
 msgstr "Επιλέξτε ένα πλήκτρο. Ορισμένα πλήκτρα εξαρτώνται από το υλικό του πληκτρολογίου και μπορεί να αγνοούνται από το σύστημα."

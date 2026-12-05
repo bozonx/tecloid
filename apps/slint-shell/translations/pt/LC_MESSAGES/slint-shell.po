@@ -1432,8 +1432,8 @@ msgstr "Executar ação"
 msgid "The key will not reach the application."
 msgstr "A tecla não chegará ao aplicativo."
 
-msgid "Use the assignment from the lower layer or base keymap."
-msgstr "Use a atribuição da camada inferior ou do Keymap base."
+msgid "Use the assignment from the base layer: the key's rule, or the key itself."
+msgstr "Use a atribuição da camada base: a regra da tecla ou a própria tecla."
 
 msgid "Do not assign a separate action to this gesture."
 msgstr "Não atribua uma ação separada a este gesto."
@@ -3342,8 +3342,8 @@ msgstr "Nenhum gatilho o ativa."
 msgid "Configure triggers"
 msgstr "Configurar gatilhos"
 
-msgid "Mouse buttons, media keys, and other triggers outside the main keyboard grid. Add a trigger and choose its action or suppress it. Delete its row to inherit the assignment from the lower layer or base keymap."
-msgstr "Botões do mouse, teclas de mídia e outros gatilhos fora da grade principal do teclado. Adicione um gatilho e escolha sua ação ou bloqueie-o. Exclua a linha para herdar a atribuição da camada inferior ou do Keymap base."
+msgid "Mouse buttons, media keys, and other triggers outside the main keyboard grid. Add a trigger and choose its action or suppress it. Delete its row to inherit the assignment from the base layer."
+msgstr "Botões do mouse, teclas de mídia e outros gatilhos fora da grade principal do teclado. Adicione um gatilho e escolha sua ação ou bloqueie-o. Exclua a linha para herdar a atribuição da camada base."
 
 msgid "Choose one key. Some keys depend on keyboard hardware and may be ignored by the system."
 msgstr "Escolha uma única tecla. Algumas teclas dependem do hardware do teclado e podem ser ignoradas pelo sistema."

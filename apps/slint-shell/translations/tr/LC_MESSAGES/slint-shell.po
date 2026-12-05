@@ -1421,8 +1421,8 @@ msgstr "Eylem gerçekleştir"
 msgid "The key will not reach the application."
 msgstr "Tuş uygulamaya ulaşmayacak."
 
-msgid "Use the assignment from the lower layer or base keymap."
-msgstr "Alt katmandaki veya temel Keymap'teki atamayı kullan."
+msgid "Use the assignment from the base layer: the key's rule, or the key itself."
+msgstr "Temel katmandaki atamayı kullan: tuşun kuralı veya tuşun kendisi."
 
 msgid "Do not assign a separate action to this gesture."
 msgstr "Bu harekete ayrı bir eylem atama."
@@ -3309,8 +3309,8 @@ msgstr "Hiçbir tetikleyici tarafından etkinleştirilmiyor."
 msgid "Configure triggers"
 msgstr "Tetikleyicileri yapılandır"
 
-msgid "Mouse buttons, media keys, and other triggers outside the main keyboard grid. Add a trigger and choose its action or suppress it. Delete its row to inherit the assignment from the lower layer or base keymap."
-msgstr "Ana klavye ızgarasının dışındaki fare düğmeleri, medya tuşları ve diğer tetikleyiciler. Bir tetikleyici ekleyin ve eylemini seçin ya da engelleyin. Atamayı alt katmandan veya temel Keymap'ten devralmak için satırını silin."
+msgid "Mouse buttons, media keys, and other triggers outside the main keyboard grid. Add a trigger and choose its action or suppress it. Delete its row to inherit the assignment from the base layer."
+msgstr "Ana klavye ızgarasının dışındaki fare düğmeleri, medya tuşları ve diğer tetikleyiciler. Bir tetikleyici ekleyin ve eylemini seçin ya da engelleyin. Atamayı temel katmandan devralmak için satırını silin."
 
 msgid "Choose one key. Some keys depend on keyboard hardware and may be ignored by the system."
 msgstr "Tek bir tuş seçin. Bazı tuşlar klavye donanımına bağlıdır ve sistem tarafından yok sayılabilir."

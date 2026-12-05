@@ -738,7 +738,7 @@ fn key_left_out_of_a_layer_keeps_its_base_rule() {
 }
 
 #[test]
-fn layer_trigger_left_out_of_a_held_layer_stacks_its_layer() {
+fn layer_trigger_left_out_of_a_held_layer_replaces_it_without_mixing() {
     let trace = timeline(
         serde_json::json!({
             "rules": [
@@ -755,7 +755,7 @@ fn layer_trigger_left_out_of_a_held_layer_stacks_its_layer() {
             (KeyCode::KEY_TAB, true, 300),
             (KeyCode::KEY_J, true, 600),
             (KeyCode::KEY_J, false, 620),
-            // `sym` leaves K to the layer below it.
+            // `sym` leaves K to the base level, not to `nav` underneath.
             (KeyCode::KEY_K, true, 640),
             (KeyCode::KEY_K, false, 660),
             (KeyCode::KEY_TAB, false, 700),
@@ -770,8 +770,8 @@ fn layer_trigger_left_out_of_a_held_layer_stacks_its_layer() {
         [
             TraceEvent::Press(KeyCode::KEY_X, vec![]),
             TraceEvent::Raw(KeyCode::KEY_X, false),
-            TraceEvent::Press(KeyCode::KEY_DOWN, vec![]),
-            TraceEvent::Raw(KeyCode::KEY_DOWN, false),
+            TraceEvent::Raw(KeyCode::KEY_K, true),
+            TraceEvent::Raw(KeyCode::KEY_K, false),
             TraceEvent::Press(KeyCode::KEY_LEFT, vec![]),
             TraceEvent::Raw(KeyCode::KEY_LEFT, false),
         ]

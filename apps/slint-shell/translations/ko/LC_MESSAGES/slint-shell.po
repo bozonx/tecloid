@@ -1406,8 +1406,8 @@ msgstr "동작 실행"
 msgid "The key will not reach the application."
 msgstr "키가 앱에 전달되지 않습니다."
 
-msgid "Use the assignment from the lower layer or base keymap."
-msgstr "하위 레이어 또는 베이스 Keymap의 할당을 사용합니다."
+msgid "Use the assignment from the base layer: the key's rule, or the key itself."
+msgstr "베이스 레이어의 할당을 사용합니다: 키의 규칙 또는 키 자체."
 
 msgid "Do not assign a separate action to this gesture."
 msgstr "이 제스처에 별도의 동작을 할당하지 않습니다."
@@ -3262,8 +3262,8 @@ msgstr "이 레이어를 활성화하는 트리거가 없습니다."
 msgid "Configure triggers"
 msgstr "트리거 설정"
 
-msgid "Mouse buttons, media keys, and other triggers outside the main keyboard grid. Add a trigger and choose its action or suppress it. Delete its row to inherit the assignment from the lower layer or base keymap."
-msgstr "기본 키보드 격자 밖의 마우스 버튼, 미디어 키 및 기타 트리거입니다. 트리거를 추가하고 동작 또는 억제를 선택하세요. 아래 레이어나 기본 Keymap의 할당을 상속하려면 해당 행을 삭제하세요."
+msgid "Mouse buttons, media keys, and other triggers outside the main keyboard grid. Add a trigger and choose its action or suppress it. Delete its row to inherit the assignment from the base layer."
+msgstr "기본 키보드 격자 밖의 마우스 버튼, 미디어 키 및 기타 트리거입니다. 트리거를 추가하고 동작 또는 억제를 선택하세요. 베이스 레이어의 할당을 상속하려면 해당 행을 삭제하세요."
 
 msgid "Choose one key. Some keys depend on keyboard hardware and may be ignored by the system."
 msgstr "키를 하나 선택하세요. 일부 키는 키보드 하드웨어에 따라 다르며 시스템에서 무시될 수 있습니다."
