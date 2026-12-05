@@ -573,6 +573,19 @@ Windows](release.md#building-locally) and copy it to that directory, or pass
 `--package /path/to/candidate.zip --build-id <version-or-commit>` to test a
 specific file. Add `--check` to verify the paths without booting.
 
+To build and test the current working tree in one run, use the prepared
+Windows development VM with Rust, the x64 MSVC build tools and the
+`Tecloid-CACHE` disk.
+
+```sh
+python3 apps/slint-shell/scripts/vm/manual-windows.py --build
+```
+
+The launcher uploads tracked and unignored local files, builds the portable
+release ZIP using the guest build cache, and saves the ZIP in the host run
+directory. Use the printed path with `--package` to reuse it. A fresh build
+can take a while. `--build` cannot be combined with `--package` or `--check`.
+
 QEMU opens a fresh overlay. When the host prints the desktop shortcut name,
 open that shortcut in Windows and record results in the host Markdown report
 printed by the launcher. You can reboot or sign out inside Windows during the

@@ -299,7 +299,7 @@ class WindowsStandTests(unittest.TestCase):
             (root / "new").write_text("untracked")
             (root / "cache").write_text("ignored")
             archive = root / "cache"
-            with patch.object(run_windows, "REPO", root):
+            with patch("vmlib.REPO", root):
                 count, digest = run_windows.source_archive(archive)
             self.assertEqual(count, 3)
             self.assertEqual(digest, hashlib.sha256(archive.read_bytes()).hexdigest())

@@ -13,7 +13,6 @@ See docs/testing.md, "L4: virtual machines".
 """
 
 import argparse
-import hashlib
 import io
 import json
 from pathlib import Path
@@ -22,30 +21,16 @@ import secrets
 import shlex
 import sys
 import subprocess
-import tarfile
 import threading
 import time
 
 from windows_autostart import boot_id, cycle as autostart_cycle, wait_for_reboot
 from windows_mapper import WindowsMapper, retry_guest_io
 from windows_popups import check_popups
-from vmlib import REPO, Report, StepFailed, Vm, commit, environment_ok, result_path, wait_for
+from vmlib import (REPO, Report, StepFailed, Vm, commit, environment_ok,
+                   result_path, source_archive, synchronize_clock, wait_for)
 
 WORK = r"D:\tecloid-e2e"
-
-
-def synchronize_clock(ps):
-    """Correct disposable-guest RTC skew before writing sources or building."""
-    query = "[DateTimeOffset]::UtcNow.ToUnixTimeSeconds()"
-    skew = int(ps(query, timeout=30).strip()) - time.time()
-    if abs(skew) > 30:
-        timestamp = int(time.time())
-        ps("$ErrorActionPreference = 'Stop'; "
-           f"Set-Date -Date ([DateTimeOffset]::FromUnixTimeSeconds({timestamp}).LocalDateTime) | Out-Null",
-           timeout=30)
-    if abs(int(ps(query, timeout=30).strip()) - time.time()) > 30:
-        raise StepFailed("Guest UTC clock is not synchronized; refusing to poison the Cargo cache")
-    return f"guest UTC verified; initial skew {skew:+.0f}s"
 
 
 class GuestCompletion:
@@ -93,19 +78,6 @@ class GuestCompletion:
         self.server.shutdown()
         self.server.server_close()
         self.thread.join(timeout=5)
-
-
-def source_archive(path):
-    """Tracked and untracked-but-not-ignored files: the tree as it is now."""
-    names = subprocess.run(
-        ["git", "ls-files", "-z", "--cached", "--others", "--exclude-standard"],
-        cwd=REPO, capture_output=True, check=True,
-    ).stdout.decode().strip("\0").split("\0")
-    with tarfile.open(path, "w:gz") as archive:
-        for name in filter(None, names):
-            if (REPO / name).is_file():
-                archive.add(REPO / name, arcname=name, recursive=False)
-    return sum(bool(name) and (REPO / name).is_file() for name in names), hashlib.sha256(path.read_bytes()).hexdigest()
 
 
 def parse_guest_state(raw):

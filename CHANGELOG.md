@@ -6,6 +6,7 @@ New entries go under `[Unreleased]`; `cargo release` turns it into a dated versi
 
 ## [Unreleased]
 
+- The manual Windows VM launcher can build the portable ZIP from the working tree with `--build`.
 - Settings: the separate Accessibility tab is gone. High contrast and Reduce animations moved next to Theme in a new Appearance group on the Main tab; they still follow the system by default.
 - KDE global shortcuts (`kde:`) and application actions (`xdg:`) are available in the action picker and run without the in-development setting.
 - The separate paste shortcut for terminals applies without the in-development setting, as the visible setting suggests.
