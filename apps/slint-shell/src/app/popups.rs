@@ -290,6 +290,12 @@ impl App {
                     {
                         return;
                     }
+                    #[cfg(target_os = "windows")]
+                    if window == Window::Settings
+                        && let Some(handle) = crate::text_editing::native_window_handle(&native)
+                    {
+                        tecloid_core::platform::register_local_text_window(handle);
+                    }
                     #[cfg(target_os = "linux")]
                     if window.popup().is_some()
                         && let Err(error) = crate::platform::focus::center_popup(&native)
@@ -538,7 +544,11 @@ fn observe(app: &Rc<App>, window: Window) {
                 && modifiers.get().control_key()
                 && !modifiers.get().alt_key()
                 && !modifiers.get().super_key()
-                && let WindowEvent::KeyboardInput { event, .. } = event
+                && let WindowEvent::KeyboardInput {
+                    event,
+                    is_synthetic: false,
+                    ..
+                } = event
                 && event.state == slint::winit_030::winit::event::ElementState::Pressed
                 && event.physical_key
                     == slint::winit_030::winit::keyboard::PhysicalKey::Code(
@@ -556,7 +566,11 @@ fn observe(app: &Rc<App>, window: Window) {
             }
             if let Some(popup) = window.popup()
                 && app.window(window).is_visible()
-                && let WindowEvent::KeyboardInput { event, .. } = event
+                && let WindowEvent::KeyboardInput {
+                    event,
+                    is_synthetic,
+                    ..
+                } = event
                 && let slint::winit_030::winit::keyboard::PhysicalKey::Code(code) =
                     event.physical_key
                 && !modifiers.get().intersects(
@@ -568,6 +582,7 @@ fn observe(app: &Rc<App>, window: Window) {
                     popup_model::shortcut(&format!("{code:?}"), modifiers.get().shift_key())
             {
                 if event.state == slint::winit_030::winit::event::ElementState::Pressed
+                    && !is_synthetic
                     && !event.repeat
                 {
                     app.metrics.borrow_mut().mark(popup.name(), "t5_first_key");

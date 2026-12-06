@@ -643,6 +643,16 @@ fn text_tx() -> &'static mpsc::SyncSender<(String, TextRequest)> {
                         .and_then(|()| request.wait_for_target())
                         .and_then(|()| {
                             request.start_typing()?;
+                            if let Some(window) = request.local_window() {
+                                if text.contains('\0') {
+                                    return Err(TextInputFailure::BackendUnavailable(
+                                        "NUL cannot be typed into native text fields".into(),
+                                    ));
+                                }
+                                crate::events::emit(CoreEvent::LocalTextInput { window, text });
+                                request.mark_progress();
+                                return Ok(());
+                            }
                             input::type_unicode_with_progress(
                                 &text,
                                 || request.check().is_ok(),

@@ -595,6 +595,12 @@ impl TextTarget {
         Self(crate::platform::windows::foreground_window())
     }
 
+    pub(crate) fn local_window(&self) -> Option<isize> {
+        self.0
+            .filter(|&(window, pid)| crate::platform::windows::accepts_local_text(window, pid))
+            .map(|(window, _)| window)
+    }
+
     pub(crate) fn is_current(&self) -> bool {
         self.0.is_some() && crate::platform::windows::foreground_window() == self.0
     }

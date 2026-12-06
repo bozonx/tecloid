@@ -166,6 +166,11 @@ impl TextRequest {
         }
     }
 
+    #[cfg(target_os = "windows")]
+    pub(crate) fn local_window(&self) -> Option<isize> {
+        self.target.local_window()
+    }
+
     pub(crate) fn check(&self) -> Result<(), TextInputFailure> {
         self.check_lifetime()?;
         if !self.target.is_current() {

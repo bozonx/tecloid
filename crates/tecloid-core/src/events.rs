@@ -41,6 +41,9 @@ pub enum CoreEvent {
     },
     /// A `text:` action was not typed.
     TextInputFailed(TextInputFailure),
+    /// Literal text for a native window owned by this process.
+    #[cfg(target_os = "windows")]
+    LocalTextInput { window: isize, text: String },
     /// A mapper system action could not be submitted or executed.
     MapperActionFailed(String),
     /// A bound action cannot run on this OS or desktop and was skipped;

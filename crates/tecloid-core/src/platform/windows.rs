@@ -6,6 +6,7 @@
 //! condition needs them.
 
 use std::sync::Mutex;
+use std::sync::atomic::{AtomicIsize, Ordering};
 use std::sync::mpsc;
 use std::thread::JoinHandle;
 
@@ -80,6 +81,17 @@ pub(crate) fn foreground_window() -> Option<(isize, u32)> {
         return None;
     }
     Some((window.0 as isize, window_pid(window)))
+}
+
+static LOCAL_TEXT_WINDOW: AtomicIsize = AtomicIsize::new(0);
+
+/// Register the shell window that accepts literal text through the event bus.
+pub fn register_local_text_window(window: isize) {
+    LOCAL_TEXT_WINDOW.store(window, Ordering::Relaxed);
+}
+
+pub(crate) fn accepts_local_text(window: isize, pid: u32) -> bool {
+    pid == std::process::id() && window == LOCAL_TEXT_WINDOW.load(Ordering::Relaxed)
 }
 
 fn window_title(window: HWND) -> String {

@@ -1501,7 +1501,9 @@ impl Item for TextInput {
                 }
             }
             KeyEventType::UpdateComposition | KeyEventType::CommitComposition => {
-                if !self.accept_text_input(&event.key_event.text, window_adapter) {
+                if self.read_only()
+                    || !self.accept_text_input(&event.key_event.text, window_adapter)
+                {
                     return KeyEventResult::EventIgnored;
                 }
 

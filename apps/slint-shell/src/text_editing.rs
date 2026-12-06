@@ -5,6 +5,40 @@ use slint::winit_030::winit::{
     keyboard::{Key, KeyCode, ModifiersState, PhysicalKey},
 };
 
+#[cfg(target_os = "windows")]
+pub fn native_window_handle(window: &slint::winit_030::winit::window::Window) -> Option<isize> {
+    use slint::winit_030::winit::raw_window_handle::{HasWindowHandle, RawWindowHandle};
+    match window.window_handle().ok()?.as_raw() {
+        RawWindowHandle::Win32(handle) => Some(handle.hwnd.get()),
+        _ => None,
+    }
+}
+
+#[cfg(target_os = "windows")]
+pub fn commit_local_text(window: &slint::Window, target: isize, text: String) {
+    use i_slint_core::input::{InternalKeyEvent, KeyEvent, KeyEventType};
+    use i_slint_core::platform::WindowEvent;
+    use slint::winit_030::WinitWindowAccessor;
+    use windows::Win32::UI::WindowsAndMessaging::GetForegroundWindow;
+
+    if !window.is_visible()
+        || window.with_winit_window(native_window_handle).flatten() != Some(target)
+        || unsafe { GetForegroundWindow() }.0 as isize != target
+    {
+        return;
+    }
+
+    // VK_PACKET delivers separate UTF-16 units. Commit the full text as one
+    // composition so surrogate pairs survive and text cannot act as a hotkey.
+    let mut key_event = KeyEvent::default();
+    key_event.text = text.replace("\r\n", "\n").into();
+    window.dispatch_event(WindowEvent::internal(InternalKeyEvent {
+        event_type: KeyEventType::CommitComposition,
+        key_event,
+        ..Default::default()
+    }));
+}
+
 pub fn shortcut_text(
     logical: &str,
     physical: KeyCode,

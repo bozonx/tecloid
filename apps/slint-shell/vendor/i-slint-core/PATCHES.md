@@ -11,6 +11,7 @@ Slint 1.19 accepts `FocusOut` for disabled focus scopes, replacing the former lo
 - Discard redo on new edits and invalidate history when text is replaced externally. Use upstream’s `align_to_text` hook for external assignments, including the synchronous check before undo and redo added in 1.19.
 - Group adjacent typing and deletion within one second; break groups at whitespace, navigation, focus changes, paste and composition commits.
 - Restore the caret and selection for undo and redo; protect read-only inputs.
+- Protect read-only inputs from IME composition and committed text.
 - Accept Ctrl+Y and Ctrl+Shift+Z for redo on both Linux and Windows. Slint 1.19 handles Caps Lock in the standard shortcut matcher.
 - Normalize text editing shortcuts in native input adapters: keep Latin layout shortcuts, use physical key positions for non-Latin layouts, exclude AltGr and other modified chords.
 

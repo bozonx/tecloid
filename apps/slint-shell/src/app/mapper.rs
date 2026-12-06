@@ -97,6 +97,13 @@ pub(super) fn forward_core_events() -> Result<tecloid_core::events::Subscription
             let status = status.clone();
             post(move |app| app.game_mode_changed(&status));
         }
+        #[cfg(target_os = "windows")]
+        CoreEvent::LocalTextInput { window, text } => {
+            let (window, text) = (*window, text.clone());
+            post(move |app| {
+                crate::text_editing::commit_local_text(app.settings.window(), window, text)
+            });
+        }
         CoreEvent::TextInputFailed(failure) => {
             let failure = failure.clone();
             post(move |app| app.set_error(Msg::TextInputFailed(failure)));

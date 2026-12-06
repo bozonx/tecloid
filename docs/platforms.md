@@ -255,8 +255,10 @@ Windows ones (redo `Ctrl+Y`). User `Ctrl+KeyC` chords stay physical. Settings
   (reported as an action failure). A named mutex keeps one mapper per session.
 - An input guard process (same binary, private role started before config/UI)
   releases journaled keys if the owner is killed.
-- Native Unicode is sent with 30 ms between UTF-16 units (WinUI repeats
-  `VK_PACKET` otherwise). Popup text uses Unicode `SendInput`, no clipboard.
+- Text actions in Tecloid settings commit Unicode directly to the focused
+  field. For external apps, text actions and popup selections use Unicode
+  `SendInput` with 30 ms between UTF-16 units (WinUI repeats `VK_PACKET`
+  otherwise).
 - No public API for `switchToDesktopN`, `moveWindowToDesktopN`,
   `moveWindowToNext/PreviousDesktop`: skipped with a notice.
 - Commands run in PowerShell (`-NoProfile -NonInteractive -ExecutionPolicy
