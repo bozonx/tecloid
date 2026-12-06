@@ -25,6 +25,8 @@ themeConfig:
         items:
           - text: 'Карты клавиш'
             link: 'keymaps'
+          - text: 'Карты клавиш для рабочих приложений'
+            link: 'app-keymaps'
           - text: 'Правила и триггеры'
             link: 'rules'
           - text: 'Слои'
@@ -59,8 +61,6 @@ themeConfig:
             link: 'list-editing'
           - text: 'Использование текстовых сниппетов'
             link: 'text-snippets'
-          - text: 'Карты клавиш для рабочих приложений'
-            link: 'app-keymaps'
 
   nav:
     - text: '📖 Документация'
