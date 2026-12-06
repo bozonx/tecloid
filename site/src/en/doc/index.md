@@ -1,18 +1,20 @@
 ---
 title: Overview
-description: 'Documentation for Tecloid'
+description: How to get started with Tecloid and find help with keyboard rules.
 ---
 
-# Tecloid Documentation
+# Tecloid user guide
 
-Tecloid is a desktop keyboard mapper: it intercepts a physical keyboard, applies layers, rules, macros and commands, and emits the result through a virtual device. It also shows quick popups (Emoji, Quick actions) and lives in the system tray.
+A **keymap** holds your keyboard assignments. A **rule** tells Tecloid which key or shortcut to listen for (the trigger), when the rule applies (for example, in a particular keyboard layout), and what happens when you press it.
 
-## Getting Started
+## Try a rule
 
-This documentation section is ready to be populated with guides and reference pages:
+Open a keymap for editing, go to **Rules** and add a rule. Choose `CapsLock` as the trigger, leave the condition set to **Always**, and choose `Escape` for a short press. With that keymap active and the mapper running, open a menu and tap Caps Lock. The menu should close as if you had pressed Escape.
 
-- **Architecture and Core Concepts** — engine, device I/O, events, watchers
-- **Installation & Setup** — Linux (KDE Plasma 6 Wayland, GNOME, Cinnamon on X11), Windows
-- **Configuration & Layers** — config schema, rules, chords, auto-switch
-- **Actions & Macros** — keys, shell commands, system actions, built-ins
-- **Popups & UI** — layer-shell popups, tray integration
+You can also use a held trigger to activate a layer until you release it. A single-key trigger can have a separate action for a double press.
+
+## Detailed guides in Russian
+
+- [Getting started](../../ru/doc/getting-started) covers choosing a keymap and starting the mapper.
+- [Rules and triggers](../../ru/doc/rules) explains how to assign a trigger, set a condition and edit or disable a rule.
+- [Advanced rule settings](../../ru/doc/advanced#расширенные-настроики-правила) covers held modifiers and timing. See [rule priority](../../ru/doc/advanced#приоритет-правил) when several rules share a trigger.
