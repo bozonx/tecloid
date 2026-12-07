@@ -185,7 +185,7 @@ component KeyCap inherits Rectangle {
     accessible-role: button;
     accessible-label: root.cell.label + " (" + root.cell.code + ")";
     accessible-value: root.cell.code;
-    accessible-description: (root.cell.kind == Assignment.transparent ? @tr("Inherit") : root.cell.kind == Assignment.swallow ? @tr("Swallow") : root.cell.holds ? root.cell.action + ". " + @tr("Keep modifiers held until the layer is released") : root.cell.action) + ". " + @tr("Ctrl+X, then Ctrl+V on another key: swap their assignments");
+    accessible-description: (root.cell.kind == Assignment.transparent ? @tr("Not set") : root.cell.kind == Assignment.swallow ? @tr("Swallow") : root.cell.holds ? root.cell.action + ". " + @tr("Keep modifiers held until the layer is released") : root.cell.action) + ". " + @tr("Ctrl+X, then Ctrl+V on another key: swap their assignments");
     accessible-action-default => { root.clicked(); }
     VerticalLayout {
         padding: Theme.space-xs;

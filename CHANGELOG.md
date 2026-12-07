@@ -6,6 +6,8 @@ New entries go under `[Unreleased]`; `cargo release` turns it into a dated versi
 
 ## [Unreleased]
 
+- Action picker and rule/layer labels: unified "Inherit", "Do not process", and "Not set" into "Not set" across the Behavior selector, unassigned rule tap cells, and layer key descriptions.
+
 - Keymaps: closing a keymap in the editor now clears its editing state so reopening it reads the latest file from disk; starting the mapper reloads an unmodified open active keymap from disk while keeping unsaved edits intact; added a Refresh list icon button to the Keymaps page toolbar.
 - On Windows, enter mapped Unicode text in Tecloid's settings fields and ignore synthetic key presses when the Emoji and Quick actions popups gain focus.
 - The manual Windows VM launcher can build the portable ZIP from the working tree with `--build`.

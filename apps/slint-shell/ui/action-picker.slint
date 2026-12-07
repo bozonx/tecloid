@@ -234,7 +234,7 @@ export component PickerOverlay inherits DialogFrame {
                 Text { text: @tr("Behavior:"); color: Theme.muted; vertical-alignment: center; }
                 HorizontalLayout { padding: Theme.space-m; spacing: Theme.space-m; horizontal-stretch: 1;
                     if ActionPicker.allow-default: Button {
-                        text: ActionPicker.default-behavior == DefaultAssignmentBehavior.inherit ? @tr("Inherit") : ActionPicker.default-behavior == DefaultAssignmentBehavior.empty-cell ? @tr("Empty cell") : ActionPicker.default-behavior == DefaultAssignmentBehavior.no-action ? @tr("Not set") : ActionPicker.default-behavior == DefaultAssignmentBehavior.layer-only ? @tr("Activate layer only") : @tr("Do not process");
+                        text: ActionPicker.default-behavior == DefaultAssignmentBehavior.empty-cell ? @tr("Empty cell") : ActionPicker.default-behavior == DefaultAssignmentBehavior.layer-only ? @tr("Activate layer only") : @tr("Not set");
                         primary: ActionPicker.behavior == PickerBehavior.native; accessible-item-selectable: true; accessible-item-selected: ActionPicker.behavior == PickerBehavior.native;
                         clicked => { ActionPicker.select-behavior(PickerBehavior.native); }
                     }
