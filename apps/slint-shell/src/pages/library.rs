@@ -11,7 +11,9 @@ use auto_rules::{
     add_game_rule, delete_rule, load_rule, move_rule, save_rule, set_auto_default, set_rule_enabled,
 };
 pub use working::refresh_active;
-use working::{overwrite_current, refresh_context, reset_context, save_as, save_current};
+use working::{
+    overwrite_current, refresh_context, reload_if_clean, reset_context, save_as, save_current,
+};
 
 use super::{game_condition, game_condition_value, parse_list};
 use crate::{
@@ -671,6 +673,24 @@ pub(super) fn bind(ui: &SettingsWindow, document: &Rc<Document>) {
         });
         report(&ui, &state, result);
     });
+    on!(ui, library.on_close_current, doc = document, state = state => |ui| {
+        let result = edit(&ui, &doc, &state, ConfigDocument::close_editing_keymap).map(|()| {
+            reset_context(&ui, &doc, &mut state.borrow_mut());
+            ui.global::<KeymapLibrary>().invoke_discard_drafts();
+            ui.global::<KeymapLibrary>().set_editor_open(false);
+            Msg::None
+        });
+        report(&ui, &state, result);
+    });
+    on!(ui, library.on_reload_if_clean, doc = document, state = state => |ui| {
+        match reload_if_clean(&ui, &doc, &state) {
+            Ok(()) => true,
+            Err(error) => {
+                report(&ui, &state, Err(error));
+                false
+            }
+        }
+    });
     on!(ui, library.on_activate_current, doc = document, state = state => |ui| {
         let id = doc.read().settings().editing_keymap_id.clone();
         let result = id.ok_or(Msg::LibrarySelect).and_then(|id| {
@@ -1179,5 +1199,85 @@ mod tests {
             merge_warning(Err(Msg::LibrarySelect), Some(Msg::LibraryChanged)),
             (Some(Msg::LibraryChanged), Msg::LibrarySelect)
         );
+    }
+
+    #[test]
+    fn closing_editor_clears_identity_and_reopening_loads_external_changes() {
+        let (_dir, document, ui) = bound_document();
+        let library = ui.global::<KeymapLibrary>();
+        let paths = document.read().paths().clone();
+        ui.invoke_navigate(Page::Rules, MenuKind::Emoji);
+        assert!(library.get_editor_open());
+        assert_eq!(library.get_current_label(), "A");
+        paths
+            .save_user_keymap(
+                "A",
+                r#"{"version":1,"meta":{"description":"external A"}}"#,
+                true,
+            )
+            .unwrap();
+        ui.invoke_close_keymap();
+        assert!(!library.get_editor_open());
+        assert_eq!(library.get_current_label(), "");
+        assert!(document.read().settings().editing_keymap_id.is_none());
+        assert_eq!(ui.get_page(), Page::Keymaps);
+        library.invoke_edit(0);
+        assert!(library.get_editor_open());
+        assert_eq!(library.get_current_label(), "A");
+        assert_eq!(
+            document.read().keymap().description.as_deref(),
+            Some("external A")
+        );
+        assert!(!library.get_dirty());
+    }
+
+    #[test]
+    fn reload_if_clean_reloads_saved_active_keymap_and_keeps_unsaved_edits() {
+        let (_dir, document, ui) = bound_document();
+        let library = ui.global::<KeymapLibrary>();
+        let paths = document.read().paths().clone();
+        library.invoke_action(0, LibraryAction::Activate);
+        paths
+            .save_user_keymap(
+                "A",
+                r#"{"version":1,"meta":{"description":"external 1"}}"#,
+                true,
+            )
+            .unwrap();
+        assert!(library.invoke_reload_if_clean());
+        assert_eq!(
+            document.read().keymap().description.as_deref(),
+            Some("external 1")
+        );
+        assert!(!library.get_dirty());
+
+        // Unsaved editor changes are preserved when starting the mapper.
+        document
+            .edit(View::Rules, |config| {
+                config.update_keymap(|keymap| keymap.description = Some("unsaved".into()))
+            })
+            .unwrap();
+        paths
+            .save_user_keymap(
+                "A",
+                r#"{"version":1,"meta":{"description":"external 2"}}"#,
+                true,
+            )
+            .unwrap();
+        assert!(library.invoke_reload_if_clean());
+        assert_eq!(
+            document.read().keymap().description.as_deref(),
+            Some("unsaved")
+        );
+
+        // Once clean again, a broken file on disk fails the reload.
+        library.invoke_discard_current();
+        assert_eq!(
+            document.read().keymap().description.as_deref(),
+            Some("external 2")
+        );
+        std::fs::write(paths.keymap_path("A").unwrap(), "{ broken").unwrap();
+        assert!(!library.invoke_reload_if_clean());
+        assert_ne!(library.get_status().id, "");
     }
 }

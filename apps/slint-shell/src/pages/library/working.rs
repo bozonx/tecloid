@@ -139,6 +139,70 @@ pub(super) fn reset_context(ui: &SettingsWindow, document: &Document, state: &mu
     refresh_context(ui, document);
 }
 
+/// Reload the open keymap from disk before starting the mapper when it is
+/// the active keymap and has no unsaved edits in the editor.
+pub(super) fn reload_if_clean(
+    ui: &SettingsWindow,
+    document: &Document,
+    state: &Shared,
+) -> Result<(), Msg> {
+    let Some(name) = current_name(&document.read()) else {
+        return Ok(());
+    };
+    let active_id = document
+        .read()
+        .active_keymap_id(&AutoSwitchContext::current())
+        .map_err(config_error)?;
+    if active_id.as_deref() != Some(user_keymap_id(&name).as_str()) {
+        return Ok(());
+    }
+    if ui
+        .global::<crate::ui::MacroEditor>()
+        .get_has_unsaved_changes()
+        || ui
+            .global::<crate::ui::MenuEditor>()
+            .get_has_unsaved_changes()
+    {
+        return Ok(());
+    }
+    let baseline_text = {
+        let state = state.borrow();
+        match &state.baseline {
+            Some((opened, text)) if opened == &name => text.clone(),
+            _ => return Ok(()),
+        }
+    };
+    let baseline_keymap = match keymap_file::parse(&baseline_text) {
+        Ok(Some(keymap)) => keymap,
+        _ => return Ok(()),
+    };
+    let baseline_norm = keymap_file::serialize(&baseline_keymap);
+    let edited_in_ui = DirtyFlags::compare(
+        Some((&baseline_keymap, baseline_norm.as_str())),
+        document.read().keymap(),
+    )
+    .any;
+    if edited_in_ui {
+        return Ok(());
+    }
+    if document
+        .read()
+        .paths()
+        .load_user_keymap(&name)
+        .ok()
+        .as_deref()
+        == Some(baseline_text.as_str())
+    {
+        return Ok(());
+    }
+    edit(ui, document, state, |config| {
+        config.load_library_for_editing(&name)
+    })?;
+    reset_context(ui, document, &mut state.borrow_mut());
+    ui.global::<KeymapLibrary>().invoke_discard_drafts();
+    Ok(())
+}
+
 /// Save the working copy back to its library file. When the file was
 /// changed elsewhere, ask whether to overwrite, save a copy or reload.
 pub(super) fn save_current(

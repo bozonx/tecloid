@@ -558,6 +558,13 @@ impl App {
             self.set_error(Msg::SelectInputDevice);
             return;
         };
+        if !self
+            .settings
+            .global::<crate::ui::KeymapLibrary>()
+            .invoke_reload_if_clean()
+        {
+            return;
+        }
         let revision = document.revision();
         let runtime = match document.runtime_config() {
             Ok(runtime) => runtime,

@@ -99,6 +99,11 @@ export global KeymapLibrary {
     callback rename(int, string) -> bool;
     callback reorder(int, int);
     callback discard-current();
+    callback close-current();
+    /// Reload the open keymap from disk before starting the mapper when it is
+    /// the active keymap and has no unsaved editor changes. Returns false if
+    /// reloading failed.
+    callback reload-if-clean() -> bool;
     callback activate-current();
     /// Replace the working copy with the keymap at an index.
     callback load(int);
@@ -553,13 +558,13 @@ export component LibraryPage inherits PageLayout {
         height: toolbar-content.preferred-height;
         toolbar-content := GridLayout {
             spacing: Theme.space-m;
-            if AppState.in-development: HorizontalLayout {
+            HorizontalLayout {
                 row: 0; col: 0;
                 horizontal-stretch: 1;
                 alignment: start;
                 spacing: Theme.space-s;
-                Text { text: @tr("Mode"); color: Theme.text; vertical-alignment: center; }
-                VerticalLayout {
+                if AppState.in-development: Text { text: @tr("Mode"); color: Theme.text; vertical-alignment: center; }
+                if AppState.in-development: VerticalLayout {
                     alignment: center;
                     InfoTip {
                         text: @tr("Single: the keymap you make active works everywhere.") + "\n\n"
@@ -567,10 +572,19 @@ export component LibraryPage inherits PageLayout {
                             + @tr("The app:activateKeymap1…10 actions activate the keymap at that position in this list: reordering the list changes which keymap a key activates. In Auto mode they switch to Single mode.");
                     }
                 }
-                auto-mode-controls := ButtonGroup {
+                if AppState.in-development: auto-mode-controls := ButtonGroup {
                     labels: [@tr("Single"), @tr("Auto")];
                     selected-index: KeymapLibrary.automatic ? 1 : 0;
                     selected(index) => { if (index == 1) != KeymapLibrary.automatic { KeymapLibrary.set-automatic(index == 1); } }
+                }
+                if AppState.in-development: Rectangle { width: 1px; background: Theme.divider; }
+                VerticalLayout {
+                    alignment: center;
+                    IconButton {
+                        icon: @image-url("icons/refresh-cw.svg");
+                        label: @tr("Refresh list");
+                        clicked => { KeymapLibrary.refresh(); }
+                    }
                 }
             }
             HorizontalLayout {

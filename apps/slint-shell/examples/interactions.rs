@@ -274,12 +274,16 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     ui.invoke_close_keymap();
     assert!(!library.get_editor_open());
     assert_eq!(ui.get_page(), Page::Keymaps);
+    assert_eq!(library.get_current_label(), "");
+    assert!(document.read().settings().editing_keymap_id.is_none());
+    library.invoke_edit(0);
     assert_eq!(library.get_current_label(), "Test keymap");
-    ui.invoke_navigate(Page::Keyboard, MenuKind::Emoji);
     ui.invoke_navigate(Page::Settings, MenuKind::Emoji);
     ui.invoke_close_keymap();
     assert!(!library.get_editor_open());
     assert_eq!(ui.get_page(), Page::Settings);
+    assert_eq!(library.get_current_label(), "");
+    library.invoke_edit(0);
     ui.invoke_navigate(Page::Keyboard, MenuKind::Emoji);
     assert!(library.get_editor_open());
     ui.global::<KeyEditor>().invoke_edit(33);

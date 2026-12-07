@@ -100,8 +100,8 @@ export component SettingsWindow inherits Window {
         if KeymapLibrary.dirty || !drafts-saved {
             root.confirm-close = true;
         } else {
-            KeymapLibrary.editor-open = false;
-            if root.page != Page.settings && root.page != Page.keymaps { root.navigate(Page.keymaps, MenuKind.emoji); }
+            KeymapLibrary.close-current();
+            if !KeymapLibrary.editor-open && root.page != Page.settings && root.page != Page.keymaps { root.navigate(Page.keymaps, MenuKind.emoji); }
         }
     }
 
@@ -335,8 +335,13 @@ export component SettingsWindow inherits Window {
         confirm-text: @tr("Discard");
         cancel => { root.confirm-discard = false; root.confirm-close = false; }
         confirm => {
-            InlineEditors.revision += 1; KeymapLibrary.discard-current();
-            if root.confirm-close && !KeymapLibrary.dirty { KeymapLibrary.editor-open = false; if root.page != Page.settings && root.page != Page.keymaps { root.navigate(Page.keymaps, MenuKind.emoji); } }
+            InlineEditors.revision += 1;
+            if root.confirm-close {
+                KeymapLibrary.close-current();
+                if !KeymapLibrary.editor-open && root.page != Page.settings && root.page != Page.keymaps { root.navigate(Page.keymaps, MenuKind.emoji); }
+            } else {
+                KeymapLibrary.discard-current();
+            }
             root.confirm-discard = false; root.confirm-close = false;
         }
     }

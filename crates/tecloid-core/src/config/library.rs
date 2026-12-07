@@ -548,6 +548,14 @@ impl ConfigDocument {
         self.update_settings(|settings| settings.editing_keymap_id = Some(user_keymap_id(name)))?;
         self.update_keymap(|keymap| *keymap = preset)
     }
+
+    /// Close the keymap open in the editor, returning to a clean unnamed working copy.
+    pub fn close_editing_keymap(&mut self) -> Result<(), ConfigError> {
+        self.transaction(|draft| {
+            draft.update_settings(|settings| settings.editing_keymap_id = None)?;
+            draft.update_keymap(|keymap| *keymap = KeymapPreset::initial())
+        })
+    }
 }
 
 #[cfg(test)]
@@ -1370,6 +1378,47 @@ mod tests {
         assert_eq!(
             restarted.settings().appearance,
             document.settings().appearance
+        );
+    }
+
+    #[test]
+    fn close_editing_keymap_clears_identity_and_uses_disk_for_activation() {
+        let dir = tempfile::tempdir().unwrap();
+        let paths = StoragePaths::new(dir.path().join("config"), dir.path().join("data"));
+        let mut document = ConfigDocument::load(paths.clone()).unwrap();
+        paths
+            .save_user_keymap("A", r#"{"version":1,"meta":{"description":"old"}}"#, false)
+            .unwrap();
+        document
+            .update_settings(|settings| settings.manual_keymap_id = Some("user:A".into()))
+            .unwrap();
+        document.load_library_for_editing("A").unwrap();
+        assert_eq!(
+            document.settings().editing_keymap_id.as_deref(),
+            Some("user:A")
+        );
+        paths
+            .save_user_keymap("A", r#"{"version":1,"meta":{"description":"disk"}}"#, true)
+            .unwrap();
+        let context = auto_switch::AutoSwitchContext::default();
+        assert_eq!(
+            document
+                .active_keymap(&context)
+                .unwrap()
+                .description
+                .as_deref(),
+            Some("old")
+        );
+        document.close_editing_keymap().unwrap();
+        assert!(document.settings().editing_keymap_id.is_none());
+        assert_eq!(document.keymap(), &KeymapPreset::initial());
+        assert_eq!(
+            document
+                .active_keymap(&context)
+                .unwrap()
+                .description
+                .as_deref(),
+            Some("disk")
         );
     }
 }
