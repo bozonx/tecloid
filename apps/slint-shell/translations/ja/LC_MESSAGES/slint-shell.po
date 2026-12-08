@@ -430,6 +430,9 @@ msgstr "セルをクリア"
 msgid "Page name"
 msgstr "ページ名"
 
+msgid "Untitled"
+msgstr "無題"
+
 msgid "Emoji cells accept at most 100 Unicode code points."
 msgstr "絵文字セルには最大 100 個の Unicode コードポイントを入力できます。"
 

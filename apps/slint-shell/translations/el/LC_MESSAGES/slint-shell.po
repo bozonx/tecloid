@@ -435,6 +435,9 @@ msgstr "Εκκαθάριση κελιού"
 msgid "Page name"
 msgstr "Όνομα σελίδας"
 
+msgid "Untitled"
+msgstr "Χωρίς τίτλο"
+
 msgid "Emoji cells accept at most 100 Unicode code points."
 msgstr "Τα κελιά emoji δέχονται έως 100 σημεία κώδικα Unicode."
 

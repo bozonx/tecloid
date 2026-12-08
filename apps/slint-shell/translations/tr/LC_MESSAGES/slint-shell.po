@@ -432,6 +432,9 @@ msgstr "Hücreyi temizle"
 msgid "Page name"
 msgstr "Sayfa adı"
 
+msgid "Untitled"
+msgstr "Adsız"
+
 msgid "Emoji cells accept at most 100 Unicode code points."
 msgstr "Emoji hücreleri en fazla 100 Unicode kod noktası kabul eder."
 

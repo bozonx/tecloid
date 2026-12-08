@@ -435,6 +435,9 @@ msgstr "Zelle leeren"
 msgid "Page name"
 msgstr "Seitenname"
 
+msgid "Untitled"
+msgstr "Unbenannt"
+
 msgid "Emoji cells accept at most 100 Unicode code points."
 msgstr "Emoji-Zellen erlauben höchstens 100 Unicode-Codepunkte."
 

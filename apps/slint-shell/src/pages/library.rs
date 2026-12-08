@@ -53,6 +53,7 @@ struct State {
     rule_names: Vec<String>,
     rule_id: Option<String>,
     rule_missing_target: Option<String>,
+    keymaps_dir: Option<std::path::PathBuf>,
     metadata: metadata::Loader,
 }
 
@@ -117,17 +118,30 @@ fn refresh(ui: &SettingsWindow, document: &Document, state: &mut State) -> Resul
         .iter()
         .filter_map(|id| user_keymap_name(id).map(str::to_owned))
         .collect();
+    let paths = config.paths().clone();
+    let folder_changed = state
+        .keymaps_dir
+        .as_ref()
+        .is_some_and(|dir| *dir != paths.keymaps_dir());
+    state.keymaps_dir = Some(paths.keymaps_dir());
+    if folder_changed {
+        state.metadata.clear();
+    }
     let previous = library.get_rows();
-    let same_names = slint::Model::iter(&previous)
-        .map(|row| row.name.to_string())
-        .eq(names.iter().cloned());
+    let same_names = !folder_changed
+        && slint::Model::iter(&previous)
+            .map(|row| row.name.to_string())
+            .eq(names.iter().cloned());
     if !same_names {
         library.set_rows(ModelRc::new(VecModel::from(
             names
                 .iter()
                 .map(|name| {
-                    slint::Model::iter(&previous)
-                        .find(|row| row.name == name.as_str())
+                    (!folder_changed)
+                        .then(|| {
+                            slint::Model::iter(&previous).find(|row| row.name == name.as_str())
+                        })
+                        .flatten()
                         .unwrap_or_else(|| KeymapRow {
                             id: user_keymap_id(name).into(),
                             name: name.clone().into(),
@@ -137,7 +151,6 @@ fn refresh(ui: &SettingsWindow, document: &Document, state: &mut State) -> Resul
                 .collect::<Vec<_>>(),
         )));
     }
-    let paths = config.paths().clone();
     state.metadata.load(ui, paths, names.clone());
     let selected = state
         .selected
@@ -1283,5 +1296,47 @@ mod tests {
         std::fs::write(paths.keymap_path("A").unwrap(), "{ broken").unwrap();
         assert!(!library.invoke_reload_if_clean());
         assert_ne!(library.get_status().id, "");
+    }
+
+    #[test]
+    fn changing_keymaps_folder_reloads_library_closes_editor_and_activates_first() {
+        let (dir, document, ui) = bound_document();
+        let library = ui.global::<KeymapLibrary>();
+        let settings = ui.global::<crate::ui::SettingsEditor>();
+        library.set_editor_open(true);
+        assert_eq!(library.get_current_label(), "A");
+
+        let next = dir.path().join("other-keymaps");
+        std::fs::create_dir(&next).unwrap();
+        let next_paths = document
+            .read()
+            .paths()
+            .clone()
+            .with_keymaps_dir(Some(next.clone()));
+        let keymap = keymap_file::serialize(&KeymapPreset::initial());
+        next_paths
+            .save_user_keymap("First", &keymap, false)
+            .unwrap();
+        next_paths
+            .save_user_keymap("Second", &keymap, false)
+            .unwrap();
+
+        settings.invoke_apply_keymaps_dir(next.display().to_string().into());
+        assert!(!library.get_editor_open());
+        assert_eq!(library.get_current_label(), "");
+        assert_eq!(library.get_active_label(), "First");
+        let names: Vec<String> = library
+            .get_names()
+            .iter()
+            .map(|name| name.to_string())
+            .collect();
+        assert_eq!(names, ["First", "Second"]);
+
+        let empty = dir.path().join("empty-keymaps");
+        std::fs::create_dir(&empty).unwrap();
+        settings.invoke_apply_keymaps_dir(empty.display().to_string().into());
+        assert!(!library.get_editor_open());
+        assert_eq!(library.get_active_label(), "");
+        assert_eq!(library.get_names().row_count(), 0);
     }
 }

@@ -900,14 +900,30 @@ pub(crate) fn prepare_mapper_start(ui: &SettingsWindow) -> bool {
 }
 
 fn apply_keymaps_dir(ui: &SettingsWindow, document: &Document, path: Option<&std::path::Path>) {
+    let before = document.read().paths().keymaps_dir();
+    if !ui
+        .global::<crate::ui::KeymapLibrary>()
+        .invoke_flush_drafts()
+    {
+        crate::notifications::report(ui, &Msg::SaveKeymapFirst);
+        return;
+    }
     let result = document.edit_library(|config| config.change_keymaps_dir(path));
-    let folder = document
-        .read()
-        .settings()
-        .keymaps_dir
-        .clone()
-        .unwrap_or_default();
+    let (folder, after) = {
+        let config = document.read();
+        (
+            config.settings().keymaps_dir.clone().unwrap_or_default(),
+            config.paths().keymaps_dir(),
+        )
+    };
     ui.global::<SettingsEditor>().set_keymaps_dir(folder.into());
+    if result.is_ok() && before != after {
+        let library = ui.global::<crate::ui::KeymapLibrary>();
+        library.invoke_reset_context();
+        library.invoke_discard_drafts();
+        library.set_editor_open(false);
+        library.invoke_refresh();
+    }
     crate::notifications::report(ui, &super::outcome(&result, Msg::None));
 }
 
@@ -1069,9 +1085,6 @@ pub(super) fn bind(ui: &SettingsWindow, document: &Rc<Document>) {
     });
     on!(ui, e.on_apply_keymaps_dir, doc = document => |ui, path| {
         apply_keymaps_dir(&ui, &doc, Some(std::path::Path::new(path.as_str())));
-    });
-    on!(ui, e.on_reset_keymaps_dir, doc = document => |ui| {
-        apply_keymaps_dir(&ui, &doc, None);
     });
     refresh(ui, document, &mut state.borrow_mut(), true);
     refresh_devices(ui);

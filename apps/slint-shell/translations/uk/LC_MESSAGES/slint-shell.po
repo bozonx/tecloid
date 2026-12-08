@@ -434,6 +434,9 @@ msgstr "Очистити клітинку"
 msgid "Page name"
 msgstr "Назва сторінки"
 
+msgid "Untitled"
+msgstr "Без назви"
+
 msgid "Emoji cells accept at most 100 Unicode code points."
 msgstr "Клітинка емодзі вміщує не більше 100 кодових точок Unicode."
 

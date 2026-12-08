@@ -113,7 +113,6 @@ export global SettingsEditor {
     in property <string> keymaps-dir;
     in-out property <bool> choosing-keymaps-dir;
     callback choose-keymaps-dir();
-    callback reset-keymaps-dir();
     callback apply-keymaps-dir(string);
     /// Why the mapper cannot use the input devices; empty when it can.
     in property <[Message]> input-issues;
@@ -480,7 +479,6 @@ export component SettingsPage inherits PageLayout {
                         HorizontalLayout { spacing: Theme.space-m; padding: 0px; vertical-stretch: 0;
                             Text { vertical-stretch: 0; text: @tr("Keymaps directory: {}", SettingsEditor.keymaps-dir != "" ? SettingsEditor.keymaps-dir : SettingsEditor.default-keymaps-dir); color: Theme.muted; wrap: word-wrap; horizontal-stretch: 1; }
                             Button { horizontal-stretch: 0; text: @tr("Choose folder…"); enabled: !SettingsEditor.choosing-keymaps-dir; clicked => { SettingsEditor.choose-keymaps-dir(); } }
-                            if SettingsEditor.keymaps-dir != "": IconButton { icon: @image-url("icons/rotate-ccw.svg"); label: @tr("Reset {} to default", @tr("Keymaps folder")); enabled: !SettingsEditor.choosing-keymaps-dir; clicked => { SettingsEditor.reset-keymaps-dir(); } }
                             IconButton { icon: @image-url("icons/copy.svg"); label: @tr("Copy path"); clicked => { root.copy-path(SettingsEditor.keymaps-dir != "" ? SettingsEditor.keymaps-dir : SettingsEditor.default-keymaps-dir); } }
                             IconButton { icon: @image-url("icons/folder.svg"); label: @tr("Open in file manager"); clicked => { SettingsEditor.open-directory(SettingsEditor.keymaps-dir != "" ? SettingsEditor.keymaps-dir : SettingsEditor.default-keymaps-dir); } }
                         }

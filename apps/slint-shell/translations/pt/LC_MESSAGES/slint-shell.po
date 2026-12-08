@@ -433,6 +433,9 @@ msgstr "Limpar célula"
 msgid "Page name"
 msgstr "Nome da página"
 
+msgid "Untitled"
+msgstr "Sem título"
+
 msgid "Emoji cells accept at most 100 Unicode code points."
 msgstr "As células de emoji aceitam no máximo 100 pontos de código Unicode."
 

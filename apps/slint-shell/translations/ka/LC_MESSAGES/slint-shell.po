@@ -435,6 +435,9 @@ msgstr "უჯრის გასუფთავება"
 msgid "Page name"
 msgstr "გვერდის სახელი"
 
+msgid "Untitled"
+msgstr "უსათაურო"
+
 msgid "Emoji cells accept at most 100 Unicode code points."
 msgstr "ემოჯის უჯრები იღებს მაქსიმუმ 100 Unicode კოდურ წერტილს."
 

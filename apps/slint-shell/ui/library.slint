@@ -686,7 +686,7 @@ export component LibraryPage inherits PageLayout {
                                     if card.active: Text { text: @tr("Active"); color: Theme.accent; font-weight: Theme.weight-semibold; vertical-alignment: center; }
                                     if !card.auto && !card.active: Button { text: @tr("Activate"); icon: @image-url("icons/play.svg"); colorize-icon: true; clicked => { KeymapLibrary.action(index, LibraryAction.activate); } }
                                     if card.current: Text { text: KeymapLibrary.dirty ? @tr("Open for editing (unsaved)") : @tr("Open for editing"); color: Theme.text; vertical-alignment: center; }
-                                    if !card.current: Button { text: @tr("Edit keymap"); icon: @image-url("icons/pencil.svg"); colorize-icon: true; clicked => { KeymapLibrary.edit(index); } }
+                                    if !card.current: Button { text: @tr("Edit"); icon: @image-url("icons/pencil.svg"); colorize-icon: true; clicked => { KeymapLibrary.edit(index); } }
                                     Rectangle {
                                         width: 44px; height: Theme.control-height-l;
                                         Button {

@@ -434,6 +434,9 @@ msgstr "Vymazat buňku"
 msgid "Page name"
 msgstr "Název stránky"
 
+msgid "Untitled"
+msgstr "Bez názvu"
+
 msgid "Emoji cells accept at most 100 Unicode code points."
 msgstr "Buňky emoji přijímají nejvýše 100 kódových bodů Unicode."
 

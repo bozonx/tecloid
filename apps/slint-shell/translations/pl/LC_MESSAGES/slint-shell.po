@@ -436,6 +436,9 @@ msgstr "Wyczyść komórkę"
 msgid "Page name"
 msgstr "Nazwa strony"
 
+msgid "Untitled"
+msgstr "Bez nazwy"
+
 msgid "Emoji cells accept at most 100 Unicode code points."
 msgstr "Komórki emoji mieszczą maksymalnie 100 punktów kodowych Unicode."
 

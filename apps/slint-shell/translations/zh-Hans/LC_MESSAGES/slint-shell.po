@@ -430,6 +430,9 @@ msgstr "清除单元格"
 msgid "Page name"
 msgstr "页面名称"
 
+msgid "Untitled"
+msgstr "无标题"
+
 msgid "Emoji cells accept at most 100 Unicode code points."
 msgstr "表情符号单元格最多接受 100 个 Unicode 码点。"
 

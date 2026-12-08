@@ -436,6 +436,9 @@ msgstr "Cella törlése"
 msgid "Page name"
 msgstr "Az oldal neve"
 
+msgid "Untitled"
+msgstr "Névtelen"
+
 msgid "Emoji cells accept at most 100 Unicode code points."
 msgstr "Az emoji cellák legfeljebb 100 Unicode-kódpontot fogadnak el."
 

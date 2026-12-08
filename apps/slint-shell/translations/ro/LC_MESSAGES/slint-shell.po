@@ -434,6 +434,9 @@ msgstr "Șterge celula"
 msgid "Page name"
 msgstr "Numele paginii"
 
+msgid "Untitled"
+msgstr "Fără titlu"
+
 msgid "Emoji cells accept at most 100 Unicode code points."
 msgstr "Celulele emoji acceptă cel mult 100 de puncte de cod Unicode."
 

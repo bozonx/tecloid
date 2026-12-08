@@ -10,6 +10,7 @@ New entries go under `[Unreleased]`; `cargo release` turns it into a dated versi
 - Opening a non-existent numbered Emoji or Quick actions page (`app:showEmojiMenuN` / `app:showQuickMenuN` or `tecloid show emoji|quick N`) no longer falls back to the last page: nothing opens and a short notice is shown instead.
 - Deleting a keymap now moves its file to the system trash when supported, falling back to permanent deletion where trash is unavailable (such as network drives), and reports the outcome in a toast notification.
 - Action picker and rule/layer labels: unified "Inherit", "Do not process", and "Not set" into "Not set" across the Behavior selector, unassigned rule tap cells, and layer key descriptions.
+- UI labels: shortened the keymap card button from "Edit keymap" to "Edit", and changed the empty page name placeholder in Emoji and Quick actions editors to "Untitled" (Russian: "Без названия").
 
 - Keymaps: closing a keymap in the editor now clears its editing state so reopening it reads the latest file from disk; starting the mapper reloads an unmodified open active keymap from disk while keeping unsaved edits intact; added a Refresh list icon button to the Keymaps page toolbar.
 - On Windows, enter mapped Unicode text in Tecloid's settings fields and ignore synthetic key presses when the Emoji and Quick actions popups gain focus.
@@ -24,8 +25,8 @@ New entries go under `[Unreleased]`; `cargo release` turns it into a dated versi
 - Report when a Windows popup cannot type into an application that runs with higher privileges.
 - Keep the default keymap picker in automatic mode fully reachable at the minimum window size with enlarged text.
 - UI polish and copy consistency: renamed "Launch on startup" to "Launch at login", unified Russian "Duplicate…" to "Дублировать…", always label the device picker button "Select devices…", removed the duplicate Start/Stop button from the Mapper settings status card (now showing uptime on the right when running, startup blockers or readiness when stopped), removed redundant popup header titles in Emoji and Quick actions popups, replaced the Keymaps top-bar icon with a map icon, and matched the Settings hold-detection selector and label with the Rule advanced settings without the "(better for typing)" suffix.
-- The keymaps folder path can now be changed in Settings (`settings.keymaps.folder` in `config.json`), with a folder picker and reset-to-default button. Russian translations now use "папка" instead of "каталог".
-- The keymaps folder opens directly in the system picker. Switching libraries validates the destination, protects unsaved edits, and clears the previous selection and command permissions. Automatic rules targeting keymaps are kept disabled for review.
+- The keymaps folder path can now be changed in Settings (`settings.keymaps.folder` in `config.json`) via the folder picker. Russian translations now use "папка" instead of "каталог".
+- The keymaps folder opens directly in the system picker. Switching libraries validates the destination, protects unsaved edits, immediately reloads keymaps from the new folder, closes any keymap open for editing, activates the first keymap in the new folder (when present), and clears previous command permissions. Automatic rules targeting keymaps are kept disabled for review.
 - The Mapper settings label specifies that automatic mapper activation happens when the application launches.
 - `sys:showClipboardHistory` falls back to `Meta+V` on Linux desktops without a built-in clipboard history backend.
 - On X11, center the Emoji and Quick actions popups on the monitor under the pointer.

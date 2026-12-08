@@ -434,6 +434,9 @@ msgstr "Očisti ćeliju"
 msgid "Page name"
 msgstr "Naziv stranice"
 
+msgid "Untitled"
+msgstr "Bez naziva"
+
 msgid "Emoji cells accept at most 100 Unicode code points."
 msgstr "Ćelije za emoji prihvaćaju najviše 100 Unicode kodnih točaka."
 

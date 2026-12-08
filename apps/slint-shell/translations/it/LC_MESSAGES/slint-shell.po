@@ -436,6 +436,9 @@ msgstr "Cancella cella"
 msgid "Page name"
 msgstr "Nome della pagina"
 
+msgid "Untitled"
+msgstr "Senza titolo"
+
 msgid "Emoji cells accept at most 100 Unicode code points."
 msgstr "Le celle emoji accettano al massimo 100 punti di codice Unicode."
 

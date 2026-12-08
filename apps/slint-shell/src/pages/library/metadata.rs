@@ -64,6 +64,10 @@ impl Loader {
             .cloned()
     }
 
+    pub(super) fn clear(&self) {
+        self.known.lock().unwrap_or_else(|e| e.into_inner()).clear();
+    }
+
     pub(super) fn remember(&self, name: &str, bytes: Option<Vec<u8>>) {
         let mut known = self.known.lock().unwrap_or_else(|e| e.into_inner());
         match bytes {

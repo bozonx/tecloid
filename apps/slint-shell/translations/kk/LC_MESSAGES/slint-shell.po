@@ -432,6 +432,9 @@ msgstr "Ұяшықты тазалау"
 msgid "Page name"
 msgstr "Бет атауы"
 
+msgid "Untitled"
+msgstr "Атаусыз"
+
 msgid "Emoji cells accept at most 100 Unicode code points."
 msgstr "Эмодзи ұяшықтары ең көбі 100 Unicode код нүктесін қабылдайды."
 

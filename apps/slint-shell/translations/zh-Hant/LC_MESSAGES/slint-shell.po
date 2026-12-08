@@ -430,6 +430,9 @@ msgstr "清除儲存格"
 msgid "Page name"
 msgstr "頁面名稱"
 
+msgid "Untitled"
+msgstr "未命名"
+
 msgid "Emoji cells accept at most 100 Unicode code points."
 msgstr "表情符號儲存格最多接受 100 個 Unicode 碼位。"
 

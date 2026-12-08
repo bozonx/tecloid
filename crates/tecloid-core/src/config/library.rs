@@ -124,12 +124,21 @@ impl ConfigDocument {
         paths
             .check_keymaps_dir(stored.is_none())
             .map_err(ConfigError::Io)?;
+        let next_ids: Vec<String> = paths
+            .list_user_keymaps()
+            .map_err(ConfigError::Io)?
+            .into_iter()
+            .map(|name| user_keymap_id(&name))
+            .collect();
+        let next_manual = auto_switch::order_keymap_ids(&next_ids, &self.settings().keymap_order)
+            .into_iter()
+            .next();
 
         self.transaction(|draft| {
             draft.update_settings(|settings| {
                 settings.keymaps_dir = stored;
                 settings.editing_keymap_id = None;
-                settings.manual_keymap_id = None;
+                settings.manual_keymap_id = next_manual;
                 settings.auto_default_keymap_id = None;
                 settings.commands_keymap_ids.clear();
                 for rule in &mut settings.auto_rules {
@@ -608,7 +617,7 @@ mod tests {
         assert_eq!(doc.paths().keymaps_dir(), next);
         assert!(!settings.commands_allowed(&id));
         assert!(settings.editing_keymap_id.is_none());
-        assert!(settings.manual_keymap_id.is_none());
+        assert_eq!(settings.manual_keymap_id.as_ref(), Some(&id));
         assert!(settings.auto_default_keymap_id.is_none());
         assert!(!settings.auto_rules[0].enabled);
         assert_eq!(settings.auto_rules[0].keymap_id.as_ref(), Some(&id));
@@ -620,16 +629,31 @@ mod tests {
         assert_eq!(
             doc.runtime_config(&auto_switch::AutoSwitchContext::default())
                 .unwrap()
+                .keymap_id
+                .as_ref(),
+            Some(&id)
+        );
+
+        let empty = dir.path().join("empty");
+        std::fs::create_dir(&empty).unwrap();
+        doc.change_keymaps_dir(Some(&empty)).unwrap();
+        assert!(doc.settings().manual_keymap_id.is_none());
+        assert_eq!(
+            doc.runtime_config(&auto_switch::AutoSwitchContext::default())
+                .unwrap()
                 .keymap_id,
             None
         );
 
+        doc.change_keymaps_dir(Some(&next)).unwrap();
         let reloaded = ConfigDocument::load(paths.clone()).unwrap();
         assert_eq!(reloaded.paths().keymaps_dir(), next);
         assert!(!reloaded.settings().commands_allowed(&id));
+        assert_eq!(reloaded.settings().manual_keymap_id.as_ref(), Some(&id));
         doc.change_keymaps_dir(None).unwrap();
         assert_eq!(doc.paths().keymaps_dir(), paths.default_keymaps_dir());
-        assert_eq!(doc.keymap_ids().unwrap(), vec![id]);
+        assert_eq!(doc.keymap_ids().unwrap(), vec![id.clone()]);
+        assert_eq!(doc.settings().manual_keymap_id.as_ref(), Some(&id));
     }
 
     #[test]

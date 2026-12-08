@@ -434,6 +434,9 @@ msgstr "Vider la cellule"
 msgid "Page name"
 msgstr "Nom de la page"
 
+msgid "Untitled"
+msgstr "Sans titre"
+
 msgid "Emoji cells accept at most 100 Unicode code points."
 msgstr "Les cellules emoji acceptent au maximum 100 points de code Unicode."
 
