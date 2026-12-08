@@ -3749,3 +3749,9 @@ msgstr "Emoji ve semboller menüsünün {}. sayfasını göster (böyle bir sayf
 
 msgid "Activate keymap {} (no such keymap)"
 msgstr "{} Keymap'ini etkinleştir (böyle bir Keymap yok)"
+
+msgid "There is no Emoji & Symbols page number {}"
+msgstr "{} numaralı Emoji ve Semboller sayfası yok"
+
+msgid "There is no Quick Action Menu page number {}"
+msgstr "{} numaralı Hızlı İşlemler Menüsü sayfası yok"

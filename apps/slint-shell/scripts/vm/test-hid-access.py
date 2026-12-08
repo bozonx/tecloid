@@ -182,7 +182,6 @@ def check_remap(device, reports):
             os.environ,
             TECLOID_DEV_DIR=directory,
             TECLOID_SOCKET="tecloid-hid-test.sock",
-            TECLOID_HOTKEYS="off",
             WAYLAND_DISPLAY=wayland,
             XDG_RUNTIME_DIR=runtime,
             XDG_CURRENT_DESKTOP="KDE",

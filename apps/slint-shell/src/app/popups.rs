@@ -176,6 +176,19 @@ impl App {
         Ok(())
     }
 
+    fn notify_missing_popup_page(&self, popup: Popup, page: u32) {
+        let msg = match popup {
+            Popup::Emoji => crate::i18n::Msg::EmojiPageMissing(page),
+            Popup::Quick => crate::i18n::Msg::QuickPageMissing(page),
+        };
+        crate::notifications::send(&self.settings, msg);
+        let text =
+            crate::i18n::missing_popup_page_osd(self.preferences.get().language, popup, page);
+        if let Err(error) = tecloid_core::platform::osd::enqueue(text) {
+            log::warn!("[osd] {error}");
+        }
+    }
+
     pub(super) fn show(
         &self,
         window: Window,
@@ -184,13 +197,14 @@ impl App {
         token: Option<String>,
         page: Option<u32>,
     ) {
-        // A popup would steal focus from the game, so hotkeys are ignored.
-        if window.popup().is_some()
-            && source.popup_blocked(tecloid_core::runtime_state::game_mode_active())
-        {
-            return;
-        }
         if let Some(popup) = window.popup() {
+            if let Some(page) = page
+                && !self.menus().has_page(popup, page)
+            {
+                release_mapper_input();
+                self.notify_missing_popup_page(popup, page);
+                return;
+            }
             // Both are anchored at the bottom centre; the popup wins.
             self.hide_layer_hint();
             if self.supervisor.borrow().enabled {

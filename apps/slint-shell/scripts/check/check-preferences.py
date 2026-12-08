@@ -19,7 +19,6 @@ env = dict(
     TECLOID_SOCKET=f'tecloid-3b-{os.getpid()}.sock',
     TECLOID_METRICS=str(output / 'parent.csv'),
     TECLOID_POPUPS='spell',
-    TECLOID_HOTKEYS='off',
     SLINT_BACKEND='winit-skia-software',
     RUST_LOG='info',
 )

@@ -27,7 +27,7 @@ with tempfile.TemporaryDirectory(prefix="tecloid-slint-recovery-") as directory:
     metrics = root / "metrics.csv"
     env = dict(os.environ, TECLOID_DEV_DIR=directory,
                TECLOID_SOCKET=f"tecloid-recovery-{os.getpid()}.sock",
-               TECLOID_HOTKEYS="off", TECLOID_POPUPS=args.popups,
+               TECLOID_POPUPS=args.popups,
                TECLOID_METRICS=str(metrics), SLINT_BACKEND="winit-skia-software")
 
     def log_text():

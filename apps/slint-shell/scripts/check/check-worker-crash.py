@@ -32,7 +32,6 @@ with tempfile.TemporaryDirectory() as directory:
     with log_path.open("w+") as log:
         env = os.environ | {
             "TECLOID_DEV_DIR": directory,
-            "TECLOID_HOTKEYS": "off",
             "TECLOID_POPUPS": "spell",
             "TECLOID_SOCKET": socket,
             "SLINT_BACKEND": "winit-skia-software",

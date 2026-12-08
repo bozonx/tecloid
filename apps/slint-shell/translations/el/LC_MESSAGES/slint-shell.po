@@ -3773,3 +3773,9 @@ msgstr "Εμφάνιση της σελίδας {} του μενού Emoji και
 
 msgid "Activate keymap {} (no such keymap)"
 msgstr "Ενεργοποίηση της Keymap {} (δεν υπάρχει τέτοια Keymap)"
+
+msgid "There is no Emoji & Symbols page number {}"
+msgstr "Δεν υπάρχει σελίδα {} στο μενού Emoji και σύμβολα"
+
+msgid "There is no Quick Action Menu page number {}"
+msgstr "Δεν υπάρχει σελίδα {} στο μενού Γρήγορες ενέργειες"

@@ -201,7 +201,7 @@ apps/slint-shell/scripts/vm/run-linux.py --vm <vm-dir> --package target/release-
 stays byte-identical and loads. Steps cover installed files and udev rule, start
 without `input` (tray and mapper through session ACLs), reboot and autostart, portal
 deny/consent, remap/chord/`text:`/Unicode, layer tap-hold, macro, command, system
-actions, Russian layout, popups and focus return, Ctrl+Alt+F11, game mode,
+actions, Russian layout, popups and focus return, game mode,
 screen-lock password typed through the mapper, S3 resume, second instance,
 keyboard replug, stuck keys on stop and `kill -9`, upgrade over a running app,
 quit and removal (user config kept). Full list: `linux-guest.py`.

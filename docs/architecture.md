@@ -43,8 +43,8 @@ UI, it belongs in `tecloid-core`. The core never calls Slint.
 | `src/spell.rs` | Layer-shell popup worker (feature `spell`, Linux) |
 | `src/i18n.rs` | Message ids, plural rules ([i18n.md](i18n.md)) |
 | `src/env.rs` | Names of `TECLOID_*` variables |
-| `src/platform/linux/` | evdev hotkeys, ksni tray, Wayland activation, focus return |
-| `src/platform/portable/` | Windows/macOS: `global-hotkey`, `tray-icon`, native input |
+| `src/platform/linux/` | ksni tray, Wayland activation, focus return |
+| `src/platform/portable/` | Windows/macOS: `tray-icon`, native input |
 | `ui/` | `.slint` files: `app.slint` entry, `types.slint` enums, `i18n.slint`, `theme.slint`, `controls*.slint`, `widgets/` (trimmed Fluent copy, see its README) |
 | `build-support/` | Build-time i18n checks, `rust_messages.rs` |
 | `packaging/` | Linux nfpm, udev rule, desktop file, metainfo, icons; bundle READMEs |
@@ -191,18 +191,17 @@ parent). Layers: Emoji 520×460, Quick 520×500, overlay, anchored bottom with a
 px margin; `TECLOID_OUTPUT` picks the monitor. Spell lifecycle patches are in
 `vendor/spell-framework/PATCHES.md`.
 
-Popups open from Ctrl+Alt+F11 (Emoji) / Ctrl+Alt+F12 (Quick) via evdev
-listeners (devices are not grabbed; disable with `TECLOID_HOTKEYS=off`), from the
-tray, IPC (`show emoji|quick`) and `app:` actions; the built-in hotkeys and
+Popups open from `app:` actions in the keymap, from the tray, and over IPC
+(`show emoji|quick [page]`); the tray, `show emoji|quick` without a page and
 `show*MenuRecent` open on the last used page, while `show*MenuN` jump to a
-specific page. Cells are chosen by the
+specific page (if that page does not exist, nothing opens and a notice is
+shown). Cells are chosen by the
 grid letters independent of layout; Tab/PgDn and Shift+Tab/PgUp switch pages,
 digits jump to a page, Escape closes, focus loss hides. The chosen action runs in
-the mapper after the popup has returned focus. Built-in hotkeys are suppressed
-while game mode is on.
+the mapper after the popup has returned focus.
 
 On Wayland the IPC client forwards `XDG_ACTIVATION_TOKEN` and the shell applies
-it via `xdg_activation_v1`; evdev-triggered shows have no token.
+it via `xdg_activation_v1`.
 
 ## Persistence and paths
 

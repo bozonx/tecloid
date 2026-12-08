@@ -3701,3 +3701,9 @@ msgstr "顯示“表情符號和符號”選單第 {} 頁（無此頁面）"
 
 msgid "Activate keymap {} (no such keymap)"
 msgstr "啟用 Keymap {}（無此 Keymap）"
+
+msgid "There is no Emoji & Symbols page number {}"
+msgstr "不存在編號為 {} 的表情符號與符號頁面"
+
+msgid "There is no Quick Action Menu page number {}"
+msgstr "不存在編號為 {} 的快速操作選單頁面"

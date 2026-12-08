@@ -6,6 +6,8 @@ New entries go under `[Unreleased]`; `cargo release` turns it into a dated versi
 
 ## [Unreleased]
 
+- Removed the built-in global popup hotkeys (`Ctrl+Alt+F11` and `Ctrl+Alt+F12`) along with `TECLOID_HOTKEYS` and `TECLOID_INPUT`; open Emoji and Quick actions popups via keymap `app:` actions, the tray menu, or `tecloid show emoji|quick`.
+- Opening a non-existent numbered Emoji or Quick actions page (`app:showEmojiMenuN` / `app:showQuickMenuN` or `tecloid show emoji|quick N`) no longer falls back to the last page: nothing opens and a short notice is shown instead.
 - Deleting a keymap now moves its file to the system trash when supported, falling back to permanent deletion where trash is unavailable (such as network drives), and reports the outcome in a toast notification.
 - Action picker and rule/layer labels: unified "Inherit", "Do not process", and "Not set" into "Not set" across the Behavior selector, unassigned rule tap cells, and layer key descriptions.
 

@@ -3746,3 +3746,9 @@ msgstr "„Emoji და სიმბოლოების“ მენიუს 
 
 msgid "Activate keymap {} (no such keymap)"
 msgstr "Keymap {}-ის გააქტიურება (ასეთი Keymap არ არსებობს)"
+
+msgid "There is no Emoji & Symbols page number {}"
+msgstr "ემოჯისა და სიმბოლოების გვერდი ნომრით {} არ არსებობს"
+
+msgid "There is no Quick Action Menu page number {}"
+msgstr "სწრაფი მოქმედებების მენიუს გვერდი ნომრით {} არ არსებობს"

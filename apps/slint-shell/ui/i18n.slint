@@ -157,6 +157,8 @@ export global Locale {
         if m.id == "picker-action" && m.arg == "moveWindowToDesktop" { return @tr("Move window to desktop {}", m.count); }
         if m.id == "picker-action" && m.arg == "activateTaskManagerEntry" { return @tr("Activate task manager entry {}", m.count); }
         if m.id == "keymap-slot-empty" { return @tr("There is no keymap number {}", m.count); }
+        if m.id == "emoji-page-missing" { return @tr("There is no Emoji & Symbols page number {}", m.count); }
+        if m.id == "quick-page-missing" { return @tr("There is no Quick Action Menu page number {}", m.count); }
         if m.id == "library-saved" { return @tr("Keymap library updated"); }
         if m.id == "library-select" { return @tr("Select a keymap"); }
         if m.id == "library-changed" { return @tr("Keymap changed on disk; select it again"); }

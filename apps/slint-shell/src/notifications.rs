@@ -61,6 +61,8 @@ const POLICY: &[(&[&str], ToastKind, Duration)] = &[
             "action-unavailable-named",
             "save-keymap-first",
             "keymap-slot-empty",
+            "emoji-page-missing",
+            "quick-page-missing",
             "select-input-device",
             "game-mode-in-development",
         ],

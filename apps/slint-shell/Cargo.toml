@@ -45,7 +45,6 @@ wayland-backend = { version = "0.3", features = ["client_system"] }
 wayland-protocols = { workspace = true, features = ["client", "staging"] }
 
 [target.'cfg(any(target_os = "windows", target_os = "macos"))'.dependencies]
-global-hotkey = "0.10"
 dirs.workspace = true
 tray-icon = "0.27"
 

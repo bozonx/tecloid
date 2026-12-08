@@ -45,7 +45,7 @@ explicitly add the user with `sudo usermod -aG input "$USER"` and log in again.
 This fallback grants persistent access to all input devices, including from SSH.
 
 Runtime needs per feature: mapper — `/dev/input` read + `/dev/uinput` write;
-Ctrl+Alt+F11/F12 — `/dev/input` read; `text:` — `xdg-desktop-portal` with the DE
+`text:` — `xdg-desktop-portal` with the DE
 backend; active-window conditions — see [platforms.md](platforms.md).
 
 ## Running
@@ -87,7 +87,7 @@ A second instance next to the main one (its mapper will not start while the main
 one holds the lock):
 
 ```sh
-TECLOID_DEV_DIR=/tmp/tecloid-dev TECLOID_SOCKET=tecloid-dev.sock TECLOID_HOTKEYS=off cargo run -p slint-shell
+TECLOID_DEV_DIR=/tmp/tecloid-dev TECLOID_SOCKET=tecloid-dev.sock cargo run -p slint-shell
 TECLOID_SOCKET=tecloid-dev.sock target/debug/tecloid quit
 ```
 
@@ -113,8 +113,6 @@ Debug builds and tests never touch the real user config. Use `dev-files/`,
 | `TECLOID_DEV_DIR` | Explicit config/data base directory (also for isolated release acceptance) |
 | `TECLOID_POPUPS` | `winit` / `auto` / `spell` |
 | `SLINT_BACKEND` | Settings window renderer |
-| `TECLOID_HOTKEYS=off` | Do not listen for Ctrl+Alt+F11/F12 |
-| `TECLOID_INPUT=/dev/input/eventN` | Hotkeys from one device only |
 | `TECLOID_OUTPUT=<name>` | Monitor for Spell popups |
 | `TECLOID_SOCKET` | IPC socket name (parallel instance) |
 | `TECLOID_PORT` | Windows IPC port |
@@ -150,8 +148,6 @@ Every user-visible change gets an entry under `## [Unreleased]` in
   `TECLOID_DEV_DIR` and a separate `TECLOID_SOCKET` to run in parallel. A stale
   socket after a crash is removed on the next start.
 - **First build is very slow or fails in Skia:** check clang, cmake, ninja, Python.
-- **`No readable Ctrl+Alt+F11/F12 evdev devices`:** no `/dev/input` access — set
-  up permissions or `TECLOID_HOTKEYS=off`.
 - **Monochrome or boxed emoji:** use `winit-skia`. The app draws emoji with the bundled
   CBDT font `apps/slint-shell/ui/fonts/TecloidEmoji.ttf` (Noto Color Emoji renamed to
   "Tecloid Emoji"); our Skia build draws COLRv1 emoji fonts, such as Fedora's, blank.
@@ -187,8 +183,8 @@ commands, long-hold actions, E-ink appearance, keymap and copy OSDs and
 held-layer hints. Dynamic KDE global shortcuts (`kde:`), application desktop
 actions (`xdg:`) and the separate terminal paste shortcut are available in
 both modes. Key assignments
-for numbered and recent Emoji and Quick Actions pages, their built-in hotkeys
-and tray entries are available in both modes.
+for numbered and recent Emoji and Quick Actions pages and tray entries are
+available in both modes.
 
 Debug storage isolation serves a separate purpose: development and tests must
 not modify real user configuration or OS registrations. Debug builds use the

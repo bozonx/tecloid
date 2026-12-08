@@ -274,6 +274,10 @@ pub enum Msg {
     KeymapActivated(String),
     /// `activateKeymapN` found no N-th keymap in the library.
     KeymapSlotEmpty(u32),
+    /// `showEmojiMenuN` found no N-th Emoji & Symbols page.
+    EmojiPageMissing(u32),
+    /// `showQuickMenuN` found no N-th Quick Action Menu page.
+    QuickPageMissing(u32),
     KeymapDiscarded(String),
     MapperWaiting,
     MapperRunning(Option<String>),
@@ -441,6 +445,8 @@ impl Msg {
             Self::KeymapTrashed(name) => ("keymap-trashed", name.clone(), 0),
             Self::KeymapActivated(name) => ("keymap-activated", name.clone(), 0),
             Self::KeymapSlotEmpty(n) => ("keymap-slot-empty", empty(), *n as usize),
+            Self::EmojiPageMissing(n) => ("emoji-page-missing", empty(), *n as usize),
+            Self::QuickPageMissing(n) => ("quick-page-missing", empty(), *n as usize),
             Self::KeymapDiscarded(name) => ("keymap-discarded", name.clone(), 0),
             Self::MapperWaiting => ("mapper-waiting", empty(), 0),
             Self::MapperRunning(error) => {
@@ -887,6 +893,20 @@ pub fn tray_game_index(control: tecloid_core::gamemode::GameModeControl) -> usiz
 /// On-screen acknowledgement of a Tecloid copy command.
 pub fn copy_osd(language: Language) -> String {
     RustText::CopyCommandSent.text(language).to_owned()
+}
+
+/// On-screen notice when a numbered popup action points to a missing page.
+pub fn missing_popup_page_osd(
+    language: Language,
+    popup: crate::command::Popup,
+    page: u32,
+) -> String {
+    let template = match popup {
+        crate::command::Popup::Emoji => RustText::EmojiPageMissing.text(language),
+        crate::command::Popup::Quick => RustText::QuickPageMissing.text(language),
+    };
+    let page = page.to_string();
+    template.replace(if template.contains("{}") { "{}" } else { "{0}" }, &page)
 }
 
 #[cfg(test)]

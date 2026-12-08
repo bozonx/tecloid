@@ -3713,3 +3713,9 @@ msgstr "「絵文字と記号」メニューの {} ページ目を表示（こ�
 
 msgid "Activate keymap {} (no such keymap)"
 msgstr "Keymap {} を有効にする（この Keymap はありません）"
+
+msgid "There is no Emoji & Symbols page number {}"
+msgstr "{} 番の絵文字と記号ページはありません"
+
+msgid "There is no Quick Action Menu page number {}"
+msgstr "{} 番のクイックアクションメニューページはありません"

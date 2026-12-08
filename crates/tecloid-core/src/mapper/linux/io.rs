@@ -492,10 +492,6 @@ pub(super) struct MultiDeviceLoopDriver {
     mouse_error: Option<String>,
     next_mouse_retry: Instant,
     mouse_status: super::super::mouse::Monitor,
-    hotkeys: PopupHotkeys,
-    /// `TECLOID_HOTKEYS=off` disables the popup hotkeys; read once per start
-    /// rather than on every key event.
-    hotkeys_enabled: bool,
     keys: DeviceKeys,
     captured: CapturedKeys,
     last_event: Instant,
@@ -542,8 +538,6 @@ impl MultiDeviceLoopDriver {
             mouse_error: None,
             next_mouse_retry: Instant::now(),
             mouse_status,
-            hotkeys: PopupHotkeys::default(),
-            hotkeys_enabled: crate::env::popup_hotkeys_enabled(),
             wake_rx,
             keys: DeviceKeys::default(),
             captured: CapturedKeys::default(),
@@ -814,14 +808,6 @@ impl LoopDriver for MultiDeviceLoopDriver {
         !self.selected.is_empty() && self.devices.iter().all(Option::is_none)
     }
 
-    fn app_hotkey(&mut self, key: KeyCode, down: bool) -> Option<Option<&'static str>> {
-        self.hotkeys.event(
-            key,
-            down,
-            self.hotkeys_enabled && !crate::runtime_state::game_mode_active(),
-        )
-    }
-
     fn suspend_capture(&mut self, suspended: bool) -> Result<bool, String> {
         // Discard dialog input and detect unplugging without ever replaying it.
         let _ = self.fetch_inputs()?;
@@ -849,7 +835,6 @@ impl LoopDriver for MultiDeviceLoopDriver {
         self.suspended = suspended;
         self.keys = DeviceKeys::default();
         self.captured = CapturedKeys::default();
-        self.hotkeys = PopupHotkeys::default();
         Ok(true)
     }
 
@@ -1072,41 +1057,6 @@ fn pointer_frame_event(ev: &InputEvent) -> bool {
                 && !super::MOUSE_BUTTON_CODES.contains(&ev.code())
         }
         _ => false,
-    }
-}
-
-/// Consume both edges of a popup function key, including when game mode changes
-/// while it is held. Modifiers still pass through with balanced releases.
-#[derive(Default)]
-struct PopupHotkeys {
-    held: HashSet<KeyCode>,
-    consumed: HashSet<KeyCode>,
-}
-
-impl PopupHotkeys {
-    fn event(&mut self, key: KeyCode, down: bool, enabled: bool) -> Option<Option<&'static str>> {
-        if !down {
-            self.held.remove(&key);
-            return self.consumed.remove(&key).then_some(None);
-        }
-        let fresh = self.held.insert(key);
-        if self.consumed.contains(&key) {
-            return Some(None);
-        }
-        let ctrl = self.held.contains(&KeyCode::KEY_LEFTCTRL)
-            || self.held.contains(&KeyCode::KEY_RIGHTCTRL);
-        let alt =
-            self.held.contains(&KeyCode::KEY_LEFTALT) || self.held.contains(&KeyCode::KEY_RIGHTALT);
-        if !enabled || !fresh || !ctrl || !alt {
-            return None;
-        }
-        let action = match key {
-            KeyCode::KEY_F11 => crate::config::actions::SHOW_EMOJI_MENU_RECENT,
-            KeyCode::KEY_F12 => crate::config::actions::SHOW_QUICK_MENU_RECENT,
-            _ => return None,
-        };
-        self.consumed.insert(key);
-        Some(Some(action))
     }
 }
 
@@ -2055,38 +2005,5 @@ mod tests {
             crate::config::app_action::AppAction::parse("activateKeymap5").unwrap(),
         ));
         received.recv_timeout(Duration::from_secs(1)).unwrap();
-    }
-}
-
-#[cfg(test)]
-mod popup_hotkey_tests {
-    use super::*;
-
-    #[test]
-    fn popup_chord_never_emits_function_key_even_if_disabled_before_release() {
-        for (key, action) in [
-            (KeyCode::KEY_F11, "app:showEmojiMenuRecent"),
-            (KeyCode::KEY_F12, "app:showQuickMenuRecent"),
-        ] {
-            let mut hotkeys = PopupHotkeys::default();
-            assert_eq!(hotkeys.event(KeyCode::KEY_LEFTCTRL, true, true), None);
-            assert_eq!(hotkeys.event(KeyCode::KEY_RIGHTALT, true, true), None);
-            assert_eq!(hotkeys.event(key, true, true), Some(Some(action)));
-            assert_eq!(hotkeys.event(key, true, true), Some(None));
-            assert_eq!(hotkeys.event(KeyCode::KEY_LEFTCTRL, false, false), None);
-            assert_eq!(hotkeys.event(key, false, false), Some(None));
-            assert_eq!(hotkeys.event(key, true, true), None);
-        }
-    }
-
-    #[test]
-    fn disabled_hotkeys_and_plain_function_keys_pass_through() {
-        let mut hotkeys = PopupHotkeys::default();
-        assert_eq!(hotkeys.event(KeyCode::KEY_F11, true, true), None);
-        hotkeys.event(KeyCode::KEY_F11, false, true);
-        hotkeys.event(KeyCode::KEY_RIGHTCTRL, true, true);
-        hotkeys.event(KeyCode::KEY_LEFTALT, true, true);
-        assert_eq!(hotkeys.event(KeyCode::KEY_F11, true, false), None);
-        assert_eq!(hotkeys.event(KeyCode::KEY_F11, false, true), None);
     }
 }

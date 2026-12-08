@@ -3803,3 +3803,9 @@ msgstr "Afficher la page {} du menu Emoji et symboles (page inexistante)"
 
 msgid "Activate keymap {} (no such keymap)"
 msgstr "Activer la Keymap {} (Keymap inexistante)"
+
+msgid "There is no Emoji & Symbols page number {}"
+msgstr "Il n'y a pas de page numéro {} dans le menu Émojis et symboles"
+
+msgid "There is no Quick Action Menu page number {}"
+msgstr "Il n'y a pas de page numéro {} dans le menu Actions rapides"

@@ -3791,3 +3791,9 @@ msgstr "Afișează pagina {} a meniului Emoji și simboluri (pagina nu există)"
 
 msgid "Activate keymap {} (no such keymap)"
 msgstr "Activează Keymap-ul {} (Keymap-ul nu există)"
+
+msgid "There is no Emoji & Symbols page number {}"
+msgstr "Nu există pagina numărul {} din meniul Emoji și simboluri"
+
+msgid "There is no Quick Action Menu page number {}"
+msgstr "Nu există pagina numărul {} din meniul Acțiuni rapide"

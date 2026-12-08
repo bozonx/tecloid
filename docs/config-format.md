@@ -323,9 +323,9 @@ diagnostics report it and the mapper does not start with it.
   `DBusActivatable=true` apps get `org.freedesktop.Application.ActivateAction`,
   others run the action's `Exec`.
 - **`app:`** (`config/app_action.rs`): `showQuickMenuN`, `showEmojiMenuN`
-  (past the end opens the last page), `showQuickMenuRecent`,
+  (past the end does nothing and shows a notice), `showQuickMenuRecent`,
   `showEmojiMenuRecent` (open the menu on its last used page, rather than a
-  fixed page number; also used by the built-in Ctrl+Alt+F11/F12 hotkeys),
+  fixed page number),
   `showSettings`, `activateKeymapN` (by `settings.keymaps.order`),
   `toggleGameMode`, `setGameModeAuto|On|Off`.
 
@@ -335,8 +335,8 @@ diagnostics report it and the mapper does not start with it.
 (`MAX_SLOT`; may be raised, never lowered). `N` is a position — in the OS
 list, the menu page list or `keymaps.order` — on purpose: reordering changes
 what a key does and does not rewrite actions. A slot that resolves to nothing
-is never a load error; at run time a menu number past the last page opens the
-last page, other families do nothing (keymaps with a notice). The action
+is never a load error; at run time it does nothing (menu pages and keymaps show
+a notice). The action
 picker offers desktops and layouts 1…10, and menu pages and keymaps only as
 far as they exist, labelled with the page or keymap name; a value already
 bound to an empty slot stays listed, marked as missing. `schemas/names.v1.txt` records each family

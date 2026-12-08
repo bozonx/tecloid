@@ -252,10 +252,6 @@ impl App {
             status
         };
         crate::game_mode::refresh(&self.settings, status);
-        crate::platform::hotkey::set_game_active(status.active);
-        self.supervisor
-            .borrow_mut()
-            .cancel_blocked_show(status.active);
         if let Some(tray) = self.tray.borrow().as_ref() {
             tray.set_game(status);
         }

@@ -20,7 +20,7 @@ if len(names) < 2:
 rows = []
 fixtures = []
 env = dict(os.environ, TECLOID_POPUPS='spell', SLINT_BACKEND='winit-skia-software',
-           TECLOID_OUTPUT=names[-1], TECLOID_HOTKEYS='off', TECLOID_SOCKET=f'tecloid-geometry-{os.getpid()}.sock',
+           TECLOID_OUTPUT=names[-1], TECLOID_SOCKET=f'tecloid-geometry-{os.getpid()}.sock',
            TECLOID_METRICS=str(output / 'parent.csv'))
 with (output / 'server.log').open('w') as log:
     server = subprocess.Popen([binary], env=env, stdout=log, stderr=log)

@@ -274,7 +274,7 @@ multiple keyboards, real sleep/wake and multi-monitor DPI need operator results.
 
 ## macOS
 
-Shell only: tray, global hotkeys, popups with native insertion via Enigo after
+Shell only: tray, popups with native insertion via Enigo after
 foreground checks (needs Accessibility permission). No interception and no
 mapper macros; device controls are disabled. CI checks build, tests and clippy;
 there is no desktop acceptance.

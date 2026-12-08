@@ -225,6 +225,15 @@ impl ConfiguredMenus {
         Ok(Self { keymap })
     }
 
+    /// Whether 1-based `page` exists in `popup`.
+    pub fn has_page(&self, popup: Popup, page: u32) -> bool {
+        let count = match popup {
+            Popup::Emoji => self.keymap.emoji_pages.len(),
+            Popup::Quick => self.keymap.quick_action_pages.len(),
+        };
+        page >= 1 && usize::try_from(page).is_ok_and(|page| page <= count)
+    }
+
     pub fn apply_emoji(&self, ui: &EmojiPopup) {
         let pages = &self.keymap.emoji_pages;
         ui.set_page_names(ModelRc::new(VecModel::from(
@@ -408,29 +417,30 @@ pub fn repeat_open(
 /// Page index a repeated open command leaves the popup on; see `repeat_open`.
 fn repeat_page(current: i32, count: usize, page: Option<u32>, last: Option<u32>) -> i32 {
     match page {
-        Some(page) if Some(page) != last && page_index(page) != current => {
-            page_index(page).min((count as i32 - 1).max(0))
-        }
+        Some(page) if page == 0 || usize::try_from(page).is_ok_and(|page| page > count) => current,
+        Some(page) if Some(page) != last && page_index(page) != current => page_index(page),
         _ => advance(current, 1, count),
     }
 }
 
-/// Zero-based index of the 1-based `page`; a page past the end is
-/// clamped by the caller.
+/// Zero-based index of the 1-based `page`.
 fn page_index(page: u32) -> i32 {
     i32::try_from(page.saturating_sub(1)).unwrap_or(i32::MAX)
 }
 
-/// Open `page` (1-based) of `popup`.
+/// Open `page` (1-based) of `popup` when it exists.
 pub fn select_page(popup: Popup, page: u32, emoji: &EmojiPopup, quick: &QuickPopup) {
-    let index = page_index(page);
+    let Some(index) = page.checked_sub(1).and_then(|i| i32::try_from(i).ok()) else {
+        return;
+    };
     match popup {
-        Popup::Emoji => {
-            emoji.set_page(index.min((emoji.get_page_names().row_count() as i32 - 1).max(0)));
+        Popup::Emoji if (index as usize) < emoji.get_page_names().row_count() => {
+            emoji.set_page(index);
         }
-        Popup::Quick => {
-            quick.set_page(index.min((quick.get_page_names().row_count() as i32 - 1).max(0)));
+        Popup::Quick if (index as usize) < quick.get_page_names().row_count() => {
+            quick.set_page(index);
         }
+        _ => {}
     }
 }
 
@@ -649,11 +659,25 @@ mod tests {
         assert_eq!(seen, [1, 2, 0, 1]);
         // Without a page every repeat turns the page as well.
         assert_eq!(repeat_page(2, 3, None, None), 0);
-        // A hotkey for another page opens it directly, clamped to the last.
+        // A command for another existing page opens it directly; a missing page leaves it alone.
         assert_eq!(repeat_page(0, 3, Some(3), Some(1)), 2);
-        assert_eq!(repeat_page(0, 3, Some(9), None), 2);
+        assert_eq!(repeat_page(0, 3, Some(9), None), 0);
+        assert_eq!(repeat_page(1, 3, Some(0), None), 1);
         // A command for the page already shown turns it even if it is new.
         assert_eq!(repeat_page(0, 3, Some(1), None), 1);
+    }
+
+    #[test]
+    fn configured_menus_check_page_bounds() {
+        let mut keymap = KeymapPreset::initial();
+        keymap.emoji_pages.push(EmojiPage::default_page());
+        let menus = ConfiguredMenus { keymap };
+        assert!(!menus.has_page(Popup::Emoji, 0));
+        assert!(menus.has_page(Popup::Emoji, 1));
+        assert!(menus.has_page(Popup::Emoji, 2));
+        assert!(!menus.has_page(Popup::Emoji, 3));
+        assert!(menus.has_page(Popup::Quick, 1));
+        assert!(!menus.has_page(Popup::Quick, 2));
     }
 
     #[test]

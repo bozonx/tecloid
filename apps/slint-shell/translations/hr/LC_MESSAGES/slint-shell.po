@@ -3774,3 +3774,9 @@ msgstr "Prikaži stranicu {} izbornika Emoji i simboli (nema takve stranice)"
 
 msgid "Activate keymap {} (no such keymap)"
 msgstr "Aktiviraj Keymap {} (nema takve Keymap)"
+
+msgid "There is no Emoji & Symbols page number {}"
+msgstr "Ne postoji stranica broj {} izbornika Emoji i simboli"
+
+msgid "There is no Quick Action Menu page number {}"
+msgstr "Ne postoji stranica broj {} izbornika Brze radnje"

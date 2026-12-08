@@ -116,7 +116,7 @@ def main():
         start-without-input keymap-loaded tray-item mapper-with-session-acl autostart-entry reboot-with-input
         autostart-launch autostart-disabled-cycle tray-after-login mapper-running portal-deny portal-consent
         mapper-keys-and-text mouse-layer-input text-unicode terminal-paste text-unicode-corpus layer-tap-hold macro command
-        system-actions russian-layout popups popup-destination close-focused-window emoji-ipc quick-menu-rule emoji-hotkey game-mode isolated-key-backends
+        system-actions russian-layout popups popup-destination close-focused-window emoji-ipc quick-menu-rule game-mode isolated-key-backends
         screen-lock suspend-resume cli second-instance text-after-second-instance keyboard-replug
         mapper-stop mapper-start stuck-keys-on-stop stuck-keys-on-kill sustained-input-lifecycle
         upgrade-over-running autostart-after-upgrade quit remove""".split())
@@ -449,28 +449,6 @@ def main():
     def foreground_vt():
         return vm.ssh("sudo fgconsole").strip()
 
-    def emoji_hotkey():
-        original_vt = foreground_vt()
-        def hotkey():
-            before = int(guest("popup-count emoji t4_focused"))
-            vm.qmp.tap("ctrl-alt-f11")
-            guest(f"popup-wait emoji t4_focused --after {before}")
-            vm.qmp.screendump(vm.logs / "emoji-hotkey.png")
-            state["vt"] = foreground_vt()
-            vm.qmp.tap("q")
-            time.sleep(3)
-        try:
-            text = typed("emoji-hotkey", action=hotkey)
-        finally:
-            if state.get("vt", original_vt) != original_vt:
-                vm.ssh(f"sudo chvt {shlex.quote(original_vt)}")
-                time.sleep(3)
-        if state["vt"] != original_vt:
-            raise StepFailed(f"Ctrl+Alt+F11 switched the console to VT{state['vt']}")
-        if text != "🙂":
-            raise StepFailed(f"expected '🙂', received {text!r}; see emoji-hotkey.png")
-        return text
-
     def popup_hide_focus():
         def show_hide():
             guest("popups")
@@ -758,7 +736,6 @@ def main():
                 report.step("close-focused-window", verify_close_window, vm, guest)
                 report.step("emoji-ipc", emoji_ipc)
                 report.step("quick-menu-rule", quick_rule)
-                report.step("emoji-hotkey", emoji_hotkey)
                 report.step("game-mode", game_mode)
                 isolated("screen-lock", screen_lock)
                 if suspend_exclusion:

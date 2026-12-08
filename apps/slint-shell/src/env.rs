@@ -12,8 +12,6 @@ pub const METRICS: &str = "TECLOID_METRICS";
 pub const OUTPUT: &str = "TECLOID_OUTPUT";
 /// Popup backend: `winit`, `auto` or `spell`.
 pub const POPUPS: &str = "TECLOID_POPUPS";
-/// Input device read by the built-in hotkeys instead of scanning.
-pub const INPUT: &str = "TECLOID_INPUT";
 /// Spell worker diagnostics: popup lifecycle and initial popup.
 pub const SPELL_LIFECYCLE: &str = "TECLOID_SPELL_LIFECYCLE";
 pub const SPELL_INITIAL: &str = "TECLOID_SPELL_INITIAL";

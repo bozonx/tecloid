@@ -3476,3 +3476,9 @@ msgstr "Показать страницу {} меню emoji и символов 
 
 msgid "Activate keymap {} (no such keymap)"
 msgstr "Активировать Keymap {} (нет в библиотеке)"
+
+msgid "There is no Emoji & Symbols page number {}"
+msgstr "Нет страницы эмодзи и символов с номером {}"
+
+msgid "There is no Quick Action Menu page number {}"
+msgstr "Нет страницы быстрых действий с номером {}"

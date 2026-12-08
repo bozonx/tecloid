@@ -1102,7 +1102,6 @@ def cmd_second_instance(args):
         systemd_run(unit, [binary()], log, [
             "TECLOID_SOCKET=tecloid-e2e-second",
             f"TECLOID_DEV_DIR={directory}",
-            "TECLOID_HOTKEYS=off",
             "RUST_LOG=info",
         ])
         try:

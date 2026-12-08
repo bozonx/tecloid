@@ -33,7 +33,6 @@ LAYOUT
 cat > "$tecloid_test_root/session" <<'SESSION'
 #!/usr/bin/env bash
 set -euo pipefail
-export TECLOID_HOTKEYS=off
 export RUST_LOG=warn
 if [[ "$TECLOID_VIRTUAL_TASK" == geometry ]]; then
     exec python3 "$TECLOID_PROTOTYPE_ROOT/scripts/bench/bench-geometry.py" "$TECLOID_PROTOTYPE_RESULTS"

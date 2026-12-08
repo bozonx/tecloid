@@ -436,11 +436,6 @@ pub(super) trait LoopDriver {
             .map(|(key, down)| (key, down, self.now()))
             .collect())
     }
-    /// Intercept a platform hotkey before it reaches the engine and OS.
-    /// `Some(None)` consumes a release; `Some(Some(action))` runs an app action.
-    fn app_hotkey(&mut self, _key: KeyCode, _down: bool) -> Option<Option<&'static str>> {
-        None
-    }
     /// Everything received since the last fetch, repeats in their place
     /// among the transitions.
     fn fetch_inputs(&mut self) -> Result<Vec<DriverInput>, String> {
@@ -539,11 +534,7 @@ pub(super) fn process_iteration_with<D: LoopDriver, S: EventSink, E: SideEffects
                             engine.top_layer().map(|l| format!("  [layer {l}]")).unwrap_or_default()
                         );
                     }
-                    match driver.app_hotkey(key, down) {
-                        Some(Some(action)) => engine.execute_remote(action, out_buf),
-                        Some(None) => {}
-                        None => engine.handle_key_event(key, down, at, out_buf),
-                    }
+                    engine.handle_key_event(key, down, at, out_buf);
                     effects.held_layer_changed(engine.held_layer_state());
                 }
                 DriverInput::Repeat(key) => engine.repeat(key, out_buf),

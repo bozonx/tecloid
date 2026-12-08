@@ -61,7 +61,6 @@ function Test-Quit {
 
     $stdout = Join-Path $output "$Scenario-stdout.log"
     $stderr = Join-Path $output "$Scenario-stderr.log"
-    $env:TECLOID_HOTKEYS = 'off'
     $env:TECLOID_POPUPS = 'winit'
     $env:TECLOID_METRICS = Join-Path $output "$Scenario-metrics.csv"
     Remove-Item $env:TECLOID_METRICS -ErrorAction SilentlyContinue
@@ -109,7 +108,6 @@ function Test-Stress {
     $stderr = Join-Path $output "$scenario-stderr.log"
     $metrics = Join-Path $output "$scenario-metrics.csv"
     Remove-Item $metrics -ErrorAction SilentlyContinue
-    $env:TECLOID_HOTKEYS = 'off'
     $env:TECLOID_POPUPS = 'winit'
     $env:TECLOID_METRICS = $metrics
     $process = Start-Process -FilePath $exe -WorkingDirectory $workingDirectory `
@@ -146,15 +144,7 @@ function Test-Stress {
         throw "Only $completed of $cycleCount popup cycles completed"
     }
 
-    $shell = New-Object -ComObject WScript.Shell
-    $shell.SendKeys('^%{F11}')
-    $shell.SendKeys('^%{F12}')
-    Start-Sleep -Milliseconds 500
-
     $rows = Import-Csv $metrics
-    if (@($rows | Where-Object source -eq 'hotkey').Count -ne 0) {
-        throw 'TECLOID_HOTKEYS=off still produced a hotkey popup trigger'
-    }
     $triggers = @($rows | Where-Object event -eq 't0_trigger')
     $hidden = @($rows | Where-Object event -eq 'hidden')
     if ($triggers.Count -ne $cycleCount -or $hidden.Count -ne $cycleCount) {
@@ -219,7 +209,7 @@ try {
     }
 
     Write-Host 'WINDOWS LIFECYCLE CHECK PASSED' -ForegroundColor Green
-    Write-Host "Hidden/visible quit, at least $StressCycles rendered popup cycles over at least ${StressSeconds}s, resource bounds, disabled hotkeys, unsupported Spell"
+    Write-Host "Hidden/visible quit, at least $StressCycles rendered popup cycles over at least ${StressSeconds}s, resource bounds, unsupported Spell"
     Write-Host "Logs: $output"
 } finally {
     try {

@@ -14,4 +14,12 @@ pub const MESSAGES: &[(&str, &str)] = &[
     ("Keymap", "Keymap: {}"),
     ("NoKeymap", "No keymap"),
     ("CopyCommandSent", "Copied"),
+    (
+        "EmojiPageMissing",
+        "There is no Emoji & Symbols page number {}",
+    ),
+    (
+        "QuickPageMissing",
+        "There is no Quick Action Menu page number {}",
+    ),
 ];

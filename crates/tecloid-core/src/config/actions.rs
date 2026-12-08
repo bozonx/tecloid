@@ -435,10 +435,6 @@ pub const GAME_MODE_APP_ACTIONS: [&str; 4] = [
 pub const WINDOW_APP_ACTIONS: [&str; 3] =
     ["showQuickMenuRecent", "showEmojiMenuRecent", "showSettings"];
 
-/// Actions of the built-in popup hotkeys Ctrl+Alt+F11 and Ctrl+Alt+F12.
-pub const SHOW_EMOJI_MENU_RECENT: &str = "app:showEmojiMenuRecent";
-pub const SHOW_QUICK_MENU_RECENT: &str = "app:showQuickMenuRecent";
-
 pub fn app_action_name(id: &str) -> Option<ActionName> {
     numbered(id, &NUMBERED_APP_ACTIONS)
         .map(|(id, n)| ActionName::App { id, n })

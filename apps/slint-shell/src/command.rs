@@ -66,8 +66,6 @@ impl Window {
 pub enum Source {
     Button,
     Tray,
-    Evdev,
-    Hotkey,
     Ipc,
     Mapper,
     Diagnostic,
@@ -75,17 +73,10 @@ pub enum Source {
 }
 
 impl Source {
-    /// Explicit mapper actions and IPC remain usable while gaming.
-    pub(crate) fn popup_blocked(self, game_active: bool) -> bool {
-        game_active && matches!(self, Self::Hotkey | Self::Evdev)
-    }
-
     pub fn as_str(self) -> &'static str {
         match self {
             Self::Button => "button",
             Self::Tray => "tray",
-            Self::Evdev => "evdev",
-            Self::Hotkey => "hotkey",
             Self::Ipc => "ipc",
             Self::Mapper => "mapper",
             Self::Diagnostic => "diagnostic",
@@ -98,8 +89,6 @@ impl Source {
         match value {
             Some("button") => Self::Button,
             Some("tray") => Self::Tray,
-            Some("evdev") => Self::Evdev,
-            Some("hotkey") => Self::Hotkey,
             Some("mapper") => Self::Mapper,
             Some("spell-choice") => Self::SpellChoice,
             _ => Self::Ipc,
@@ -451,17 +440,6 @@ impl fmt::Display for Command {
 #[cfg(test)]
 mod tests {
     use super::*;
-
-    #[test]
-    fn game_mode_blocks_shortcuts_but_preserves_explicit_popup_actions() {
-        for source in [Source::Hotkey, Source::Evdev] {
-            assert!(!source.popup_blocked(false));
-            assert!(source.popup_blocked(true));
-        }
-        for source in [Source::Mapper, Source::Ipc, Source::Tray, Source::Button] {
-            assert!(!source.popup_blocked(true));
-        }
-    }
 
     #[test]
     fn wire_format_round_trips() {

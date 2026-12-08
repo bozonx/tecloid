@@ -1,9 +1,9 @@
 //! Native adapters behind one interface per concern: popup backend,
-//! window activation, global hotkey, tray and returning input to the
-//! previously focused application.
+//! window activation, tray and returning input to the previously focused
+//! application.
 //!
-//! Linux keeps the evdev/ksni/Wayland implementations; Windows and macOS use
-//! the portable `global-hotkey` / `tray-icon` / native input adapters.
+//! Linux keeps the ksni/Wayland implementations; Windows and macOS use the
+//! portable `tray-icon` / native input adapters.
 
 mod icon;
 #[cfg(target_os = "linux")]

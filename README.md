@@ -19,8 +19,8 @@ portable build; macOS has the shell without key interception. Details:
 - **Actions:** key chords, literal Unicode text, macros with pauses, built-in
   editing macros, shell/PowerShell commands, system actions (desktops, windows,
   layouts, lock), KDE global shortcuts, freedesktop application actions.
-- **Popups:** Emoji and Quick actions grids (Ctrl+Alt+F11 / Ctrl+Alt+F12) that
-  insert into the previously focused window.
+- **Popups:** Emoji and Quick actions grids that insert into the previously
+  focused window.
 - **Keymap library** with manual or automatic selection by active application,
   window title, keyboard layout and game mode.
 - **Game mode** detection (GameMode, Steam, Lutris, Heroic, umu, gamescope,

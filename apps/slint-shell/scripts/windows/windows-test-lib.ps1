@@ -8,12 +8,11 @@ function Initialize-WindowsTest([string]$Output) {
         throw 'Run acceptance without elevation.'
     }
     $saved = @{}
-    foreach ($name in @('TECLOID_DEV_DIR', 'TECLOID_PORT', 'TECLOID_HOTKEYS', 'TECLOID_POPUPS', 'TECLOID_METRICS', 'SLINT_BACKEND')) {
+    foreach ($name in @('TECLOID_DEV_DIR', 'TECLOID_PORT', 'TECLOID_POPUPS', 'TECLOID_METRICS', 'SLINT_BACKEND')) {
         $saved[$name] = [Environment]::GetEnvironmentVariable($name, 'Process')
     }
     New-Item -ItemType Directory -Force -Path $Output | Out-Null
     $env:TECLOID_DEV_DIR = Join-Path $Output ([guid]::NewGuid().ToString())
-    $env:TECLOID_HOTKEYS = 'off'
     $env:TECLOID_POPUPS = 'winit'
     $env:SLINT_BACKEND = 'winit-skia-software'
     Remove-Item Env:TECLOID_METRICS -ErrorAction SilentlyContinue

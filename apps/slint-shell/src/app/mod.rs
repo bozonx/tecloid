@@ -1,5 +1,5 @@
 //! Settings process: owns the settings window, the winit popups (or the
-//! Spell worker that replaces them), tray, hotkeys, IPC and the mapper.
+//! Spell worker that replaces them), tray, IPC and the mapper.
 //!
 //! All state lives in one [`App`] on the Slint UI thread. Background
 //! threads reach it only through `slint::invoke_from_event_loop` +
@@ -16,7 +16,7 @@ use crate::{
     document::{Document, View},
     i18n::{Language, Msg},
     ipc, metrics, pages,
-    platform::{backend, focus, hotkey, tray},
+    platform::{backend, focus, tray},
     ui::{AppState, EmojiPopup, LayerHintPopup, QuickPopup, SettingsWindow, Theme},
 };
 use slint::ComponentHandle;
@@ -186,8 +186,7 @@ impl App {
                 match crate::game_mode::apply(mode, self.document().as_deref()) {
                     Ok(status) => {
                         self.game_mode_changed(&status);
-                        // A key binding or the CLI has no visible control;
-                        // game mode also turns popup hotkeys off.
+                        // A key binding or the CLI has no visible control.
                         if !matches!(source, Source::Button | Source::Tray) {
                             self.announce_game_mode(status.active);
                         }
@@ -643,10 +642,9 @@ pub fn run(start: Instant) -> Result<(), Box<dyn std::error::Error>> {
     server.start(crate::command::Endpoint::Settings, dispatch.clone())?;
     slint::Timer::single_shot(Duration::ZERO, move || {
         with_app(|app| {
-            let tray = app.start_tray(dispatch.clone());
+            let tray = app.start_tray(dispatch);
             app.launched(tray);
         });
-        hotkey::start(dispatch);
     });
     log::info!("ready; backend={:?}", std::env::var("SLINT_BACKEND"));
     let event_loop_result = slint::run_event_loop_until_quit();

@@ -516,30 +516,6 @@ fn mapper_e2e_replug_ignores_unrelated_device_and_uses_latest_config() {
 }
 
 #[test]
-#[ignore = "requires /dev/uinput and readable /dev/input"]
-fn mapper_e2e_popup_hotkey_is_consumed_before_compositor() {
-    let _serial = serial();
-    let mut keyboard = Keyboard::new();
-    let mut mapper = Mapper::start(&keyboard, json!({}));
-    keyboard.send(KeyCode::KEY_LEFTCTRL, true);
-    keyboard.send(KeyCode::KEY_LEFTALT, true);
-    keyboard.tap(KeyCode::KEY_F11);
-    keyboard.send(KeyCode::KEY_LEFTALT, false);
-    keyboard.send(KeyCode::KEY_LEFTCTRL, false);
-    // No shell acknowledges popup focus here: the modifiers come out only
-    // when the output's popup hold expires, so wait for them by count.
-    assert_eq!(
-        mapper.wait_keys(4),
-        [
-            down(KeyCode::KEY_LEFTCTRL),
-            down(KeyCode::KEY_LEFTALT),
-            up(KeyCode::KEY_LEFTALT),
-            up(KeyCode::KEY_LEFTCTRL),
-        ]
-    );
-}
-
-#[test]
 #[ignore = "requires /dev/uinput and /dev/input access"]
 fn stable_mouse_output_works_without_a_selected_mouse() {
     let _serial = serial();

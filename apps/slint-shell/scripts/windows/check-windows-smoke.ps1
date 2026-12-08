@@ -16,7 +16,7 @@ $exe = Join-Path $root 'target\debug\tecloid.exe'
 $server = $null
 $second = $null
 $peer = $null
-$variables = @('TECLOID_DEV_DIR', 'TECLOID_PORT', 'TECLOID_HOTKEYS', 'TECLOID_POPUPS', 'TECLOID_METRICS', 'SLINT_BACKEND', 'TECLOID_EDITOR_SNAPSHOTS', 'TECLOID_SMALL_LANGUAGE', 'TECLOID_SMALL_TEXT_SCALE')
+$variables = @('TECLOID_DEV_DIR', 'TECLOID_PORT', 'TECLOID_POPUPS', 'TECLOID_METRICS', 'SLINT_BACKEND', 'TECLOID_EDITOR_SNAPSHOTS', 'TECLOID_SMALL_LANGUAGE', 'TECLOID_SMALL_TEXT_SCALE')
 $saved = @{}
 foreach ($name in $variables) { $saved[$name] = [Environment]::GetEnvironmentVariable($name, 'Process') }
 
@@ -68,7 +68,6 @@ function Wait-Until([string]$Description, [scriptblock]$Condition) {
 
 New-Item -ItemType Directory -Force -Path $output | Out-Null
 $env:TECLOID_DEV_DIR = Join-Path $output ([guid]::NewGuid().ToString())
-$env:TECLOID_HOTKEYS = 'off'
 $env:TECLOID_POPUPS = 'winit'
 $env:SLINT_BACKEND = 'winit-skia-software'
 # Select an unused loopback port so another running instance cannot satisfy ping.
