@@ -334,11 +334,13 @@ export component SettingsPage inherits PageLayout {
     if SettingsEditor.message.id != "" && !NotificationCenter.is-problem(SettingsEditor.message.id): Text { accessible-live-region: assertive; text: Locale.text(SettingsEditor.message); color: Theme.error; wrap: word-wrap; }
     HorizontalLayout {
         padding: 0px;
-        spacing: Theme.space-xl;
+        spacing: 0px;
         vertical-stretch: 1;
         // Scrolls only when the window is too short for every tab.
+        // ScrollView reserves 16px on the right for its scrollbar, which also
+        // serves as the gap before the vertical divider.
         ScrollView {
-            width: 180px;
+            width: 204px;
             horizontal-stretch: 0;
             viewport-width: self.visible-width;
             VerticalLayout {
@@ -347,10 +349,10 @@ export component SettingsPage inherits PageLayout {
                 padding: 0px;
                 spacing: Theme.space-s;
                 alignment: start;
-                for label[index] in [@tr("Main"), @tr("Mapper"), @tr("Key behavior"), @tr("Game mode"), @tr("Commands")]: Rectangle {
+                for label[index] in [@tr("Main"), @tr("Mapper"), @tr("Timing"), @tr("Game mode"), @tr("Commands")]: Rectangle {
                     property <SettingsTab> tab-id: [SettingsTab.general, SettingsTab.mapper, SettingsTab.key-behavior, SettingsTab.game-mode, SettingsTab.commands][index];
                     visible: (tab-id != SettingsTab.game-mode && tab-id != SettingsTab.commands) || AppState.in-development;
-                    height: self.visible ? 38px : 0px;
+                    height: self.visible ? max(38px, tab-row.preferred-height) : 0px;
                     border-radius: Theme.radius;
                     border-width: Theme.focus-ring(focus.has-focus) ? 2px : 0px;
                     border-color: Theme.focus;
@@ -364,7 +366,9 @@ export component SettingsPage inherits PageLayout {
                         border-radius: Theme.radius-small;
                         background: SettingsEditor.tab == tab-id ? Theme.accent : transparent;
                     }
-                    HorizontalLayout {
+                    tab-row := HorizontalLayout {
+                        padding-top: Theme.space-m;
+                        padding-bottom: Theme.space-m;
                         padding-left: 12px;
                         padding-right: 12px;
                         spacing: Theme.space-s;
@@ -388,7 +392,7 @@ export component SettingsPage inherits PageLayout {
                             color: SettingsEditor.tab == tab-id ? Theme.text : Theme.muted;
                             font-weight: Theme.weight-semibold;
                             vertical-alignment: center;
-                            overflow: elide;
+                            wrap: word-wrap;
                         }
                     }
                     focus := NavigationFocus {
@@ -411,9 +415,10 @@ export component SettingsPage inherits PageLayout {
             }
         }
         Rectangle { width: 1px; horizontal-stretch: 0; background: Theme.divider; }
+        Rectangle { width: Theme.space-xl; horizontal-stretch: 0; }
         content := ScrollView {
             accessible-role: tab-panel;
-            accessible-label: [@tr("Main"), @tr("Mapper"), @tr("Key behavior"), @tr("Game mode"), @tr("Commands")][SettingsEditor.tab == SettingsTab.general ? 0 : SettingsEditor.tab == SettingsTab.mapper ? 1 : SettingsEditor.tab == SettingsTab.key-behavior ? 2 : SettingsEditor.tab == SettingsTab.game-mode ? 3 : 4];
+            accessible-label: [@tr("Main"), @tr("Mapper"), @tr("Timing"), @tr("Game mode"), @tr("Commands")][SettingsEditor.tab == SettingsTab.general ? 0 : SettingsEditor.tab == SettingsTab.mapper ? 1 : SettingsEditor.tab == SettingsTab.key-behavior ? 2 : SettingsEditor.tab == SettingsTab.game-mode ? 3 : 4];
             viewport-width: self.visible-width;
             viewport-height: settings-content.preferred-height;
             viewport-x: 0px;
@@ -780,9 +785,9 @@ export component SettingsPage inherits PageLayout {
                     }
                 }
                 if SettingsEditor.tab == SettingsTab.key-behavior: Section {
-                    accessible-label: @tr("Key behavior");
+                    accessible-label: @tr("Timing");
                     TitledCard {
-                        accessible-name: @tr("Key behavior");
+                        accessible-name: @tr("Timing");
                         HorizontalLayout { vertical-stretch: 0; spacing: Theme.space-xl; alignment: start;
                             TimingField {
                                 label: @tr("Simultaneous presses");

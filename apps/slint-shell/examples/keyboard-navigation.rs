@@ -400,7 +400,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                 ui.invoke_navigate(Page::Settings, MenuKind::Emoji);
             }
             25 => {
-                tab_to(&ui, "Key behavior");
+                tab_to(&ui, "Timing");
                 key(&ui, Key::End); assert_eq!(label(&ui), "Accessibility");
                 key(&ui, Key::Home); assert_eq!(label(&ui), "Main");
                 key(&ui, Key::DownArrow); assert_eq!(label(&ui), "Mapper");
