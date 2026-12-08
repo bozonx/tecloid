@@ -3806,3 +3806,6 @@ msgstr "após soltar"
 
 msgid "immediately on press"
 msgstr "imediatamente ao pressionar"
+
+msgid "Drag onto another key to swap, or right-click for actions"
+msgstr "Arraste para outra tecla para trocar, ou clique com o botão direito para ações"

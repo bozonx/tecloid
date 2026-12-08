@@ -3815,3 +3815,6 @@ msgstr "după eliberare"
 
 msgid "immediately on press"
 msgstr "imediat la apăsare"
+
+msgid "Drag onto another key to swap, or right-click for actions"
+msgstr "Trageți pe altă tastă pentru a schimba sau faceți clic dreapta pentru acțiuni"

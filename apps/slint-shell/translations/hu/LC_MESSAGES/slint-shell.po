@@ -3775,3 +3775,6 @@ msgstr "felengedés után"
 
 msgid "immediately on press"
 msgstr "azonnal lenyomáskor"
+
+msgid "Drag onto another key to swap, or right-click for actions"
+msgstr "Húzza egy másik billentyűre a cseréhez, vagy kattintson jobb gombbal a műveletekhez"

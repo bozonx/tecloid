@@ -3770,3 +3770,6 @@ msgstr "босатқаннан кейін"
 
 msgid "immediately on press"
 msgstr "басқанда бірден"
+
+msgid "Drag onto another key to swap, or right-click for actions"
+msgstr "Ауыстыру үшін басқа пернеге сүйреңіз немесе әрекеттер үшін тінтуірдің оң жағын басыңыз"

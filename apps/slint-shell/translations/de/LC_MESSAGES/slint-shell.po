@@ -3843,3 +3843,6 @@ msgstr "nach dem Loslassen"
 
 msgid "immediately on press"
 msgstr "sofort beim Drücken"
+
+msgid "Drag onto another key to swap, or right-click for actions"
+msgstr "Auf eine andere Taste ziehen zum Tauschen oder Rechtsklick für Aktionen"

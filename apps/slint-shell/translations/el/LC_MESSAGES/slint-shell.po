@@ -3797,3 +3797,6 @@ msgstr "μετά την απελευθέρωση"
 
 msgid "immediately on press"
 msgstr "αμέσως με το πάτημα"
+
+msgid "Drag onto another key to swap, or right-click for actions"
+msgstr "Σύρετε σε άλλο πλήκτρο για ανταλλαγή ή κάντε δεξί κλικ για ενέργειες"

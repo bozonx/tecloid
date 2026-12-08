@@ -274,23 +274,66 @@ impl KeymapPreset {
 
     /// Exchange the entries of keys `a` and `b` in the keymap of `layer_id`.
     pub fn swap_layer_keys(&mut self, layer_id: &str, a: &str, b: &str) {
-        let map = self.get_or_create_layer_keymap(layer_id);
-        let first = map.keys.remove(a);
-        let second = map.keys.remove(b);
+        self.swap_layer_keys_between(layer_id, a, layer_id, b);
+    }
+
+    /// Exchange the entries of `(a_layer, a_key)` and `(b_layer, b_key)`.
+    pub fn swap_layer_keys_between(
+        &mut self,
+        a_layer: &str,
+        a_key: &str,
+        b_layer: &str,
+        b_key: &str,
+    ) {
+        if a_layer == b_layer && a_key == b_key {
+            return;
+        }
+        let (first, held_a) = {
+            let map = self.get_or_create_layer_keymap(a_layer);
+            (map.keys.remove(a_key), map.hold_modifiers.remove(a_key))
+        };
+        let (second, held_b) = {
+            let map = self.get_or_create_layer_keymap(b_layer);
+            (map.keys.remove(b_key), map.hold_modifiers.remove(b_key))
+        };
         if let Some(value) = first {
-            map.keys.insert(b.into(), value);
+            self.get_or_create_layer_keymap(b_layer)
+                .keys
+                .insert(b_key.into(), value);
+        }
+        if held_a {
+            self.get_or_create_layer_keymap(b_layer)
+                .hold_modifiers
+                .insert(b_key.into());
         }
         if let Some(value) = second {
-            map.keys.insert(a.into(), value);
-        }
-        let held_a = map.hold_modifiers.remove(a);
-        let held_b = map.hold_modifiers.remove(b);
-        if held_a {
-            map.hold_modifiers.insert(b.into());
+            self.get_or_create_layer_keymap(a_layer)
+                .keys
+                .insert(a_key.into(), value);
         }
         if held_b {
-            map.hold_modifiers.insert(a.into());
+            self.get_or_create_layer_keymap(a_layer)
+                .hold_modifiers
+                .insert(a_key.into());
         }
+    }
+
+    /// Copy the assignment and held-modifier flag from `(from_layer, from_key)`
+    /// onto `(to_layer, to_key)`, replacing any previous assignment on the target.
+    pub fn copy_layer_key(
+        &mut self,
+        from_layer: &str,
+        from_key: &str,
+        to_layer: &str,
+        to_key: &str,
+    ) {
+        if from_layer == to_layer && from_key == to_key {
+            return;
+        }
+        let assignment = self.layer_key(from_layer, from_key);
+        let held = self.layer_key_holds_modifiers(from_layer, from_key);
+        self.set_layer_key(to_layer, to_key, assignment);
+        self.set_layer_key_holds_modifiers(to_layer, to_key, held);
     }
 }
 

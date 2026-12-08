@@ -90,6 +90,7 @@ export component DragArea {
     out property <bool> dragged: DragDrop.dragging && DragDrop.group == root.group && DragDrop.source == root.index;
     callback clicked();
     callback dropped(int, int);
+    callback context-menu(length, length);
     private property <bool> own: DragDrop.group == root.group && DragDrop.source == root.index;
     touch := TouchArea {
         mouse-cursor: self.pressed && (DragDrop.dragging || root.cursor == MouseCursor.grab) ? MouseCursor.grabbing : root.cursor;
@@ -109,6 +110,9 @@ export component DragArea {
                 } else if self.has-hover {
                     root.clicked();
                 }
+            }
+            if event.button == PointerEventButton.right && event.kind == PointerEventKind.up && self.has-hover {
+                root.context-menu(self.mouse-x, self.mouse-y);
             }
             if event.kind == PointerEventKind.cancel && root.own { DragDrop.reset(); }
         }

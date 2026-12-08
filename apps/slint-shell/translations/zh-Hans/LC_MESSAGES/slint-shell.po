@@ -3726,3 +3726,6 @@ msgstr "松开后"
 
 msgid "immediately on press"
 msgstr "按下时立即"
+
+msgid "Drag onto another key to swap, or right-click for actions"
+msgstr "拖动到另一个按键以交换，或右键单击查看更多操作"

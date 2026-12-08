@@ -3792,3 +3792,6 @@ msgstr "po uvolnění"
 
 msgid "immediately on press"
 msgstr "ihned po stisknutí"
+
+msgid "Drag onto another key to swap, or right-click for actions"
+msgstr "Přetáhněte na jinou klávesu pro prohození, nebo klikněte pravým tlačítkem pro akce"

@@ -3827,3 +3827,6 @@ msgstr "après le relâchement"
 
 msgid "immediately on press"
 msgstr "dès l'appui"
+
+msgid "Drag onto another key to swap, or right-click for actions"
+msgstr "Glisser sur une autre touche pour échanger, ou clic droit pour les actions"

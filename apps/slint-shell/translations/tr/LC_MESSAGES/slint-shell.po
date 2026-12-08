@@ -3773,3 +3773,6 @@ msgstr "bırakıldıktan sonra"
 
 msgid "immediately on press"
 msgstr "basıldığı anda"
+
+msgid "Drag onto another key to swap, or right-click for actions"
+msgstr "Değiştirmek için başka bir tuşa sürükleyin veya eylemler için sağ tıklayın"

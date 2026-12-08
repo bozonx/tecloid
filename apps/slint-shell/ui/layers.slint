@@ -22,12 +22,39 @@ export struct LayerExtraRow { key: string, kind: Assignment, action: string, ico
 /// Layers of the keymap being edited and their keymaps.
 export global LayersEditor {
     in-out property <int> keyboard-key: -1;
+    in-out property <string> keyboard-source-layer;
     in-out property <int> keyboard-source: -1;
+    /// The remembered key is copied (Ctrl+C / Copy), not cut (Ctrl+X / Cut).
+    in-out property <bool> keyboard-copy;
+    public function mark-key(index: int, copy: bool) {
+        if index < 0 { return; }
+        self.keyboard-source-layer = self.selected-id;
+        self.keyboard-source = index;
+        self.keyboard-copy = copy;
+    }
+    public function cancel-mark() {
+        self.keyboard-source-layer = "";
+        self.keyboard-source = -1;
+        self.keyboard-copy = false;
+    }
+    public function paste-key(target: int) {
+        if self.keyboard-source < 0 || target < 0 { return; }
+        let source-layer = self.keyboard-source-layer == "" ? self.selected-id : self.keyboard-source-layer;
+        if self.keyboard-copy {
+            self.copy-key(source-layer, self.keyboard-source, target);
+        } else {
+            self.move-key(source-layer, self.keyboard-source, target);
+            self.cancel-mark();
+        }
+    }
+    public pure function is-marked(index: int) -> bool {
+        return self.keyboard-source == index && (self.keyboard-source-layer == "" || self.keyboard-source-layer == self.selected-id);
+    }
     in-out property <LabelMode> label-mode: LabelMode.label;
     in property <[string]> names;
     in-out property <int> selected: -1;
     in-out property <string> selected-id;
-    changed selected-id => { self.keyboard-source = -1; }
+    changed selected-id => { if self.selected-id == "" { self.cancel-mark(); } }
     in property <string> description;
     in property <[LayerKeyCell]> left-cells;
     in property <[LayerKeyCell]> right-cells;
@@ -55,6 +82,12 @@ export global LayersEditor {
     callback reorder-extra(int, int);
     /// Exchange the assignments of layer keys `from` and `to`.
     callback swap-keys(int, int);
+    /// Copy the assignment of layer key `from` in `from-layer` onto `to` in the selected layer.
+    callback copy-key(string, int, int);
+    /// Exchange the assignments of layer key `from` in `from-layer` and `to` in the selected layer.
+    callback move-key(string, int, int);
+    /// Clear the assignment of layer key `index` in the selected layer.
+    callback clear-key(int);
     callback request-remove-extra(int);
     /// Remove the extra row confirmed in `delete-extra`; closes the
     /// confirmation unless the removal failed and can be retried.
@@ -175,13 +208,14 @@ component KeyCap inherits Rectangle {
     in property <int> drop-target: -1;
     callback clicked();
     callback dropped(int, int);
+    callback context-menu(int, bool, length, length);
     private property <bool> dragged: touch.dragged;
     private property <bool> drop-over: DragDrop.dragging && DragDrop.group == DragGroups.keys && root.drop-target == root.cell.index && !root.dragged;
     border-radius: Theme.radius;
     border-width: root.drop-over || Theme.focus-ring(focus.has-focus) ? 2px : 1px;
     border-color: root.drop-over ? Theme.accent : Theme.focus-ring(focus.has-focus) ? Theme.focus : touch.has-hover && !DragDrop.dragging ? Theme.muted : Theme.border;
     background: root.drop-over ? Theme.hover : Theme.surface;
-    opacity: root.dragged || LayersEditor.keyboard-source == root.cell.index ? Theme.dragged-opacity : 1;
+    opacity: root.dragged || LayersEditor.is-marked(root.cell.index) ? Theme.dragged-opacity : 1;
     accessible-role: button;
     accessible-label: root.cell.label + " (" + root.cell.code + ")";
     accessible-value: root.cell.code;
@@ -212,11 +246,10 @@ component KeyCap inherits Rectangle {
         tab-stop: LayersEditor.keyboard-key == root.cell.index;
         focus-changed-event => { if self.has-focus { LayersEditor.keyboard-key = root.cell.index; } }
         key-pressed(event) => {
-            if event.modifiers.control && event.text.to-lowercase() == "x" { LayersEditor.keyboard-source = root.cell.index; return accept; }
-            if event.modifiers.control && event.text.to-lowercase() == "v" {
-                if LayersEditor.keyboard-source >= 0 { LayersEditor.swap-keys(LayersEditor.keyboard-source, root.cell.index); LayersEditor.keyboard-source = -1; }
-                return accept;
-            }
+            if event.modifiers.control && event.text.to-lowercase() == "x" { LayersEditor.mark-key(root.cell.index, false); return accept; }
+            if event.modifiers.control && event.text.to-lowercase() == "c" { LayersEditor.mark-key(root.cell.index, true); return accept; }
+            if event.modifiers.control && event.text.to-lowercase() == "v" { LayersEditor.paste-key(root.cell.index); return accept; }
+            if !event.modifiers.control && !event.modifiers.alt && !event.modifiers.meta && (event.text == Key.Delete || event.text == Key.Backspace) { LayersEditor.clear-key(root.cell.index); return accept; }
             if !event.modifiers.control && !event.modifiers.alt && !event.modifiers.meta && (event.text == " " || event.text == "\n") { root.clicked(); return accept; }
             return self.navigate(event);
         }
@@ -229,6 +262,9 @@ component KeyCap inherits Rectangle {
         cursor: MouseCursor.pointer;
         clicked => { focus.focus(); root.clicked(); }
         dropped(from, to) => { root.dropped(from, to); }
+        context-menu(mx, my) => {
+            root.context-menu(root.cell.index, root.cell.kind != Assignment.transparent, root.absolute-position.x + mx, root.absolute-position.y + my);
+        }
     }
     Tooltip {
         TooltipSurface {
@@ -236,7 +272,7 @@ component KeyCap inherits Rectangle {
                 Text { text: root.cell.code; color: Theme.text; }
                 if root.cell.kind != Assignment.transparent: HorizontalLayout { spacing: Theme.space-s; CategoryIcon { category: root.cell.category; } Text { text: root.cell.kind == Assignment.swallow ? @tr("Swallow") : root.cell.action; color: Theme.text; } }
                 if root.cell.holds: HorizontalLayout { spacing: Theme.space-s; VerticalLayout { alignment: center; HoldsMarker { } } Text { text: @tr("Keep modifiers held until the layer is released"); color: Theme.muted; } }
-                Text { text: @tr("Ctrl+X, then Ctrl+V on another key: swap their assignments"); color: Theme.muted; font-size: Theme.font-caption; }
+                Text { text: @tr("Drag onto another key to swap, or right-click for actions"); color: Theme.muted; font-size: Theme.font-caption; }
             }
         }
     }
@@ -252,6 +288,7 @@ component HandGrid inherits VerticalLayout {
     in property <int> drop-target: -1;
     callback edit(int);
     callback dropped(int, int);
+    callback context-menu(int, bool, length, length);
     private property <length> cell-height: 46px;
     private property <length> cell-width: (root.width - (root.columns - 1) * root.spacing) / root.columns;
     /// Layer key index at window position (`x`, `y`), or -1 outside the keys.
@@ -291,6 +328,7 @@ component HandGrid inherits VerticalLayout {
                 drop-target: root.drop-target;
                 clicked => { root.edit(self.cell.index); }
                 dropped(from, to) => { root.dropped(from, to); }
+                context-menu(index, has-value, wx, wy) => { root.context-menu(index, has-value, wx, wy); }
             }
         }
     }
@@ -430,36 +468,83 @@ export component LayersPage inherits PageLayout {
                         }
                     }
                     Divider {}
-                    hands := HorizontalLayout {
-                        accessible-role: list; accessible-label: @tr("Keyboard");
-                        // Recomputed from the window position, so it follows auto-scroll under a still pointer.
-                        property <int> key-target: !DragDrop.dragging || DragDrop.group != DragGroups.keys ? -1
-                            : max(left-hand.key-at(DragDrop.pointer-x, DragDrop.pointer-y), right-hand.key-at(DragDrop.pointer-x, DragDrop.pointer-y));
-                        padding: Theme.space-2xl;
-                        spacing: Theme.space-3xl;
-                        // From the page width rather than this layout's, which would depend on the grids.
-                        property <length> hand-width: (root.width - Theme.scrollbar-size - Theme.scrollbar-gap - 2 * Theme.space-2xl - Theme.space-3xl) / 2;
-                        left-hand := HandGrid {
-                            width: hands.hand-width;
-                            horizontal-stretch: 0;
-                            title: @tr("Left hand");
-                            cells: LayersEditor.left-cells;
-                            columns: 6;
-                            label-mode: root.label-mode;
-                            drop-target: hands.key-target;
-                            edit(index) => { LayersEditor.edit-key(index); }
-                            dropped(from, to) => { LayersEditor.swap-keys(from, to); }
+                    keyboard-area := Rectangle {
+                        private property <int> menu-key: -1;
+                        private property <bool> menu-key-has-value;
+                        private property <length> menu-x;
+                        private property <length> menu-y;
+                        hands := HorizontalLayout {
+                            accessible-role: list; accessible-label: @tr("Keyboard");
+                            // Recomputed from the window position, so it follows auto-scroll under a still pointer.
+                            property <int> key-target: !DragDrop.dragging || DragDrop.group != DragGroups.keys ? -1
+                                : max(left-hand.key-at(DragDrop.pointer-x, DragDrop.pointer-y), right-hand.key-at(DragDrop.pointer-x, DragDrop.pointer-y));
+                            padding: Theme.space-2xl;
+                            spacing: Theme.space-3xl;
+                            // From the page width rather than this layout's, which would depend on the grids.
+                            property <length> hand-width: (root.width - Theme.scrollbar-size - Theme.scrollbar-gap - 2 * Theme.space-2xl - Theme.space-3xl) / 2;
+                            left-hand := HandGrid {
+                                width: hands.hand-width;
+                                horizontal-stretch: 0;
+                                title: @tr("Left hand");
+                                cells: LayersEditor.left-cells;
+                                columns: 6;
+                                label-mode: root.label-mode;
+                                drop-target: hands.key-target;
+                                edit(index) => { LayersEditor.edit-key(index); }
+                                dropped(from, to) => { LayersEditor.swap-keys(from, to); }
+                                context-menu(index, has-value, wx, wy) => {
+                                    keyboard-area.menu-key = index;
+                                    keyboard-area.menu-key-has-value = has-value;
+                                    keyboard-area.menu-x = wx - keyboard-area.absolute-position.x;
+                                    keyboard-area.menu-y = wy - keyboard-area.absolute-position.y;
+                                    key-menu.show();
+                                }
+                            }
+                            right-hand := HandGrid {
+                                width: hands.hand-width;
+                                horizontal-stretch: 0;
+                                title: @tr("Right hand");
+                                cells: LayersEditor.right-cells;
+                                columns: 6;
+                                label-mode: root.label-mode;
+                                drop-target: hands.key-target;
+                                edit(index) => { LayersEditor.edit-key(index); }
+                                dropped(from, to) => { LayersEditor.swap-keys(from, to); }
+                                context-menu(index, has-value, wx, wy) => {
+                                    keyboard-area.menu-key = index;
+                                    keyboard-area.menu-key-has-value = has-value;
+                                    keyboard-area.menu-x = wx - keyboard-area.absolute-position.x;
+                                    keyboard-area.menu-y = wy - keyboard-area.absolute-position.y;
+                                    key-menu.show();
+                                }
+                            }
                         }
-                        right-hand := HandGrid {
-                            width: hands.hand-width;
-                            horizontal-stretch: 0;
-                            title: @tr("Right hand");
-                            cells: LayersEditor.right-cells;
-                            columns: 6;
-                            label-mode: root.label-mode;
-                            drop-target: hands.key-target;
-                            edit(index) => { LayersEditor.edit-key(index); }
-                            dropped(from, to) => { LayersEditor.swap-keys(from, to); }
+                        key-menu := PopupWindow {
+                            x: max(0px, min(keyboard-area.menu-x, keyboard-area.width - self.width));
+                            y: keyboard-area.menu-y;
+                            width: 170px;
+                            MenuSurface {
+                                MenuItem {
+                                    text: @tr("Copy");
+                                    enabled: keyboard-area.menu-key-has-value;
+                                    clicked => { key-menu.close(); LayersEditor.mark-key(keyboard-area.menu-key, true); }
+                                }
+                                MenuItem {
+                                    text: @tr("Cut");
+                                    enabled: keyboard-area.menu-key-has-value;
+                                    clicked => { key-menu.close(); LayersEditor.mark-key(keyboard-area.menu-key, false); }
+                                }
+                                MenuItem {
+                                    text: @tr("Paste");
+                                    enabled: LayersEditor.keyboard-source >= 0;
+                                    clicked => { key-menu.close(); LayersEditor.paste-key(keyboard-area.menu-key); }
+                                }
+                                MenuItem {
+                                    text: @tr("Clear");
+                                    enabled: keyboard-area.menu-key-has-value;
+                                    clicked => { key-menu.close(); LayersEditor.clear-key(keyboard-area.menu-key); }
+                                }
+                            }
                         }
                     }
                 }

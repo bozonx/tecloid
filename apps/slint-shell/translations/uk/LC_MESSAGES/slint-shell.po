@@ -3808,3 +3808,6 @@ msgstr "після відпускання"
 
 msgid "immediately on press"
 msgstr "одразу при натисканні"
+
+msgid "Drag onto another key to swap, or right-click for actions"
+msgstr "Перетягніть на іншу клавішу для обміну або натисніть праву кнопку миші для дій"

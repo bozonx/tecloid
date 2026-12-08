@@ -400,6 +400,39 @@ pub(super) fn bind(ui: &SettingsWindow, document: &Rc<Document>) {
         // Failures are reported by `change`; both keys keep their assignments.
         let _ = change(&ui, &doc, |config| config.swap_layer_keys(&id, from, to));
     });
+    on!(ui, editor.on_copy_key, doc = document => |ui, from_layer, from, to| {
+        let Some(to_layer) = selected_id(&ui, &doc) else {
+            return;
+        };
+        let (Some(from), Some(to)) = (keyboard::layer_key(from), keyboard::layer_key(to)) else {
+            return;
+        };
+        let _ = change(&ui, &doc, |config| {
+            config.copy_layer_key(from_layer.as_str(), from, &to_layer, to)
+        });
+    });
+    on!(ui, editor.on_move_key, doc = document => |ui, from_layer, from, to| {
+        let Some(to_layer) = selected_id(&ui, &doc) else {
+            return;
+        };
+        let (Some(from), Some(to)) = (keyboard::layer_key(from), keyboard::layer_key(to)) else {
+            return;
+        };
+        let _ = change(&ui, &doc, |config| {
+            config.swap_layer_keys_between(from_layer.as_str(), from, &to_layer, to)
+        });
+    });
+    on!(ui, editor.on_clear_key, doc = document => |ui, index| {
+        let Some(id) = selected_id(&ui, &doc) else {
+            return;
+        };
+        let Some(key) = keyboard::layer_key(index) else {
+            return;
+        };
+        let _ = change(&ui, &doc, |config| {
+            config.set_layer_key(&id, key, KeyAssignment::Transparent)
+        });
+    });
     refresh(ui, document);
     let weak = ui.as_weak();
     document.subscribe(View::Layers, move |document| {
@@ -1106,6 +1139,44 @@ mod tests {
         editor.invoke_swap_keys(-1, q);
         editor.invoke_swap_keys(q, 10_000);
         assert_eq!(*document.read().keymap(), before);
+    }
+
+    #[test]
+    fn copying_moving_and_clearing_keys_via_editor_callbacks() {
+        let (_dir, document, ui, first, second) = page();
+        let editor = ui.global::<LayersEditor>();
+        let (q, w, e) = (key_index("KeyQ"), key_index("KeyW"), key_index("KeyE"));
+        assign(&ui, &document, q, "F1", choice(false, false)).unwrap();
+
+        // Copy within the same layer keeps the source.
+        editor.invoke_copy_key(second.as_str().into(), q, w);
+        assert_eq!(
+            document.read().layer_key(&second, "KeyQ"),
+            KeyAssignment::Action("F1".into())
+        );
+        assert_eq!(
+            document.read().layer_key(&second, "KeyW"),
+            KeyAssignment::Action("F1".into())
+        );
+
+        // Move across layers (switch to first layer and move KeyQ from second layer onto KeyE).
+        editor.invoke_choose(0);
+        editor.invoke_move_key(second.as_str().into(), q, e);
+        assert_eq!(
+            document.read().layer_key(&second, "KeyQ"),
+            KeyAssignment::Transparent
+        );
+        assert_eq!(
+            document.read().layer_key(&first, "KeyE"),
+            KeyAssignment::Action("F1".into())
+        );
+
+        // Clear removes the assignment.
+        editor.invoke_clear_key(e);
+        assert_eq!(
+            document.read().layer_key(&first, "KeyE"),
+            KeyAssignment::Transparent
+        );
     }
 
     #[test]

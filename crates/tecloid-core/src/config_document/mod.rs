@@ -510,11 +510,40 @@ impl ConfigDocument {
 
     /// Exchange the entries of keys `a` and `b` in the keymap of `layer_id`.
     pub fn swap_layer_keys(&mut self, layer_id: &str, a: &str, b: &str) -> Result<(), ConfigError> {
-        self.require_layer(layer_id)?;
-        if a == b {
+        self.swap_layer_keys_between(layer_id, a, layer_id, b)
+    }
+
+    /// Exchange the entries of `(a_layer, a_key)` and `(b_layer, b_key)`.
+    pub fn swap_layer_keys_between(
+        &mut self,
+        a_layer: &str,
+        a_key: &str,
+        b_layer: &str,
+        b_key: &str,
+    ) -> Result<(), ConfigError> {
+        self.require_layer(a_layer)?;
+        self.require_layer(b_layer)?;
+        if a_layer == b_layer && a_key == b_key {
             return Ok(());
         }
-        self.update_keymap(|keymap| keymap.swap_layer_keys(layer_id, a, b))
+        self.update_keymap(|keymap| keymap.swap_layer_keys_between(a_layer, a_key, b_layer, b_key))
+    }
+
+    /// Copy the assignment and held-modifier flag from `(from_layer, from_key)`
+    /// onto `(to_layer, to_key)`.
+    pub fn copy_layer_key(
+        &mut self,
+        from_layer: &str,
+        from_key: &str,
+        to_layer: &str,
+        to_key: &str,
+    ) -> Result<(), ConfigError> {
+        self.require_layer(from_layer)?;
+        self.require_layer(to_layer)?;
+        if from_layer == to_layer && from_key == to_key {
+            return Ok(());
+        }
+        self.update_keymap(|keymap| keymap.copy_layer_key(from_layer, from_key, to_layer, to_key))
     }
 
     /// Stage commands and a keymap-only edit, committing the working copy only
@@ -1193,6 +1222,64 @@ mod tests {
             KeyAssignment::Action("ArrowLeft".into())
         );
         assert!(document.swap_layer_keys("missing", "KeyH", "KeyJ").is_err());
+    }
+
+    #[test]
+    fn copying_and_moving_layer_keys_works_across_layers_and_preserves_hold_modifiers() {
+        let (_dir, mut document) = document(json!({}), KEYMAP);
+        let second = document.create_layer("Sym", "").unwrap();
+        document
+            .set_layer_key_holds_modifiers("nav", "KeyH", true)
+            .unwrap();
+        document
+            .copy_layer_key("nav", "KeyH", &second, "KeyQ")
+            .unwrap();
+        assert_eq!(
+            document.layer_key("nav", "KeyH"),
+            KeyAssignment::Action("ArrowLeft".into())
+        );
+        assert!(document.layer_key_holds_modifiers("nav", "KeyH"));
+        assert_eq!(
+            document.layer_key(&second, "KeyQ"),
+            KeyAssignment::Action("ArrowLeft".into())
+        );
+        assert!(document.layer_key_holds_modifiers(&second, "KeyQ"));
+
+        // Copying a transparent key clears the target and its hold-modifier flag.
+        document
+            .copy_layer_key("nav", "KeyJ", &second, "KeyQ")
+            .unwrap();
+        assert_eq!(
+            document.layer_key(&second, "KeyQ"),
+            KeyAssignment::Transparent
+        );
+        assert!(!document.layer_key_holds_modifiers(&second, "KeyQ"));
+
+        // Swapping across layers moves both assignment and hold-modifier flag.
+        document
+            .set_layer_key(&second, "KeyW", KeyAssignment::Swallow)
+            .unwrap();
+        document
+            .swap_layer_keys_between("nav", "KeyH", &second, "KeyW")
+            .unwrap();
+        assert_eq!(document.layer_key("nav", "KeyH"), KeyAssignment::Swallow);
+        assert!(!document.layer_key_holds_modifiers("nav", "KeyH"));
+        assert_eq!(
+            document.layer_key(&second, "KeyW"),
+            KeyAssignment::Action("ArrowLeft".into())
+        );
+        assert!(document.layer_key_holds_modifiers(&second, "KeyW"));
+
+        assert!(
+            document
+                .copy_layer_key("missing", "KeyH", &second, "KeyQ")
+                .is_err()
+        );
+        assert!(
+            document
+                .swap_layer_keys_between("nav", "KeyH", "missing", "KeyQ")
+                .is_err()
+        );
     }
 
     #[test]

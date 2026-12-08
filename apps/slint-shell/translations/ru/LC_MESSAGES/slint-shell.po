@@ -3500,3 +3500,6 @@ msgstr "после отпускания"
 
 msgid "immediately on press"
 msgstr "сразу при нажатии"
+
+msgid "Drag onto another key to swap, or right-click for actions"
+msgstr "Перетащите на другую клавишу, чтобы поменять местами, или откройте меню правой кнопкой мыши"

@@ -3770,3 +3770,6 @@ msgstr "გაშვების შემდეგ"
 
 msgid "immediately on press"
 msgstr "დაჭერისთანავე"
+
+msgid "Drag onto another key to swap, or right-click for actions"
+msgstr "გადაათრიეთ სხვა კლავიშზე გასაცვლელად, ან დააწკაპუნეთ მარჯვენა ღილაკით მოქმედებებისთვის"

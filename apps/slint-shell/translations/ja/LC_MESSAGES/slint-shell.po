@@ -3737,3 +3737,6 @@ msgstr "離した後"
 
 msgid "immediately on press"
 msgstr "押した直後"
+
+msgid "Drag onto another key to swap, or right-click for actions"
+msgstr "別のキーにドラッグして入れ替え、または右クリックで操作を表示"

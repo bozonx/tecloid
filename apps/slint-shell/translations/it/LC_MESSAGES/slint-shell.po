@@ -3811,3 +3811,6 @@ msgstr "al rilascio"
 
 msgid "immediately on press"
 msgstr "subito alla pressione"
+
+msgid "Drag onto another key to swap, or right-click for actions"
+msgstr "Trascina su un altro tasto per scambiare, o clic destro per le azioni"

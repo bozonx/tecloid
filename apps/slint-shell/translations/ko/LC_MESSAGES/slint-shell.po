@@ -3726,3 +3726,6 @@ msgstr "뗀 후"
 
 msgid "immediately on press"
 msgstr "누르는 즉시"
+
+msgid "Drag onto another key to swap, or right-click for actions"
+msgstr "다른 키로 끌어다 놓아 바꾸거나 마우스 오른쪽 버튼을 클릭하여 작업 보기"

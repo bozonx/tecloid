@@ -3798,3 +3798,6 @@ msgstr "nakon otpuštanja"
 
 msgid "immediately on press"
 msgstr "odmah pri pritisku"
+
+msgid "Drag onto another key to swap, or right-click for actions"
+msgstr "Povucite na drugu tipku za zamjenu ili kliknite desnom tipkom za radnje"
