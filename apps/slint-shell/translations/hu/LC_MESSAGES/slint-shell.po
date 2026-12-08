@@ -1123,8 +1123,8 @@ msgstr "Nem észlelhető rendszernyelv"
 msgid "Applications"
 msgstr "Alkalmazások"
 
-msgid "“{}” will be deleted. This cannot be undone."
-msgstr "A „{}” törlődik. Ezt nem lehet visszavonni."
+msgid "“{}” will be moved to the system trash if possible, or deleted permanently where trash is not supported (such as network drives)."
+msgstr "A „{}” lehetőség szerint a rendszer kukájába kerül, vagy véglegesen törlődik ott, ahol a kuka nem támogatott (például hálózati meghajtókon)."
 
 msgid "Reset current changes"
 msgstr "Jelenlegi módosítások visszaállítása"
@@ -1570,6 +1570,9 @@ msgstr "A „{}” Keymap mentve"
 
 msgid "Keymap “{}” deleted"
 msgstr "A „{}” Keymap törölve"
+
+msgid "Keymap “{}” moved to trash"
+msgstr "A „{}” Keymap a kukába helyezve"
 
 msgid "Keymap “{}” activated"
 msgstr "A „{}” Keymap aktiválva"

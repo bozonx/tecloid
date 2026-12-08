@@ -1115,8 +1115,8 @@ msgstr "システム言語が検出されませんでした"
 msgid "Applications"
 msgstr "アプリケーション"
 
-msgid "“{}” will be deleted. This cannot be undone."
-msgstr "「{}」が削除されます。これを元に戻すことはできません。"
+msgid "“{}” will be moved to the system trash if possible, or deleted permanently where trash is not supported (such as network drives)."
+msgstr "「{}」は可能であればシステムのゴミ箱に移動されます。ネットワークドライブなどゴミ箱がサポートされていない場所では完全に削除されます。"
 
 msgid "Reset current changes"
 msgstr "現在の変更をリセットする"
@@ -1553,6 +1553,9 @@ msgstr "Keymap「{}」を保存しました"
 
 msgid "Keymap “{}” deleted"
 msgstr "Keymap「{}」を削除しました"
+
+msgid "Keymap “{}” moved to trash"
+msgstr "Keymap「{}」をゴミ箱に移動しました"
 
 msgid "Keymap “{}” activated"
 msgstr "Keymap「{}」を有効にしました"

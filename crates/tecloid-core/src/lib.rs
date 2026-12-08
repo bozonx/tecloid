@@ -23,4 +23,4 @@ pub mod text_input;
 pub mod watchers;
 
 pub use events::{CoreEvent, EventBus};
-pub use storage::StoragePaths;
+pub use storage::{DeletedKeymap, StoragePaths};

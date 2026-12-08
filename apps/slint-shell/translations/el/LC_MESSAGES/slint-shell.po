@@ -1127,8 +1127,8 @@ msgstr "Δεν εντοπίστηκαν γλώσσες συστήματος"
 msgid "Applications"
 msgstr "Εφαρμογές"
 
-msgid "“{}” will be deleted. This cannot be undone."
-msgstr "Το «{}» θα διαγραφεί. Αυτό δεν μπορεί να αναιρεθεί."
+msgid "“{}” will be moved to the system trash if possible, or deleted permanently where trash is not supported (such as network drives)."
+msgstr "Η «{}» θα μετακινηθεί στον κάδο απορριμμάτων του συστήματος αν είναι δυνατόν, ή θα διαγραφεί οριστικά όπου δεν υποστηρίζεται κάδος (όπως σε δίσκους δικτύου)."
 
 msgid "Reset current changes"
 msgstr "Επαναφορά τρεχουσών αλλαγών"
@@ -1574,6 +1574,9 @@ msgstr "Η Keymap «{}» αποθηκεύτηκε"
 
 msgid "Keymap “{}” deleted"
 msgstr "Η Keymap «{}» διαγράφηκε"
+
+msgid "Keymap “{}” moved to trash"
+msgstr "Η Keymap «{}» μετακινήθηκε στον κάδο απορριμμάτων"
 
 msgid "Keymap “{}” activated"
 msgstr "Η Keymap «{}» ενεργοποιήθηκε"

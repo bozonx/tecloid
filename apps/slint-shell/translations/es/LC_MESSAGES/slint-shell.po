@@ -1124,8 +1124,8 @@ msgstr "No se detectaron idiomas del sistema"
 msgid "Applications"
 msgstr "Aplicaciones"
 
-msgid "“{}” will be deleted. This cannot be undone."
-msgstr "Se eliminará “{}”. Esto no se puede deshacer."
+msgid "“{}” will be moved to the system trash if possible, or deleted permanently where trash is not supported (such as network drives)."
+msgstr "«{}» se moverá a la papelera del sistema si es posible, o se eliminará de forma permanente donde la papelera no sea compatible (como en unidades de red)."
 
 msgid "Reset current changes"
 msgstr "Restablecer los cambios actuales"
@@ -1572,6 +1572,9 @@ msgstr "Keymap «{}» guardado"
 
 msgid "Keymap “{}” deleted"
 msgstr "Keymap «{}» eliminado"
+
+msgid "Keymap “{}” moved to trash"
+msgstr "Keymap «{}» movido a la papelera"
 
 msgid "Keymap “{}” activated"
 msgstr "Keymap «{}» activado"

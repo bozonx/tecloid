@@ -1126,8 +1126,8 @@ msgstr "Nebyly zjištěny žádné systémové jazyky"
 msgid "Applications"
 msgstr "Aplikace"
 
-msgid "“{}” will be deleted. This cannot be undone."
-msgstr "„{}“ bude smazáno. Toto nelze vrátit zpět."
+msgid "“{}” will be moved to the system trash if possible, or deleted permanently where trash is not supported (such as network drives)."
+msgstr "„{}“ bude přesunut do systémového koše, pokud je to možné, nebo trvale smazán tam, kde koš není podporován (například na síťových discích)."
 
 msgid "Reset current changes"
 msgstr "Resetovat aktuální změny"
@@ -1576,6 +1576,9 @@ msgstr "Keymap „{}“ byl uložen"
 
 msgid "Keymap “{}” deleted"
 msgstr "Keymap „{}“ byl smazán"
+
+msgid "Keymap “{}” moved to trash"
+msgstr "Keymap „{}“ byl přesunut do koše"
 
 msgid "Keymap “{}” activated"
 msgstr "Keymap „{}“ byl aktivován"

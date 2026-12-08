@@ -1124,8 +1124,8 @@ msgstr "Nema otkrivenih jezika sustava"
 msgid "Applications"
 msgstr "Aplikacije"
 
-msgid "“{}” will be deleted. This cannot be undone."
-msgstr "„{}” će biti izbrisan. Ovo se ne može poništiti."
+msgid "“{}” will be moved to the system trash if possible, or deleted permanently where trash is not supported (such as network drives)."
+msgstr "„{}” će biti premješten u smeće sustava ako je moguće, ili trajno izbrisan tamo gdje smeće nije podržano (kao što su mrežni diskovi)."
 
 msgid "Reset current changes"
 msgstr "Poništi trenutne promjene"
@@ -1577,6 +1577,9 @@ msgstr "Keymap „{}” je spremljen"
 
 msgid "Keymap “{}” deleted"
 msgstr "Keymap „{}” je izbrisan"
+
+msgid "Keymap “{}” moved to trash"
+msgstr "Keymap „{}” je premješten u smeće"
 
 msgid "Keymap “{}” activated"
 msgstr "Keymap „{}” je aktiviran"

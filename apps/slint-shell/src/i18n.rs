@@ -269,6 +269,7 @@ pub enum Msg {
     KeymapCreated(String),
     KeymapSaved(String),
     KeymapDeleted(String),
+    KeymapTrashed(String),
     AutoRuleDeleted,
     KeymapActivated(String),
     /// `activateKeymapN` found no N-th keymap in the library.
@@ -437,6 +438,7 @@ impl Msg {
             Self::KeymapSaved(name) => ("keymap-saved", name.clone(), 0),
             Self::AutoRuleDeleted => ("auto-rule-deleted", String::new(), 0),
             Self::KeymapDeleted(name) => ("keymap-deleted", name.clone(), 0),
+            Self::KeymapTrashed(name) => ("keymap-trashed", name.clone(), 0),
             Self::KeymapActivated(name) => ("keymap-activated", name.clone(), 0),
             Self::KeymapSlotEmpty(n) => ("keymap-slot-empty", empty(), *n as usize),
             Self::KeymapDiscarded(name) => ("keymap-discarded", name.clone(), 0),

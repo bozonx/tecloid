@@ -1110,8 +1110,8 @@ msgstr "未检测到系统语言"
 msgid "Applications"
 msgstr "应用"
 
-msgid "“{}” will be deleted. This cannot be undone."
-msgstr "“{}”将被删除。此操作无法撤消。"
+msgid "“{}” will be moved to the system trash if possible, or deleted permanently where trash is not supported (such as network drives)."
+msgstr "“{}”将尽可能移至系统回收站；在不支持回收站的位置（如网络驱动器）将被永久删除。"
 
 msgid "Reset current changes"
 msgstr "重置当前更改"
@@ -1546,6 +1546,9 @@ msgstr "Keymap“{}”已保存"
 
 msgid "Keymap “{}” deleted"
 msgstr "Keymap“{}”已删除"
+
+msgid "Keymap “{}” moved to trash"
+msgstr "Keymap“{}”已移至回收站"
 
 msgid "Keymap “{}” activated"
 msgstr "Keymap“{}”已激活"

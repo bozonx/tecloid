@@ -803,7 +803,7 @@ export component LibraryDialogOverlay inherits Rectangle {
     if KeymapLibrary.dialog == LibraryDialog.delete: ConfirmDialog {
         title: @tr("Delete keymap?");
         error: KeymapLibrary.status.id == "library-saved" ? "" : Locale.text(KeymapLibrary.status);
-        body: @tr("“{}” will be deleted. This cannot be undone.", KeymapLibrary.names[KeymapLibrary.selected])
+        body: @tr("“{}” will be moved to the system trash if possible, or deleted permanently where trash is not supported (such as network drives).", KeymapLibrary.names[KeymapLibrary.selected])
             + (KeymapLibrary.rows[KeymapLibrary.selected].rule-count > 0
                 ? " " + @tr("Its {n} automatic rule will be deleted too." | "Its {n} automatic rules will be deleted too." % KeymapLibrary.rows[KeymapLibrary.selected].rule-count)
                 : "")

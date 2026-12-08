@@ -1124,8 +1124,8 @@ msgstr "Системні мови не виявлено"
 msgid "Applications"
 msgstr "Програми"
 
-msgid "“{}” will be deleted. This cannot be undone."
-msgstr "«{}» буде видалено. Цю дію неможливо скасувати."
+msgid "“{}” will be moved to the system trash if possible, or deleted permanently where trash is not supported (such as network drives)."
+msgstr "«{}» буде переміщено до системного кошика, якщо це можливо, або видалено назавжди там, де кошик не підтримується (наприклад, на мережевих дисках)."
 
 msgid "Reset current changes"
 msgstr "Скинути поточні зміни"
@@ -1580,6 +1580,9 @@ msgstr "Keymap «{}» збережено"
 
 msgid "Keymap “{}” deleted"
 msgstr "Keymap «{}» видалено"
+
+msgid "Keymap “{}” moved to trash"
+msgstr "Keymap «{}» переміщено до кошика"
 
 msgid "Keymap “{}” activated"
 msgstr "Keymap «{}» активовано"

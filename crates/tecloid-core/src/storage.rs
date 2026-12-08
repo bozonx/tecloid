@@ -18,11 +18,21 @@ pub const APP_NAME: &str = "Tecloid";
 /// Settings file inside the config directory.
 pub const CONFIG_FILE: &str = "config.json";
 
+/// How a user keymap file was removed from disk.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum DeletedKeymap {
+    /// Moved to the operating system's trash.
+    Trashed,
+    /// Deleted permanently from disk.
+    Permanent,
+}
+
 #[derive(Debug, Clone)]
 pub struct StoragePaths {
     config_dir: PathBuf,
     data_dir: PathBuf,
     keymaps_dir_override: Option<PathBuf>,
+    use_trash: bool,
 }
 
 impl StoragePaths {
@@ -37,9 +47,12 @@ impl StoragePaths {
     /// [`APP_ID`].
     pub fn resolve() -> Result<Self, String> {
         let override_dir = std::env::var_os(crate::env::DEV_DIR).map(PathBuf::from);
+        let use_trash = override_dir.is_none();
         if isolated() {
             let base = dev_base_dir(override_dir)?;
-            return Ok(Self::dev(&base, std::env::consts::OS));
+            let mut paths = Self::dev(&base, std::env::consts::OS);
+            paths.use_trash = use_trash;
+            return Ok(paths);
         }
         let config_dir = dirs::config_dir()
             .ok_or_else(|| "resolve configuration directory".to_string())?
@@ -47,7 +60,9 @@ impl StoragePaths {
         let data_dir = dirs::data_dir()
             .ok_or_else(|| "resolve data directory".to_string())?
             .join(APP_ID);
-        Ok(Self::new(config_dir, data_dir))
+        let mut paths = Self::new(config_dir, data_dir);
+        paths.use_trash = true;
+        Ok(paths)
     }
 
     /// Development directory layout for `os` under `base`: the per-OS home mirror.
@@ -62,6 +77,7 @@ impl StoragePaths {
             config_dir,
             data_dir,
             keymaps_dir_override: None,
+            use_trash: false,
         }
     }
 
@@ -305,10 +321,18 @@ impl StoragePaths {
     pub fn delete_user_keymap(&self, name: &str) -> Result<(), String> {
         self.ensure()?;
         let path = self.keymap_path(name)?;
-        if path.exists() {
-            fs::remove_file(&path).map_err(|e| format!("remove_file: {e}"))?;
-        }
-        Ok(())
+        remove_file_if_present(&path)
+    }
+
+    /// Move a user keymap file to the OS trash when supported, falling back to
+    /// permanent removal if the trash is unavailable (for example on network
+    /// drives or in isolated test storage).
+    pub fn trash_user_keymap(&self, name: &str) -> Result<DeletedKeymap, String> {
+        self.ensure()?;
+        let path = self.keymap_path(name)?;
+        trash_or_remove_file(&path, self.use_trash, |target| {
+            trash::delete(target).map_err(|e| e.to_string())
+        })
     }
 
     pub fn keymap_path(&self, name: &str) -> Result<PathBuf, String> {
@@ -353,6 +377,37 @@ pub fn validate_keymap_name(name: &str) -> Result<String, String> {
         return Err("Keymap name cannot end with a dot".into());
     }
     Ok(trimmed.to_string())
+}
+
+fn remove_file_if_present(path: &Path) -> Result<(), String> {
+    match fs::remove_file(path) {
+        Ok(()) => Ok(()),
+        Err(error) if error.kind() == std::io::ErrorKind::NotFound => Ok(()),
+        Err(error) => Err(format!("remove_file: {error}")),
+    }
+}
+
+fn trash_or_remove_file(
+    path: &Path,
+    use_trash: bool,
+    trash_fn: impl FnOnce(&Path) -> Result<(), String>,
+) -> Result<DeletedKeymap, String> {
+    if !path.exists() {
+        return Ok(DeletedKeymap::Permanent);
+    }
+    if use_trash {
+        match trash_fn(path) {
+            Ok(()) => return Ok(DeletedKeymap::Trashed),
+            Err(error) => {
+                log::warn!(
+                    "moving keymap {} to trash failed ({error}); deleting permanently",
+                    path.display()
+                );
+            }
+        }
+    }
+    remove_file_if_present(path)?;
+    Ok(DeletedKeymap::Permanent)
 }
 
 /// Undo publication if removing the old name fails, keeping rename failures
@@ -1046,5 +1101,56 @@ mod tests {
         assert_eq!(winners.len(), 1);
         assert_eq!(storage.load_user_keymap("Shared").unwrap(), winners[0]);
         assert_eq!(fs::read_dir(storage.keymaps_dir()).unwrap().count(), 1);
+    }
+
+    #[test]
+    fn trash_or_remove_reports_trashed_when_trash_succeeds() {
+        let dir = tempfile::tempdir().unwrap();
+        let path = dir.path().join("A.json");
+        fs::write(&path, "{}").unwrap();
+        let outcome = super::trash_or_remove_file(&path, true, |target| {
+            fs::remove_file(target).map_err(|e| e.to_string())
+        })
+        .unwrap();
+        assert_eq!(outcome, super::DeletedKeymap::Trashed);
+        assert!(!path.exists());
+    }
+
+    #[test]
+    fn trash_or_remove_falls_back_to_permanent_delete_on_trash_error() {
+        let dir = tempfile::tempdir().unwrap();
+        let path = dir.path().join("A.json");
+        fs::write(&path, "{}").unwrap();
+        let outcome = super::trash_or_remove_file(&path, true, |_| {
+            Err("trash unavailable on network mount".into())
+        })
+        .unwrap();
+        assert_eq!(outcome, super::DeletedKeymap::Permanent);
+        assert!(!path.exists());
+    }
+
+    #[test]
+    fn trash_or_remove_skips_trash_when_disabled() {
+        let dir = tempfile::tempdir().unwrap();
+        let path = dir.path().join("A.json");
+        fs::write(&path, "{}").unwrap();
+        let outcome = super::trash_or_remove_file(&path, false, |_| {
+            panic!("trash must not be called when disabled")
+        })
+        .unwrap();
+        assert_eq!(outcome, super::DeletedKeymap::Permanent);
+        assert!(!path.exists());
+    }
+
+    #[test]
+    fn trash_or_remove_returns_error_when_both_trash_and_remove_fail() {
+        let dir = tempfile::tempdir().unwrap();
+        // Passing a directory makes fs::remove_file fail on every platform.
+        let path = dir.path().join("not-a-file");
+        fs::create_dir(&path).unwrap();
+        let err =
+            super::trash_or_remove_file(&path, true, |_| Err("trash failed".into())).unwrap_err();
+        assert!(err.contains("remove_file"), "unexpected error: {err}");
+        assert!(path.exists());
     }
 }

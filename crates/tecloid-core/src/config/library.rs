@@ -461,7 +461,7 @@ impl ConfigDocument {
         &mut self,
         name: &str,
         expected: impl AsRef<[u8]>,
-    ) -> Result<(), ConfigError> {
+    ) -> Result<crate::storage::DeletedKeymap, ConfigError> {
         let expected = expected.as_ref();
         self.require_external_operation()?;
         if self
@@ -472,8 +472,9 @@ impl ConfigDocument {
         {
             return Err(ConfigError::EditConflict);
         }
-        self.paths()
-            .delete_user_keymap(name)
+        let outcome = self
+            .paths()
+            .trash_user_keymap(name)
             .map_err(ConfigError::Io)?;
         let id = user_keymap_id(name);
         let was_editing = self.settings().editing_keymap_id.as_ref() == Some(&id);
@@ -507,7 +508,7 @@ impl ConfigDocument {
             // Closing a deleted keymap must not leave its contents as an unnamed draft.
             self.update_keymap(|keymap| *keymap = KeymapPreset::initial())?;
         }
-        result
+        result.map(|()| outcome)
     }
 
     /// Discard the working copy. If its library file is no longer usable,

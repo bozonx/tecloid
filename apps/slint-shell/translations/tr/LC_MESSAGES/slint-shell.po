@@ -1118,8 +1118,8 @@ msgstr "Sistem dili algılanmadı"
 msgid "Applications"
 msgstr "Uygulamalar"
 
-msgid "“{}” will be deleted. This cannot be undone."
-msgstr "“{}” silinecek. Bu geri alınamaz."
+msgid "“{}” will be moved to the system trash if possible, or deleted permanently where trash is not supported (such as network drives)."
+msgstr "“{}” mümkünse sistem çöp kutusuna taşınacak, çöp kutusunun desteklenmediği yerlerde (ağ sürücüleri gibi) kalıcı olarak silinecektir."
 
 msgid "Reset current changes"
 msgstr "Mevcut değişiklikleri sıfırla"
@@ -1566,6 +1566,9 @@ msgstr "“{}” Keymap'i kaydedildi"
 
 msgid "Keymap “{}” deleted"
 msgstr "“{}” Keymap'i silindi"
+
+msgid "Keymap “{}” moved to trash"
+msgstr "“{}” Keymap'i çöp kutusuna taşındı"
 
 msgid "Keymap “{}” activated"
 msgstr "“{}” Keymap'i etkinleştirildi"

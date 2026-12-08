@@ -6,6 +6,7 @@ New entries go under `[Unreleased]`; `cargo release` turns it into a dated versi
 
 ## [Unreleased]
 
+- Deleting a keymap now moves its file to the system trash when supported, falling back to permanent deletion where trash is unavailable (such as network drives), and reports the outcome in a toast notification.
 - Action picker and rule/layer labels: unified "Inherit", "Do not process", and "Not set" into "Not set" across the Behavior selector, unassigned rule tap cells, and layer key descriptions.
 
 - Keymaps: closing a keymap in the editor now clears its editing state so reopening it reads the latest file from disk; starting the mapper reloads an unmodified open active keymap from disk while keeping unsaved edits intact; added a Refresh list icon button to the Keymaps page toolbar.

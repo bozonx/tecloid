@@ -1124,8 +1124,8 @@ msgstr "Nu au fost detectate limbi de sistem"
 msgid "Applications"
 msgstr "Aplicații"
 
-msgid "“{}” will be deleted. This cannot be undone."
-msgstr "„{}” va fi șters. Acest lucru nu poate fi anulat."
+msgid "“{}” will be moved to the system trash if possible, or deleted permanently where trash is not supported (such as network drives)."
+msgstr "„{}” va fi mutat în coșul de gunoi al sistemului dacă este posibil, sau șters definitiv acolo unde coșul de gunoi nu este acceptat (cum ar fi pe unitățile de rețea)."
 
 msgid "Reset current changes"
 msgstr "Resetați modificările curente"
@@ -1579,6 +1579,9 @@ msgstr "Keymap-ul „{}” a fost salvat"
 
 msgid "Keymap “{}” deleted"
 msgstr "Keymap-ul „{}” a fost șters"
+
+msgid "Keymap “{}” moved to trash"
+msgstr "Keymap-ul „{}” a fost mutat în coșul de gunoi"
 
 msgid "Keymap “{}” activated"
 msgstr "Keymap-ul „{}” a fost activat"

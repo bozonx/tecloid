@@ -1122,8 +1122,8 @@ msgstr "Жүйе тілдері анықталмады"
 msgid "Applications"
 msgstr "Қолданбалар"
 
-msgid "“{}” will be deleted. This cannot be undone."
-msgstr "«{}» жойылады. Бұл әрекетті қайтару мүмкін емес."
+msgid "“{}” will be moved to the system trash if possible, or deleted permanently where trash is not supported (such as network drives)."
+msgstr "«{}» мүмкін болса жүйелік себетке жылжытылады, ал себетке қолдау көрсетілмейтін жерде (мысалы, желілік дискілерде) біржола жойылады."
 
 msgid "Reset current changes"
 msgstr "Ағымдағы өзгерістерді қалпына келтіру"
@@ -1569,6 +1569,9 @@ msgstr "«{}» Keymap-ы сақталды"
 
 msgid "Keymap “{}” deleted"
 msgstr "«{}» Keymap-ы жойылды"
+
+msgid "Keymap “{}” moved to trash"
+msgstr "«{}» Keymap-ы себетке жылжытылды"
 
 msgid "Keymap “{}” activated"
 msgstr "«{}» Keymap-ы іске қосылды"

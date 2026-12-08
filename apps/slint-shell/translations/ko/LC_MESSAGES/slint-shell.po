@@ -1112,8 +1112,8 @@ msgstr "감지된 시스템 언어가 없습니다."
 msgid "Applications"
 msgstr "애플리케이션"
 
-msgid "“{}” will be deleted. This cannot be undone."
-msgstr "“{}”이(가) 삭제됩니다. 이 작업은 취소할 수 없습니다."
+msgid "“{}” will be moved to the system trash if possible, or deleted permanently where trash is not supported (such as network drives)."
+msgstr "“{}”은(는) 가능하면 시스템 휴지통으로 이동되며, 네트워크 드라이브 등 휴지통이 지원되지 않는 위치에서는 영구 삭제됩니다."
 
 msgid "Reset current changes"
 msgstr "현재 변경사항 재설정"
@@ -1548,6 +1548,9 @@ msgstr "Keymap “{}”을(를) 저장했습니다"
 
 msgid "Keymap “{}” deleted"
 msgstr "Keymap “{}”을(를) 삭제했습니다"
+
+msgid "Keymap “{}” moved to trash"
+msgstr "Keymap “{}”을(를) 휴지통으로 이동했습니다"
 
 msgid "Keymap “{}” activated"
 msgstr "Keymap “{}”을(를) 활성화했습니다"

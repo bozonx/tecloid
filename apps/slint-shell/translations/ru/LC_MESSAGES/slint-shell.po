@@ -1086,8 +1086,8 @@ msgstr "Доступные языки системы не обнаружены"
 msgid "Applications"
 msgstr "Приложения"
 
-msgid "“{}” will be deleted. This cannot be undone."
-msgstr "«{}» будет удалена. Это действие нельзя отменить."
+msgid "“{}” will be moved to the system trash if possible, or deleted permanently where trash is not supported (such as network drives)."
+msgstr "«{}» будет перемещена в системную корзину, если это возможно, либо удалена безвозвратно, если корзина не поддерживается (например, на сетевом диске)."
 
 msgid "Reset current changes"
 msgstr "Сбросить текущие изменения"
@@ -1520,6 +1520,9 @@ msgstr "Keymap «{}» сохранён"
 
 msgid "Keymap “{}” deleted"
 msgstr "Keymap «{}» удален"
+
+msgid "Keymap “{}” moved to trash"
+msgstr "Keymap «{}» перемещён в корзину"
 
 msgid "Keymap “{}” activated"
 msgstr "Keymap «{}» активирован"

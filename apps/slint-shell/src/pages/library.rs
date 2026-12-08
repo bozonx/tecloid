@@ -259,6 +259,7 @@ fn report(ui: &SettingsWindow, state: &Shared, result: Result<Msg, Msg>) {
         Msg::KeymapCreated(_)
             | Msg::KeymapSaved(_)
             | Msg::KeymapDeleted(_)
+            | Msg::KeymapTrashed(_)
             | Msg::AutoRuleDeleted
             | Msg::KeymapActivated(_)
             | Msg::KeymapDiscarded(_)
@@ -475,7 +476,7 @@ fn delete(
 ) -> Result<Msg, Msg> {
     let name = name_at(ui, index)?;
     let expected = expected_bytes(document, state, &name)?;
-    edit(ui, document, state, |config| {
+    let outcome = edit(ui, document, state, |config| {
         config.remove_library_keymap(&name, &expected)
     })?;
     state.borrow().metadata.remember(&name, None);
@@ -490,7 +491,10 @@ fn delete(
         ui.global::<KeymapLibrary>().set_editor_open(false);
     }
     ui.global::<KeymapLibrary>().set_dialog(LibraryDialog::None);
-    Ok(Msg::KeymapDeleted(name))
+    Ok(match outcome {
+        tecloid_core::DeletedKeymap::Trashed => Msg::KeymapTrashed(name),
+        tecloid_core::DeletedKeymap::Permanent => Msg::KeymapDeleted(name),
+    })
 }
 
 /// Rename a keymap; its file is kept byte-for-byte, so broken files too.
