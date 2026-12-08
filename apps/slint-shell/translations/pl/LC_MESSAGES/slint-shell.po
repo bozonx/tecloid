@@ -3786,3 +3786,18 @@ msgstr "Nie ma strony numer {} w menu emoji i symboli"
 
 msgid "There is no Quick Action Menu page number {}"
 msgstr "Nie ma strony numer {} w menu szybkich akcji"
+
+msgid "Default ({})"
+msgstr "Domyślnie ({})"
+
+msgid "After release"
+msgstr "Po puszczeniu"
+
+msgid "Immediately on press"
+msgstr "Natychmiast po naciśnięciu"
+
+msgid "after release"
+msgstr "po puszczeniu"
+
+msgid "immediately on press"
+msgstr "natychmiast po naciśnięciu"

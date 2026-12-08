@@ -3777,3 +3777,18 @@ msgstr "Stránka {} nabídky emotikonů a symbolů neexistuje"
 
 msgid "There is no Quick Action Menu page number {}"
 msgstr "Stránka {} nabídky rychlých akcí neexistuje"
+
+msgid "Default ({})"
+msgstr "Výchozí ({})"
+
+msgid "After release"
+msgstr "Po uvolnění"
+
+msgid "Immediately on press"
+msgstr "Ihned po stisknutí"
+
+msgid "after release"
+msgstr "po uvolnění"
+
+msgid "immediately on press"
+msgstr "ihned po stisknutí"

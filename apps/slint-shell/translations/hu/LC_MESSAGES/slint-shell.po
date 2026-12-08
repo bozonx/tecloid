@@ -3760,3 +3760,18 @@ msgstr "Nincs {}. számú Emoji és szimbólumok oldal"
 
 msgid "There is no Quick Action Menu page number {}"
 msgstr "Nincs {}. számú Gyorsműveletek menüoldal"
+
+msgid "Default ({})"
+msgstr "Alapértelmezett ({})"
+
+msgid "After release"
+msgstr "Felengedés után"
+
+msgid "Immediately on press"
+msgstr "Azonnal lenyomáskor"
+
+msgid "after release"
+msgstr "felengedés után"
+
+msgid "immediately on press"
+msgstr "azonnal lenyomáskor"

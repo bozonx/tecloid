@@ -3782,3 +3782,18 @@ msgstr "Δεν υπάρχει σελίδα {} στο μενού Emoji και σ�
 
 msgid "There is no Quick Action Menu page number {}"
 msgstr "Δεν υπάρχει σελίδα {} στο μενού Γρήγορες ενέργειες"
+
+msgid "Default ({})"
+msgstr "Προεπιλογή ({})"
+
+msgid "After release"
+msgstr "Μετά την απελευθέρωση"
+
+msgid "Immediately on press"
+msgstr "Αμέσως με το πάτημα"
+
+msgid "after release"
+msgstr "μετά την απελευθέρωση"
+
+msgid "immediately on press"
+msgstr "αμέσως με το πάτημα"

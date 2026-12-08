@@ -3783,3 +3783,18 @@ msgstr "Ne postoji stranica broj {} izbornika Emoji i simboli"
 
 msgid "There is no Quick Action Menu page number {}"
 msgstr "Ne postoji stranica broj {} izbornika Brze radnje"
+
+msgid "Default ({})"
+msgstr "Zadano ({})"
+
+msgid "After release"
+msgstr "Nakon otpuštanja"
+
+msgid "Immediately on press"
+msgstr "Odmah pri pritisku"
+
+msgid "after release"
+msgstr "nakon otpuštanja"
+
+msgid "immediately on press"
+msgstr "odmah pri pritisku"

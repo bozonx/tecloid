@@ -3710,3 +3710,18 @@ msgstr "不存在編號為 {} 的表情符號與符號頁面"
 
 msgid "There is no Quick Action Menu page number {}"
 msgstr "不存在編號為 {} 的快速操作選單頁面"
+
+msgid "Default ({})"
+msgstr "預設（{}）"
+
+msgid "After release"
+msgstr "放開後"
+
+msgid "Immediately on press"
+msgstr "按下時立即"
+
+msgid "after release"
+msgstr "放開後"
+
+msgid "immediately on press"
+msgstr "按下時立即"

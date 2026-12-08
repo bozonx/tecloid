@@ -3796,3 +3796,18 @@ msgstr "Non esiste la pagina numero {} del menu Emoji e simboli"
 
 msgid "There is no Quick Action Menu page number {}"
 msgstr "Non esiste la pagina numero {} del menu Azioni rapide"
+
+msgid "Default ({})"
+msgstr "Predefinito ({})"
+
+msgid "After release"
+msgstr "Al rilascio"
+
+msgid "Immediately on press"
+msgstr "Subito alla pressione"
+
+msgid "after release"
+msgstr "al rilascio"
+
+msgid "immediately on press"
+msgstr "subito alla pressione"

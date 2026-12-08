@@ -3485,3 +3485,18 @@ msgstr "Нет страницы эмодзи и символов с номеро
 
 msgid "There is no Quick Action Menu page number {}"
 msgstr "Нет страницы быстрых действий с номером {}"
+
+msgid "Default ({})"
+msgstr "По умолчанию ({})"
+
+msgid "After release"
+msgstr "После отпускания"
+
+msgid "Immediately on press"
+msgstr "Сразу при нажатии"
+
+msgid "after release"
+msgstr "после отпускания"
+
+msgid "immediately on press"
+msgstr "сразу при нажатии"

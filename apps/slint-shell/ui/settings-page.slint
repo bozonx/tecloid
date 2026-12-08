@@ -10,7 +10,7 @@ import { KeymapLibrary } from "library.slint";
 import { DeviceChoice, DeviceDialog, InputNodeIcon, InputNodeLabels, InputNodeStatus } from "device-picker.slint";
 import { Theme } from "theme.slint";
 import { Locale, Message } from "i18n.slint";
-import { Button, CheckBox, ComboBox } from "std-widgets.slint";
+import { Button, CheckBox } from "std-widgets.slint";
 import { DialogFrame, FormLabel, DurationInput, SelectField, PageLayout, Section, SubsectionTitle, TitledCard, SectionTitle } from "controls.slint";
 import { GameAppEntry, GameAppsField } from "conditions.slint";
 import { AppearanceChoice, CommandPlace, GameModeControl, SettingsTab, SettingsField } from "types.slint";
@@ -833,7 +833,7 @@ export component SettingsPage inherits PageLayout {
                                 + "\n\n" + @tr("After another key is released: the key becomes a hold once another key is pressed and released while it is down, or when the hold threshold passes. Fast rolls while typing stay taps.")
                                 + "\n\n" + @tr("As soon as another key is pressed: useful for dedicated layer or modifier keys. Reacts faster, but overlapping letters while typing can trigger the hold by mistake.");
                             }
-                            ComboBox { accessible-label: @tr("Hold detection when another key is pressed"); height: Theme.control-height; vertical-stretch: 0; model: [@tr("After another key is released"), @tr("As soon as another key is pressed")]; current-index: SettingsEditor.tap-decision-index; selected(value) => { SettingsEditor.tap-decision-index = self.current-index; SettingsEditor.save(); } }
+                            SelectField { accessible-label: @tr("Hold detection when another key is pressed"); width: 320px; height: Theme.control-height; vertical-stretch: 0; model: [@tr("After release"), @tr("Immediately on press")]; current-index: SettingsEditor.tap-decision-index; selected(value) => { SettingsEditor.tap-decision-index = self.current-index; SettingsEditor.save(); } }
                         }
                         HorizontalLayout { vertical-stretch: 0; spacing: Theme.space-xl; alignment: start;
                             TimingField {

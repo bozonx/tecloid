@@ -3755,3 +3755,18 @@ msgstr "{} нөмірлі Эмодзи және таңбалар беті жоқ
 
 msgid "There is no Quick Action Menu page number {}"
 msgstr "{} нөмірлі Жылдам әрекеттер мәзірінің беті жоқ"
+
+msgid "Default ({})"
+msgstr "Әдепкі ({})"
+
+msgid "After release"
+msgstr "Босатқаннан кейін"
+
+msgid "Immediately on press"
+msgstr "Басқанда бірден"
+
+msgid "after release"
+msgstr "босатқаннан кейін"
+
+msgid "immediately on press"
+msgstr "басқанда бірден"

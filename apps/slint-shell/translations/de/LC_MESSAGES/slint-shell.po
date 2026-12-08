@@ -3828,3 +3828,18 @@ msgstr "Es gibt keine Seite {} im Emoji- & Symbolmenü"
 
 msgid "There is no Quick Action Menu page number {}"
 msgstr "Es gibt keine Seite {} im Schnellaktionen-Menü"
+
+msgid "Default ({})"
+msgstr "Standard ({})"
+
+msgid "After release"
+msgstr "Nach dem Loslassen"
+
+msgid "Immediately on press"
+msgstr "Sofort beim Drücken"
+
+msgid "after release"
+msgstr "nach dem Loslassen"
+
+msgid "immediately on press"
+msgstr "sofort beim Drücken"

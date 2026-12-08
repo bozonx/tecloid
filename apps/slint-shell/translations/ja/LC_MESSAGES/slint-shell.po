@@ -3722,3 +3722,18 @@ msgstr "{} 番の絵文字と記号ページはありません"
 
 msgid "There is no Quick Action Menu page number {}"
 msgstr "{} 番のクイックアクションメニューページはありません"
+
+msgid "Default ({})"
+msgstr "既定（{}）"
+
+msgid "After release"
+msgstr "離した後"
+
+msgid "Immediately on press"
+msgstr "押した直後"
+
+msgid "after release"
+msgstr "離した後"
+
+msgid "immediately on press"
+msgstr "押した直後"

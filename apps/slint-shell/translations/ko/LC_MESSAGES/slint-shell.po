@@ -3711,3 +3711,18 @@ msgstr "{}번 이모지 및 기호 페이지가 없습니다"
 
 msgid "There is no Quick Action Menu page number {}"
 msgstr "{}번 빠른 작업 메뉴 페이지가 없습니다"
+
+msgid "Default ({})"
+msgstr "기본값({})"
+
+msgid "After release"
+msgstr "뗀 후"
+
+msgid "Immediately on press"
+msgstr "누르는 즉시"
+
+msgid "after release"
+msgstr "뗀 후"
+
+msgid "immediately on press"
+msgstr "누르는 즉시"

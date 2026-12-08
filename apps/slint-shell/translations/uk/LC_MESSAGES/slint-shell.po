@@ -3793,3 +3793,18 @@ msgstr "Немає сторінки емодзі та символів з ном
 
 msgid "There is no Quick Action Menu page number {}"
 msgstr "Немає сторінки меню швидких дій з номером {}"
+
+msgid "Default ({})"
+msgstr "За замовчуванням ({})"
+
+msgid "After release"
+msgstr "Після відпускання"
+
+msgid "Immediately on press"
+msgstr "Одразу при натисканні"
+
+msgid "after release"
+msgstr "після відпускання"
+
+msgid "immediately on press"
+msgstr "одразу при натисканні"
