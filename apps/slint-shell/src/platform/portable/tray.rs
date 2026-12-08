@@ -10,6 +10,8 @@ use tray_icon::{
     Icon, TrayIcon, TrayIconBuilder,
     menu::{CheckMenuItem, Menu, MenuEvent, MenuItem, Submenu},
 };
+#[cfg(target_os = "windows")]
+use tray_icon::{MouseButton, MouseButtonState, TrayIconEvent};
 
 pub struct Handle {
     icon: TrayIcon,
@@ -113,16 +115,32 @@ pub fn start(dispatch: Dispatch) -> Result<Handle, Box<dyn std::error::Error>> {
     for (_, item) in &items {
         menu.append(item)?;
     }
+    #[cfg(target_os = "windows")]
+    {
+        let click_dispatch = Arc::clone(&dispatch);
+        TrayIconEvent::set_event_handler(Some(move |event: TrayIconEvent| {
+            if let TrayIconEvent::Click {
+                button: MouseButton::Left,
+                button_state: MouseButtonState::Up,
+                ..
+            } = event
+            {
+                let _ = click_dispatch(Command::ToggleSettings, Source::Tray, Instant::now(), None);
+            }
+        }));
+    }
     MenuEvent::set_event_handler(Some(Arc::new(move |event: MenuEvent| {
         if let Some(command) = commands.get(&event.id) {
             let _ = dispatch(command.clone(), Source::Tray, Instant::now(), None);
         }
     })));
-    let icon = TrayIconBuilder::new()
+    let builder = TrayIconBuilder::new()
         .with_tooltip(i18n::application_name(Language::English))
         .with_icon(icon(false)?)
-        .with_menu(Box::new(menu.clone()))
-        .build()?;
+        .with_menu(Box::new(menu.clone()));
+    #[cfg(target_os = "windows")]
+    let builder = builder.with_menu_on_left_click(false);
+    let icon = builder.build()?;
     Ok(Handle {
         icon,
         menu,

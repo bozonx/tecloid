@@ -81,6 +81,17 @@ powercfg /change standby-timeout-ac 0
 powercfg /change monitor-timeout-ac 0
 powercfg /change hibernate-timeout-ac 0
 
+Write-Host 'Keyboard layouts...'
+$languages = @(Get-WinUserLanguageList)
+$tags = @($languages | ForEach-Object { $_.LanguageTag })
+if ($tags -notcontains 'en-US') {
+    $languages = @((New-WinUserLanguageList -Language 'en-US')[0]) + $languages
+}
+if ($tags -notcontains 'ru-RU') {
+    $languages += (New-WinUserLanguageList -Language 'ru-RU')[0]
+}
+Set-WinUserLanguageList -LanguageList $languages -Force
+
 Write-Host 'Cache disk...'
 if ($CacheDiskNumber -ge 0) {
     $disk = Get-Disk -Number $CacheDiskNumber

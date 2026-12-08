@@ -310,7 +310,6 @@ impl App {
                     {
                         tecloid_core::platform::register_local_text_window(handle);
                     }
-                    #[cfg(target_os = "linux")]
                     if window.popup().is_some()
                         && let Err(error) = crate::platform::focus::center_popup(&native)
                     {

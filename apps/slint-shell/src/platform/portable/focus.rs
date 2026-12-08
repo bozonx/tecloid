@@ -1,6 +1,44 @@
-//! Window activation on Windows and macOS through winit's `focus_window`.
+//! Window activation and popup positioning on Windows and macOS.
 
 use slint::winit_030::winit;
+
+#[cfg(target_os = "windows")]
+fn pointer_position() -> Option<(i32, i32)> {
+    use windows::Win32::{Foundation::POINT, UI::WindowsAndMessaging::GetCursorPos};
+
+    let mut point = POINT::default();
+    unsafe { GetCursorPos(&mut point) }
+        .ok()
+        .map(|()| (point.x, point.y))
+}
+
+#[cfg(not(target_os = "windows"))]
+fn pointer_position() -> Option<(i32, i32)> {
+    None
+}
+
+pub fn center_popup(window: &winit::window::Window) -> Result<(), String> {
+    let monitor = pointer_position()
+        .and_then(|(x, y)| {
+            window.available_monitors().find(|monitor| {
+                let origin = monitor.position();
+                let size = monitor.size();
+                (0..i64::from(size.width)).contains(&(i64::from(x) - i64::from(origin.x)))
+                    && (0..i64::from(size.height)).contains(&(i64::from(y) - i64::from(origin.y)))
+            })
+        })
+        .or_else(|| window.primary_monitor())
+        .or_else(|| window.current_monitor())
+        .ok_or("no monitor for the popup")?;
+    let origin = monitor.position();
+    let screen = monitor.size();
+    let popup = window.outer_size();
+    window.set_outer_position(winit::dpi::PhysicalPosition::new(
+        origin.x + (screen.width.saturating_sub(popup.width) / 2) as i32,
+        origin.y + (screen.height.saturating_sub(popup.height) / 2) as i32,
+    ));
+    Ok(())
+}
 
 #[derive(Default)]
 pub struct Activation;
