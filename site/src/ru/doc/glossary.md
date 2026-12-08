@@ -26,17 +26,18 @@ description: Основные понятия Tecloid и названия кла�
 Tecloid называет клавиши по стандарту W3C [UI Events](https://www.w3.org/TR/uievents-code/) — так же, как их называют браузеры. Код описывает место клавиши на клавиатуре, а не то, что на ней нарисовано, поэтому в разных системах одна и та же клавиша подписана по-разному:
 
 
-| Код Tecloid                               | Windows                    | macOS           | Linux                               |
-| ----------------------------------------- | -------------------------- | --------------- | ----------------------------------- |
-| `Control` (`ControlLeft`, `ControlRight`) | Ctrl                       | ⌃ Control       | Ctrl                                |
-| `Shift` (`ShiftLeft`, `ShiftRight`)       | Shift                      | ⇧ Shift         | Shift                               |
-| `Alt` (`AltLeft`, `AltRight`)             | Alt                        | ⌥ Option        | Alt                                 |
-| `AltRight`                                | AltGr на многих раскладках | ⌥ Option справа | AltGr                               |
-| `Meta` (`MetaLeft`, `MetaRight`)          | ⊞ Win                      | ⌘ Command       | Meta (KDE), Super (GNOME, Cinnamon) |
-| `ContextMenu`                             | ≣ Menu                     | —               | Menu                                |
+| Код Tecloid                               | Windows | macOS           | Linux                               |
+| ----------------------------------------- | ------- | --------------- | ----------------------------------- |
+| `Control` (`ControlLeft`, `ControlRight`) | Ctrl    | ⌃ Control       | Ctrl                                |
+| `Shift` (`ShiftLeft`, `ShiftRight`)       | Shift   | ⇧ Shift         | Shift                               |
+| `Alt` (`AltLeft`, `AltRight`)             | Alt     | ⌥ Option        | Alt                                 |
+| `AltRight`                                | AltGr   | ⌥ Option справа | AltGr                               |
+| `Meta` (`MetaLeft`, `MetaRight`)          | ⊞ Win   | ⌘ Command       | Meta (KDE), Super (GNOME, Cinnamon) |
+| `ContextMenu`                             | ≣ Menu  | —               | Menu                                |
 
 
-- `Meta` — это клавиша с логотипом Windows. В Linux её называют Meta или Super, на Mac ей соответствует ⌘ Command.
+Подробней:
+- `Meta` — это клавиша на большнистве клавиатур с логотипом Windows. В Linux её называют Meta или Super, на Mac ей соответствует ⌘ Command.
 - На Mac системные сочетания вроде копирования (⌘C) нажимаются через `Meta`, а не через `Control`.
-- На многих европейских раскладках правый Alt работает как AltGr и вводит дополнительные символы. Учитывайте это, если назначаете на `AltRight` своё действие.
+- На многих европейских раскладках правый `Alt` работает как `AltGr` и вводит дополнительные символы. Учитывайте это, если назначаете на `AltRight` своё действие.
 - Обобщённые названия (`Control`, `Shift`, `Alt`, `Meta`) означают любую из двух клавиш — левую или правую. Подробнее — [Модификаторы](./key-codes#модификаторы).
