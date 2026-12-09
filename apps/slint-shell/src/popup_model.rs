@@ -140,16 +140,10 @@ pub fn advance(selected: i32, delta: i32, count: usize) -> i32 {
     }
 }
 
-/// Index of the left-hand hotkey typed as `key` (`q` → 0, `b` → 14).
-fn hotkey_index(key: &str) -> Option<usize> {
-    LEFT_HAND_HOTKEYS.iter().position(|code| {
-        code.strip_prefix("Key")
-            .is_some_and(|letter| key.eq_ignore_ascii_case(letter))
-    })
-}
-
 /// Fallback for typed text when the physical shortcut was not seen:
-/// Escape closes, PageUp/PageDown, Tab/Shift+Tab and digits switch pages, hotkey letters pick a cell.
+/// Escape closes, PageUp/PageDown, Tab/Shift+Tab and digits switch pages.
+/// Cell hotkeys are matched only by physical key code (`shortcut` / `evdev_shortcut`)
+/// so non-QWERTY layouts (such as Dvorak or Colemak) do not trigger cells from right-hand keys.
 fn popup_key(page: i32, pages: usize, key: &str) -> (Option<i32>, KeyOutcome) {
     use slint::platform::Key;
     if key == SharedString::from(Key::Escape).as_str() {
@@ -172,10 +166,7 @@ fn popup_key(page: i32, pages: usize, key: &str) -> (Option<i32>, KeyOutcome) {
             (None, KeyOutcome::Ignored)
         };
     }
-    match hotkey_index(key) {
-        Some(index) => (None, KeyOutcome::ChooseCell(index as i32)),
-        None => (None, KeyOutcome::Ignored),
-    }
+    (None, KeyOutcome::Ignored)
 }
 
 /// Whether the text fallback recognizes a popup command, regardless of page count.
@@ -642,9 +633,11 @@ mod tests {
         assert_eq!(popup_key(0, 2, "2"), (Some(1), KeyOutcome::PageChanged));
         assert_eq!(popup_key(0, 2, "3"), (None, KeyOutcome::Ignored));
         assert_eq!(popup_key(0, 10, "0"), (Some(9), KeyOutcome::PageChanged));
-        assert_eq!(popup_key(0, 2, "B"), (None, KeyOutcome::ChooseCell(14)));
-        assert_eq!(hotkey_index("q"), Some(0));
-        assert_eq!(hotkey_index("p"), None);
+        // Typed letters are ignored; cells are chosen strictly by physical key codes.
+        assert_eq!(popup_key(0, 2, "B"), (None, KeyOutcome::Ignored));
+        assert_eq!(popup_key(0, 2, "q"), (None, KeyOutcome::Ignored));
+        assert!(!handles_key("q"));
+        assert!(!handles_key("B"));
     }
 
     #[test]
