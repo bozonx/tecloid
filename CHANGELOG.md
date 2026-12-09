@@ -6,6 +6,8 @@ New entries go under `[Unreleased]`; `cargo release` turns it into a dated versi
 
 ## [Unreleased]
 
+- In the bundled Left Hand Control keymap, swapped `KeyO` and `KeyP` on the Desktop layer so `KeyO` is `ZoomOut` and `KeyP` is `ZoomIn` (matching the left-is-less, right-is-more layout of brightness and volume).
+
 - Emoji and Quick actions popups now match cell hotkeys strictly by physical left-hand key codes without falling back to typed letters, preventing right-hand keys in non-QWERTY layouts (such as Dvorak or Colemak) from triggering cells.
 - Cut + Paste (`Ctrl+X` → `Ctrl+V` or context menu) in Layers, Emoji, and Quick actions now moves the assignment (clears the source and replaces the target), while drag-and-drop continues to swap. Added right-click context menus to Emoji and Quick actions cells (Copy, Cut, Paste, Clear) and to Rule cards (Disable/Enable, Advanced rule options, Delete rule).
 - Launching Tecloid manually now opens the settings window, while system autostart (Linux and Windows) launches with `--background` so it starts hidden in the tray.
