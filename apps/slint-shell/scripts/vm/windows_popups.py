@@ -40,6 +40,67 @@ def check_popups(vm, ps, report, extended=False):
         probe.text(expected + "a")
         return "physical hotkey and cell key; exact Unicode once; focus restored; modifiers released"
 
+    def emoji_then_snippet():
+        probe.reset()
+        expected = ""
+        for popup, key, piece in (
+            ("emoji", "r", "🤨"),
+            ("emoji", "t", "💪"),
+            ("emoji", "a", "👀"),
+            ("quick", "e", "Have a nice day!"),
+        ):
+            before = count("t2_shown", popup)
+            vm.qmp.tap("ctrl-alt-f11" if popup == "emoji" else "ctrl-alt-f12")
+            wait_for("popup shown", 10, lambda: count("t2_shown", popup) > before)
+            wait_for("popup owns focus", 10, lambda: not probe.state()["form_active"])
+            vm.qmp.tap(key)
+            expected += piece
+            probe.text(expected)
+        vm.qmp.screendump(vm.logs / "popup-receiver-snippet.png")
+
+        # Also test in Windows 11 Notepad (WinUI 3), which is where partial
+        # insertion of "Have a nice day!" after emojis was observed.
+        ps("Stop-Process -Name Notepad -Force -ErrorAction SilentlyContinue; "
+           "Set-Clipboard -Value ''", timeout=30)
+        ps("Start-Process notepad.exe", timeout=30)
+        try:
+            wait_for(
+                "Notepad foreground",
+                20,
+                lambda: "notepad" in probe.ps(
+                    "Add-Type -MemberDefinition '[DllImport(\"user32.dll\")] public static extern IntPtr GetForegroundWindow(); "
+                    "[DllImport(\"user32.dll\")] public static extern uint GetWindowThreadProcessId(IntPtr h, out uint p);' "
+                    "-Name WinFg -Namespace TecloidTest -ErrorAction SilentlyContinue; "
+                    "$fg = [TecloidTest.WinFg]::GetForegroundWindow(); $p = 0; "
+                    "[void][TecloidTest.WinFg]::GetWindowThreadProcessId($fg, [ref]$p); "
+                    "(Get-Process -Id $p -ErrorAction SilentlyContinue).ProcessName",
+                    timeout=15,
+                ).lower(),
+            )
+            time.sleep(0.5)
+            for popup, key in (("emoji", "r"), ("emoji", "t"), ("emoji", "a"), ("quick", "e")):
+                before = count("t2_shown", popup)
+                vm.qmp.tap("ctrl-alt-f11" if popup == "emoji" else "ctrl-alt-f12")
+                wait_for("popup shown over Notepad", 10, lambda: count("t2_shown", popup) > before)
+                time.sleep(0.2)
+                vm.qmp.tap(key)
+                # 300 ms close delay + 30 ms per UTF-16 unit + margin.
+                time.sleep(1.5 if popup == "quick" else 0.7)
+            vm.qmp.screendump(vm.logs / "popup-notepad-snippet.png")
+            vm.qmp.tap("ctrl-a")
+            time.sleep(0.2)
+            vm.qmp.tap("ctrl-c")
+            time.sleep(0.3)
+            actual = probe.ps("Get-Clipboard -Raw", timeout=15).strip("\r\n")
+            if actual != expected:
+                raise StepFailed(
+                    f"Notepad snippet mismatch: expected {expected!r}, got {actual!r}"
+                )
+        finally:
+            ps("Stop-Process -Name Notepad -Force -ErrorAction SilentlyContinue", timeout=30)
+            probe.receiver("focus")
+        return "three emojis + 'Have a nice day!' intact in both receiver and Notepad"
+
     def keymap_remap_restart():
         metadata = json.loads(probe.read(ready))
         environment = (f"$env:TECLOID_DEV_DIR = '{metadata['keymap']}'; "
@@ -211,6 +272,7 @@ def check_popups(vm, ps, report, extended=False):
         ):
             report.step(name, lambda p=popup, k=key, t=text: select(p, k, t), fatal=True)
             vm.qmp.screendump(vm.logs / f"{name}.png")
+        report.step("popup-emoji-then-snippet", emoji_then_snippet, fatal=False)
         if extended:
             # These scenarios restore their own state. Keep collecting coverage
             # after a failure; the report still fails the overall run.
