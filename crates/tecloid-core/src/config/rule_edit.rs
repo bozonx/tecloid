@@ -67,9 +67,14 @@ impl RuleOptions {
 impl KeyRule {
     /// Switch hold modes, dropping assignments that the new mode does not use.
     pub fn set_hold_behavior(&mut self, behavior: HoldBehavior) {
+        let was_layer = self.hold_behavior() == HoldBehavior::Layer;
         self.hold_behavior = Some(behavior);
         if behavior != HoldBehavior::Layer {
             self.layer_id.clear();
+            self.hold_action = Some(String::new());
+        } else if !was_layer {
+            // Switching from a held key (or swallowed hold) to a layer in the
+            // hold menu replaces it rather than carrying the key onto the layer.
             self.hold_action = Some(String::new());
         }
         if behavior != HoldBehavior::Action {

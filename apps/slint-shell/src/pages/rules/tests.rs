@@ -518,6 +518,16 @@ fn hold_menu_can_swallow_or_replace_layer_with_held_key_while_advanced_combines_
         Some("ControlLeft")
     );
 
+    // Switching back from a held key to a layer in the HoldField dropdown clears the held key
+    // instead of silently carrying it onto the layer.
+    editor.invoke_open_dialog(0, RuleDialog::Layer);
+    choose(&ui, &document, "nav", None).unwrap();
+    assert_eq!(document.read().keymap().rules[0].layer_id, "nav");
+    assert_eq!(
+        document.read().keymap().rules[0].hold_action.as_deref(),
+        Some("")
+    );
+
     // Swallowing hold clears the held key and sets hold_action to None.
     editor.invoke_open_dialog(0, RuleDialog::Layer);
     editor.invoke_set_swallow_hold();
