@@ -3466,21 +3466,6 @@ msgstr "Tecloid가 복사 명령을 보낼 때 알림 표시"
 msgid "Copied"
 msgstr "복사됨"
 
-msgid "Enter a late tap from 0 to 5000 ms."
-msgstr "늦은 탭은 0~5000ms 사이로 입력하세요."
-
-msgid "Late tap, ms"
-msgstr "늦은 탭, ms"
-
-msgid "Holding activates the layer as usual. Released within this time with nothing pressed, clicked or scrolled meanwhile, the trigger still runs its tap. 0 turns it off. Empty uses twice the hold threshold: {} ms."
-msgstr "누르고 있으면 평소처럼 레이어가 켜집니다. 그동안 다른 키 입력, 클릭, 스크롤 없이 이 시간 안에 놓으면 트리거가 탭 동작을 실행합니다. 0이면 꺼집니다. 비워 두면 길게 누르기 임계값의 두 배를 사용합니다: {}ms."
-
-msgid "Used for single-key triggers that activate a layer."
-msgstr "레이어를 켜는 단일 키 트리거에 사용됩니다."
-
-msgid "Use twice the hold threshold: {} ms"
-msgstr "길게 누르기 임계값의 두 배 사용: {}ms"
-
 msgid "Text insertion took too long. Keys typed meanwhile were discarded."
 msgstr "텍스트 삽입이 너무 오래 걸렸습니다. 그동안 누른 키는 무시되었습니다."
 
@@ -3579,9 +3564,6 @@ msgstr "줄 끝까지 선택"
 
 msgid "Use a separate paste shortcut in terminals"
 msgstr "터미널에서 별도의 붙여넣기 단축키 사용"
-
-msgid "Late tap, ms: {}"
-msgstr "늦은 탭, ms: {}"
 
 msgid "libei + clipboard"
 msgstr "libei + 클립보드"
@@ -3741,3 +3723,12 @@ msgstr "레이어와 함께 키도 길게 누르기"
 
 msgid "Keeps a key or combination pressed for as long as the layer is active, even before any layer key is pressed (for example for Alt+Click or transparent keys). For shortcuts like Alt+Tab inside a mixed layer, use “Hold modifiers” on the layer key instead."
 msgstr "레이어가 활성화된 동안 레이어 안의 키를 누르기 전부터 지정한 키나 조합을 계속 누른 상태로 유지합니다(예: Alt+클릭 또는 투명 키). 혼합 레이어 안의 Alt+Tab 같은 단축키에는 대신 레이어 키의 ‘수정자 키 유지’를 사용하세요."
+
+msgid "Late tap"
+msgstr "늦은 탭"
+
+msgid "Holding activates the layer as usual. Released within twice the hold threshold ({} ms) with nothing pressed, clicked or scrolled meanwhile, the trigger still runs its tap. Useful for typing keys such as Space or punctuation."
+msgstr "길게 누르면 평소처럼 레이어가 활성화됩니다. 그사이 다른 키 입력, 클릭, 스크롤 없이 길게 누르기 임계값의 두 배({} ms) 안에 떼면 탭 동작이 실행됩니다. 스페이스나 문장 부호 같은 입력 키에 유용합니다."
+
+msgid "Used for single-key triggers that activate a layer without holding another key or swallowing the tap."
+msgstr "다른 키를 함께 누르거나 탭을 삼키지 않고 레이어를 활성화하는 단일 키 트리거에 사용됩니다."

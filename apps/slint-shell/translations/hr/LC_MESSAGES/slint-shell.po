@@ -3538,21 +3538,6 @@ msgstr "Prikaži obavijest kada Tecloid pošalje naredbu kopiranja"
 msgid "Copied"
 msgstr "Kopirano"
 
-msgid "Enter a late tap from 0 to 5000 ms."
-msgstr "Unesite kasni dodir od 0 do 5000 ms."
-
-msgid "Late tap, ms"
-msgstr "Kasni dodir, ms"
-
-msgid "Holding activates the layer as usual. Released within this time with nothing pressed, clicked or scrolled meanwhile, the trigger still runs its tap. 0 turns it off. Empty uses twice the hold threshold: {} ms."
-msgstr "Držanje uključuje sloj kao i obično. Ako se okidač otpusti unutar tog vremena bez pritiska, klika ili pomicanja, ipak se izvodi radnja dodira. 0 isključuje. Prazno koristi dvostruki prag držanja: {} ms."
-
-msgid "Used for single-key triggers that activate a layer."
-msgstr "Koristi se za okidače s jednom tipkom koji uključuju sloj."
-
-msgid "Use twice the hold threshold: {} ms"
-msgstr "Koristi dvostruki prag držanja: {} ms"
-
 msgid "Text insertion took too long. Keys typed meanwhile were discarded."
 msgstr "Umetanje teksta trajalo je predugo. Tipke pritisnute u međuvremenu su odbačene."
 
@@ -3651,9 +3636,6 @@ msgstr "Odaberi do kraja retka"
 
 msgid "Use a separate paste shortcut in terminals"
 msgstr "Zaseban prečac za lijepljenje u terminalima"
-
-msgid "Late tap, ms: {}"
-msgstr "Kasni dodir, ms: {}"
 
 msgid "libei + clipboard"
 msgstr "libei + međuspremnik"
@@ -3813,3 +3795,12 @@ msgstr "Također drži tipku zajedno sa slojem"
 
 msgid "Keeps a key or combination pressed for as long as the layer is active, even before any layer key is pressed (for example for Alt+Click or transparent keys). For shortcuts like Alt+Tab inside a mixed layer, use “Hold modifiers” on the layer key instead."
 msgstr "Drži tipku ili kombinaciju pritisnutom sve dok je sloj aktivan, čak i prije pritiska bilo koje tipke sloja (npr. za Alt+klik ili prozirne tipke). Za prečace poput Alt+Tab unutar mješovitog sloja umjesto toga upotrijebite „Drži modifikatore“ na tipki sloja."
+
+msgid "Late tap"
+msgstr "Kasni dodir"
+
+msgid "Holding activates the layer as usual. Released within twice the hold threshold ({} ms) with nothing pressed, clicked or scrolled meanwhile, the trigger still runs its tap. Useful for typing keys such as Space or punctuation."
+msgstr "Držanje aktivira sloj kao i obično. Ako se okidač otpusti unutar dvostrukog praga držanja ({} ms) bez pritiskanja tipki, klikanja ili pomicanja u međuvremenu, ipak izvršava radnju kratkog pritiska. Korisno za tipke za tipkanje poput razmaknice ili interpunkcije."
+
+msgid "Used for single-key triggers that activate a layer without holding another key or swallowing the tap."
+msgstr "Koristi se za okidače s jednom tipkom koji aktiviraju sloj bez držanja druge tipke i bez upijanja kratkog pritiska."

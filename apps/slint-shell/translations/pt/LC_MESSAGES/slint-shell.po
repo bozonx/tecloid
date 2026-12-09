@@ -3546,21 +3546,6 @@ msgstr "Mostrar um aviso quando o Tecloid enviar um comando de cópia"
 msgid "Copied"
 msgstr "Copiado"
 
-msgid "Enter a late tap from 0 to 5000 ms."
-msgstr "Insira um toque tardio de 0 a 5000 ms."
-
-msgid "Late tap, ms"
-msgstr "Toque tardio, ms"
-
-msgid "Holding activates the layer as usual. Released within this time with nothing pressed, clicked or scrolled meanwhile, the trigger still runs its tap. 0 turns it off. Empty uses twice the hold threshold: {} ms."
-msgstr "Segurar ativa a camada normalmente. Se o gatilho for solto dentro deste tempo sem que nada tenha sido pressionado, clicado ou rolado nesse meio-tempo, ele ainda executa sua ação ao tocar. 0 desativa. Vazio usa o dobro do limite de segurar: {} ms."
-
-msgid "Used for single-key triggers that activate a layer."
-msgstr "Usado para gatilhos de uma tecla que ativam uma camada."
-
-msgid "Use twice the hold threshold: {} ms"
-msgstr "Usar o dobro do limite de segurar: {} ms"
-
 msgid "Text insertion took too long. Keys typed meanwhile were discarded."
 msgstr "A inserção do texto demorou demais. As teclas digitadas nesse meio-tempo foram descartadas."
 
@@ -3659,9 +3644,6 @@ msgstr "Selecionar até o fim da linha"
 
 msgid "Use a separate paste shortcut in terminals"
 msgstr "Usar um atalho de colar separado nos terminais"
-
-msgid "Late tap, ms: {}"
-msgstr "Toque tardio, ms: {}"
 
 msgid "libei + clipboard"
 msgstr "libei + área de transferência"
@@ -3821,3 +3803,12 @@ msgstr "Também manter tecla pressionada com a camada"
 
 msgid "Keeps a key or combination pressed for as long as the layer is active, even before any layer key is pressed (for example for Alt+Click or transparent keys). For shortcuts like Alt+Tab inside a mixed layer, use “Hold modifiers” on the layer key instead."
 msgstr "Mantém uma tecla ou combinação pressionada enquanto a camada estiver ativa, mesmo antes de pressionar qualquer tecla da camada (por exemplo, para Alt+clique ou teclas transparentes). Para atalhos como Alt+Tab em uma camada mista, use «Manter modificadores» na tecla da camada."
+
+msgid "Late tap"
+msgstr "Toque tardio"
+
+msgid "Holding activates the layer as usual. Released within twice the hold threshold ({} ms) with nothing pressed, clicked or scrolled meanwhile, the trigger still runs its tap. Useful for typing keys such as Space or punctuation."
+msgstr "Manter pressionado ativa a camada normalmente. Se solto dentro do dobro do limite de manutenção ({} ms) sem pressionar teclas, clicar ou rolar nesse tempo, o gatilho ainda executa sua ação de toque. Útil para teclas de digitação como Espaço ou pontuação."
+
+msgid "Used for single-key triggers that activate a layer without holding another key or swallowing the tap."
+msgstr "Usado para gatilhos de tecla única que ativam uma camada sem manter outra tecla pressionada nem absorver o toque."

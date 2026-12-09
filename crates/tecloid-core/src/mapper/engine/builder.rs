@@ -367,17 +367,13 @@ impl Engine {
 
             // Only a pure layer hold may tap late: a held key or modifier
             // already acted while it was down.
-            let retro_tap = (keys.len() == 1
+            let retro_tap = (r.retro_tap
+                && keys.len() == 1
                 && layer_id.is_some()
                 && matches!(hold, HoldOutputMode::Swallow)
                 && !matches!(tap, TapMode::Swallow)
                 && long_hold.is_none())
-            .then(|| {
-                r.retro_tap_ms
-                    .map(|ms| Duration::from_millis(ms.min(crate::config::timing::RETRO_TAP.max)))
-                    .unwrap_or(hold_timeout * 2)
-            })
-            .filter(|window| !window.is_zero());
+            .then_some(hold_timeout * 2);
             let entry = RuleEntry {
                 // A modifier that stays itself when held types capitals in
                 // rolls (Shift released just before the letter) only when

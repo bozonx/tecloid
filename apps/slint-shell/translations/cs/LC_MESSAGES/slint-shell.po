@@ -3532,21 +3532,6 @@ msgstr "Zobrazit nápovědu, když Tecloid odešle příkaz ke kopírování"
 msgid "Copied"
 msgstr "Zkopírováno"
 
-msgid "Enter a late tap from 0 to 5000 ms."
-msgstr "Zadejte pozdní klepnutí od 0 do 5000 ms."
-
-msgid "Late tap, ms"
-msgstr "Pozdní klepnutí, ms"
-
-msgid "Holding activates the layer as usual. Released within this time with nothing pressed, clicked or scrolled meanwhile, the trigger still runs its tap. 0 turns it off. Empty uses twice the hold threshold: {} ms."
-msgstr "Podržení aktivuje vrstvu jako obvykle. Pokud spouštěč uvolníte během této doby a mezitím nic nestisknete, nekliknete ani neposunete, provede se přesto akce stisku. 0 funkci vypne. Prázdné použije dvojnásobek prahu podržení: {} ms."
-
-msgid "Used for single-key triggers that activate a layer."
-msgstr "Používá se u jednoklávesových spouští, které aktivují vrstvu."
-
-msgid "Use twice the hold threshold: {} ms"
-msgstr "Použít dvojnásobek prahu podržení: {} ms"
-
 msgid "Text insertion took too long. Keys typed meanwhile were discarded."
 msgstr "Vkládání textu trvalo příliš dlouho. Klávesy stisknuté mezitím byly zahozeny."
 
@@ -3645,9 +3630,6 @@ msgstr "Vybrat po konec řádku"
 
 msgid "Use a separate paste shortcut in terminals"
 msgstr "Samostatná zkratka vložení v terminálech"
-
-msgid "Late tap, ms: {}"
-msgstr "Pozdní klepnutí, ms: {}"
 
 msgid "libei + clipboard"
 msgstr "libei + schránka"
@@ -3807,3 +3789,12 @@ msgstr "Spolu s vrstvou držet také klávesu"
 
 msgid "Keeps a key or combination pressed for as long as the layer is active, even before any layer key is pressed (for example for Alt+Click or transparent keys). For shortcuts like Alt+Tab inside a mixed layer, use “Hold modifiers” on the layer key instead."
 msgstr "Drží klávesu nebo kombinaci stisknutou po celou dobu aktivity vrstvy, ještě před stiskem jakékoli klávesy ve vrstvě (například pro Alt+kliknutí nebo průhledné klávesy). Pro zkratky jako Alt+Tab ve smíšené vrstvě použijte místo toho volbu „Držet modifikátory“ na klávese vrstvy."
+
+msgid "Late tap"
+msgstr "Pozdní klepnutí"
+
+msgid "Holding activates the layer as usual. Released within twice the hold threshold ({} ms) with nothing pressed, clicked or scrolled meanwhile, the trigger still runs its tap. Useful for typing keys such as Space or punctuation."
+msgstr "Podržení aktivuje vrstvu jako obvykle. Pokud je spoušť uvolněna do dvojnásobku prahu podržení ({} ms) bez stisknutí jiné klávesy, kliknutí nebo posouvání mezitím, provede přesto svou akci klepnutí. Užitečné pro psací klávesy, jako je mezerník nebo interpunkce."
+
+msgid "Used for single-key triggers that activate a layer without holding another key or swallowing the tap."
+msgstr "Používá se pro jednoklávesové spouště aktivující vrstvu bez držení jiné klávesy a bez pohlcení klepnutí."

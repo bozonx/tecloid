@@ -3568,21 +3568,6 @@ msgstr "Afficher une indication lorsque Tecloid envoie une commande de copie"
 msgid "Copied"
 msgstr "Copié"
 
-msgid "Enter a late tap from 0 to 5000 ms."
-msgstr "Saisissez un appui tardif de 0 à 5000 ms."
-
-msgid "Late tap, ms"
-msgstr "Appui tardif, ms"
-
-msgid "Holding activates the layer as usual. Released within this time with nothing pressed, clicked or scrolled meanwhile, the trigger still runs its tap. 0 turns it off. Empty uses twice the hold threshold: {} ms."
-msgstr "Le maintien active le calque comme d'habitude. Relâché dans ce délai sans qu'aucune touche, aucun clic ni défilement n'ait eu lieu entre-temps, le déclencheur exécute quand même son action d'appui. 0 désactive. Vide : le double du seuil de maintien, {} ms."
-
-msgid "Used for single-key triggers that activate a layer."
-msgstr "Utilisé pour les déclencheurs à une touche qui activent un calque."
-
-msgid "Use twice the hold threshold: {} ms"
-msgstr "Utiliser le double du seuil de maintien : {} ms"
-
 msgid "Text insertion took too long. Keys typed meanwhile were discarded."
 msgstr "L’insertion du texte a pris trop de temps. Les touches tapées entre-temps ont été ignorées."
 
@@ -3682,8 +3667,6 @@ msgstr "Sélectionner jusqu’à la fin de la ligne"
 msgid "Use a separate paste shortcut in terminals"
 msgstr "Raccourci de collage distinct pour les terminaux"
 
-msgid "Late tap, ms: {}"
-msgstr "Appui tardif, ms : {}"
 msgid "libei + clipboard"
 msgstr "libei + presse-papiers"
 
@@ -3842,3 +3825,12 @@ msgstr "Maintenir aussi une touche avec la couche"
 
 msgid "Keeps a key or combination pressed for as long as the layer is active, even before any layer key is pressed (for example for Alt+Click or transparent keys). For shortcuts like Alt+Tab inside a mixed layer, use “Hold modifiers” on the layer key instead."
 msgstr "Maintient une touche ou une combinaison enfoncée tant que la couche est active, avant même d’appuyer sur une touche de la couche (par exemple pour Alt+clic ou les touches transparentes). Pour les raccourcis comme Alt+Tab dans une couche mixte, utilisez plutôt « Maintenir les modificateurs » sur la touche de la couche."
+
+msgid "Late tap"
+msgstr "Frappe tardive"
+
+msgid "Holding activates the layer as usual. Released within twice the hold threshold ({} ms) with nothing pressed, clicked or scrolled meanwhile, the trigger still runs its tap. Useful for typing keys such as Space or punctuation."
+msgstr "Maintenir active la couche comme d’habitude. S’il est relâché dans le double du seuil de maintien ({} ms) sans aucune touche pressée, aucun clic ni défilement entre-temps, le déclencheur exécute tout de même son action de frappe. Utile pour les touches de saisie comme Espace ou la ponctuation."
+
+msgid "Used for single-key triggers that activate a layer without holding another key or swallowing the tap."
+msgstr "Utilisé pour les déclencheurs à une seule touche qui activent une couche sans maintenir une autre touche ni absorber la frappe."

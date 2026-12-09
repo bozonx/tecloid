@@ -3537,21 +3537,6 @@ msgstr "Εμφάνιση υπόδειξης όταν το Tecloid στέλνει
 msgid "Copied"
 msgstr "Αντιγράφηκε"
 
-msgid "Enter a late tap from 0 to 5000 ms."
-msgstr "Εισαγάγετε καθυστερημένο πάτημα από 0 έως 5000 ms."
-
-msgid "Late tap, ms"
-msgstr "Καθυστερημένο πάτημα, ms"
-
-msgid "Holding activates the layer as usual. Released within this time with nothing pressed, clicked or scrolled meanwhile, the trigger still runs its tap. 0 turns it off. Empty uses twice the hold threshold: {} ms."
-msgstr "Το κράτημα ενεργοποιεί το επίπεδο ως συνήθως. Αν το έναυσμα αφεθεί μέσα σε αυτόν τον χρόνο χωρίς να πατηθεί, να γίνει κλικ ή κύλιση σε κάτι, εκτελείται παρ' όλα αυτά η ενέργεια πατήματος. Το 0 το απενεργοποιεί. Το κενό χρησιμοποιεί το διπλάσιο του ορίου κρατήματος: {} ms."
-
-msgid "Used for single-key triggers that activate a layer."
-msgstr "Χρησιμοποιείται για εναύσματα ενός πλήκτρου που ενεργοποιούν επίπεδο."
-
-msgid "Use twice the hold threshold: {} ms"
-msgstr "Χρήση του διπλάσιου του ορίου κρατήματος: {} ms"
-
 msgid "Text insertion took too long. Keys typed meanwhile were discarded."
 msgstr "Η εισαγωγή του κειμένου άργησε πολύ. Τα πλήκτρα που πατήθηκαν στο μεταξύ απορρίφθηκαν."
 
@@ -3650,9 +3635,6 @@ msgstr "Επιλογή έως το τέλος της γραμμής"
 
 msgid "Use a separate paste shortcut in terminals"
 msgstr "Ξεχωριστή συντόμευση επικόλλησης στα τερματικά"
-
-msgid "Late tap, ms: {}"
-msgstr "Καθυστερημένο πάτημα, ms: {}"
 
 msgid "libei + clipboard"
 msgstr "libei + πρόχειρο"
@@ -3812,3 +3794,12 @@ msgstr "Κράτημα πλήκτρου μαζί με το επίπεδο"
 
 msgid "Keeps a key or combination pressed for as long as the layer is active, even before any layer key is pressed (for example for Alt+Click or transparent keys). For shortcuts like Alt+Tab inside a mixed layer, use “Hold modifiers” on the layer key instead."
 msgstr "Κρατά πατημένο ένα πλήκτρο ή συνδυασμό όσο είναι ενεργό το επίπεδο, ακόμη και πριν πατηθεί οποιοδήποτε πλήκτρο του επιπέδου (π.χ. για Alt+κλικ ή διαφανή πλήκτρα). Για συντομεύσεις όπως Alt+Tab σε μικτό επίπεδο, χρησιμοποιήστε αντ’ αυτού το «Κράτημα τροποποιητών» στο πλήκτρο του επιπέδου."
+
+msgid "Late tap"
+msgstr "Καθυστερημένο πάτημα"
+
+msgid "Holding activates the layer as usual. Released within twice the hold threshold ({} ms) with nothing pressed, clicked or scrolled meanwhile, the trigger still runs its tap. Useful for typing keys such as Space or punctuation."
+msgstr "Το κράτημα ενεργοποιεί το επίπεδο κανονικά. Αν αφεθεί εντός του διπλάσιου ορίου κρατήματος ({} ms) χωρίς άλλο πάτημα, κλικ ή κύλιση στο μεταξύ, εκτελείται η ενέργεια πατήματος. Χρήσιμο για πλήκτρα πληκτρολόγησης όπως το Διάστημα ή σημεία στίξης."
+
+msgid "Used for single-key triggers that activate a layer without holding another key or swallowing the tap."
+msgstr "Χρησιμοποιείται για σκανδάλες ενός πλήκτρου που ενεργοποιούν επίπεδο χωρίς κράτημα άλλου πλήκτρου ή απορρόφηση του πατήματος."

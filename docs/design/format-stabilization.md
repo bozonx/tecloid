@@ -101,5 +101,5 @@ even though v1 still accepts only one:
   with action strings (`Ctrl+KeyV`); changing canonical key spelling would
   break these enum values.
 - `meta.keymapVersion` is a free string, never parsed as semver.
-- Numeric ranges (`timeoutMs`, `retroTapMs`, `longHoldMs`, macro timing) may
+- Numeric ranges (`timeoutMs`, `longHoldMs`, macro timing) may
   only be widened.

@@ -31,7 +31,7 @@
     }
   ],
   "rules": [
-    { "key": "CapsLock", "tap": "Escape", "hold": { "layer": "nav", "timeoutMs": 180, "retroTapMs": 0 } },
+    { "key": "CapsLock", "tap": "Escape", "hold": { "layer": "nav", "timeoutMs": 180, "retroTap": true } },
     { "key": "AltLeft", "tap": "Enter", "hold": { "layer": "desktop", "action": "AltLeft" } },
     { "key": "MetaLeft", "tap": "Escape", "hold": { "action": "ControlLeft" }, "tapDecision": "permissiveHold" },
     { "key": "ShiftLeft", "tap": "Ctrl+KeyC", "doubleTap": { "action": "Ctrl+KeyX", "timeoutMs": 250 } },

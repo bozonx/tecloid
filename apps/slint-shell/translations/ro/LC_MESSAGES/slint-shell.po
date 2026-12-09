@@ -3555,21 +3555,6 @@ msgstr "Afișează un indiciu când Tecloid trimite o comandă de copiere"
 msgid "Copied"
 msgstr "Copiat"
 
-msgid "Enter a late tap from 0 to 5000 ms."
-msgstr "Introduceți o atingere întârziată între 0 și 5000 ms."
-
-msgid "Late tap, ms"
-msgstr "Atingere întârziată, ms"
-
-msgid "Holding activates the layer as usual. Released within this time with nothing pressed, clicked or scrolled meanwhile, the trigger still runs its tap. 0 turns it off. Empty uses twice the hold threshold: {} ms."
-msgstr "Ținerea apăsată activează stratul ca de obicei. Dacă declanșatorul este eliberat în acest interval fără să apăsați, să faceți clic sau să derulați ceva, se execută totuși atingerea. 0 o dezactivează. Gol folosește dublul pragului de ținere: {} ms."
-
-msgid "Used for single-key triggers that activate a layer."
-msgstr "Folosit pentru declanșatoare cu o singură tastă care activează un strat."
-
-msgid "Use twice the hold threshold: {} ms"
-msgstr "Folosește dublul pragului de ținere: {} ms"
-
 msgid "Text insertion took too long. Keys typed meanwhile were discarded."
 msgstr "Inserarea textului a durat prea mult. Tastele apăsate între timp au fost ignorate."
 
@@ -3668,9 +3653,6 @@ msgstr "Selectează până la sfârșitul rândului"
 
 msgid "Use a separate paste shortcut in terminals"
 msgstr "Folosește o scurtătură de lipire separată în terminale"
-
-msgid "Late tap, ms: {}"
-msgstr "Atingere întârziată, ms: {}"
 
 msgid "libei + clipboard"
 msgstr "libei + clipboard"
@@ -3830,3 +3812,12 @@ msgstr "Menține și o tastă împreună cu stratul"
 
 msgid "Keeps a key or combination pressed for as long as the layer is active, even before any layer key is pressed (for example for Alt+Click or transparent keys). For shortcuts like Alt+Tab inside a mixed layer, use “Hold modifiers” on the layer key instead."
 msgstr "Menține apăsată o tastă sau o combinație cât timp stratul este activ, chiar înainte de apăsarea vreunei taste din strat (de exemplu pentru Alt+clic sau taste transparente). Pentru scurtături precum Alt+Tab într-un strat mixt, folosește în schimb «Menține modificatorii» pe tasta din strat."
+
+msgid "Late tap"
+msgstr "Apăsare tardivă"
+
+msgid "Holding activates the layer as usual. Released within twice the hold threshold ({} ms) with nothing pressed, clicked or scrolled meanwhile, the trigger still runs its tap. Useful for typing keys such as Space or punctuation."
+msgstr "Menținerea activează stratul ca de obicei. Dacă este eliberat în limita dublului pragului de menținere ({} ms) fără alte apăsări, clicuri sau derulări între timp, declanșatorul execută totuși acțiunea de apăsare. Util pentru taste de scriere precum Spațiu sau semne de punctuație."
+
+msgid "Used for single-key triggers that activate a layer without holding another key or swallowing the tap."
+msgstr "Folosit pentru declanșatoare cu o singură tastă care activează un strat fără a menține altă tastă și fără a absorbi apăsarea."

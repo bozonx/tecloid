@@ -3548,21 +3548,6 @@ msgstr "Показувати підказку, коли Tecloid надсилає
 msgid "Copied"
 msgstr "Скопійовано"
 
-msgid "Enter a late tap from 0 to 5000 ms."
-msgstr "Введіть пізнє натискання від 0 до 5000 мс."
-
-msgid "Late tap, ms"
-msgstr "Пізнє натискання, мс"
-
-msgid "Holding activates the layer as usual. Released within this time with nothing pressed, clicked or scrolled meanwhile, the trigger still runs its tap. 0 turns it off. Empty uses twice the hold threshold: {} ms."
-msgstr "Утримання вмикає шар як зазвичай. Якщо відпустити тригер у межах цього часу, нічого не натискаючи, не клацаючи й не прокручуючи, усе одно виконається дія натискання. 0 вимикає. Порожньо — подвоєний поріг утримання: {} мс."
-
-msgid "Used for single-key triggers that activate a layer."
-msgstr "Використовується для однокнопкових тригерів, що вмикають шар."
-
-msgid "Use twice the hold threshold: {} ms"
-msgstr "Використати подвоєний поріг утримання: {} мс"
-
 msgid "Text insertion took too long. Keys typed meanwhile were discarded."
 msgstr "Вставлення тексту тривало надто довго. Натискання за цей час відкинуто."
 
@@ -3661,9 +3646,6 @@ msgstr "Виділити до кінця рядка"
 
 msgid "Use a separate paste shortcut in terminals"
 msgstr "Окреме сполучення вставлення для терміналів"
-
-msgid "Late tap, ms: {}"
-msgstr "Пізнє натискання, мс: {}"
 
 msgid "libei + clipboard"
 msgstr "libei + буфер обміну"
@@ -3823,3 +3805,12 @@ msgstr "Також затискати клавішу разом із шаром"
 
 msgid "Keeps a key or combination pressed for as long as the layer is active, even before any layer key is pressed (for example for Alt+Click or transparent keys). For shortcuts like Alt+Tab inside a mixed layer, use “Hold modifiers” on the layer key instead."
 msgstr "Тримає клавішу або комбінацію затиснутою весь час, поки активний шар, навіть до натискання клавіш усередині шару (наприклад, для Alt+клік або прозорих клавіш). Для комбінацій на кшталт Alt+Tab у змішаному шарі використовуйте прапорець «Утримувати модифікатори» на самій клавіші шару."
+
+msgid "Late tap"
+msgstr "Пізнє натискання"
+
+msgid "Holding activates the layer as usual. Released within twice the hold threshold ({} ms) with nothing pressed, clicked or scrolled meanwhile, the trigger still runs its tap. Useful for typing keys such as Space or punctuation."
+msgstr "Утримання вмикає шар як зазвичай. Якщо відпустити тригер у межах подвійного порога утримання ({} мс) і нічого не натискати, не клікати й не прокручувати, усе одно спрацює дія натискання. Корисно для клавіш набору тексту, як-от пробілу чи розділових знаків."
+
+msgid "Used for single-key triggers that activate a layer without holding another key or swallowing the tap."
+msgstr "Використовується для одноклавішних тригерів, що вмикають шар без утримання іншої клавіші та без поглинання натискання."

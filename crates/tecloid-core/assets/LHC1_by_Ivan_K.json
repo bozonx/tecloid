@@ -239,8 +239,7 @@
     {
       "key": "Tab",
       "hold": {
-        "layer": "select",
-        "retroTapMs": 0
+        "layer": "select"
       }
     },
     {
@@ -248,8 +247,7 @@
       "tap": "sys:paste",
       "hold": {
         "layer": "edit",
-        "timeoutMs": 250,
-        "retroTapMs": 0
+        "timeoutMs": 250
       }
     },
     {
@@ -278,8 +276,7 @@
         "action": "sys:cut"
       },
       "hold": {
-        "layer": "desktop",
-        "retroTapMs": 0
+        "layer": "desktop"
       }
     },
     {
@@ -289,14 +286,16 @@
         "action": "text:."
       },
       "hold": {
-        "layer": "symbols"
+        "layer": "symbols",
+        "retroTap": true
       }
     },
     {
       "key": "ContextMenu",
       "tap": "text:.",
       "hold": {
-        "layer": "f-keys"
+        "layer": "f-keys",
+        "retroTap": true
       }
     },
     {

@@ -197,7 +197,6 @@ on save. Zero is allowed only for step pause and modifier delay.
 | --- | --- |
 | `timing.holdMs`, `doubleTapMs`; `rules[].hold.timeoutMs`, `doubleTap.timeoutMs` | 50–1000 |
 | `timing.longHoldMs`; `rules[].longHold.timeoutMs` | 100–60000 |
-| `rules[].hold.retroTapMs` | 0–5000 |
 | `timing.chordMs` | 10–500 |
 | `timing.macroStepPauseMs`, `macroModifierDelayMs`; `macros[].stepPauseMs`, `modifierDelayMs` | 0–2000 |
 | `pause:<ms>` macro step (digits without a leading zero) | 1–10000 |
@@ -529,7 +528,7 @@ are listed in `schemas/names.v1.txt` as `device …`.
   | `enabled` | `false` keeps the rule inactive |
   | `tap` | action on tap; missing = the key itself, `null` = nothing |
   | `doubleTap` | `{ "action", "timeoutMs"? }` |
-  | `hold` | `layer` (active while held), `action` (held key/chord; missing = the key itself unless `layer` is set, `null` = nothing), `timeoutMs`, `retroTapMs` (late tap for a single-key layer trigger without `action`; only together with `layer`; missing = 2 × timeout, `0` = off) |
+  | `hold` | `layer` (active while held), `action` (held key/chord; missing = the key itself unless `layer` is set, `null` = nothing), `timeoutMs`, `retroTap` (`true` enables late tap within 2 × timeout for a single-key layer trigger without `action` and without a swallowed `tap`; default `false`) |
   | `longHold` | `{ "action", "timeoutMs"? }`; not combinable with `hold` |
   | `tapDecision` | overrides `timing.tapDecision`. Missing: `timing.tapDecision`, except for a single modifier key whose hold is the key itself or another plain modifier (`MetaLeft` held as `ControlLeft`), which uses `holdOnOtherKeyPress` so fast rolls such as Meta+C give Ctrl+C. This is part of the meaning of the field in version 1 |
 

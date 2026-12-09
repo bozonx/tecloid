@@ -118,10 +118,9 @@ pub struct KeyRule {
     pub hold_action: Option<String>,
     pub double_tap_action: String,
     pub hold_timeout_ms: Option<u64>,
-    /// Late tap window of a layer hold: released within it without any
-    /// other input, the hold still taps. `None` is twice the hold timeout,
-    /// `Some(0)` turns it off.
-    pub retro_tap_ms: Option<u64>,
+    /// Late tap for a layer hold: released within twice the hold timeout with
+    /// no other input meanwhile, the trigger still runs its tap.
+    pub retro_tap: bool,
     pub tap_decision: Option<TapDecision>,
     pub double_tap_timeout_ms: Option<u64>,
 }
@@ -156,7 +155,7 @@ impl KeyRule {
             hold_action: Some(String::new()),
             double_tap_action: String::new(),
             hold_timeout_ms: None,
-            retro_tap_ms: None,
+            retro_tap: false,
             tap_decision: None,
             double_tap_timeout_ms: None,
         }
@@ -168,6 +167,18 @@ impl KeyRule {
 
     pub fn has_trigger(&self) -> bool {
         !self.key.trim().is_empty()
+    }
+
+    /// True when late tap applies: single-key trigger holding a layer, without
+    /// a key held alongside the layer and without a swallowed tap.
+    pub fn supports_retro_tap(&self) -> bool {
+        self.hold_behavior() == HoldBehavior::Layer
+            && !self.key.contains('+')
+            && self.tap_action.is_some()
+            && self
+                .hold_action
+                .as_deref()
+                .is_none_or(|action| action.trim().is_empty())
     }
 }
 

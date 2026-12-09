@@ -17,7 +17,7 @@ import { Locale, Message } from "i18n.slint";
 import { RuleDialog, HoldBehavior, GameCondition, PickerCategory, HoldDetection } from "types.slint";
 import { Button, CheckBox } from "std-widgets.slint";
 
-export struct RuleRow { diagnostic: Message, key: string, is-chord: bool, tap: string, hold: string, long-hold: string, long-hold-timeout: string, hold-mode: HoldBehavior, double-tap: string, layer: string, has-conditions: bool, game: GameCondition, languages: string, applications: string, excluded: string, hold-timeout: string, hold-detection: HoldDetection, double-timeout: string, retro-tap: string, enabled: bool, swallow-tap: bool, swallow-hold: bool, advanced: bool, key-category: PickerCategory, tap-category: PickerCategory, hold-category: PickerCategory, double-category: PickerCategory, long-hold-category: PickerCategory }
+export struct RuleRow { diagnostic: Message, key: string, is-chord: bool, tap: string, hold: string, long-hold: string, long-hold-timeout: string, hold-mode: HoldBehavior, double-tap: string, layer: string, has-conditions: bool, game: GameCondition, languages: string, applications: string, excluded: string, hold-timeout: string, hold-detection: HoldDetection, double-timeout: string, retro-tap: bool, enabled: bool, swallow-tap: bool, swallow-hold: bool, advanced: bool, key-category: PickerCategory, tap-category: PickerCategory, hold-category: PickerCategory, double-category: PickerCategory, long-hold-category: PickerCategory }
 export struct RuleLayerChoice { id: string, label: string }
 
 /// Rules of the keymap being edited.
@@ -58,9 +58,9 @@ export global RulesEditor {
     in property <bool> original-swallow-hold;
     in-out property <string> original-hold-timeout;
     in-out property <string> original-double-timeout;
-    in-out property <string> retro-tap;
-    in-out property <string> original-retro-tap;
-    /// Late-tap window used when the field is empty: twice the hold threshold.
+    in-out property <bool> retro-tap;
+    in-out property <bool> original-retro-tap;
+    /// Late-tap window when enabled: twice the hold threshold.
     out property <int> default-retro-tap: Math.round((hold-timeout != "" ? hold-timeout.to-float() : default-hold-timeout.to-float()) * 2);
     out property <bool> advanced-dirty: retro-tap != original-retro-tap || hold-detection != original-hold-detection || long-hold-timeout != original-long-hold-timeout || hold != original-hold || swallow-hold != original-swallow-hold || enabled != original-enabled || hold-timeout != original-hold-timeout || double-timeout != original-double-timeout;
     in-out property <bool> enabled: true;
@@ -339,7 +339,7 @@ export component RulesPage inherits PageLayout {
             rule.hold-mode != HoldBehavior.action && rule.hold-timeout != "" ? @tr("Hold after {} ms", rule.hold-timeout) : ""),
             AppState.in-development && rule.hold-mode == HoldBehavior.action && rule.long-hold-timeout != "" ? @tr("Long hold after {} ms", rule.long-hold-timeout) : ""),
             rule.double-timeout != "" ? @tr("Double tap: {} ms", rule.double-timeout) : ""),
-            rule.retro-tap != "" ? @tr("Late tap, ms: {}", rule.retro-tap) : "");
+            rule.retro-tap ? @tr("Late tap") : "");
     }
     pure function held-text(rule: RuleRow) -> string {
         return rule.hold-mode == HoldBehavior.layer && rule.hold != "" ? @tr("Holds {}", rule.hold) : "";
@@ -498,15 +498,20 @@ export component RuleDialogOverlay inherits FocusScope {
                     reset => { RulesEditor.hold-timeout = ""; }
                     HorizontalLayout { alignment: start; NumericInput { description: hold-form.info + (hold-form.active ? "" : "\n" + hold-form.inactive-reason); enabled: hold-form.active; text <=> RulesEditor.hold-timeout; placeholder-text: RulesEditor.default-hold-timeout; label: hold-form.label; minimum: Timing.tap-hold.minimum; maximum: Timing.tap-hold.maximum; } }
                 }
-                retro-form := ResettableField {
-                    label: @tr("Late tap, ms");
-                    info: @tr("Holding activates the layer as usual. Released within this time with nothing pressed, clicked or scrolled meanwhile, the trigger still runs its tap. 0 turns it off. Empty uses twice the hold threshold: {} ms.", RulesEditor.default-retro-tap);
-                    active: !RulesEditor.is-chord && RulesEditor.hold-mode == HoldBehavior.layer;
-                    inactive-reason: @tr("Used for single-key triggers that activate a layer.");
-                    modified: RulesEditor.retro-tap != "";
-                    reset-tooltip: @tr("Use twice the hold threshold: {} ms", RulesEditor.default-retro-tap);
-                    reset => { RulesEditor.retro-tap = ""; }
-                    HorizontalLayout { alignment: start; NumericInput { description: retro-form.info + (retro-form.active ? "" : "\n" + retro-form.inactive-reason); enabled: retro-form.active; text <=> RulesEditor.retro-tap; placeholder-text: RulesEditor.default-retro-tap; label: retro-form.label; minimum: Timing.retro-tap.minimum; maximum: Timing.retro-tap.maximum; } }
+                HorizontalLayout { padding: 0px; spacing: Theme.space-xs; alignment: start;
+                    private property <bool> retro-active: !RulesEditor.is-chord && RulesEditor.hold-mode == HoldBehavior.layer && RulesEditor.hold == "" && !RulesEditor.swallow-tap;
+                    CheckBox {
+                        text: @tr("Late tap");
+                        enabled: retro-active;
+                        checked: retro-active && RulesEditor.retro-tap;
+                        toggled => { RulesEditor.retro-tap = self.checked; }
+                    }
+                    VerticalLayout { alignment: center;
+                        InfoTip {
+                            text: @tr("Holding activates the layer as usual. Released within twice the hold threshold ({} ms) with nothing pressed, clicked or scrolled meanwhile, the trigger still runs its tap. Useful for typing keys such as Space or punctuation.", RulesEditor.default-retro-tap)
+                                + "\n\n" + @tr("Used for single-key triggers that activate a layer without holding another key or swallowing the tap.");
+                        }
+                    }
                 }
                 if AppState.in-development: long-form := ResettableField {
                     label: @tr("Long-hold threshold, ms");

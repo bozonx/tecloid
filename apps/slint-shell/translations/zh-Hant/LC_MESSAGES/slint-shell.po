@@ -3466,21 +3466,6 @@ msgstr "Tecloid 傳送複製命令時顯示提示"
 msgid "Copied"
 msgstr "已複製"
 
-msgid "Enter a late tap from 0 to 5000 ms."
-msgstr "請輸入 0 到 5000 毫秒之間的延遲輕按。"
-
-msgid "Late tap, ms"
-msgstr "延遲輕按，毫秒"
-
-msgid "Holding activates the layer as usual. Released within this time with nothing pressed, clicked or scrolled meanwhile, the trigger still runs its tap. 0 turns it off. Empty uses twice the hold threshold: {} ms."
-msgstr "按住時照常啟用層。如果在此時間內放開，且期間沒有按鍵、點擊或捲動，觸發鍵仍會執行輕按動作。0 表示關閉。留空則使用按住門檻的兩倍：{} 毫秒。"
-
-msgid "Used for single-key triggers that activate a layer."
-msgstr "用於啟用層的單鍵觸發器。"
-
-msgid "Use twice the hold threshold: {} ms"
-msgstr "使用按住門檻的兩倍：{} 毫秒"
-
 msgid "Text insertion took too long. Keys typed meanwhile were discarded."
 msgstr "插入文字耗時過長。期間按下的按鍵已被捨棄。"
 
@@ -3580,8 +3565,6 @@ msgstr "選取到行尾"
 msgid "Use a separate paste shortcut in terminals"
 msgstr "為終端機使用獨立的貼上快捷鍵"
 
-msgid "Late tap, ms: {}"
-msgstr "延遲輕按，毫秒：{}"
 msgid "libei + clipboard"
 msgstr "libei + 剪貼簿"
 
@@ -3740,3 +3723,12 @@ msgstr "啟用圖層時同時按住按鍵"
 
 msgid "Keeps a key or combination pressed for as long as the layer is active, even before any layer key is pressed (for example for Alt+Click or transparent keys). For shortcuts like Alt+Tab inside a mixed layer, use “Hold modifiers” on the layer key instead."
 msgstr "只要圖層處於啟用狀態，即使尚未按下圖層內的任何按鍵，也會持續按住該按鍵或組合鍵（例如用於 Alt+點擊或透傳按鍵）。對於混合圖層中的 Alt+Tab 等快捷鍵，請改用圖層按鍵上的「按住修飾鍵」。"
+
+msgid "Late tap"
+msgstr "延遲輕按"
+
+msgid "Holding activates the layer as usual. Released within twice the hold threshold ({} ms) with nothing pressed, clicked or scrolled meanwhile, the trigger still runs its tap. Useful for typing keys such as Space or punctuation."
+msgstr "按住會照常啟用層。如果在按住閾值的兩倍（{} ms）內放開，且期間沒有按鍵、點擊或捲動，觸發鍵仍會執行輕按動作。適用於空白鍵或標點等輸入鍵。"
+
+msgid "Used for single-key triggers that activate a layer without holding another key or swallowing the tap."
+msgstr "僅用於啟用層且不同時按住其他按鍵、也不吞掉輕按的單鍵觸發器。"

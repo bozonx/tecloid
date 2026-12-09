@@ -495,7 +495,7 @@
   "keymap/$defs/HoldDoc/properties": [
     "action",
     "layer",
-    "retroTapMs",
+    "retroTap",
     "timeoutMs"
   ],
   "keymap/$defs/HoldDoc/properties/action/type": [
@@ -508,14 +508,8 @@
   "keymap/$defs/HoldDoc/properties/layer/type": [
     "string"
   ],
-  "keymap/$defs/HoldDoc/properties/retroTapMs/maximum": [
-    5000
-  ],
-  "keymap/$defs/HoldDoc/properties/retroTapMs/minimum": [
-    0
-  ],
-  "keymap/$defs/HoldDoc/properties/retroTapMs/type": [
-    "integer"
+  "keymap/$defs/HoldDoc/properties/retroTap/type": [
+    "boolean"
   ],
   "keymap/$defs/HoldDoc/properties/timeoutMs/maximum": [
     1000

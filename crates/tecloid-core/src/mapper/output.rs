@@ -548,7 +548,10 @@ pub(super) fn process_iteration_with<D: LoopDriver, S: EventSink, E: SideEffects
                     continue;
                 }
                 #[cfg(target_os = "linux")]
-                DriverInput::OverlappingButton { source, key, down, .. } => {
+                DriverInput::OverlappingButton { source, key, down, at } => {
+                    if down {
+                        engine.note_activity(at);
+                    }
                     hold.gate(out_buf, arrived, effects.text_pending());
                     hold.flush_pointer_modifiers(out_buf);
                     flush_out_with(sink, effects, out_buf)?;
@@ -567,9 +570,24 @@ pub(super) fn process_iteration_with<D: LoopDriver, S: EventSink, E: SideEffects
                                     | evdev::RelativeAxisCode::REL_HWHEEL_HI_RES
                             )
                     });
+                    let touchpad_action = event.iter().any(|ev| {
+                        ev.event_type() == evdev::EventType::KEY
+                            && ev.value() == 1
+                            && matches!(
+                                evdev::KeyCode::new(ev.code()),
+                                evdev::KeyCode::BTN_TOUCH
+                                    | evdev::KeyCode::BTN_TOOL_DOUBLETAP
+                                    | evdev::KeyCode::BTN_TOOL_TRIPLETAP
+                                    | evdev::KeyCode::BTN_TOOL_QUADTAP
+                            )
+                    });
                     if scroll {
                         // Ctrl+scroll and the like: the held key was used.
                         engine.handle_scroll(at, out_buf);
+                    } else if touchpad_action {
+                        // Touchpad tap-to-click or multi-finger scroll cancels
+                        // a pending late tap without committing undecided holds.
+                        engine.note_activity(at);
                     }
                     // Deliver earlier modifiers/buttons before pointer movement.
                     hold.gate(out_buf, arrived, effects.text_pending());
@@ -1721,6 +1739,85 @@ mod tests {
         .unwrap();
     }
 
+    #[cfg(target_os = "linux")]
+    #[test]
+    fn touchpad_touch_during_a_layer_hold_cancels_the_late_tap() {
+        struct ScriptDriver {
+            now: Instant,
+            steps: std::collections::VecDeque<(Instant, Vec<DriverInput>)>,
+        }
+        impl LoopDriver for ScriptDriver {
+            fn now(&mut self) -> Instant {
+                self.now
+            }
+            fn wait(&mut self, _: Duration) -> Result<bool, String> {
+                Ok(!self.steps.is_empty())
+            }
+            fn fetch_key_events(&mut self) -> Result<Vec<(KeyCode, bool)>, String> {
+                unreachable!()
+            }
+            fn fetch_inputs(&mut self) -> Result<Vec<DriverInput>, String> {
+                if let Some((at, inputs)) = self.steps.pop_front() {
+                    self.now = at;
+                    Ok(inputs)
+                } else {
+                    Ok(vec![])
+                }
+            }
+        }
+        let cfg = serde_json::from_value(serde_json::json!({
+            "rules": [{"key": "CapsLock", "tapAction": "KeyZ", "layerId": "nav", "holdTimeoutMs": 180, "retroTap": true}],
+            "layerKeymaps": {"nav": {"keys": {"KeyH": "ArrowLeft"}}}
+        }))
+        .unwrap();
+        let start = Instant::now();
+        let mut engine = Engine::new(&cfg);
+        let mut driver = ScriptDriver {
+            now: start,
+            steps: std::collections::VecDeque::from([
+                (
+                    start,
+                    vec![DriverInput::Key {
+                        key: KeyCode::KEY_CAPSLOCK,
+                        down: true,
+                        at: start,
+                        source: Some(0),
+                    }],
+                ),
+                (
+                    start + Duration::from_millis(200),
+                    vec![DriverInput::Pointer {
+                        source: 1,
+                        at: start + Duration::from_millis(200),
+                        event: vec![evdev::InputEvent::new(
+                            evdev::EventType::KEY.0,
+                            evdev::KeyCode::BTN_TOUCH.0,
+                            1,
+                        )],
+                    }],
+                ),
+                (
+                    start + Duration::from_millis(250),
+                    vec![DriverInput::Key {
+                        key: KeyCode::KEY_CAPSLOCK,
+                        down: false,
+                        at: start + Duration::from_millis(250),
+                        source: Some(0),
+                    }],
+                ),
+            ]),
+        };
+        let mut hold = OutputHold::default();
+        let mut sink = FakeSink::default();
+        let mut effects = FakeEffects::default();
+        let mut buf = vec![];
+        for _ in 0..3 {
+            process_iteration_with(&mut driver, &mut engine, &mut hold, &mut sink, &mut effects, &mut buf)
+                .unwrap();
+        }
+        assert!(sink.batches.is_empty(), "touchpad touch must cancel late tap");
+    }
+
     #[test]
     fn timeout_fetches_input_before_committing_the_hold() {
         struct DeadlineDriver {
@@ -1787,7 +1884,7 @@ mod tests {
             long_hold_timeout_ms: None,
             hold_action: ActionSpec::Action("ControlLeft".into()),
             hold_timeout_ms: Some(10),
-            retro_tap_ms: None,
+            retro_tap: false,
             tap_decision: None,
             double_tap_action: String::new(),
             double_tap_timeout_ms: None,

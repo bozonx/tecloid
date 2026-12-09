@@ -270,8 +270,11 @@ extract the candidate ZIP and generate a checklist with the package identity.
 - [ ] Open a UAC prompt and an elevated editor. Secure-desktop input remains
   usable; unsupported injection into the elevated editor reports a failure.
   After returning, Ctrl/Alt/Shift/Win and ordinary mappings are not stuck.
-- [ ] Lock/unlock Windows and repeat remap/text/popup checks. Test Ctrl+Alt+Del
-  as a secure-desktop transition, not as a remappable shortcut.
+- [ ] In a test account with known sign-in credentials, lock and unlock Windows,
+  then open a popup from an editor and verify focus return and text insertion.
+  Record this as untested if credentials are unavailable. The VM scenarios
+  `mapper-lock-unlock` (extended) and `mapper-secure-desktop-held` cover remap
+  recovery and held keys across Ctrl+Alt+Del.
 - [ ] Assign the Windows actions to keys. Open two ordinary windows and
   maximize/restore, minimize and close the foreground one. Verify the other
   window stays unchanged. On two displays, move the active window to the next
@@ -309,9 +312,9 @@ extract the candidate ZIP and generate a checklist with the package identity.
   exact insertion once. Repeat both paths with an uncommitted dead key
   (for example US International apostrophe). Type an ordinary letter afterward
   and check for an unexpected accent or stuck modifier.
-- [ ] With the mapper active, terminate Tecloid forcibly through Task Manager.
-  Release physical keys and verify normal typing; the input guard releases
-  injected held keys. Relaunch and repeat F6.
+- [ ] After a forced exit, relaunch the packaged application and repeat F6.
+  Use the VM result for `shell-mapper-crash-held` to verify guard cleanup and
+  ordinary typing after termination.
 
 ### macOS (shell only)
 

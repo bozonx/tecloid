@@ -436,17 +436,11 @@ struct HoldDoc {
     )]
     #[cfg_attr(test, schemars(with = "u64"))]
     timeout_ms: Option<u64>,
-    /// Layer holds only: released within this many milliseconds without any
-    /// other input, the hold still fires the tap. Missing: twice the hold
-    /// timeout; 0: off.
-    #[cfg_attr(test, schemars(range(min = super::timing::RETRO_TAP.min, max = super::timing::RETRO_TAP.max)))]
-    #[serde(
-        default,
-        skip_serializing_if = "Option::is_none",
-        deserialize_with = "schema::non_null"
-    )]
-    #[cfg_attr(test, schemars(with = "u64"))]
-    retro_tap_ms: Option<u64>,
+    /// Single-key layer holds without a held key or swallowed tap: released
+    /// within twice the hold timeout with no other input meanwhile, the hold
+    /// still fires the tap.
+    #[serde(default, skip_serializing_if = "is_false")]
+    retro_tap: bool,
 }
 
 impl HoldDoc {
@@ -454,7 +448,7 @@ impl HoldDoc {
         self.layer.is_none()
             && self.action.is_none()
             && self.timeout_ms.is_none()
-            && self.retro_tap_ms.is_none()
+            && !self.retro_tap
     }
 }
 
@@ -828,12 +822,8 @@ fn from_doc(doc: KeymapDoc) -> Result<KeymapPreset, String> {
             ));
         }
         let hold = rule.hold.unwrap_or_default();
-        if hold.retro_tap_ms.is_some() && hold.layer.is_none() {
-            return Err(format!(
-                "rule {key}: \"hold.retroTapMs\" applies only to a hold with a \"layer\""
-            ));
-        }
-        rules.push(KeyRule {
+        let hold_action = three_state(hold.action, &what("hold action"))?;
+        let parsed_rule = KeyRule {
             id: format!("rule-{}", index + 1),
             enabled: (!rule.enabled).then_some(false),
             condition_game_mode: when.game_mode.map(|mode| mode.as_str().to_owned()),
@@ -849,13 +839,19 @@ fn from_doc(doc: KeymapDoc) -> Result<KeymapPreset, String> {
             hold_behavior: None,
             long_hold_action,
             long_hold_timeout_ms,
-            hold_action: three_state(hold.action, &what("hold action"))?,
+            hold_action,
             double_tap_action,
             hold_timeout_ms: hold.timeout_ms,
-            retro_tap_ms: hold.retro_tap_ms,
+            retro_tap: hold.retro_tap,
             tap_decision: rule.tap_decision,
             double_tap_timeout_ms,
-        });
+        };
+        if parsed_rule.retro_tap && !parsed_rule.supports_retro_tap() {
+            return Err(format!(
+                "rule {key}: \"hold.retroTap\" applies only to a single-key layer hold without a held key or swallowed tap"
+            ));
+        }
+        rules.push(parsed_rule);
     }
 
     let mut macros = Vec::new();
@@ -1070,10 +1066,8 @@ fn to_doc(preset: &KeymapPreset) -> KeymapDoc {
                         .flatten(),
                     action: three_state(&rule.hold_action),
                     timeout_ms: rule.hold_timeout_ms,
-                    // The late tap belongs to a layer hold only.
-                    retro_tap_ms: rule
-                        .retro_tap_ms
-                        .filter(|_| behavior == HoldBehavior::Layer),
+                    // The late tap belongs to a pure single-key layer hold only.
+                    retro_tap: rule.retro_tap && rule.supports_retro_tap(),
                 }
             };
             RuleDoc {
@@ -1264,8 +1258,11 @@ mod tests {
             json!({"quickMenuPages": [{"name": ""}]}),
             json!({"quickMenuPages": [{"cells": {"KeyQ": {"name": "", "action": "KeyA"}}}]}),
             json!({"rules": [{"key": "KeyA", "hold": {"layer": ""}}]}),
-            json!({"rules": [{"key": "KeyA", "hold": {"action": "KeyB", "retroTapMs": 5}}]}),
-            json!({"rules": [{"key": "KeyA", "hold": {"retroTapMs": 5}}]}),
+            json!({"rules": [{"key": "KeyA", "hold": {"action": "KeyB", "retroTap": true}}]}),
+            json!({"rules": [{"key": "KeyA", "hold": {"retroTap": true}}]}),
+            json!({"layers": [{"id": "a"}], "rules": [{"key": ["KeyA", "KeyB"], "hold": {"layer": "a", "retroTap": true}}]}),
+            json!({"layers": [{"id": "a"}], "rules": [{"key": "KeyA", "hold": {"layer": "a", "action": "AltLeft", "retroTap": true}}]}),
+            json!({"layers": [{"id": "a"}], "rules": [{"key": "KeyA", "tap": null, "hold": {"layer": "a", "retroTap": true}}]}),
         ] {
             assert!(parse(&keymap(body.clone())).is_err(), "accepted {body}");
         }
@@ -1280,7 +1277,7 @@ mod tests {
     fn writer_leaves_out_what_the_reader_rejects() {
         let mut preset = parsed(json!({
             "layers": [{"id": "a"}],
-            "rules": [{"key": "KeyA", "hold": {"layer": "a", "retroTapMs": 5}}],
+            "rules": [{"key": "KeyA", "hold": {"layer": "a", "retroTap": true}}],
             "commands": [{"id": "c", "sh": "true"}]
         }));
         preset.layers[0].name = String::new();
@@ -1297,7 +1294,7 @@ mod tests {
         let saved = serialize(&preset);
         let reloaded = parse(&saved).unwrap().unwrap();
         assert_eq!(reloaded.layers[0].name, "a");
-        assert_eq!(reloaded.rules[0].retro_tap_ms, None);
+        assert!(!reloaded.rules[0].retro_tap);
         assert!(!saved.contains("powershell") && !saved.contains("meta"));
     }
 

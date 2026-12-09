@@ -3529,21 +3529,6 @@ msgstr "Mostrar un aviso cuando Tecloid envíe una orden de copia"
 msgid "Copied"
 msgstr "Copiado"
 
-msgid "Enter a late tap from 0 to 5000 ms."
-msgstr "Introduzca una pulsación tardía de 0 a 5000 ms."
-
-msgid "Late tap, ms"
-msgstr "Pulsación tardía, ms"
-
-msgid "Holding activates the layer as usual. Released within this time with nothing pressed, clicked or scrolled meanwhile, the trigger still runs its tap. 0 turns it off. Empty uses twice the hold threshold: {} ms."
-msgstr "Mantener activa la capa como siempre. Si se suelta dentro de este tiempo sin pulsar, hacer clic ni desplazar nada, el disparador ejecuta igualmente su pulsación. 0 lo desactiva. Vacío usa el doble del umbral de mantener: {} ms."
-
-msgid "Used for single-key triggers that activate a layer."
-msgstr "Se usa en disparadores de una tecla que activan una capa."
-
-msgid "Use twice the hold threshold: {} ms"
-msgstr "Usar el doble del umbral de mantener: {} ms"
-
 msgid "Text insertion took too long. Keys typed meanwhile were discarded."
 msgstr "La inserción del texto tardó demasiado. Se descartaron las teclas pulsadas mientras tanto."
 
@@ -3642,9 +3627,6 @@ msgstr "Seleccionar hasta el final de la línea"
 
 msgid "Use a separate paste shortcut in terminals"
 msgstr "Usar un atajo de pegado distinto en terminales"
-
-msgid "Late tap, ms: {}"
-msgstr "Pulsación tardía, ms: {}"
 
 msgid "libei + clipboard"
 msgstr "libei + portapapeles"
@@ -3804,3 +3786,12 @@ msgstr "Mantener también una tecla con la capa"
 
 msgid "Keeps a key or combination pressed for as long as the layer is active, even before any layer key is pressed (for example for Alt+Click or transparent keys). For shortcuts like Alt+Tab inside a mixed layer, use “Hold modifiers” on the layer key instead."
 msgstr "Mantiene pulsada una tecla o combinación mientras la capa esté activa, incluso antes de pulsar cualquier tecla de la capa (por ejemplo, para Alt+clic o teclas transparentes). Para atajos como Alt+Tab en una capa mixta, usa «Mantener modificadores» en la tecla de la capa."
+
+msgid "Late tap"
+msgstr "Pulsación tardía"
+
+msgid "Holding activates the layer as usual. Released within twice the hold threshold ({} ms) with nothing pressed, clicked or scrolled meanwhile, the trigger still runs its tap. Useful for typing keys such as Space or punctuation."
+msgstr "Mantener pulsado activa la capa como de costumbre. Si se suelta dentro del doble del umbral de mantenimiento ({} ms) sin pulsar teclas, hacer clic ni desplazarse entretanto, el disparador ejecuta igualmente su acción al pulsar. Útil para teclas de escritura como Espacio o signos de puntuación."
+
+msgid "Used for single-key triggers that activate a layer without holding another key or swallowing the tap."
+msgstr "Se usa para disparadores de una sola tecla que activan una capa sin mantener otra tecla ni absorber la pulsación."

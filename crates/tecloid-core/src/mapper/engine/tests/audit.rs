@@ -540,20 +540,20 @@ fn slow_press_of_a_rule_without_hold_still_fires_its_tap() {
     assert_eq!(trace, [Text("ё".into())]);
 }
 
-fn retro_cfg(retro: Option<u64>) -> serde_json::Value {
+fn retro_cfg(retro: bool) -> serde_json::Value {
     let mut rule = serde_json::json!(
         {"key": "CapsLock", "tapAction": "Ctrl+KeyV", "layerId": "nav", "holdTimeoutMs": 180}
     );
-    if let Some(ms) = retro {
-        rule["retroTapMs"] = ms.into();
+    if retro {
+        rule["retroTap"] = true.into();
     }
     serde_json::json!({
-        "rules": [rule, {"key": "MetaLeft", "tapAction": "KeyZ", "holdAction": "ControlLeft"}],
+        "rules": [rule, {"key": "MetaLeft", "tapAction": "KeyZ", "holdAction": "ControlLeft", "retroTap": true}],
         "layerKeymaps": {"nav": {"keys": {"KeyH": "ArrowLeft"}}}
     })
 }
 
-fn caps_held(ms: u64, retro: Option<u64>) -> Vec<TraceEvent> {
+fn caps_held(ms: u64, retro: bool) -> Vec<TraceEvent> {
     timeline(
         retro_cfg(retro),
         &[(KeyCode::KEY_CAPSLOCK, true, 0), (KeyCode::KEY_CAPSLOCK, false, ms)],
@@ -562,21 +562,16 @@ fn caps_held(ms: u64, retro: Option<u64>) -> Vec<TraceEvent> {
 }
 
 #[test]
-fn layer_hold_released_alone_within_twice_the_timeout_still_taps() {
+fn layer_hold_released_alone_taps_late_only_when_enabled() {
     let paste = [TraceEvent::Tap(KeyCode::KEY_V, vec![KeyCode::KEY_LEFTCTRL])];
-    assert_eq!(caps_held(120, None), paste);
-    assert_eq!(caps_held(237, None), paste);
-    assert_eq!(caps_held(360, None), paste);
-    assert_eq!(caps_held(361, None), []);
-}
-
-#[test]
-fn retro_tap_window_is_configurable_and_zero_turns_it_off() {
-    let paste = [TraceEvent::Tap(KeyCode::KEY_V, vec![KeyCode::KEY_LEFTCTRL])];
-    assert_eq!(caps_held(237, Some(0)), []);
-    assert_eq!(caps_held(120, Some(0)), paste);
-    assert_eq!(caps_held(900, Some(1000)), paste);
-    assert_eq!(caps_held(1001, Some(1000)), []);
+    // Off by default: past the hold timeout, releasing cancels the hold.
+    assert_eq!(caps_held(120, false), paste);
+    assert_eq!(caps_held(237, false), []);
+    // Enabled: releasing within twice the hold timeout still runs the tap.
+    assert_eq!(caps_held(120, true), paste);
+    assert_eq!(caps_held(237, true), paste);
+    assert_eq!(caps_held(360, true), paste);
+    assert_eq!(caps_held(361, true), []);
 }
 
 #[test]
@@ -585,7 +580,7 @@ fn layer_hold_used_by_any_key_does_not_tap_late() {
     // A key the layer maps, one it leaves out, and a click.
     for key in [KeyCode::KEY_H, KeyCode::KEY_1, KeyCode::BTN_LEFT] {
         let trace = timeline(
-            retro_cfg(None),
+            retro_cfg(true),
             &[
                 (KeyCode::KEY_CAPSLOCK, true, 0),
                 (key, true, 200),
@@ -603,7 +598,7 @@ fn layer_hold_used_by_any_key_does_not_tap_late() {
 
 #[test]
 fn scrolling_during_a_layer_hold_cancels_the_late_tap() {
-    let cfg: MapperConfig = serde_json::from_value(retro_cfg(None)).unwrap();
+    let cfg: MapperConfig = serde_json::from_value(retro_cfg(true)).unwrap();
     let mut engine = Engine::new(&cfg);
     let start = Instant::now();
     let mut out = Vec::new();
@@ -623,7 +618,7 @@ fn scrolling_during_a_layer_hold_cancels_the_late_tap() {
 fn modifier_holds_never_tap_late() {
     use TraceEvent::*;
     let trace = timeline(
-        retro_cfg(None),
+        retro_cfg(true),
         &[(KeyCode::KEY_LEFTMETA, true, 0), (KeyCode::KEY_LEFTMETA, false, 250)],
         &[210],
     );
@@ -640,11 +635,11 @@ fn retro_tap_round_trips_through_the_keymap_file() {
         "version": 1,
         "meta": {"name": "T"},
         "rules": [{"key": "CapsLock", "tap": "Ctrl+KeyV",
-                   "hold": {"layer": "nav", "retroTapMs": 0}}]
+                   "hold": {"layer": "nav", "retroTap": true}}]
     })
     .to_string();
     let preset = parse(&file).unwrap().unwrap();
-    assert_eq!(preset.rules[0].retro_tap_ms, Some(0));
+    assert!(preset.rules[0].retro_tap);
     let again = parse(&serialize(&preset)).unwrap().unwrap();
-    assert_eq!(again.rules[0].retro_tap_ms, Some(0));
+    assert!(again.rules[0].retro_tap);
 }

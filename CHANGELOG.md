@@ -6,6 +6,7 @@ New entries go under `[Unreleased]`; `cargo release` turns it into a dated versi
 
 ## [Unreleased]
 
+- Replaced the per-rule "Late tap, ms" numeric field (`hold.retroTapMs`) with a simple "Late tap" checkbox (`hold.retroTap`, off by default; when enabled, allows a slow unused layer hold within twice the hold threshold to still run its tap). Late tap is now restricted consistently across UI, serialization, and the mapper to single-key layer rules without a held key or swallowed tap, is cleared when switching off layer hold, and is also cancelled by touchpad touches and overlapping mouse button presses on Linux.
 - Rules editor: moved choosing a held key or combination, swallowing hold, or keeping the trigger itself directly into the "When held" dropdown (and displaying held keys or "Swallow" right in the rule card instead of leaving the field looking unassigned); narrowed the "Advanced rule options" held-key setting to layer rules ("Also hold key with layer"); and enabled the layer key "Hold modifiers" checkbox in the Action Picker only for shortcuts that actually have modifiers.
 - In the bundled Left Hand Control keymap, swapped `KeyO` and `KeyP` on the Desktop layer so `KeyO` is `ZoomOut` and `KeyP` is `ZoomIn` (matching the left-is-less, right-is-more layout of brightness and volume).
 

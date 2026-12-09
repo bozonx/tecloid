@@ -47,7 +47,7 @@
       "hold": {
         "layer": "nav",
         "timeoutMs": 180,
-        "retroTapMs": 0
+        "retroTap": true
       }
     },
     {
