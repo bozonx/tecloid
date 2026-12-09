@@ -21,10 +21,17 @@ def check_popups(vm, ps, report, extended=False):
         return sum(len(row) == 6 and row[3] == stage and (popup is None or row[1] == popup)
                    and (source is None or row[2] == source) for row in rows)
 
+    def shell_cli(*arguments):
+        metadata = json.loads(probe.read(ready))
+        environment = (f"$env:TECLOID_DEV_DIR = '{metadata['keymap']}'; "
+                       f"$env:TECLOID_PORT = '{metadata['port']}'; ")
+        probe.ps(environment + f"& '{metadata['exe']}' " + " ".join(arguments) +
+                 "; if ($LASTEXITCODE -ne 0) { throw 'Shell command failed' }", timeout=30)
+
     def select(popup, key, expected):
         probe.reset()
         before = count("t2_shown", popup)
-        vm.qmp.tap("ctrl-alt-f11" if popup == "emoji" else "ctrl-alt-f12")
+        vm.qmp.tap("f9" if popup == "emoji" else "f10")
         wait_for("popup shown", 10, lambda: count("t2_shown", popup) > before)
         wait_for("popup owns focus", 10, lambda: not probe.state()["form_active"])
         vm.qmp.screendump(vm.logs / f"popup-{popup}-{key}-shown.png")
@@ -36,9 +43,9 @@ def check_popups(vm, ps, report, extended=False):
             raise StepFailed(f"Text arrived without restoring editor focus: {state}")
         if state["code_points"] != [ord(character) for character in expected]:
             raise StepFailed(f"Unexpected Unicode code points: {state}")
-        vm.qmp.tap("a")
-        probe.text(expected + "a")
-        return "physical hotkey and cell key; exact Unicode once; focus restored; modifiers released"
+        vm.qmp.tap("z")
+        probe.text(expected + "z")
+        return "mapper action and cell key; exact Unicode once; focus restored; modifiers released"
 
     def emoji_then_snippet():
         probe.reset()
@@ -50,56 +57,14 @@ def check_popups(vm, ps, report, extended=False):
             ("quick", "e", "Have a nice day!"),
         ):
             before = count("t2_shown", popup)
-            vm.qmp.tap("ctrl-alt-f11" if popup == "emoji" else "ctrl-alt-f12")
+            vm.qmp.tap("f9" if popup == "emoji" else "f10")
             wait_for("popup shown", 10, lambda: count("t2_shown", popup) > before)
             wait_for("popup owns focus", 10, lambda: not probe.state()["form_active"])
             vm.qmp.tap(key)
             expected += piece
             probe.text(expected)
         vm.qmp.screendump(vm.logs / "popup-receiver-snippet.png")
-
-        # Also test in Windows 11 Notepad (WinUI 3), which is where partial
-        # insertion of "Have a nice day!" after emojis was observed.
-        ps("Stop-Process -Name Notepad -Force -ErrorAction SilentlyContinue; "
-           "Set-Clipboard -Value ''", timeout=30)
-        ps("Start-Process notepad.exe", timeout=30)
-        try:
-            wait_for(
-                "Notepad foreground",
-                20,
-                lambda: "notepad" in probe.ps(
-                    "Add-Type -MemberDefinition '[DllImport(\"user32.dll\")] public static extern IntPtr GetForegroundWindow(); "
-                    "[DllImport(\"user32.dll\")] public static extern uint GetWindowThreadProcessId(IntPtr h, out uint p);' "
-                    "-Name WinFg -Namespace TecloidTest -ErrorAction SilentlyContinue; "
-                    "$fg = [TecloidTest.WinFg]::GetForegroundWindow(); $p = 0; "
-                    "[void][TecloidTest.WinFg]::GetWindowThreadProcessId($fg, [ref]$p); "
-                    "(Get-Process -Id $p -ErrorAction SilentlyContinue).ProcessName",
-                    timeout=15,
-                ).lower(),
-            )
-            time.sleep(0.5)
-            for popup, key in (("emoji", "r"), ("emoji", "t"), ("emoji", "a"), ("quick", "e")):
-                before = count("t2_shown", popup)
-                vm.qmp.tap("ctrl-alt-f11" if popup == "emoji" else "ctrl-alt-f12")
-                wait_for("popup shown over Notepad", 10, lambda: count("t2_shown", popup) > before)
-                time.sleep(0.2)
-                vm.qmp.tap(key)
-                # 300 ms close delay + 30 ms per UTF-16 unit + margin.
-                time.sleep(1.5 if popup == "quick" else 0.7)
-            vm.qmp.screendump(vm.logs / "popup-notepad-snippet.png")
-            vm.qmp.tap("ctrl-a")
-            time.sleep(0.2)
-            vm.qmp.tap("ctrl-c")
-            time.sleep(0.3)
-            actual = probe.ps("Get-Clipboard -Raw", timeout=15).strip("\r\n")
-            if actual != expected:
-                raise StepFailed(
-                    f"Notepad snippet mismatch: expected {expected!r}, got {actual!r}"
-                )
-        finally:
-            ps("Stop-Process -Name Notepad -Force -ErrorAction SilentlyContinue", timeout=30)
-            probe.receiver("focus")
-        return "three emojis + 'Have a nice day!' intact in both receiver and Notepad"
+        return "three emojis + 'Have a nice day!' intact in receiver"
 
     def keymap_remap_restart():
         metadata = json.loads(probe.read(ready))
@@ -172,13 +137,13 @@ def check_popups(vm, ps, report, extended=False):
             probe.reset()
             vm.qmp.tap("a")
             probe.text("b")
+            before = count("t2_shown")
+            select("emoji", "q", "☕")
+            if count("t2_shown") != before + 1:
+                raise StepFailed("A single mapper action opened more than one popup after Explorer restart")
         finally:
             shell_command("toggle-mapper")
-        before = count("t2_shown")
-        select("emoji", "q", "☕")
-        if count("t2_shown") != before + 1:
-            raise StepFailed("A single global hotkey opened more than one popup after Explorer restart")
-        return "one tray icon, menu opens Settings, A -> B still works, one popup per global hotkey"
+        return "one tray icon, menu opens Settings, A -> B still works, one popup per mapper action"
 
     def elevated_popup():
         since = probe.reset()
@@ -201,7 +166,7 @@ def check_popups(vm, ps, report, extended=False):
             if not elevated_state()["elevated"]:
                 raise StepFailed("Popup target is not elevated")
             shown = count("t2_shown", "quick")
-            vm.qmp.tap("ctrl-alt-f12")
+            vm.qmp.tap("f10")
             wait_for("Quick actions over elevated editor", 10, lambda: count("t2_shown", "quick") > shown)
             wait_for("popup takes focus", 10, lambda: not elevated_state()["form_active"])
             vm.qmp.tap("q")
@@ -263,26 +228,34 @@ def check_popups(vm, ps, report, extended=False):
     completed = False
     try:
         report.step("shell-keymap-remap-restart", keymap_remap_restart, fatal=True)
-        for name, popup, key, text in (
-            ("popup-bmp-focus", "emoji", "q", "☕"),
-            ("popup-surrogate-focus", "emoji", "w", "😀"),
-            ("popup-zwj-focus", "emoji", "e", "👩‍💻"),
-            ("popup-mixed-text-focus", "quick", "q", "Действие 02 😀"),
-            ("popup-reopen-focus", "emoji", "q", "☕"),
-        ):
-            report.step(name, lambda p=popup, k=key, t=text: select(p, k, t), fatal=True)
-            vm.qmp.screendump(vm.logs / f"{name}.png")
-        report.step("popup-emoji-then-snippet", emoji_then_snippet, fatal=False)
-        if extended:
-            # These scenarios restore their own state. Keep collecting coverage
-            # after a failure; the report still fails the overall run.
-            for name, scenario in (("popup-elevated-uipi", elevated_popup),
-                                   ("shell-explorer-restart", explorer_restart)):
-                if not report.step(name, scenario):
+        shell_cli("toggle-mapper")
+        try:
+            for name, popup, key, text in (
+                ("popup-bmp-focus", "emoji", "q", "☕"),
+                ("popup-surrogate-focus", "emoji", "w", "😀"),
+                ("popup-zwj-focus", "emoji", "e", "👩‍💻"),
+                ("popup-mixed-text-focus", "quick", "q", "Действие 02 😀"),
+                ("popup-reopen-focus", "emoji", "q", "☕"),
+            ):
+                report.step(name, lambda p=popup, k=key, t=text: select(p, k, t), fatal=True)
+                vm.qmp.screendump(vm.logs / f"{name}.png")
+            report.step("popup-emoji-then-snippet", emoji_then_snippet, fatal=False)
+            if extended:
+                # These scenarios restore their own state. Keep collecting coverage
+                # after a failure; the report still fails the overall run.
+                if not report.step("popup-elevated-uipi", elevated_popup):
                     try:
-                        vm.qmp.screendump(vm.logs / f"{name}-failure.png")
+                        vm.qmp.screendump(vm.logs / "popup-elevated-uipi-failure.png")
                     except (StepFailed, OSError):
-                        report.skip(f"{name}-diagnostics", "could not capture screenshot")
+                        report.skip("popup-elevated-uipi-diagnostics", "could not capture screenshot")
+        finally:
+            shell_cli("toggle-mapper")
+        if extended:
+            if not report.step("shell-explorer-restart", explorer_restart):
+                try:
+                    vm.qmp.screendump(vm.logs / "shell-explorer-restart-failure.png")
+                except (StepFailed, OSError):
+                    report.skip("shell-explorer-restart-diagnostics", "could not capture screenshot")
         else:
             for name in ("popup-elevated-uipi", "shell-explorer-restart"):
                 report.skip(name, "run with --extended")

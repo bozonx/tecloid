@@ -9,14 +9,13 @@ $root = (Resolve-Path (Join-Path $PSScriptRoot '..\..\..\..')).Path
 $saved = Initialize-WindowsTest $Output
 $process = $null
 try {
-    $env:TECLOID_HOTKEYS = 'on'
     $env:SLINT_BACKEND = 'winit-skia'
     $env:TECLOID_METRICS = Join-Path $Output 'metrics.csv'
     $keymapRoot = Join-Path $env:TECLOID_DEV_DIR 'windows\AppData\Roaming\dev.bozonx.tecloid'
     New-Item -ItemType Directory -Force -Path (Join-Path $keymapRoot 'keymaps') | Out-Null
     $encoding = [Text.UTF8Encoding]::new($false)
     [IO.File]::WriteAllText((Join-Path $keymapRoot 'config.json'), '{"version":1,"settings":{"experimental":true,"keymaps":{"manualKeymap":"user:Popup acceptance"},"interface":{"locale":"en"},"devices":{"keyboards":["windows:keyboard"]},"startMapperOnLaunch":false}}', $encoding)
-    $layout = '{"version":1,"rules":[{"key":"KeyA","when":{"gameMode":"off"},"tap":"KeyB"},{"key":"KeyA","when":{"gameMode":"on"},"tap":"KeyC"},{"key":"KeyF","tap":"ControlLeft","hold":{"action":"ControlLeft"}}],"emojiMenuPages":[{"name":"Unicode","cells":{"KeyQ":"\u2615","KeyW":"\ud83d\ude00","KeyE":"\ud83d\udc69\u200d\ud83d\udcbb","KeyR":"\ud83e\udd28","KeyT":"\ud83d\udcaa","KeyA":"\ud83d\udc40"}}],"quickMenuPages":[{"name":"Text","cells":{"KeyQ":{"name":"Mixed text","action":"text:\u0414\u0435\u0439\u0441\u0442\u0432\u0438\u0435 02 \ud83d\ude00"},"KeyE":{"name":"Have a nice day","action":"text:Have a nice day!"}}}]}'
+    $layout = '{"version":1,"rules":[{"key":"KeyA","when":{"gameMode":"off"},"tap":"KeyB"},{"key":"KeyA","when":{"gameMode":"on"},"tap":"KeyC"},{"key":"KeyF","tap":"ControlLeft","hold":{"action":"ControlLeft"}},{"key":"F9","tap":"app:showEmojiMenu1"},{"key":"F10","tap":"app:showQuickMenu1"}],"emojiMenuPages":[{"name":"Unicode","cells":{"KeyQ":"\u2615","KeyW":"\ud83d\ude00","KeyE":"\ud83d\udc69\u200d\ud83d\udcbb","KeyR":"\ud83e\udd28","KeyT":"\ud83d\udcaa","KeyA":"\ud83d\udc40"}}],"quickMenuPages":[{"name":"Text","cells":{"KeyQ":{"name":"Mixed text","action":"text:\u0414\u0435\u0439\u0441\u0442\u0432\u0438\u0435 02 \ud83d\ude00"},"KeyE":{"name":"Have a nice day","action":"text:Have a nice day!"}}}]}'
     [IO.File]::WriteAllText((Join-Path $keymapRoot 'keymaps\Popup acceptance.json'), $layout, $encoding)
     $exe = Join-Path $root "target\$BuildProfile\tecloid.exe"
     function Start-Shell {
