@@ -456,12 +456,12 @@ export component LayersPage inherits PageLayout {
                         CardTitle { text: @tr("Keyboard"); vertical-alignment: center; }
                         VerticalLayout {
                             alignment: center;
-                            InfoTip { text: @tr("Display modes affect labels only — the key code stays the same. “US layout” shows standard letter labels for visual reference. “Tecloid codes” shows app-specific codes (e.g. KeyA, ArrowLeft)."); }
+                            InfoTip { text: @tr("Display modes affect labels only — the key code stays the same. “QWERTY” shows standard US QWERTY letter labels for visual reference. “Tecloid codes” shows app-specific codes (e.g. KeyA, ArrowLeft)."); }
                         }
                         Rectangle { horizontal-stretch: 1; }
                         ButtonGroup {
                             pill: true;
-                            labels: [@tr("US layout"), @tr("Tecloid codes")];
+                            labels: [@tr("QWERTY"), @tr("Tecloid codes")];
                             tooltips: [@tr("Show standard QWERTY letter labels for visual reference."), @tr("Show internal key codes used in Tecloid keymaps (e.g. KeyA, ArrowLeft).")];
                             selected-index: root.label-mode == LabelMode.code ? 1 : 0;
                             selected(index) => { root.label-mode = index == 1 ? LabelMode.code : LabelMode.label; }

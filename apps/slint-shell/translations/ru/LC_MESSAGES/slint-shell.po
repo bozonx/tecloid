@@ -810,8 +810,8 @@ msgstr "Правая рука"
 msgid "Key"
 msgstr "Клавиша"
 
-msgid "US layout"
-msgstr "Английская раскладка"
+msgid "QWERTY"
+msgstr "QWERTY"
 
 msgid "Tecloid codes"
 msgstr "Коды Tecloid"
@@ -822,8 +822,8 @@ msgstr "Ещё нет дополнительных клавиш для этог�
 msgid "Mouse buttons, media keys, and other triggers outside the main keyboard grid."
 msgstr "Кнопки мыши, медиа-клавиши и другие триггеры вне основной сетки клавиатуры."
 
-msgid "Display modes affect labels only — the key code stays the same. “US layout” shows standard letter labels for visual reference. “Tecloid codes” shows app-specific codes (e.g. KeyA, ArrowLeft)."
-msgstr "Режим отображения меняет только метку — код клавиши остаётся прежним. «Английская раскладка» показывает буквы для удобства. «Коды Tecloid» — коды приложения (например KeyA)."
+msgid "Display modes affect labels only — the key code stays the same. “QWERTY” shows standard US QWERTY letter labels for visual reference. “Tecloid codes” shows app-specific codes (e.g. KeyA, ArrowLeft)."
+msgstr "Режим отображения меняет только метку — код клавиши остаётся прежним. «QWERTY» показывает стандартные обозначения US QWERTY для удобства. «Коды Tecloid» — коды приложения (например KeyA)."
 
 msgid "(copy)"
 msgstr "(копия)"

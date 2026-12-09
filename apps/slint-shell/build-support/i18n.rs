@@ -223,6 +223,7 @@ pub fn validate_catalog(
                         | "F1–F24"
                         | "ID"
                         | "E-ink"
+                        | "QWERTY"
                         | "libei"
                         | "NotifyKeyboardKeycode"
                         | "GNOME CommitText"

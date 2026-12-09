@@ -216,7 +216,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                 ui.invoke_navigate(Page::Layers, MenuKind::Emoji);
             }
             4 => {
-                tab_to(&ui, "US layout");
+                tab_to(&ui, "QWERTY");
                 key(&ui, Key::RightArrow);
                 assert_eq!(ui.global::<LayersEditor>().get_label_mode(), LabelMode::Code);
                 snapshot(&ui, "keyboard-button-group");
