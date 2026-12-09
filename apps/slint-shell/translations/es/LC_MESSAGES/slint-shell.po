@@ -3795,3 +3795,12 @@ msgstr "Arrastra sobre otra tecla para intercambiar, o clic derecho para ver acc
 
 msgid "Enable"
 msgstr "Activar"
+
+msgid "Choose a key or layer active until release, or an action performed once after the hold duration."
+msgstr "Elige una tecla o capa activa hasta soltar, o una acción ejecutada una vez tras la duración de pulsación mantenida."
+
+msgid "Also hold key with layer"
+msgstr "Mantener también una tecla con la capa"
+
+msgid "Keeps a key or combination pressed for as long as the layer is active, even before any layer key is pressed (for example for Alt+Click or transparent keys). For shortcuts like Alt+Tab inside a mixed layer, use “Hold modifiers” on the layer key instead."
+msgstr "Mantiene pulsada una tecla o combinación mientras la capa esté activa, incluso antes de pulsar cualquier tecla de la capa (por ejemplo, para Alt+clic o teclas transparentes). Para atajos como Alt+Tab en una capa mixta, usa «Mantener modificadores» en la tecla de la capa."

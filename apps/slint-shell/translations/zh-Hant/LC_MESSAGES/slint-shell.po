@@ -3731,3 +3731,12 @@ msgstr "拖曳至另一個按鍵以交換，或按右鍵檢視更多動作"
 
 msgid "Enable"
 msgstr "啟用"
+
+msgid "Choose a key or layer active until release, or an action performed once after the hold duration."
+msgstr "選擇在放開前保持啟用的按鍵或圖層，或在按住達指定時間後執行一次的動作。"
+
+msgid "Also hold key with layer"
+msgstr "啟用圖層時同時按住按鍵"
+
+msgid "Keeps a key or combination pressed for as long as the layer is active, even before any layer key is pressed (for example for Alt+Click or transparent keys). For shortcuts like Alt+Tab inside a mixed layer, use “Hold modifiers” on the layer key instead."
+msgstr "只要圖層處於啟用狀態，即使尚未按下圖層內的任何按鍵，也會持續按住該按鍵或組合鍵（例如用於 Alt+點擊或透傳按鍵）。對於混合圖層中的 Alt+Tab 等快捷鍵，請改用圖層按鍵上的「按住修飾鍵」。"

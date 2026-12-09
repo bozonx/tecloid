@@ -95,6 +95,34 @@ impl Action {
         }
     }
 
+    /// Whether this action sends a keystroke with modifiers that a layer key
+    /// can keep pressed until the layer trigger is released (`holdModifiers`).
+    pub fn can_hold_modifiers(&self) -> bool {
+        match self {
+            Self::Keys(keys) => {
+                valid_held_key(keys)
+                    && super::key_catalog::chord_keys(keys).is_some_and(|keys| keys.len() > 1)
+            }
+            Self::System(id) => {
+                #[cfg(any(target_os = "linux", target_os = "windows"))]
+                {
+                    crate::mapper::system::resolve(id).is_some_and(|action| {
+                        matches!(
+                            action,
+                            crate::mapper::system::SystemAction::Keys(ks) if !ks.mods.is_empty()
+                        )
+                    })
+                }
+                #[cfg(not(any(target_os = "linux", target_os = "windows")))]
+                {
+                    crate::mapper::shortcuts::fixed_keystroke(id)
+                        .is_some_and(|ks| !ks.mods.is_empty())
+                }
+            }
+            _ => false,
+        }
+    }
+
     /// Canonical string; `None` for [`Action::Swallow`].
     pub fn format(&self) -> Option<String> {
         Some(match self {
@@ -1089,5 +1117,33 @@ mod tests {
             Some(ActionIssue::UnknownAppAction)
         );
         assert_eq!(check("pause:10"), Some(ActionIssue::PauseOutsideMacro));
+    }
+
+    #[test]
+    fn can_hold_modifiers_matches_only_shortcuts_with_modifiers() {
+        for shortcut in [
+            "Alt+Tab",
+            "Ctrl+Shift+ArrowLeft",
+            "sys:switchWindow",
+            "sys:moveWordLeft",
+        ] {
+            assert!(
+                Action::parse(Some(shortcut)).can_hold_modifiers(),
+                "{shortcut}"
+            );
+        }
+        for plain in [
+            "",
+            "KeyA",
+            "ArrowLeft",
+            "ControlLeft",
+            "text:hello",
+            "builtin:copyLineText",
+            "app:showEmojiMenu1",
+            "sys:turnOffScreen",
+        ] {
+            assert!(!Action::parse(Some(plain)).can_hold_modifiers(), "{plain}");
+        }
+        assert!(!Action::Swallow.can_hold_modifiers());
     }
 }

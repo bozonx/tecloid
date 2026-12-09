@@ -3743,3 +3743,12 @@ msgstr "別のキーにドラッグして入れ替え、または右クリック
 
 msgid "Enable"
 msgstr "有効にする"
+
+msgid "Choose a key or layer active until release, or an action performed once after the hold duration."
+msgstr "離すまで有効になるキーまたはレイヤー、あるいは長押し時間後に一度だけ実行するアクションを選択します。"
+
+msgid "Also hold key with layer"
+msgstr "レイヤーと同時にキーも押し続ける"
+
+msgid "Keeps a key or combination pressed for as long as the layer is active, even before any layer key is pressed (for example for Alt+Click or transparent keys). For shortcuts like Alt+Tab inside a mixed layer, use “Hold modifiers” on the layer key instead."
+msgstr "レイヤーが有効な間、レイヤー内のキーを押す前から指定したキーや組み合わせを押し続けます（例：Alt+クリックや透過キー用）。混在レイヤー内の Alt+Tab のようなショートカットには、代わりにレイヤーキー側の「修飾キーを押し続ける」を使用してください。"

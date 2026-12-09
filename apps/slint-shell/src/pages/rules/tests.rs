@@ -472,3 +472,55 @@ fn refresh_and_external_edits_clear_stale_conflict_status() {
         Some("KeyC")
     );
 }
+
+#[test]
+fn hold_menu_can_swallow_or_replace_layer_with_held_key_while_advanced_combines_them() {
+    let (_dir, document, ui) = editor_fixture();
+    document
+        .edit(View::Rules, |config| {
+            config.update_keymap(|keymap| {
+                keymap.layers = vec![Layer {
+                    id: "nav".into(),
+                    name: "Navigation".into(),
+                    description: None,
+                }];
+                keymap.rules[0].layer_id = "nav".into();
+                keymap.rules[0].hold_behavior = Some(HoldBehavior::Layer);
+            })
+        })
+        .unwrap();
+    let editor = ui.global::<RulesEditor>();
+
+    // Inside Advanced, picking a held key keeps the layer active as a draft.
+    editor.invoke_open_dialog(0, RuleDialog::Advanced);
+    editor.invoke_open_dialog(0, RuleDialog::Hold);
+    assert!(picker_request(&ui, false).hold_layer);
+    choose(&ui, &document, "AltLeft", None).unwrap();
+    assert_eq!(editor.get_dialog(), RuleDialog::Advanced);
+    editor.invoke_apply_advanced();
+    assert_eq!(document.read().keymap().rules[0].layer_id, "nav");
+    assert_eq!(
+        document.read().keymap().rules[0].hold_action.as_deref(),
+        Some("AltLeft")
+    );
+
+    // Outside Advanced (from the HoldField dropdown), picking a held key replaces the layer.
+    editor.invoke_open_dialog(0, RuleDialog::Hold);
+    assert!(!picker_request(&ui, false).hold_layer);
+    choose(&ui, &document, "ControlLeft", None).unwrap();
+    assert!(document.read().keymap().rules[0].layer_id.is_empty());
+    assert_eq!(
+        document.read().keymap().rules[0].hold_behavior(),
+        HoldBehavior::None
+    );
+    assert_eq!(
+        document.read().keymap().rules[0].hold_action.as_deref(),
+        Some("ControlLeft")
+    );
+
+    // Swallowing hold clears the held key and sets hold_action to None.
+    editor.invoke_open_dialog(0, RuleDialog::Layer);
+    editor.invoke_set_swallow_hold();
+    assert!(document.read().keymap().rules[0].layer_id.is_empty());
+    assert_eq!(document.read().keymap().rules[0].hold_action, None);
+}

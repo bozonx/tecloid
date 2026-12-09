@@ -3781,3 +3781,12 @@ msgstr "Húzza egy másik billentyűre a cseréhez, vagy kattintson jobb gombbal
 
 msgid "Enable"
 msgstr "Engedélyezés"
+
+msgid "Choose a key or layer active until release, or an action performed once after the hold duration."
+msgstr "Válasszon elengedésig aktív billentyűt vagy réteget, vagy a nyomva tartás ideje után egyszer lefutó műveletet."
+
+msgid "Also hold key with layer"
+msgstr "Billentyű nyomva tartása a réteggel együtt"
+
+msgid "Keeps a key or combination pressed for as long as the layer is active, even before any layer key is pressed (for example for Alt+Click or transparent keys). For shortcuts like Alt+Tab inside a mixed layer, use “Hold modifiers” on the layer key instead."
+msgstr "Mindaddig lenyomva tart egy billentyűt vagy kombinációt, amíg a réteg aktív, még bármely rétegbillentyű lenyomása előtt (például Alt+kattintáshoz vagy átlátszó billentyűkhöz). Vegyes rétegben az Alt+Tab jellegű parancsokhoz inkább a rétegbillentyű „Módosítók nyomva tartása” opcióját használja."

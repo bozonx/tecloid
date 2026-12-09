@@ -3833,3 +3833,12 @@ msgstr "Glisser sur une autre touche pour échanger, ou clic droit pour les acti
 
 msgid "Enable"
 msgstr "Activer"
+
+msgid "Choose a key or layer active until release, or an action performed once after the hold duration."
+msgstr "Choisissez une touche ou une couche active jusqu’au relâchement, ou une action exécutée une fois après la durée de maintien."
+
+msgid "Also hold key with layer"
+msgstr "Maintenir aussi une touche avec la couche"
+
+msgid "Keeps a key or combination pressed for as long as the layer is active, even before any layer key is pressed (for example for Alt+Click or transparent keys). For shortcuts like Alt+Tab inside a mixed layer, use “Hold modifiers” on the layer key instead."
+msgstr "Maintient une touche ou une combinaison enfoncée tant que la couche est active, avant même d’appuyer sur une touche de la couche (par exemple pour Alt+clic ou les touches transparentes). Pour les raccourcis comme Alt+Tab dans une couche mixte, utilisez plutôt « Maintenir les modificateurs » sur la touche de la couche."

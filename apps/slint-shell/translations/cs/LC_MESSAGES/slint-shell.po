@@ -3798,3 +3798,12 @@ msgstr "Přetáhněte na jinou klávesu pro prohození, nebo klikněte pravým t
 
 msgid "Enable"
 msgstr "Povolit"
+
+msgid "Choose a key or layer active until release, or an action performed once after the hold duration."
+msgstr "Vyberte klávesu nebo vrstvu aktivní do uvolnění, nebo akci provedenou jednou po uplynutí doby podržení."
+
+msgid "Also hold key with layer"
+msgstr "Spolu s vrstvou držet také klávesu"
+
+msgid "Keeps a key or combination pressed for as long as the layer is active, even before any layer key is pressed (for example for Alt+Click or transparent keys). For shortcuts like Alt+Tab inside a mixed layer, use “Hold modifiers” on the layer key instead."
+msgstr "Drží klávesu nebo kombinaci stisknutou po celou dobu aktivity vrstvy, ještě před stiskem jakékoli klávesy ve vrstvě (například pro Alt+kliknutí nebo průhledné klávesy). Pro zkratky jako Alt+Tab ve smíšené vrstvě použijte místo toho volbu „Držet modifikátory“ na klávese vrstvy."

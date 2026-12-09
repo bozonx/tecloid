@@ -3779,3 +3779,12 @@ msgstr "Değiştirmek için başka bir tuşa sürükleyin veya eylemler için sa
 
 msgid "Enable"
 msgstr "Etkinleştir"
+
+msgid "Choose a key or layer active until release, or an action performed once after the hold duration."
+msgstr "Bırakılana kadar etkin kalacak bir tuş veya katman ya da basılı tutma süresinden sonra bir kez çalışacak bir eylem seçin."
+
+msgid "Also hold key with layer"
+msgstr "Katmanla birlikte tuşu da basılı tut"
+
+msgid "Keeps a key or combination pressed for as long as the layer is active, even before any layer key is pressed (for example for Alt+Click or transparent keys). For shortcuts like Alt+Tab inside a mixed layer, use “Hold modifiers” on the layer key instead."
+msgstr "Katman etkin olduğu sürece, herhangi bir katman tuşuna basılmadan önce bile bir tuşu veya kombinasyonu basılı tutar (örneğin Alt+tıklama veya şeffaf tuşlar için). Karma katmandaki Alt+Tab gibi kısayollar için bunun yerine katman tuşunda “Değiştiricileri basılı tut” seçeneğini kullanın."

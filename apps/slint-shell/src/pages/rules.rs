@@ -448,7 +448,12 @@ fn set_property(rule: &mut KeyRule, property: RuleDialog, value: &str) -> Result
             rule.layer_id = value.into();
         }
         RuleDialog::Tap => rule.tap_action = Some(value.into()),
-        RuleDialog::Hold => rule.hold_action = Some(value.into()),
+        RuleDialog::Hold => {
+            if !value.is_empty() {
+                set_hold_behavior(rule, HoldBehavior::None);
+            }
+            rule.hold_action = Some(value.into());
+        }
         RuleDialog::LongHold => {
             if !value.is_empty() {
                 set_hold_behavior(rule, HoldBehavior::Action);
@@ -552,7 +557,8 @@ pub(super) fn picker_request(ui: &SettingsWindow, key_only: bool) -> super::pick
     // The advanced dialog chooses "trigger itself" / "nothing" for the
     // held key; the picker only picks the key.
     let held_key = field == RuleDialog::Hold;
-    let hold_layer = held_key && !editor.get_layer().is_empty();
+    let hold_layer =
+        held_key && editor.get_dialog() == RuleDialog::Advanced && !editor.get_layer().is_empty();
     super::picker::PickerRequest {
         title: match field {
             RuleDialog::DoubleTap => PickerTitle::DoubleTap,
@@ -868,6 +874,15 @@ pub(super) fn bind(ui: &SettingsWindow, document: &Rc<Document>) {
         if let Some(index) = editable(&ui, &doc) {
             let _ = change_rule(&ui, &doc, index, true, |rule| {
                 set_hold_behavior(rule, hold_behavior(mode));
+            });
+        }
+    });
+
+    on!(ui, editor.on_set_swallow_hold, doc = document => |ui| {
+        if let Some(index) = editable(&ui, &doc) {
+            let _ = change_rule(&ui, &doc, index, true, |rule| {
+                set_hold_behavior(rule, HoldBehavior::None);
+                rule.hold_action = None;
             });
         }
     });

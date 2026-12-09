@@ -3506,3 +3506,12 @@ msgstr "Перетащите на другую клавишу, чтобы пом
 
 msgid "Enable"
 msgstr "Включить"
+
+msgid "Choose a key or layer active until release, or an action performed once after the hold duration."
+msgstr "Выберите клавишу или слой, активные до отпускания, либо действие, выполняемое один раз после заданного времени удержания."
+
+msgid "Also hold key with layer"
+msgstr "Также зажимать клавишу вместе со слоем"
+
+msgid "Keeps a key or combination pressed for as long as the layer is active, even before any layer key is pressed (for example for Alt+Click or transparent keys). For shortcuts like Alt+Tab inside a mixed layer, use “Hold modifiers” on the layer key instead."
+msgstr "Держит клавишу или сочетание зажатым всё время, пока активен слой, даже до нажатия клавиш внутри слоя (например, для Alt+клик или прозрачных клавиш). Для сочетаний вроде Alt+Tab в смешанном слое используйте флажок «Удерживать модификаторы» у самой клавиши слоя."

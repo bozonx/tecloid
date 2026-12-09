@@ -3803,3 +3803,12 @@ msgstr "Σύρετε σε άλλο πλήκτρο για ανταλλαγή ή �
 
 msgid "Enable"
 msgstr "Ενεργοποίηση"
+
+msgid "Choose a key or layer active until release, or an action performed once after the hold duration."
+msgstr "Επιλέξτε ένα πλήκτρο ή επίπεδο ενεργό μέχρι την απελευθέρωση, ή μια ενέργεια που εκτελείται μία φορά μετά τη διάρκεια παρατεταμένου πατήματος."
+
+msgid "Also hold key with layer"
+msgstr "Κράτημα πλήκτρου μαζί με το επίπεδο"
+
+msgid "Keeps a key or combination pressed for as long as the layer is active, even before any layer key is pressed (for example for Alt+Click or transparent keys). For shortcuts like Alt+Tab inside a mixed layer, use “Hold modifiers” on the layer key instead."
+msgstr "Κρατά πατημένο ένα πλήκτρο ή συνδυασμό όσο είναι ενεργό το επίπεδο, ακόμη και πριν πατηθεί οποιοδήποτε πλήκτρο του επιπέδου (π.χ. για Alt+κλικ ή διαφανή πλήκτρα). Για συντομεύσεις όπως Alt+Tab σε μικτό επίπεδο, χρησιμοποιήστε αντ’ αυτού το «Κράτημα τροποποιητών» στο πλήκτρο του επιπέδου."

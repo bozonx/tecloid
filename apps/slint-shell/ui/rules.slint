@@ -85,6 +85,8 @@ export global RulesEditor {
     /// Change a property of the selected rule in place.
     /// Change what holding the selected rule's trigger does.
     callback set-hold-mode(HoldBehavior);
+    /// Swallow holding the selected rule's trigger (neither layer nor key).
+    callback set-swallow-hold();
     /// Open `dialog` for rule `index`.
     callback open-dialog(int, RuleDialog);
     /// Apply `value` to `field` of the selected rule.
@@ -173,8 +175,8 @@ component RuleCell inherits VerticalLayout {
     }
 }
 
-/// What holding the trigger does: nothing, a layer, or a long-hold action,
-/// all picked from one menu.
+/// What holding the trigger does: trigger itself, swallow, another key/chord,
+/// a layer, or a long-hold action, all picked from one menu.
 component HoldField inherits VerticalLayout {
     padding: 0px;
     in property <int> rule-index;
@@ -191,25 +193,13 @@ component HoldField inherits VerticalLayout {
     private property <length> scroll-y;
     private property <int> count: RulesEditor.layer-items.length;
     private property <bool> action-available: AppState.in-development;
+    private property <bool> native-hold-available: !root.rule.swallow-tap && (!root.rule.is-chord || root.rule.tap == "");
     private property <length> list-height: min(216px, max(Theme.control-height-l, root.count * Theme.control-height-l));
     min-width: 0px;
     preferred-width: 0px;
     horizontal-stretch: 1;
     spacing: Theme.space-xs;
     function close-menu() { menu.close(); RulesEditor.dialog = RuleDialog.none; RulesEditor.refresh(); field-focus.focus(); }
-    // Menu entries: 0 = nothing, 1..count = layers, count + 1 = action.
-    function choose(index: int) {
-        if index == 0 {
-            RulesEditor.set-hold-mode(HoldBehavior.none);
-            root.close-menu();
-        } else if index <= root.count {
-            RulesEditor.choose(RulesEditor.layer-items[index - 1].id);
-            if RulesEditor.dialog == RuleDialog.none { field-focus.focus(); menu.close(); }
-        } else if root.action-available {
-            root.close-menu();
-            RulesEditor.open-dialog(root.rule-index, RuleDialog.long-hold);
-        }
-    }
     function reveal() {
         if RulesEditor.layer-highlight < 1 || RulesEditor.layer-highlight > root.count { return; }
         let top = (RulesEditor.layer-highlight - 1) * Theme.control-height-l;
@@ -227,8 +217,10 @@ component HoldField inherits VerticalLayout {
         KeyboardFocus.focus-checked();
         root.reveal();
     }
-    private property <bool> unassigned: root.rule.hold-mode == HoldBehavior.none || (!AppState.in-development && root.rule.hold-mode == HoldBehavior.action);
-    FormLabel { muted: root.unassigned; text: @tr("When held"); info: @tr("Choose a layer active until release, or an action performed once after the hold duration."); }
+    private property <bool> held-key: root.rule.hold-mode == HoldBehavior.none && root.rule.hold != "";
+    private property <bool> swallowed: root.rule.hold-mode == HoldBehavior.none && root.rule.hold == "" && root.rule.swallow-hold;
+    private property <bool> unassigned: (root.rule.hold-mode == HoldBehavior.none && root.rule.hold == "" && !root.rule.swallow-hold) || (!AppState.in-development && root.rule.hold-mode == HoldBehavior.action);
+    FormLabel { muted: root.unassigned; text: @tr("When held"); info: @tr("Choose a key or layer active until release, or an action performed once after the hold duration."); }
     field := Rectangle {
         min-width: 0px; height: Theme.control-height; border-radius: Theme.radius;
         // Unassigned: quiet button without a frame, like FieldButton's `ghost`.
@@ -238,19 +230,22 @@ component HoldField inherits VerticalLayout {
         background: touch.has-hover ? Theme.hover : root.unassigned ? transparent : Theme.surface;
         opacity: root.enabled ? 1 : 0.5;
         accessible-role: combobox; accessible-label: @tr("When held");
-        accessible-value: root.unassigned ? @tr("Nothing") : value-text.text; accessible-expandable: true; accessible-expanded: menu.is-open;
+        accessible-value: root.unassigned ? (root.native-hold-available ? @tr("Trigger itself") : @tr("Nothing")) : value-text.text; accessible-expandable: true; accessible-expanded: menu.is-open;
         accessible-action-expand => { root.open-menu(); }
         forward-focus: field-focus;
         HorizontalLayout { padding-left: Theme.space-m-plus; padding-right: Theme.space-m-plus; spacing: Theme.space-s;
             if root.unassigned: VerticalLayout { alignment: center; Image { width: 14px; height: 14px; source: @image-url("icons/plus.svg"); colorize: Theme.muted; } }
+            if root.held-key: CategoryIcon { category: root.rule.hold-category; }
             if root.rule.hold-mode == HoldBehavior.layer: VerticalLayout { alignment: center; Image { width: 16px; height: 16px; source: @image-url("icons/layers.svg"); colorize: Theme.muted; } }
             if AppState.in-development && root.rule.hold-mode == HoldBehavior.action && root.rule.long-hold != "": CategoryIcon { category: root.rule.long-hold-category; }
             value-text := Text {
                 min-width: 0px; horizontal-stretch: 1; vertical-alignment: center; overflow: elide;
-                text: root.rule.hold-mode == HoldBehavior.layer ? (root.rule.layer != "" ? root.rule.layer : @tr("Choose layer"))
+                text: root.held-key ? root.rule.hold
+                    : root.swallowed ? @tr("Swallow")
+                    : root.rule.hold-mode == HoldBehavior.layer ? (root.rule.layer != "" ? root.rule.layer : @tr("Choose layer"))
                     : AppState.in-development && root.rule.hold-mode == HoldBehavior.action ? (root.rule.long-hold != "" ? root.rule.long-hold : @tr("Choose action"))
                     : @tr("Assign action");
-                color: (root.rule.hold-mode == HoldBehavior.layer && root.rule.layer != "") || (AppState.in-development && root.rule.hold-mode == HoldBehavior.action && root.rule.long-hold != "") ? Theme.text : Theme.muted;
+                color: root.held-key || (root.rule.hold-mode == HoldBehavior.layer && root.rule.layer != "") || (AppState.in-development && root.rule.hold-mode == HoldBehavior.action && root.rule.long-hold != "") ? Theme.text : Theme.muted;
             }
             if !root.unassigned: VerticalLayout { alignment: center; Image { width: 12px; height: 12px; source: @image-url("icons/chevron-down.svg"); colorize: Theme.muted; } }
         }
@@ -274,7 +269,27 @@ component HoldField inherits VerticalLayout {
                     return reject;
                 }
                 popup-content := MenuSurface { inset: Theme.space-m; gap: Theme.space-s;
-                        DropdownMenuItem { text: @tr("Nothing"); checked: root.rule.hold-mode == HoldBehavior.none;  clicked => { root.choose(0); } }
+                        if root.native-hold-available: DropdownMenuItem {
+                            text: @tr("Trigger itself");
+                            checked: root.rule.hold-mode == HoldBehavior.none && root.rule.hold == "" && !root.rule.swallow-hold;
+                            clicked => { RulesEditor.set-hold-mode(HoldBehavior.none); root.close-menu(); }
+                        }
+                        if root.native-hold-available: DropdownMenuItem {
+                            text: @tr("Swallow");
+                            checked: root.swallowed;
+                            clicked => { RulesEditor.set-swallow-hold(); root.close-menu(); }
+                        }
+                        if !root.native-hold-available: DropdownMenuItem {
+                            text: @tr("Nothing");
+                            checked: root.rule.hold-mode == HoldBehavior.none && root.rule.hold == "";
+                            clicked => { RulesEditor.set-swallow-hold(); root.close-menu(); }
+                        }
+                        DropdownMenuItem {
+                            has-icon: true; icon: @image-url("icons/keyboard.svg");
+                            text: root.held-key ? @tr("{} — change…", root.rule.hold) : @tr("Other key or combination…");
+                            checked: root.held-key;
+                            clicked => { root.close-menu(); RulesEditor.open-dialog(root.rule-index, RuleDialog.hold); }
+                        }
                         Divider {}
                         MenuLabel { text: @tr("Layers"); }
                         ScrollView { height: root.list-height; vertical-stretch: 0; viewport-width: self.visible-width; viewport-y <=> root.scroll-y;
@@ -283,7 +298,10 @@ component HoldField inherits VerticalLayout {
                                     text: item.label; has-icon: true; icon: @image-url("icons/layers.svg");
                                     checked: root.rule.hold-mode == HoldBehavior.layer && RulesEditor.layer-id == item.id;
 
-                                    clicked => { root.choose(index + 1); }
+                                    clicked => {
+                                        RulesEditor.choose(item.id);
+                                        if RulesEditor.dialog == RuleDialog.none { field-focus.focus(); menu.close(); }
+                                    }
                                 }
                                 if root.count == 0: DropdownMenuItem { text: @tr("Layer not found"); enabled: false; }
                             }
@@ -301,7 +319,7 @@ component HoldField inherits VerticalLayout {
                             text: AppState.in-development && root.rule.hold-mode == HoldBehavior.action && root.rule.long-hold != "" ? @tr("Assign action") + ": " + root.rule.long-hold : @tr("Assign action") + "…";
                             checked: root.rule.hold-mode == HoldBehavior.action;
                             highlighted: RulesEditor.layer-highlight == root.count + 1;
-                            clicked => { root.choose(root.count + 1); }
+                            clicked => { root.close-menu(); RulesEditor.open-dialog(root.rule-index, RuleDialog.long-hold); }
                         }
                         if RulesEditor.status.id != "": StatusText { status: RulesEditor.status; }
                 }
@@ -324,9 +342,7 @@ export component RulesPage inherits PageLayout {
             rule.retro-tap != "" ? @tr("Late tap, ms: {}", rule.retro-tap) : "");
     }
     pure function held-text(rule: RuleRow) -> string {
-        return rule.hold-mode == HoldBehavior.action ? ""
-            : rule.hold != "" ? @tr("Holds {}", rule.hold)
-            : rule.hold-mode == HoldBehavior.none && rule.swallow-hold ? @tr("Holds nothing") : "";
+        return rule.hold-mode == HoldBehavior.layer && rule.hold != "" ? @tr("Holds {}", rule.hold) : "";
     }
     pure function join(first: string, second: string) -> string {
         return first == "" ? second : second == "" ? first : first + " · " + second;
@@ -447,25 +463,19 @@ export component RuleDialogOverlay inherits FocusScope {
             preferred-height: advanced-form.preferred-height;
             advanced-form := VerticalLayout { spacing: Theme.space-3xl; alignment: start;
                 private property <bool> long-hold: RulesEditor.hold-mode == HoldBehavior.action;
-                if AppState.in-development || !advanced-form.long-hold: held-form := ResettableField {
-                    label: @tr("Hold key or combination");
-                    info: @tr("The key or combination stays pressed until you release the trigger. Choose modifiers plus one main key, for example Ctrl+KeyC.");
-                    active: !advanced-form.long-hold;
-                    inactive-reason: @tr("Not used when holding performs a long-hold action.");
+                if RulesEditor.hold-mode == HoldBehavior.layer: held-form := ResettableField {
+                    label: @tr("Also hold key with layer");
+                    info: @tr("Keeps a key or combination pressed for as long as the layer is active, even before any layer key is pressed (for example for Alt+Click or transparent keys). For shortcuts like Alt+Tab inside a mixed layer, use “Hold modifiers” on the layer key instead.");
                     resettable: false;
                     ButtonGroup {
-                        private property <bool> native-hold: RulesEditor.hold-mode == HoldBehavior.none && !RulesEditor.swallow-tap;
-                        enabled: held-form.active;
-                        labels: self.native-hold
-                            ? [@tr("Trigger itself"), @tr("Nothing"), RulesEditor.hold != "" ? @tr("{} — change…", RulesEditor.hold) : @tr("Other key or combination…")]
-                            : [@tr("Nothing"), RulesEditor.hold != "" ? @tr("{} — change…", RulesEditor.hold) : @tr("Other key or combination…")];
-                        selected-index: RulesEditor.hold != "" ? (self.native-hold ? 2 : 1) : self.native-hold && RulesEditor.swallow-hold ? 1 : 0;
+                        labels: [@tr("Nothing"), RulesEditor.hold != "" ? @tr("{} — change…", RulesEditor.hold) : @tr("Other key or combination…")];
+                        selected-index: RulesEditor.hold != "" ? 1 : 0;
                         selected(index) => {
-                            if index == (self.native-hold ? 2 : 1) {
+                            if index == 1 {
                                 RulesEditor.open-dialog(RulesEditor.selected, RuleDialog.hold);
                             } else {
                                 RulesEditor.hold = "";
-                                RulesEditor.swallow-hold = !self.native-hold || index == 1;
+                                RulesEditor.swallow-hold = true;
                             }
                         }
                     }

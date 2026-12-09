@@ -121,6 +121,43 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                 })
             })
             .unwrap();
+        ui.window().take_snapshot().unwrap();
+        {
+            let mut pending = vec![ItemRc::new_root(
+                WindowInner::from_pub(ui.window()).component(),
+            )];
+            let mut found = false;
+            while let Some(item) = pending.pop() {
+                if item.is_visible()
+                    && item.accessible_role() == AccessibleRole::Combobox
+                    && item
+                        .accessible_string_property(AccessibleStringProperty::Label)
+                        .as_deref()
+                        == Some("When held")
+                {
+                    assert_eq!(
+                        item.accessible_string_property(AccessibleStringProperty::Value)
+                            .as_deref(),
+                        Some("Nothing"),
+                        "swallowed tap must not offer native hold"
+                    );
+                    found = true;
+                }
+                let mut child = item.first_child();
+                while let Some(next) = child {
+                    child = next.next_sibling();
+                    pending.push(next);
+                }
+            }
+            assert!(found, "When held combobox must be visible");
+        }
+        document
+            .edit(View::Library, |config| {
+                config.update_keymap(|keymap| {
+                    keymap.rules[0].layer_id = "nav".into();
+                })
+            })
+            .unwrap();
         click_control(&ui, AccessibleRole::Button, "Advanced rule options");
         assert_eq!(editor.get_dialog(), RuleDialog::Advanced);
         assert_suppressed_hold_choices(&ui);

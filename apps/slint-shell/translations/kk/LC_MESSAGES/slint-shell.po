@@ -3776,3 +3776,12 @@ msgstr "Ауыстыру үшін басқа пернеге сүйреңіз н�
 
 msgid "Enable"
 msgstr "Қосу"
+
+msgid "Choose a key or layer active until release, or an action performed once after the hold duration."
+msgstr "Жібергенше белсенді болатын пернені немесе қабатты, не ұстап тұру уақытынан кейін бір рет орындалатын әрекетті таңдаңыз."
+
+msgid "Also hold key with layer"
+msgstr "Қабатпен бірге пернені де басып тұру"
+
+msgid "Keeps a key or combination pressed for as long as the layer is active, even before any layer key is pressed (for example for Alt+Click or transparent keys). For shortcuts like Alt+Tab inside a mixed layer, use “Hold modifiers” on the layer key instead."
+msgstr "Қабат белсенді болған бүкіл уақыт бойы, қабат ішіндегі пернелер басылмай тұрып та пернені немесе тіркесімді басулы ұстайды (мысалы, Alt+шерту немесе мөлдір пернелер үшін). Аралас қабаттағы Alt+Tab сияқты тіркесімдер үшін оның орнына қабат пернесіндегі «Модификаторларды ұстап тұру» опциясын пайдаланыңыз."

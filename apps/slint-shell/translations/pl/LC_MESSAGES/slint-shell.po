@@ -3807,3 +3807,12 @@ msgstr "Przeciągnij na inny klawisz, aby zamienić, lub kliknij prawym przycisk
 
 msgid "Enable"
 msgstr "Włącz"
+
+msgid "Choose a key or layer active until release, or an action performed once after the hold duration."
+msgstr "Wybierz klawisz lub warstwę aktywną do puszczenia albo akcję wykonywaną raz po czasie przytrzymania."
+
+msgid "Also hold key with layer"
+msgstr "Przytrzymuj też klawisz razem z warstwą"
+
+msgid "Keeps a key or combination pressed for as long as the layer is active, even before any layer key is pressed (for example for Alt+Click or transparent keys). For shortcuts like Alt+Tab inside a mixed layer, use “Hold modifiers” on the layer key instead."
+msgstr "Utrzymuje wciśnięty klawisz lub kombinację przez cały czas aktywności warstwy, jeszcze przed naciśnięciem jakiegokolwiek klawisza warstwy (np. dla Alt+kliknięcie lub klawiszy przezroczystych). Dla skrótów takich jak Alt+Tab w warstwie mieszanej użyj zamiast tego opcji „Przytrzymuj modyfikatory” na klawiszu warstwy."

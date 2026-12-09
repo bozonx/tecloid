@@ -376,6 +376,7 @@ pub(super) fn refresh(
     );
     picker.set_value_category(category_for_value(&value));
     let action = Action::parse(Some(value.as_str()));
+    picker.set_can_hold_modifiers(action.can_hold_modifiers());
     let text = match &action {
         Action::Text(text) => text.as_str(),
         _ => "",
@@ -551,7 +552,8 @@ pub(super) fn apply(
     };
     let choice = || layers::Choice {
         ignore: swallow,
-        hold_modifiers: picker.get_hold_modifiers(),
+        hold_modifiers: picker.get_hold_modifiers()
+            && Action::parse(Some(value.as_str())).can_hold_modifiers(),
         command: command.clone(),
     };
     let result = match target {

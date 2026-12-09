@@ -3821,3 +3821,12 @@ msgstr "Trageți pe altă tastă pentru a schimba sau faceți clic dreapta pentr
 
 msgid "Enable"
 msgstr "Activează"
+
+msgid "Choose a key or layer active until release, or an action performed once after the hold duration."
+msgstr "Alege o tastă sau un strat activ până la eliberare, ori o acțiune executată o dată după durata de menținere."
+
+msgid "Also hold key with layer"
+msgstr "Menține și o tastă împreună cu stratul"
+
+msgid "Keeps a key or combination pressed for as long as the layer is active, even before any layer key is pressed (for example for Alt+Click or transparent keys). For shortcuts like Alt+Tab inside a mixed layer, use “Hold modifiers” on the layer key instead."
+msgstr "Menține apăsată o tastă sau o combinație cât timp stratul este activ, chiar înainte de apăsarea vreunei taste din strat (de exemplu pentru Alt+clic sau taste transparente). Pentru scurtături precum Alt+Tab într-un strat mixt, folosește în schimb «Menține modificatorii» pe tasta din strat."

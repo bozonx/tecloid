@@ -3804,3 +3804,12 @@ msgstr "Povucite na drugu tipku za zamjenu ili kliknite desnom tipkom za radnje"
 
 msgid "Enable"
 msgstr "Omogući"
+
+msgid "Choose a key or layer active until release, or an action performed once after the hold duration."
+msgstr "Odaberite tipku ili sloj aktivan do otpuštanja ili radnju koja se izvršava jednom nakon trajanja držanja."
+
+msgid "Also hold key with layer"
+msgstr "Također drži tipku zajedno sa slojem"
+
+msgid "Keeps a key or combination pressed for as long as the layer is active, even before any layer key is pressed (for example for Alt+Click or transparent keys). For shortcuts like Alt+Tab inside a mixed layer, use “Hold modifiers” on the layer key instead."
+msgstr "Drži tipku ili kombinaciju pritisnutom sve dok je sloj aktivan, čak i prije pritiska bilo koje tipke sloja (npr. za Alt+klik ili prozirne tipke). Za prečace poput Alt+Tab unutar mješovitog sloja umjesto toga upotrijebite „Drži modifikatore“ na tipki sloja."

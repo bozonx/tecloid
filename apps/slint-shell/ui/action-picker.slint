@@ -20,6 +20,8 @@ export global ActionPicker {
     in-out property <bool> layer-action;
     /// A layer key's keystroke keeps its modifiers pressed until the layer is released.
     in-out property <bool> hold-modifiers;
+    /// Whether the chosen action has modifiers that `hold-modifiers` can hold.
+    in property <bool> can-hold-modifiers;
     in-out property <bool> rule-action;
     in property <bool> allow-default;
     in property <bool> allow-swallow;
@@ -261,7 +263,12 @@ export component PickerOverlay inherits DialogFrame {
                 if ActionPicker.layer-action && !ActionPicker.key-only: HorizontalLayout { padding: 0px; padding-left: Theme.space-m; spacing: Theme.space-l; horizontal-stretch: 0;
                     Rectangle { width: 1px; background: Theme.border; }
                     HorizontalLayout { padding: 0px; spacing: Theme.space-xs;
-                        CheckBox { text: @tr("Hold modifiers"); checked <=> ActionPicker.hold-modifiers; }
+                        CheckBox {
+                            text: @tr("Hold modifiers");
+                            enabled: ActionPicker.can-hold-modifiers;
+                            checked: ActionPicker.can-hold-modifiers && ActionPicker.hold-modifiers;
+                            toggled => { ActionPicker.hold-modifiers = self.checked; }
+                        }
                         VerticalLayout { alignment: center; InfoTip { text: @tr("Keep modifiers held until the layer is released") + ". " + @tr("For a combination such as Alt+Tab: Alt stays pressed while you press the key again and is released together with the layer key, so the window switcher stays open."); } }
                     }
                 }

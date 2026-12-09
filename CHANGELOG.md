@@ -6,6 +6,7 @@ New entries go under `[Unreleased]`; `cargo release` turns it into a dated versi
 
 ## [Unreleased]
 
+- Rules editor: moved choosing a held key or combination, swallowing hold, or keeping the trigger itself directly into the "When held" dropdown (and displaying held keys or "Swallow" right in the rule card instead of leaving the field looking unassigned); narrowed the "Advanced rule options" held-key setting to layer rules ("Also hold key with layer"); and enabled the layer key "Hold modifiers" checkbox in the Action Picker only for shortcuts that actually have modifiers.
 - In the bundled Left Hand Control keymap, swapped `KeyO` and `KeyP` on the Desktop layer so `KeyO` is `ZoomOut` and `KeyP` is `ZoomIn` (matching the left-is-less, right-is-more layout of brightness and volume).
 
 - Emoji and Quick actions popups now match cell hotkeys strictly by physical left-hand key codes without falling back to typed letters, preventing right-hand keys in non-QWERTY layouts (such as Dvorak or Colemak) from triggering cells.

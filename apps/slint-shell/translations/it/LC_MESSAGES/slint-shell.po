@@ -3817,3 +3817,12 @@ msgstr "Trascina su un altro tasto per scambiare, o clic destro per le azioni"
 
 msgid "Enable"
 msgstr "Attiva"
+
+msgid "Choose a key or layer active until release, or an action performed once after the hold duration."
+msgstr "Scegli un tasto o un livello attivo fino al rilascio, oppure un’azione eseguita una volta dopo la durata di pressione prolungata."
+
+msgid "Also hold key with layer"
+msgstr "Tieni premuto anche un tasto con il livello"
+
+msgid "Keeps a key or combination pressed for as long as the layer is active, even before any layer key is pressed (for example for Alt+Click or transparent keys). For shortcuts like Alt+Tab inside a mixed layer, use “Hold modifiers” on the layer key instead."
+msgstr "Mantiene premuto un tasto o una combinazione finché il livello è attivo, anche prima di premere qualsiasi tasto del livello (ad esempio per Alt+clic o tasti trasparenti). Per scorciatoie come Alt+Tab in un livello misto, usa invece «Mantieni modificatori» sul tasto del livello."

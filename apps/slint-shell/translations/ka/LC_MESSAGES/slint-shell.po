@@ -3776,3 +3776,12 @@ msgstr "გადაათრიეთ სხვა კლავიშზე გ
 
 msgid "Enable"
 msgstr "ჩართვა"
+
+msgid "Choose a key or layer active until release, or an action performed once after the hold duration."
+msgstr "აირჩიეთ ღილაკი ან ფენა, რომელიც აქტიურია გაშვებამდე, ან მოქმედება, რომელიც ერთხელ სრულდება დაჭერის დროის შემდეგ."
+
+msgid "Also hold key with layer"
+msgstr "ფენასთან ერთად ღილაკის დაჭერაც"
+
+msgid "Keeps a key or combination pressed for as long as the layer is active, even before any layer key is pressed (for example for Alt+Click or transparent keys). For shortcuts like Alt+Tab inside a mixed layer, use “Hold modifiers” on the layer key instead."
+msgstr "ინარჩუნებს ღილაკს ან კომბინაციას დაჭერილს მთელი დროის განმავლობაში, სანამ ფენა აქტიურია, ფენის ღილაკზე დაჭერამდეც კი (მაგალითად, Alt+დაწკაპუნებისთვის ან გამჭვირვალე ღილაკებისთვის). შერეულ ფენაში Alt+Tab-ის მსგავსი კომბინაციებისთვის ამის ნაცვლად ფენის ღილაკზე გამოიყენეთ «მოდიფიკატორების დაჭერა»."

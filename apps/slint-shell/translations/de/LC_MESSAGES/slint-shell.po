@@ -3849,3 +3849,12 @@ msgstr "Auf eine andere Taste ziehen zum Tauschen oder Rechtsklick für Aktionen
 
 msgid "Enable"
 msgstr "Aktivieren"
+
+msgid "Choose a key or layer active until release, or an action performed once after the hold duration."
+msgstr "Wählen Sie eine Taste oder Ebene, die bis zum Loslassen aktiv bleibt, oder eine Aktion, die nach der Haltedauer einmal ausgeführt wird."
+
+msgid "Also hold key with layer"
+msgstr "Taste zusätzlich mit Ebene gedrückt halten"
+
+msgid "Keeps a key or combination pressed for as long as the layer is active, even before any layer key is pressed (for example for Alt+Click or transparent keys). For shortcuts like Alt+Tab inside a mixed layer, use “Hold modifiers” on the layer key instead."
+msgstr "Hält eine Taste oder Tastenkombination gedrückt, solange die Ebene aktiv ist, noch bevor eine Ebenentaste gedrückt wird (z. B. für Alt+Klick oder transparente Tasten). Verwenden Sie für Kürzel wie Alt+Tab in einer gemischten Ebene stattdessen „Modifikatoren halten“ auf der Ebenentaste."

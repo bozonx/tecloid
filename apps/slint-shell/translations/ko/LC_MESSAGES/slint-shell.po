@@ -3732,3 +3732,12 @@ msgstr "다른 키로 끌어다 놓아 바꾸거나 마우스 오른쪽 버튼�
 
 msgid "Enable"
 msgstr "활성화"
+
+msgid "Choose a key or layer active until release, or an action performed once after the hold duration."
+msgstr "놓을 때까지 활성 상태가 되는 키나 레이어, 또는 길게 누른 시간 후 한 번 실행되는 동작을 선택합니다."
+
+msgid "Also hold key with layer"
+msgstr "레이어와 함께 키도 길게 누르기"
+
+msgid "Keeps a key or combination pressed for as long as the layer is active, even before any layer key is pressed (for example for Alt+Click or transparent keys). For shortcuts like Alt+Tab inside a mixed layer, use “Hold modifiers” on the layer key instead."
+msgstr "레이어가 활성화된 동안 레이어 안의 키를 누르기 전부터 지정한 키나 조합을 계속 누른 상태로 유지합니다(예: Alt+클릭 또는 투명 키). 혼합 레이어 안의 Alt+Tab 같은 단축키에는 대신 레이어 키의 ‘수정자 키 유지’를 사용하세요."
