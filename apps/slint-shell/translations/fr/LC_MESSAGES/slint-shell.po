@@ -3468,8 +3468,8 @@ msgstr "Capture annulée."
 msgid "Captured: {}"
 msgstr "Capturé : {}"
 
-msgid "Ctrl+X, then Ctrl+V on another key: swap their assignments"
-msgstr "Ctrl+X, puis Ctrl+V sur une autre touche : échanger leurs affectations"
+msgid "Ctrl+X, then Ctrl+V on another key: move its assignment"
+msgstr "Ctrl+X puis Ctrl+V sur une autre touche : déplacer son attribution"
 
 msgid "Activated by:"
 msgstr "Activé par :"
@@ -3830,3 +3830,6 @@ msgstr "dès l'appui"
 
 msgid "Drag onto another key to swap, or right-click for actions"
 msgstr "Glisser sur une autre touche pour échanger, ou clic droit pour les actions"
+
+msgid "Enable"
+msgstr "Activer"

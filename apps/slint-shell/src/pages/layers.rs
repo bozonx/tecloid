@@ -419,7 +419,7 @@ pub(super) fn bind(ui: &SettingsWindow, document: &Rc<Document>) {
             return;
         };
         let _ = change(&ui, &doc, |config| {
-            config.swap_layer_keys_between(from_layer.as_str(), from, &to_layer, to)
+            config.move_layer_key(from_layer.as_str(), from, &to_layer, to)
         });
     });
     on!(ui, editor.on_clear_key, doc = document => |ui, index| {
@@ -1159,8 +1159,9 @@ mod tests {
             KeyAssignment::Action("F1".into())
         );
 
-        // Move across layers (switch to first layer and move KeyQ from second layer onto KeyE).
+        // Move across layers onto an occupied key: source is cleared and target is replaced.
         editor.invoke_choose(0);
+        assign(&ui, &document, e, "F2", choice(false, false)).unwrap();
         editor.invoke_move_key(second.as_str().into(), q, e);
         assert_eq!(
             document.read().layer_key(&second, "KeyQ"),

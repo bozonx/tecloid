@@ -3410,8 +3410,8 @@ msgstr "ჩაწერა გაუქმდა."
 msgid "Captured: {}"
 msgstr "ჩაწერილია: {}"
 
-msgid "Ctrl+X, then Ctrl+V on another key: swap their assignments"
-msgstr "Ctrl+X, შემდეგ Ctrl+V სხვა კლავიშზე: მინიჭებების გაცვლა"
+msgid "Ctrl+X, then Ctrl+V on another key: move its assignment"
+msgstr "Ctrl+X, შემდეგ Ctrl+V სხვა ღილაკზე: მისი მინიჭების გადატანა"
 
 msgid "Activated by:"
 msgstr "ააქტიურებს:"
@@ -3773,3 +3773,6 @@ msgstr "დაჭერისთანავე"
 
 msgid "Drag onto another key to swap, or right-click for actions"
 msgstr "გადაათრიეთ სხვა კლავიშზე გასაცვლელად, ან დააწკაპუნეთ მარჯვენა ღილაკით მოქმედებებისთვის"
+
+msgid "Enable"
+msgstr "ჩართვა"

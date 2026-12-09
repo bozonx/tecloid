@@ -335,6 +335,23 @@ impl KeymapPreset {
         self.set_layer_key(to_layer, to_key, assignment);
         self.set_layer_key_holds_modifiers(to_layer, to_key, held);
     }
+
+    /// Move the assignment and held-modifier flag from `(from_layer, from_key)`
+    /// onto `(to_layer, to_key)`, clearing the source and replacing any previous
+    /// assignment on the target.
+    pub fn move_layer_key(
+        &mut self,
+        from_layer: &str,
+        from_key: &str,
+        to_layer: &str,
+        to_key: &str,
+    ) {
+        if from_layer == to_layer && from_key == to_key {
+            return;
+        }
+        self.copy_layer_key(from_layer, from_key, to_layer, to_key);
+        self.set_layer_key(from_layer, from_key, KeyAssignment::Transparent);
+    }
 }
 
 #[cfg(test)]

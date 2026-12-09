@@ -3410,8 +3410,8 @@ msgstr "Түсіру тоқтатылды."
 msgid "Captured: {}"
 msgstr "Түсірілді: {}"
 
-msgid "Ctrl+X, then Ctrl+V on another key: swap their assignments"
-msgstr "Ctrl+X, содан кейін басқа пернеде Ctrl+V: тағайындауларды ауыстыру"
+msgid "Ctrl+X, then Ctrl+V on another key: move its assignment"
+msgstr "Ctrl+X, содан кейін басқа пернеде Ctrl+V: тағайындауды жылжыту"
 
 msgid "Activated by:"
 msgstr "Белсендіретін:"
@@ -3773,3 +3773,6 @@ msgstr "басқанда бірден"
 
 msgid "Drag onto another key to swap, or right-click for actions"
 msgstr "Ауыстыру үшін басқа пернеге сүйреңіз немесе әрекеттер үшін тінтуірдің оң жағын басыңыз"
+
+msgid "Enable"
+msgstr "Қосу"

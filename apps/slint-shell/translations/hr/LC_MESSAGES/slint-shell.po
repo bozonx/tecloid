@@ -3438,8 +3438,8 @@ msgstr "Snimanje otkazano."
 msgid "Captured: {}"
 msgstr "Snimljeno: {}"
 
-msgid "Ctrl+X, then Ctrl+V on another key: swap their assignments"
-msgstr "Ctrl+X, zatim Ctrl+V na drugoj tipki: zamijeni dodjele"
+msgid "Ctrl+X, then Ctrl+V on another key: move its assignment"
+msgstr "Ctrl+X, zatim Ctrl+V na drugoj tipki: premjesti njezinu dodjelu"
 
 msgid "Activated by:"
 msgstr "Aktivira:"
@@ -3801,3 +3801,6 @@ msgstr "odmah pri pritisku"
 
 msgid "Drag onto another key to swap, or right-click for actions"
 msgstr "Povucite na drugu tipku za zamjenu ili kliknite desnom tipkom za radnje"
+
+msgid "Enable"
+msgstr "Omogući"

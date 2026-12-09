@@ -3455,8 +3455,8 @@ msgstr "Captură anulată."
 msgid "Captured: {}"
 msgstr "Capturat: {}"
 
-msgid "Ctrl+X, then Ctrl+V on another key: swap their assignments"
-msgstr "Ctrl+X, apoi Ctrl+V pe altă tastă: schimbă atribuirile între ele"
+msgid "Ctrl+X, then Ctrl+V on another key: move its assignment"
+msgstr "Ctrl+X, apoi Ctrl+V pe altă tastă: mută atribuirea"
 
 msgid "Activated by:"
 msgstr "Activat de:"
@@ -3818,3 +3818,6 @@ msgstr "imediat la apăsare"
 
 msgid "Drag onto another key to swap, or right-click for actions"
 msgstr "Trageți pe altă tastă pentru a schimba sau faceți clic dreapta pentru acțiuni"
+
+msgid "Enable"
+msgstr "Activează"

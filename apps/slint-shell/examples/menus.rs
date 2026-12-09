@@ -184,10 +184,10 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     e.invoke_move_cell(1, 0, 2);
     assert_eq!(loaded().keymap().emoji_pages[1].cells["KeyE"], "✨");
     e.invoke_select_page(0);
-    e.invoke_move_cell(1, 2, 0);
+    e.invoke_swap_cell(1, 2, 0);
     assert_eq!(loaded().keymap().emoji_pages[0].cells["KeyQ"], "✨");
     assert_eq!(loaded().keymap().emoji_pages[1].cells["KeyE"], "Привет 👋");
-    e.invoke_move_cell(1, 2, 0);
+    e.invoke_swap_cell(1, 2, 0);
     e.invoke_reorder_page(1, 0);
     assert_eq!(e.get_selected_page(), 1);
     e.invoke_reorder_page(0, 1);

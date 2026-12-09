@@ -371,10 +371,9 @@ pub fn clear_cell(keymap: &mut KeymapPreset, kind: MenuKind, page: usize, cell: 
     on_pages!(keymap, kind, clear(page, cell))
 }
 
-/// Move the cell at `(page, cell)` `from` onto `to`, on the same or another
-/// page; the target's previous contents move to the source. Other cells keep
-/// their places.
-pub fn move_cell(
+/// Exchange the cells at `(page, cell)` `from` and `to`, on the same or
+/// another page. Other cells keep their places.
+pub fn swap_cell(
     keymap: &mut KeymapPreset,
     kind: MenuKind,
     from: (usize, usize),
@@ -399,6 +398,32 @@ pub fn move_cell(
         }
     }
     on_pages!(keymap, kind, swap(from, to))
+}
+
+/// Move the cell at `(page, cell)` `from` onto `to`, on the same or another
+/// page, clearing the source and replacing any previous contents of the target.
+pub fn move_cell(
+    keymap: &mut KeymapPreset,
+    kind: MenuKind,
+    from: (usize, usize),
+    to: (usize, usize),
+) {
+    fn r#move<P: MenuPage>(pages: &mut [P], from: (usize, usize), to: (usize, usize)) {
+        let (Some(source), Some(target)) =
+            (LEFT_HAND_HOTKEYS.get(from.1), LEFT_HAND_HOTKEYS.get(to.1))
+        else {
+            return;
+        };
+        if from == to || from.0 >= pages.len() || to.0 >= pages.len() {
+            return;
+        }
+        let value = pages[from.0].cells_mut().remove(*source);
+        pages[to.0].cells_mut().remove(*target);
+        if let Some(value) = value {
+            pages[to.0].cells_mut().insert((*target).into(), value);
+        }
+    }
+    on_pages!(keymap, kind, r#move(from, to))
 }
 
 /// Copy a cell (page, cell) onto another, replacing the target. Copying an
@@ -583,10 +608,10 @@ mod tests {
             ],
             ..KeymapPreset::default()
         };
-        move_cell(&mut keymap, MenuKind::Emoji, (0, 0), (1, 1));
+        swap_cell(&mut keymap, MenuKind::Emoji, (0, 0), (1, 1));
         assert_eq!(keymap.emoji_pages[0].cells["KeyQ"], "✨");
         assert_eq!(keymap.emoji_pages[1].cells["KeyW"], "😀");
-        move_cell(&mut keymap, MenuKind::Emoji, (1, 1), (0, 2));
+        swap_cell(&mut keymap, MenuKind::Emoji, (1, 1), (0, 2));
         assert!(!keymap.emoji_pages[1].cells.contains_key("KeyW"));
         assert_eq!(keymap.emoji_pages[0].cells["KeyE"], "😀");
         reorder_page(&mut keymap, MenuKind::Emoji, 0, 1);
@@ -607,7 +632,7 @@ mod tests {
         keymap.quick_action_pages[1]
             .cells
             .insert("KeyW".into(), previous.clone());
-        move_cell(&mut keymap, MenuKind::Quick, (0, 0), (1, 1));
+        swap_cell(&mut keymap, MenuKind::Quick, (0, 0), (1, 1));
         assert_eq!(keymap.quick_action_pages[1].cells["KeyW"], source);
         assert_eq!(keymap.quick_action_pages[0].cells["KeyQ"], previous);
         reorder_page(&mut keymap, MenuKind::Quick, 1, 0);
@@ -615,6 +640,8 @@ mod tests {
         assert_eq!(keymap.quick_action_pages[0].cells["KeyW"], source);
         assert_eq!(keymap.quick_action_pages[1].cells["KeyQ"], previous);
         let unchanged = keymap.clone();
+        swap_cell(&mut keymap, MenuKind::Quick, (99, 0), (0, 1));
+        swap_cell(&mut keymap, MenuKind::Emoji, (0, 15), (1, 0));
         move_cell(&mut keymap, MenuKind::Quick, (99, 0), (0, 1));
         move_cell(&mut keymap, MenuKind::Emoji, (0, 15), (1, 0));
         reorder_page(&mut keymap, MenuKind::Quick, 0, 99);
@@ -622,7 +649,32 @@ mod tests {
     }
 
     #[test]
-    fn moving_within_a_page_swaps_without_shifting() {
+    fn move_cell_clears_source_and_replaces_target() {
+        let mut keymap = KeymapPreset {
+            emoji_pages: vec![
+                EmojiPage {
+                    id: "a".into(),
+                    name: "A".into(),
+                    cells: [("KeyQ".into(), "😀".into())].into(),
+                },
+                EmojiPage {
+                    id: "b".into(),
+                    name: "B".into(),
+                    cells: [("KeyW".into(), "✨".into())].into(),
+                },
+            ],
+            ..KeymapPreset::default()
+        };
+        move_cell(&mut keymap, MenuKind::Emoji, (0, 0), (1, 1));
+        assert!(!keymap.emoji_pages[0].cells.contains_key("KeyQ"));
+        assert_eq!(keymap.emoji_pages[1].cells["KeyW"], "😀");
+        // Moving onto itself is a no-op.
+        move_cell(&mut keymap, MenuKind::Emoji, (1, 1), (1, 1));
+        assert_eq!(keymap.emoji_pages[1].cells["KeyW"], "😀");
+    }
+
+    #[test]
+    fn swapping_within_a_page_swaps_without_shifting() {
         let mut keymap = KeymapPreset {
             emoji_pages: vec![EmojiPage {
                 id: "a".into(),
@@ -633,12 +685,12 @@ mod tests {
             }],
             ..KeymapPreset::default()
         };
-        move_cell(&mut keymap, MenuKind::Emoji, (0, 0), (0, 2));
+        swap_cell(&mut keymap, MenuKind::Emoji, (0, 0), (0, 2));
         let cells = &keymap.emoji_pages[0].cells;
         assert_eq!(cells["KeyQ"], "e");
         assert_eq!(cells["KeyW"], "w", "cells between stay in place");
         assert_eq!(cells["KeyE"], "q");
-        move_cell(&mut keymap, MenuKind::Emoji, (0, 1), (0, 4));
+        swap_cell(&mut keymap, MenuKind::Emoji, (0, 1), (0, 4));
         let cells = &keymap.emoji_pages[0].cells;
         assert!(!cells.contains_key("KeyW"), "an empty target moves back");
         assert_eq!(cells["KeyT"], "w");

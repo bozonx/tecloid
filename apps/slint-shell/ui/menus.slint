@@ -10,7 +10,7 @@ import { Theme } from "theme.slint";
 import { Message } from "i18n.slint";
 import { StatusText } from "notifications.slint";
 import { MenuKind, PickerCategory, PickerTarget } from "types.slint";
-import { InlineTextField, Card, ConfirmDialog, DialogFrame, Divider, FieldLabel, IconButton, InfoTip, NavTab, PageLayout, PageHeader } from "controls.slint";
+import { InlineTextField, Card, ConfirmDialog, DialogFrame, Divider, FieldLabel, IconButton, InfoTip, MenuItem, MenuSurface, NavTab, PageLayout, PageHeader } from "controls.slint";
 import { Button } from "std-widgets.slint";
 
 /// A grid cell; `category` picks the icon of a quick action.
@@ -72,7 +72,9 @@ export global MenuEditor {
     callback set-name();
     callback set-action(int, string, string);
     callback clear-cell();
-    /// Move a cell (source page, source cell) onto a cell of the shown page.
+    /// Exchange a cell (source page, source cell) with a cell of the shown page.
+    callback swap-cell(int, int, int);
+    /// Move a cell (source page, source cell) onto a cell of the shown page, clearing the source.
     callback move-cell(int, int, int);
     /// Copy a cell (source page, source cell) onto a cell of the shown page.
     callback copy-cell(int, int, int);
@@ -100,6 +102,10 @@ component HotkeyGrid inherits Rectangle {
     private property <length> press-x;
     private property <length> press-y;
     private property <int> current-page: MenuEditor.selected-page;
+    private property <int> menu-cell: -1;
+    private property <bool> menu-cell-has-value;
+    private property <length> menu-x;
+    private property <length> menu-y;
     changed current-page => { if root.dragging { root.drag-over = root.drop-at(PaletteDrag.x - root.absolute-position.x, PaletteDrag.y - root.absolute-position.y); } }
     min-width: 5 * 64px + 2 * self.pad + 4 * self.gap;
     height: 2 * self.pad + 3 * self.cell-height + 2 * self.gap;
@@ -231,12 +237,22 @@ component HotkeyGrid inherits Rectangle {
                     root.activate(root.drag-from);
                     grid-focus.focus(); KeyboardFocus.focus-index(root.drag-from);
                 } else if root.drag-over >= 0 {
-                    MenuEditor.move-cell(root.source-page, root.drag-from, root.drag-over);
+                    MenuEditor.swap-cell(root.source-page, root.drag-from, root.drag-over);
                 }
                 PaletteDrag.reset();
                 root.dragging = false;
                 root.drag-from = -1;
                 root.drag-over = -1;
+            }
+            if event.button == PointerEventButton.right && event.kind == PointerEventKind.up && self.has-hover && !root.dragging {
+                let cell = root.drop-at(self.mouse-x, self.mouse-y);
+                if cell >= 0 && cell < MenuEditor.cells.length {
+                    root.menu-cell = cell;
+                    root.menu-cell-has-value = MenuEditor.cells[cell].value != "";
+                    root.menu-x = self.mouse-x;
+                    root.menu-y = self.mouse-y;
+                    cell-menu.show();
+                }
             }
             if event.kind == PointerEventKind.cancel { PaletteDrag.reset(); root.dragging = false; root.drag-from = -1; root.drag-over = -1; }
         }
@@ -251,6 +267,33 @@ component HotkeyGrid inherits Rectangle {
                     PaletteDrag.y = root.absolute-position.y + self.mouse-y;
                     root.drag-over = root.drop-at(PaletteDrag.x - root.absolute-position.x, PaletteDrag.y - root.absolute-position.y);
                 }
+            }
+        }
+    }
+    cell-menu := PopupWindow {
+        x: max(0px, min(root.menu-x, root.width - self.width));
+        y: root.menu-y;
+        width: 170px;
+        MenuSurface {
+            MenuItem {
+                text: @tr("Copy");
+                enabled: root.menu-cell-has-value;
+                clicked => { cell-menu.close(); MenuEditor.mark-cell(root.menu-cell, true); }
+            }
+            MenuItem {
+                text: @tr("Cut");
+                enabled: root.menu-cell-has-value;
+                clicked => { cell-menu.close(); MenuEditor.mark-cell(root.menu-cell, false); }
+            }
+            MenuItem {
+                text: @tr("Paste");
+                enabled: MenuEditor.keyboard-source-cell >= 0;
+                clicked => { cell-menu.close(); MenuEditor.drop-cell(root.menu-cell); }
+            }
+            MenuItem {
+                text: @tr("Clear");
+                enabled: root.menu-cell-has-value;
+                clicked => { cell-menu.close(); MenuEditor.select-cell(root.menu-cell); MenuEditor.clear-cell(); }
             }
         }
     }

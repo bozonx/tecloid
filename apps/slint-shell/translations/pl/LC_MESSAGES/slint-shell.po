@@ -3442,8 +3442,8 @@ msgstr "Przechwytywanie anulowane."
 msgid "Captured: {}"
 msgstr "Przechwycono: {}"
 
-msgid "Ctrl+X, then Ctrl+V on another key: swap their assignments"
-msgstr "Ctrl+X, a potem Ctrl+V na innym klawiszu: zamień ich przypisania"
+msgid "Ctrl+X, then Ctrl+V on another key: move its assignment"
+msgstr "Ctrl+X, potem Ctrl+V na innym klawiszu: przenieś jego przypisanie"
 
 msgid "Activated by:"
 msgstr "Aktywowana przez:"
@@ -3804,3 +3804,6 @@ msgstr "natychmiast po naciśnięciu"
 
 msgid "Drag onto another key to swap, or right-click for actions"
 msgstr "Przeciągnij na inny klawisz, aby zamienić, lub kliknij prawym przyciskiem po akcje"
+
+msgid "Enable"
+msgstr "Włącz"

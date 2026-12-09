@@ -3377,8 +3377,8 @@ msgstr "キャプチャをキャンセルしました。"
 msgid "Captured: {}"
 msgstr "キャプチャ済み: {}"
 
-msgid "Ctrl+X, then Ctrl+V on another key: swap their assignments"
-msgstr "Ctrl+X の後、別のキーで Ctrl+V：割り当てを入れ替え"
+msgid "Ctrl+X, then Ctrl+V on another key: move its assignment"
+msgstr "Ctrl+X のあと別のキーで Ctrl+V：割り当てを移動"
 
 msgid "Activated by:"
 msgstr "有効にするトリガー:"
@@ -3740,3 +3740,6 @@ msgstr "押した直後"
 
 msgid "Drag onto another key to swap, or right-click for actions"
 msgstr "別のキーにドラッグして入れ替え、または右クリックで操作を表示"
+
+msgid "Enable"
+msgstr "有効にする"

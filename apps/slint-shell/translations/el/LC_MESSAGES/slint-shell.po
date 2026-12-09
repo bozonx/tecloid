@@ -3437,8 +3437,8 @@ msgstr "Η καταγραφή ακυρώθηκε."
 msgid "Captured: {}"
 msgstr "Καταγράφηκε: {}"
 
-msgid "Ctrl+X, then Ctrl+V on another key: swap their assignments"
-msgstr "Ctrl+X και μετά Ctrl+V σε άλλο πλήκτρο: ανταλλαγή αντιστοιχίσεων"
+msgid "Ctrl+X, then Ctrl+V on another key: move its assignment"
+msgstr "Ctrl+X και μετά Ctrl+V σε άλλο πλήκτρο: μετακίνηση της ανάθεσης"
 
 msgid "Activated by:"
 msgstr "Ενεργοποιείται από:"
@@ -3800,3 +3800,6 @@ msgstr "αμέσως με το πάτημα"
 
 msgid "Drag onto another key to swap, or right-click for actions"
 msgstr "Σύρετε σε άλλο πλήκτρο για ανταλλαγή ή κάντε δεξί κλικ για ενέργειες"
+
+msgid "Enable"
+msgstr "Ενεργοποίηση"

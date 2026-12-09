@@ -3483,8 +3483,8 @@ msgstr "Aufnahme abgebrochen."
 msgid "Captured: {}"
 msgstr "Aufgenommen: {}"
 
-msgid "Ctrl+X, then Ctrl+V on another key: swap their assignments"
-msgstr "Strg+X, dann Strg+V auf einer anderen Taste: Belegungen tauschen"
+msgid "Ctrl+X, then Ctrl+V on another key: move its assignment"
+msgstr "Ctrl+X, dann Ctrl+V auf einer anderen Taste: Zuweisung verschieben"
 
 msgid "Activated by:"
 msgstr "Aktiviert durch:"
@@ -3846,3 +3846,6 @@ msgstr "sofort beim Drücken"
 
 msgid "Drag onto another key to swap, or right-click for actions"
 msgstr "Auf eine andere Taste ziehen zum Tauschen oder Rechtsklick für Aktionen"
+
+msgid "Enable"
+msgstr "Aktivieren"

@@ -418,6 +418,23 @@ fn empty_trigger_draft_can_be_disabled_and_deleted() {
 }
 
 #[test]
+fn set_enabled_toggles_rule_directly_without_dialog() {
+    let (_dir, document, ui) = editor_fixture();
+    let editor = ui.global::<RulesEditor>();
+    assert!(document.read().keymap().rules[0].is_enabled());
+    editor.invoke_set_enabled(0, false);
+    assert!(!document.read().keymap().rules[0].is_enabled());
+    assert!(!editor.get_rows().row_data(0).unwrap().enabled);
+    editor.invoke_set_enabled(0, true);
+    assert!(document.read().keymap().rules[0].is_enabled());
+    assert!(editor.get_rows().row_data(0).unwrap().enabled);
+    // Out-of-range index is ignored.
+    editor.invoke_set_enabled(-1, false);
+    editor.invoke_set_enabled(99, false);
+    assert!(document.read().keymap().rules[0].is_enabled());
+}
+
+#[test]
 fn refresh_and_external_edits_clear_stale_conflict_status() {
     let (_dir, document, ui) = editor_fixture();
     let editor = ui.global::<RulesEditor>();

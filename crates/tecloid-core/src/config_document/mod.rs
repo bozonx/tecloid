@@ -546,6 +546,23 @@ impl ConfigDocument {
         self.update_keymap(|keymap| keymap.copy_layer_key(from_layer, from_key, to_layer, to_key))
     }
 
+    /// Move the assignment and held-modifier flag from `(from_layer, from_key)`
+    /// onto `(to_layer, to_key)`, clearing the source.
+    pub fn move_layer_key(
+        &mut self,
+        from_layer: &str,
+        from_key: &str,
+        to_layer: &str,
+        to_key: &str,
+    ) -> Result<(), ConfigError> {
+        self.require_layer(from_layer)?;
+        self.require_layer(to_layer)?;
+        if from_layer == to_layer && from_key == to_key {
+            return Ok(());
+        }
+        self.update_keymap(|keymap| keymap.move_layer_key(from_layer, from_key, to_layer, to_key))
+    }
+
     /// Stage commands and a keymap-only edit, committing the working copy only
     /// when every operation succeeds. The callback must not change settings or files.
     pub fn edit_keymap_with_commands<T>(
@@ -1270,9 +1287,29 @@ mod tests {
         );
         assert!(document.layer_key_holds_modifiers(&second, "KeyW"));
 
+        // Moving across layers clears the source and replaces the target.
+        document
+            .move_layer_key(&second, "KeyW", "nav", "KeyH")
+            .unwrap();
+        assert_eq!(
+            document.layer_key(&second, "KeyW"),
+            KeyAssignment::Transparent
+        );
+        assert!(!document.layer_key_holds_modifiers(&second, "KeyW"));
+        assert_eq!(
+            document.layer_key("nav", "KeyH"),
+            KeyAssignment::Action("ArrowLeft".into())
+        );
+        assert!(document.layer_key_holds_modifiers("nav", "KeyH"));
+
         assert!(
             document
                 .copy_layer_key("missing", "KeyH", &second, "KeyQ")
+                .is_err()
+        );
+        assert!(
+            document
+                .move_layer_key("missing", "KeyH", &second, "KeyQ")
                 .is_err()
         );
         assert!(

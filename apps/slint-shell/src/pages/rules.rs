@@ -673,6 +673,18 @@ pub(super) fn bind(ui: &SettingsWindow, document: &Rc<Document>) {
         }
     });
 
+    on!(ui, editor.on_set_enabled, doc = document => |ui, index, enabled| {
+        let Some(index) = usize::try_from(index)
+            .ok()
+            .filter(|&i| i < doc.read().keymap().rules.len())
+        else {
+            return;
+        };
+        let _ = change_rule(&ui, &doc, index, true, |rule| {
+            rule.enabled = (!enabled).then_some(false);
+        });
+    });
+
     on!(ui, editor.on_move, doc = document => |ui, from, to| {
         let len = doc.read().keymap().rules.len();
         let Some((from, to)) = super::move_indices(from, to, len) else {

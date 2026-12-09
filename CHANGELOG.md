@@ -6,6 +6,7 @@ New entries go under `[Unreleased]`; `cargo release` turns it into a dated versi
 
 ## [Unreleased]
 
+- Cut + Paste (`Ctrl+X` → `Ctrl+V` or context menu) in Layers, Emoji, and Quick actions now moves the assignment (clears the source and replaces the target), while drag-and-drop continues to swap. Added right-click context menus to Emoji and Quick actions cells (Copy, Cut, Paste, Clear) and to Rule cards (Disable/Enable, Advanced rule options, Delete rule).
 - Launching Tecloid manually now opens the settings window, while system autostart (Linux and Windows) launches with `--background` so it starts hidden in the tray.
 - Layers editor: added a right-click context menu on keyboard keys with Copy, Cut, Paste (including across layers), and Clear; added `Ctrl+C` and `Delete`/`Backspace` keyboard shortcuts on layer keys and updated the key tooltip to describe dragging and right-clicking.
 - Settings sidebar: renamed the "Key behavior" tab to "Timing" (Russian: "Тайминги"), removed the extra gap before the vertical divider, widened the tab list slightly, and allowed tab labels to wrap onto two lines instead of eliding.

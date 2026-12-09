@@ -3415,8 +3415,8 @@ msgstr "Rögzítés megszakítva."
 msgid "Captured: {}"
 msgstr "Rögzítve: {}"
 
-msgid "Ctrl+X, then Ctrl+V on another key: swap their assignments"
-msgstr "Ctrl+X, majd Ctrl+V egy másik billentyűn: a hozzárendelések cseréje"
+msgid "Ctrl+X, then Ctrl+V on another key: move its assignment"
+msgstr "Ctrl+X, majd Ctrl+V egy másik billentyűn: hozzárendelés áthelyezése"
 
 msgid "Activated by:"
 msgstr "Aktiválja:"
@@ -3778,3 +3778,6 @@ msgstr "azonnal lenyomáskor"
 
 msgid "Drag onto another key to swap, or right-click for actions"
 msgstr "Húzza egy másik billentyűre a cseréhez, vagy kattintson jobb gombbal a műveletekhez"
+
+msgid "Enable"
+msgstr "Engedélyezés"

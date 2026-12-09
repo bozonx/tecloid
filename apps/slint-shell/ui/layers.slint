@@ -84,7 +84,7 @@ export global LayersEditor {
     callback swap-keys(int, int);
     /// Copy the assignment of layer key `from` in `from-layer` onto `to` in the selected layer.
     callback copy-key(string, int, int);
-    /// Exchange the assignments of layer key `from` in `from-layer` and `to` in the selected layer.
+    /// Move the assignment of layer key `from` in `from-layer` onto `to` in the selected layer, clearing `from`.
     callback move-key(string, int, int);
     /// Clear the assignment of layer key `index` in the selected layer.
     callback clear-key(int);
@@ -219,7 +219,7 @@ component KeyCap inherits Rectangle {
     accessible-role: button;
     accessible-label: root.cell.label + " (" + root.cell.code + ")";
     accessible-value: root.cell.code;
-    accessible-description: (root.cell.kind == Assignment.transparent ? @tr("Not set") : root.cell.kind == Assignment.swallow ? @tr("Swallow") : root.cell.holds ? root.cell.action + ". " + @tr("Keep modifiers held until the layer is released") : root.cell.action) + ". " + @tr("Ctrl+X, then Ctrl+V on another key: swap their assignments");
+    accessible-description: (root.cell.kind == Assignment.transparent ? @tr("Not set") : root.cell.kind == Assignment.swallow ? @tr("Swallow") : root.cell.holds ? root.cell.action + ". " + @tr("Keep modifiers held until the layer is released") : root.cell.action) + ". " + @tr("Ctrl+X, then Ctrl+V on another key: move its assignment");
     accessible-action-default => { root.clicked(); }
     VerticalLayout {
         padding: Theme.space-xs;

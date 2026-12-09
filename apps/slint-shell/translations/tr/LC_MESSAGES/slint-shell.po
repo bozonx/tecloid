@@ -3413,8 +3413,8 @@ msgstr "Yakalama iptal edildi."
 msgid "Captured: {}"
 msgstr "Yakalandı: {}"
 
-msgid "Ctrl+X, then Ctrl+V on another key: swap their assignments"
-msgstr "Ctrl+X, ardından başka bir tuşta Ctrl+V: atamalarını değiştir"
+msgid "Ctrl+X, then Ctrl+V on another key: move its assignment"
+msgstr "Ctrl+X, ardından başka bir tuşta Ctrl+V: atamasını taşı"
 
 msgid "Activated by:"
 msgstr "Etkinleştiren:"
@@ -3776,3 +3776,6 @@ msgstr "basıldığı anda"
 
 msgid "Drag onto another key to swap, or right-click for actions"
 msgstr "Değiştirmek için başka bir tuşa sürükleyin veya eylemler için sağ tıklayın"
+
+msgid "Enable"
+msgstr "Etkinleştir"

@@ -3448,8 +3448,8 @@ msgstr "Захоплення скасовано."
 msgid "Captured: {}"
 msgstr "Захоплено: {}"
 
-msgid "Ctrl+X, then Ctrl+V on another key: swap their assignments"
-msgstr "Ctrl+X, потім Ctrl+V на іншій клавіші: поміняти призначення місцями"
+msgid "Ctrl+X, then Ctrl+V on another key: move its assignment"
+msgstr "Ctrl+X, потім Ctrl+V на іншій клавіші: перенести її призначення"
 
 msgid "Activated by:"
 msgstr "Активується:"
@@ -3811,3 +3811,6 @@ msgstr "одразу при натисканні"
 
 msgid "Drag onto another key to swap, or right-click for actions"
 msgstr "Перетягніть на іншу клавішу для обміну або натисніть праву кнопку миші для дій"
+
+msgid "Enable"
+msgstr "Увімкнути"

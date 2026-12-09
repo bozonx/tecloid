@@ -3366,8 +3366,8 @@ msgstr "캡처가 취소되었습니다."
 msgid "Captured: {}"
 msgstr "캡처됨: {}"
 
-msgid "Ctrl+X, then Ctrl+V on another key: swap their assignments"
-msgstr "Ctrl+X 후 다른 키에서 Ctrl+V: 할당 교환"
+msgid "Ctrl+X, then Ctrl+V on another key: move its assignment"
+msgstr "Ctrl+X 후 다른 키에서 Ctrl+V: 할당 이동"
 
 msgid "Activated by:"
 msgstr "활성화 트리거:"
@@ -3729,3 +3729,6 @@ msgstr "누르는 즉시"
 
 msgid "Drag onto another key to swap, or right-click for actions"
 msgstr "다른 키로 끌어다 놓아 바꾸거나 마우스 오른쪽 버튼을 클릭하여 작업 보기"
+
+msgid "Enable"
+msgstr "활성화"

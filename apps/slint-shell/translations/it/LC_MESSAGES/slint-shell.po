@@ -3451,8 +3451,8 @@ msgstr "Acquisizione annullata."
 msgid "Captured: {}"
 msgstr "Acquisito: {}"
 
-msgid "Ctrl+X, then Ctrl+V on another key: swap their assignments"
-msgstr "Ctrl+X, poi Ctrl+V su un altro tasto: scambia le assegnazioni"
+msgid "Ctrl+X, then Ctrl+V on another key: move its assignment"
+msgstr "Ctrl+X, poi Ctrl+V su un altro tasto: sposta la sua assegnazione"
 
 msgid "Activated by:"
 msgstr "Attivato da:"
@@ -3814,3 +3814,6 @@ msgstr "subito alla pressione"
 
 msgid "Drag onto another key to swap, or right-click for actions"
 msgstr "Trascina su un altro tasto per scambiare, o clic destro per le azioni"
+
+msgid "Enable"
+msgstr "Attiva"

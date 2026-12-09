@@ -3366,8 +3366,8 @@ msgstr "已取消擷取。"
 msgid "Captured: {}"
 msgstr "已擷取：{}"
 
-msgid "Ctrl+X, then Ctrl+V on another key: swap their assignments"
-msgstr "Ctrl+X，然後在另一個鍵上按 Ctrl+V：交換兩者的指派"
+msgid "Ctrl+X, then Ctrl+V on another key: move its assignment"
+msgstr "Ctrl+X 後在另一個按鍵上按 Ctrl+V：移動其指派"
 
 msgid "Activated by:"
 msgstr "啟用此層的觸發器："
@@ -3728,3 +3728,6 @@ msgstr "按下時立即"
 
 msgid "Drag onto another key to swap, or right-click for actions"
 msgstr "拖曳至另一個按鍵以交換，或按右鍵檢視更多動作"
+
+msgid "Enable"
+msgstr "啟用"

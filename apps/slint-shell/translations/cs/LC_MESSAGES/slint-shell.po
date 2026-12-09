@@ -3432,8 +3432,8 @@ msgstr "Zachytávání zrušeno."
 msgid "Captured: {}"
 msgstr "Zachyceno: {}"
 
-msgid "Ctrl+X, then Ctrl+V on another key: swap their assignments"
-msgstr "Ctrl+X, pak Ctrl+V na jiné klávese: prohodit přiřazení"
+msgid "Ctrl+X, then Ctrl+V on another key: move its assignment"
+msgstr "Ctrl+X, pak Ctrl+V na jiné klávese: přesunout její přiřazení"
 
 msgid "Activated by:"
 msgstr "Aktivována pomocí:"
@@ -3795,3 +3795,6 @@ msgstr "ihned po stisknutí"
 
 msgid "Drag onto another key to swap, or right-click for actions"
 msgstr "Přetáhněte na jinou klávesu pro prohození, nebo klikněte pravým tlačítkem pro akce"
+
+msgid "Enable"
+msgstr "Povolit"

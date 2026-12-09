@@ -3146,8 +3146,8 @@ msgstr "Захват отменён."
 msgid "Captured: {}"
 msgstr "Захвачено: {}"
 
-msgid "Ctrl+X, then Ctrl+V on another key: swap their assignments"
-msgstr "Ctrl+X, затем Ctrl+V на другой клавише: поменять назначения местами"
+msgid "Ctrl+X, then Ctrl+V on another key: move its assignment"
+msgstr "Ctrl+X, затем Ctrl+V на другой клавише: перенести её назначение"
 
 msgid "Activated by:"
 msgstr "Активируется:"
@@ -3503,3 +3503,6 @@ msgstr "сразу при нажатии"
 
 msgid "Drag onto another key to swap, or right-click for actions"
 msgstr "Перетащите на другую клавишу, чтобы поменять местами, или откройте меню правой кнопкой мыши"
+
+msgid "Enable"
+msgstr "Включить"
