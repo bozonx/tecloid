@@ -278,7 +278,7 @@ impl Endpoint {
     }
 }
 
-pub const USAGE: &str = "usage: tecloid [--version | --help | show emoji|quick [page] | show settings | hide | toggle-mapper | \
+pub const USAGE: &str = "usage: tecloid [--version | --help | --background | show emoji|quick [page] | show settings | hide | toggle-mapper | \
 game auto|on|off|toggle | preferences system|light|dark en|ru|de|fr|es|it|pt|pl|tr|uk|cs|hu|ro|el|hr|ka|kk|zh-Hans|zh-Hant|ja|ko | execute <action> | ping | quit]";
 
 impl Command {

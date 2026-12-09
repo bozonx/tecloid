@@ -355,9 +355,9 @@ impl App {
         self.sync_layer_hint_setting();
     }
 
-    /// Start the mapper if configured to, and show the settings window
-    /// while setup is unfinished or there is no tray to open it from.
-    fn launched(&self, tray: bool) {
+    /// Start the mapper if configured to, and show the settings window unless
+    /// launched in the background with a tray and finished setup.
+    fn launched(&self, tray: bool, background: bool) {
         let (start_mapper, setup_done) = self.document().map_or((false, false), |document| {
             let config = document.read();
             let settings = config.settings();
@@ -368,7 +368,7 @@ impl App {
         if start_mapper {
             self.start_mapper_on_launch();
         }
-        if !tray || !setup_done {
+        if !background || !tray || !setup_done {
             self.show(Window::Settings, Source::Button, Instant::now(), None, None);
         }
     }
@@ -519,12 +519,16 @@ impl Drop for CoreGuard {
     }
 }
 
-pub fn run(start: Instant) -> Result<(), Box<dyn std::error::Error>> {
+pub fn run(start: Instant, background: bool) -> Result<(), Box<dyn std::error::Error>> {
     let server = match ipc::Server::bind() {
         Ok(server) => server,
         // A second launch (e.g. from the application menu) brings the running
-        // instance forward instead of failing.
+        // instance forward instead of failing; a background launch stays quiet.
         Err(error) if error.kind() == std::io::ErrorKind::AddrInUse => {
+            if background {
+                log::info!("{error}; already running, staying in background");
+                return Ok(());
+            }
             log::info!("{error}; showing its settings window");
             return ipc::show_existing_settings();
         }
@@ -643,7 +647,7 @@ pub fn run(start: Instant) -> Result<(), Box<dyn std::error::Error>> {
     slint::Timer::single_shot(Duration::ZERO, move || {
         with_app(|app| {
             let tray = app.start_tray(dispatch);
-            app.launched(tray);
+            app.launched(tray, background);
         });
     });
     log::info!("ready; backend={:?}", std::env::var("SLINT_BACKEND"));

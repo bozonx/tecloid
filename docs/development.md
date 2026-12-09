@@ -57,8 +57,9 @@ cargo build --release --locked -p slint-shell --features spell        # release 
 SLINT_LIVE_PREVIEW=1 cargo run -p slint-shell --features slint/live-preview --features spell  # .slint hot reload
 ```
 
-Windows start hidden; the app lives in the tray. Open settings from the tray or
-with `target/debug/tecloid show settings`.
+Launching `tecloid` manually opens the settings window; `--background` starts
+hidden in the tray (used by system autostart). You can also open settings from
+the tray or with `target/debug/tecloid show settings`.
 
 Live Preview reloads pure `.slint` changes only; renaming a property or callback
 used from Rust needs a rebuild. Quit the running instance first. Never enable

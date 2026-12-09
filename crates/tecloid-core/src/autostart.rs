@@ -15,6 +15,9 @@ use crate::storage::StoragePaths;
 /// Whether this OS can register the application to launch on startup.
 pub const SUPPORTED: bool = cfg!(any(target_os = "linux", target_os = "windows"));
 
+/// CLI flag written into autostart entries so login launch stays in the tray.
+pub const BACKGROUND_ARG: &str = "--background";
+
 /// Register or remove the launch on startup. Registering again refreshes the
 /// executable path, e.g. after the application was moved or upgraded.
 pub fn set_enabled(paths: &StoragePaths, enabled: bool) -> Result<(), String> {
@@ -106,7 +109,7 @@ fn configure(paths: &StoragePaths, enabled: bool) -> Result<(), String> {
         .to_str()
         .ok_or_else(|| "autostart executable path is not UTF-8".to_owned())?;
     #[cfg(target_os = "windows")]
-    let entry = registry::command_line(executable)?;
+    let entry = windows_command_line(executable)?;
     #[cfg(target_os = "linux")]
     let entry = desktop_entry(executable)?;
     if let Some(directory) = path.parent() {
@@ -198,9 +201,19 @@ fn desktop_entry(executable: &str) -> Result<String, String> {
     let try_exec = executable.replace('\\', "\\\\");
     Ok(format!(
         "[Desktop Entry]\nType=Application\nName=Tecloid\n\
-         Icon={APP_ID}\nExec=\"{exec}\"\nTryExec={try_exec}\nTerminal=false\n\
+         Icon={APP_ID}\nExec=\"{exec}\" {BACKGROUND_ARG}\nTryExec={try_exec}\nTerminal=false\n\
          X-GNOME-Autostart-enabled=true\n"
     ))
+}
+
+/// Windows `Run` value: quoted executable with [`BACKGROUND_ARG`]; quotes keep
+/// a path with spaces one argument.
+#[cfg(any(target_os = "windows", test))]
+fn windows_command_line(executable: &str) -> Result<String, String> {
+    if executable.contains('"') {
+        return Err("autostart executable path contains a quote".into());
+    }
+    Ok(format!("\"{executable}\" {BACKGROUND_ARG}"))
 }
 
 #[cfg(target_os = "windows")]
@@ -218,14 +231,6 @@ mod registry {
     /// `Run` entry; an odd first byte means disabled.
     const APPROVED: PCWSTR =
         w!("Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\StartupApproved\\Run");
-
-    /// The quoted executable; quotes keep a path with spaces one argument.
-    pub(super) fn command_line(executable: &str) -> Result<String, String> {
-        if executable.contains('"') {
-            return Err("autostart executable path contains a quote".into());
-        }
-        Ok(format!("\"{executable}\""))
-    }
 
     pub(super) fn is_enabled() -> Result<bool, String> {
         let name = HSTRING::from(APP_ID);
@@ -293,7 +298,7 @@ mod registry {
         let executable = executable
             .to_str()
             .ok_or_else(|| "autostart executable path is not UTF-8".to_owned())?;
-        let data: Vec<u16> = command_line(executable)?
+        let data: Vec<u16> = super::windows_command_line(executable)?
             .encode_utf16()
             .chain(std::iter::once(0))
             .collect();
@@ -325,10 +330,21 @@ mod tests {
     #[test]
     fn desktop_entry_escapes_the_executable() {
         let text = desktop_entry("/opt/a b/$test%/back\\slash/tecloid").unwrap();
-        assert!(text.contains("Exec=\"/opt/a b/\\\\$test%%/back\\\\\\\\slash/tecloid\""));
+        assert!(
+            text.contains("Exec=\"/opt/a b/\\\\$test%%/back\\\\\\\\slash/tecloid\" --background\n")
+        );
         assert!(text.contains("TryExec=/opt/a b/$test%/back\\\\slash/tecloid\n"));
         assert!(entry_active(&text));
         assert!(desktop_entry("/opt/a\nb").is_err());
+    }
+
+    #[test]
+    fn windows_command_line_quotes_path_and_passes_background_flag() {
+        assert_eq!(
+            windows_command_line(r"C:\Program Files\Tecloid\tecloid.exe").unwrap(),
+            r#""C:\Program Files\Tecloid\tecloid.exe" --background"#
+        );
+        assert!(windows_command_line(r#"C:\bad"path\tecloid.exe"#).is_err());
     }
 
     #[test]

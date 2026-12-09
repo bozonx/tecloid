@@ -6,6 +6,7 @@ New entries go under `[Unreleased]`; `cargo release` turns it into a dated versi
 
 ## [Unreleased]
 
+- Launching Tecloid manually now opens the settings window, while system autostart (Linux and Windows) launches with `--background` so it starts hidden in the tray.
 - Layers editor: added a right-click context menu on keyboard keys with Copy, Cut, Paste (including across layers), and Clear; added `Ctrl+C` and `Delete`/`Backspace` keyboard shortcuts on layer keys and updated the key tooltip to describe dragging and right-clicking.
 - Settings sidebar: renamed the "Key behavior" tab to "Timing" (Russian: "Тайминги"), removed the extra gap before the vertical divider, widened the tab list slightly, and allowed tab labels to wrap onto two lines instead of eliding.
 - Dropdown menus (`ComboBox`) can now expand wider than the closed selector to fit longer option labels without clipping; shortened hold-detection option labels in Settings and Rule advanced options and sized both selectors to a compact width instead of full width.

@@ -83,7 +83,7 @@ def cycle(vm, ps, work, previous=None):
        f"if ((Test-Path -LiteralPath $key) -and ((Get-Item -LiteralPath $key).GetValueNames() -contains '{APP_ID}')) {{ "
        f"Remove-ItemProperty -LiteralPath $key -Name '{APP_ID}' }} }}")
 
-    def toggle_startup(enable):
+    def toggle_startup(enable, expect_background=True):
         task = 'Tecloid-Autostart-Settings'
         result = work + r'\out\autostart-ui.txt'
         script = work + r'\src\apps\slint-shell\scripts\windows\windows-autostart-ui.ps1'
@@ -100,11 +100,19 @@ def cycle(vm, ps, work, previous=None):
             if verdict != 'toggled':
                 raise StepFailed(verdict)
 
+            expected = (
+                (f'"{executable}" --background',)
+                if enable and expect_background
+                else (f'"{executable}"', f'"{executable}" --background')
+                if enable
+                else ('',)
+            )
+
             def registered():
                 value = ps(
                     f"(Get-Item -LiteralPath '{RUN}').GetValue('{APP_ID}', '')",
                     timeout=20).strip()
-                return value == (f'"{executable}"' if enable else '')
+                return value in expected
             wait_for(f'Run value after setting startup to {enable}', 15, registered)
         finally:
             ps(f"Stop-ScheduledTask -TaskName {task}; "
@@ -118,14 +126,15 @@ def cycle(vm, ps, work, previous=None):
     def running():
         return 'True' in ps("[bool](Get-Process tecloid -ErrorAction SilentlyContinue)")
 
-    def enabled():
+    def enabled(expect_hidden=True):
         reboot()
         wait_for('autostarted release shell', 120, running)
         # IPC distinguishes a usable shell from a hung process.
         result = ps(f"& '{executable}' ping; if ($LASTEXITCODE) {{ throw 'Startup IPC failed' }}", timeout=30)
         time.sleep(2)
-        ps("if (Get-Process tecloid -ErrorAction SilentlyContinue | "
-           "Where-Object { $_.MainWindowHandle -ne 0 }) { throw 'Unexpected startup window' }")
+        if expect_hidden:
+            ps("if (Get-Process tecloid -ErrorAction SilentlyContinue | "
+               "Where-Object { $_.MainWindowHandle -ne 0 }) { throw 'Unexpected startup window' }")
         # Run the existing native receiver in the autologon user's desktop.
         receiver = work + r'\out\receiver'
         script = work + r'\src\apps\slint-shell\scripts\windows\windows-receiver.ps1'
@@ -149,7 +158,7 @@ def cycle(vm, ps, work, previous=None):
             ps('Stop-ScheduledTask -TaskName Tecloid-Autostart-Receiver')
         return result.strip()
 
-    toggle_startup(True)
+    toggle_startup(True, expect_background=previous is None)
     ps(f"& '{executable}' quit; if ($LASTEXITCODE) {{ throw 'Could not quit before login test' }}")
     wait_for('settings shell to exit', 30, lambda: not running())
     enabled()
@@ -160,7 +169,7 @@ def cycle(vm, ps, work, previous=None):
         ps(f"$ErrorActionPreference='Stop'; Copy-Item '{current}' '{executable}' -Force")
         if ps(f"(Get-ItemProperty '{RUN}').'{APP_ID}'").strip() != registration:
             raise StepFailed('Portable executable replacement changed startup registration')
-        enabled()
+        enabled(expect_hidden='--background' in registration)
     toggle_startup(False)
     ps(f"& '{executable}' quit; if ($LASTEXITCODE) {{ throw 'Could not quit before login test' }}")
     reboot()

@@ -48,8 +48,10 @@ use std::time::Instant;
 const HELP: &str = concat!(
     "Tecloid ",
     env!("CARGO_PKG_VERSION"),
-    "\n\nWithout arguments starts the application, or shows the settings window of the\n\
-     instance that is already running. With a command, sends it to the running instance.\n\n"
+    "\n\nWithout arguments starts the application and opens the settings window, or shows\n\
+     the settings window of the instance that is already running. With --background,\n\
+     starts in the tray (or does nothing if already running). With a command, sends it\n\
+     to the running instance.\n\n"
 );
 
 /// Entry point shared by all roles; `args` excludes the program name.
@@ -79,11 +81,14 @@ pub fn run(args: Vec<String>) -> Result<(), Box<dyn std::error::Error>> {
     if args == ["--spell-worker"] {
         return spell::run(start);
     }
+    if args == [tecloid_core::autostart::BACKGROUND_ARG] {
+        return app::run(start, true);
+    }
     if !args.is_empty() {
         let command = command::Command::parse_args(&args)?;
         return ipc::client(&command);
     }
-    app::run(start)
+    app::run(start, false)
 }
 
 #[cfg(test)]
