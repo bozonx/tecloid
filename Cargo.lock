@@ -4657,7 +4657,7 @@ dependencies = [
 
 [[package]]
 name = "slint-shell"
-version = "0.4.18"
+version = "0.4.19"
 dependencies = [
  "dirs",
  "enigo",
@@ -5061,7 +5061,7 @@ checksum = "adb6935a6f5c20170eeceb1a3835a49e12e19d792f6dd344ccc76a985ca5a6ca"
 
 [[package]]
 name = "tecloid-core"
-version = "0.4.18"
+version = "0.4.19"
 dependencies = [
  "dirs",
  "evdev",
