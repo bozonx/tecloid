@@ -415,7 +415,7 @@ Example with every field (the application writes all of them except
 | `interface.highContrast`, `interface.reduceMotion` | `system` (XDG Settings portal; KDE animation speed), `on`, `off` | `system` |
 | `interface.keymapOsd` | on-screen notice when the active keymap changes | `false` |
 | `interface.layerHint` | overlay with the held layer's keys | `false` |
-| `interface.copyOsd` | on-screen notice when Tecloid sends a copy shortcut (Linux with `experimental` enabled) | `false` |
+| `interface.copyOsd` | on-screen notice when Tecloid sends a copy shortcut (Linux and Windows with `experimental` enabled) | `false` |
 | `interface.locale` | `auto`, `en`, `ru`, `de`, `fr`, `es`, `it`, `pt`, `pl`, `tr`, `uk`, `cs`, `hu`, `ro`, `el`, `hr`, `ka`, `kk`, `zh-Hans`, `zh-Hant`, `ja`, `ko` | `auto` |
 | `devices.keyboards`, `devices.mice` | device ids, see [Device ids](#device-ids). The list is the set of devices Tecloid grabs; the active keymap applies to all of them as to one keyboard (shared modifier, layer and tap-hold state), order has no meaning, an empty list means none is chosen. Linux accepts multiple nodes in each list. Older builds that enforce the single-node limit reject longer lists. Per-device keymaps, if added, will be a separate field | empty |
 | `timing.tapDecision` | `permissiveHold` or `holdOnOtherKeyPress` | `permissiveHold` |
@@ -441,8 +441,7 @@ Not persisted: open editor, current page, selected layer.
 Settings are grouped by what they are about (`interface`, `devices`,
 `timing`, `keymaps`, `gameMode`), not by operating system. An option that
 only some systems use still lives in its topic section, is written on every
-system and is ignored where it does not apply (`interface.copyOsd`,
-`gameMode.detectors.gameBar`). A platform section (`linux`; later `windows`,
+system and is ignored where it does not apply (`gameMode.detectors.gameBar`). A platform section (`linux`; later `windows`,
 `macos`) holds only the choice of an OS mechanism that has no counterpart
 elsewhere: how text is injected and which programs do it. New settings follow
 the same rule.

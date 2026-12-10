@@ -6,6 +6,8 @@ New entries go under `[Unreleased]`; `cargo release` turns it into a dated versi
 
 ## [Unreleased]
 
+- Windows: the experimental interface settings now offer the held-layer key grid and on-screen messages for keymap changes and copy commands sent by Tecloid.
+
 - Rules editor: the “When held” menu consistently labels the option that sends no key events as “Swallow”.
 
 - Replaced the per-rule "Late tap, ms" numeric field (`hold.retroTapMs`) with a simple "Late tap" checkbox (`hold.retroTap`, off by default; when enabled, allows a slow unused layer hold within twice the hold threshold to still run its tap). Late tap is now restricted consistently across UI, serialization, and the mapper to single-key layer rules without a held key or swallowed tap, is cleared when switching off layer hold, and is also cancelled by touchpad touches and overlapping mouse button presses on Linux.

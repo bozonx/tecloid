@@ -11,9 +11,6 @@ pub const MESSAGES: &[(&str, &str)] = &[
     ("GameAuto", "Auto — detect games"),
     ("GameAlways", "On — always"),
     ("GameNever", "Off — never"),
-    ("Keymap", "Keymap: {}"),
-    ("NoKeymap", "No keymap"),
-    ("CopyCommandSent", "Copied"),
     (
         "EmojiPageMissing",
         "There is no Emoji & Symbols page number {}",

@@ -23,6 +23,9 @@ export global Locale {
         if m.id == "scroll-horizontal" { return @tr("Scroll horizontally"); }
         if m.id == "scroll-vertical" { return @tr("Scroll vertically"); }
         if m.id == "copied" { return @tr("Copied to clipboard"); }
+        if m.id == "copy-command-sent" { return @tr("Copied"); }
+        if m.id == "keymap-osd" { return @tr("Keymap: {}", m.arg); }
+        if m.id == "no-keymap-osd" { return @tr("No keymap"); }
         if m.id == "keymap-created" { return @tr("Keymap “{}” created", m.arg); }
         if m.id == "keymap-saved" { return @tr("Keymap “{}” saved", m.arg); }
         if m.id == "auto-rule-deleted" { return @tr("Automatic switching rule deleted"); }

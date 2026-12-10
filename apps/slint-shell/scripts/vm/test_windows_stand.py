@@ -235,13 +235,15 @@ class WindowsStandTests(unittest.TestCase):
         vm.logs = Path('test-logs')
         probe = Mock()
         probe.ps.return_value = 'True'
-        probe.read.side_effect = StepFailed('quit transport failed')
+        ready = json.dumps({'keymap': 'test', 'port': 1234, 'exe': 'tecloid', 'pid': 1})
+        probe.read.side_effect = [ready, ready, StepFailed('quit transport failed')]
         report = Mock()
         # Successful scenario execution is covered by the VM; isolate final cleanup.
         with patch.object(windows_popups, 'WindowsMapper', return_value=probe), \
              self.assertRaisesRegex(StepFailed, 'quit transport failed'):
             windows_popups.check_popups(vm, Mock(), report)
-        self.assertEqual(report.step.call_count, 7)
+        self.assertEqual(report.step.call_args.args[0], 'shell-mapper-crash-held')
+        self.assertIn('passive-overlays', [call.args[0] for call in report.step.call_args_list])
 
     def test_interrupted_run_preserves_diagnostics_and_records_failure(self):
         with tempfile.TemporaryDirectory() as temporary:

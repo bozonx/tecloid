@@ -264,6 +264,8 @@ fn plural_form(language: Language, n: u64) -> usize {
 pub enum Msg {
     None,
     Copied,
+    CopyCommandSent,
+    KeymapOsd(Option<String>),
     ScrollHorizontal,
     ScrollVertical,
     KeymapCreated(String),
@@ -435,6 +437,9 @@ impl Msg {
         let (id, arg, count) = match self {
             Self::None => ("", empty(), 0),
             Self::Copied => ("copied", empty(), 0),
+            Self::CopyCommandSent => ("copy-command-sent", empty(), 0),
+            Self::KeymapOsd(Some(name)) => ("keymap-osd", name.clone(), 0),
+            Self::KeymapOsd(None) => ("no-keymap-osd", empty(), 0),
             Self::ScrollHorizontal => ("scroll-horizontal", empty(), 0),
             Self::ScrollVertical => ("scroll-vertical", empty(), 0),
             Self::KeymapCreated(name) => ("keymap-created", name.clone(), 0),
@@ -867,17 +872,6 @@ pub fn tray_game_choice(language: Language, mode: crate::command::GameMode) -> S
     .to_owned()
 }
 
-/// On-screen text announcing the active keymap; `None` is no keymap.
-pub fn keymap_osd(language: Language, name: Option<&str>) -> String {
-    match name {
-        Some(name) => {
-            let template = RustText::Keymap.text(language);
-            template.replace(if template.contains("{}") { "{}" } else { "{0}" }, name)
-        }
-        None => RustText::NoKeymap.text(language).to_owned(),
-    }
-}
-
 /// Index of `control` in [`TRAY_GAME_MODES`].
 pub fn tray_game_index(control: tecloid_core::gamemode::GameModeControl) -> usize {
     use tecloid_core::gamemode::GameModeControl;
@@ -886,11 +880,6 @@ pub fn tray_game_index(control: tecloid_core::gamemode::GameModeControl) -> usiz
         GameModeControl::On => 1,
         GameModeControl::Off => 2,
     }
-}
-
-/// On-screen acknowledgement of a Tecloid copy command.
-pub fn copy_osd(language: Language) -> String {
-    RustText::CopyCommandSent.text(language).to_owned()
 }
 
 /// On-screen notice when a numbered popup action points to a missing page.
@@ -1131,9 +1120,14 @@ mod tests {
     fn rust_text_uses_the_catalog_in_both_languages() {
         assert_eq!(TrayItem::Quit.label(Language::Russian), "Выход");
         assert_eq!(TrayItem::Quit.label(Language::English), "Quit");
-        assert_eq!(keymap_osd(Language::Russian, Some("Main")), "Keymap: Main");
-        assert_eq!(keymap_osd(Language::English, Some("Main")), "Keymap: Main");
-        assert_eq!(keymap_osd(Language::Russian, None), "Без Keymap");
+    }
+
+    #[test]
+    fn keymap_osd_passes_the_name_to_slint() {
+        let selected = Msg::KeymapOsd(Some("Main".into())).to_ui();
+        assert_eq!(selected.id, "keymap-osd");
+        assert_eq!(selected.arg, "Main");
+        assert_eq!(Msg::KeymapOsd(None).to_ui().id, "no-keymap-osd");
     }
 
     #[test]

@@ -9,6 +9,8 @@ mod layer_hint;
 mod mapper;
 mod popups;
 mod window_fit;
+#[cfg(target_os = "windows")]
+mod windows_overlay;
 mod worker;
 
 use crate::{
@@ -38,15 +40,17 @@ type SystemThemeTracker =
 enum WindowAttributes {
     Settings,
     Popup,
-    #[cfg(target_os = "linux")]
-    LayerHint,
+    #[cfg(any(target_os = "linux", target_os = "windows"))]
+    Overlay,
 }
 
 pub(crate) struct App {
     settings: SettingsWindow,
     emoji: EmojiPopup,
     quick: QuickPopup,
-    x11_hint: Option<LayerHintPopup>,
+    window_hint: Option<LayerHintPopup>,
+    #[cfg(target_os = "windows")]
+    osd: windows_overlay::Osd,
     document: RefCell<Option<Rc<Document>>>,
     /// Settings-window input state shared with the pages.
     input: Rc<pages::WindowInput>,
@@ -298,14 +302,16 @@ impl App {
         let changed_language = preferences.language != self.preferences.get().language;
         self.preferences.set(preferences);
         preferences.language.select_bundled();
-        for theme in [
+        let themes = [
             self.settings.global::<Theme>(),
             self.emoji.global::<Theme>(),
             self.quick.global::<Theme>(),
         ]
         .into_iter()
-        .chain(self.x11_hint.as_ref().map(|hint| hint.global::<Theme>()))
-        {
+        .chain(self.window_hint.as_ref().map(|hint| hint.global::<Theme>()));
+        #[cfg(target_os = "windows")]
+        let themes = themes.chain(std::iter::once(self.osd.theme()));
+        for theme in themes {
             theme.set_dark(preferences.theme == ThemeMode::Dark);
             theme.set_eink(preferences.theme == ThemeMode::EInk);
             theme.set_high_contrast(preferences.high_contrast);
@@ -389,7 +395,7 @@ impl App {
         if self.shutting_down.replace(true) {
             return;
         }
-        if layer_hint::uses_gnome_hint() || self.x11_hint.is_some() {
+        if layer_hint::uses_gnome_hint() || self.window_hint.is_some() {
             self.hide_layer_hint();
         }
         self.supervisor.borrow_mut().shutdown();
@@ -572,10 +578,10 @@ pub fn run(start: Instant, background: bool) -> Result<(), Box<dyn std::error::E
         .set_xdg_app_id(tecloid_core::storage::POPUP_APP_ID.into());
     metrics.ready("quick");
     #[cfg(target_os = "linux")]
-    let x11_hint = if tecloid_core::platform::linux::detect().session_type
+    let window_hint = if tecloid_core::platform::linux::detect().session_type
         == tecloid_core::platform::linux::SessionType::X11
     {
-        window_attributes.set(WindowAttributes::LayerHint);
+        window_attributes.set(WindowAttributes::Overlay);
         let hint = LayerHintPopup::new()?;
         hint.set_presented(false);
         // Instantiate the window adapter while the hint attributes are selected.
@@ -585,14 +591,25 @@ pub fn run(start: Instant, background: bool) -> Result<(), Box<dyn std::error::E
     } else {
         None
     };
+    #[cfg(target_os = "windows")]
+    let (window_hint, osd) = {
+        window_attributes.set(WindowAttributes::Overlay);
+        let hint = LayerHintPopup::new()?;
+        hint.window();
+        let osd = windows_overlay::Osd::new()?;
+        window_attributes.set(WindowAttributes::Popup);
+        (Some(hint), osd)
+    };
     let app = Rc::new(App {
         settings,
         emoji,
         quick,
-        #[cfg(target_os = "linux")]
-        x11_hint,
-        #[cfg(not(target_os = "linux"))]
-        x11_hint: None,
+        #[cfg(any(target_os = "linux", target_os = "windows"))]
+        window_hint,
+        #[cfg(not(any(target_os = "linux", target_os = "windows")))]
+        window_hint: None,
+        #[cfg(target_os = "windows")]
+        osd,
         document: RefCell::new(None),
         input: Rc::default(),
         metrics: RefCell::new(metrics),
@@ -625,7 +642,7 @@ pub fn run(start: Instant, background: bool) -> Result<(), Box<dyn std::error::E
     app.settings
         .global::<crate::ui::SettingsEditor>()
         .set_layer_hint_available(
-            layer_shell || layer_hint::uses_gnome_hint() || app.x11_hint.is_some(),
+            layer_shell || layer_hint::uses_gnome_hint() || app.window_hint.is_some(),
         );
     if use_spell {
         app.start_worker(false);
@@ -669,14 +686,29 @@ fn select_backend(
         .with_winit_window_attributes_hook(move |attrs| match window_attributes.get() {
             WindowAttributes::Settings => attrs,
             WindowAttributes::Popup => attrs.with_x11_window_type(vec![WindowType::Utility]),
-            WindowAttributes::LayerHint => attrs.with_override_redirect(true).with_active(false),
+            WindowAttributes::Overlay => attrs.with_override_redirect(true).with_active(false),
         })
         .select()?;
     // Lets the compositor match windows to the installed desktop entry and icon.
     slint::set_xdg_app_id(tecloid_core::storage::APP_ID)
 }
 
-#[cfg(not(target_os = "linux"))]
+#[cfg(target_os = "windows")]
+fn select_backend(
+    window_attributes: Rc<Cell<WindowAttributes>>,
+) -> Result<(), slint::PlatformError> {
+    use slint::winit_030::winit::platform::windows::WindowAttributesExtWindows;
+
+    slint::BackendSelector::new()
+        .backend_name("winit".into())
+        .with_winit_window_attributes_hook(move |attrs| match window_attributes.get() {
+            WindowAttributes::Settings | WindowAttributes::Popup => attrs,
+            WindowAttributes::Overlay => attrs.with_active(false).with_skip_taskbar(true),
+        })
+        .select()
+}
+
+#[cfg(not(any(target_os = "linux", target_os = "windows")))]
 fn select_backend(_: Rc<Cell<WindowAttributes>>) -> Result<(), slint::PlatformError> {
     slint::BackendSelector::new()
         .backend_name("winit".into())

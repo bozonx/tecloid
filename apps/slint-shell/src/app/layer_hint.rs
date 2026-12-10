@@ -55,7 +55,7 @@ impl App {
             let config = document.read();
             config.settings().in_development && config.settings().layer_hint
         });
-        let worker_enabled = enabled && !uses_gnome_hint() && self.x11_hint.is_none();
+        let worker_enabled = enabled && !uses_gnome_hint() && self.window_hint.is_none();
         let changed = self.supervisor.borrow().hint != worker_enabled;
         self.supervisor.borrow_mut().hint = worker_enabled;
         self.layer_hint.enabled.set(enabled);
@@ -79,7 +79,7 @@ impl App {
             .state
             .borrow_mut()
             .observe(held, enabled, now);
-        if enabled && new_hold && !uses_gnome_hint() && self.x11_hint.is_none() {
+        if enabled && new_hold && !uses_gnome_hint() && self.window_hint.is_none() {
             self.start_worker(true);
         }
         self.update_layer_hint();
@@ -117,11 +117,14 @@ impl App {
                 .allows_hint(&id, hold_id)
                 .then_some(hint)
         });
-        #[cfg(target_os = "linux")]
-        if let Some(popup) = &self.x11_hint {
+        #[cfg(any(target_os = "linux", target_os = "windows"))]
+        if let Some(popup) = &self.window_hint {
+            #[cfg(target_os = "linux")]
             let result = show_x11_hint(popup, hint.as_ref());
+            #[cfg(target_os = "windows")]
+            let result = super::windows_overlay::show_layer_hint(popup, hint.as_ref());
             if let Err(error) = &result {
-                log::warn!("X11 layer hint: {error}");
+                log::warn!("layer hint: {error}");
             }
             self.schedule_layer_hint(now, result.is_err());
             return;

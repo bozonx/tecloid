@@ -52,10 +52,7 @@ pub(super) fn forward_core_events() -> Result<tecloid_core::events::Subscription
                 config.settings().in_development && config.settings().copy_osd
             };
             if show_hint {
-                let text = crate::i18n::copy_osd(app.preferences.get().language);
-                if let Err(error) = tecloid_core::platform::osd::enqueue(text) {
-                    log::warn!("[osd] {error}");
-                }
+                app.show_mapper_osd(Msg::CopyCommandSent);
             }
         }),
         CoreEvent::MapperDeviceChanged => post(|app| {
@@ -322,8 +319,22 @@ impl App {
         let name = id
             .as_deref()
             .and_then(tecloid_core::config::model::user_keymap_name);
-        let text = crate::i18n::keymap_osd(self.preferences.get().language, name);
-        if let Err(error) = tecloid_core::platform::osd::enqueue(text) {
+        self.show_mapper_osd(Msg::KeymapOsd(name.map(str::to_owned)));
+    }
+
+    fn show_mapper_osd(&self, message: Msg) {
+        let message = message.to_ui();
+        #[cfg(target_os = "windows")]
+        let result = self.osd.show(message);
+        #[cfg(not(target_os = "windows"))]
+        let result = {
+            let text = self
+                .settings
+                .global::<crate::ui::Locale>()
+                .invoke_text(message);
+            tecloid_core::platform::osd::enqueue(text.to_string())
+        };
+        if let Err(error) = result {
             log::warn!("[osd] {error}");
         }
     }

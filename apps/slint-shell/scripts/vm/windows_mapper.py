@@ -56,14 +56,16 @@ class WindowsMapper:
 
         if not wait_response:
             return request["id"]
+        return self.response(target, op, request["id"])
 
-        def response():
+    def response(self, target, op, request_id):
+        def lookup():
             try:
                 value = json.loads(self.read(f"{WORK}\\{target}\\response.json"))
-                return value if value.get("id") == request["id"] else None
+                return value if value.get("id") == request_id else None
             except (StepFailed, ValueError):
                 return None
-        result = wait_for(f"{target} {op}", 15, response, interval=0.1)
+        result = wait_for(f"{target} {op}", 15, lookup, interval=0.1)
         with (self.vm.logs / "mapper-mailbox.jsonl").open("a") as log:
             log.write(json.dumps({"target": target, "op": op, "response": result}, ensure_ascii=False) + "\n")
         return result

@@ -15,6 +15,7 @@ environments compile and partly work; implemented code is not acceptance.
 | System actions (`sys:`) | ✅ kglobalaccel, `org.kde.keyboard`, ScreenSaver | ⚠ extension; Super+Arrow / Super+N for side tiling and task entries 1–9; Meta+V for clipboard history; no `showDesktop`, top/bottom tiling | ✅ EWMH (desktops, window state, show desktop), XKB layouts, Muffin keys for tiling, Expo over `org.Cinnamon`, menu via Super, Meta+V for clipboard history, `cinnamon-screensaver-command`, `xset`; no next/previous screen, task entries | ⚠ EWMH, XKB, Meta+V for clipboard history, `loginctl lock-session`, `xset`; no tiling, overview, launcher | 🚧 | ✅ except virtual-desktop actions | ❌ |
 | `kde:` shortcuts | ✅ | — | — | — | — | — | — |
 | `xdg:` app actions | ✅ | ✅ | ✅ | ✅ | ✅ | — | — |
+| Held-layer hint and keymap/copy OSD | ✅ | ⚠ extension | ✅ | ⚠ same as Cinnamon | ⚠ backend dependent | ✅ Slint overlays without focus | — |
 | Layer-shell popups (Spell) | ✅ | ❌ winit | ❌ winit | ❌ winit | ✅ not accepted | — | — |
 | Active window / fullscreen | ✅ KWin script → D-Bus | ⚠ extension | ✅ `xprop` (+ `xdotool` for titles, `xrandr`) | ✅ same | ✅ IPC; other wlroots via `wlr-foreign-toplevel` | ✅ Win32, `SetWinEventHook` | ⚠ `NSWorkspace`, `CGWindowList` (untested) |
 | Game mode: GameMode daemon | ✅ D-Bus | ✅ | ✅ | ✅ | ✅ | — | — |

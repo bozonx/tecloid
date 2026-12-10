@@ -47,6 +47,76 @@ def check_popups(vm, ps, report, extended=False):
         probe.text(expected + "z")
         return "mapper action and cell key; exact Unicode once; focus restored; modifiers released"
 
+    def passive_overlays():
+        first_event = probe.reset()
+        pid = json.loads(probe.read(ready))["pid"]
+
+        def assert_editor_focused():
+            state = probe.state()
+            if not state["form_active"] or not state["editor_focused"]:
+                raise StepFailed(f"Overlay changed the keyboard focus: {state}")
+
+        def position(message):
+            result = probe.receiver("popup-message", pid=pid, message=message)
+            assert_editor_focused()
+            return result["position"]
+
+        def shown(message, screenshot):
+            try:
+                return wait_for(f"visible overlay {message!r}", 5, lambda: position(message))
+            finally:
+                vm.qmp.screendump(vm.logs / screenshot)
+
+        def hidden(message):
+            wait_for(f"hidden overlay {message!r}", 5, lambda: position(message) is None)
+
+        layer = "Navigation keys"
+        probe.receiver("maximize-receiver")
+        try:
+            probe.press("f6")
+            try:
+                point = shown(layer, "overlay-held-layer.png")
+                since = len(probe.events())
+                vm.qmp.click(point["x"], point["y"])
+                wait_for("click went through the overlay", 5, lambda: any(
+                    event["event"] == "mouse-down" for event in probe.events()[since:]))
+                vm.qmp.tap("j")
+                hidden(layer)
+            finally:
+                probe.release("f6")
+        finally:
+            probe.receiver("restore-receiver")
+        probe.press("f6")
+        try:
+            shown(layer, "overlay-reopened-layer.png")
+        finally:
+            probe.release("f6")
+        hidden(layer)
+
+        for key, message, screenshot in (
+            ("f7", "Keymap: Second keymap", "overlay-keymap.png"),
+            ("f8", "Copied", "overlay-copy.png"),
+            ("f5", "Keymap: Popup acceptance", "overlay-keymap-restored.png"),
+        ):
+            # Poll UI Automation inside the guest before sending the key. A
+            # host round trip can outlast a notice's short visibility window.
+            request = probe.command("receiver", "popup-message", wait_response=False,
+                                    pid=pid, message=message, wait_ms=8000)
+            vm.qmp.tap(key)
+            time.sleep(0.5)
+            vm.qmp.screendump(vm.logs / screenshot)
+            vm.qmp.tap("z")
+            result = probe.response("receiver", "popup-message", request)
+            if not result.get("visible"):
+                raise StepFailed(f"Overlay {message!r} did not appear: {result}")
+            assert_editor_focused()
+            hidden(message)
+        probe.text("zzz")
+        if any(event["event"] == "form-deactivated" and not event["form_active"]
+               for event in probe.events()[first_event:]):
+            raise StepFailed("The receiver lost foreground focus during the overlay scenarios")
+        return "layer grid passes clicks and hides on use and release; keymap and copy overlays expire; editor keeps focus"
+
     def popup_after_unlock():
         probe.reset()
         probe.receiver("lock")
@@ -249,6 +319,7 @@ def check_popups(vm, ps, report, extended=False):
                 report.step(name, lambda p=popup, k=key, t=text: select(p, k, t), fatal=True)
                 vm.qmp.screendump(vm.logs / f"{name}.png")
             report.step("popup-emoji-then-snippet", emoji_then_snippet, fatal=False)
+            report.step("passive-overlays", passive_overlays, fatal=True)
             if extended:
                 report.step("popup-after-unlock", popup_after_unlock, fatal=True)
                 # These scenarios restore their own state. Keep collecting coverage

@@ -1,0 +1,32 @@
+import { Theme } from "theme.slint";
+import { Locale, Message } from "i18n.slint";
+
+export component OsdPopup inherits Window {
+    no-frame: true;
+    always-on-top: true;
+    background: transparent;
+    in property <Message> message;
+
+    Rectangle {
+        width: min(parent.width, caption.preferred-width + 2 * Theme.space-l);
+        height: min(parent.height, caption.preferred-height + 2 * Theme.space-m);
+        x: (parent.width - self.width) / 2;
+        y: (parent.height - self.height) / 2;
+        background: Theme.surface;
+        border-radius: Theme.radius-popup;
+        border-width: 1px;
+        border-color: Theme.divider;
+        caption := Text {
+            x: Theme.space-l;
+            width: max(0px, parent.width - 2 * self.x);
+            height: parent.height;
+            text: Locale.text(root.message);
+            color: Theme.text;
+            font-size: Theme.font-subtitle;
+            font-weight: Theme.weight-bold;
+            horizontal-alignment: center;
+            vertical-alignment: center;
+            overflow: elide;
+        }
+    }
+}

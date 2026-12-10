@@ -308,6 +308,7 @@ export component SettingsPage inherits PageLayout {
         SettingsEditor.refresh-commands();
         if root.mapper-tab-open { SettingsEditor.refresh-visible-devices(); }
     }
+    private property <bool> show-overlay-settings: AppState.in-development && (AppState.is-linux || AppState.is-windows);
     private property <bool> mapper-tab-open: AppState.is-linux && SettingsEditor.tab == SettingsTab.mapper;
     changed mapper-tab-open => {
         if root.mapper-tab-open { SettingsEditor.refresh-visible-devices(); }
@@ -463,12 +464,12 @@ export component SettingsPage inherits PageLayout {
                             SelectField { accessible-label: @tr("Reduce animations"); width: 280px; height: Theme.control-height; vertical-stretch: 0; model: [@tr("Follow system"), @tr("Accessibility option" => "On"), @tr("Accessibility option" => "Off")]; current-index: SettingsEditor.reduce-motion-index; selected(value) => { SettingsEditor.reduce-motion-index = self.current-index; SettingsEditor.save(); } }
                         }
                     }
-                    if AppState.is-linux || AppState.autostart-supported: TitledCard {
+                    if AppState.is-linux || AppState.autostart-supported || root.show-overlay-settings: TitledCard {
                         accessible-name: @tr("Main");
                         if AppState.autostart-supported: CheckBox { text: @tr("Launch at login"); checked <=> SettingsEditor.launch-on-startup; toggled => { SettingsEditor.save(); } }
-                        if AppState.in-development && AppState.is-linux: CheckBox { text: @tr("Show the Tecloid keymap name when it changes"); checked <=> SettingsEditor.keymap-osd; toggled => { SettingsEditor.save(); } }
-                        if AppState.in-development && AppState.is-linux: CheckBox { text: @tr("Show a hint when Tecloid sends a copy command"); checked <=> SettingsEditor.copy-osd; toggled => { SettingsEditor.save(); } }
-                        if AppState.in-development && AppState.is-linux: HorizontalLayout { vertical-stretch: 0; alignment: start; spacing: Theme.space-s;
+                        if root.show-overlay-settings: CheckBox { text: @tr("Show the Tecloid keymap name when it changes"); checked <=> SettingsEditor.keymap-osd; toggled => { SettingsEditor.save(); } }
+                        if root.show-overlay-settings: CheckBox { text: @tr("Show a hint when Tecloid sends a copy command"); checked <=> SettingsEditor.copy-osd; toggled => { SettingsEditor.save(); } }
+                        if root.show-overlay-settings: HorizontalLayout { vertical-stretch: 0; alignment: start; spacing: Theme.space-s;
                             CheckBox { horizontal-stretch: 0; text: @tr("Show the keys of a layer while it is held"); checked <=> SettingsEditor.layer-hint; toggled => { SettingsEditor.save(); } }
                             VerticalLayout { visible: !SettingsEditor.layer-hint-available || AppState.in-development; alignment: center; InfoTip { text: SettingsEditor.layer-hint-available ? @tr("The hint appears 2 seconds after the layer activates. Pressing a layer key hides or cancels it until the trigger is released, including in game mode.") : @tr("Unavailable: build with the spell feature and use a Wayland compositor with layer-shell (KDE Plasma, Sway, Hyprland)."); } }
                         }

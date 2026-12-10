@@ -339,17 +339,29 @@ $timer.Add_Tick({
                 $name = [Windows.Automation.PropertyCondition]::new(
                     [Windows.Automation.AutomationElement]::NameProperty, [string]$command.message)
                 $root = [Windows.Automation.AutomationElement]::RootElement
-                $messageVisible = $false
-                foreach ($window in $root.FindAll([Windows.Automation.TreeScope]::Children, $process)) {
-                    if ($window.Current.IsOffscreen) { continue }
-                    $message = $window.FindFirst([Windows.Automation.TreeScope]::Descendants, $name)
-                    if ($message -and -not $message.Current.IsOffscreen) {
-                        $messageVisible = $true
-                        break
+                $messagePosition = $null
+                $deadline = (Get-Date).AddMilliseconds([int]$command.wait_ms)
+                do {
+                    foreach ($window in $root.FindAll([Windows.Automation.TreeScope]::Children, $process)) {
+                        if ($window.Current.IsOffscreen) { continue }
+                        $message = $window.FindFirst([Windows.Automation.TreeScope]::Descendants, $name)
+                        if ($message -and -not $message.Current.IsOffscreen) {
+                            $bounds = $message.Current.BoundingRectangle
+                            $screen = [System.Windows.Forms.Screen]::FromControl($form).Bounds
+                            $messagePosition = @{
+                                x = ($bounds.X + $bounds.Width / 2 - $screen.X) / $screen.Width
+                                y = ($bounds.Y + $bounds.Height / 2 - $screen.Y) / $screen.Height
+                            }
+                            break
+                        }
                     }
-                }
+                    if ($messagePosition -or (Get-Date) -ge $deadline) { break }
+                    Start-Sleep -Milliseconds 50
+                } while ($true)
             }
             'window-state' { }
+            'maximize-receiver' { $form.WindowState = 'Maximized' }
+            'restore-receiver' { $form.WindowState = 'Normal' }
             'layout-list' { }
             'volume' {
                 if (-not ('TecloidAudio' -as [type])) {
@@ -400,7 +412,10 @@ $timer.Add_Tick({
                 ForEach-Object { $_.Culture.Name })
         }
         if ($command.op -eq 'volume') { $response.volume = $volume }
-        if ($command.op -eq 'popup-message') { $response.visible = $messageVisible }
+        if ($command.op -eq 'popup-message') {
+            $response.visible = $null -ne $messagePosition
+            $response.position = $messagePosition
+        }
         if ($command.op -eq 'tray') {
             $response.icon_count = $iconCount
             $response.x = $trayX
