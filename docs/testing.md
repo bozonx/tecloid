@@ -366,7 +366,9 @@ KDE, GNOME and Cinnamon also open two receivers of the same application.
 The popup choice must never reach the second receiver after a focus switch or
 when the source closes. The mapped Close Window action must dismiss only the
 focused receiver. GNOME and Cinnamon lock and unlock via logind with a modifier
-held, then verify remapping after unlock and after USB keyboard replug.
+held, then verify remapping after unlock and after USB keyboard replug. All
+three Linux stands force Tecloid to exit while Shift is held and verify ordinary
+typing after release.
 The GNOME portal scenario selects the QEMU tablet and probes its evdev grab
 before, during and after the permission prompt. It clicks the prompt when
 the stand provides `portal_clicks`.
@@ -503,11 +505,11 @@ It runs the native unit and IPC tests once in its `cargo test --all-targets`
 step.
 `--extended` adds lock/unlock, S3, stress, process-tree kill, Notepad,
 mapper and popup UIPI, Explorer restart, and media keys through the default
-render endpoint when the guest exposes one. To exercise popup UIPI and
-Explorer recovery on their own, use `--suite popups --extended`. It uses the
-release shell and the interactive receiver. Use `--skip-build` with this
-suite to rerun checks on the existing release executable. The report records
-its SHA-256. The UIPI check requires a visible
+render endpoint when the guest exposes one. The extended popup suite checks
+UIPI, Explorer recovery and insertion after unlock. Run it with
+`--suite popups --extended` using the release shell and interactive receiver.
+Use `--skip-build` with this suite to rerun checks on the existing release
+executable. The report records its SHA-256. The UIPI check requires a visible
 refusal in the popup and verifies that ordinary text insertion still works.
 Set `"audio": true` in `vm.json`
 to attach an HDA device with silent output on the host. Host
@@ -586,7 +588,10 @@ release ZIP using the guest build cache, and saves the ZIP in the host run
 directory. Use the printed path with `--package` to reuse it. A fresh build
 can take a while. `--build` cannot be combined with `--package` or `--check`.
 
-QEMU opens a fresh overlay. When the host prints the desktop shortcut name,
+QEMU opens a fresh overlay. The launcher ensures English (US) and Russian
+keyboard layouts are available in the guest test profile. The guest restarts
+when the launcher adds a layout so it takes effect at sign-in. Use Win+Space
+to switch layouts. When the host prints the desktop shortcut name,
 open that shortcut in Windows and record results in the host Markdown report
 printed by the launcher. You can reboot or sign out inside Windows during the
 checks. Shut down Windows or press Ctrl+C in the host terminal when finished.

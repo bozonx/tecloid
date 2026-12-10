@@ -182,10 +182,7 @@
           "action": "sys:switchWindow",
           "holdModifiers": true
         },
-        "CapsLock": {
-          "action": "Meta+Tab",
-          "holdModifiers": true
-        },
+        "CapsLock": "sys:switchWindow",
         "Backspace": "sys:turnOffScreen",
         "MetaLeft": "Ctrl+Alt+Shift+KeyV",
         "ShiftLeft": "Shift+Enter",
@@ -207,8 +204,8 @@
         "KeyY": "sys:closeWindow",
         "KeyU": "sys:maximizeWindow",
         "KeyI": "sys:minimizeWindow",
-        "KeyO": "ZoomOut",
-        "KeyP": "ZoomIn",
+        "KeyO": "sys:zoomOut",
+        "KeyP": "sys:zoomIn",
         "BracketLeft": "sys:showAppLauncher",
         "KeyA": "sys:switchToDesktop4",
         "KeyS": "sys:switchToDesktop3",

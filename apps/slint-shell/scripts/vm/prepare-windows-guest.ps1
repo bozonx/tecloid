@@ -82,13 +82,13 @@ powercfg /change monitor-timeout-ac 0
 powercfg /change hibernate-timeout-ac 0
 
 Write-Host 'Keyboard layouts...'
-$languages = @(Get-WinUserLanguageList)
-$tags = @($languages | ForEach-Object { $_.LanguageTag })
-if ($tags -notcontains 'en-US') {
-    $languages = @((New-WinUserLanguageList -Language 'en-US')[0]) + $languages
+$languages = Get-WinUserLanguageList
+if ($languages.LanguageTag -notcontains 'en-US') {
+    $languages.Insert(0, (New-WinUserLanguageList -Language 'en-US')[0])
 }
-if ($tags -notcontains 'ru-RU') {
-    $languages += (New-WinUserLanguageList -Language 'ru-RU')[0]
+$russian = (New-WinUserLanguageList -Language 'ru-RU')[0]
+if ($languages.LanguageTag -notcontains $russian.LanguageTag) {
+    $languages.Add($russian)
 }
 Set-WinUserLanguageList -LanguageList $languages -Force
 

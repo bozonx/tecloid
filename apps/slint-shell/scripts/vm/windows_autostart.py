@@ -46,6 +46,12 @@ def wait_for_reboot(vm, ps, before):
         vm.ssh_multiplex = multiplex
 
 
+def reboot(vm, ps):
+    before = boot_id(ps)
+    ps("shutdown.exe /r /t 3; if ($LASTEXITCODE) { throw 'Windows restart request failed' }")
+    wait_for_reboot(vm, ps, before)
+
+
 def cycle(vm, ps, work, previous=None):
     # Release startup must use the guest's session directories; this VM is disposable.
     # Complete setup so showing settings at first run is not mistaken for a bug.
@@ -118,16 +124,11 @@ def cycle(vm, ps, work, previous=None):
             ps(f"Stop-ScheduledTask -TaskName {task}; "
                f"Unregister-ScheduledTask -TaskName {task} -Confirm:$false")
 
-    def reboot():
-        before = boot_id(ps)
-        ps("shutdown.exe /r /t 3; if ($LASTEXITCODE) { throw 'Windows restart request failed' }")
-        wait_for_reboot(vm, ps, before)
-
     def running():
         return 'True' in ps("[bool](Get-Process tecloid -ErrorAction SilentlyContinue)")
 
     def enabled(expect_hidden=True):
-        reboot()
+        reboot(vm, ps)
         wait_for('autostarted release shell', 120, running)
         # IPC distinguishes a usable shell from a hung process.
         result = ps(f"& '{executable}' ping; if ($LASTEXITCODE) {{ throw 'Startup IPC failed' }}", timeout=30)
@@ -172,7 +173,7 @@ def cycle(vm, ps, work, previous=None):
         enabled(expect_hidden='--background' in registration)
     toggle_startup(False)
     ps(f"& '{executable}' quit; if ($LASTEXITCODE) {{ throw 'Could not quit before login test' }}")
-    reboot()
+    reboot(vm, ps)
     deadline = time.monotonic() + 120
     while time.monotonic() < deadline:
         if running():

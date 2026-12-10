@@ -47,6 +47,15 @@ def check_popups(vm, ps, report, extended=False):
         probe.text(expected + "z")
         return "mapper action and cell key; exact Unicode once; focus restored; modifiers released"
 
+    def popup_after_unlock():
+        probe.reset()
+        probe.receiver("lock")
+        try:
+            wait_for("Windows lock screen", 30, lambda: probe.receiver("session-state")["locked"])
+        finally:
+            probe.unlock()
+        return select("emoji", "q", "☕")
+
     def emoji_then_snippet():
         probe.reset()
         expected = ""
@@ -241,6 +250,7 @@ def check_popups(vm, ps, report, extended=False):
                 vm.qmp.screendump(vm.logs / f"{name}.png")
             report.step("popup-emoji-then-snippet", emoji_then_snippet, fatal=False)
             if extended:
+                report.step("popup-after-unlock", popup_after_unlock, fatal=True)
                 # These scenarios restore their own state. Keep collecting coverage
                 # after a failure; the report still fails the overall run.
                 if not report.step("popup-elevated-uipi", elevated_popup):
@@ -257,7 +267,7 @@ def check_popups(vm, ps, report, extended=False):
                 except (StepFailed, OSError):
                     report.skip("shell-explorer-restart-diagnostics", "could not capture screenshot")
         else:
-            for name in ("popup-elevated-uipi", "shell-explorer-restart"):
+            for name in ("popup-after-unlock", "popup-elevated-uipi", "shell-explorer-restart"):
                 report.skip(name, "run with --extended")
         report.step("shell-mapper-crash-held", crash_owner, fatal=True)
         completed = True

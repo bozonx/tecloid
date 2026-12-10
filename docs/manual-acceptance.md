@@ -265,6 +265,11 @@ extract the candidate ZIP and generate a checklist with the package identity.
   present; there is no unexpected console window or missing-runtime error.
 - [ ] Run mapper checks in Notepad, a browser and another ordinary desktop app.
   Unicode/emoji is inserted exactly once; held-key repeat works.
+- [ ] Activate the bundled Left Hand Control keymap. Use the Windows input
+  indicator to select English and Russian and confirm Cyrillic input in Notepad.
+  In Edge, verify Desktop + O zooms out and Desktop + P zooms in with each layout.
+  With two windows open, verify Desktop + Caps Lock switches to the previous
+  window while Desktop remains held, and Desktop + Tab opens the switcher.
 - [ ] If several keyboards are connected, verify the documented session-wide
   behavior (All keyboards). Do not count per-device isolation as supported.
 - [ ] Open a UAC prompt and an elevated editor. Secure-desktop input remains
@@ -272,9 +277,10 @@ extract the candidate ZIP and generate a checklist with the package identity.
   After returning, Ctrl/Alt/Shift/Win and ordinary mappings are not stuck.
 - [ ] In a test account with known sign-in credentials, lock and unlock Windows,
   then open a popup from an editor and verify focus return and text insertion.
-  Record this as untested if credentials are unavailable. The VM scenarios
-  `mapper-lock-unlock` (extended) and `mapper-secure-desktop-held` cover remap
-  recovery and held keys across Ctrl+Alt+Del.
+  Record as untested if sign-in credentials are unavailable. For a VM run,
+  use the result of `popup-after-unlock` from the extended popup suite. The
+  VM also covers remap recovery in `mapper-lock-unlock` and held keys across
+  Ctrl+Alt+Del in `mapper-secure-desktop-held`.
 - [ ] Assign the Windows actions to keys. Open two ordinary windows and
   maximize/restore, minimize and close the foreground one. Verify the other
   window stays unchanged. On two displays, move the active window to the next

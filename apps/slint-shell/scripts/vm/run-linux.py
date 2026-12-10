@@ -24,7 +24,19 @@ from manual_acceptance import MANUAL_CHECKS, manual_acceptance
 from autostart_cycle import disabled_cycle, upgraded_cycle
 from text_corpus import TEXT_CORPUS, TEXT_UNICODE
 
-from vmlib import Report, StepFailed, Vm, commit, environment_ok, receiver_text, result_path, verify_close_window, verify_popup_destination, wait_for
+from vmlib import (
+    Report,
+    StepFailed,
+    Vm,
+    commit,
+    environment_ok,
+    receiver_text,
+    result_path,
+    verify_close_window,
+    verify_held_key_crash,
+    verify_popup_destination,
+    wait_for,
+)
 
 # scp paths are relative to the guest home; shell commands use ~.
 GUEST = "~/tecloid-e2e"
@@ -568,19 +580,7 @@ def main():
             set_mapper(True)
 
     def stuck_on_kill():
-        def kill_held():
-            vm.qmp.press("shift")
-            time.sleep(0.5)
-            guest("kill-app")
-            time.sleep(2)
-            vm.qmp.release("shift")
-            time.sleep(0.5)
-            vm.qmp.tap("a", "b", "c")
-        try:
-            return expect("stuck-kill", "abc", action=kill_held)
-        finally:
-            guest(f"start-app --popups {args.popup_mode}")
-            guest("mapper --timeout 30")
+        return verify_held_key_crash(vm, guest, expect, args.popup_mode)
 
     def previous_release():
         guest(f"start-app --popups {args.popup_mode}")

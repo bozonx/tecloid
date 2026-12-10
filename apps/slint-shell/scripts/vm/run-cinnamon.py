@@ -16,7 +16,19 @@ import time
 from manual_acceptance import MANUAL_CHECKS, manual_acceptance
 from autostart_cycle import disabled_cycle, reboot, upgraded_cycle
 from text_corpus import TEXT_UNICODE
-from vmlib import Report, StepFailed, Vm, commit, environment_ok, receiver_text, result_path, verify_close_window, verify_popup_destination, verify_session_lock
+from vmlib import (
+    Report,
+    StepFailed,
+    Vm,
+    commit,
+    environment_ok,
+    receiver_text,
+    result_path,
+    verify_close_window,
+    verify_held_key_crash,
+    verify_popup_destination,
+    verify_session_lock,
+)
 
 GUEST = "~/tecloid-e2e"
 PY = f"python3 {GUEST}/linux-guest.py"
@@ -335,6 +347,8 @@ def main():
                 step("keyboard-replug", vm.qmp.replug_keyboard)
                 step("mapper-after-replug", guest, f"wait-input-grab --device {shlex.quote(state['device'])}")
                 step("remap-after-replug", expect, "after-replug", "b", ("a",))
+                step("stuck-keys-on-kill", verify_held_key_crash, vm, guest, expect)
+                step("remap-after-crash", expect, "after-crash", "b", ("a",))
             step("autostart-after-reinstall", upgraded_cycle, vm, guest, lambda: install("reinstall"))
             step("quit", guest, "quit-app")
             step("remove", remove)

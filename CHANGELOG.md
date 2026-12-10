@@ -8,7 +8,7 @@ New entries go under `[Unreleased]`; `cargo release` turns it into a dated versi
 
 - Replaced the per-rule "Late tap, ms" numeric field (`hold.retroTapMs`) with a simple "Late tap" checkbox (`hold.retroTap`, off by default; when enabled, allows a slow unused layer hold within twice the hold threshold to still run its tap). Late tap is now restricted consistently across UI, serialization, and the mapper to single-key layer rules without a held key or swallowed tap, is cleared when switching off layer hold, and is also cancelled by touchpad touches and overlapping mouse button presses on Linux.
 - Rules editor: moved choosing a held key or combination, swallowing hold, or keeping the trigger itself directly into the "When held" dropdown (and displaying held keys or "Swallow" right in the rule card instead of leaving the field looking unassigned); narrowed the "Advanced rule options" held-key setting to layer rules ("Also hold key with layer"); and enabled the layer key "Hold modifiers" checkbox in the Action Picker only for shortcuts that actually have modifiers.
-- In the bundled Left Hand Control keymap, swapped `KeyO` and `KeyP` on the Desktop layer so `KeyO` is `ZoomOut` and `KeyP` is `ZoomIn` (matching the left-is-less, right-is-more layout of brightness and volume).
+- In the bundled Left Hand Control keymap, Desktop + O/P zoom out/in using standard application shortcuts. Tapping Desktop + Caps Lock switches to the previous window on Linux and Windows while Desktop remains held. Desktop + Tab keeps the window switcher open while the layer is held.
 
 - Emoji and Quick actions popups now match cell hotkeys strictly by physical left-hand key codes without falling back to typed letters, preventing right-hand keys in non-QWERTY layouts (such as Dvorak or Colemak) from triggering cells.
 - Cut + Paste (`Ctrl+X` → `Ctrl+V` or context menu) in Layers, Emoji, and Quick actions now moves the assignment (clears the source and replaces the target), while drag-and-drop continues to swap. Added right-click context menus to Emoji and Quick actions cells (Copy, Cut, Paste, Clear) and to Rule cards (Disable/Enable, Advanced rule options, Delete rule).
@@ -24,7 +24,7 @@ New entries go under `[Unreleased]`; `cargo release` turns it into a dated versi
 
 - Keymaps: closing a keymap in the editor now clears its editing state so reopening it reads the latest file from disk; starting the mapper reloads an unmodified open active keymap from disk while keeping unsaved edits intact; added a Refresh list icon button to the Keymaps page toolbar.
 - On Windows, enter mapped Unicode text in Tecloid's settings fields and ignore synthetic key presses when the Emoji and Quick actions popups gain focus.
-- The manual Windows VM launcher can build the portable ZIP from the working tree with `--build`.
+- The manual Windows VM launcher can build the portable ZIP from the working tree with `--build` and ensures English and Russian keyboard layouts are available in the test profile.
 - Settings: the separate Accessibility tab is gone. High contrast and Reduce animations moved next to Theme in a new Appearance group on the Main tab; they still follow the system by default.
 - KDE global shortcuts (`kde:`) and application actions (`xdg:`) are available in the action picker and run without the in-development setting.
 - The separate paste shortcut for terminals applies without the in-development setting, as the visible setting suggests.

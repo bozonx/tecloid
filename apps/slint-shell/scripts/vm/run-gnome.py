@@ -15,7 +15,19 @@ import time
 
 from manual_acceptance import MANUAL_CHECKS, manual_acceptance
 from autostart_cycle import disabled_cycle, upgraded_cycle
-from vmlib import Report, StepFailed, Vm, commit, environment_ok, receiver_text, result_path, verify_close_window, verify_popup_destination, verify_session_lock
+from vmlib import (
+    Report,
+    StepFailed,
+    Vm,
+    commit,
+    environment_ok,
+    receiver_text,
+    result_path,
+    verify_close_window,
+    verify_held_key_crash,
+    verify_popup_destination,
+    verify_session_lock,
+)
 
 GUEST = "~/tecloid-e2e"
 PY = f"python3 {GUEST}/linux-guest.py"
@@ -502,6 +514,8 @@ call("ShowLayerHint", "(su)", "null", 6)
                 step("keyboard-replug", vm.qmp.replug_keyboard)
                 step("mapper-after-replug", guest, f"wait-input-grab --device {shlex.quote(state['device'])}")
                 step("remap-after-replug", expect, "after-replug", "b", ("a",))
+                step("stuck-keys-on-kill", verify_held_key_crash, vm, guest, expect)
+                step("remap-after-crash", expect, "after-crash", "b", ("a",))
             step("quit", guest, "quit-app")
     except (StepFailed, subprocess.SubprocessError, OSError):
         print("Stopped on the first failed step; remaining acceptance is NOT passed.")

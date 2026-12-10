@@ -18,6 +18,43 @@ if (-not $remotePreparation -and $principal.IsInRole([Security.Principal.Windows
     throw 'Run as a normal user in a separate test profile.'
 }
 
+if ($Environment -eq 'VM') {
+    $languages = Get-WinUserLanguageList
+    $changed = $false
+    $requiredLayouts = @{
+        'en-US' = '0409:00000409'
+        'ru-RU' = '0419:00000419'
+    }
+    foreach ($tag in @('en-US', 'ru-RU')) {
+        $language = (New-WinUserLanguageList -Language $tag)[0]
+        foreach ($configured in $languages) {
+            if ($configured.LanguageTag -eq $language.LanguageTag) {
+                $language = $configured
+                break
+            }
+        }
+        if ($languages.LanguageTag -notcontains $language.LanguageTag) {
+            $languages.Add($language)
+            $changed = $true
+        }
+        $tip = $requiredLayouts[$tag]
+        if ($language.InputMethodTips -notcontains $tip) {
+            $language.InputMethodTips.Add($tip)
+            $changed = $true
+        }
+    }
+    if ($changed) {
+        Set-WinUserLanguageList -LanguageList $languages -Force
+    }
+    $configured = Get-WinUserLanguageList
+    $tips = foreach ($language in $configured) { $language.InputMethodTips }
+    foreach ($tip in $requiredLayouts.Values) {
+        if ($tips -notcontains $tip) {
+            throw "Keyboard layout $tip is missing from the VM test profile."
+        }
+    }
+}
+
 $repo = (Resolve-Path (Join-Path $PSScriptRoot '../../../..')).Path
 $zip = Get-Item -LiteralPath $Archive
 if ($zip.PSIsContainer -or $zip.Extension -ne '.zip') {
@@ -72,3 +109,6 @@ $report = Join-Path $output 'manual-acceptance.md'
 ) | Set-Content -LiteralPath $report -Encoding UTF8
 Write-Host "Launch as a normal user: $exe"
 Write-Host "Record results in: $report"
+if ($Environment -eq 'VM') {
+    Write-Output $changed
+}

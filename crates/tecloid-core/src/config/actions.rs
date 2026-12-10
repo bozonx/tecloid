@@ -236,6 +236,8 @@ const LEFT_HAND_CONTROL_SYSTEM_ACTIONS: &[&str] = &[
     "toggleComment",
     "turnOffScreen",
     "undo",
+    "zoomIn",
+    "zoomOut",
 ];
 
 #[cfg(test)]

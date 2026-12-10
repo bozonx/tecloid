@@ -463,6 +463,31 @@ def verify_popup_destination(vm, guest, open_popup):
     return "switching or closing the source never typed the popup choice in the other window"
 
 
+def verify_held_key_crash(vm, guest, expect, popup_mode="auto"):
+    killed = False
+
+    def kill_held():
+        nonlocal killed
+        vm.qmp.press("shift")
+        try:
+            time.sleep(0.5)
+            guest("kill-app")
+            killed = True
+            time.sleep(2)
+        finally:
+            vm.qmp.release("shift")
+        time.sleep(0.5)
+        vm.qmp.tap("a", "b", "c")
+
+    try:
+        return expect("stuck-kill", "abc", action=kill_held)
+    finally:
+        if killed:
+            # Keep the settings window from taking focus from the next receiver.
+            guest(f"start-app --background --popups {popup_mode}")
+            guest("mapper --timeout 30")
+
+
 def verify_session_lock(vm, guest):
     # Query first so D-Bus can activate a stopped screensaver before logind
     # broadcasts the lock signal. It can still be subscribing to logind.

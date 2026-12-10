@@ -11,6 +11,7 @@ import shutil
 import subprocess
 
 from vmlib import REPO, StepFailed, Vm, source_archive, synchronize_clock
+from windows_autostart import reboot
 
 
 HELPER = Path("apps/slint-shell/scripts/windows/manual-windows.ps1")
@@ -66,11 +67,11 @@ def prepare(vm, package, build):
     vm.copy_to(payload, ".")
     build = build.replace("'", "''")
     archive = package.name.replace("'", "''")
-    report = powershell(vm, f"""
+    preparation = json.loads(powershell(vm, f"""
 $ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue'
 $root = Join-Path $env:USERPROFILE '{payload.name}'
-& (Join-Path $root '{HELPER.as_posix()}') -Archive (Join-Path $root '{archive}') -Build '{build}' -Environment VM 6>$null
+$layoutChanged = & (Join-Path $root '{HELPER.as_posix()}') -Archive (Join-Path $root '{archive}') -Build '{build}' -Environment VM 6>$null
 $reports = @(Get-ChildItem (Join-Path $root 'target/test-results/windows') -Recurse -File -Filter 'manual-acceptance.md')
 if ($reports.Count -ne 1) {{ throw 'Expected one manual acceptance report' }}
 $exe = Get-ChildItem (Join-Path $reports[0].DirectoryName 'package') -Recurse -File -Filter 'tecloid.exe'
@@ -79,8 +80,12 @@ $shortcut = (New-Object -ComObject WScript.Shell).CreateShortcut((Join-Path $des
 $shortcut.TargetPath = $exe.FullName
 $shortcut.WorkingDirectory = $exe.DirectoryName
 $shortcut.Save()
-$reports[0].FullName
-""").replace("\\", "/")
+@{{ report = $reports[0].FullName; layoutChanged = ($layoutChanged -contains $true) }} | ConvertTo-Json -Compress
+"""))
+    report = preparation["report"].replace("\\", "/")
+    if preparation["layoutChanged"]:
+        print("Restarting Windows to apply keyboard layouts to the interactive session.", flush=True)
+        reboot(vm, partial(powershell, vm))
     destination = vm.logs / "manual-acceptance.md"
     if not vm.copy_from(report, destination):
         raise StepFailed(f"Could not copy the checklist from {report}")

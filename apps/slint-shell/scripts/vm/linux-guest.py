@@ -505,7 +505,10 @@ def cmd_start_app(args):
     env = ["RUST_LOG=info", f"TECLOID_POPUPS={args.popups}", f"TECLOID_METRICS={METRICS}"]
     if args.ydotool_socket:
         env.append(f"YDOTOOL_SOCKET={args.ydotool_socket}")
-    systemd_run("tecloid-e2e-app", [binary()], APP_LOG, env)
+    command = [binary()]
+    if args.background:
+        command.append("--background")
+    systemd_run("tecloid-e2e-app", command, APP_LOG, env)
     cmd_wait_app(args)
 
 
@@ -1151,6 +1154,7 @@ def main():
     p = sub.add_parser("check-keymap")
     p.add_argument("--device", required=True)
     p = sub.add_parser("start-app")
+    p.add_argument("--background", action="store_true")
     p.add_argument("--ydotool-socket")
     p.add_argument("--popups", default="auto")
     p.add_argument("--timeout", type=float, default=30)

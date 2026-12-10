@@ -456,6 +456,7 @@ mod tests {
         assert_eq!(run(E::NextTab, false), Some((ctrl.clone(), K::KEY_PAGEDOWN)));
         assert_eq!(run(E::ReopenClosedTab, false), Some((ctrl_shift.clone(), K::KEY_T)));
         assert_eq!(run(E::ZoomIn, false), Some((ctrl.clone(), K::KEY_EQUAL)));
+        assert_eq!(run(E::ZoomOut, false), Some((ctrl.clone(), K::KEY_MINUS)));
         // Terminals: Ctrl+C would interrupt the program.
         assert_eq!(run(E::Copy, true), Some((ctrl.clone(), K::KEY_INSERT)));
         assert_eq!(run(E::Paste, true), Some((ctrl.clone(), K::KEY_V)));

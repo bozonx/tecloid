@@ -233,7 +233,7 @@ def main():
         report.require(("boot", "preflight", "upload-source", "windows-full", "autostart-cycle", "hardware-keyboard",
                         "shell-keymap-remap-restart", "shell-mapper-crash-held",
                         "popup-bmp-focus", "popup-surrogate-focus", "popup-zwj-focus",
-                        "popup-mixed-text-focus", "popup-reopen-focus", "popup-elevated-uipi", "shell-explorer-restart"))
+                        "popup-mixed-text-focus", "popup-reopen-focus", "popup-after-unlock", "popup-elevated-uipi", "shell-explorer-restart"))
     summary = io.StringIO()
     completion = None
 
