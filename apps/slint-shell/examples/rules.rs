@@ -138,7 +138,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                     assert_eq!(
                         item.accessible_string_property(AccessibleStringProperty::Value)
                             .as_deref(),
-                        Some("Nothing"),
+                        Some("Swallow"),
                         "swallowed tap must not offer native hold"
                     );
                     found = true;

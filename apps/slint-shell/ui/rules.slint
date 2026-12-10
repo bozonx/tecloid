@@ -230,7 +230,7 @@ component HoldField inherits VerticalLayout {
         background: touch.has-hover ? Theme.hover : root.unassigned ? transparent : Theme.surface;
         opacity: root.enabled ? 1 : 0.5;
         accessible-role: combobox; accessible-label: @tr("When held");
-        accessible-value: root.unassigned ? (root.native-hold-available ? @tr("Trigger itself") : @tr("Nothing")) : value-text.text; accessible-expandable: true; accessible-expanded: menu.is-open;
+        accessible-value: root.unassigned ? (root.native-hold-available ? @tr("Trigger itself") : @tr("Swallow")) : value-text.text; accessible-expandable: true; accessible-expanded: menu.is-open;
         accessible-action-expand => { root.open-menu(); }
         forward-focus: field-focus;
         HorizontalLayout { padding-left: Theme.space-m-plus; padding-right: Theme.space-m-plus; spacing: Theme.space-s;
@@ -274,14 +274,9 @@ component HoldField inherits VerticalLayout {
                             checked: root.rule.hold-mode == HoldBehavior.none && root.rule.hold == "" && !root.rule.swallow-hold;
                             clicked => { RulesEditor.set-hold-mode(HoldBehavior.none); root.close-menu(); }
                         }
-                        if root.native-hold-available: DropdownMenuItem {
+                        DropdownMenuItem {
                             text: @tr("Swallow");
-                            checked: root.swallowed;
-                            clicked => { RulesEditor.set-swallow-hold(); root.close-menu(); }
-                        }
-                        if !root.native-hold-available: DropdownMenuItem {
-                            text: @tr("Nothing");
-                            checked: root.rule.hold-mode == HoldBehavior.none && root.rule.hold == "";
+                            checked: root.swallowed || (!root.native-hold-available && root.rule.hold-mode == HoldBehavior.none && root.rule.hold == "");
                             clicked => { RulesEditor.set-swallow-hold(); root.close-menu(); }
                         }
                         DropdownMenuItem {
