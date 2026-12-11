@@ -220,6 +220,57 @@ class WindowsMapper:
         self.text("lrcdef")
         return "left/right Shift, Ctrl and Alt distinguished; Shift+X, Ctrl+Home, Shift+End"
 
+    def undo_redo(self):
+        self.config({})
+        # The WinForms receiver runs in powershell.exe, which Tecloid treats
+        # as a terminal. Exercise these shortcuts in a real editor.
+        self.receiver("unpin")
+        self.command("receiver", "notepad", wait_response=False)
+
+        def state():
+            try:
+                return json.loads(self.read(f"{WORK}\\receiver\\notepad.json"))
+            except (StepFailed, ValueError):
+                return {}
+
+        try:
+            wait_for("owned interactive Notepad", 45, lambda: state().get("pid"))
+            self.vm.qmp.click(0.5, 0.5)
+            def active_snapshot():
+                snapshot = state()
+                return snapshot if snapshot.get("active") else None
+
+            initial = wait_for("Notepad foreground", 10, active_snapshot)["text"].rstrip("\r\n")
+            replacement = "b" if initial == "a" else "a"
+            def has_text(expected):
+                snapshot = active_snapshot()
+                return snapshot and snapshot["text"].rstrip("\r\n") == expected
+
+            def tap_and_expect(key, expected):
+                self.vm.qmp.tap(key)
+                wait_for(f"Notepad text {expected!r} after {key}", 10,
+                         lambda: has_text(expected))
+
+            self.vm.qmp.tap("ctrl-a")
+            tap_and_expect(replacement, replacement)
+            tap_and_expect("ctrl-z", initial)
+            tap_and_expect("ctrl-y", replacement)
+            self.config({"rules": [
+                {"key": "KeyQ", "tapAction": "sys:undo"},
+                {"key": "KeyZ", "tapAction": "sys:redo"},
+            ]})
+            tap_and_expect("q", initial)
+            tap_and_expect("z", replacement)
+        except StepFailed:
+            (self.vm.logs / "notepad-undo-redo-failure.json").write_text(json.dumps(
+                {"notepad": state(), "mapper": self.mapper("status")}, ensure_ascii=False, indent=2))
+            self.vm.qmp.screendump(self.vm.logs / "notepad-undo-redo-failure.png")
+            raise
+        finally:
+            self.receiver("notepad-close")
+            self.reset()
+        return "Notepad: native Ctrl+Z/Ctrl+Y and mapped sys:undo/sys:redo both restore typed text"
+
     def altgr(self):
         # A physical left Ctrl still maps to X. Windows' companion Ctrl for
         # AltGr must never reach the engine as a second physical modifier.
@@ -847,6 +898,7 @@ class WindowsMapper:
                 ("mapper-remap-swallow-recursion", self.remap),
                 ("mapper-modifiers-extended", self.modifiers),
                 ("mapper-altgr", self.altgr),
+                ("mapper-undo-redo", self.undo_redo),
                 ("mapper-window-actions", self.window_actions),
                 ("mapper-layout-action", self.layout_action),
                 ("mapper-repeat", self.repeat),
