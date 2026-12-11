@@ -47,7 +47,7 @@ impl Osd {
 
     pub(super) fn show(&self, message: Message) -> Result<(), String> {
         self.popup.set_message(message);
-        show(self.popup.window(), LogicalSize::new(600., 80.), false)?;
+        show_at_bottom(self.popup.window(), LogicalSize::new(600., 80.))?;
 
         let popup = self.popup.as_weak();
         self.expiry
@@ -73,12 +73,12 @@ pub(super) fn show_layer_hint(
     popup.set_left_cells(hint.left_cells());
     popup.set_right_cells(hint.right_cells());
     if !popup.window().is_visible() {
-        show(popup.window(), LogicalSize::new(1290., 480.), true)?;
+        show_at_bottom(popup.window(), LogicalSize::new(1290., 480.))?;
     }
     Ok(())
 }
 
-fn show(window: &Window, size: LogicalSize<f64>, bottom: bool) -> Result<(), String> {
+fn show_at_bottom(window: &Window, size: LogicalSize<f64>) -> Result<(), String> {
     let foreground = unsafe { GetForegroundWindow() };
     let monitor = if foreground.is_invalid() {
         let mut cursor = POINT::default();
@@ -123,11 +123,7 @@ fn show(window: &Window, size: LogicalSize<f64>, bottom: bool) -> Result<(), Str
     let width = size.width.clamp(1, work_width);
     let height = size.height.clamp(1, (work_height - margin).max(1));
     let x = work.left + (work_width - width) / 2;
-    let y = if bottom {
-        (work.bottom - height - margin).max(work.top)
-    } else {
-        (work.top + margin).min(work.bottom - height)
-    };
+    let y = (work.bottom - height - margin).max(work.top);
 
     window.set_position(PhysicalPosition::new(x, y));
     window.set_size(PhysicalSize::new(width as u32, height as u32));
