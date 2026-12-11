@@ -6,7 +6,7 @@ New entries go under `[Unreleased]`; `cargo release` turns it into a dated versi
 
 ## [Unreleased]
 
-- Standardized the Russian name for the Quick Action Menu to “Меню быстрых действий” across the interface and documentation.
+- Corrected the Russian word order in action labels and documentation for opening the Quick Action Menu.
 
 - Windows: the experimental interface settings now offer the held-layer key grid and on-screen messages for keymap changes and copy commands sent by Tecloid.
 

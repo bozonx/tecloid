@@ -2,7 +2,7 @@
 title: Tecloid
 layout: home
 markdownStyles: false
-description: Клавиатурный маппер со слоями, макросами и меню быстрых действий для Linux и Windows.
+description: Клавиатурный маппер со слоями, макросами и быстрыми меню для Linux и Windows.
 ---
 
 <script setup lang="ts">

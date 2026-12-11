@@ -83,7 +83,7 @@ msgid "Mapper is stopped: {}"
 msgstr "Mapper остановлен: {}"
 
 msgid "Quick actions"
-msgstr "Меню быстрых действий"
+msgstr "Быстрые действия"
 
 msgid "Quit"
 msgstr "Выход"
@@ -952,7 +952,7 @@ msgid "Pick an action"
 msgstr "Выберите действие"
 
 msgid "Quick Actions"
-msgstr "Меню быстрых действий"
+msgstr "Быстрые действия"
 
 msgid "Reusable shell commands for the current keymap. On Linux they run through sh -lc after you explicitly allow them. Shell commands run one at a time, with a 30-second limit, in your home directory."
 msgstr "Переиспользуемые shell-команды текущего Keymap. На Linux они запускаются через sh -lc после явного разрешения. Shell-команды выполняются по одной, с лимитом 30 секунд, в домашней папке."
@@ -3466,7 +3466,7 @@ msgid "There is no Emoji & Symbols page number {}"
 msgstr "Нет страницы эмодзи и символов с номером {}"
 
 msgid "There is no Quick Action Menu page number {}"
-msgstr "Нет страницы меню быстрых действий с номером {}"
+msgstr "Нет страницы быстрых действий с номером {}"
 
 msgid "Default ({})"
 msgstr "По умолчанию ({})"
