@@ -6,6 +6,8 @@ New entries go under `[Unreleased]`; `cargo release` turns it into a dated versi
 
 ## [Unreleased]
 
+- The bundled Left Hand Control keymap uses `Shift+Tab+Q` for the platform-specific Redo action, replacing `Tab+Z`.
+
 - Windows: copy and keymap change notifications appear near the bottom center of the active monitor.
 
 - Corrected the Russian word order in action labels and documentation for opening the Quick Action Menu.

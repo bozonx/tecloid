@@ -84,7 +84,6 @@
         "KeyL": "Shift+ArrowRight",
         "Semicolon": "builtin:selectWord",
         "Quote": null,
-        "KeyZ": "sys:redo",
         "KeyX": "builtin:replaceToLineStartWithClipboard",
         "KeyC": "builtin:replaceToLineEndWithClipboard",
         "KeyV": "builtin:replaceLineTextWithClipboard",
@@ -305,6 +304,10 @@
     {
       "key": "ShiftRight",
       "tap": "text:-"
+    },
+    {
+      "key": ["Shift", "Tab", "KeyQ"],
+      "tap": "sys:redo"
     }
   ],
   "quickMenuPages": [

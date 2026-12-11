@@ -1,6 +1,49 @@
 use super::*;
 
 #[test]
+fn bundled_lhc_redo_consumes_shift() {
+    use crate::config::{bundled::BUNDLED, model::ResolvedAppConfig};
+    use crate::mapper::shortcuts::EditCommand;
+    use KeyCode as K;
+
+    let keymap = BUNDLED[0].keymap().unwrap();
+    let resolved = ResolvedAppConfig::from_parts(Default::default(), keymap, None);
+    let config = MapperConfig::try_from(&resolved).unwrap();
+
+    for shift in [K::KEY_LEFTSHIFT, K::KEY_RIGHTSHIFT] {
+        let out = run(
+            &mut Engine::new(&config),
+            &[
+                (shift, true),
+                (K::KEY_TAB, true),
+                (K::KEY_Q, true),
+                (K::KEY_Q, false),
+                (K::KEY_TAB, false),
+                (shift, false),
+            ],
+        );
+        assert!(matches!(
+            out.as_slice(),
+            [EngineOutput::EditShortcut { command: EditCommand::Redo, held, .. }] if held.is_empty()
+        ));
+    }
+
+    let out = run(
+        &mut Engine::new(&config),
+        &[
+            (K::KEY_TAB, true),
+            (K::KEY_Q, true),
+            (K::KEY_Q, false),
+            (K::KEY_TAB, false),
+        ],
+    );
+    assert!(matches!(
+        out.as_slice(),
+        [EngineOutput::EditShortcut { command: EditCommand::Undo, held, .. }] if held.is_empty()
+    ));
+}
+
+#[test]
 fn unassigned_chord_ignores_double_tap_and_preserves_normal_keys() {
     for extra in ["", "text:double"] {
         let cfg = config_with_rule(
