@@ -54,8 +54,8 @@ description: Полный список встроенных макросов, д
 | --- | --- |
 | `app:showEmojiMenuN` | Показать страницу N меню emoji и символов |
 | `app:showEmojiMenuRecent` | Показать меню emoji и символов на последней открытой странице |
-| `app:showQuickMenuN` | Показать страницу N быстрого меню действий |
-| `app:showQuickMenuRecent` | Показать быстрое меню действий на последней открытой странице |
+| `app:showQuickMenuN` | Показать страницу N меню быстрых действий |
+| `app:showQuickMenuRecent` | Показать меню быстрых действий на последней открытой странице |
 | `app:activateKeymapN` | Активировать Keymap N |
 | `app:showSettings` | Показать окно настроек |
 

@@ -6,6 +6,8 @@ New entries go under `[Unreleased]`; `cargo release` turns it into a dated versi
 
 ## [Unreleased]
 
+- Standardized the Russian name for the Quick Action Menu to “Меню быстрых действий” across the interface and documentation.
+
 - Windows: the experimental interface settings now offer the held-layer key grid and on-screen messages for keymap changes and copy commands sent by Tecloid.
 
 - Rules editor: the “When held” menu consistently labels the option that sends no key events as “Swallow”.
