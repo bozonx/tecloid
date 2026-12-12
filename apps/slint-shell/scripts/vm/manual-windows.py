@@ -10,7 +10,7 @@ from pathlib import Path
 import shutil
 import subprocess
 
-from vmlib import REPO, StepFailed, Vm, source_archive, synchronize_clock
+from vmlib import REPO, StepFailed, Vm, source_archive, synchronize_clock, wait_for
 from windows_autostart import reboot
 
 
@@ -20,22 +20,53 @@ PACKAGER = Path("apps/slint-shell/scripts/release/package-windows.ps1")
 BUILD_CACHE = "D:/tecloid-e2e/src/target"
 
 
-def powershell(vm, script, **kwargs):
+def powershell_command(script):
     encoding = "[Console]::OutputEncoding = [System.Text.UTF8Encoding]::new($false)\n"
     encoded = base64.b64encode((encoding + script).encode("utf-16le")).decode("ascii")
-    return vm.ssh(f"powershell -NoProfile -NonInteractive -ExecutionPolicy Bypass -EncodedCommand {encoded}",
-                  **kwargs).strip()
+    return f"powershell -NoProfile -NonInteractive -ExecutionPolicy Bypass -EncodedCommand {encoded}"
+
+
+def powershell(vm, script, **kwargs):
+    return vm.ssh(powershell_command(script), **kwargs).strip()
+
+
+def wait_for_package(vm, script, log):
+    done = f"Tecloid package ready for {vm.run_dir.name}"
+    command = powershell_command(script + f"\n[Console]::WriteLine('{done}')\n")
+    marker = done.encode("ascii")
+    with vm.ssh_logged(command, log) as process, log.open("rb") as output:
+        def packaged():
+            code = process.poll()
+            for line in output:
+                if line.rstrip(b"\r\n") == marker:
+                    return True
+                if not line.endswith(b"\n"):
+                    output.seek(-len(line), os.SEEK_CUR)
+                    break
+            if code is not None:
+                raise StepFailed(f"Build SSH command exited with {code} before reporting a package. See {log}")
+            return False
+
+        try:
+            # The ZIP is ready once the guest reports success, even if SSH stays open.
+            wait_for(f"Windows package completion (see {log})", 150 * 60, packaged, interval=1)
+        finally:
+            if process.poll() is None:
+                process.kill()
 
 
 def build_package(vm, filename):
     synchronize_clock(partial(powershell, vm))
-    print("Uploading the working tree and building the Windows release in the VM.", flush=True)
+    print("Uploading the working tree to the VM.", flush=True)
     archive = vm.run_dir / "source.tar.gz"
     source_archive(archive)
     remote_archive = f"tecloid-source-{vm.run_dir.name}.tar.gz"
     vm.copy_to(archive, remote_archive)
-    output = powershell(vm, f"""
+    log = vm.logs / "package-build.log"
+    print(f"Building the Windows release. Live build log: {log}", flush=True)
+    wait_for_package(vm, f"""
 $ErrorActionPreference = 'Stop'
+$ProgressPreference = 'SilentlyContinue'
 $env:Path = "$env:USERPROFILE/.cargo/bin;$env:Path"
 $env:CARGO_BUILD_JOBS = '1'
 $volume = Get-Volume -DriveLetter D
@@ -43,12 +74,13 @@ if ($volume.FileSystemLabel -ne 'Tecloid-CACHE') {{ throw 'D: is not Tecloid-CAC
 $env:CARGO_HOME = 'D:/tecloid-e2e/cargo'
 $root = Join-Path $env:USERPROFILE 'tecloid-build-{vm.run_dir.name}'
 New-Item -ItemType Directory -Path $root | Out-Null
+Write-Host 'Extracting the source archive.'
 tar -xmzf (Join-Path $env:USERPROFILE '{remote_archive}') -C $root
 if ($LASTEXITCODE) {{ throw "Source extraction failed (exit $LASTEXITCODE)" }}
 $env:CARGO_TARGET_DIR = '{BUILD_CACHE}'
 & (Join-Path $root '{PACKAGER.as_posix()}')
-""", timeout=150 * 60)
-    (vm.logs / "package-build.log").write_text(output + "\n", encoding="utf-8")
+""", log)
+    print("Copying the built ZIP from the VM.", flush=True)
     remote_package = f"{BUILD_CACHE}/release-artifacts-windows/{filename}"
     package = vm.run_dir / filename
     if not vm.copy_from(remote_package, package):
@@ -58,6 +90,7 @@ $env:CARGO_TARGET_DIR = '{BUILD_CACHE}'
 
 
 def prepare(vm, package, build):
+    print("Preparing the portable app and its desktop shortcut in the VM.", flush=True)
     payload = vm.run_dir / f"tecloid-manual-{vm.run_dir.name}"
     for path in (HELPER, CHECKLIST):
         destination = payload / path

@@ -586,7 +586,9 @@ python3 apps/slint-shell/scripts/vm/manual-windows.py --build
 The launcher uploads tracked and unignored local files, builds the portable
 release ZIP using the guest build cache, and saves the ZIP in the host run
 directory. Use the printed path with `--package` to reuse it. A fresh build
-can take a while. `--build` cannot be combined with `--package` or `--check`.
+can take a while. Follow the printed `package-build.log` with `tail -f` to
+check progress. Wait for the desktop shortcut before starting the checks.
+`--build` cannot be combined with `--package` or `--check`.
 
 QEMU opens a fresh overlay. The launcher ensures English (US) and Russian
 keyboard layouts are available in the guest test profile. The guest restarts

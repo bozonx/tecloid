@@ -220,8 +220,7 @@ class Vm:
 
     def ssh(self, command, check=True, timeout=600, background=False):
         """Run `command` in the guest's login shell; returns its stdout."""
-        argv = ["ssh", *self._ssh_options(), "-p", str(self.port),
-                f"{self.user}@127.0.0.1", command]
+        argv = self._ssh_command(command)
         if background:
             return subprocess.Popen(argv, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
                                     text=True)
@@ -230,6 +229,16 @@ class Vm:
             raise StepFailed(f"`{command}` exited with {result.returncode}:\n"
                              f"{result.stdout[-3000:]}{result.stderr[-3000:]}")
         return result.stdout
+
+    def _ssh_command(self, command):
+        return ["ssh", *self._ssh_options(), "-p", str(self.port),
+                f"{self.user}@127.0.0.1", command]
+
+    def ssh_logged(self, command, log_path):
+        """Start a guest command with both streams directed to a host log."""
+        with log_path.open("wb") as log:
+            return subprocess.Popen(self._ssh_command(command), stdin=subprocess.DEVNULL,
+                                    stdout=log, stderr=subprocess.STDOUT)
 
     def copy_to(self, source, destination):
         subprocess.run(["scp", *self._ssh_options(), "-P", str(self.port), "-r",
