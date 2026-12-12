@@ -5,6 +5,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 New entries go under `[Unreleased]`; `cargo release` turns it into a dated version section.
 
 ## [Unreleased]
+- Clarified the Russian label for the key held when a rule activates a layer.
 
 - Clarified the Russian documentation for late taps, layer modifiers, popup commands and action timing, and consolidated Linux device selection guidance.
 
