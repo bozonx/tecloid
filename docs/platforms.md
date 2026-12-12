@@ -12,7 +12,7 @@ environments compile and partly work; implemented code is not acceptance.
 | Literal text (`text:`) | ✅ Direct EIS text on compatible KWin, portal libei, data-control clipboard | ⚠ GNOME CommitText, portal keyboard and Clipboard portal | ✅ `xdotool` (XTEST) or `ydotool`, without portal consent | ⚠ same as Cinnamon | ⚠ backend dependent | ✅ Unicode `SendInput` | ❌ mapper; popups only |
 | Keyboard layout | ✅ D-Bus `org.kde.keyboard` | ⚠ extension | ✅ XKB group + `_XKB_RULES_NAMES` (≤ 4 layouts) | ✅ same | 🚧 | ✅ foreground window input language | 🚧 |
 | Standard shortcuts (`sys:copy`, `sys:undo`, `sys:moveWordLeft`, …) | ✅ layout via XKB, terminals by window class | ✅ | ✅ | ✅ | ✅ | ✅ layout via `VkKeyScanEx` | ❌ mapper |
-| System actions (`sys:`) | ✅ kglobalaccel, `org.kde.keyboard`, ScreenSaver | ⚠ extension; Super+Arrow / Super+N for side tiling and task entries 1–9; Meta+V for clipboard history; no `showDesktop`, top/bottom tiling | ✅ EWMH (desktops, window state, show desktop), XKB layouts, Muffin keys for tiling, Expo over `org.Cinnamon`, menu via Super, Meta+V for clipboard history, `cinnamon-screensaver-command`, `xset`; no next/previous screen, task entries | ⚠ EWMH, XKB, Meta+V for clipboard history, `loginctl lock-session`, `xset`; no tiling, overview, launcher | 🚧 | ✅ except virtual-desktop actions | ❌ |
+| System actions (`sys:`) | ✅ kglobalaccel, `org.kde.keyboard`, ScreenSaver | ⚠ extension; Super+Arrow / Super+N for side tiling and task entries 1–9; Meta+V for clipboard history; no `showDesktop`, top/bottom tiling | ✅ EWMH (desktops, window state, show desktop), XKB layouts, Muffin keys for tiling, Expo over `org.Cinnamon`, menu via Super, Meta+V for clipboard history, `cinnamon-screensaver-command`, `xset`; no next/previous screen, task entries | ⚠ EWMH, XKB, Meta+V for clipboard history, `loginctl lock-session`, `xset`; no tiling, overview, launcher | 🚧 | ⚠ no desktop switching by number or moving windows between desktops; taskbar entries 1–10 | ❌ |
 | `kde:` shortcuts | ✅ | — | — | — | — | — | — |
 | `xdg:` app actions | ✅ | ✅ | ✅ | ✅ | ✅ | — | — |
 | Held-layer hint and keymap/copy OSD | ✅ | ⚠ extension | ✅ | ⚠ same as Cinnamon | ⚠ backend dependent | ✅ Slint overlays without focus | — |
@@ -247,23 +247,30 @@ Windows ones (redo `Ctrl+Y`). User `Ctrl+KeyC` chords stay physical. Settings
   go through the mapper, and horizontal and vertical wheel steps are replayed
   after pending modifiers. Pointer movement stays native. Windows exposes
   additional physical buttons only if their driver maps them to supported inputs.
-- No per-device interception without a driver: the mapper takes every keyboard
-  of the session ("All keyboards"). Device ids other than `windows:keyboard` /
-  `windows:mouse` (for example Linux paths in a copied config) name no device;
-  an unknown mouse id never stops keyboard mapping. Input to elevated windows and the secure
-  desktop (UAC, Ctrl+Alt+Del, lock screen) bypasses hooks; on return, keys
-  released there are released. UIPI blocks injection into elevated windows
-  (reported as an action failure). A named mutex keeps one mapper per session.
+- Device selection applies to all keyboards or all mice in the current
+  session. On Windows, select the devices again after importing a Linux
+  configuration: Linux device paths do not identify a Windows device. An
+  unknown mouse id never stops keyboard mapping.
+- Remapping is unavailable on the sign-in and lock screens, the Ctrl+Alt+Del
+  screen, and UAC prompts shown on the secure desktop. On return, the mapper
+  clears held keys whose releases it may have missed. When Tecloid runs
+  without elevation, Windows blocks synthetic input to elevated apps via
+  UIPI. Tecloid reports failed injection as an action failure. A named mutex
+  keeps one mapper per session.
 - An input guard process (same binary, private role started before config/UI)
   releases journaled keys if the owner is killed.
 - Text actions in Tecloid settings commit Unicode directly to the focused
   field. For external apps, text actions and popup selections use Unicode
   `SendInput` with 30 ms between UTF-16 units (WinUI repeats `VK_PACKET`
   otherwise).
-- No public API for `switchToDesktopN`, `moveWindowToDesktopN`,
-  `moveWindowToNext/PreviousDesktop`: skipped with a notice.
-- Commands run in PowerShell (`-NoProfile -NonInteractive -ExecutionPolicy
-  Bypass`, no console). File dialogs use the common item dialog.
+- Switching to the next or previous virtual desktop is supported. Switching
+  by number and moving windows between desktops are unavailable and skipped
+  with a notice. Activating a taskbar entry supports positions 1–10.
+- KDE shortcuts (`kde:`) and actions based on Linux desktop entries (`xdg:`)
+  are unavailable. User commands need a Windows script, run in PowerShell
+  (`-NoProfile -NonInteractive -ExecutionPolicy Bypass`, no console).
+  Layout conditions use language codes such as `en` and cannot distinguish
+  layouts with the same language code. File dialogs use the common item dialog.
 - IPC: loopback TCP with a token ([architecture.md](architecture.md#ipc)).
 - Distribution: portable ZIP, not Authenticode-signed; needs the MSVC v14
   redistributable.
