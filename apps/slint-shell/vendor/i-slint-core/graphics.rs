@@ -123,6 +123,22 @@ pub struct FontRequest {
 
 #[cfg(feature = "shared-fontique")]
 impl FontRequest {
+    /// Explicit families in priority order, followed by the system fallback families.
+    pub(crate) fn font_families(&self) -> impl Iterator<Item = fontique::QueryFamily<'_>> + '_ {
+        self.family
+            .iter()
+            .flat_map(|family| family.as_str().split(','))
+            .map(str::trim)
+            .filter(|family| !family.is_empty())
+            .map(|family| {
+                fontique::GenericFamily::parse(family)
+                    .map_or(fontique::QueryFamily::Named(family), fontique::QueryFamily::Generic)
+            })
+            .chain(
+                sharedfontique::FALLBACK_FAMILIES.into_iter().map(fontique::QueryFamily::Generic),
+            )
+    }
+
     /// Attempts to query the fontique font collection for a matching font.
     pub fn query_fontique(
         &self,
@@ -130,17 +146,7 @@ impl FontRequest {
         source_cache: &mut fontique::SourceCache,
     ) -> Option<fontique::QueryFont> {
         let mut query = collection.query(source_cache);
-        query.set_families(
-            self.family
-                .as_ref()
-                .map(|family| fontique::QueryFamily::from(family.as_str()))
-                .into_iter()
-                .chain(
-                    sharedfontique::FALLBACK_FAMILIES
-                        .into_iter()
-                        .map(fontique::QueryFamily::Generic),
-                ),
-        );
+        query.set_families(self.font_families());
 
         query.set_attributes(fontique::Attributes {
             weight: self

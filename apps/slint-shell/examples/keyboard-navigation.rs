@@ -315,7 +315,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                 ui.window().dispatch_event(slint::platform::WindowEvent::KeyReleased { text: Key::Control.into() });
                 assert_eq!(menu.get_keyboard_source_cell(), -1, "Ctrl+V consumes the marked source");
                 assert_eq!(menu.get_cells().row_data(1).unwrap().value, source.value);
-                assert_eq!(menu.get_cells().row_data(0).unwrap().value, target.value);
+                assert!(menu.get_cells().row_data(0).unwrap().value.is_empty(), "cut clears the source cell");
                 snapshot(&ui, "keyboard-menu-transfer");
                 menu.invoke_add_page("Keyboard second".into());
             }

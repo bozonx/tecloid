@@ -90,30 +90,19 @@ impl LayoutWithoutLineBreaksBuilder {
         }
 
         if let Some(ref font_request) = self.font_request {
-            let mut fallback_family_iter = sharedfontique::FALLBACK_FAMILIES
-                .into_iter()
-                .map(parley::style::FontFamilyName::Generic);
-
-            let font_families: &[parley::style::FontFamilyName] = if let Some(family) =
-                &font_request.family
-            {
-                let mut iter =
-                    core::iter::once(parley::style::FontFamilyName::named(family.as_str()))
-                        .chain(fallback_family_iter);
-                &core::array::from_fn::<
-                    _,
-                    { sharedfontique::FALLBACK_FAMILIES.as_slice().len() + 1 },
-                    _,
-                >(|_| iter.next().unwrap())
-            } else {
-                &core::array::from_fn::<_, { sharedfontique::FALLBACK_FAMILIES.as_slice().len() }, _>(
-                    |_| fallback_family_iter.next().unwrap(),
-                )
-            };
-
-            builder.push_default(parley::style::FontFamily::List(std::borrow::Cow::Borrowed(
-                font_families,
-            )));
+            let families = font_request
+                .font_families()
+                .filter_map(|family| match family {
+                    fontique::QueryFamily::Named(name) => {
+                        Some(parley::style::FontFamilyName::named(name))
+                    }
+                    fontique::QueryFamily::Generic(family) => {
+                        Some(parley::style::FontFamilyName::Generic(family))
+                    }
+                    fontique::QueryFamily::Id(_) => None,
+                })
+                .collect::<Vec<_>>();
+            builder.push_default(parley::style::FontFamily::List(families.into()));
 
             if let Some(weight) = font_request.weight {
                 builder.push_default(parley::StyleProperty::FontWeight(

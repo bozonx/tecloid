@@ -221,6 +221,7 @@ component HotkeyGrid inherits Rectangle {
                 PaletteDrag.value = MenuEditor.cells[root.drag-from].value;
                 PaletteDrag.name = MenuEditor.cells[root.drag-from].name;
                 PaletteDrag.text-item = !root.emoji || PaletteDrag.value.character-count > 6;
+                PaletteDrag.font-family = root.emoji ? Theme.emoji-font : "";
                 root.drag-over = root.drag-from;
                 root.press-x = self.mouse-x;
                 root.press-y = self.mouse-y;
@@ -313,7 +314,7 @@ component DragPreview inherits Rectangle {
         x: 10px; y: 8px;
         width: parent.width - 20px; height: parent.height - 16px;
         text: PaletteDrag.name == "" ? PaletteDrag.value : PaletteDrag.name;
-        font-family: PaletteDrag.text-item ? "" : Theme.emoji-font;
+        font-family: PaletteDrag.font-family;
         font-size: PaletteDrag.text-item ? 13px : 26px;
         color: Theme.text;
         wrap: word-wrap; overflow: elide;
@@ -426,6 +427,7 @@ component EmojiButton inherits Rectangle {
     in property <bool> tab-stop;
     callback focused();
     in property <string> item;
+    in property <string> font-family: Theme.emoji-font;
     // Text snippets: wider buttons with a smaller, left-aligned label.
     in property <bool> wide;
     height: 40px;
@@ -444,7 +446,7 @@ component EmojiButton inherits Rectangle {
         x: root.wide ? 10px : 0px;
         width: root.wide ? parent.width - 20px : parent.width;
         text: root.item == "\u{a0}" ? "⍽" : root.item;
-        font-family: root.wide ? "" : Theme.emoji-font;
+        font-family: root.font-family;
         font-size: root.wide ? 13px : 20px;
         color: Theme.text;
         horizontal-alignment: root.wide ? left : center;
@@ -471,6 +473,7 @@ component EmojiButton inherits Rectangle {
         pointer-event(event) => {
             if event.kind == PointerEventKind.down && event.button == PointerEventButton.left {
                 PaletteDrag.reset(); PaletteDrag.value = root.item; PaletteDrag.text-item = root.wide || root.item.character-count > 6;
+                PaletteDrag.font-family = root.font-family;
             }
             if event.kind == PointerEventKind.up && event.button == PointerEventButton.left {
                 if PaletteDrag.active {
@@ -534,6 +537,7 @@ export component EmojiPage inherits Rectangle {
                         spacing: Theme.space-xs;
                         TextField {
                             text <=> MenuEditor.value;
+                            font-family: Theme.symbol-input-font;
                             placeholder-text: @tr("Emoji, symbol, or any text"); accessible-label: @tr("Emoji, symbol, or any text");
                             edited => { MenuEditor.set-cell(); }
                         }
@@ -578,6 +582,7 @@ export component EmojiPage inherits Rectangle {
                                         tab-stop: category-index == emoji-palette.keyboard-category && row * 6 + col == emoji-palette.keyboard-item;
                                         focused => { emoji-palette.keyboard-category = category-index; emoji-palette.keyboard-item = row * 6 + col; }
                                         item: category.items[row * 6 + col];
+                                        font-family: category.id == "utf" ? Theme.symbol-font : Theme.emoji-font;
                                         visible: row * 6 + col < category.items.length;
                                     }
                                 }
@@ -596,6 +601,7 @@ export component EmojiPage inherits Rectangle {
                                         tab-stop: row * 2 + col == kaomoji-palette.keyboard-item;
                                         focused => { kaomoji-palette.keyboard-item = row * 2 + col; }
                                         item: root.kaomoji[row * 2 + col];
+                                        font-family: Theme.symbol-font;
                                         visible: row * 2 + col < root.kaomoji.length;
                                     }
                                 }
@@ -613,6 +619,7 @@ export component EmojiPage inherits Rectangle {
                                         tab-stop: row * 2 + col == texts-palette.keyboard-item;
                                         focused => { texts-palette.keyboard-item = row * 2 + col; }
                                         item: root.texts[row * 2 + col];
+                                        font-family: "";
                                         visible: row * 2 + col < root.texts.length;
                                     }
                                 }

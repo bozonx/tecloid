@@ -137,6 +137,81 @@ fn check_cell_shortcuts(ui: &slint_shell::ui::SettingsWindow) {
     }
 }
 
+fn snapshot_emoji_library(ui: &slint_shell::ui::SettingsWindow) {
+    use i_slint_core::accessibility::AccessibleStringProperty::{ItemIndex, Label};
+    use slint::platform::{PointerEventButton, WindowEvent};
+    use slint_shell::ui::NotificationCenter;
+
+    let notifications = ui.global::<NotificationCenter>();
+    let toasts: Vec<_> = notifications.get_items().iter().collect();
+    for toast in toasts {
+        notifications.invoke_dismiss(toast.token);
+    }
+    ui.invoke_navigate(Page::Menus, MenuKind::Emoji);
+    let editor = ui.global::<MenuEditor>();
+    editor.invoke_add_page("Emoji glyphs".into());
+    for (index, value) in [
+        "",
+        "⌄",
+        "✕",
+        "⌥",
+        "⌫",
+        "≽^•⩊•^≼",
+        "(っ◕‿◕)っ",
+        "(╯ರ ~ ರ）╯︵ ┻━┻ ",
+        "(ﾉ◕ヮ◕)ﾉ*:･ﾟ✧",
+        "🙂",
+    ]
+    .into_iter()
+    .enumerate()
+    {
+        editor.invoke_select_cell(index as i32);
+        editor.set_value(value.into());
+        editor.invoke_set_cell();
+    }
+    // Capture the palette both before and after scrolling to its lower sections.
+    support::snapshot(ui, "emoji-library-color");
+    let (x, y) = control_center(ui, Label, "😀");
+    let position = slint::LogicalPosition::new(x, y);
+    let scroll = |delta_y| {
+        ui.window().dispatch_event(WindowEvent::PointerScrolled {
+            position,
+            delta_x: 0.0,
+            delta_y,
+        })
+    };
+    scroll(-10000.0);
+    support::snapshot(ui, "emoji-library-kaomoji");
+    scroll(460.0);
+    support::snapshot(ui, "emoji-library-symbols");
+    let (x, y) = control_center(ui, Label, "⌃");
+    let position = slint::LogicalPosition::new(x, y);
+    let preview_position = slint::LogicalPosition::new(x - 30.0, y + 30.0);
+    ui.window()
+        .dispatch_event(WindowEvent::PointerMoved { position });
+    ui.window().dispatch_event(WindowEvent::PointerPressed {
+        position,
+        button: PointerEventButton::Left,
+    });
+    ui.window().dispatch_event(WindowEvent::PointerMoved {
+        position: preview_position,
+    });
+    support::snapshot(ui, "emoji-library-drag");
+    let (x, y) = control_center(ui, ItemIndex, "0");
+    let position = slint::LogicalPosition::new(x, y);
+    ui.window()
+        .dispatch_event(WindowEvent::PointerMoved { position });
+    ui.window().dispatch_event(WindowEvent::PointerReleased {
+        position,
+        button: PointerEventButton::Left,
+    });
+    assert_eq!(editor.get_cells().row_data(0).unwrap().value, "⌃");
+    assert!(editor.invoke_show_page());
+    editor.set_preview_visible(true);
+    support::snapshot(ui, "emoji-library-popup");
+    editor.set_preview_visible(false);
+}
+
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     let Fixture {
         dir: _dir,
@@ -515,6 +590,9 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         }
         ui.global::<MenuEditor>().set_preview_visible(false);
         check_cell_shortcuts(&ui);
+        if std::env::var_os("TECLOID_EDITOR_SNAPSHOTS").is_some() {
+            snapshot_emoji_library(&ui);
+        }
         println!("Menus smoke passed: pages, cells, drag moves, command picker, auto-save, validation, conflicts and cell shortcuts");
         slint::quit_event_loop().unwrap();
     });

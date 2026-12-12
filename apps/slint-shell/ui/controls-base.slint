@@ -306,6 +306,7 @@ export component TextField inherits Rectangle {
     in property <bool> enabled: true;
     in property <bool> read-only <=> input.read-only;
     in property <InputType> input-type <=> input.input-type;
+    in property <string> font-family <=> input.font-family;
     in property <length> font-size <=> input.font-size;
     in property <int> font-weight <=> input.font-weight;
     in property <bool> invalid: false;
@@ -356,6 +357,7 @@ export component TextField inherits Rectangle {
                 width: 100%;
                 height: 100%;
                 text: root.text == "" ? root.placeholder-text : "";
+                font-family: input.font-family;
                 font-size: input.font-size;
                 font-weight: input.font-weight;
                 color: Theme.placeholder;

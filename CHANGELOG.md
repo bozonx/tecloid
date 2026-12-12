@@ -5,6 +5,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 New entries go under `[Unreleased]`; `cargo release` turns it into a dated version section.
 
 ## [Unreleased]
+- Fixed missing Unicode symbols and kaomoji in the Emoji library on Windows by bundling glyphs for the built-in examples.
 - The Windows manual acceptance launcher records build output as it arrives and proceeds when the guest reports that the portable ZIP is ready.
 - Consolidated action selection and cross-platform keymap transfer guidance in the Russian documentation.
 - Left Hand Control Desktop now minimizes on U, maximizes on I, opens clipboard history on B, and selects keyboard layouts 1–4 on V, C, X and Z. The System Actions picker and bundled keymap offer taskbar and keyboard layout positions 1–9. Existing assignments remain compatible.
