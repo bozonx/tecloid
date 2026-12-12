@@ -114,10 +114,15 @@ GNOME no longer ships an X11 session.
   adds Muffin's default Super+Arrow tiling, Super for the menu, `ShowExpo` on
   `org.Cinnamon` for `showOverview` and `cinnamon-screensaver-command --lock`.
   Other X11 desktops lock through `loginctl lock-session`. `turnOffScreen` runs
-  `xset dpms force off`. Changed Cinnamon keybindings are not followed.
+  `xset dpms force off`. Tiling and the application menu depend on the default
+  Cinnamon bindings. Moving windows between monitors and activating numbered
+  task-manager entries are unavailable. Clipboard history sends Super+V and
+  requires a clipboard manager bound to it.
 - **Text**: New X11 configurations prefer `xdotool` when XTEST is available
   and the executable is found. Missing layout characters use a temporary
-  keycode. Other available methods can be selected in Settings.
+  keycode. For text containing any non-ASCII character, Tecloid passes a
+  100 ms interval between characters to xdotool. Other available methods can
+  be selected in Settings.
 - **Popups** are winit windows; Muffin may refuse focus stealing, the popup
   model then behaves as on GNOME. Focus return relies on the window manager.
   Popup text checks the original window against the current EWMH window ID.
@@ -149,7 +154,12 @@ eval, shell commands or arbitrary dispatch.
   sequence; text delivery rechecks the live identity.
 - Actions: `switchToDesktop1..20`, `moveWindowToDesktop1..20`,
   `switchToKeyboardLayout1..10`, window and shell actions, `lockSession`,
-  `turnOffScreen`. `showDesktop` is unavailable.
+  `turnOffScreen`. Show desktop, top/bottom tiling and task entry 10 are
+  unavailable. Left/right tiling and task entries 1–9 send Super+Left/Right
+  and Super+1–9, so they depend on the desktop bindings. Clipboard history
+  sends Super+V, which opens the notification list with the default GNOME
+  bindings. A clipboard manager needs that binding to open its history.
+  [GNOME keyboard shortcuts](https://help.gnome.org/gnome-help/shell-keyboard-shortcuts.html)
 
 The extension exposes `CommitText(s text, s windowId)`. It checks the caller,
 session state, Wayland window identity and input method focus before committing

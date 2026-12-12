@@ -252,7 +252,9 @@ results separately. The acceptance fixture must not silently change host setting
 - [ ] Check close, minimize, maximize (also vertical/horizontal), keep above,
   show desktop (toggles back), tile left/right/top/bottom, overview (Expo),
   application menu (Super), lock (cinnamon-screensaver) and turn off screen.
-  Next/previous screen, task-manager entries and clipboard history are N/A.
+  Next/previous screen and task-manager entries are N/A.
+- [ ] Bind a clipboard manager to Super+V and check that
+  `sys:showClipboardHistory` opens its history.
 - [ ] A rule with a window class condition (e.g. `xed`) applies only in that
   window; a title condition works; fullscreen (F11 in Firefox) is detected.
 
