@@ -26,7 +26,7 @@
         "BracketLeft": null,
         "KeyA": "app:showEmojiMenu1",
         "KeyS": "builtin:duplicateLine",
-        "KeyD": "Ctrl+KeyD",
+        "KeyD": "Ctrl+Shift+KeyK",
         "KeyF": "builtin:copyLineText",
         "KeyG": "builtin:cutLineText",
         "KeyH": "ArrowLeft",
