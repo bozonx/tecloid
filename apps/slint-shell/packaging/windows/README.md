@@ -5,9 +5,10 @@ Verify the ZIP with `Get-FileHash -Algorithm SHA256 <archive.zip>` against
 `WINDOWS-SHA256SUMS`. The executable is not Authenticode-signed.
 
 Extract the whole ZIP into a folder writable by your user and run `tecloid.exe`
-without administrator rights. It starts hidden in the tray; open Settings from
-the tray or with `tecloid.exe show settings`. Settings are stored in your user
-profile, not next to the executable.
+without administrator rights to open Settings. On Windows 11 24H2 and later,
+launching from Explorer opens no console window. Run `tecloid.exe --help` from
+an existing terminal to see the available commands. Settings are stored in
+your user profile.
 
 Update: quit (`tecloid.exe quit`), extract the new ZIP into a new folder and
 start it once so "Launch at login" points at it. Uninstall: turn off

@@ -6,6 +6,10 @@ New entries go under `[Unreleased]`; `cargo release` turns it into a dated versi
 
 ## [Unreleased]
 
+- Clarified the Russian documentation for late taps, layer modifiers, popup commands and action timing, and consolidated Linux device selection guidance.
+
+- On Windows 11 24H2 and later, launching Tecloid from Explorer opens settings without creating a console window. CLI commands still work in an existing terminal.
+
 - The bundled Left Hand Control keymap sends `Ctrl+Shift+K` from `Edit+D` to invoke the editor's Delete Line command where that shortcut is configured.
 
 - The bundled Left Hand Control keymap uses `Shift+Tab+Q` for the platform-specific Redo action, replacing `Tab+Z`.

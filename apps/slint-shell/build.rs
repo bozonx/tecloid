@@ -17,6 +17,18 @@ fn main() {
 }
 
 fn build() {
+    if std::env::var("CARGO_CFG_TARGET_OS").as_deref() == Ok("windows")
+        && std::env::var("CARGO_CFG_TARGET_ENV").as_deref() == Ok("msvc")
+    {
+        let manifest = std::path::PathBuf::from(std::env::var_os("CARGO_MANIFEST_DIR").unwrap())
+            .join("packaging/windows/tecloid.manifest");
+        println!("cargo:rerun-if-changed={}", manifest.display());
+        println!("cargo:rustc-link-arg-bin=tecloid=/MANIFEST:EMBED");
+        println!(
+            "cargo:rustc-link-arg-bin=tecloid=/MANIFESTINPUT:{}",
+            manifest.display()
+        );
+    }
     println!("cargo:rerun-if-changed=translations");
     println!("cargo:rerun-if-changed=src/i18n.rs");
     println!("cargo:rerun-if-changed=build-support");
