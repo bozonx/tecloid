@@ -190,6 +190,20 @@ pub(super) fn open(
         rules.set_adding(false);
     }
     let request = request(ui, doc, target, index, key_only);
+    let value = if !key_only
+        && request.mode != PickerMode::Trigger
+        && matches!(Action::parse(Some(&value)), Action::Keys(_))
+        && let Some(chord) = tecloid_core::config::key_catalog::normalize_chord(&value)
+    {
+        chord
+            .split('+')
+            .map(|key| tecloid_core::config::key_catalog::modifier_key(key).unwrap_or(key))
+            .collect::<Vec<_>>()
+            .join("+")
+            .into()
+    } else {
+        value
+    };
     ui.global::<ActionPicker>()
         .set_trigger_chords(request.mode == PickerMode::Trigger);
     let config = drafts.config(doc, Some(target));

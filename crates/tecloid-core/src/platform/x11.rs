@@ -177,7 +177,9 @@ impl Display {
         };
         if desktop != current && desktop != u32::MAX {
             self.message(window, "_NET_WM_DESKTOP", [current, SOURCE_PAGER, 0, 0, 0])?;
-        } else if self.cardinal(window, "WM_STATE", AtomEnum::ANY)? != Some(ICONIC_STATE) {
+        } else if self.cardinal(window, "WM_STATE", AtomEnum::ANY)? != Some(ICONIC_STATE)
+            && self.root_cardinal("_NET_ACTIVE_WINDOW", AtomEnum::WINDOW)? == Some(window)
+        {
             return Ok(false);
         }
         self.message(window, "_NET_ACTIVE_WINDOW", [SOURCE_PAGER, 0, 0, 0, 0])?;

@@ -376,11 +376,6 @@ export component RulesPage inherits PageLayout {
                             activated => { RulesEditor.set-enabled(index, !rule.enabled); }
                         }
                         MenuItem {
-                            title: @tr("Advanced rule options");
-                            activated => { RulesEditor.open-dialog(index, RuleDialog.advanced); }
-                        }
-                        MenuSeparator {}
-                        MenuItem {
                             title: @tr("Delete rule");
                             activated => { RulesEditor.open-dialog(index, RuleDialog.remove); }
                         }

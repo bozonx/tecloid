@@ -358,7 +358,14 @@ pub(super) fn catalog(
         actions::catalog(config, keymaps)
             .into_iter()
             .filter_map(|entry| {
-                if !in_development && entry.action.development_only() {
+                if matches!(
+                    entry.name,
+                    ActionName::System {
+                        id: "switchToKeyboardLayout" | "activateTaskManagerEntry",
+                        n: 10..,
+                    }
+                ) || (!in_development && entry.action.development_only())
+                {
                     return None;
                 }
                 if actions::slot_target(&entry.name, config, keymaps) == Some(SlotTarget::Missing) {

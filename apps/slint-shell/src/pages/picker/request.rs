@@ -169,7 +169,18 @@ impl Filter {
         }
         let action = Action::parse(Some(value));
         match &action {
-            Action::Keys(_) if !actions::valid_held_key(value) => return false,
+            Action::Keys(_)
+                if !actions::valid_held_key(value)
+                    || value.split('+').any(|key| {
+                        tecloid_core::config::key_catalog::canonical_key(key.trim()).is_some_and(
+                            |key| {
+                                tecloid_core::config::key_catalog::TRIGGER_MODIFIERS.contains(&key)
+                            },
+                        )
+                    }) =>
+            {
+                return false;
+            }
             Action::Text(text) if text.is_empty() => return false,
             Action::Pause(ms) => return self.macro_step && valid_pause(ms),
             _ => {}

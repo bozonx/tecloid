@@ -144,12 +144,13 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                 let focused = inner.focus_item.borrow().upgrade().unwrap();
                 let focused_value = i_slint_core::accessibility::nearest_accessible_item(focused).accessible_string_property(i_slint_core::accessibility::AccessibleStringProperty::Value).unwrap();
                 assert_eq!(focused_value.as_str(), "KeyJ");
+                send_key(&ui, slint::platform::Key::RightArrow);
                 let control = slint::platform::Key::Control;
                 window.dispatch_event(WindowEvent::KeyPressed { text: control.into() });
                 window.dispatch_event(WindowEvent::KeyPressed { text: "x".into() });
                 window.dispatch_event(WindowEvent::KeyReleased { text: "x".into() });
                 window.dispatch_event(WindowEvent::KeyReleased { text: control.into() });
-                send_key(&ui, slint::platform::Key::RightArrow);
+                send_key(&ui, slint::platform::Key::LeftArrow);
                 window.dispatch_event(WindowEvent::KeyPressed { text: control.into() });
                 window.dispatch_event(WindowEvent::KeyPressed { text: "v".into() });
                 window.dispatch_event(WindowEvent::KeyReleased { text: "v".into() });

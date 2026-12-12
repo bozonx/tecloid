@@ -271,7 +271,7 @@ export default class Bridge extends Extension {
     MoveToCurrentWorkspaceAsync([title], invocation) {
         this._withCallerWindow(title, invocation, window => {
             const workspace = global.workspace_manager.get_active_workspace();
-            let reveal = window.minimized;
+            let reveal = window.minimized || global.display.focus_window !== window;
             if (!window.located_on_workspace(workspace)) {
                 window.change_workspace(workspace);
                 reveal = window.located_on_workspace(workspace);

@@ -192,7 +192,7 @@ fn key_editor() -> Result<(), Box<dyn std::error::Error>> {
     keys.invoke_edit(33);
     assert_eq!(picker.get_value(), "text:Привет 👋");
     picker.invoke_select_behavior(PickerBehavior::Action);
-    picker.set_value("Ctrl+KeyC".into());
+    picker.set_value("ControlLeft+KeyC".into());
     picker.invoke_dismiss_picker();
     assert_eq!(
         document.read().base_tap_action("KeyQ"),
@@ -208,6 +208,10 @@ fn key_editor() -> Result<(), Box<dyn std::error::Error>> {
     assert!(!picker.get_valid());
     picker.invoke_select_behavior(PickerBehavior::Action);
     picker.set_value("Ctrl+Shift+KeyK".into());
+    picker.invoke_apply();
+    assert!(picker.get_opened());
+    assert!(!picker.get_valid());
+    picker.set_value("ControlLeft+ShiftLeft+KeyK".into());
     picker.invoke_apply();
     assert_eq!(
         document.read().base_tap_action("KeyQ"),
@@ -544,7 +548,7 @@ fn action_picker() -> Result<(), Box<dyn std::error::Error>> {
     layers.invoke_choose(0);
     layers.invoke_edit_key(0);
     picker.invoke_select_behavior(PickerBehavior::Action);
-    picker.set_value("Ctrl+KeyC".into());
+    picker.set_value("ControlLeft+KeyC".into());
     picker.invoke_apply();
     assert_eq!(
         document

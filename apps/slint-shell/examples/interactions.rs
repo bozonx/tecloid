@@ -889,6 +889,9 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                     ui.window().dispatch_event(slint::platform::WindowEvent::KeyPressed { text: text.into() });
                 }
                 assert_eq!(ui.global::<ActionPicker>().get_value(), "Ctrl+KeyC");
+                assert!(!ui.global::<ActionPicker>().get_valid());
+                ui.global::<ActionPicker>().set_value("ControlLeft+KeyC".into());
+                ui.global::<ActionPicker>().invoke_refresh();
                 assert!(ui.global::<ActionPicker>().get_valid());
                 snapshot(&ui, "rules-held-combination");
                 ui.global::<ActionPicker>().invoke_apply();

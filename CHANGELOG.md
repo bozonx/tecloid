@@ -5,6 +5,11 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 New entries go under `[Unreleased]`; `cargo release` turns it into a dated version section.
 
 ## [Unreleased]
+- Left Hand Control Desktop now minimizes on U, maximizes on I, opens clipboard history on B, and selects keyboard layouts 1–4 on V, C, X and Z. The System Actions picker and bundled keymap offer taskbar and keyboard layout positions 1–9. Existing assignments remain compatible.
+- The rule context menu now offers only Enable/Disable and Delete. Advanced options remain available from the rule card button.
+- The Action Picker requires full key codes and sided modifiers for key actions. Capture preserves which modifier key was pressed.
+- Clicking the tray icon restores minimized settings and focuses background settings windows on Linux and Windows.
+
 - Clarified the Russian label for the key held when a rule activates a layer.
 
 - Clarified the Russian documentation for late taps, layer modifiers, popup commands and action timing, and consolidated Linux device selection guidance.

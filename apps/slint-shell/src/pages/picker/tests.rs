@@ -28,7 +28,7 @@ fn capture_waits_for_all_releases_and_preserves_keys() {
                 Some(if trigger {
                     "ShiftLeft+ControlRight+KeyK"
                 } else {
-                    "Ctrl+Shift+KeyK"
+                    "ControlRight+ShiftLeft+KeyK"
                 })
             );
             assert!(capture.held.is_empty());
@@ -53,7 +53,7 @@ fn capture_keeps_released_keys_while_other_keys_are_held() {
     assert_eq!(capture.held, ["KeyB"]);
     assert_eq!(
         capture.update("KeyB", Released, false, false).as_deref(),
-        Some("Ctrl+KeyA+KeyB")
+        Some("ControlLeft+KeyA+KeyB")
     );
 }
 
@@ -184,6 +184,16 @@ fn picker_restrictions_accept_valid_values_and_reject_invalid_ones() {
             expected,
             "accepted trigger: {value}"
         );
+    }
+    let action = Filter::default();
+    for (value, expected) in [
+        ("Ctrl+Shift+KeyK", false),
+        ("ctrl+KeyK", false),
+        ("ControlLeft+ShiftLeft+K", false),
+        ("K", false),
+        ("ControlLeft+ShiftLeft+KeyK", true),
+    ] {
+        assert_eq!(action.accepts(value, None), expected, "action: {value}");
     }
     let extra = Filter {
         unavailable_keys: vec!["KeyA".into()],
@@ -361,7 +371,10 @@ fn stopping_capture_keeps_pressed_keys() {
     assert_eq!(capture.finish(false, false), None);
     capture.update("ControlLeft", Pressed, false, false);
     capture.update("KeyC", Pressed, false, false);
-    assert_eq!(capture.finish(false, false).as_deref(), Some("Ctrl+KeyC"));
+    assert_eq!(
+        capture.finish(false, false).as_deref(),
+        Some("ControlLeft+KeyC")
+    );
     assert!(capture.held.is_empty() && capture.keys.is_empty());
 }
 
@@ -394,7 +407,7 @@ fn hidden_features_cannot_be_typed_outside_development_mode() {
         "Mouse6",
         "Mouse7",
         "Mouse8",
-        "Ctrl+Mouse6",
+        "ControlLeft+Mouse6",
     ] {
         assert!(filter.accepts(value, None), "{value}");
     }
@@ -404,8 +417,8 @@ fn hidden_features_cannot_be_typed_outside_development_mode() {
         development: true,
         ..Filter::default()
     };
-    assert!(development.accepts("Ctrl+Mouse6", None));
-    assert!(filter.accepts("Ctrl+MouseLeft", None));
+    assert!(development.accepts("ControlLeft+Mouse6", None));
+    assert!(filter.accepts("ControlLeft+MouseLeft", None));
     let trigger = Filter {
         trigger: true,
         ..Filter::default()

@@ -95,7 +95,7 @@ for (var w of workspace.windowList()) {
     w.desktops = [desktop];
     revealed = w.desktops.some(d => d.id === desktop.id);
   } else {
-    revealed = w.minimized;
+    revealed = w.minimized || workspace.activeWindow !== w;
   }
   if (revealed) {
     w.minimized = false;

@@ -309,29 +309,15 @@ impl CaptureState {
         if key_only {
             return keys.last().cloned();
         }
-        let mut modifiers = Vec::new();
-        let mut ordinary = Vec::new();
-        for key in &keys {
-            let modifier = tecloid_core::config::key_catalog::modifier_name(key);
-            if let Some(modifier) = modifier {
-                if !modifiers.contains(&modifier) {
-                    modifiers.push(modifier);
-                }
-            } else {
-                ordinary.push(key.as_str());
-            }
-        }
-        // Only modifiers: keep the physical keys, the last one is the main key.
-        if ordinary.is_empty() {
-            return Some(keys.join("+"));
-        }
-        Some(
-            tecloid_core::config::key_catalog::MODIFIER_ORDER
-                .into_iter()
-                .filter(|m| modifiers.contains(m))
-                .chain(ordinary)
-                .collect::<Vec<_>>()
-                .join("+"),
-        )
+        use tecloid_core::config::key_catalog::{MODIFIER_ORDER, modifier_name};
+
+        let mut keys = keys;
+        keys.sort_by_key(|key| {
+            MODIFIER_ORDER
+                .iter()
+                .position(|name| Some(*name) == modifier_name(key))
+                .unwrap_or(MODIFIER_ORDER.len())
+        });
+        Some(keys.join("+"))
     }
 }

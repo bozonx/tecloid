@@ -182,7 +182,6 @@ pub const NUMBERED_SYSTEM_ACTIONS: [&str; 4] = [
 // System actions available for assignment in the standard mode.
 const LEFT_HAND_CONTROL_SYSTEM_ACTIONS: &[&str] = &[
     "activateTaskManagerEntry1",
-    "activateTaskManagerEntry10",
     "activateTaskManagerEntry2",
     "activateTaskManagerEntry3",
     "activateTaskManagerEntry4",
@@ -219,7 +218,6 @@ const LEFT_HAND_CONTROL_SYSTEM_ACTIONS: &[&str] = &[
     "switchToDesktop3",
     "switchToDesktop4",
     "switchToKeyboardLayout1",
-    "switchToKeyboardLayout10",
     "switchToKeyboardLayout2",
     "switchToKeyboardLayout3",
     "switchToKeyboardLayout4",
