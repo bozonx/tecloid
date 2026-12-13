@@ -43,6 +43,8 @@ themeConfig:
             link: 'key-codes'
           - text: 'Справочник действий'
             link: 'action-reference'
+          - text: 'Командная строка (CLI)'
+            link: 'cli'
           - text: 'Как работает Tecloid'
             link: 'advanced'
           - text: 'Решение проблем'
