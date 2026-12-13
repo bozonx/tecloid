@@ -5,6 +5,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 New entries go under `[Unreleased]`; `cargo release` turns it into a dated version section.
 
 ## [Unreleased]
+- On Windows, Emoji and Quick actions open without activating the previous app's Alt menu and paste Unicode text in one operation while preserving the clipboard.
 - Fixed missing Unicode symbols and kaomoji in the Emoji library on Windows by bundling glyphs for the built-in examples.
 - The Windows manual acceptance launcher records build output as it arrives and proceeds when the guest reports that the portable ZIP is ready.
 - Consolidated action selection and cross-platform keymap transfer guidance in the Russian documentation.

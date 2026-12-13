@@ -506,7 +506,8 @@ step.
 `--extended` adds lock/unlock, S3, stress, process-tree kill, Notepad,
 mapper and popup UIPI, Explorer restart, and media keys through the default
 render endpoint when the guest exposes one. The extended popup suite checks
-UIPI, Explorer recovery and insertion after unlock. Run it with
+UIPI, Explorer recovery, insertion after unlock and repeated popup pastes into
+Notepad with exact text, unchanged formatting and released modifiers. Run it with
 `--suite popups --extended` using the release shell and interactive receiver.
 Use `--skip-build` with this suite to rerun checks on the existing release
 executable. The report records its SHA-256. The UIPI check requires a visible

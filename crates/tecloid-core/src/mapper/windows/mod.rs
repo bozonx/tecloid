@@ -15,6 +15,7 @@ mod input;
 pub mod system;
 
 pub use guard::{dispatch as dispatch_input_guard, pid as input_guard_pid};
+pub(crate) use input::paste_shortcut;
 pub use input::{type_unicode, type_unicode_with_progress};
 
 use super::InputDevice;

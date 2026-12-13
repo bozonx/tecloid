@@ -1,4 +1,4 @@
-//! Return popup text to the captured native window without using the clipboard.
+//! Return popup text to the captured native window.
 
 #[cfg(target_os = "macos")]
 use enigo::{Enigo, Keyboard, Settings};
@@ -191,10 +191,7 @@ fn restore_target(
     target: &Target,
     selection_context: SelectionContext,
 ) -> Result<(), Box<dyn std::error::Error>> {
-    use windows::Win32::{
-        Foundation::HWND,
-        UI::WindowsAndMessaging::{GetForegroundWindow, SetForegroundWindow},
-    };
+    use windows::Win32::UI::WindowsAndMessaging::GetForegroundWindow;
 
     if !target_is_valid(target) {
         return Err("target window is no longer valid".into());
@@ -204,10 +201,7 @@ fn restore_target(
         return Err("foreground changed after selection".into());
     }
     if foreground != target.window {
-        let restored = unsafe { SetForegroundWindow(HWND(target.window as *mut _)) }.as_bool();
-        if !restored {
-            return Err("SetForegroundWindow rejected the target".into());
-        }
+        tecloid_core::platform::activate_window(target.window)?;
     }
     let deadline = std::time::Instant::now() + FOREGROUND_TIMEOUT;
     while std::time::Instant::now() < deadline {
@@ -254,9 +248,11 @@ fn modifiers_released() -> bool {
 fn type_text(
     text: &str,
     valid: impl Fn() -> bool,
-    progress: impl FnMut(),
+    mut progress: impl FnMut(),
 ) -> Result<(), Box<dyn std::error::Error>> {
-    tecloid_core::platform::type_unicode_with_progress(text, valid, progress).map_err(Into::into)
+    tecloid_core::text_input::paste(text, valid)?;
+    progress();
+    Ok(())
 }
 
 #[cfg(target_os = "macos")]

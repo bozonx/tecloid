@@ -88,8 +88,8 @@
         "KeyV": "builtin:replaceLineTextWithClipboard",
         "KeyB": "builtin:replaceWordWithClipboard",
         "KeyN": "sys:selectWordLeft",
-        "KeyM": "Shift+PageDown",
-        "Comma": "Shift+PageUp",
+        "KeyM": null,
+        "Comma": null,
         "Period": "sys:selectWordRight",
         "Slash": "builtin:select5LinesDown"
       }

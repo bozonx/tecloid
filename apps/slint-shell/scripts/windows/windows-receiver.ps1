@@ -180,7 +180,15 @@ function Write-NotepadState {
         $control = $element.FindFirst([Windows.Automation.TreeScope]::Descendants, $condition)
         if (-not $control) { throw 'No Notepad text control' }
         $pattern = $control.GetCurrentPattern([Windows.Automation.TextPattern]::Pattern)
-        $value = @{ pid=$script:notepad.Id; text=$pattern.DocumentRange.GetText(-1); active=([tecloidKeyTrace]::GetForegroundWindow() -eq $handle) }
+        $range = $pattern.DocumentRange
+        $size = $range.GetAttributeValue([Windows.Automation.TextPattern]::FontSizeAttribute)
+        $value = @{
+            pid=$script:notepad.Id
+            text=$range.GetText(-1)
+            active=([tecloidKeyTrace]::GetForegroundWindow() -eq $handle)
+            font_size=if ($size -is [double]) { $size } else { $null }
+            modifiers_down=@(160, 161, 162, 163, 164, 165, 91, 92 | Where-Object { [tecloidKeyTrace]::IsKeyDown($_) })
+        }
     } catch { $value = @{ error="$_"; active=$false } }
     $path = Join-Path $Output 'notepad.json'
     [IO.File]::WriteAllText("$path.tmp", ($value | ConvertTo-Json -Compress), [Text.UTF8Encoding]::new($false))
@@ -229,6 +237,7 @@ $timer.Add_Tick({
                 }
             }
             'notepad' {
+                Remove-Item (Join-Path $Output 'notepad.json') -ErrorAction SilentlyContinue
                 $before = @(Get-Process notepad -ErrorAction SilentlyContinue | ForEach-Object Id)
                 Start-Process notepad
                 $deadline = (Get-Date).AddSeconds(30)
@@ -242,6 +251,27 @@ $timer.Add_Tick({
             }
             'notepad-close' {
                 if ($script:notepad -and -not $script:notepad.HasExited) { $script:notepad.Kill(); $script:notepad.WaitForExit() }
+            }
+            'clipboard-formats' {
+                if ($command.seed) {
+                    $image = [Drawing.Bitmap]::new(5, 3)
+                    try {
+                        $image.SetPixel(2, 1, [Drawing.Color]::Purple)
+                        $data = [Windows.Forms.DataObject]::new()
+                        $data.SetText('clipboard before Tecloid')
+                        $data.SetData('HTML Format', '<b>clipboard before Tecloid</b>')
+                        $data.SetImage($image)
+                        [Windows.Forms.Clipboard]::SetDataObject($data, $true, 10, 50)
+                    } finally { $image.Dispose() }
+                }
+                $data = [Windows.Forms.Clipboard]::GetDataObject()
+                $image = [Windows.Forms.Clipboard]::GetImage()
+                $clipboard = @{
+                    text=[Windows.Forms.Clipboard]::GetText()
+                    html=$data.GetData('HTML Format')
+                    bitmap=if ($image) { "$($image.Width)x$($image.Height):$($image.GetPixel(2, 1).ToArgb())" }
+                }
+                if ($image) { $image.Dispose() }
             }
             'elevate' {
                 $elevatedOutput = Join-Path (Split-Path $Output) 'elevated'
@@ -412,6 +442,7 @@ $timer.Add_Tick({
                 ForEach-Object { $_.Culture.Name })
         }
         if ($command.op -eq 'volume') { $response.volume = $volume }
+        if ($command.op -eq 'clipboard-formats') { $response.clipboard = $clipboard }
         if ($command.op -eq 'popup-message') {
             $response.visible = $null -ne $messagePosition
             $response.position = $messagePosition

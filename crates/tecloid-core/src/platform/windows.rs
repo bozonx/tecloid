@@ -29,12 +29,25 @@ use windows::Win32::UI::WindowsAndMessaging::{
     EnumWindows, GW_OWNER, GWL_EXSTYLE, GetClassNameW, GetClientRect, GetForegroundWindow,
     GetMessageW, GetShellWindow, GetWindow, GetWindowLongW, GetWindowTextLengthW, GetWindowTextW,
     GetWindowThreadProcessId, IsIconic, IsWindowVisible, MSG, OBJID_WINDOW, PostThreadMessageW,
-    TranslateMessage, WINEVENT_OUTOFCONTEXT, WINEVENT_SKIPOWNPROCESS, WM_QUIT, WS_EX_TOOLWINDOW,
+    SetForegroundWindow, TranslateMessage, WINEVENT_OUTOFCONTEXT, WINEVENT_SKIPOWNPROCESS, WM_QUIT,
+    WS_EX_TOOLWINDOW,
 };
 use windows::core::{BOOL, Owned, PWSTR};
 
 use crate::active_window::OpenWindow;
 use crate::runtime_state::ActiveWindow;
+
+/// Request Win32 activation without triggering the previous window's menu.
+pub fn activate_window(window: isize) -> Result<(), String> {
+    let window = HWND(window as _);
+    if unsafe { GetForegroundWindow() } == window
+        || unsafe { SetForegroundWindow(window) }.as_bool()
+    {
+        Ok(())
+    } else {
+        Err("Windows rejected the foreground activation request".into())
+    }
+}
 
 /// Host process of UWP app frames; the app runs in a child window.
 const UWP_FRAME_HOST: &str = "ApplicationFrameHost.exe";

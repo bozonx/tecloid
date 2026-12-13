@@ -2,7 +2,7 @@
 
 use std::time::{Duration, Instant};
 
-// Neither clipboard transport can identify the reader; keep serving briefly after a
+// The clipboard transports cannot always identify the reader; keep serving briefly after a
 // transfer so a background reader cannot restore ahead of the paste target.
 pub(super) const DATA_CONTROL_GRACE: Duration = Duration::from_millis(200);
 
@@ -26,6 +26,7 @@ impl PasteProgress {
         self.transferred = false;
     }
 
+    #[cfg(target_os = "linux")]
     pub(super) fn disarm(&mut self) {
         self.armed = false;
     }
@@ -38,6 +39,7 @@ impl PasteProgress {
         self.finished = Some((injected, now));
     }
 
+    #[cfg(target_os = "linux")]
     pub(super) fn is_finished(&self) -> bool {
         self.finished.is_some()
     }

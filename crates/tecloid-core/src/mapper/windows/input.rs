@@ -139,6 +139,12 @@ fn is_down(vk: i32) -> bool {
     (unsafe { GetAsyncKeyState(vk) }) < 0
 }
 
+pub(crate) fn paste_shortcut() -> Result<(), String> {
+    use crate::mapper::shortcuts::{EditCommand, edit_keystroke};
+    let keys = edit_keystroke(EditCommand::Paste).ok_or("no paste shortcut for this window")?;
+    shortcut(&keys.mods, keys.key)
+}
+
 /// Press `mods` + `key` as a system shortcut. Modifiers held at that moment
 /// are released first and pressed again afterwards, so a held Ctrl does not
 /// turn Win+D into another shortcut.

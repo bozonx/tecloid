@@ -145,6 +145,64 @@ def check_popups(vm, ps, report, extended=False):
         vm.qmp.screendump(vm.logs / "popup-receiver-snippet.png")
         return "three emojis + 'Have a nice day!' intact in receiver"
 
+    def notepad_snippets():
+        def state():
+            try:
+                return json.loads(probe.read(f"{WORK}\\receiver\\notepad.json"))
+            except (StepFailed, ValueError):
+                return {}
+
+        def exact_text(expected):
+            current = state()
+            if current.get("active") and current.get("text", "").rstrip("\r\n") == expected:
+                return current
+            return None
+
+        probe.reset()
+        clipboard = probe.receiver("clipboard-formats", seed=True)["clipboard"]
+        if not all(clipboard.values()):
+            raise StepFailed(f"Clipboard fixture is incomplete: {clipboard}")
+        probe.command("receiver", "notepad", wait_response=False)
+        try:
+            wait_for("interactive Notepad", 45, lambda: state().get("active"))
+            vm.qmp.tap("ctrl-n")
+            wait_for("empty Notepad tab", 10, lambda: exact_text(""))
+            expected = "?!:#; "
+            vm.qmp.type_ascii(expected)
+            baseline = wait_for("Notepad punctuation", 10, lambda: exact_text(expected))
+            if baseline.get("font_size") is None:
+                raise StepFailed(f"Notepad did not report the starting font size: {baseline}")
+            for popup, key, piece in (
+                ("emoji", "t", "💪"),
+                ("quick", "e", "Have a nice day!"),
+                ("quick", "e", "Have a nice day!"),
+                ("quick", "r", "Looking forward to hearing from you."),
+                ("quick", "r", "Looking forward to hearing from you."),
+            ):
+                before = count("t4_focused", popup)
+                vm.qmp.tap("f9" if popup == "emoji" else "f10")
+                wait_for(f"{popup} focused from Notepad", 10, lambda: count("t4_focused", popup) > before)
+                vm.qmp.tap(key)
+                expected += piece
+                current = wait_for(f"exact Notepad text {expected!r}", 10, lambda: exact_text(expected))
+                if current.get("font_size") != baseline["font_size"] or current.get("modifiers_down"):
+                    raise StepFailed(f"Popup paste changed Notepad formatting or modifiers: {current}")
+            vm.qmp.type_ascii(" xyz123")
+            wait_for("ordinary input after Notepad paste", 10, lambda: exact_text(expected + " xyz123"))
+            restored = probe.receiver("clipboard-formats")["clipboard"]
+            if restored != clipboard:
+                raise StepFailed(f"Clipboard formats changed after popup paste: {restored}")
+            vm.qmp.screendump(vm.logs / "popup-notepad-snippets.png")
+        except StepFailed:
+            (vm.logs / "popup-notepad-failure.json").write_text(
+                json.dumps(state(), ensure_ascii=False, indent=2))
+            vm.qmp.screendump(vm.logs / "popup-notepad-failure.png")
+            raise
+        finally:
+            probe.receiver("notepad-close")
+            probe.reset()
+        return "exact emoji and repeated snippets in Notepad; font, focus, typing and rich clipboard verified"
+
     def keymap_remap_restart():
         metadata = json.loads(probe.read(ready))
         environment = (f"$env:TECLOID_DEV_DIR = '{metadata['keymap']}'; "
@@ -321,6 +379,7 @@ def check_popups(vm, ps, report, extended=False):
             report.step("popup-emoji-then-snippet", emoji_then_snippet, fatal=False)
             report.step("passive-overlays", passive_overlays, fatal=True)
             if extended:
+                report.step("popup-notepad-snippets", notepad_snippets, fatal=True)
                 report.step("popup-after-unlock", popup_after_unlock, fatal=True)
                 # These scenarios restore their own state. Keep collecting coverage
                 # after a failure; the report still fails the overall run.
@@ -338,7 +397,8 @@ def check_popups(vm, ps, report, extended=False):
                 except (StepFailed, OSError):
                     report.skip("shell-explorer-restart-diagnostics", "could not capture screenshot")
         else:
-            for name in ("popup-after-unlock", "popup-elevated-uipi", "shell-explorer-restart"):
+            for name in ("popup-notepad-snippets", "popup-after-unlock", "popup-elevated-uipi",
+                         "shell-explorer-restart"):
                 report.skip(name, "run with --extended")
         report.step("shell-mapper-crash-held", crash_owner, fatal=True)
         completed = True

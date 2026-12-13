@@ -11,7 +11,7 @@ pub use timing::TextTiming;
 
 #[cfg(target_os = "linux")]
 pub mod clipboard;
-#[cfg(target_os = "linux")]
+#[cfg(any(target_os = "linux", target_os = "windows"))]
 mod clipboard_transaction;
 #[cfg(target_os = "linux")]
 pub mod methods;
@@ -19,3 +19,8 @@ pub mod methods;
 pub mod portal;
 #[cfg(target_os = "linux")]
 pub(crate) mod portal_clipboard;
+
+#[cfg(target_os = "windows")]
+mod windows_clipboard;
+#[cfg(target_os = "windows")]
+pub use windows_clipboard::paste;

@@ -50,6 +50,13 @@ impl Activation {
         _: Option<&str>,
         _: bool,
     ) -> Result<(), Box<dyn std::error::Error>> {
+        #[cfg(target_os = "windows")]
+        {
+            let hwnd = crate::text_editing::native_window_handle(window)
+                .ok_or("window does not have a Win32 handle")?;
+            tecloid_core::platform::activate_window(hwnd)?;
+        }
+        #[cfg(target_os = "macos")]
         window.focus_window();
         Ok(())
     }

@@ -270,9 +270,10 @@ Windows ones (redo `Ctrl+Y`). User `Ctrl+KeyC` chords stay physical. Settings
 - An input guard process (same binary, private role started before config/UI)
   releases journaled keys if the owner is killed.
 - Text actions in Tecloid settings commit Unicode directly to the focused
-  field. For external apps, text actions and popup selections use Unicode
-  `SendInput` with 30 ms between UTF-16 units (WinUI repeats `VK_PACKET`
-  otherwise).
+  field. Mapped text actions in external apps use paced Unicode `SendInput`.
+  Emoji and Quick actions paste plain Unicode text in one operation and
+  restore the previous clipboard contents if their temporary offer still owns
+  the clipboard.
 - Switching to the next or previous virtual desktop is supported. Switching
   by number and moving windows between desktops are unavailable and skipped
   with a notice. Activating a taskbar entry supports positions 1–10.
