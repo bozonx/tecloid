@@ -758,8 +758,8 @@ msgstr "將視窗移到下一個桌面"
 msgid "Show desktop"
 msgstr "顯示桌面"
 
-msgid "Window overview"
-msgstr "視窗概覽"
+msgid "Show window overview"
+msgstr "顯示視窗概覽"
 
 msgid "Open application launcher"
 msgstr "打開應用程式啟動器"
@@ -2191,8 +2191,8 @@ msgstr "重做"
 msgid "Find"
 msgstr "尋找"
 
-msgid "New tab"
-msgstr "新增分頁"
+msgid "Open new tab"
+msgstr "開啟新分頁"
 
 msgid "Close tab"
 msgstr "關閉分頁"
@@ -3475,10 +3475,10 @@ msgstr "已重設儲存的權限。下次 Tecloid 輸入文字時，系統會再
 msgid "Open in file manager"
 msgstr "在檔案管理員中開啟"
 
-msgid "Move to previous word"
+msgid "Go to previous word"
 msgstr "移到上一個詞"
 
-msgid "Move to next word"
+msgid "Go to next word"
 msgstr "移到下一個詞"
 
 msgid "Select to previous word"
@@ -3493,13 +3493,13 @@ msgstr "刪除上一個詞"
 msgid "Delete next word"
 msgstr "刪除下一個詞"
 
-msgid "Move to document start"
+msgid "Go to document start"
 msgstr "移到文件開頭"
 
-msgid "Move to document end"
+msgid "Go to document end"
 msgstr "移到文件結尾"
 
-msgid "Switch windows"
+msgid "Switch window"
 msgstr "切換視窗"
 
 msgid "Tile window left"
@@ -3517,8 +3517,8 @@ msgstr "視窗貼齊底部"
 msgid "Show clipboard history"
 msgstr "顯示剪貼簿歷史"
 
-msgid "Activate task manager entry {}"
-msgstr "啟用工作管理員第 {} 項"
+msgid "Activate taskbar item {}"
+msgstr "啟用工作列第 {} 項"
 
 msgid "Paste key"
 msgstr "貼上鍵"
@@ -3532,11 +3532,11 @@ msgstr "列印"
 msgid "Reopen closed tab"
 msgstr "重新開啟已關閉的分頁"
 
-msgid "Next tab"
-msgstr "下一個分頁"
+msgid "Switch to next tab"
+msgstr "切換到下一個分頁"
 
-msgid "Previous tab"
-msgstr "上一個分頁"
+msgid "Switch to previous tab"
+msgstr "切換到上一個分頁"
 
 msgid "Zoom in"
 msgstr "放大"
@@ -3550,10 +3550,10 @@ msgstr "重設縮放"
 msgid "Toggle comment"
 msgstr "切換註解"
 
-msgid "Move to line start"
+msgid "Go to line start"
 msgstr "移到行首"
 
-msgid "Move to line end"
+msgid "Go to line end"
 msgstr "移到行尾"
 
 msgid "Select to line start"

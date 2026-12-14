@@ -771,8 +771,8 @@ msgstr "ფანჯრის გადატანა შემდეგ სა
 msgid "Show desktop"
 msgstr "სამუშაო მაგიდის ჩვენება"
 
-msgid "Window overview"
-msgstr "ფანჯრების მიმოხილვა"
+msgid "Show window overview"
+msgstr "ფანჯრების მიმოხილვის ჩვენება"
 
 msgid "Open application launcher"
 msgstr "აპლიკაციების გამშვების გახსნა"
@@ -2226,8 +2226,8 @@ msgstr "გამეორება"
 msgid "Find"
 msgstr "ძებნა"
 
-msgid "New tab"
-msgstr "ახალი ჩანართი"
+msgid "Open new tab"
+msgstr "ახალი ჩანართის გახსნა"
 
 msgid "Close tab"
 msgstr "ჩანართის დახურვა"
@@ -3519,10 +3519,10 @@ msgstr "შენახული ნებართვები განულ�
 msgid "Open in file manager"
 msgstr "ფაილურ მმართველში გახსნა"
 
-msgid "Move to previous word"
+msgid "Go to previous word"
 msgstr "წინა სიტყვაზე გადასვლა"
 
-msgid "Move to next word"
+msgid "Go to next word"
 msgstr "შემდეგ სიტყვაზე გადასვლა"
 
 msgid "Select to previous word"
@@ -3537,13 +3537,13 @@ msgstr "წინა სიტყვის წაშლა"
 msgid "Delete next word"
 msgstr "შემდეგი სიტყვის წაშლა"
 
-msgid "Move to document start"
+msgid "Go to document start"
 msgstr "დოკუმენტის დასაწყისში გადასვლა"
 
-msgid "Move to document end"
+msgid "Go to document end"
 msgstr "დოკუმენტის ბოლოში გადასვლა"
 
-msgid "Switch windows"
+msgid "Switch window"
 msgstr "ფანჯრების გადართვა"
 
 msgid "Tile window left"
@@ -3561,7 +3561,7 @@ msgstr "ფანჯრის ქვემოთ მიმაგრება"
 msgid "Show clipboard history"
 msgstr "ბუფერის ისტორიის ჩვენება"
 
-msgid "Activate task manager entry {}"
+msgid "Activate taskbar item {}"
 msgstr "ამოცანების პანელის {} ელემენტის გააქტიურება"
 
 msgid "Paste key"
@@ -3576,11 +3576,11 @@ msgstr "ბეჭდვა"
 msgid "Reopen closed tab"
 msgstr "დახურული ჩანართის ხელახლა გახსნა"
 
-msgid "Next tab"
-msgstr "შემდეგი ჩანართი"
+msgid "Switch to next tab"
+msgstr "შემდეგ ჩანართზე გადასვლა"
 
-msgid "Previous tab"
-msgstr "წინა ჩანართი"
+msgid "Switch to previous tab"
+msgstr "წინა ჩანართზე გადასვლა"
 
 msgid "Zoom in"
 msgstr "გადიდება"
@@ -3594,11 +3594,11 @@ msgstr "მასშტაბის აღდგენა"
 msgid "Toggle comment"
 msgstr "კომენტარის გადართვა"
 
-msgid "Move to line start"
-msgstr "ხაზის დასაწყისში"
+msgid "Go to line start"
+msgstr "ხაზის დასაწყისში გადასვლა"
 
-msgid "Move to line end"
-msgstr "ხაზის ბოლოში"
+msgid "Go to line end"
+msgstr "ხაზის ბოლოში გადასვლა"
 
 msgid "Select to line start"
 msgstr "მონიშვნა ხაზის დასაწყისამდე"

@@ -760,8 +760,8 @@ msgstr "창을 다음 데스크톱으로 이동"
 msgid "Show desktop"
 msgstr "데스크톱 표시"
 
-msgid "Window overview"
-msgstr "창 개요 보기"
+msgid "Show window overview"
+msgstr "창 개요 표시"
 
 msgid "Open application launcher"
 msgstr "애플리케이션 실행기 열기"
@@ -2189,8 +2189,8 @@ msgstr "다시 실행"
 msgid "Find"
 msgstr "찾기"
 
-msgid "New tab"
-msgstr "새 탭"
+msgid "Open new tab"
+msgstr "새 탭 열기"
 
 msgid "Close tab"
 msgstr "탭 닫기"
@@ -3475,10 +3475,10 @@ msgstr "저장된 권한이 초기화되었습니다. 다음에 Tecloid가 텍�
 msgid "Open in file manager"
 msgstr "파일 관리자에서 열기"
 
-msgid "Move to previous word"
+msgid "Go to previous word"
 msgstr "이전 단어로 이동"
 
-msgid "Move to next word"
+msgid "Go to next word"
 msgstr "다음 단어로 이동"
 
 msgid "Select to previous word"
@@ -3493,13 +3493,13 @@ msgstr "이전 단어 삭제"
 msgid "Delete next word"
 msgstr "다음 단어 삭제"
 
-msgid "Move to document start"
+msgid "Go to document start"
 msgstr "문서 시작으로 이동"
 
-msgid "Move to document end"
+msgid "Go to document end"
 msgstr "문서 끝으로 이동"
 
-msgid "Switch windows"
+msgid "Switch window"
 msgstr "창 전환"
 
 msgid "Tile window left"
@@ -3517,8 +3517,8 @@ msgstr "창을 아래쪽에 배치"
 msgid "Show clipboard history"
 msgstr "클립보드 기록 표시"
 
-msgid "Activate task manager entry {}"
-msgstr "작업 관리자 항목 {} 활성화"
+msgid "Activate taskbar item {}"
+msgstr "작업 표시줄 항목 {} 활성화"
 
 msgid "Paste key"
 msgstr "붙여넣기 키"
@@ -3532,11 +3532,11 @@ msgstr "인쇄"
 msgid "Reopen closed tab"
 msgstr "닫은 탭 다시 열기"
 
-msgid "Next tab"
-msgstr "다음 탭"
+msgid "Switch to next tab"
+msgstr "다음 탭으로 전환"
 
-msgid "Previous tab"
-msgstr "이전 탭"
+msgid "Switch to previous tab"
+msgstr "이전 탭으로 전환"
 
 msgid "Zoom in"
 msgstr "확대"
@@ -3550,10 +3550,10 @@ msgstr "확대/축소 초기화"
 msgid "Toggle comment"
 msgstr "주석 토글"
 
-msgid "Move to line start"
+msgid "Go to line start"
 msgstr "줄 처음으로 이동"
 
-msgid "Move to line end"
+msgid "Go to line end"
 msgstr "줄 끝으로 이동"
 
 msgid "Select to line start"

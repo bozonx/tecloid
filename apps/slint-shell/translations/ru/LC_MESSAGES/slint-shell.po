@@ -736,7 +736,7 @@ msgid "Show Emoji & Symbols menu page {}"
 msgstr "Показать страницу {} меню emoji и символов"
 
 msgid "Switch to desktop {}"
-msgstr "Переключиться на рабочий стол {}"
+msgstr "Перейти на рабочий стол {}"
 
 msgid "Move window to desktop {}"
 msgstr "Переместить окно на рабочий стол {}"
@@ -757,7 +757,7 @@ msgid "Maximize window horizontally"
 msgstr "Развернуть окно по горизонтали"
 
 msgid "Keep window above others"
-msgstr "Окно поверх остальных"
+msgstr "Держать окно поверх остальных"
 
 msgid "Move window to next desktop"
 msgstr "Переместить окно на следующий рабочий стол"
@@ -765,17 +765,17 @@ msgstr "Переместить окно на следующий рабочий �
 msgid "Show desktop"
 msgstr "Показать рабочий стол"
 
-msgid "Window overview"
-msgstr "Обзор окон"
+msgid "Show window overview"
+msgstr "Показать обзор окон"
 
 msgid "Open application launcher"
-msgstr "Открыть меню запуска приложений"
+msgstr "Открыть меню приложений"
 
 msgid "Turn off screen"
 msgstr "Выключить экран"
 
 msgid "Switch to keyboard layout {}"
-msgstr "Переключить раскладку клавиатуры на {}"
+msgstr "Переключиться на раскладку клавиатуры {}"
 
 msgid "Layer"
 msgstr "Слой"
@@ -2105,8 +2105,8 @@ msgstr "Повторить"
 msgid "Find"
 msgstr "Найти"
 
-msgid "New tab"
-msgstr "Новая вкладка"
+msgid "Open new tab"
+msgstr "Открыть новую вкладку"
 
 msgid "Close tab"
 msgstr "Закрыть вкладку"
@@ -3255,10 +3255,10 @@ msgstr "Сохранённые разрешения сброшены. Систе
 msgid "Open in file manager"
 msgstr "Открыть в файловом менеджере"
 
-msgid "Move to previous word"
+msgid "Go to previous word"
 msgstr "Перейти к предыдущему слову"
 
-msgid "Move to next word"
+msgid "Go to next word"
 msgstr "Перейти к следующему слову"
 
 msgid "Select to previous word"
@@ -3273,13 +3273,13 @@ msgstr "Удалить предыдущее слово"
 msgid "Delete next word"
 msgstr "Удалить следующее слово"
 
-msgid "Move to document start"
+msgid "Go to document start"
 msgstr "Перейти в начало документа"
 
-msgid "Move to document end"
+msgid "Go to document end"
 msgstr "Перейти в конец документа"
 
-msgid "Switch windows"
+msgid "Switch window"
 msgstr "Переключить окно"
 
 msgid "Tile window left"
@@ -3297,8 +3297,8 @@ msgstr "Прикрепить окно снизу"
 msgid "Show clipboard history"
 msgstr "Показать историю буфера обмена"
 
-msgid "Activate task manager entry {}"
-msgstr "Активировать задачу {} на панели задач"
+msgid "Activate taskbar item {}"
+msgstr "Открыть приложение {} на панели задач"
 
 msgid "Paste key"
 msgstr "Клавиша Paste"
@@ -3307,16 +3307,16 @@ msgid "Sent to the focused app to paste text; the Paste action uses it too. Auto
 msgstr "Отправляется активному приложению, чтобы вставить текст; его же использует действие «Вставить». Автоматически: Ctrl+V, а в терминалах Ctrl+Shift+V. Остальные значения отправляются как выбрано во всех приложениях. Клавишу Paste понимают не все приложения."
 
 msgid "Print"
-msgstr "Печать"
+msgstr "Распечатать"
 
 msgid "Reopen closed tab"
-msgstr "Вернуть закрытую вкладку"
+msgstr "Открыть закрытую вкладку"
 
-msgid "Next tab"
-msgstr "Следующая вкладка"
+msgid "Switch to next tab"
+msgstr "Перейти к следующей вкладке"
 
-msgid "Previous tab"
-msgstr "Предыдущая вкладка"
+msgid "Switch to previous tab"
+msgstr "Перейти к предыдущей вкладке"
 
 msgid "Zoom in"
 msgstr "Увеличить масштаб"
@@ -3328,13 +3328,13 @@ msgid "Reset zoom"
 msgstr "Сбросить масштаб"
 
 msgid "Toggle comment"
-msgstr "Закомментировать/раскомментировать"
+msgstr "Закомментировать / раскомментировать"
 
-msgid "Move to line start"
-msgstr "В начало строки"
+msgid "Go to line start"
+msgstr "Перейти в начало строки"
 
-msgid "Move to line end"
-msgstr "В конец строки"
+msgid "Go to line end"
+msgstr "Перейти в конец строки"
 
 msgid "Select to line start"
 msgstr "Выделить до начала строки"

@@ -768,8 +768,8 @@ msgstr "Ablak áthelyezése a következő asztalra"
 msgid "Show desktop"
 msgstr "Asztal megjelenítése"
 
-msgid "Window overview"
-msgstr "Ablakok áttekintése"
+msgid "Show window overview"
+msgstr "Ablakáttekintés megjelenítése"
 
 msgid "Open application launcher"
 msgstr "Alkalmazásindító megnyitása"
@@ -2228,8 +2228,8 @@ msgstr "Újra"
 msgid "Find"
 msgstr "Keresés"
 
-msgid "New tab"
-msgstr "Új lap"
+msgid "Open new tab"
+msgstr "Új lap megnyitása"
 
 msgid "Close tab"
 msgstr "Lap bezárása"
@@ -3524,10 +3524,10 @@ msgstr "A mentett engedélyek visszaállítva. A rendszer a Tecloid következő 
 msgid "Open in file manager"
 msgstr "Megnyitás a fájlkezelőben"
 
-msgid "Move to previous word"
+msgid "Go to previous word"
 msgstr "Ugrás az előző szóra"
 
-msgid "Move to next word"
+msgid "Go to next word"
 msgstr "Ugrás a következő szóra"
 
 msgid "Select to previous word"
@@ -3542,13 +3542,13 @@ msgstr "Előző szó törlése"
 msgid "Delete next word"
 msgstr "Következő szó törlése"
 
-msgid "Move to document start"
+msgid "Go to document start"
 msgstr "Ugrás a dokumentum elejére"
 
-msgid "Move to document end"
+msgid "Go to document end"
 msgstr "Ugrás a dokumentum végére"
 
-msgid "Switch windows"
+msgid "Switch window"
 msgstr "Ablakváltás"
 
 msgid "Tile window left"
@@ -3566,8 +3566,8 @@ msgstr "Ablak illesztése alulra"
 msgid "Show clipboard history"
 msgstr "Vágólapelőzmények megjelenítése"
 
-msgid "Activate task manager entry {}"
-msgstr "A feladatkezelő {}. elemének aktiválása"
+msgid "Activate taskbar item {}"
+msgstr "Tálca {}. elemének aktiválása"
 
 msgid "Paste key"
 msgstr "Beillesztés billentyű"
@@ -3581,11 +3581,11 @@ msgstr "Nyomtatás"
 msgid "Reopen closed tab"
 msgstr "Bezárt lap újranyitása"
 
-msgid "Next tab"
-msgstr "Következő lap"
+msgid "Switch to next tab"
+msgstr "Váltás a következő lapra"
 
-msgid "Previous tab"
-msgstr "Előző lap"
+msgid "Switch to previous tab"
+msgstr "Váltás az előző lapra"
 
 msgid "Zoom in"
 msgstr "Nagyítás"
@@ -3599,10 +3599,10 @@ msgstr "Nagyítás visszaállítása"
 msgid "Toggle comment"
 msgstr "Megjegyzés be/ki"
 
-msgid "Move to line start"
+msgid "Go to line start"
 msgstr "Ugrás a sor elejére"
 
-msgid "Move to line end"
+msgid "Go to line end"
 msgstr "Ugrás a sor végére"
 
 msgid "Select to line start"

@@ -776,8 +776,8 @@ msgstr "Déplacer la fenêtre vers le bureau suivant"
 msgid "Show desktop"
 msgstr "Afficher le bureau"
 
-msgid "Window overview"
-msgstr "Aperçu des fenêtres"
+msgid "Show window overview"
+msgstr "Afficher l’aperçu des fenêtres"
 
 msgid "Open application launcher"
 msgstr "Ouvrir le lanceur d'applications"
@@ -2266,8 +2266,8 @@ msgstr "Rétablir"
 msgid "Find"
 msgstr "Rechercher"
 
-msgid "New tab"
-msgstr "Nouvel onglet"
+msgid "Open new tab"
+msgstr "Ouvrir un nouvel onglet"
 
 msgid "Close tab"
 msgstr "Fermer l’onglet"
@@ -3577,10 +3577,10 @@ msgstr "Autorisations enregistrées réinitialisées. Le système les demandera 
 msgid "Open in file manager"
 msgstr "Ouvrir dans le gestionnaire de fichiers"
 
-msgid "Move to previous word"
+msgid "Go to previous word"
 msgstr "Aller au mot précédent"
 
-msgid "Move to next word"
+msgid "Go to next word"
 msgstr "Aller au mot suivant"
 
 msgid "Select to previous word"
@@ -3595,13 +3595,13 @@ msgstr "Supprimer le mot précédent"
 msgid "Delete next word"
 msgstr "Supprimer le mot suivant"
 
-msgid "Move to document start"
+msgid "Go to document start"
 msgstr "Aller au début du document"
 
-msgid "Move to document end"
+msgid "Go to document end"
 msgstr "Aller à la fin du document"
 
-msgid "Switch windows"
+msgid "Switch window"
 msgstr "Changer de fenêtre"
 
 msgid "Tile window left"
@@ -3619,8 +3619,8 @@ msgstr "Ancrer la fenêtre en bas"
 msgid "Show clipboard history"
 msgstr "Afficher l’historique du presse-papiers"
 
-msgid "Activate task manager entry {}"
-msgstr "Activer l’élément {} du gestionnaire de tâches"
+msgid "Activate taskbar item {}"
+msgstr "Activer l’élément {} de la barre des tâches"
 
 msgid "Paste key"
 msgstr "Touche Coller"
@@ -3634,11 +3634,11 @@ msgstr "Imprimer"
 msgid "Reopen closed tab"
 msgstr "Rouvrir l’onglet fermé"
 
-msgid "Next tab"
-msgstr "Onglet suivant"
+msgid "Switch to next tab"
+msgstr "Passer à l’onglet suivant"
 
-msgid "Previous tab"
-msgstr "Onglet précédent"
+msgid "Switch to previous tab"
+msgstr "Passer à l’onglet précédent"
 
 msgid "Zoom in"
 msgstr "Zoom avant"
@@ -3652,10 +3652,10 @@ msgstr "Réinitialiser le zoom"
 msgid "Toggle comment"
 msgstr "Commenter ou décommenter"
 
-msgid "Move to line start"
+msgid "Go to line start"
 msgstr "Aller au début de la ligne"
 
-msgid "Move to line end"
+msgid "Go to line end"
 msgstr "Aller à la fin de la ligne"
 
 msgid "Select to line start"

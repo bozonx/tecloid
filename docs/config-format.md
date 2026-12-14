@@ -329,8 +329,8 @@ diagnostics report it and the mapper does not start with it.
   `toggleGameMode`, `setGameModeAuto|On|Off`.
 
 **Numbered slots.** Every numbered family (`switchToDesktopN`,
-`moveWindowToDesktopN`, `switchToKeyboardLayoutN`, `showQuickMenuN`,
-`showEmojiMenuN`, `activateKeymapN`) accepts any `N` in `1…999`
+`moveWindowToDesktopN`, `switchToKeyboardLayoutN`, `activateTaskManagerEntryN`,
+`showQuickMenuN`, `showEmojiMenuN`, `activateKeymapN`) accepts any `N` in `1…999`
 (`MAX_SLOT`; may be raised, never lowered). `N` is a position — in the OS
 list, the menu page list or `keymaps.order` — on purpose: reordering changes
 what a key does and does not rewrite actions. A slot that resolves to nothing

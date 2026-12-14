@@ -762,8 +762,8 @@ msgstr "Pencereyi sonraki masaüstüne taşı"
 msgid "Show desktop"
 msgstr "Masaüstünü göster"
 
-msgid "Window overview"
-msgstr "Pencerelere genel bakış"
+msgid "Show window overview"
+msgstr "Pencerelere genel bakışı göster"
 
 msgid "Open application launcher"
 msgstr "Uygulama başlatıcıyı aç"
@@ -2222,8 +2222,8 @@ msgstr "Yinele"
 msgid "Find"
 msgstr "Bul"
 
-msgid "New tab"
-msgstr "Yeni sekme"
+msgid "Open new tab"
+msgstr "Yeni sekme aç"
 
 msgid "Close tab"
 msgstr "Sekmeyi kapat"
@@ -3522,10 +3522,10 @@ msgstr "Kayıtlı izinler sıfırlandı. Tecloid bir sonraki metin girişinde si
 msgid "Open in file manager"
 msgstr "Dosya yöneticisinde aç"
 
-msgid "Move to previous word"
+msgid "Go to previous word"
 msgstr "Önceki sözcüğe git"
 
-msgid "Move to next word"
+msgid "Go to next word"
 msgstr "Sonraki sözcüğe git"
 
 msgid "Select to previous word"
@@ -3540,13 +3540,13 @@ msgstr "Önceki sözcüğü sil"
 msgid "Delete next word"
 msgstr "Sonraki sözcüğü sil"
 
-msgid "Move to document start"
+msgid "Go to document start"
 msgstr "Belgenin başına git"
 
-msgid "Move to document end"
+msgid "Go to document end"
 msgstr "Belgenin sonuna git"
 
-msgid "Switch windows"
+msgid "Switch window"
 msgstr "Pencereler arasında geç"
 
 msgid "Tile window left"
@@ -3564,8 +3564,8 @@ msgstr "Pencereyi alta yerleştir"
 msgid "Show clipboard history"
 msgstr "Pano geçmişini göster"
 
-msgid "Activate task manager entry {}"
-msgstr "Görev yöneticisi öğesi {} etkinleştir"
+msgid "Activate taskbar item {}"
+msgstr "Görev çubuğu öğesi {} etkinleştir"
 
 msgid "Paste key"
 msgstr "Yapıştır tuşu"
@@ -3579,11 +3579,11 @@ msgstr "Yazdır"
 msgid "Reopen closed tab"
 msgstr "Kapatılan sekmeyi yeniden aç"
 
-msgid "Next tab"
-msgstr "Sonraki sekme"
+msgid "Switch to next tab"
+msgstr "Sonraki sekmeye geç"
 
-msgid "Previous tab"
-msgstr "Önceki sekme"
+msgid "Switch to previous tab"
+msgstr "Önceki sekmeye geç"
 
 msgid "Zoom in"
 msgstr "Yakınlaştır"
@@ -3597,10 +3597,10 @@ msgstr "Yakınlaştırmayı sıfırla"
 msgid "Toggle comment"
 msgstr "Yorumu aç/kapat"
 
-msgid "Move to line start"
+msgid "Go to line start"
 msgstr "Satır başına git"
 
-msgid "Move to line end"
+msgid "Go to line end"
 msgstr "Satır sonuna git"
 
 msgid "Select to line start"

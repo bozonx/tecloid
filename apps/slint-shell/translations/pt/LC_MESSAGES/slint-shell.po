@@ -767,8 +767,8 @@ msgstr "Mover janela para a próxima área de trabalho"
 msgid "Show desktop"
 msgstr "Mostrar área de trabalho"
 
-msgid "Window overview"
-msgstr "Visão geral das janelas"
+msgid "Show window overview"
+msgstr "Mostrar visão geral das janelas"
 
 msgid "Open application launcher"
 msgstr "Abrir o lançador de aplicativos"
@@ -2237,8 +2237,8 @@ msgstr "Refazer"
 msgid "Find"
 msgstr "Localizar"
 
-msgid "New tab"
-msgstr "Nova aba"
+msgid "Open new tab"
+msgstr "Abrir nova aba"
 
 msgid "Close tab"
 msgstr "Fechar aba"
@@ -3555,10 +3555,10 @@ msgstr "Permissões salvas redefinidas. O sistema perguntará novamente na próx
 msgid "Open in file manager"
 msgstr "Abrir no gerenciador de arquivos"
 
-msgid "Move to previous word"
+msgid "Go to previous word"
 msgstr "Ir para a palavra anterior"
 
-msgid "Move to next word"
+msgid "Go to next word"
 msgstr "Ir para a próxima palavra"
 
 msgid "Select to previous word"
@@ -3573,13 +3573,13 @@ msgstr "Excluir a palavra anterior"
 msgid "Delete next word"
 msgstr "Excluir a próxima palavra"
 
-msgid "Move to document start"
+msgid "Go to document start"
 msgstr "Ir para o início do documento"
 
-msgid "Move to document end"
+msgid "Go to document end"
 msgstr "Ir para o fim do documento"
 
-msgid "Switch windows"
+msgid "Switch window"
 msgstr "Alternar janelas"
 
 msgid "Tile window left"
@@ -3597,8 +3597,8 @@ msgstr "Encaixar janela embaixo"
 msgid "Show clipboard history"
 msgstr "Mostrar histórico da área de transferência"
 
-msgid "Activate task manager entry {}"
-msgstr "Ativar o item {} do gerenciador de tarefas"
+msgid "Activate taskbar item {}"
+msgstr "Ativar o item {} da barra de tarefas"
 
 msgid "Paste key"
 msgstr "Tecla Colar"
@@ -3612,11 +3612,11 @@ msgstr "Imprimir"
 msgid "Reopen closed tab"
 msgstr "Reabrir aba fechada"
 
-msgid "Next tab"
-msgstr "Próxima aba"
+msgid "Switch to next tab"
+msgstr "Mudar para a próxima aba"
 
-msgid "Previous tab"
-msgstr "Aba anterior"
+msgid "Switch to previous tab"
+msgstr "Mudar para a aba anterior"
 
 msgid "Zoom in"
 msgstr "Aumentar zoom"
@@ -3630,10 +3630,10 @@ msgstr "Redefinir zoom"
 msgid "Toggle comment"
 msgstr "Alternar comentário"
 
-msgid "Move to line start"
+msgid "Go to line start"
 msgstr "Ir para o início da linha"
 
-msgid "Move to line end"
+msgid "Go to line end"
 msgstr "Ir para o fim da linha"
 
 msgid "Select to line start"

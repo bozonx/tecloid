@@ -771,8 +771,8 @@ msgstr "Fenster auf nächste Arbeitsfläche verschieben"
 msgid "Show desktop"
 msgstr "Arbeitsfläche anzeigen"
 
-msgid "Window overview"
-msgstr "Fensterübersicht"
+msgid "Show window overview"
+msgstr "Fensterübersicht anzeigen"
 
 msgid "Open application launcher"
 msgstr "Anwendungsstarter öffnen"
@@ -2260,8 +2260,8 @@ msgstr "Wiederholen"
 msgid "Find"
 msgstr "Suchen"
 
-msgid "New tab"
-msgstr "Neuer Tab"
+msgid "Open new tab"
+msgstr "Neuen Tab öffnen"
 
 msgid "Close tab"
 msgstr "Tab schließen"
@@ -3592,11 +3592,11 @@ msgstr "Gespeicherte Berechtigungen zurückgesetzt. Das System fragt bei der nä
 msgid "Open in file manager"
 msgstr "Im Dateimanager öffnen"
 
-msgid "Move to previous word"
-msgstr "Zum vorherigen Wort"
+msgid "Go to previous word"
+msgstr "Zum vorherigen Wort gehen"
 
-msgid "Move to next word"
-msgstr "Zum nächsten Wort"
+msgid "Go to next word"
+msgstr "Zum nächsten Wort gehen"
 
 msgid "Select to previous word"
 msgstr "Bis zum vorherigen Wort auswählen"
@@ -3610,13 +3610,13 @@ msgstr "Vorheriges Wort löschen"
 msgid "Delete next word"
 msgstr "Nächstes Wort löschen"
 
-msgid "Move to document start"
-msgstr "Zum Dokumentanfang"
+msgid "Go to document start"
+msgstr "Zum Dokumentanfang gehen"
 
-msgid "Move to document end"
-msgstr "Zum Dokumentende"
+msgid "Go to document end"
+msgstr "Zum Dokumentende gehen"
 
-msgid "Switch windows"
+msgid "Switch window"
 msgstr "Fenster wechseln"
 
 msgid "Tile window left"
@@ -3634,8 +3634,8 @@ msgstr "Fenster unten anordnen"
 msgid "Show clipboard history"
 msgstr "Zwischenablage-Verlauf anzeigen"
 
-msgid "Activate task manager entry {}"
-msgstr "Fensterleisteneintrag {} aktivieren"
+msgid "Activate taskbar item {}"
+msgstr "Taskleisteneintrag {} aktivieren"
 
 msgid "Paste key"
 msgstr "Einfügen-Taste"
@@ -3649,11 +3649,11 @@ msgstr "Drucken"
 msgid "Reopen closed tab"
 msgstr "Geschlossenen Tab wieder öffnen"
 
-msgid "Next tab"
-msgstr "Nächster Tab"
+msgid "Switch to next tab"
+msgstr "Zum nächsten Tab wechseln"
 
-msgid "Previous tab"
-msgstr "Vorheriger Tab"
+msgid "Switch to previous tab"
+msgstr "Zum vorherigen Tab wechseln"
 
 msgid "Zoom in"
 msgstr "Vergrößern"
@@ -3667,11 +3667,11 @@ msgstr "Zoom zurücksetzen"
 msgid "Toggle comment"
 msgstr "Kommentar umschalten"
 
-msgid "Move to line start"
-msgstr "Zum Zeilenanfang"
+msgid "Go to line start"
+msgstr "Zum Zeilenanfang gehen"
 
-msgid "Move to line end"
-msgstr "Zum Zeilenende"
+msgid "Go to line end"
+msgstr "Zum Zeilenende gehen"
 
 msgid "Select to line start"
 msgstr "Bis zum Zeilenanfang auswählen"

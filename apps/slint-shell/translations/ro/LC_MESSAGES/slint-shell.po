@@ -770,8 +770,8 @@ msgstr "Mutați fereastra pe următorul desktop"
 msgid "Show desktop"
 msgstr "Arată desktop"
 
-msgid "Window overview"
-msgstr "Prezentare generală a ferestrelor"
+msgid "Show window overview"
+msgstr "Afișează prezentarea generală a ferestrelor"
 
 msgid "Open application launcher"
 msgstr "Deschideți lansatorul de aplicații"
@@ -2244,8 +2244,8 @@ msgstr "Refă"
 msgid "Find"
 msgstr "Caută"
 
-msgid "New tab"
-msgstr "Filă nouă"
+msgid "Open new tab"
+msgstr "Deschide o filă nouă"
 
 msgid "Close tab"
 msgstr "Închide fila"
@@ -3564,10 +3564,10 @@ msgstr "Permisiunile salvate au fost resetate. Sistemul le va solicita din nou c
 msgid "Open in file manager"
 msgstr "Deschide în managerul de fișiere"
 
-msgid "Move to previous word"
+msgid "Go to previous word"
 msgstr "Mergi la cuvântul anterior"
 
-msgid "Move to next word"
+msgid "Go to next word"
 msgstr "Mergi la cuvântul următor"
 
 msgid "Select to previous word"
@@ -3582,13 +3582,13 @@ msgstr "Șterge cuvântul anterior"
 msgid "Delete next word"
 msgstr "Șterge cuvântul următor"
 
-msgid "Move to document start"
+msgid "Go to document start"
 msgstr "Mergi la începutul documentului"
 
-msgid "Move to document end"
+msgid "Go to document end"
 msgstr "Mergi la sfârșitul documentului"
 
-msgid "Switch windows"
+msgid "Switch window"
 msgstr "Comută fereastra"
 
 msgid "Tile window left"
@@ -3606,8 +3606,8 @@ msgstr "Aliniază fereastra jos"
 msgid "Show clipboard history"
 msgstr "Afișează istoricul clipboardului"
 
-msgid "Activate task manager entry {}"
-msgstr "Activează elementul {} din managerul de activități"
+msgid "Activate taskbar item {}"
+msgstr "Activează elementul {} din bara de activități"
 
 msgid "Paste key"
 msgstr "Tasta Lipire"
@@ -3621,11 +3621,11 @@ msgstr "Imprimare"
 msgid "Reopen closed tab"
 msgstr "Redeschide fila închisă"
 
-msgid "Next tab"
-msgstr "Fila următoare"
+msgid "Switch to next tab"
+msgstr "Comută la fila următoare"
 
-msgid "Previous tab"
-msgstr "Fila anterioară"
+msgid "Switch to previous tab"
+msgstr "Comută la fila anterioară"
 
 msgid "Zoom in"
 msgstr "Mărire"
@@ -3639,10 +3639,10 @@ msgstr "Resetează mărirea"
 msgid "Toggle comment"
 msgstr "Comutați comentariul"
 
-msgid "Move to line start"
+msgid "Go to line start"
 msgstr "La începutul rândului"
 
-msgid "Move to line end"
+msgid "Go to line end"
 msgstr "La sfârșitul rândului"
 
 msgid "Select to line start"

@@ -773,8 +773,8 @@ msgstr "Przenieś okno na następny pulpit"
 msgid "Show desktop"
 msgstr "Pokaż pulpit"
 
-msgid "Window overview"
-msgstr "Przegląd okien"
+msgid "Show window overview"
+msgstr "Pokaż przegląd okien"
 
 msgid "Open application launcher"
 msgstr "Otwórz program uruchamiający aplikacje"
@@ -2245,8 +2245,8 @@ msgstr "Ponów"
 msgid "Find"
 msgstr "Znajdź"
 
-msgid "New tab"
-msgstr "Nowa karta"
+msgid "Open new tab"
+msgstr "Otwórz nową kartę"
 
 msgid "Close tab"
 msgstr "Zamknij kartę"
@@ -3551,10 +3551,10 @@ msgstr "Zapisane uprawnienia zostały zresetowane. System poprosi o nie ponownie
 msgid "Open in file manager"
 msgstr "Otwórz w menedżerze plików"
 
-msgid "Move to previous word"
+msgid "Go to previous word"
 msgstr "Przejdź do poprzedniego słowa"
 
-msgid "Move to next word"
+msgid "Go to next word"
 msgstr "Przejdź do następnego słowa"
 
 msgid "Select to previous word"
@@ -3569,13 +3569,13 @@ msgstr "Usuń poprzednie słowo"
 msgid "Delete next word"
 msgstr "Usuń następne słowo"
 
-msgid "Move to document start"
+msgid "Go to document start"
 msgstr "Przejdź na początek dokumentu"
 
-msgid "Move to document end"
+msgid "Go to document end"
 msgstr "Przejdź na koniec dokumentu"
 
-msgid "Switch windows"
+msgid "Switch window"
 msgstr "Przełącz okno"
 
 msgid "Tile window left"
@@ -3593,8 +3593,8 @@ msgstr "Przyciągnij okno do dołu"
 msgid "Show clipboard history"
 msgstr "Pokaż historię schowka"
 
-msgid "Activate task manager entry {}"
-msgstr "Aktywuj element {} menedżera zadań"
+msgid "Activate taskbar item {}"
+msgstr "Aktywuj element {} paska zadań"
 
 msgid "Paste key"
 msgstr "Klawisz Wklej"
@@ -3608,11 +3608,11 @@ msgstr "Drukuj"
 msgid "Reopen closed tab"
 msgstr "Przywróć zamkniętą kartę"
 
-msgid "Next tab"
-msgstr "Następna karta"
+msgid "Switch to next tab"
+msgstr "Przełącz na następną kartę"
 
-msgid "Previous tab"
-msgstr "Poprzednia karta"
+msgid "Switch to previous tab"
+msgstr "Przełącz na poprzednią kartę"
 
 msgid "Zoom in"
 msgstr "Powiększ"
@@ -3626,11 +3626,11 @@ msgstr "Resetuj powiększenie"
 msgid "Toggle comment"
 msgstr "Przełącz komentarz"
 
-msgid "Move to line start"
-msgstr "Na początek wiersza"
+msgid "Go to line start"
+msgstr "Przejdź na początek wiersza"
 
-msgid "Move to line end"
-msgstr "Na koniec wiersza"
+msgid "Go to line end"
+msgstr "Przejdź na koniec wiersza"
 
 msgid "Select to line start"
 msgstr "Zaznacz do początku wiersza"

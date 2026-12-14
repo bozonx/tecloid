@@ -5,6 +5,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 New entries go under `[Unreleased]`; `cargo release` turns it into a dated version section.
 
 ## [Unreleased]
+- Clarified system action display names across all UI languages (including replacing “task manager” with “taskbar” for `sys:activateTaskManagerEntryN` and ensuring consistent verb phrasing) and updated the Russian action reference.
 - Refined and logically grouped built-in macro display names across all UI languages and the Russian action reference.
 - On Windows, clicking the tray icon brings Settings to the foreground, hides focused Settings, or reopens them from the tray.
 - On Windows, repeating the Left Hand Control Emoji shortcut advances the page in the open popup.

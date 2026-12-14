@@ -771,8 +771,8 @@ msgstr "Μετακίνηση παραθύρου στην επόμενη επιφ
 msgid "Show desktop"
 msgstr "Εμφάνιση επιφάνειας εργασίας"
 
-msgid "Window overview"
-msgstr "Επισκόπηση παραθύρων"
+msgid "Show window overview"
+msgstr "Εμφάνιση επισκόπησης παραθύρων"
 
 msgid "Open application launcher"
 msgstr "Άνοιγμα εκκινητή εφαρμογών"
@@ -2229,8 +2229,8 @@ msgstr "Επανάληψη"
 msgid "Find"
 msgstr "Εύρεση"
 
-msgid "New tab"
-msgstr "Νέα καρτέλα"
+msgid "Open new tab"
+msgstr "Άνοιγμα νέας καρτέλας"
 
 msgid "Close tab"
 msgstr "Κλείσιμο καρτέλας"
@@ -3546,10 +3546,10 @@ msgstr "Έγινε επαναφορά των αποθηκευμένων αδει
 msgid "Open in file manager"
 msgstr "Άνοιγμα στη διαχείριση αρχείων"
 
-msgid "Move to previous word"
+msgid "Go to previous word"
 msgstr "Μετάβαση στην προηγούμενη λέξη"
 
-msgid "Move to next word"
+msgid "Go to next word"
 msgstr "Μετάβαση στην επόμενη λέξη"
 
 msgid "Select to previous word"
@@ -3564,13 +3564,13 @@ msgstr "Διαγραφή προηγούμενης λέξης"
 msgid "Delete next word"
 msgstr "Διαγραφή επόμενης λέξης"
 
-msgid "Move to document start"
+msgid "Go to document start"
 msgstr "Μετάβαση στην αρχή του εγγράφου"
 
-msgid "Move to document end"
+msgid "Go to document end"
 msgstr "Μετάβαση στο τέλος του εγγράφου"
 
-msgid "Switch windows"
+msgid "Switch window"
 msgstr "Εναλλαγή παραθύρων"
 
 msgid "Tile window left"
@@ -3588,8 +3588,8 @@ msgstr "Παράθεση παραθύρου κάτω"
 msgid "Show clipboard history"
 msgstr "Εμφάνιση ιστορικού προχείρου"
 
-msgid "Activate task manager entry {}"
-msgstr "Ενεργοποίηση στοιχείου {} της διαχείρισης εργασιών"
+msgid "Activate taskbar item {}"
+msgstr "Ενεργοποίηση στοιχείου {} της γραμμής εργασιών"
 
 msgid "Paste key"
 msgstr "Πλήκτρο Επικόλλησης"
@@ -3603,11 +3603,11 @@ msgstr "Εκτύπωση"
 msgid "Reopen closed tab"
 msgstr "Επαναφορά κλειστής καρτέλας"
 
-msgid "Next tab"
-msgstr "Επόμενη καρτέλα"
+msgid "Switch to next tab"
+msgstr "Μετάβαση στην επόμενη καρτέλα"
 
-msgid "Previous tab"
-msgstr "Προηγούμενη καρτέλα"
+msgid "Switch to previous tab"
+msgstr "Μετάβαση στην προηγούμενη καρτέλα"
 
 msgid "Zoom in"
 msgstr "Μεγέθυνση"
@@ -3621,11 +3621,11 @@ msgstr "Επαναφορά ζουμ"
 msgid "Toggle comment"
 msgstr "Εναλλαγή σχολίου"
 
-msgid "Move to line start"
-msgstr "Στην αρχή της γραμμής"
+msgid "Go to line start"
+msgstr "Μετάβαση στην αρχή της γραμμής"
 
-msgid "Move to line end"
-msgstr "Στο τέλος της γραμμής"
+msgid "Go to line end"
+msgstr "Μετάβαση στο τέλος της γραμμής"
 
 msgid "Select to line start"
 msgstr "Επιλογή έως την αρχή της γραμμής"

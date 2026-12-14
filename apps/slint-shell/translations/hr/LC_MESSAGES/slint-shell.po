@@ -767,8 +767,8 @@ msgstr "Premjesti prozor na sljedeću radnu površinu"
 msgid "Show desktop"
 msgstr "Prikaži radnu površinu"
 
-msgid "Window overview"
-msgstr "Pregled prozora"
+msgid "Show window overview"
+msgstr "Prikaži pregled prozora"
 
 msgid "Open application launcher"
 msgstr "Otvori pokretač aplikacija"
@@ -2238,8 +2238,8 @@ msgstr "Ponovi"
 msgid "Find"
 msgstr "Pronađi"
 
-msgid "New tab"
-msgstr "Nova kartica"
+msgid "Open new tab"
+msgstr "Otvori novu karticu"
 
 msgid "Close tab"
 msgstr "Zatvori karticu"
@@ -3547,10 +3547,10 @@ msgstr "Spremljene dozvole su poništene. Sustav će ih ponovno zatražiti pri s
 msgid "Open in file manager"
 msgstr "Otvori u upravitelju datoteka"
 
-msgid "Move to previous word"
+msgid "Go to previous word"
 msgstr "Prijeđi na prethodnu riječ"
 
-msgid "Move to next word"
+msgid "Go to next word"
 msgstr "Prijeđi na sljedeću riječ"
 
 msgid "Select to previous word"
@@ -3565,13 +3565,13 @@ msgstr "Izbriši prethodnu riječ"
 msgid "Delete next word"
 msgstr "Izbriši sljedeću riječ"
 
-msgid "Move to document start"
+msgid "Go to document start"
 msgstr "Prijeđi na početak dokumenta"
 
-msgid "Move to document end"
+msgid "Go to document end"
 msgstr "Prijeđi na kraj dokumenta"
 
-msgid "Switch windows"
+msgid "Switch window"
 msgstr "Promijeni prozor"
 
 msgid "Tile window left"
@@ -3589,8 +3589,8 @@ msgstr "Smjesti prozor dolje"
 msgid "Show clipboard history"
 msgstr "Prikaži povijest međuspremnika"
 
-msgid "Activate task manager entry {}"
-msgstr "Aktiviraj stavku {} upravitelja zadataka"
+msgid "Activate taskbar item {}"
+msgstr "Aktiviraj stavku {} programske trake"
 
 msgid "Paste key"
 msgstr "Tipka Zalijepi"
@@ -3604,11 +3604,11 @@ msgstr "Ispis"
 msgid "Reopen closed tab"
 msgstr "Ponovno otvori zatvorenu karticu"
 
-msgid "Next tab"
-msgstr "Sljedeća kartica"
+msgid "Switch to next tab"
+msgstr "Prijeđi na sljedeću karticu"
 
-msgid "Previous tab"
-msgstr "Prethodna kartica"
+msgid "Switch to previous tab"
+msgstr "Prijeđi na prethodnu karticu"
 
 msgid "Zoom in"
 msgstr "Povećaj"
@@ -3622,11 +3622,11 @@ msgstr "Vrati zumiranje"
 msgid "Toggle comment"
 msgstr "Uključi/isključi komentar"
 
-msgid "Move to line start"
-msgstr "Na početak retka"
+msgid "Go to line start"
+msgstr "Prijeđi na početak retka"
 
-msgid "Move to line end"
-msgstr "Na kraj retka"
+msgid "Go to line end"
+msgstr "Prijeđi na kraj retka"
 
 msgid "Select to line start"
 msgstr "Odaberi do početka retka"

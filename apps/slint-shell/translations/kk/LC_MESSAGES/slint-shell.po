@@ -765,8 +765,8 @@ msgstr "Терезені келесі жұмыс үстеліне жылжыту
 msgid "Show desktop"
 msgstr "Жұмыс үстелін көрсету"
 
-msgid "Window overview"
-msgstr "Терезелерге шолу"
+msgid "Show window overview"
+msgstr "Терезелерге шолуды көрсету"
 
 msgid "Open application launcher"
 msgstr "Қолданбаларды іске қосу мәзірін ашу"
@@ -2227,8 +2227,8 @@ msgstr "Қайталау"
 msgid "Find"
 msgstr "Табу"
 
-msgid "New tab"
-msgstr "Жаңа қойынды"
+msgid "Open new tab"
+msgstr "Жаңа қойындыны ашу"
 
 msgid "Close tab"
 msgstr "Қойындыны жабу"
@@ -3519,10 +3519,10 @@ msgstr "Сақталған рұқсаттар қалпына келтірілд�
 msgid "Open in file manager"
 msgstr "Файл менеджерінде ашу"
 
-msgid "Move to previous word"
+msgid "Go to previous word"
 msgstr "Алдыңғы сөзге өту"
 
-msgid "Move to next word"
+msgid "Go to next word"
 msgstr "Келесі сөзге өту"
 
 msgid "Select to previous word"
@@ -3537,13 +3537,13 @@ msgstr "Алдыңғы сөзді жою"
 msgid "Delete next word"
 msgstr "Келесі сөзді жою"
 
-msgid "Move to document start"
+msgid "Go to document start"
 msgstr "Құжат басына өту"
 
-msgid "Move to document end"
+msgid "Go to document end"
 msgstr "Құжат соңына өту"
 
-msgid "Switch windows"
+msgid "Switch window"
 msgstr "Терезені ауыстыру"
 
 msgid "Tile window left"
@@ -3561,8 +3561,8 @@ msgstr "Терезені төменге бекіту"
 msgid "Show clipboard history"
 msgstr "Алмасу буферінің тарихын көрсету"
 
-msgid "Activate task manager entry {}"
-msgstr "Тапсырмалар панеліндегі {} элементті белсендіру"
+msgid "Activate taskbar item {}"
+msgstr "Тапсырмалар тақтасындағы {} элементті ашу"
 
 msgid "Paste key"
 msgstr "Paste пернесі"
@@ -3576,11 +3576,11 @@ msgstr "Басып шығару"
 msgid "Reopen closed tab"
 msgstr "Жабылған қойындыны қайта ашу"
 
-msgid "Next tab"
-msgstr "Келесі қойынды"
+msgid "Switch to next tab"
+msgstr "Келесі қойындыға ауысу"
 
-msgid "Previous tab"
-msgstr "Алдыңғы қойынды"
+msgid "Switch to previous tab"
+msgstr "Алдыңғы қойындыға ауысу"
 
 msgid "Zoom in"
 msgstr "Үлкейту"
@@ -3594,11 +3594,11 @@ msgstr "Масштабты қалпына келтіру"
 msgid "Toggle comment"
 msgstr "Түсініктемені ауыстыру"
 
-msgid "Move to line start"
-msgstr "Жолдың басына"
+msgid "Go to line start"
+msgstr "Жолдың басына өту"
 
-msgid "Move to line end"
-msgstr "Жолдың соңына"
+msgid "Go to line end"
+msgstr "Жолдың соңына өту"
 
 msgid "Select to line start"
 msgstr "Жол басына дейін белгілеу"

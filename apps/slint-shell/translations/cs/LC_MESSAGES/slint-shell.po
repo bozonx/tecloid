@@ -768,8 +768,8 @@ msgstr "Přesunout okno na další plochu"
 msgid "Show desktop"
 msgstr "Zobrazit plochu"
 
-msgid "Window overview"
-msgstr "Přehled oken"
+msgid "Show window overview"
+msgstr "Zobrazit přehled oken"
 
 msgid "Open application launcher"
 msgstr "Otevřít spouštěč aplikací"
@@ -2236,8 +2236,8 @@ msgstr "Znovu"
 msgid "Find"
 msgstr "Najít"
 
-msgid "New tab"
-msgstr "Nová karta"
+msgid "Open new tab"
+msgstr "Otevřít novou kartu"
 
 msgid "Close tab"
 msgstr "Zavřít kartu"
@@ -3541,10 +3541,10 @@ msgstr "Uložená oprávnění byla obnovena. Systém se znovu zeptá při pří
 msgid "Open in file manager"
 msgstr "Otevřít ve správci souborů"
 
-msgid "Move to previous word"
+msgid "Go to previous word"
 msgstr "Přejít na předchozí slovo"
 
-msgid "Move to next word"
+msgid "Go to next word"
 msgstr "Přejít na další slovo"
 
 msgid "Select to previous word"
@@ -3559,13 +3559,13 @@ msgstr "Smazat předchozí slovo"
 msgid "Delete next word"
 msgstr "Smazat další slovo"
 
-msgid "Move to document start"
+msgid "Go to document start"
 msgstr "Přejít na začátek dokumentu"
 
-msgid "Move to document end"
+msgid "Go to document end"
 msgstr "Přejít na konec dokumentu"
 
-msgid "Switch windows"
+msgid "Switch window"
 msgstr "Přepnout okno"
 
 msgid "Tile window left"
@@ -3583,8 +3583,8 @@ msgstr "Přichytit okno dolů"
 msgid "Show clipboard history"
 msgstr "Zobrazit historii schránky"
 
-msgid "Activate task manager entry {}"
-msgstr "Aktivovat položku {} správce úloh"
+msgid "Activate taskbar item {}"
+msgstr "Aktivovat položku {} na hlavním panelu"
 
 msgid "Paste key"
 msgstr "Klávesa Vložit"
@@ -3598,11 +3598,11 @@ msgstr "Tisk"
 msgid "Reopen closed tab"
 msgstr "Znovu otevřít zavřenou kartu"
 
-msgid "Next tab"
-msgstr "Další karta"
+msgid "Switch to next tab"
+msgstr "Přepnout na další kartu"
 
-msgid "Previous tab"
-msgstr "Předchozí karta"
+msgid "Switch to previous tab"
+msgstr "Přepnout na předchozí kartu"
 
 msgid "Zoom in"
 msgstr "Přiblížit"
@@ -3616,11 +3616,11 @@ msgstr "Obnovit přiblížení"
 msgid "Toggle comment"
 msgstr "Přepnout komentář"
 
-msgid "Move to line start"
-msgstr "Na začátek řádku"
+msgid "Go to line start"
+msgstr "Přejít na začátek řádku"
 
-msgid "Move to line end"
-msgstr "Na konec řádku"
+msgid "Go to line end"
+msgstr "Přejít na konec řádku"
 
 msgid "Select to line start"
 msgstr "Vybrat po začátek řádku"

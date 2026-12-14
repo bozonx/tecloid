@@ -770,8 +770,8 @@ msgstr "Перемістити вікно на наступний робочий
 msgid "Show desktop"
 msgstr "Показати робочий стіл"
 
-msgid "Window overview"
-msgstr "Огляд вікон"
+msgid "Show window overview"
+msgstr "Показати огляд вікон"
 
 msgid "Open application launcher"
 msgstr "Відкрити меню запуску програм"
@@ -2244,8 +2244,8 @@ msgstr "Повторити"
 msgid "Find"
 msgstr "Знайти"
 
-msgid "New tab"
-msgstr "Нова вкладка"
+msgid "Open new tab"
+msgstr "Відкрити нову вкладку"
 
 msgid "Close tab"
 msgstr "Закрити вкладку"
@@ -3557,10 +3557,10 @@ msgstr "Збережені дозволи скинуто. Система зап�
 msgid "Open in file manager"
 msgstr "Відкрити у файловому менеджері"
 
-msgid "Move to previous word"
+msgid "Go to previous word"
 msgstr "Перейти до попереднього слова"
 
-msgid "Move to next word"
+msgid "Go to next word"
 msgstr "Перейти до наступного слова"
 
 msgid "Select to previous word"
@@ -3575,13 +3575,13 @@ msgstr "Видалити попереднє слово"
 msgid "Delete next word"
 msgstr "Видалити наступне слово"
 
-msgid "Move to document start"
+msgid "Go to document start"
 msgstr "Перейти на початок документа"
 
-msgid "Move to document end"
+msgid "Go to document end"
 msgstr "Перейти в кінець документа"
 
-msgid "Switch windows"
+msgid "Switch window"
 msgstr "Перемкнути вікно"
 
 msgid "Tile window left"
@@ -3599,8 +3599,8 @@ msgstr "Прикріпити вікно внизу"
 msgid "Show clipboard history"
 msgstr "Показати історію буфера обміну"
 
-msgid "Activate task manager entry {}"
-msgstr "Активувати завдання {} на панелі завдань"
+msgid "Activate taskbar item {}"
+msgstr "Відкрити програму {} на панелі завдань"
 
 msgid "Paste key"
 msgstr "Клавіша Paste"
@@ -3609,16 +3609,16 @@ msgid "Sent to the focused app to paste text; the Paste action uses it too. Auto
 msgstr "Надсилається активному застосунку, щоб вставити текст; його також використовує дія «Вставити». Автоматично: Ctrl+V, а в терміналах Ctrl+Shift+V. Інші значення надсилаються як вибрано в усіх застосунках. Клавішу Paste розуміють не всі застосунки."
 
 msgid "Print"
-msgstr "Друк"
+msgstr "Надрукувати"
 
 msgid "Reopen closed tab"
 msgstr "Відновити закриту вкладку"
 
-msgid "Next tab"
-msgstr "Наступна вкладка"
+msgid "Switch to next tab"
+msgstr "Перейти до наступної вкладки"
 
-msgid "Previous tab"
-msgstr "Попередня вкладка"
+msgid "Switch to previous tab"
+msgstr "Перейти до попередньої вкладки"
 
 msgid "Zoom in"
 msgstr "Збільшити масштаб"
@@ -3632,11 +3632,11 @@ msgstr "Скинути масштаб"
 msgid "Toggle comment"
 msgstr "Закоментувати/розкоментувати"
 
-msgid "Move to line start"
-msgstr "На початок рядка"
+msgid "Go to line start"
+msgstr "Перейти на початок рядка"
 
-msgid "Move to line end"
-msgstr "У кінець рядка"
+msgid "Go to line end"
+msgstr "Перейти в кінець рядка"
 
 msgid "Select to line start"
 msgstr "Виділити до початку рядка"

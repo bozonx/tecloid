@@ -760,8 +760,8 @@ msgstr "ウィンドウを次のデスクトップに移動する"
 msgid "Show desktop"
 msgstr "デスクトップを表示"
 
-msgid "Window overview"
-msgstr "ウィンドウの一覧表示"
+msgid "Show window overview"
+msgstr "ウィンドウ一覧を表示"
 
 msgid "Open application launcher"
 msgstr "アプリケーションランチャーを開く"
@@ -2195,8 +2195,8 @@ msgstr "やり直し"
 msgid "Find"
 msgstr "検索"
 
-msgid "New tab"
-msgstr "新しいタブ"
+msgid "Open new tab"
+msgstr "新しいタブを開く"
 
 msgid "Close tab"
 msgstr "タブを閉じる"
@@ -3486,10 +3486,10 @@ msgstr "保存済みの権限をリセットしました。次に Tecloid がテ
 msgid "Open in file manager"
 msgstr "ファイルマネージャーで開く"
 
-msgid "Move to previous word"
+msgid "Go to previous word"
 msgstr "前の単語へ移動"
 
-msgid "Move to next word"
+msgid "Go to next word"
 msgstr "次の単語へ移動"
 
 msgid "Select to previous word"
@@ -3504,13 +3504,13 @@ msgstr "前の単語を削除"
 msgid "Delete next word"
 msgstr "次の単語を削除"
 
-msgid "Move to document start"
+msgid "Go to document start"
 msgstr "文書の先頭へ移動"
 
-msgid "Move to document end"
+msgid "Go to document end"
 msgstr "文書の末尾へ移動"
 
-msgid "Switch windows"
+msgid "Switch window"
 msgstr "ウィンドウを切り替え"
 
 msgid "Tile window left"
@@ -3528,8 +3528,8 @@ msgstr "ウィンドウを下にタイル"
 msgid "Show clipboard history"
 msgstr "クリップボード履歴を表示"
 
-msgid "Activate task manager entry {}"
-msgstr "タスクマネージャーの項目 {} をアクティブにする"
+msgid "Activate taskbar item {}"
+msgstr "タスクバーの項目 {} をアクティブにする"
 
 msgid "Paste key"
 msgstr "Paste キー"
@@ -3543,11 +3543,11 @@ msgstr "印刷"
 msgid "Reopen closed tab"
 msgstr "閉じたタブを開き直す"
 
-msgid "Next tab"
-msgstr "次のタブ"
+msgid "Switch to next tab"
+msgstr "次のタブに切り替える"
 
-msgid "Previous tab"
-msgstr "前のタブ"
+msgid "Switch to previous tab"
+msgstr "前のタブに切り替える"
 
 msgid "Zoom in"
 msgstr "拡大"
@@ -3561,10 +3561,10 @@ msgstr "ズームをリセット"
 msgid "Toggle comment"
 msgstr "コメントの切り替え"
 
-msgid "Move to line start"
+msgid "Go to line start"
 msgstr "行頭へ移動"
 
-msgid "Move to line end"
+msgid "Go to line end"
 msgstr "行末へ移動"
 
 msgid "Select to line start"
