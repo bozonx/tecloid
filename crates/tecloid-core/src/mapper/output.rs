@@ -348,6 +348,11 @@ fn releases_held_press(held: &[EngineOutput], release: &EngineOutput) -> bool {
 /// together, in order.
 pub(super) trait EventSink {
     fn emit(&mut self, events: &[(KeyCode, bool)]) -> Result<(), String>;
+    /// Whether the most recent injection succeeded; `false` when the OS
+    /// blocked synthetic input (for example, Windows UIPI on an elevated window).
+    fn take_injection_ok(&mut self) -> bool {
+        true
+    }
     #[cfg(target_os = "linux")]
     fn physical_input(&mut self, _key: KeyCode, _source: Option<usize>) {}
     #[cfg(target_os = "linux")]
@@ -369,6 +374,9 @@ pub(super) trait EventSink {
 
 pub(super) trait SideEffects {
     fn held_layer_changed(&mut self, _state: super::layer_state::HeldLayerState) {}
+    fn copy_command_sent(&mut self) {
+        crate::events::emit(crate::events::CoreEvent::CopyCommandSent);
+    }
     fn sleep(&mut self, duration: Duration);
     fn type_text(&mut self, text: &str);
     fn type_macro_text(&mut self, text: &str, job: &crate::text_input::MacroText);
@@ -426,6 +434,15 @@ pub(super) trait LoopDriver {
         Ok(true)
     }
     fn now(&mut self) -> Instant;
+    /// Nearest instant when a hardware-debounced transition finishes settling.
+    fn debounce_deadline(&self) -> Option<Instant> {
+        None
+    }
+    /// Earliest hardware timestamp of a physical release still settling in
+    /// hardware debounce, so hold timers do not expire past a physical release.
+    fn settling_since(&self) -> Option<Instant> {
+        None
+    }
     fn wait(&mut self, timeout: Duration) -> Result<bool, String>;
     /// Nonblocking: called after every wait, including timeout and control wakes.
     fn fetch_key_events(&mut self) -> Result<Vec<(KeyCode, bool)>, String>;
@@ -500,6 +517,9 @@ pub(super) fn process_iteration_with<D: LoopDriver, S: EventSink, E: SideEffects
         .map(|d| d.min(MAX_WAIT))
         .unwrap_or(MAX_WAIT);
     if let Some(until) = hold.deadline(now) {
+        wait = wait.min(until.saturating_duration_since(now));
+    }
+    if let Some(until) = driver.debounce_deadline() {
         wait = wait.min(until.saturating_duration_since(now));
     }
 
@@ -613,7 +633,8 @@ pub(super) fn process_iteration_with<D: LoopDriver, S: EventSink, E: SideEffects
     }
 
     let now = driver.now();
-    engine.tick(now, out_buf);
+    let tick_now = driver.settling_since().map_or(now, |at| now.min(at));
+    engine.tick(tick_now, out_buf);
     hold.release_typed(out_buf, now, engine.macro_running());
     effects.held_layer_changed(engine.held_layer_state());
     hold.gate(out_buf, now, effects.text_pending());
@@ -757,15 +778,15 @@ pub(super) fn flush_out_with<S: EventSink, E: SideEffects>(
             EngineOutput::Stroke { ks, mod_delay } => {
                 flush_events(sink, &mut events)?;
                 emit_stroke_tap(sink, effects, &ks, mod_delay)?;
-                if super::action::is_copy_stroke(&ks) {
-                    crate::events::emit(crate::events::CoreEvent::CopyCommandSent);
+                if sink.take_injection_ok() && super::action::is_copy_stroke(&ks) {
+                    effects.copy_command_sent();
                 }
             }
             EngineOutput::ChordPress { ks, mod_delay } => {
                 flush_events(sink, &mut events)?;
                 emit_chord_press(sink, effects, &ks, mod_delay)?;
-                if super::action::is_copy_stroke(&ks) {
-                    crate::events::emit(crate::events::CoreEvent::CopyCommandSent);
+                if sink.take_injection_ok() && super::action::is_copy_stroke(&ks) {
+                    effects.copy_command_sent();
                 }
             }
             EngineOutput::ChordRelease {
@@ -816,8 +837,8 @@ pub(super) fn flush_out_with<S: EventSink, E: SideEffects>(
                 };
                 ks.mods.retain(|m| !held.contains(m));
                 emit_stroke_tap(sink, effects, &ks, mod_delay)?;
-                if command == super::shortcuts::EditCommand::Copy {
-                    crate::events::emit(crate::events::CoreEvent::CopyCommandSent);
+                if sink.take_injection_ok() && command == super::shortcuts::EditCommand::Copy {
+                    effects.copy_command_sent();
                 }
             }
             EngineOutput::RunCommand(command) => {
@@ -855,9 +876,14 @@ mod tests {
     struct FakeSink {
         batches: Vec<Vec<(u16, i32)>>,
         fail_after: Option<usize>,
+        reject_injection: bool,
     }
 
     impl EventSink for FakeSink {
+        fn take_injection_ok(&mut self) -> bool {
+            !self.reject_injection
+        }
+
         fn emit(&mut self, events: &[(KeyCode, bool)]) -> Result<(), String> {
             if self.fail_after == Some(self.batches.len()) {
                 return Err("output disconnected".into());
@@ -879,6 +905,7 @@ mod tests {
         systems: Vec<String>,
         commands: Vec<String>,
         held_layers: Vec<crate::mapper::layer_state::HeldLayerState>,
+        copies_sent: usize,
         text_pending: bool,
     }
 
@@ -889,6 +916,10 @@ mod tests {
 
         fn held_layer_changed(&mut self, state: crate::mapper::layer_state::HeldLayerState) {
             self.held_layers.push(state);
+        }
+
+        fn copy_command_sent(&mut self) {
+            self.copies_sent += 1;
         }
 
         fn sleep(&mut self, duration: Duration) {
@@ -2240,6 +2271,30 @@ mod tests {
         flush_out_with(&mut FakeSink::default(), &mut effects, &mut out).unwrap();
         assert!(effects.texts.is_empty());
         assert_eq!(job.result(), None);
+    }
+
+    #[test]
+    fn blocked_injection_suppresses_copy_command_sent_event() {
+        let copy_stroke = || {
+            vec![EngineOutput::Stroke {
+                ks: Keystroke {
+                    mods: vec![KeyCode::KEY_LEFTCTRL],
+                    key: KeyCode::KEY_C,
+                },
+                mod_delay: Duration::ZERO,
+            }]
+        };
+
+        let mut blocked = FakeSink {
+            reject_injection: true,
+            ..Default::default()
+        };
+        let mut effects = FakeEffects::default();
+        flush_out_with(&mut blocked, &mut effects, &mut copy_stroke()).unwrap();
+        assert_eq!(effects.copies_sent, 0);
+
+        flush_out_with(&mut FakeSink::default(), &mut effects, &mut copy_stroke()).unwrap();
+        assert_eq!(effects.copies_sent, 1);
     }
 
 }

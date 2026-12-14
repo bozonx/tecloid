@@ -75,6 +75,38 @@ pub(crate) fn shortcut_layouts() -> Vec<(String, String)> {
         .clone()
 }
 
+/// Optimistically update the mapper's in-memory layout selection when an
+/// explicit `switchToKeyboardLayoutN` action is dispatched, so layout-gated
+/// rules match the very next key press before the async D-Bus/X11/Win32
+/// notification arrives.
+#[cfg(any(target_os = "linux", target_os = "windows"))]
+pub(crate) fn anticipate_layout_index(index: u32) {
+    #[cfg(target_os = "linux")]
+    {
+        let layouts = SHORTCUT_LAYOUTS.lock().unwrap_or_else(|e| e.into_inner());
+        anticipate_in_state(index, &layouts, crate::runtime_state::current());
+    }
+    #[cfg(target_os = "windows")]
+    {
+        windows::anticipate_layout_index(index);
+    }
+}
+
+#[cfg(any(target_os = "linux", test))]
+fn anticipate_in_state(
+    index: u32,
+    layouts: &[(String, String)],
+    cache: &crate::runtime_state::RuntimeState,
+) {
+    if let Some((code, variant)) = layouts.get(index as usize) {
+        cache.set_keyboard_layout(Some(crate::runtime_state::KeyboardLayoutSelection {
+            code: code.clone(),
+            variant: variant.clone(),
+            index,
+        }));
+    }
+}
+
 #[cfg(target_os = "windows")]
 pub(crate) use windows::shortcut_key_for_letter;
 
@@ -401,5 +433,26 @@ mod tests {
         publisher.publish(&layout, &cache, |event| events.push(event));
         assert_eq!(events.len(), 3);
         assert_eq!(cache.keyboard_layout().unwrap().code, "us");
+    }
+
+    #[test]
+    fn anticipate_in_state_updates_layout_immediately_and_ignores_out_of_range() {
+        let cache = crate::runtime_state::RuntimeState::default();
+        let layouts = vec![
+            ("us".to_owned(), String::new()),
+            ("ru".to_owned(), "winkeys".to_owned()),
+        ];
+        anticipate_in_state(0, &layouts, &cache);
+        assert_eq!(cache.keyboard_layout().unwrap().code, "us");
+
+        anticipate_in_state(1, &layouts, &cache);
+        let ru = cache.keyboard_layout().unwrap();
+        assert_eq!(ru.code, "ru");
+        assert_eq!(ru.variant, "winkeys");
+        assert_eq!(ru.index, 1);
+
+        // Out-of-range slot leaves the current cached layout untouched.
+        anticipate_in_state(5, &layouts, &cache);
+        assert_eq!(cache.keyboard_layout().unwrap().code, "ru");
     }
 }

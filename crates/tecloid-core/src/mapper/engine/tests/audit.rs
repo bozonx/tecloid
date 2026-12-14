@@ -286,6 +286,7 @@ fn seeded_batches_leave_no_pending_keys_modifiers_or_layers() {
                 engine.pending.is_empty()
                     && engine.virt.emitted.is_empty()
                     && engine.decision_buffer.is_empty()
+                    && engine.layer_exit_buffer.is_empty()
                     && engine.layers.active.is_empty()
                     && engine.virt.mod_refs.values().all(|count| *count == 0),
                 "mode {mode:?}, case {case}"
@@ -642,4 +643,312 @@ fn retro_tap_round_trips_through_the_keymap_file() {
     assert!(preset.rules[0].retro_tap);
     let again = parse(&serialize(&preset)).unwrap().unwrap();
     assert!(again.rules[0].retro_tap);
+}
+
+#[test]
+fn layer_exit_cross_hand_press_lands_on_base_layer_while_nested_tap_stays_in_layer() {
+    use TraceEvent::*;
+    let cfg = serde_json::json!({
+        "rules": [
+            {"key": "AltLeft", "tapAction": "Ctrl+KeyC", "doubleTapAction": "Ctrl+KeyX", "layerId": "desktop"},
+            {"key": "CapsLock", "tapAction": "Ctrl+KeyV", "layerId": "edit", "holdTimeoutMs": 250}
+        ],
+        "layerKeymaps": {
+            "desktop": {"keys": {"KeyC": "F13", "KeyL": "Meta+ArrowRight"}},
+            "edit": {"keys": {"KeyL": "ArrowRight", "Space": "Backspace"}}
+        }
+    });
+
+    // AltLeft + KeyC (switch layout), then right-hand KeyL ("д") arrives 15 ms
+    // before left-hand AltLeft release -> types KeyL on base layer, not tileWindowRight.
+    let trace = timeline(
+        cfg.clone(),
+        &[
+            (KeyCode::KEY_LEFTALT, true, 0),
+            (KeyCode::KEY_C, true, 40),
+            (KeyCode::KEY_C, false, 85),
+            (KeyCode::KEY_L, true, 130),
+            (KeyCode::KEY_LEFTALT, false, 145),
+            (KeyCode::KEY_L, false, 195),
+        ],
+        &[100, 140, 160],
+    );
+    assert_eq!(
+        trace,
+        [
+            Press(KeyCode::KEY_F13, vec![]),
+            Raw(KeyCode::KEY_F13, false),
+            Raw(KeyCode::KEY_L, true),
+            Raw(KeyCode::KEY_L, false),
+        ]
+    );
+
+    // CapsLock + KeyL (ArrowRight), then Space arrives 12 ms before CapsLock
+    // release -> types Space on base layer, not Backspace.
+    let trace = timeline(
+        cfg.clone(),
+        &[
+            (KeyCode::KEY_CAPSLOCK, true, 0),
+            (KeyCode::KEY_L, true, 50),
+            (KeyCode::KEY_L, false, 95),
+            (KeyCode::KEY_SPACE, true, 140),
+            (KeyCode::KEY_CAPSLOCK, false, 152),
+            (KeyCode::KEY_SPACE, false, 210),
+        ],
+        &[100, 145, 170],
+    );
+    assert_eq!(
+        trace,
+        [
+            Press(KeyCode::KEY_RIGHT, vec![]),
+            Raw(KeyCode::KEY_RIGHT, false),
+            Raw(KeyCode::KEY_SPACE, true),
+            Raw(KeyCode::KEY_SPACE, false),
+        ]
+    );
+
+    // Intentional second tap inside the layer (KeyL pressed AND released while
+    // AltLeft stays held) still executes the layer action.
+    let trace = timeline(
+        cfg,
+        &[
+            (KeyCode::KEY_LEFTALT, true, 0),
+            (KeyCode::KEY_C, true, 40),
+            (KeyCode::KEY_C, false, 85),
+            (KeyCode::KEY_L, true, 130),
+            (KeyCode::KEY_L, false, 145),
+            (KeyCode::KEY_LEFTALT, false, 180),
+        ],
+        &[],
+    );
+    assert_eq!(
+        trace,
+        [
+            Press(KeyCode::KEY_F13, vec![]),
+            Raw(KeyCode::KEY_F13, false),
+            Press(KeyCode::KEY_RIGHT, vec![KeyCode::KEY_LEFTMETA]),
+            Release(KeyCode::KEY_RIGHT, vec![KeyCode::KEY_LEFTMETA]),
+        ]
+    );
+}
+
+#[test]
+fn flow_tap_does_not_suppress_non_typing_layer_triggers() {
+    use TraceEvent::*;
+    let cfg = serde_json::json!({
+        "rules": [
+            {"key": "Tab", "layerId": "select"},
+            {"key": "ContextMenu", "tapAction": "text:.", "layerId": "fkeys", "retroTap": true}
+        ],
+        "layerKeymaps": {
+            "select": {"keys": {"KeyJ": "Shift+ArrowDown"}},
+            "fkeys": {"keys": {"KeyW": "F2"}}
+        }
+    });
+
+    // Holding Tab 60 ms (< 135 ms FLOW_TAP) after typing KeyA activates `select`.
+    let trace = timeline(
+        cfg.clone(),
+        &[
+            (KeyCode::KEY_A, true, 0),
+            (KeyCode::KEY_A, false, 40),
+            (KeyCode::KEY_TAB, true, 60),
+            (KeyCode::KEY_J, true, 100),
+            (KeyCode::KEY_J, false, 140),
+            (KeyCode::KEY_TAB, false, 180),
+        ],
+        &[],
+    );
+    assert_eq!(
+        trace,
+        [
+            Raw(KeyCode::KEY_A, true),
+            Raw(KeyCode::KEY_A, false),
+            Press(KeyCode::KEY_DOWN, vec![KeyCode::KEY_LEFTSHIFT]),
+            Release(KeyCode::KEY_DOWN, vec![KeyCode::KEY_LEFTSHIFT]),
+        ]
+    );
+
+    // Holding ContextMenu (`tap: "text:."`) 60 ms after KeyA activates `fkeys`.
+    let trace = timeline(
+        cfg,
+        &[
+            (KeyCode::KEY_A, true, 0),
+            (KeyCode::KEY_A, false, 40),
+            (KeyCode::KEY_COMPOSE, true, 60),
+            (KeyCode::KEY_W, true, 100),
+            (KeyCode::KEY_W, false, 140),
+            (KeyCode::KEY_COMPOSE, false, 180),
+        ],
+        &[],
+    );
+    assert_eq!(
+        trace,
+        [
+            Raw(KeyCode::KEY_A, true),
+            Raw(KeyCode::KEY_A, false),
+            Press(KeyCode::KEY_F2, vec![]),
+            Raw(KeyCode::KEY_F2, false),
+        ]
+    );
+}
+
+#[test]
+fn simultaneous_two_hand_layer_chord_and_tab_layer_released_first_hold_layer() {
+    use TraceEvent::*;
+    let cfg = serde_json::json!({
+        "rules": [
+            {"key": "CapsLock", "tapAction": "Ctrl+KeyV", "layerId": "edit", "holdTimeoutMs": 250},
+            {"key": "Tab", "layerId": "select"}
+        ],
+        "layerKeymaps": {
+            "edit": {"keys": {"Period": "Ctrl+ArrowRight"}},
+            "select": {"keys": {"Period": "Ctrl+Shift+ArrowRight"}}
+        }
+    });
+
+    // Fast two-hand flick of CapsLock + Period (15 ms apart, 30 ms overlap)
+    // released out of order still jumps a word instead of pasting + typing "ю".
+    let trace = timeline(
+        cfg.clone(),
+        &[
+            (KeyCode::KEY_CAPSLOCK, true, 0),
+            (KeyCode::KEY_DOT, true, 15),
+            (KeyCode::KEY_CAPSLOCK, false, 45),
+            (KeyCode::KEY_DOT, false, 65),
+        ],
+        &[],
+    );
+    assert_eq!(
+        trace,
+        [
+            Press(KeyCode::KEY_RIGHT, vec![KeyCode::KEY_LEFTCTRL]),
+            Release(KeyCode::KEY_RIGHT, vec![KeyCode::KEY_LEFTCTRL]),
+        ]
+    );
+
+    // Tab (`tap: Native`, non-printable) + Period released out of order after
+    // 60 ms overlap selects a word instead of typing "\t" + "ю".
+    let trace = timeline(
+        cfg,
+        &[
+            (KeyCode::KEY_TAB, true, 0),
+            (KeyCode::KEY_DOT, true, 30),
+            (KeyCode::KEY_TAB, false, 90),
+            (KeyCode::KEY_DOT, false, 115),
+        ],
+        &[],
+    );
+    assert_eq!(
+        trace,
+        [
+            Press(
+                KeyCode::KEY_RIGHT,
+                vec![KeyCode::KEY_LEFTCTRL, KeyCode::KEY_LEFTSHIFT]
+            ),
+            Release(
+                KeyCode::KEY_RIGHT,
+                vec![KeyCode::KEY_LEFTCTRL, KeyCode::KEY_LEFTSHIFT]
+            ),
+        ]
+    );
+}
+
+#[test]
+fn rolling_layer_tap_into_held_modifier_or_space_does_not_misfire_tyco() {
+    use TraceEvent::*;
+    let cfg = serde_json::json!({
+        "rules": [
+            {"key": "AltLeft", "tapAction": "Ctrl+KeyC", "doubleTapAction": "Ctrl+KeyX", "layerId": "desktop"},
+            {"key": "MetaLeft", "tapAction": "F14", "holdAction": "ControlLeft", "holdTimeoutMs": 350},
+            {"key": "AltLeft+Space", "tapAction": "F15"}
+        ],
+        "layerKeymaps": {
+            "desktop": {
+                "keys": {
+                    "MetaLeft": "Ctrl+Alt+Shift+KeyV",
+                    "KeyC": "F13"
+                }
+            }
+        }
+    });
+
+    // Tapping AltLeft (Copy) and quickly rolling into holding MetaLeft (Ctrl)
+    // for Ctrl+Z must NOT fire `desktop[MetaLeft]` (Tyco) when AltLeft releases first.
+    let trace = timeline(
+        cfg.clone(),
+        &[
+            (KeyCode::KEY_LEFTALT, true, 0),
+            (KeyCode::KEY_LEFTMETA, true, 30),
+            (KeyCode::KEY_LEFTALT, false, 95),
+            (KeyCode::KEY_Z, true, 410),
+            (KeyCode::KEY_Z, false, 450),
+            (KeyCode::KEY_LEFTMETA, false, 480),
+        ],
+        &[300, 400],
+    );
+    assert_eq!(
+        trace,
+        [
+            Tap(KeyCode::KEY_C, vec![KeyCode::KEY_LEFTCTRL]),
+            Press(KeyCode::KEY_LEFTCTRL, vec![]),
+            Raw(KeyCode::KEY_Z, true),
+            Raw(KeyCode::KEY_Z, false),
+            Raw(KeyCode::KEY_LEFTCTRL, false),
+        ]
+    );
+
+    // Intentional nested tap AltLeft↓ -> MetaLeft↓ -> MetaLeft↑ -> AltLeft↑ still fires Tyco.
+    let trace = timeline(
+        cfg.clone(),
+        &[
+            (KeyCode::KEY_LEFTALT, true, 0),
+            (KeyCode::KEY_LEFTMETA, true, 30),
+            (KeyCode::KEY_LEFTMETA, false, 70),
+            (KeyCode::KEY_LEFTALT, false, 110),
+        ],
+        &[],
+    );
+    assert_eq!(
+        trace,
+        [
+            Press(
+                KeyCode::KEY_V,
+                vec![
+                    KeyCode::KEY_LEFTCTRL,
+                    KeyCode::KEY_LEFTALT,
+                    KeyCode::KEY_LEFTSHIFT,
+                ]
+            ),
+            Release(
+                KeyCode::KEY_V,
+                vec![
+                    KeyCode::KEY_LEFTCTRL,
+                    KeyCode::KEY_LEFTALT,
+                    KeyCode::KEY_LEFTSHIFT,
+                ]
+            ),
+        ]
+    );
+
+    // Sequential AltLeft (Copy) followed 80 ms later (> 50 ms chordMs) by Space
+    // does NOT misfire `AltLeft+Space -> F15`.
+    let trace = timeline(
+        cfg,
+        &[
+            (KeyCode::KEY_LEFTALT, true, 0),
+            (KeyCode::KEY_SPACE, true, 80),
+            (KeyCode::KEY_LEFTALT, false, 110),
+            (KeyCode::KEY_SPACE, false, 140),
+        ],
+        &[350],
+    );
+    assert_eq!(
+        trace,
+        [
+            Tap(KeyCode::KEY_C, vec![KeyCode::KEY_LEFTCTRL]),
+            Raw(KeyCode::KEY_SPACE, true),
+            Raw(KeyCode::KEY_SPACE, false),
+        ]
+    );
 }

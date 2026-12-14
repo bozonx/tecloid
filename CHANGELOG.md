@@ -5,6 +5,11 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 New entries go under `[Unreleased]`; `cargo release` turns it into a dated version section.
 
 ## [Unreleased]
+- Filtered mechanical switch chatter on grabbed keyboards (mid-hold micro-breaks and post-release bounce pulses), preventing spurious single, double, or triple tap actions on held or tapped layer keys such as Caps Lock.
+- Improved layer and chord timing: cross-hand keys pressed slightly before releasing an already-used layer trigger land on the base layer instead of misfiring in the exiting layer; non-typing layer triggers (`Tab`, `ContextMenu`) are no longer forced to tap immediately after typing a letter; fast simultaneous two-hand layer chords released slightly out of order still execute the layer action; and rolling a layer tap key into a held modifier rule no longer misfires layer shortcuts or stale base chords.
+- `sys:switchToKeyboardLayoutN` now updates the mapper's cached keyboard layout immediately on dispatch, so layout-conditioned rules match the very next key press without waiting for asynchronous desktop notifications.
+- Linux text input: `libeiText` now splits strings longer than 254 UTF-8 bytes across multiple valid UTF-8 EIS text frames, `libei` keycode typing waits briefly for pending modifier releases to settle, and EIS text commits wait briefly after `/dev/uinput` key transitions so preceding keys such as `Space` and modifier releases stay in order.
+- Text input failures now also appear as an on-screen message when the settings window is hidden, and Windows no longer shows the Copy on-screen message when `SendInput` is blocked by an elevated window.
 - Clarified system action display names across all UI languages (including replacing “task manager” with “taskbar” for `sys:activateTaskManagerEntryN` and ensuring consistent verb phrasing) and updated the Russian action reference.
 - Refined and logically grouped built-in macro display names across all UI languages and the Russian action reference.
 - On Windows, clicking the tray icon brings Settings to the foreground, hides focused Settings, or reopens them from the tray.

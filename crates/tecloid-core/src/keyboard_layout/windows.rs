@@ -142,6 +142,22 @@ pub fn set_layout(index: u32) -> Result<(), String> {
     .map_err(|error| format!("Keyboard layout switch failed: {error}"))
 }
 
+/// Optimistically cache installed layout `index` (zero-based) right after
+/// posting `WM_INPUTLANGCHANGEREQUEST`, before the target window processes it.
+pub(super) fn anticipate_layout_index(index: u32) {
+    if let Some(&layout) = installed().get(index as usize)
+        && let Some(info) = info(layout, index)
+    {
+        crate::runtime_state::current().set_keyboard_layout(Some(
+            crate::runtime_state::KeyboardLayoutSelection {
+                code: info.code,
+                variant: info.variant,
+                index: info.index,
+            },
+        ));
+    }
+}
+
 /// Publish the current layout; the posted switch request lands a moment
 /// later, so the watcher publishes its result too.
 pub fn refresh_cache() -> Result<Option<KeyboardLayoutInfo>, String> {

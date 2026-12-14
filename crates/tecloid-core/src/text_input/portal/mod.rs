@@ -317,9 +317,9 @@ pub(crate) fn type_text(text: &str, request: TextRequest) -> Result<(), TextInpu
             )
         }
         TextMode::LibeiText => {
-            if !text.is_empty() && (text.len() > 254 || text.contains('\0')) {
+            if text.contains('\0') {
                 return Err(TextInputFailure::NativeInput(
-                    "EIS text requires at most 254 UTF-8 bytes and no NUL characters".into(),
+                    "EIS text requires no NUL characters".into(),
                 ));
             }
             if text.is_empty() {

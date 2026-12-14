@@ -73,10 +73,32 @@ pub struct DbusCall {
 
 #[cfg(target_os = "linux")]
 impl DbusCall {
-    /// Whether the call switches the KDE keyboard layout.
+    /// Zero-based layout index when this call switches the keyboard layout
+    /// (KDE `org.kde.keyboard.setLayout` or GNOME bridge `switchToKeyboardLayoutN`).
+    pub fn layout_switch_index(&self) -> Option<u32> {
+        use crate::platform::{dbus, gnome};
+        if self.destination == dbus::KEYBOARD_SERVICE
+            && self.method == dbus::KEYBOARD_SET_LAYOUT
+            && let [DbusArg::U32(index)] = self.args.as_slice()
+        {
+            return Some(*index);
+        }
+        if self.destination == gnome::SERVICE
+            && self.path == gnome::PATH
+            && self.method == "Action"
+            && let [DbusArg::Str(name)] = self.args.as_slice()
+        {
+            return name
+                .strip_prefix("switchToKeyboardLayout")
+                .and_then(crate::config::actions::slot_number)
+                .and_then(|slot| slot.checked_sub(1));
+        }
+        None
+    }
+
+    /// Whether the call switches the desktop keyboard layout.
     pub fn switches_layout(&self) -> bool {
-        use crate::platform::dbus;
-        self.destination == dbus::KEYBOARD_SERVICE && self.method == dbus::KEYBOARD_SET_LAYOUT
+        self.layout_switch_index().is_some()
     }
 }
 
@@ -562,6 +584,15 @@ mod linux_tests {
             panic!("switchToKeyboardLayout3 did not resolve to a DBus action");
         };
         assert!(matches!(call.args.as_slice(), [DbusArg::U32(2)]));
+        assert_eq!(call.layout_switch_index(), Some(2));
+
+        let Some(SystemAction::Dbus(gnome_call)) =
+            resolve_for_desktop("switchToKeyboardLayout2", &Desktop::Gnome)
+        else {
+            panic!("GNOME switchToKeyboardLayout2 did not resolve to a DBus action");
+        };
+        assert_eq!(gnome_call.layout_switch_index(), Some(1));
+        assert!(gnome_call.switches_layout());
     }
 
     #[test]

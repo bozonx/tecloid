@@ -24,6 +24,7 @@ pub mod runtime;
 
 with_backend! {
     pub mod action;
+    mod debounce;
     pub mod engine;
     mod output;
     pub mod shortcuts;

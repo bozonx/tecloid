@@ -322,7 +322,7 @@ fn run_loop(
     let mut engine = Engine::new(&cfg);
     let mut out_buf: Vec<EngineOutput> = Vec::with_capacity(16);
     let mut hold = OutputHold::default();
-    let mut sink = InjectSink;
+    let mut sink = InjectSink::default();
     let mut effects = RuntimeSideEffects;
     let result = (|| {
         while !stop.load(Ordering::SeqCst) {
@@ -379,6 +379,7 @@ const DESKTOP_CHECK: Duration = Duration::from_millis(100);
 struct HookDriver {
     rx: mpsc::Receiver<HookEvent>,
     inputs: VecDeque<DriverInput>,
+    debouncer: Option<super::debounce::KeyDebouncer>,
     /// The secure desktop (Ctrl+Alt+Del, lock screen, UAC) had the input at
     /// the last check.
     away: bool,
@@ -389,13 +390,16 @@ struct HookDriver {
 
 impl HookDriver {
     fn new(rx: mpsc::Receiver<HookEvent>) -> Self {
-        Self::with_desktop(rx, input_desktop_is_default)
+        let mut driver = Self::with_desktop(rx, input_desktop_is_default);
+        driver.debouncer = Some(super::debounce::KeyDebouncer::default());
+        driver
     }
 
     fn with_desktop(rx: mpsc::Receiver<HookEvent>, desktop_is_default: fn() -> bool) -> Self {
         Self {
             rx,
             inputs: VecDeque::new(),
+            debouncer: None,
             away: false,
             next_desktop_check: Instant::now(),
             desktop_is_default,
@@ -434,6 +438,9 @@ impl HookDriver {
         self.next_desktop_check = now + DESKTOP_CHECK;
         let away = !(self.desktop_is_default)();
         if self.away && !away {
+            if let Some(debouncer) = &mut self.debouncer {
+                debouncer.clear();
+            }
             let held = hook::forget_down();
             if !held.is_empty() {
                 log::debug!("[mapper] input returned from the secure desktop; releasing {held:?}");
@@ -482,6 +489,18 @@ impl LoopDriver for HookDriver {
         Instant::now()
     }
 
+    fn debounce_deadline(&self) -> Option<Instant> {
+        self.debouncer
+            .as_ref()
+            .and_then(super::debounce::KeyDebouncer::next_deadline)
+    }
+
+    fn settling_since(&self) -> Option<Instant> {
+        self.debouncer
+            .as_ref()
+            .and_then(super::debounce::KeyDebouncer::settling_release_since)
+    }
+
     fn wait(&mut self, timeout: Duration) -> Result<bool, String> {
         self.check_desktop();
         if self.inputs.is_empty() {
@@ -520,14 +539,31 @@ impl LoopDriver for HookDriver {
     }
 
     fn fetch_inputs(&mut self) -> Result<Vec<DriverInput>, String> {
-        Ok(self.inputs.drain(..).collect())
+        let drained = self.inputs.drain(..);
+        if let Some(debouncer) = &mut self.debouncer {
+            Ok(debouncer.process(drained, Instant::now()))
+        } else {
+            Ok(drained.collect())
+        }
     }
 }
 
 /// Injects key transitions with `SendInput`.
-struct InjectSink;
+struct InjectSink {
+    last_ok: bool,
+}
+
+impl Default for InjectSink {
+    fn default() -> Self {
+        Self { last_ok: true }
+    }
+}
 
 impl EventSink for InjectSink {
+    fn take_injection_ok(&mut self) -> bool {
+        std::mem::replace(&mut self.last_ok, true)
+    }
+
     fn scroll(&mut self, delta: i16, horizontal: bool) -> Result<(), String> {
         if let Err(error) = input::send(&[input::scroll(delta, horizontal)]) {
             report_action_failure(error);
@@ -549,6 +585,7 @@ impl EventSink for InjectSink {
         // A blocked injection (elevated foreground window, secure desktop)
         // is not fatal: report it and keep the mapper running.
         if let Err(error) = input::send(&inputs) {
+            self.last_ok = false;
             report_action_failure(error);
         }
         Ok(())
@@ -584,7 +621,10 @@ impl SideEffects for RuntimeSideEffects {
         match action {
             SystemAction::Windows(action) => {
                 let result = system::run(*action);
-                if matches!(action, system::WindowsAction::SwitchLayout(_)) && result.is_ok() {
+                if let system::WindowsAction::SwitchLayout(slot) = *action
+                    && result.is_ok()
+                {
+                    crate::keyboard_layout::anticipate_layout_index(slot.saturating_sub(1));
                     super::refresh_layout();
                 }
                 if let Err(error) = result {

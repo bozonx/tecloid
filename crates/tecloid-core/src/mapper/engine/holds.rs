@@ -245,7 +245,10 @@ impl Engine {
     /// ignores, so the press was typing that crossed the timeout.
     pub(super) fn timeout_taps(&self, key: KeyCode) -> bool {
         self.deciding_key() == Some(key)
-            && self.pending.get(&key).is_some_and(|p| p.rule.tap_types())
+            && self
+                .pending
+                .get(&key)
+                .is_some_and(|p| p.rule.tap_types(key))
             && self
                 .decision_buffer
                 .iter()
@@ -256,14 +259,19 @@ impl Engine {
     }
 
     /// True when the undecided layer key `key`, released at `now`, was held
-    /// together with a key its layer maps: that key is still down and went
-    /// down at least `LAYER_CHORD_OVERLAP` before this release. A quick
-    /// CapsLock+J released in the wrong order is still the layer. Only for a
-    /// tap that does not type (Ctrl+V): a typing tap (Space) rolling into the
-    /// next letter stays a tap.
+    /// together with a non-modifier key its layer maps: that key is still down
+    /// and either overlapped for at least `LAYER_CHORD_OVERLAP` or was pressed
+    /// nearly simultaneously (`<= SIMULTANEOUS_CHORD_PRESS`) with at least
+    /// `SIMULTANEOUS_MIN_OVERLAP` overlap. A quick CapsLock+J or CapsLock+Period
+    /// released in the wrong order is still the layer, whereas rolling a layer
+    /// tap into a modifier/hold key (`AltLeft` Copy -> held `MetaLeft` Ctrl)
+    /// stays a tap.
     pub(super) fn layer_chord_released_first(&self, key: KeyCode, now: Instant) -> bool {
-        /// Shorter overlaps are typing rolls.
+        /// Shorter overlaps on sequential presses are typing rolls.
         const LAYER_CHORD_OVERLAP: Duration = Duration::from_millis(50);
+        /// Keys pressed almost together as a two-hand chord need less overlap.
+        const SIMULTANEOUS_CHORD_PRESS: Duration = Duration::from_millis(35);
+        const SIMULTANEOUS_MIN_OVERLAP: Duration = Duration::from_millis(25);
         let Some(pending) = self.pending.get(&key) else {
             return false;
         };
@@ -273,12 +281,21 @@ impl Engine {
         matches!(pending.phase, RulePhase::WaitingDecision { .. })
             && !pending.second_press
             && pending.rule.tap_decision == crate::mapper::config::TapDecision::PermissiveHold
-            && !pending.rule.tap_types()
+            && !pending.rule.tap_types(key)
             && self.deciding_key() == Some(key)
             && self.decision_buffer.iter().any(|event| {
+                let overlap = now.saturating_duration_since(event.at);
+                let simultaneous = event.at.saturating_duration_since(pending.pressed_at)
+                    <= SIMULTANEOUS_CHORD_PRESS;
+                let enough_overlap = overlap >= LAYER_CHORD_OVERLAP
+                    || (simultaneous && overlap >= SIMULTANEOUS_MIN_OVERLAP);
                 event.down
                     && self.physical_down.contains(&event.key)
-                    && now.saturating_duration_since(event.at) >= LAYER_CHORD_OVERLAP
+                    && enough_overlap
+                    && !is_modifier_key(event.key)
+                    && !self
+                        .active_rule_for_key(event.key)
+                        .is_some_and(|rule| rule.has_hold())
                     && self
                         .keymap
                         .layer_maps
@@ -434,5 +451,147 @@ impl Engine {
             }
             HoldOutputMode::Swallow => {}
         }
+    }
+
+    pub(super) fn currently_down(&self, key: KeyCode) -> bool {
+        self.layer_exit_buffer
+            .iter()
+            .rev()
+            .find(|ev| ev.key == key)
+            .map_or_else(|| self.physical_down.contains(&key), |ev| ev.down)
+    }
+
+    /// Deadline for a buffered press waiting to see whether an already-used
+    /// held layer is being released right now (cross-hand / wireless split skew).
+    pub(super) fn layer_exit_deadline(&self) -> Option<Instant> {
+        const LAYER_EXIT_GRACE: Duration = Duration::from_millis(25);
+        self.layer_exit_buffer
+            .first()
+            .map(|ev| ev.at + LAYER_EXIT_GRACE)
+    }
+
+    pub(super) fn flush_layer_exit_buffer(&mut self, out: &mut Vec<EngineOutput>) {
+        if self.layer_exit_buffer.is_empty() {
+            return;
+        }
+        let buffered = std::mem::take(&mut self.layer_exit_buffer);
+        for ev in buffered {
+            self.process_key_event(ev.key, ev.down, ev.at, out);
+        }
+    }
+
+    /// Defer a new mapped press in an already-used active layer for up to
+    /// `LAYER_EXIT_GRACE` when only layer triggers are currently down: if the
+    /// top layer trigger releases within that window while the new key is still
+    /// down, the layer exits first and the press replays on the base layer; if
+    /// the new key is released first (a second quick tap inside the layer) or
+    /// the grace window expires, it runs inside the layer as usual.
+    pub(super) fn intercept_layer_exit(
+        &mut self,
+        key: KeyCode,
+        down: bool,
+        now: Instant,
+        out: &mut Vec<EngineOutput>,
+    ) -> bool {
+        if !self.layer_exit_buffer.is_empty() {
+            if !down && self.releases_top_layer(key) {
+                self.process_key_event(key, false, now, out);
+                self.flush_layer_exit_buffer(out);
+                return true;
+            }
+            if !down
+                && self
+                    .layer_exit_buffer
+                    .iter()
+                    .any(|ev| ev.key == key && ev.down)
+            {
+                self.flush_layer_exit_buffer(out);
+                return false;
+            }
+            if is_mouse_button(key) {
+                self.flush_layer_exit_buffer(out);
+                return false;
+            }
+            self.layer_exit_buffer
+                .push(BufferedEvent { key, down, at: now });
+            return true;
+        }
+
+        if down
+            && !is_mouse_button(key)
+            && self.deciding_key().is_none()
+            && self.chords.buffer.is_empty()
+            && !self.chords.consumed.contains(&key)
+            && !self.pending.contains_key(&key)
+            && self.layers.top_presses > 0
+            && !self.is_top_layer_trigger(key)
+            && self.only_layer_triggers_down()
+            && self.lookup_mapping(key).is_some()
+        {
+            self.layer_exit_buffer.push(BufferedEvent {
+                key,
+                down: true,
+                at: now,
+            });
+            return true;
+        }
+        false
+    }
+
+    fn only_layer_triggers_down(&self) -> bool {
+        self.physical_down
+            .iter()
+            .all(|&held| self.is_any_layer_trigger(held))
+            && self
+                .virt
+                .emitted
+                .keys()
+                .all(|&held| self.is_any_layer_trigger(held))
+    }
+
+    fn is_any_layer_trigger(&self, key: KeyCode) -> bool {
+        self.layers.triggers.values().any(|triggers| {
+            triggers.iter().any(|t| {
+                t.key == key
+                    || self
+                        .chords
+                        .active
+                        .get(&t.key)
+                        .is_some_and(|members| members.contains(&key))
+            })
+        })
+    }
+
+    fn is_top_layer_trigger(&self, key: KeyCode) -> bool {
+        let Some(top) = self.layers.top() else {
+            return false;
+        };
+        let Some(triggers) = self.layers.triggers.get(top) else {
+            return false;
+        };
+        triggers.iter().any(|t| {
+            t.key == key
+                || self
+                    .chords
+                    .active
+                    .get(&t.key)
+                    .is_some_and(|members| members.contains(&key))
+        })
+    }
+
+    fn releases_top_layer(&self, key: KeyCode) -> bool {
+        let Some(top) = self.layers.top() else {
+            return false;
+        };
+        let Some(triggers) = self.layers.triggers.get(top) else {
+            return false;
+        };
+        triggers.len() == 1
+            && (triggers[0].key == key
+                || self
+                    .chords
+                    .active
+                    .get(&triggers[0].key)
+                    .is_some_and(|members| members.contains(&key)))
     }
 }

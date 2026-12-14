@@ -105,8 +105,20 @@ impl Engine {
         self.physical_down.contains(&member)
             && self.press_at.get(&member).is_some_and(|pressed| *pressed <= at)
             && !self.chord_member_leaked(member)
-            && ((is_modifier_key(member) && keys.iter().any(|key| !is_modifier_key(*key)))
+            && ((self.holds_modifier_for_chord(member)
+                && keys.iter().any(|key| !is_modifier_key(*key)))
                 || !self.chord_member_late(member, at))
+    }
+
+    /// True when `member` is a physical modifier that still holds a modifier
+    /// when held (no rule, or a rule whose hold is not swallowed into a pure
+    /// layer/tap-only key). Pure layer keys on physical modifiers (e.g.
+    /// `AltLeft` -> `desktop` layer) obey the chord combo timeout like ordinary keys.
+    fn holds_modifier_for_chord(&self, member: KeyCode) -> bool {
+        is_modifier_key(member)
+            && self
+                .active_rule_for_key(member)
+                .is_none_or(|rule| !matches!(rule.hold, HoldOutputMode::Swallow))
     }
 
     /// A shortcut chord fires only with exactly its modifiers held, so
@@ -283,13 +295,18 @@ impl Engine {
     }
 
     /// True when a held chord member already produced visible output (a
-    /// passed-through character, a fired action), so the chord can no longer
-    /// take it back. Held modifiers are not output: the chord suppresses and
-    /// later restores them.
+    /// passed-through character, a fired action, or a layer that already handled
+    /// a key), so the chord can no longer take it back. Held modifiers are not
+    /// output: the chord suppresses and later restores them.
     pub(super) fn chord_member_leaked(&self, member: KeyCode) -> bool {
-        !is_modifier_key(member)
-            && (self.virt.oneshot.contains(&member)
-                || self
+        self.virt.oneshot.contains(&member)
+            || (self.layers.used
+                && self.pending.get(&member).is_some_and(|pending| {
+                    pending.rule.layer_id.is_some()
+                        && matches!(pending.phase, RulePhase::HoldActive)
+                }))
+            || (!is_modifier_key(member)
+                && self
                     .virt
                     .emitted
                     .get(&member)

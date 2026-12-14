@@ -473,6 +473,7 @@ impl Engine {
             press_at: HashMap::new(),
             long_holds: HashMap::new(),
             decision_buffer: Vec::new(),
+            layer_exit_buffer: Vec::new(),
             pending: HashMap::new(),
             chords: ChordState::default(),
             layers: LayerStack::default(),

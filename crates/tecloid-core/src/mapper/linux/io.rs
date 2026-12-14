@@ -26,6 +26,36 @@ use std::time::{Duration, Instant, SystemTime};
 
 /// Pause before trying to open the selected mouse again.
 const MOUSE_RETRY: Duration = Duration::from_secs(1);
+/// Minimum settle window between a `/dev/uinput` keyboard event and an EIS text
+/// commit on the side-effect worker, so `libinput` delivers preceding key
+/// presses or modifier releases (e.g. `Space`, `Shift` release) before EIS text.
+const UINPUT_TEXT_SETTLE: Duration = Duration::from_millis(8);
+
+static UINPUT_EPOCH: OnceLock<Instant> = OnceLock::new();
+static LAST_UINPUT_KEY_NS: AtomicU64 = AtomicU64::new(0);
+
+fn note_uinput_keyboard_emit() {
+    let epoch = *UINPUT_EPOCH.get_or_init(Instant::now);
+    let ns = epoch.elapsed().as_nanos().min(u64::MAX as u128 - 1) as u64 + 1;
+    LAST_UINPUT_KEY_NS.store(ns, Ordering::Release);
+}
+
+fn wait_for_uinput_settle() {
+    let raw = LAST_UINPUT_KEY_NS.load(Ordering::Acquire);
+    if raw == 0 {
+        return;
+    }
+    let Some(epoch) = UINPUT_EPOCH.get() else {
+        return;
+    };
+    let emitted = Duration::from_nanos(raw - 1);
+    let elapsed = epoch.elapsed().saturating_sub(emitted);
+    if let Some(remaining) = UINPUT_TEXT_SETTLE.checked_sub(elapsed)
+        && !remaining.is_zero()
+    {
+        thread::sleep(remaining);
+    }
+}
 
 nix::ioctl_write_ptr!(set_event_clock, b'E', 0xa0, libc::c_int);
 
@@ -116,6 +146,7 @@ impl EventSink for VirtualEventSink<'_> {
                     .keyboard
                     .emit(&batch)
                     .map_err(|e| format!("uinput emit: {e}"))?;
+                note_uinput_keyboard_emit();
             }
         }
         Ok(())
@@ -384,6 +415,7 @@ fn run_side_effect_worker(rx: mpsc::Receiver<SideEffectJob>) {
     for job in rx {
         match job {
             SideEffectJob::Text(text, request) => {
+                wait_for_uinput_settle();
                 let started = Instant::now();
                 let result = portal::type_text(&text, request.clone());
                 log::debug!("[text] input took {} ms", started.elapsed().as_millis());
@@ -493,6 +525,7 @@ pub(super) struct MultiDeviceLoopDriver {
     next_mouse_retry: Instant,
     mouse_status: super::super::mouse::Monitor,
     keys: DeviceKeys,
+    debouncer: super::super::debounce::KeyDebouncer,
     captured: CapturedKeys,
     last_event: Instant,
     /// Read end of the control wake pipe. The `Handle` writes a byte after
@@ -540,6 +573,7 @@ impl MultiDeviceLoopDriver {
             mouse_status,
             wake_rx,
             keys: DeviceKeys::default(),
+            debouncer: Default::default(),
             captured: CapturedKeys::default(),
             last_event: Instant::now(),
         };
@@ -834,12 +868,21 @@ impl LoopDriver for MultiDeviceLoopDriver {
         }
         self.suspended = suspended;
         self.keys = DeviceKeys::default();
+        self.debouncer.clear();
         self.captured = CapturedKeys::default();
         Ok(true)
     }
 
     fn now(&mut self) -> Instant {
         Instant::now()
+    }
+
+    fn debounce_deadline(&self) -> Option<Instant> {
+        self.debouncer.next_deadline()
+    }
+
+    fn settling_since(&self) -> Option<Instant> {
+        self.debouncer.settling_release_since()
     }
 
     fn wait(&mut self, timeout: Duration) -> Result<bool, String> {
@@ -915,10 +958,13 @@ impl LoopDriver for MultiDeviceLoopDriver {
     fn fetch_inputs(&mut self) -> Result<Vec<DriverInput>, String> {
         let mut events = Vec::new();
         let mut pointer = Vec::new();
+        let mut physical_sources = HashSet::new();
         for (source, slot) in self.devices.iter_mut().enumerate() {
             let Some(device) = slot.as_mut() else {
                 continue;
             };
+            let is_physical = device.input_id().bus_type() != evdev::BusType::BUS_VIRTUAL
+                && device.physical_path().is_some_and(|path| !path.is_empty());
             let has_frame_output = source == 1
                 || device.supported_relative_axes().is_some()
                 || device.supported_absolute_axes().is_some();
@@ -989,6 +1035,8 @@ impl LoopDriver for MultiDeviceLoopDriver {
                         .unwrap_or_else(|e| e.into_inner())
                         .remove(&source);
                 }
+            } else if is_physical {
+                physical_sources.insert(source);
             }
         }
         self.update_selected_mouse_status();
@@ -1040,7 +1088,17 @@ impl LoopDriver for MultiDeviceLoopDriver {
             DriverInput::Key { at, .. } | DriverInput::OverlappingButton { at, .. } => (*at, 1),
             DriverInput::Repeat(_) => (now, 1),
         });
-        Ok(inputs)
+        let tagged = inputs.into_iter().map(|input| {
+            let debounce = matches!(
+                &input,
+                DriverInput::Key {
+                    source: Some(source),
+                    ..
+                } if physical_sources.contains(source)
+            );
+            (input, debounce)
+        });
+        Ok(self.debouncer.process_tagged(tagged, now))
     }
 }
 
@@ -1155,9 +1213,19 @@ fn run_sys_action(action: &SystemAction) {
     match action {
         // Emitted through the output sink.
         SystemAction::Edit(_) | SystemAction::Keys(_) => {}
-        SystemAction::Dbus(call) => call_dbus(call),
+        SystemAction::Dbus(call) => {
+            if let Some(index) = call.layout_switch_index() {
+                crate::keyboard_layout::anticipate_layout_index(index);
+            }
+            call_dbus(call);
+        }
         SystemAction::Process(process) => super::super::commands::spawn(process.clone()),
-        SystemAction::X11(action) => run_x11(*action),
+        SystemAction::X11(action) => {
+            if let crate::platform::x11::X11Action::SwitchLayout(group) = *action {
+                crate::keyboard_layout::anticipate_layout_index(group);
+            }
+            run_x11(*action);
+        }
         SystemAction::AppEvent(event) => {
             super::super::emit_app_event(event);
         }
@@ -1195,6 +1263,9 @@ fn run_x11(action: crate::platform::x11::X11Action) {
                         Err(error) => {
                             // A lost connection is reopened for the next request.
                             display = None;
+                            if matches!(action, crate::platform::x11::X11Action::SwitchLayout(_)) {
+                                super::super::refresh_layout();
+                            }
                             report_action_failure(format!("{action:?}: {error}"));
                         }
                     }
@@ -1362,6 +1433,9 @@ fn run_dbus_worker(
                 );
             }
             Err(failure) => {
+                if call.switches_layout() {
+                    super::super::refresh_layout();
+                }
                 log::debug!(
                     "[mapper] dbus {} (reconnect: {})",
                     failure.message,

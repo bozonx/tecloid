@@ -103,7 +103,14 @@ pub(super) fn forward_core_events() -> Result<tecloid_core::events::Subscription
         }
         CoreEvent::TextInputFailed(failure) => {
             let failure = failure.clone();
-            post(move |app| app.set_error(Msg::TextInputFailed(failure)));
+            post(move |app| {
+                app.set_error(Msg::TextInputFailed(failure.clone()));
+                if !app.settings.window().is_visible()
+                    && tecloid_core::mapper::runtime::status().running
+                {
+                    app.show_mapper_osd(Msg::TextInputFailed(failure));
+                }
+            });
         }
         CoreEvent::MapperActionFailed(error) => {
             let error = error.clone();

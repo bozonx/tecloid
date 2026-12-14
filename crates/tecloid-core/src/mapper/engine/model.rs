@@ -129,17 +129,22 @@ impl RuleEntry {
         self.layer_id.is_some() || !matches!(self.hold, HoldOutputMode::Swallow)
     }
 
-    /// True when the tap only types: the key itself, a text or a key with at
-    /// most Shift. Typing heuristics may resolve such a press as a tap; a tap
-    /// that runs a shortcut or a macro (Ctrl+V) must not replace a layer hold.
-    pub(super) fn tap_types(&self) -> bool {
+    /// True when the tap only types a printable character or text (the key
+    /// itself, a literal text or a printable key with at most Shift). Typing
+    /// heuristics may resolve such a press as a tap; non-typing keys (`Tab`,
+    /// `Enter`, `Insert`) and shortcuts (`Ctrl+V`) must not replace a layer hold.
+    pub(super) fn tap_types(&self, physical: KeyCode) -> bool {
         match &self.tap {
-            TapMode::Native | TapMode::NativeChord(_) => true,
+            TapMode::Native => super::is_printable_key(physical),
+            TapMode::NativeChord(keys) => keys.iter().copied().all(super::is_printable_key),
             TapMode::Action(CompiledAction::Literal(_)) => true,
-            TapMode::Action(CompiledAction::Stroke(ks)) => ks
-                .mods
-                .iter()
-                .all(|m| matches!(*m, KeyCode::KEY_LEFTSHIFT | KeyCode::KEY_RIGHTSHIFT)),
+            TapMode::Action(CompiledAction::Stroke(ks)) => {
+                super::is_printable_key(ks.key)
+                    && ks
+                        .mods
+                        .iter()
+                        .all(|m| matches!(*m, KeyCode::KEY_LEFTSHIFT | KeyCode::KEY_RIGHTSHIFT))
+            }
             _ => false,
         }
     }

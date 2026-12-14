@@ -56,6 +56,8 @@ pub(super) struct LayerStack {
     pub(super) triggers: HashMap<String, Vec<LayerTrigger>>,
     /// Key presses handled while a layer was active.
     pub(super) presses: u64,
+    /// Mapped key presses handled since the current top layer took effect.
+    pub(super) top_presses: u64,
     pub(super) hold_id: u64,
     pub(super) used: bool,
 }
@@ -73,13 +75,20 @@ impl LayerStack {
             self.hold_id = crate::mapper::layer_state::next_hold_id();
             self.used = false;
         }
+        if self.top() != Some(id.as_str()) {
+            self.top_presses = 0;
+        }
         self.active.push(id);
     }
 
     pub(super) fn pop(&mut self, id: &str) {
         // Remove the topmost occurrence.
+        let prev_top = self.top().map(str::to_owned);
         if let Some(pos) = self.active.iter().rposition(|l| l == id) {
             self.active.remove(pos);
+        }
+        if self.top() != prev_top.as_deref() {
+            self.top_presses = 0;
         }
     }
 

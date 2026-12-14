@@ -53,13 +53,20 @@ impl LibeiBackend {
                 "the compositor paused the input device".into(),
             ));
         }
-        if self.depressed != 0 || self.latched != 0 {
-            return Err(TextInputFailure::NativeInput(
-                "release or unlatch keyboard modifiers before text input".into(),
-            ));
-        }
         self.synchronize(request)
             .map_err(TextInputFailure::BackendUnavailable)?;
+        let deadline = Instant::now() + MODIFIER_RELEASE_TIMEOUT;
+        while self.depressed != 0 || self.latched != 0 {
+            request.check()?;
+            if Instant::now() >= deadline {
+                return Err(TextInputFailure::NativeInput(
+                    "release or unlatch keyboard modifiers before text input".into(),
+                ));
+            }
+            thread::sleep(POLL_INTERVAL);
+            self.pump_events()
+                .map_err(TextInputFailure::BackendUnavailable)?;
+        }
         let hardware = HardwareState::capture();
         hardware
             .modifiers_released()

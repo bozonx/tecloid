@@ -5,6 +5,10 @@ mod keys;
 use super::*;
 use crate::text_input::portal::xkb::KeyTable;
 
+/// Maximum UTF-8 payload of one `ei_text.utf8` packet (wire limit is 255 bytes
+/// including the NUL terminator).
+const EI_TEXT_CHUNK_MAX: usize = 254;
+
 pub(super) struct LibeiBackend {
     clipboard: ClipboardAccess,
     conn: Connection,
@@ -111,8 +115,16 @@ impl LibeiBackend {
         if let Some(elapsed) = request.popup_elapsed() {
             log::debug!("[text] popup choice to EIS text send: {elapsed:?}");
         }
-        input.utf8(text);
-        device.frame(serial, monotonic_micros());
+        for chunk in utf8_chunks(text, EI_TEXT_CHUNK_MAX) {
+            if let Err(error) = request.check() {
+                device.stop_emulating(serial);
+                let _ = self.context.flush();
+                return Err(error);
+            }
+            input.utf8(chunk);
+            device.frame(serial, monotonic_micros());
+            request.mark_progress();
+        }
         device.stop_emulating(serial);
         self.synchronize(request)
             .map_err(TextInputFailure::BackendUnavailable)
@@ -346,4 +358,48 @@ fn ei_handshake_with_timeout(
         thread::sleep(POLL_INTERVAL);
     }
     Err("EI handshake timed out".into())
+}
+
+/// Split `text` into non-empty UTF-8 slices of at most `max_bytes` bytes.
+fn utf8_chunks(mut text: &str, max_bytes: usize) -> impl Iterator<Item = &str> {
+    debug_assert!(max_bytes >= 4);
+    std::iter::from_fn(move || {
+        if text.is_empty() {
+            return None;
+        }
+        let end = text.floor_char_boundary(max_bytes);
+        let (chunk, rest) = text.split_at(end);
+        text = rest;
+        Some(chunk)
+    })
+}
+
+#[cfg(test)]
+mod tests {
+    use super::{EI_TEXT_CHUNK_MAX, utf8_chunks};
+
+    #[test]
+    fn utf8_chunks_respects_multibyte_boundaries() {
+        assert_eq!(utf8_chunks("", EI_TEXT_CHUNK_MAX).count(), 0);
+        let short = "Привет, ёж!";
+        assert_eq!(
+            utf8_chunks(short, EI_TEXT_CHUNK_MAX).collect::<Vec<_>>(),
+            vec![short]
+        );
+
+        // 130 two-byte Cyrillic letters = 260 bytes -> 254 + 6 bytes.
+        let cyrillic = "я".repeat(130);
+        let chunks: Vec<_> = utf8_chunks(&cyrillic, EI_TEXT_CHUNK_MAX).collect();
+        assert_eq!(chunks.len(), 2);
+        assert_eq!(chunks[0].len(), 254);
+        assert_eq!(chunks[1].len(), 6);
+        assert_eq!(chunks.concat(), cyrillic);
+
+        // 253 ASCII bytes + 4-byte emoji crosses the 254-byte boundary.
+        let boundary = format!("{}😀tail", "a".repeat(253));
+        let chunks: Vec<_> = utf8_chunks(&boundary, EI_TEXT_CHUNK_MAX).collect();
+        assert_eq!(chunks.len(), 2);
+        assert_eq!(chunks[0].len(), 253);
+        assert_eq!(chunks[1], "😀tail");
+    }
 }

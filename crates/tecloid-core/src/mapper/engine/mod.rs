@@ -88,6 +88,11 @@ pub struct Engine {
     /// (permissive-hold mode only). Replayed in order once the decision
     /// resolves.
     decision_buffer: Vec<BufferedEvent>,
+    /// Events briefly deferred inside an already-used active layer so a
+    /// cross-hand key pressed a few milliseconds before the layer trigger's
+    /// physical release lands on the base layer instead of misfiring in the
+    /// exiting layer.
+    layer_exit_buffer: Vec<BufferedEvent>,
     /// Per-rule pending state (waiting for release/timeout decision).
     pending: HashMap<KeyCode, RuleExecution>,
     chords: ChordState,
@@ -115,6 +120,7 @@ impl Engine {
     /// Pending decisions retain their original rule until physical release;
     /// events still deferred behind a decision replay with the new bindings.
     pub fn reconfigure(&mut self, cfg: &super::config::MapperConfig, out: &mut Vec<EngineOutput>) {
+        self.flush_layer_exit_buffer(out);
         self.flush_trigger_chord_buffer(out);
         self.runner.cancel(&mut self.virt, out);
         if !cfg.settings.commands_enabled {
@@ -205,6 +211,10 @@ impl Engine {
                 self.trigger_chord_deadline()
                     .map(|deadline| deadline.saturating_duration_since(now)),
             )
+            .chain(
+                self.layer_exit_deadline()
+                    .map(|deadline| deadline.saturating_duration_since(now)),
+            )
             .min()
     }
 
@@ -221,6 +231,12 @@ impl Engine {
     /// Tick pending state machines. Commits holds whose decision window
     /// elapsed and fires taps whose double-tap window elapsed.
     pub fn tick(&mut self, now: Instant, out: &mut Vec<EngineOutput>) {
+        if self
+            .layer_exit_deadline()
+            .is_some_and(|deadline| now >= deadline)
+        {
+            self.flush_layer_exit_buffer(out);
+        }
         if self
             .trigger_chord_deadline()
             .is_some_and(|deadline| now >= deadline)
@@ -290,6 +306,28 @@ impl Engine {
         now: Instant,
         out: &mut Vec<EngineOutput>,
     ) {
+        if down && self.currently_down(key) {
+            return;
+        }
+        if self
+            .layer_exit_deadline()
+            .is_some_and(|deadline| now >= deadline)
+        {
+            self.flush_layer_exit_buffer(out);
+        }
+        if self.intercept_layer_exit(key, down, now, out) {
+            return;
+        }
+        self.process_key_event(key, down, now, out);
+    }
+
+    pub(super) fn process_key_event(
+        &mut self,
+        key: KeyCode,
+        down: bool,
+        now: Instant,
+        out: &mut Vec<EngineOutput>,
+    ) {
         if down {
             if !self.physical_down.insert(key) {
                 return;
@@ -330,6 +368,7 @@ impl Engine {
     /// modifiers are down before the scroll reaches the desktop (Ctrl+wheel
     /// zooms, Shift+wheel pans) and a layer key no longer taps afterwards.
     pub fn handle_scroll(&mut self, at: Instant, out: &mut Vec<EngineOutput>) {
+        self.flush_layer_exit_buffer(out);
         self.flush_trigger_chord_buffer(out);
         self.note_activity(at);
         self.last_typing_press = None;
@@ -532,9 +571,10 @@ impl Engine {
             // word/space roll, even if the following key is released first.
             const FLOW_TAP: Duration = Duration::from_millis(135);
             if rule.tap_decision == super::config::TapDecision::PermissiveHold
+                && is_typing_key(key)
                 && rule.layer_id.is_some()
                 && matches!(rule.hold, HoldOutputMode::Swallow)
-                && rule.tap_types()
+                && rule.tap_types(key)
                 && rule.long_hold.is_none()
                 && rule.double_tap.is_none()
                 && last_typing_press.is_some_and(|at| {
@@ -552,7 +592,9 @@ impl Engine {
 
         {
             match mapped {
-                Some((layer_id, def)) => match def {
+                Some((layer_id, def)) => {
+                    self.layers.top_presses += 1;
+                    match def {
                     CompiledAction::Stroke(ks)
                         if !ks.mods.is_empty()
                             && self
@@ -589,17 +631,10 @@ impl Engine {
                         report_unavailable(&action);
                         self.virt.oneshot.insert(key);
                     }
-                },
+                }
+                }
                 None => {
-                    if matches!(key, KeyCode::KEY_A | KeyCode::KEY_B | KeyCode::KEY_C
-                        | KeyCode::KEY_D | KeyCode::KEY_E | KeyCode::KEY_F | KeyCode::KEY_G
-                        | KeyCode::KEY_H | KeyCode::KEY_I | KeyCode::KEY_J | KeyCode::KEY_K
-                        | KeyCode::KEY_L | KeyCode::KEY_M | KeyCode::KEY_N | KeyCode::KEY_O
-                        | KeyCode::KEY_P | KeyCode::KEY_Q | KeyCode::KEY_R | KeyCode::KEY_S
-                        | KeyCode::KEY_T | KeyCode::KEY_U | KeyCode::KEY_V | KeyCode::KEY_W
-                        | KeyCode::KEY_X | KeyCode::KEY_Y | KeyCode::KEY_Z)
-                        && !self.modifiers_held()
-                    {
+                    if is_letter_key(key) && !self.modifiers_held() {
                         self.last_typing_press = Some(now);
                     } else {
                         self.last_typing_press = None;
@@ -816,6 +851,7 @@ impl Engine {
             .buffer
             .iter()
             .chain(&self.decision_buffer)
+            .chain(&self.layer_exit_buffer)
             .any(|event| event.key == key && event.at <= deadline)
     }
 
@@ -1080,6 +1116,7 @@ impl Engine {
         // to release — drop them rather than replaying into a tearing-down
         // engine.
         self.decision_buffer.clear();
+        self.layer_exit_buffer.clear();
         self.chords.buffer.clear();
         self.virt.oneshot.clear();
         self.layers.triggers.clear();
@@ -1243,6 +1280,87 @@ fn is_modifier_key(key: KeyCode) -> bool {
 
 fn is_mouse_button(key: KeyCode) -> bool {
     super::keys::MOUSE_BUTTON_CODES.contains(&key.code())
+}
+
+fn is_letter_key(key: KeyCode) -> bool {
+    matches!(
+        key,
+        KeyCode::KEY_A
+            | KeyCode::KEY_B
+            | KeyCode::KEY_C
+            | KeyCode::KEY_D
+            | KeyCode::KEY_E
+            | KeyCode::KEY_F
+            | KeyCode::KEY_G
+            | KeyCode::KEY_H
+            | KeyCode::KEY_I
+            | KeyCode::KEY_J
+            | KeyCode::KEY_K
+            | KeyCode::KEY_L
+            | KeyCode::KEY_M
+            | KeyCode::KEY_N
+            | KeyCode::KEY_O
+            | KeyCode::KEY_P
+            | KeyCode::KEY_Q
+            | KeyCode::KEY_R
+            | KeyCode::KEY_S
+            | KeyCode::KEY_T
+            | KeyCode::KEY_U
+            | KeyCode::KEY_V
+            | KeyCode::KEY_W
+            | KeyCode::KEY_X
+            | KeyCode::KEY_Y
+            | KeyCode::KEY_Z
+    )
+}
+
+fn is_typing_key(key: KeyCode) -> bool {
+    is_letter_key(key) || key == KeyCode::KEY_SPACE
+}
+
+fn is_printable_key(key: KeyCode) -> bool {
+    is_typing_key(key)
+        || matches!(
+            key,
+            KeyCode::KEY_1
+                | KeyCode::KEY_2
+                | KeyCode::KEY_3
+                | KeyCode::KEY_4
+                | KeyCode::KEY_5
+                | KeyCode::KEY_6
+                | KeyCode::KEY_7
+                | KeyCode::KEY_8
+                | KeyCode::KEY_9
+                | KeyCode::KEY_0
+                | KeyCode::KEY_MINUS
+                | KeyCode::KEY_EQUAL
+                | KeyCode::KEY_LEFTBRACE
+                | KeyCode::KEY_RIGHTBRACE
+                | KeyCode::KEY_SEMICOLON
+                | KeyCode::KEY_APOSTROPHE
+                | KeyCode::KEY_GRAVE
+                | KeyCode::KEY_BACKSLASH
+                | KeyCode::KEY_COMMA
+                | KeyCode::KEY_DOT
+                | KeyCode::KEY_SLASH
+                | KeyCode::KEY_102ND
+                | KeyCode::KEY_KPASTERISK
+                | KeyCode::KEY_KP7
+                | KeyCode::KEY_KP8
+                | KeyCode::KEY_KP9
+                | KeyCode::KEY_KPMINUS
+                | KeyCode::KEY_KP4
+                | KeyCode::KEY_KP5
+                | KeyCode::KEY_KP6
+                | KeyCode::KEY_KPPLUS
+                | KeyCode::KEY_KP1
+                | KeyCode::KEY_KP2
+                | KeyCode::KEY_KP3
+                | KeyCode::KEY_KP0
+                | KeyCode::KEY_KPDOT
+                | KeyCode::KEY_KPSLASH
+                | KeyCode::KEY_KPEQUAL
+        )
 }
 
 #[cfg(test)]
