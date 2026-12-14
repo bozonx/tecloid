@@ -384,7 +384,7 @@ fn hidden_features_cannot_be_typed_outside_development_mode() {
         initial: "macro:kept".into(),
         ..Filter::default()
     };
-    for value in ["macro:other", "cmd:x", "sys:lockScreen"] {
+    for value in ["macro:other", "cmd:x", "app:toggleGameMode"] {
         assert!(!filter.admits(value), "{value}");
     }
     for value in [
@@ -412,7 +412,7 @@ fn hidden_features_cannot_be_typed_outside_development_mode() {
         assert!(filter.accepts(value, None), "{value}");
     }
     assert!(filter.accepts("sys:switchToDesktop1", None));
-    assert!(!filter.accepts("sys:find", None));
+    assert!(filter.accepts("sys:find", None));
     let development = Filter {
         development: true,
         ..Filter::default()

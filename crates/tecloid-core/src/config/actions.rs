@@ -89,7 +89,6 @@ impl Action {
         use super::app_action::AppAction;
         match self {
             Self::Macro(_) | Self::Command(_) => true,
-            Self::System(id) => !LEFT_HAND_CONTROL_SYSTEM_ACTIONS.contains(&id.as_str()),
             Self::App(id) => matches!(AppAction::parse(id), Some(AppAction::GameMode(_))),
             _ => false,
         }
@@ -179,81 +178,24 @@ pub const NUMBERED_SYSTEM_ACTIONS: [&str; 4] = [
     "activateTaskManagerEntry",
 ];
 
-// System actions available for assignment in the standard mode.
-const LEFT_HAND_CONTROL_SYSTEM_ACTIONS: &[&str] = &[
-    "activateTaskManagerEntry1",
-    "activateTaskManagerEntry2",
-    "activateTaskManagerEntry3",
-    "activateTaskManagerEntry4",
-    "activateTaskManagerEntry5",
-    "activateTaskManagerEntry6",
-    "activateTaskManagerEntry7",
-    "activateTaskManagerEntry8",
-    "activateTaskManagerEntry9",
-    "closeWindow",
-    "copy",
-    "cut",
-    "deleteWordBackward",
-    "deleteWordForward",
-    "keepWindowAbove",
-    "maximizeWindow",
-    "maximizeWindowHorizontally",
-    "maximizeWindowVertically",
-    "minimizeWindow",
-    "moveToDocumentEnd",
-    "moveToDocumentStart",
-    "moveWindowToNextDesktop",
-    "moveWordLeft",
-    "moveWordRight",
-    "paste",
-    "redo",
-    "selectAll",
-    "selectWordLeft",
-    "selectWordRight",
-    "showAppLauncher",
-    "showClipboardHistory",
-    "showOverview",
-    "switchToDesktop1",
-    "switchToDesktop2",
-    "switchToDesktop3",
-    "switchToDesktop4",
-    "switchToKeyboardLayout1",
-    "switchToKeyboardLayout2",
-    "switchToKeyboardLayout3",
-    "switchToKeyboardLayout4",
-    "switchToKeyboardLayout5",
-    "switchToKeyboardLayout6",
-    "switchToKeyboardLayout7",
-    "switchToKeyboardLayout8",
-    "switchToKeyboardLayout9",
-    "switchWindow",
-    "tileWindowBottom",
-    "tileWindowLeft",
-    "tileWindowRight",
-    "tileWindowTop",
-    "toggleComment",
-    "turnOffScreen",
-    "undo",
-    "zoomIn",
-    "zoomOut",
-];
-
 #[cfg(test)]
 #[test]
-fn standard_system_actions_match_left_hand_control() {
-    let bundled = super::bundled::BUNDLED
-        .iter()
-        .find(|keymap| keymap.name == "LHC1_by_Ivan_K")
-        .unwrap();
-    let assigned: std::collections::BTreeSet<_> = bundled
-        .text()
-        .split('"')
-        .filter_map(|token| token.strip_prefix("sys:"))
-        .collect();
-    assert_eq!(
-        assigned,
-        LEFT_HAND_CONTROL_SYSTEM_ACTIONS.iter().copied().collect()
-    );
+fn bundled_keymaps_only_use_standard_actions() {
+    for bundled in super::bundled::BUNDLED {
+        let keymap = bundled.keymap().unwrap();
+        let mut hidden = Vec::new();
+        keymap.for_each_action(|_, value| {
+            let action = Action::parse(Some(value));
+            if action.development_only() {
+                hidden.push(value.to_owned());
+            }
+        });
+        assert!(
+            hidden.is_empty(),
+            "{} uses development-only actions: {hidden:?}",
+            bundled.name
+        );
+    }
 }
 
 /// Standard application shortcuts: editing commands whose keys follow the
