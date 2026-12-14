@@ -47,6 +47,82 @@ def check_popups(vm, ps, report, extended=False):
         probe.text(expected + "z")
         return "mapper action and cell key; exact Unicode once; focus restored; modifiers released"
 
+    def repeat_emoji(hold_for_hint):
+        probe.reset()
+        shown = count("t2_shown", "emoji")
+        navigated = count("navigation_handled", "emoji")
+        vm.qmp.tap("caps_lock-a")
+        wait_for("Emoji shown", 10, lambda: count("t2_shown", "emoji") == shown + 1)
+        if probe.state()["form_active"]:
+            # This scenario starts with an active popup. Explorer may deny
+            # background activation when the mapped shortcut is swallowed.
+            pid = json.loads(probe.read(ready))["pid"]
+            title = probe.receiver("popup-message", pid=pid, message="Unicode")
+            if not title["position"]:
+                raise StepFailed("Cannot focus the visible Emoji popup")
+            vm.qmp.click(title["position"]["x"], title["position"]["y"])
+        wait_for("Emoji focused", 10, lambda: not probe.state()["form_active"])
+        if hold_for_hint:
+            probe.press("caps_lock")
+            try:
+                # Leave the edit layer held past the hint delay.
+                time.sleep(2.6)
+                pid = json.loads(probe.read(ready))["pid"]
+                hint = probe.receiver("popup-message", pid=pid, message="Navigation keys")
+                if hint["visible"]:
+                    raise StepFailed("The layer hint appeared while Emoji owned focus")
+                vm.qmp.tap("a")
+            finally:
+                probe.release("caps_lock")
+        else:
+            vm.qmp.tap("caps_lock-a")
+        wait_for("Emoji page advanced", 10,
+                 lambda: count("navigation_handled", "emoji") > navigated)
+        if count("t2_shown", "emoji") != shown + 1:
+            raise StepFailed("Repeating CapsLock+A reopened Emoji")
+        vm.qmp.tap("q")
+        probe.text("🔥")
+        return "CapsLock+A twice, one popup, exact page-two selection in the original editor"
+
+    def tray_toggle():
+        # The VM can show a OneDrive banner over the notification overflow.
+        vm.qmp.tap("meta_l-n", "esc")
+        probe.reset()
+        pid = json.loads(probe.read(ready))["pid"]
+
+        hwnd = None
+
+        def settings():
+            return probe.receiver("settings-window", pid=pid, hwnd=hwnd)
+
+        def click_tray(stage):
+            # Clear the previous tray tooltip before locating the icon again.
+            vm.qmp.move_pointer(0.5, 0.1)
+            tray = probe.receiver("tray")
+            vm.qmp.screendump(vm.logs / f"tray-settings-{stage}.png")
+            vm.qmp.click(tray["x"], tray["y"])
+
+        shell_cli("show", "settings")
+        wait_for("initial Settings visible", 10, lambda: settings()["visible"])
+        probe.reset()
+        if not settings()["visible"]:
+            raise StepFailed("Settings disappeared after switching to the editor")
+        click_tray("background")
+
+        def active_settings():
+            state = settings()
+            return state if state["active"] else None
+
+        hwnd = wait_for("background Settings activated", 10, active_settings)["hwnd"]
+        click_tray("foreground")
+        wait_for("foreground Settings hidden", 10, lambda: not settings()["visible"])
+        hwnd = None
+        click_tray("hidden")
+        hwnd = wait_for("Settings reopened", 10, active_settings)["hwnd"]
+        vm.qmp.tap("ctrl-q")
+        wait_for("Settings closed after tray scenario", 10, lambda: not settings()["visible"])
+        return "focus background, hide foreground, reopen"
+
     def passive_overlays():
         first_event = probe.reset()
         pid = json.loads(probe.read(ready))["pid"]
@@ -367,6 +443,7 @@ def check_popups(vm, ps, report, extended=False):
         report.step("shell-keymap-remap-restart", keymap_remap_restart, fatal=True)
         shell_cli("toggle-mapper")
         try:
+            report.step("tray-settings-toggle", tray_toggle)
             for name, popup, key, text in (
                 ("popup-bmp-focus", "emoji", "q", "☕"),
                 ("popup-surrogate-focus", "emoji", "w", "😀"),
@@ -377,6 +454,8 @@ def check_popups(vm, ps, report, extended=False):
                 report.step(name, lambda p=popup, k=key, t=text: select(p, k, t), fatal=True)
                 vm.qmp.screendump(vm.logs / f"{name}.png")
             report.step("popup-emoji-then-snippet", emoji_then_snippet, fatal=False)
+            report.step("popup-repeat-lhc-emoji", repeat_emoji, False)
+            report.step("popup-repeat-lhc-emoji-held-layer", repeat_emoji, True)
             report.step("passive-overlays", passive_overlays, fatal=True)
             if extended:
                 report.step("popup-notepad-snippets", notepad_snippets, fatal=True)

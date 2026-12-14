@@ -57,6 +57,7 @@ pub fn dispatch() -> Result<bool, String> {
         return Ok(false);
     }
     let _lock = MapperLock::join_existing()?;
+    let _forwarder = super::hook::Hooks::forwarder()?;
     let mut ready = READY_MAGIC.to_vec();
     ready.extend(std::process::id().to_le_bytes());
     std::io::stdout()

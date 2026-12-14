@@ -255,12 +255,18 @@ class WindowsMapper:
             tap_and_expect(replacement, replacement)
             tap_and_expect("ctrl-z", initial)
             tap_and_expect("ctrl-y", replacement)
-            self.config({"rules": [
-                {"key": "KeyQ", "tapAction": "sys:undo"},
-                {"key": "KeyZ", "tapAction": "sys:redo"},
+            self.config({"layerKeymaps": {"select": {"keys": {"KeyQ": "sys:undo"}}}, "rules": [
+                {"key": "Tab", "layerId": "select"},
+                {"key": "ShiftLeft", "tapAction": "Enter"},
+                {"key": "Shift+Tab+KeyQ", "tapAction": "sys:redo"},
             ]})
-            tap_and_expect("q", initial)
-            tap_and_expect("z", replacement)
+            tap_and_expect("tab-q", initial)
+            self.press("shift")
+            try:
+                time.sleep(0.15)
+                tap_and_expect("tab-q", replacement)
+            finally:
+                self.release("shift")
         except StepFailed:
             (self.vm.logs / "notepad-undo-redo-failure.json").write_text(json.dumps(
                 {"notepad": state(), "mapper": self.mapper("status")}, ensure_ascii=False, indent=2))
@@ -269,7 +275,7 @@ class WindowsMapper:
         finally:
             self.receiver("notepad-close")
             self.reset()
-        return "Notepad: native Ctrl+Z/Ctrl+Y and mapped sys:undo/sys:redo both restore typed text"
+        return "Notepad: native Ctrl+Z/Ctrl+Y, Tab+Q Undo and pre-held Shift+Tab+Q Redo"
 
     def altgr(self):
         # A physical left Ctrl still maps to X. Windows' companion Ctrl for

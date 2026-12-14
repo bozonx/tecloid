@@ -17,7 +17,7 @@ use windows::Win32::Foundation::{LPARAM, LRESULT, WPARAM};
 use windows::Win32::System::LibraryLoader::GetModuleHandleW;
 use windows::Win32::System::Threading::GetCurrentThreadId;
 use windows::Win32::UI::WindowsAndMessaging::{
-    CallNextHookEx, DispatchMessageW, GetMessageW, HC_ACTION, HHOOK, KBDLLHOOKSTRUCT,
+    CallNextHookEx, DispatchMessageW, GetMessageW, HC_ACTION, HHOOK, HOOKPROC, KBDLLHOOKSTRUCT,
     LLKHF_EXTENDED, LLKHF_INJECTED, LLKHF_UP, LLMHF_INJECTED, MSG, MSLLHOOKSTRUCT, PM_NOREMOVE,
     PeekMessageW, PostThreadMessageW, SetWindowsHookExW, TranslateMessage, UnhookWindowsHookEx,
     WH_KEYBOARD_LL, WH_MOUSE_LL, WM_LBUTTONDOWN, WM_LBUTTONUP, WM_MBUTTONDOWN, WM_MBUTTONUP,
@@ -71,6 +71,10 @@ fn deliver(event: HookEvent) -> bool {
         .unwrap_or_else(|e| e.into_inner())
         .as_ref()
         .is_some_and(|sink| sink.send(event).is_ok())
+}
+
+unsafe extern "system" fn forward_keyboard(code: i32, wparam: WPARAM, lparam: LPARAM) -> LRESULT {
+    unsafe { CallNextHookEx(None, code, wparam, lparam) }
 }
 
 unsafe extern "system" fn keyboard_proc(code: i32, wparam: WPARAM, lparam: LPARAM) -> LRESULT {
@@ -180,13 +184,26 @@ pub(super) struct Hooks {
 }
 
 impl Hooks {
-    /// Install the hooks; events go to `sink` until the hooks are dropped.
-    pub(super) fn install(sink: mpsc::Sender<HookEvent>, mouse: bool) -> Result<Self, String> {
+    pub(super) fn install(mouse: bool) -> Result<Self, String> {
+        Self::start(mouse, Some(keyboard_proc))
+    }
+
+    /// A separate process at the head of the hook chain keeps key-down
+    /// events flowing when the mapper's own windows have the focus.
+    pub(super) fn forwarder() -> Result<Self, String> {
+        Self::start(false, Some(forward_keyboard))
+    }
+
+    pub(super) fn capture(&self, sink: mpsc::Sender<HookEvent>) {
+        forget_down();
         *SINK.lock().unwrap_or_else(|e| e.into_inner()) = Some(sink);
+    }
+
+    fn start(mouse: bool, keyboard_callback: HOOKPROC) -> Result<Self, String> {
         let (ready_tx, ready_rx) = mpsc::channel::<Result<u32, String>>();
         let join = thread::Builder::new()
             .name("tecloid-hook".into())
-            .spawn(move || run(ready_tx, mouse))
+            .spawn(move || run(ready_tx, mouse, keyboard_callback))
             .map_err(|error| format!("spawn hook thread: {error}"))?;
         let mut hooks = Self {
             thread_id: 0,
@@ -215,7 +232,7 @@ impl Drop for Hooks {
     }
 }
 
-fn run(ready: mpsc::Sender<Result<u32, String>>, mouse: bool) {
+fn run(ready: mpsc::Sender<Result<u32, String>>, mouse: bool, keyboard_callback: HOOKPROC) {
     let mut msg = MSG::default();
     // Create this thread's message queue before anyone posts WM_QUIT to it.
     let _ = unsafe { PeekMessageW(&mut msg, None, 0, 0, PM_NOREMOVE) };
@@ -223,14 +240,14 @@ fn run(ready: mpsc::Sender<Result<u32, String>>, mouse: bool) {
     let module = unsafe { GetModuleHandleW(None) }
         .ok()
         .map(|module| module.into());
-    let keyboard =
-        match unsafe { SetWindowsHookExW(WH_KEYBOARD_LL, Some(keyboard_proc), module, 0) } {
-            Ok(hook) => hook,
-            Err(error) => {
-                let _ = ready.send(Err(format!("install keyboard hook: {error}")));
-                return;
-            }
-        };
+    let keyboard = match unsafe { SetWindowsHookExW(WH_KEYBOARD_LL, keyboard_callback, module, 0) }
+    {
+        Ok(hook) => hook,
+        Err(error) => {
+            let _ = ready.send(Err(format!("install keyboard hook: {error}")));
+            return;
+        }
+    };
     let mouse_hook: Option<HHOOK> = if mouse {
         match unsafe { SetWindowsHookExW(WH_MOUSE_LL, Some(mouse_proc), module, 0) } {
             Ok(hook) => Some(hook),

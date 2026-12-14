@@ -73,7 +73,9 @@ pub const UINPUT_PATH: &str = "/dev/uinput";
 #[cfg(target_os = "windows")]
 pub use crate::mapper::windows::{type_unicode, type_unicode_with_progress};
 #[cfg(target_os = "windows")]
-pub use windows::{activate_window, check_text_input_access, register_local_text_window};
+pub use windows::{
+    activate_window, check_text_input_access, register_local_text_window, tray_window_was_active,
+};
 
 #[cfg(target_os = "linux")]
 use std::fs::{self, OpenOptions};

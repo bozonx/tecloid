@@ -13,6 +13,9 @@ public static class tecloidKeyTrace
     [DllImport("user32.dll")]
     public static extern IntPtr GetForegroundWindow();
 
+    [DllImport("user32.dll")]
+    public static extern bool IsWindowVisible(IntPtr hwnd);
+
     [DllImport("user32.dll", SetLastError = true)]
     public static extern bool LockWorkStation();
 

@@ -99,13 +99,13 @@ impl Engine {
     /// A held key that may still join a chord completed at `at`: pressed by
     /// then, within the combo window, and it printed nothing the chord cannot
     /// take back.
-    /// A modifier of a shortcut chord counts whenever it was pressed, as in
-    /// an ordinary shortcut.
+    /// A modifier can be held before the other keys of a chord, as in an
+    /// ordinary shortcut. Chords made entirely of modifiers still time out.
     fn chord_member_ready(&self, keys: &[KeyCode], member: KeyCode, at: Instant) -> bool {
         self.physical_down.contains(&member)
             && self.press_at.get(&member).is_some_and(|pressed| *pressed <= at)
             && !self.chord_member_leaked(member)
-            && ((is_modifier_key(member) && is_shortcut_chord(keys))
+            && ((is_modifier_key(member) && keys.iter().any(|key| !is_modifier_key(*key)))
                 || !self.chord_member_late(member, at))
     }
 

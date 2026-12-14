@@ -348,12 +348,16 @@ class Qmp:
             else:
                 self._keys([event[0]], event[1])
 
-    def click(self, x, y, button="left"):
-        """Click at (x, y), fractions of the screen size (usb-tablet)."""
+    def move_pointer(self, x, y):
+        """Move to (x, y), fractions of the screen size (usb-tablet)."""
         self.select_pointer(absolute=True)
         self.execute("input-send-event", events=[
             {"type": "abs", "data": {"axis": "x", "value": int(x * 32767)}},
             {"type": "abs", "data": {"axis": "y", "value": int(y * 32767)}}])
+
+    def click(self, x, y, button="left"):
+        """Click at (x, y), fractions of the screen size (usb-tablet)."""
+        self.move_pointer(x, y)
         time.sleep(0.2)
         self.pointer_button(button)
 

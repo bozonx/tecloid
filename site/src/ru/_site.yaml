@@ -21,6 +21,8 @@ themeConfig:
             link: 'linux-support'
           - text: 'Начало работы'
             link: 'getting-started'
+          - text: 'Интерфейс приложения'
+            link: 'interface'
       - text: 'Карта клавиш'
         items:
           - text: 'Карты клавиш'

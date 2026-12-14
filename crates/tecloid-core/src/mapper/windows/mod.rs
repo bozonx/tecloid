@@ -292,9 +292,11 @@ fn run(
         return Err("mapper start cancelled".into());
     }
     let _lock = MapperLock::acquire()?;
+    let hooks = Hooks::install(mouse)?;
+    // The guard installs its pass-through hook after ours. Input keeps
+    // passing through until both processes are ready.
     let _guard = guard::Session::start()?;
-    // Declared after the lock so the hooks are removed first on return.
-    let hooks = Hooks::install(events_tx, mouse)?;
+    hooks.capture(events_tx);
     let mut text_session = crate::text_input::job::Session::start();
     ready.store(true, Ordering::SeqCst);
     let _ = ready_tx.send(Ok(()));

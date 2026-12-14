@@ -49,6 +49,38 @@ pub fn activate_window(window: isize) -> Result<(), String> {
     }
 }
 
+/// Whether Settings was foreground before the taskbar or tray overflow took focus.
+pub fn tray_window_was_active(window: isize) -> bool {
+    let foreground = unsafe { GetForegroundWindow() };
+    let previous = BEFORE_TRAY.load(Ordering::Relaxed);
+    let active =
+        foreground.0 as isize == window || (is_notification_area(foreground) && previous == window);
+    log::debug!(
+        "tray foreground: hwnd={foreground:?} class={:?} previous={previous}/{:?} settings={window} active={active}",
+        window_class(foreground),
+        window_class(HWND(previous as _))
+    );
+    active
+}
+
+static BEFORE_TRAY: AtomicIsize = AtomicIsize::new(0);
+
+fn is_notification_area(window: HWND) -> bool {
+    matches!(
+        window_class(window).as_str(),
+        "Shell_TrayWnd"
+            | "Shell_SecondaryTrayWnd"
+            | "NotifyIconOverflowWindow"
+            | "TopLevelWindowForOverflowXamlIsland"
+            | "XamlExplorerHostIslandWindow"
+            | "ForegroundStaging"
+            // Explorer can briefly activate the desktop shell while handing
+            // foreground input to the notification overflow.
+            | "ApplicationManager_DesktopShellWindow"
+            | "Windows.UI.Input.InputSite.WindowClass"
+    )
+}
+
 /// Host process of UWP app frames; the app runs in a child window.
 const UWP_FRAME_HOST: &str = "ApplicationFrameHost.exe";
 /// Window classes of the shell that cover a monitor without being an
@@ -160,9 +192,12 @@ pub(crate) fn start_focus_events() -> bool {
     let thread = std::thread::Builder::new()
         .name("active-window-events".into())
         .spawn(move || {
-            let flags = WINEVENT_OUTOFCONTEXT | WINEVENT_SKIPOWNPROCESS;
-            let hooks = [EVENT_SYSTEM_FOREGROUND, EVENT_OBJECT_NAMECHANGE].map(|event| unsafe {
-                SetWinEventHook(event, event, None, Some(on_focus_event), 0, 0, flags)
+            let hooks = [EVENT_SYSTEM_FOREGROUND, EVENT_OBJECT_NAMECHANGE].map(|event| {
+                let mut flags = WINEVENT_OUTOFCONTEXT;
+                if event != EVENT_SYSTEM_FOREGROUND {
+                    flags |= WINEVENT_SKIPOWNPROCESS;
+                }
+                unsafe { SetWinEventHook(event, event, None, Some(on_focus_event), 0, 0, flags) }
             });
             let hooked = !hooks[0].is_invalid();
             let _ = sender.send(hooked.then(|| unsafe { GetCurrentThreadId() }));
@@ -216,6 +251,14 @@ unsafe extern "system" fn on_focus_event(
     _thread: u32,
     _time: u32,
 ) {
+    if event == EVENT_SYSTEM_FOREGROUND {
+        if !is_notification_area(window) && unsafe { IsWindowVisible(window) }.as_bool() {
+            BEFORE_TRAY.store(window.0 as isize, Ordering::Relaxed);
+        }
+        if window_pid(window) == std::process::id() {
+            return;
+        }
+    }
     let relevant = event == EVENT_SYSTEM_FOREGROUND
         || (object == OBJID_WINDOW.0
             && crate::active_window::titles_needed()
@@ -418,10 +461,13 @@ fn fullscreen_for_window(window: HWND) -> Option<bool> {
 }
 
 pub(crate) fn is_shell_window(window: HWND) -> bool {
+    SHELL_WINDOW_CLASSES.contains(&window_class(window).as_str())
+}
+
+fn window_class(window: HWND) -> String {
     let mut class = [0_u16; 64];
     let length = unsafe { GetClassNameW(window, &mut class) }.max(0) as usize;
-    let class = String::from_utf16_lossy(&class[..length]);
-    SHELL_WINDOW_CLASSES.contains(&class.as_str())
+    String::from_utf16_lossy(&class[..length])
 }
 
 fn client_rect_on_screen(window: HWND) -> Option<RECT> {

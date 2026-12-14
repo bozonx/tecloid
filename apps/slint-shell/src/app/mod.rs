@@ -93,29 +93,39 @@ fn unsupported_on_macos(action: &str) -> bool {
 
 impl App {
     /// Restore or activate visible settings. Only an active window toggles off.
-    fn reveal_tray_settings(&self, token: Option<&str>) -> bool {
+    fn reveal_tray_settings(&self, _token: Option<&str>) -> bool {
         use slint::winit_030::WinitWindowAccessor as _;
 
         self.settings
             .window()
             .with_winit_window(|native| {
-                #[cfg(target_os = "linux")]
-                match focus::reveal_tray_settings(native) {
-                    Ok(true) => return true,
-                    Ok(false) => {}
-                    Err(error) => log::warn!("tray settings reveal: {error}"),
+                #[cfg(target_os = "windows")]
+                {
+                    focus::reveal_tray_settings(native).unwrap_or_else(|error| {
+                        log::warn!("tray settings reveal: {error}");
+                        true
+                    })
                 }
-                let minimized = native.is_minimized() == Some(true);
-                if native.has_focus() && !minimized {
-                    return false;
+                #[cfg(not(target_os = "windows"))]
+                {
+                    #[cfg(target_os = "linux")]
+                    match focus::reveal_tray_settings(native) {
+                        Ok(true) => return true,
+                        Ok(false) => {}
+                        Err(error) => log::warn!("tray settings reveal: {error}"),
+                    }
+                    let minimized = native.is_minimized() == Some(true);
+                    if native.has_focus() && !minimized {
+                        return false;
+                    }
+                    if minimized {
+                        native.set_minimized(false);
+                    }
+                    if let Err(error) = self.focus.borrow_mut().activate(native, _token, false) {
+                        log::warn!("tray settings activation: {error}");
+                    }
+                    true
                 }
-                if minimized {
-                    native.set_minimized(false);
-                }
-                if let Err(error) = self.focus.borrow_mut().activate(native, token, false) {
-                    log::warn!("tray settings activation: {error}");
-                }
-                true
             })
             .unwrap_or(true)
     }

@@ -619,7 +619,7 @@ fn observe(app: &Rc<App>, window: Window) {
                 WindowEvent::Focused(false) => {
                     let had_focus = focused.replace(false);
                     if let Some(popup) = window.popup()
-                        && (!x11_popup || had_focus)
+                        && (!(x11_popup || cfg!(target_os = "windows")) || had_focus)
                     {
                         app.defer_hide(window);
                         app.run_pending_action(popup, true);

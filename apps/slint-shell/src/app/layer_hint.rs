@@ -86,6 +86,13 @@ impl App {
     }
 
     fn update_layer_hint(&self) {
+        #[cfg(target_os = "windows")]
+        if self.window(crate::command::Window::EMOJI).is_visible()
+            || self.window(crate::command::Window::QUICK).is_visible()
+        {
+            // A winit overlay can activate when shown again on Win32.
+            self.layer_hint.state.borrow_mut().dismiss();
+        }
         self.layer_hint.timer.stop();
         let now = Instant::now();
         let target = self

@@ -28,6 +28,32 @@ fn bundled_lhc_redo_consumes_shift() {
         ));
     }
 
+    for shift in [K::KEY_LEFTSHIFT, K::KEY_RIGHTSHIFT] {
+        let mut engine = Engine::new(&config);
+        let mut out = Vec::new();
+        let start = Instant::now();
+        for (key, down, ms) in [
+            (shift, true, 0),
+            (K::KEY_TAB, true, 150),
+            (K::KEY_Q, true, 170),
+            (K::KEY_Q, false, 190),
+            (K::KEY_TAB, false, 210),
+            (shift, false, 230),
+        ] {
+            let at = start + Duration::from_millis(ms);
+            engine.tick(at, &mut out);
+            engine.handle_key_event(key, down, at, &mut out);
+        }
+        let edits: Vec<_> = out
+            .iter()
+            .filter(|output| matches!(output, EngineOutput::EditShortcut { .. }))
+            .collect();
+        assert!(matches!(
+            edits.as_slice(),
+            [EngineOutput::EditShortcut { command: EditCommand::Redo, held, .. }] if held.is_empty()
+        ));
+    }
+
     let out = run(
         &mut Engine::new(&config),
         &[

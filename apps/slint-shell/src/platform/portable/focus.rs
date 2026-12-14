@@ -40,6 +40,25 @@ pub fn center_popup(window: &winit::window::Window) -> Result<(), String> {
     Ok(())
 }
 
+#[cfg(target_os = "windows")]
+pub fn reveal_tray_settings(window: &winit::window::Window) -> Result<bool, String> {
+    use windows::Win32::{
+        Foundation::HWND,
+        UI::WindowsAndMessaging::{IsIconic, SW_RESTORE, ShowWindow},
+    };
+
+    let handle = crate::text_editing::native_window_handle(window)
+        .ok_or("window does not have a Win32 handle")?;
+    let hwnd = HWND(handle as _);
+    if unsafe { IsIconic(hwnd) }.as_bool() {
+        let _ = unsafe { ShowWindow(hwnd, SW_RESTORE) };
+    } else if tecloid_core::platform::tray_window_was_active(handle) {
+        return Ok(false);
+    }
+    tecloid_core::platform::activate_window(handle)?;
+    Ok(true)
+}
+
 #[derive(Default)]
 pub struct Activation;
 

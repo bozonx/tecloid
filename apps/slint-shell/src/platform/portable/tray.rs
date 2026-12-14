@@ -118,13 +118,33 @@ pub fn start(dispatch: Dispatch) -> Result<Handle, Box<dyn std::error::Error>> {
     #[cfg(target_os = "windows")]
     {
         let click_dispatch = Arc::clone(&dispatch);
+        use std::sync::atomic::{AtomicBool, Ordering};
+
+        // The overflow can disappear before Explorer reports the release.
+        let pressed = AtomicBool::new(false);
         TrayIconEvent::set_event_handler(Some(move |event: TrayIconEvent| {
-            if let TrayIconEvent::Click {
-                button: MouseButton::Left,
-                button_state: MouseButtonState::Up,
-                ..
-            } = event
-            {
+            let toggle = match event {
+                TrayIconEvent::Click {
+                    button: MouseButton::Left,
+                    button_state: MouseButtonState::Down,
+                    ..
+                }
+                | TrayIconEvent::DoubleClick {
+                    button: MouseButton::Left,
+                    ..
+                } => {
+                    pressed.store(true, Ordering::Relaxed);
+                    true
+                }
+                TrayIconEvent::Click {
+                    button: MouseButton::Left,
+                    button_state: MouseButtonState::Up,
+                    ..
+                } => !pressed.swap(false, Ordering::Relaxed),
+                _ => false,
+            };
+            if toggle {
+                log::debug!("Windows tray click: {event:?}");
                 let _ = click_dispatch(Command::ToggleSettings, Source::Tray, Instant::now(), None);
             }
         }));

@@ -516,8 +516,10 @@ are listed in `schemas/names.v1.txt` as `device …`.
   chord's modifiers pressed until the layer trigger is released (Alt+Tab window
   switching). `extraKeyOrder` is editor display order only.
 - **Rules:** `key` is a physical key code string, or an array of ≥ 2 distinct
-  codes for a chord pressed within `timing.chordMs`. `+` is not allowed inside
-  `key`. A `hold` object must not be empty.
+  codes for a chord. Its non-modifier keys must be pressed within `timing.chordMs`
+  and its modifiers can already be held. The same timing window applies to
+  every key of an all-modifier chord. `+` is not allowed inside `key`.
+  A `hold` object must not be empty.
   Generic `Shift`/`Ctrl`/`Alt`/`Meta` match either side; physical codes take
   priority over overlapping generic ones. Several rules may share a key: the
   first enabled one whose `when` matches wins.

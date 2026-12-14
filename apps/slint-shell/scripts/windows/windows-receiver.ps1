@@ -292,6 +292,13 @@ $timer.Add_Tick({
                     Start-Process (Join-Path $env:WINDIR 'explorer.exe')
                 }
             }
+            'settings-window' {
+                $settingsHandle = if ($command.hwnd) {
+                    [IntPtr]([long]$command.hwnd)
+                } else {
+                    (Get-Process -Id ([int]$command.pid)).MainWindowHandle
+                }
+            }
             'tray' {
                 # Restrict UIA to Explorer's notification surfaces, avoiding our own UI thread.
                 $root = [System.Windows.Automation.AutomationElement]::RootElement
@@ -301,9 +308,12 @@ $timer.Add_Tick({
                     })
                 function Find-TecloidTrayIcons {
                     foreach ($surface in $surfaces) {
+                        $handle = [IntPtr]$surface.Current.NativeWindowHandle
+                        if ($surface.Current.IsOffscreen -or
+                            ($handle -ne [IntPtr]::Zero -and -not [tecloidKeyTrace]::IsWindowVisible($handle))) { continue }
                         foreach ($element in $surface.FindAll([System.Windows.Automation.TreeScope]::Descendants,
                             [System.Windows.Automation.Condition]::TrueCondition)) {
-                            if ($element.Current.Name.Trim() -notlike 'Tecloid*') { continue }
+                            if ($element.Current.IsOffscreen -or $element.Current.Name.Trim() -notlike 'Tecloid*') { continue }
                             $node = $element
                             for ($depth = 0; $node -and $depth -lt 12; $depth++) {
                                 if ($node.Current.AutomationId -like 'SystemTray*' -or
@@ -446,6 +456,11 @@ $timer.Add_Tick({
         if ($command.op -eq 'popup-message') {
             $response.visible = $null -ne $messagePosition
             $response.position = $messagePosition
+        }
+        if ($command.op -eq 'settings-window') {
+            $response.hwnd = $settingsHandle.ToInt64()
+            $response.visible = [tecloidKeyTrace]::IsWindowVisible($settingsHandle)
+            $response.active = $response.visible -and ([tecloidKeyTrace]::GetForegroundWindow() -eq $settingsHandle)
         }
         if ($command.op -eq 'tray') {
             $response.icon_count = $iconCount
