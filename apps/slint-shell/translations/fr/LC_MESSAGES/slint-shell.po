@@ -3146,14 +3146,14 @@ msgstr "Keymap : {}"
 msgid "Select All"
 msgstr "Tout sélectionner"
 
-msgid "Empty line above"
-msgstr "Ligne vide au-dessus"
+msgid "Insert empty line above"
+msgstr "Insérer une ligne vide au-dessus"
 
-msgid "End of next line"
-msgstr "Fin de la ligne suivante"
+msgid "Move to next line end"
+msgstr "Aller à la fin de la ligne suivante"
 
-msgid "End of previous line"
-msgstr "Fin de la ligne précédente"
+msgid "Move to previous line end"
+msgstr "Aller à la fin de la ligne précédente"
 
 msgid "Move 5 lines up"
 msgstr "Monter de 5 lignes"
@@ -3161,17 +3161,17 @@ msgstr "Monter de 5 lignes"
 msgid "Duplicate line"
 msgstr "Dupliquer la ligne"
 
-msgid "Space after next character"
-msgstr "Espace après le caractère suivant"
+msgid "Insert space after next character"
+msgstr "Insérer un espace après le caractère suivant"
 
-msgid "Empty line below"
-msgstr "Ligne vide en dessous"
+msgid "Insert empty line below"
+msgstr "Insérer une ligne vide en dessous"
 
-msgid "Cut word under cursor"
-msgstr "Couper le mot sous le curseur"
+msgid "Cut word"
+msgstr "Couper le mot"
 
-msgid "Copy word under cursor"
-msgstr "Copier le mot sous le curseur"
+msgid "Copy word"
+msgstr "Copier le mot"
 
 msgid "Paste on new line above"
 msgstr "Coller sur une nouvelle ligne au-dessus"
@@ -3179,11 +3179,11 @@ msgstr "Coller sur une nouvelle ligne au-dessus"
 msgid "Replace word with clipboard"
 msgstr "Remplacer le mot par le presse-papiers"
 
-msgid "Start of next line"
-msgstr "Début de la ligne suivante"
+msgid "Move to next line start"
+msgstr "Aller au début de la ligne suivante"
 
-msgid "Start of previous line"
-msgstr "Début de la ligne précédente"
+msgid "Move to previous line start"
+msgstr "Aller au début de la ligne précédente"
 
 msgid "Move 5 lines down"
 msgstr "Descendre de 5 lignes"
@@ -3218,14 +3218,14 @@ msgstr "Copier le texte de la ligne"
 msgid "Select line text"
 msgstr "Sélectionner le texte de la ligne"
 
-msgid "Select word under cursor"
-msgstr "Sélectionner le mot sous le curseur"
+msgid "Select word"
+msgstr "Sélectionner le mot"
 
-msgid "Replace to line start with clipboard"
-msgstr "Remplacer jusqu’au début de la ligne par le presse-papiers"
+msgid "Replace text to line start with clipboard"
+msgstr "Remplacer le texte jusqu’au début de la ligne par le presse-papiers"
 
-msgid "Replace to line end with clipboard"
-msgstr "Remplacer jusqu’à la fin de la ligne par le presse-papiers"
+msgid "Replace text to line end with clipboard"
+msgstr "Remplacer le texte jusqu’à la fin de la ligne par le presse-papiers"
 
 msgid "Replace line text with clipboard"
 msgstr "Remplacer le texte de la ligne par le presse-papiers"

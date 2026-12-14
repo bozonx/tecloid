@@ -3088,14 +3088,14 @@ msgstr "Keymap: {}"
 msgid "Select All"
 msgstr "ყველას მონიშვნა"
 
-msgid "Empty line above"
-msgstr "ცარიელი ხაზი ზემოთ"
+msgid "Insert empty line above"
+msgstr "ცარიელი ხაზის ჩასმა ზემოთ"
 
-msgid "End of next line"
-msgstr "შემდეგი ხაზის ბოლო"
+msgid "Move to next line end"
+msgstr "შემდეგი ხაზის ბოლოში"
 
-msgid "End of previous line"
-msgstr "წინა ხაზის ბოლო"
+msgid "Move to previous line end"
+msgstr "წინა ხაზის ბოლოში"
 
 msgid "Move 5 lines up"
 msgstr "5 ხაზით ზემოთ"
@@ -3103,17 +3103,17 @@ msgstr "5 ხაზით ზემოთ"
 msgid "Duplicate line"
 msgstr "დუბლიკატი ხაზი"
 
-msgid "Space after next character"
-msgstr "ჰარი შემდეგი სიმბოლოს შემდეგ"
+msgid "Insert space after next character"
+msgstr "ჰარის ჩასმა შემდეგი სიმბოლოს შემდეგ"
 
-msgid "Empty line below"
-msgstr "ცარიელი ხაზი ქვემოთ"
+msgid "Insert empty line below"
+msgstr "ცარიელი ხაზის ჩასმა ქვემოთ"
 
-msgid "Cut word under cursor"
-msgstr "კურსორქვეშა სიტყვის ამოჭრა"
+msgid "Cut word"
+msgstr "სიტყვის ამოჭრა"
 
-msgid "Copy word under cursor"
-msgstr "კურსორქვეშა სიტყვის კოპირება"
+msgid "Copy word"
+msgstr "სიტყვის კოპირება"
 
 msgid "Paste on new line above"
 msgstr "ჩასმა ახალ ხაზზე ზემოთ"
@@ -3121,11 +3121,11 @@ msgstr "ჩასმა ახალ ხაზზე ზემოთ"
 msgid "Replace word with clipboard"
 msgstr "სიტყვის ჩანაცვლება ბუფერიდან"
 
-msgid "Start of next line"
-msgstr "შემდეგი ხაზის დასაწყისი"
+msgid "Move to next line start"
+msgstr "შემდეგი ხაზის დასაწყისში"
 
-msgid "Start of previous line"
-msgstr "წინა ხაზის დასაწყისი"
+msgid "Move to previous line start"
+msgstr "წინა ხაზის დასაწყისში"
 
 msgid "Move 5 lines down"
 msgstr "5 ხაზით ქვემოთ"
@@ -3160,14 +3160,14 @@ msgstr "ხაზის ტექსტის კოპირება"
 msgid "Select line text"
 msgstr "ხაზის ტექსტის მონიშვნა"
 
-msgid "Select word under cursor"
-msgstr "კურსორქვეშა სიტყვის მონიშვნა"
+msgid "Select word"
+msgstr "სიტყვის მონიშვნა"
 
-msgid "Replace to line start with clipboard"
-msgstr "ჩანაცვლება ხაზის დასაწყისამდე ბუფერიდან"
+msgid "Replace text to line start with clipboard"
+msgstr "ტექსტის ჩანაცვლება ხაზის დასაწყისამდე ბუფერიდან"
 
-msgid "Replace to line end with clipboard"
-msgstr "ჩანაცვლება ხაზის ბოლომდე ბუფერიდან"
+msgid "Replace text to line end with clipboard"
+msgstr "ტექსტის ჩანაცვლება ხაზის ბოლომდე ბუფერიდან"
 
 msgid "Replace line text with clipboard"
 msgstr "ხაზის ტექსტის ჩანაცვლება ბუფერიდან"

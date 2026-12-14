@@ -5,6 +5,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 New entries go under `[Unreleased]`; `cargo release` turns it into a dated version section.
 
 ## [Unreleased]
+- Refined and logically grouped built-in macro display names across all UI languages and the Russian action reference.
 - On Windows, clicking the tray icon brings Settings to the foreground, hides focused Settings, or reopens them from the tray.
 - On Windows, repeating the Left Hand Control Emoji shortcut advances the page in the open popup.
 - Left Hand Control recognizes Redo when Shift is already held before pressing Tab+Q.

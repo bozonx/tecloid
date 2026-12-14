@@ -3093,14 +3093,14 @@ msgstr "Keymap: {}"
 msgid "Select All"
 msgstr "Összes kijelölése"
 
-msgid "Empty line above"
-msgstr "Üres sor fölötte"
+msgid "Insert empty line above"
+msgstr "Üres sor beszúrása fölé"
 
-msgid "End of next line"
-msgstr "Következő sor vége"
+msgid "Move to next line end"
+msgstr "Ugrás a következő sor végére"
 
-msgid "End of previous line"
-msgstr "Előző sor vége"
+msgid "Move to previous line end"
+msgstr "Ugrás az előző sor végére"
 
 msgid "Move 5 lines up"
 msgstr "5 sorral feljebb"
@@ -3108,17 +3108,17 @@ msgstr "5 sorral feljebb"
 msgid "Duplicate line"
 msgstr "Sor kettőzése"
 
-msgid "Space after next character"
-msgstr "Szóköz a következő karakter után"
+msgid "Insert space after next character"
+msgstr "Szóköz beszúrása a következő karakter után"
 
-msgid "Empty line below"
-msgstr "Üres sor alatta"
+msgid "Insert empty line below"
+msgstr "Üres sor beszúrása alá"
 
-msgid "Cut word under cursor"
-msgstr "Kurzor alatti szó kivágása"
+msgid "Cut word"
+msgstr "Szó kivágása"
 
-msgid "Copy word under cursor"
-msgstr "Kurzor alatti szó másolása"
+msgid "Copy word"
+msgstr "Szó másolása"
 
 msgid "Paste on new line above"
 msgstr "Beillesztés új sorba fölé"
@@ -3126,11 +3126,11 @@ msgstr "Beillesztés új sorba fölé"
 msgid "Replace word with clipboard"
 msgstr "Szó cseréje a vágólap tartalmára"
 
-msgid "Start of next line"
-msgstr "Következő sor eleje"
+msgid "Move to next line start"
+msgstr "Ugrás a következő sor elejére"
 
-msgid "Start of previous line"
-msgstr "Előző sor eleje"
+msgid "Move to previous line start"
+msgstr "Ugrás az előző sor elejére"
 
 msgid "Move 5 lines down"
 msgstr "5 sorral lejjebb"
@@ -3165,14 +3165,14 @@ msgstr "Sor szövegének másolása"
 msgid "Select line text"
 msgstr "Sor szövegének kijelölése"
 
-msgid "Select word under cursor"
-msgstr "Kurzor alatti szó kijelölése"
+msgid "Select word"
+msgstr "Szó kijelölése"
 
-msgid "Replace to line start with clipboard"
-msgstr "Csere a sor elejéig a vágólap tartalmára"
+msgid "Replace text to line start with clipboard"
+msgstr "Szöveg cseréje a sor elejéig a vágólap tartalmára"
 
-msgid "Replace to line end with clipboard"
-msgstr "Csere a sor végéig a vágólap tartalmára"
+msgid "Replace text to line end with clipboard"
+msgstr "Szöveg cseréje a sor végéig a vágólap tartalmára"
 
 msgid "Replace line text with clipboard"
 msgstr "Sor szövegének cseréje a vágólap tartalmára"

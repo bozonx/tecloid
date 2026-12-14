@@ -57,35 +57,35 @@ export global Locale {
         if m.id == "game-mode-manual-on" { return @tr("Game mode is on (set manually)"); }
         if m.id == "game-mode-manual-off" { return @tr("Game mode is off (set manually)"); }
         if m.id == "game-mode-in-development" { return @tr("Game mode is not available yet."); }
-        if m.id == "builtin-macro" && m.arg == "insertEmptyLineAbove" { return @tr("Empty line above"); }
-        if m.id == "builtin-macro" && m.arg == "goToNextLineEnd" { return @tr("End of next line"); }
-        if m.id == "builtin-macro" && m.arg == "goToPreviousLineEnd" { return @tr("End of previous line"); }
+        if m.id == "builtin-macro" && m.arg == "goToPreviousLineStart" { return @tr("Move to previous line start"); }
+        if m.id == "builtin-macro" && m.arg == "goToPreviousLineEnd" { return @tr("Move to previous line end"); }
+        if m.id == "builtin-macro" && m.arg == "goToNextLineStart" { return @tr("Move to next line start"); }
+        if m.id == "builtin-macro" && m.arg == "goToNextLineEnd" { return @tr("Move to next line end"); }
         if m.id == "builtin-macro" && m.arg == "goTo5LinesUp" { return @tr("Move 5 lines up"); }
-        if m.id == "builtin-macro" && m.arg == "duplicateLine" { return @tr("Duplicate line"); }
-        if m.id == "builtin-macro" && m.arg == "insertSpaceAfterNextChar" { return @tr("Space after next character"); }
-        if m.id == "builtin-macro" && m.arg == "insertEmptyLineBelow" { return @tr("Empty line below"); }
-        if m.id == "builtin-macro" && m.arg == "cutWord" { return @tr("Cut word under cursor"); }
-        if m.id == "builtin-macro" && m.arg == "copyWord" { return @tr("Copy word under cursor"); }
-        if m.id == "builtin-macro" && m.arg == "pasteOnNewLineAbove" { return @tr("Paste on new line above"); }
-        if m.id == "builtin-macro" && m.arg == "replaceWordWithClipboard" { return @tr("Replace word with clipboard"); }
-        if m.id == "builtin-macro" && m.arg == "goToNextLineStart" { return @tr("Start of next line"); }
-        if m.id == "builtin-macro" && m.arg == "goToPreviousLineStart" { return @tr("Start of previous line"); }
         if m.id == "builtin-macro" && m.arg == "goTo5LinesDown" { return @tr("Move 5 lines down"); }
+        if m.id == "builtin-macro" && m.arg == "insertEmptyLineAbove" { return @tr("Insert empty line above"); }
+        if m.id == "builtin-macro" && m.arg == "insertEmptyLineBelow" { return @tr("Insert empty line below"); }
+        if m.id == "builtin-macro" && m.arg == "duplicateLine" { return @tr("Duplicate line"); }
+        if m.id == "builtin-macro" && m.arg == "pasteOnNewLineAbove" { return @tr("Paste on new line above"); }
         if m.id == "builtin-macro" && m.arg == "pasteOnNewLineBelow" { return @tr("Paste on new line below"); }
+        if m.id == "builtin-macro" && m.arg == "insertSpaceAfterNextChar" { return @tr("Insert space after next character"); }
+        if m.id == "builtin-macro" && m.arg == "selectWord" { return @tr("Select word"); }
+        if m.id == "builtin-macro" && m.arg == "selectLineText" { return @tr("Select line text"); }
+        if m.id == "builtin-macro" && m.arg == "select5LinesUp" { return @tr("Select 5 lines up"); }
+        if m.id == "builtin-macro" && m.arg == "select5LinesDown" { return @tr("Select 5 lines down"); }
+        if m.id == "builtin-macro" && m.arg == "copyWord" { return @tr("Copy word"); }
+        if m.id == "builtin-macro" && m.arg == "copyToLineStart" { return @tr("Copy to line start"); }
+        if m.id == "builtin-macro" && m.arg == "copyToLineEnd" { return @tr("Copy to line end"); }
+        if m.id == "builtin-macro" && m.arg == "copyLineText" { return @tr("Copy line text"); }
+        if m.id == "builtin-macro" && m.arg == "cutWord" { return @tr("Cut word"); }
         if m.id == "builtin-macro" && m.arg == "cutToLineStart" { return @tr("Cut to line start"); }
         if m.id == "builtin-macro" && m.arg == "cutToLineEnd" { return @tr("Cut to line end"); }
         if m.id == "builtin-macro" && m.arg == "cutLineText" { return @tr("Cut line text"); }
         if m.id == "builtin-macro" && m.arg == "cutLine" { return @tr("Cut whole line"); }
-        if m.id == "builtin-macro" && m.arg == "select5LinesUp" { return @tr("Select 5 lines up"); }
-        if m.id == "builtin-macro" && m.arg == "copyToLineStart" { return @tr("Copy to line start"); }
-        if m.id == "builtin-macro" && m.arg == "copyToLineEnd" { return @tr("Copy to line end"); }
-        if m.id == "builtin-macro" && m.arg == "copyLineText" { return @tr("Copy line text"); }
-        if m.id == "builtin-macro" && m.arg == "selectLineText" { return @tr("Select line text"); }
-        if m.id == "builtin-macro" && m.arg == "selectWord" { return @tr("Select word under cursor"); }
-        if m.id == "builtin-macro" && m.arg == "replaceToLineStartWithClipboard" { return @tr("Replace to line start with clipboard"); }
-        if m.id == "builtin-macro" && m.arg == "replaceToLineEndWithClipboard" { return @tr("Replace to line end with clipboard"); }
+        if m.id == "builtin-macro" && m.arg == "replaceWordWithClipboard" { return @tr("Replace word with clipboard"); }
+        if m.id == "builtin-macro" && m.arg == "replaceToLineStartWithClipboard" { return @tr("Replace text to line start with clipboard"); }
+        if m.id == "builtin-macro" && m.arg == "replaceToLineEndWithClipboard" { return @tr("Replace text to line end with clipboard"); }
         if m.id == "builtin-macro" && m.arg == "replaceLineTextWithClipboard" { return @tr("Replace line text with clipboard"); }
-        if m.id == "builtin-macro" && m.arg == "select5LinesDown" { return @tr("Select 5 lines down"); }
         if m.id == "picker-action" && m.arg == "copy" { return @tr("Copy"); }
         if m.id == "picker-action" && m.arg == "cut" { return @tr("Cut"); }
         if m.id == "picker-action" && m.arg == "paste" { return @tr("Paste"); }

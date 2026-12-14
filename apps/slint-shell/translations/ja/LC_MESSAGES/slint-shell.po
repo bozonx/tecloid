@@ -3052,14 +3052,14 @@ msgstr "Keymap: {}"
 msgid "Select All"
 msgstr "すべて選択"
 
-msgid "Empty line above"
+msgid "Insert empty line above"
 msgstr "上に空行を挿入"
 
-msgid "End of next line"
-msgstr "次の行の末尾"
+msgid "Move to next line end"
+msgstr "次の行の末尾へ移動"
 
-msgid "End of previous line"
-msgstr "前の行の末尾"
+msgid "Move to previous line end"
+msgstr "前の行の末尾へ移動"
 
 msgid "Move 5 lines up"
 msgstr "5 行上へ"
@@ -3067,17 +3067,17 @@ msgstr "5 行上へ"
 msgid "Duplicate line"
 msgstr "行を複製"
 
-msgid "Space after next character"
-msgstr "次の文字の後にスペース"
+msgid "Insert space after next character"
+msgstr "次の文字の後にスペースを挿入"
 
-msgid "Empty line below"
+msgid "Insert empty line below"
 msgstr "下に空行を挿入"
 
-msgid "Cut word under cursor"
-msgstr "カーソル位置の単語を切り取り"
+msgid "Cut word"
+msgstr "単語を切り取り"
 
-msgid "Copy word under cursor"
-msgstr "カーソル位置の単語をコピー"
+msgid "Copy word"
+msgstr "単語をコピー"
 
 msgid "Paste on new line above"
 msgstr "上の新しい行に貼り付け"
@@ -3085,11 +3085,11 @@ msgstr "上の新しい行に貼り付け"
 msgid "Replace word with clipboard"
 msgstr "単語をクリップボードで置換"
 
-msgid "Start of next line"
-msgstr "次の行の先頭"
+msgid "Move to next line start"
+msgstr "次の行の先頭へ移動"
 
-msgid "Start of previous line"
-msgstr "前の行の先頭"
+msgid "Move to previous line start"
+msgstr "前の行の先頭へ移動"
 
 msgid "Move 5 lines down"
 msgstr "5 行下へ"
@@ -3124,14 +3124,14 @@ msgstr "行のテキストをコピー"
 msgid "Select line text"
 msgstr "行のテキストを選択"
 
-msgid "Select word under cursor"
-msgstr "カーソル位置の単語を選択"
+msgid "Select word"
+msgstr "単語を選択"
 
-msgid "Replace to line start with clipboard"
-msgstr "行頭までクリップボードで置換"
+msgid "Replace text to line start with clipboard"
+msgstr "行頭までのテキストをクリップボードで置換"
 
-msgid "Replace to line end with clipboard"
-msgstr "行末までクリップボードで置換"
+msgid "Replace text to line end with clipboard"
+msgstr "行末までのテキストをクリップボードで置換"
 
 msgid "Replace line text with clipboard"
 msgstr "行のテキストをクリップボードで置換"

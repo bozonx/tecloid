@@ -23,15 +23,27 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     ui.global::<Theme>().invoke_apply();
     slint_shell::select_ui_language("ru")?;
     let editor = ui.global::<MacroEditor>();
-    let name = ui
-        .global::<Locale>()
-        .invoke_text(editor.get_builtin_macros().row_data(0).unwrap().name);
-    assert_eq!(name, "Пустая строка выше");
+    let builtin_index = (0..editor.get_builtin_macros().row_count())
+        .find(|&i| editor.get_builtin_macros().row_data(i).unwrap().id == "insertEmptyLineAbove")
+        .unwrap();
+    let name = ui.global::<Locale>().invoke_text(
+        editor
+            .get_builtin_macros()
+            .row_data(builtin_index)
+            .unwrap()
+            .name,
+    );
+    assert_eq!(name, "Вставить пустую строку выше");
     slint_shell::select_ui_language("en")?;
     assert_eq!(
-        ui.global::<Locale>()
-            .invoke_text(editor.get_builtin_macros().row_data(0).unwrap().name),
-        "Empty line above"
+        ui.global::<Locale>().invoke_text(
+            editor
+                .get_builtin_macros()
+                .row_data(builtin_index)
+                .unwrap()
+                .name
+        ),
+        "Insert empty line above"
     );
     slint_shell::select_ui_language("ru")?;
     let copy_name = ui.global::<Locale>().invoke_text(slint_shell::ui::Message {
@@ -40,10 +52,10 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         count: 0,
         diagnostic_key: Default::default(),
     });
-    editor.invoke_clone_builtin(0, copy_name);
+    editor.invoke_clone_builtin(builtin_index as i32, copy_name);
     let first = |document: &Rc<Document>| document.read().keymap().macros[0].clone();
     assert_eq!(first(&document).steps.len(), 3);
-    assert_eq!(first(&document).name, "Пустая строка выше (копия)");
+    assert_eq!(first(&document).name, "Вставить пустую строку выше (копия)");
     assert_eq!(first(&document).id, "insertEmptyLineAboveCopy");
     editor.invoke_set_field(0, MacroField::Id, "insertEmptyLineAbove".into());
     wait_until("macro autosave", || !editor.get_has_unsaved_changes());

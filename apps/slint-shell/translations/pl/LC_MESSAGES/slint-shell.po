@@ -3120,14 +3120,14 @@ msgstr "Keymap: {}"
 msgid "Select All"
 msgstr "Zaznacz wszystko"
 
-msgid "Empty line above"
-msgstr "Pusty wiersz powyżej"
+msgid "Insert empty line above"
+msgstr "Wstaw pusty wiersz powyżej"
 
-msgid "End of next line"
-msgstr "Koniec następnego wiersza"
+msgid "Move to next line end"
+msgstr "Na koniec następnego wiersza"
 
-msgid "End of previous line"
-msgstr "Koniec poprzedniego wiersza"
+msgid "Move to previous line end"
+msgstr "Na koniec poprzedniego wiersza"
 
 msgid "Move 5 lines up"
 msgstr "5 wierszy w górę"
@@ -3135,17 +3135,17 @@ msgstr "5 wierszy w górę"
 msgid "Duplicate line"
 msgstr "Duplikuj wiersz"
 
-msgid "Space after next character"
-msgstr "Spacja po następnym znaku"
+msgid "Insert space after next character"
+msgstr "Wstaw spację po następnym znaku"
 
-msgid "Empty line below"
-msgstr "Pusty wiersz poniżej"
+msgid "Insert empty line below"
+msgstr "Wstaw pusty wiersz poniżej"
 
-msgid "Cut word under cursor"
-msgstr "Wytnij słowo pod kursorem"
+msgid "Cut word"
+msgstr "Wytnij słowo"
 
-msgid "Copy word under cursor"
-msgstr "Kopiuj słowo pod kursorem"
+msgid "Copy word"
+msgstr "Kopiuj słowo"
 
 msgid "Paste on new line above"
 msgstr "Wklej w nowym wierszu powyżej"
@@ -3153,11 +3153,11 @@ msgstr "Wklej w nowym wierszu powyżej"
 msgid "Replace word with clipboard"
 msgstr "Zastąp słowo zawartością schowka"
 
-msgid "Start of next line"
-msgstr "Początek następnego wiersza"
+msgid "Move to next line start"
+msgstr "Na początek następnego wiersza"
 
-msgid "Start of previous line"
-msgstr "Początek poprzedniego wiersza"
+msgid "Move to previous line start"
+msgstr "Na początek poprzedniego wiersza"
 
 msgid "Move 5 lines down"
 msgstr "5 wierszy w dół"
@@ -3192,14 +3192,14 @@ msgstr "Kopiuj tekst wiersza"
 msgid "Select line text"
 msgstr "Zaznacz tekst wiersza"
 
-msgid "Select word under cursor"
-msgstr "Zaznacz słowo pod kursorem"
+msgid "Select word"
+msgstr "Zaznacz słowo"
 
-msgid "Replace to line start with clipboard"
-msgstr "Zastąp do początku wiersza zawartością schowka"
+msgid "Replace text to line start with clipboard"
+msgstr "Zastąp tekst do początku wiersza zawartością schowka"
 
-msgid "Replace to line end with clipboard"
-msgstr "Zastąp do końca wiersza zawartością schowka"
+msgid "Replace text to line end with clipboard"
+msgstr "Zastąp tekst do końca wiersza zawartością schowka"
 
 msgid "Replace line text with clipboard"
 msgstr "Zastąp tekst wiersza zawartością schowka"

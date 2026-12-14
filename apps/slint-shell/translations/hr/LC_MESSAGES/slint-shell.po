@@ -3116,14 +3116,14 @@ msgstr "Keymap: {}"
 msgid "Select All"
 msgstr "Odaberi sve"
 
-msgid "Empty line above"
-msgstr "Prazan redak iznad"
+msgid "Insert empty line above"
+msgstr "Umetni prazan redak iznad"
 
-msgid "End of next line"
-msgstr "Kraj sljedećeg retka"
+msgid "Move to next line end"
+msgstr "Na kraj sljedećeg retka"
 
-msgid "End of previous line"
-msgstr "Kraj prethodnog retka"
+msgid "Move to previous line end"
+msgstr "Na kraj prethodnog retka"
 
 msgid "Move 5 lines up"
 msgstr "5 redaka gore"
@@ -3131,17 +3131,17 @@ msgstr "5 redaka gore"
 msgid "Duplicate line"
 msgstr "Dupliciraj redak"
 
-msgid "Space after next character"
-msgstr "Razmak nakon sljedećeg znaka"
+msgid "Insert space after next character"
+msgstr "Umetni razmak nakon sljedećeg znaka"
 
-msgid "Empty line below"
-msgstr "Prazan redak ispod"
+msgid "Insert empty line below"
+msgstr "Umetni prazan redak ispod"
 
-msgid "Cut word under cursor"
-msgstr "Izreži riječ pod pokazivačem"
+msgid "Cut word"
+msgstr "Izreži riječ"
 
-msgid "Copy word under cursor"
-msgstr "Kopiraj riječ pod pokazivačem"
+msgid "Copy word"
+msgstr "Kopiraj riječ"
 
 msgid "Paste on new line above"
 msgstr "Zalijepi u novi redak iznad"
@@ -3149,11 +3149,11 @@ msgstr "Zalijepi u novi redak iznad"
 msgid "Replace word with clipboard"
 msgstr "Zamijeni riječ međuspremnikom"
 
-msgid "Start of next line"
-msgstr "Početak sljedećeg retka"
+msgid "Move to next line start"
+msgstr "Na početak sljedećeg retka"
 
-msgid "Start of previous line"
-msgstr "Početak prethodnog retka"
+msgid "Move to previous line start"
+msgstr "Na početak prethodnog retka"
 
 msgid "Move 5 lines down"
 msgstr "5 redaka dolje"
@@ -3188,14 +3188,14 @@ msgstr "Kopiraj tekst retka"
 msgid "Select line text"
 msgstr "Odaberi tekst retka"
 
-msgid "Select word under cursor"
-msgstr "Odaberi riječ pod pokazivačem"
+msgid "Select word"
+msgstr "Odaberi riječ"
 
-msgid "Replace to line start with clipboard"
-msgstr "Zamijeni do početka retka međuspremnikom"
+msgid "Replace text to line start with clipboard"
+msgstr "Zamijeni tekst do početka retka međuspremnikom"
 
-msgid "Replace to line end with clipboard"
-msgstr "Zamijeni do kraja retka međuspremnikom"
+msgid "Replace text to line end with clipboard"
+msgstr "Zamijeni tekst do kraja retka međuspremnikom"
 
 msgid "Replace line text with clipboard"
 msgstr "Zamijeni tekst retka međuspremnikom"

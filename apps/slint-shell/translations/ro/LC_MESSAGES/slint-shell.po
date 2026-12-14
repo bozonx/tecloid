@@ -3129,14 +3129,14 @@ msgstr "Keymap: {}"
 msgid "Select All"
 msgstr "Selectează tot"
 
-msgid "Empty line above"
-msgstr "Linie goală deasupra"
+msgid "Insert empty line above"
+msgstr "Inserează linie goală deasupra"
 
-msgid "End of next line"
-msgstr "Sfârșitul liniei următoare"
+msgid "Move to next line end"
+msgstr "La sfârșitul liniei următoare"
 
-msgid "End of previous line"
-msgstr "Sfârșitul liniei anterioare"
+msgid "Move to previous line end"
+msgstr "La sfârșitul liniei anterioare"
 
 msgid "Move 5 lines up"
 msgstr "Sus cu 5 linii"
@@ -3144,17 +3144,17 @@ msgstr "Sus cu 5 linii"
 msgid "Duplicate line"
 msgstr "Duplică linia"
 
-msgid "Space after next character"
-msgstr "Spațiu după caracterul următor"
+msgid "Insert space after next character"
+msgstr "Inserează spațiu după caracterul următor"
 
-msgid "Empty line below"
-msgstr "Linie goală dedesubt"
+msgid "Insert empty line below"
+msgstr "Inserează linie goală dedesubt"
 
-msgid "Cut word under cursor"
-msgstr "Decupează cuvântul de sub cursor"
+msgid "Cut word"
+msgstr "Decupează cuvântul"
 
-msgid "Copy word under cursor"
-msgstr "Copiază cuvântul de sub cursor"
+msgid "Copy word"
+msgstr "Copiază cuvântul"
 
 msgid "Paste on new line above"
 msgstr "Lipește pe o linie nouă deasupra"
@@ -3162,11 +3162,11 @@ msgstr "Lipește pe o linie nouă deasupra"
 msgid "Replace word with clipboard"
 msgstr "Înlocuiește cuvântul cu clipboardul"
 
-msgid "Start of next line"
-msgstr "Începutul liniei următoare"
+msgid "Move to next line start"
+msgstr "La începutul liniei următoare"
 
-msgid "Start of previous line"
-msgstr "Începutul liniei anterioare"
+msgid "Move to previous line start"
+msgstr "La începutul liniei anterioare"
 
 msgid "Move 5 lines down"
 msgstr "Jos cu 5 linii"
@@ -3201,14 +3201,14 @@ msgstr "Copiază textul liniei"
 msgid "Select line text"
 msgstr "Selectează textul liniei"
 
-msgid "Select word under cursor"
-msgstr "Selectează cuvântul de sub cursor"
+msgid "Select word"
+msgstr "Selectează cuvântul"
 
-msgid "Replace to line start with clipboard"
-msgstr "Înlocuiește până la începutul liniei cu clipboardul"
+msgid "Replace text to line start with clipboard"
+msgstr "Înlocuiește textul până la începutul liniei cu clipboardul"
 
-msgid "Replace to line end with clipboard"
-msgstr "Înlocuiește până la sfârșitul liniei cu clipboardul"
+msgid "Replace text to line end with clipboard"
+msgstr "Înlocuiește textul până la sfârșitul liniei cu clipboardul"
 
 msgid "Replace line text with clipboard"
 msgstr "Înlocuiește textul liniei cu clipboardul"

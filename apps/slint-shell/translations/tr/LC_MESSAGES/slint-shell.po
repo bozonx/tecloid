@@ -3091,14 +3091,14 @@ msgstr "Keymap: {}"
 msgid "Select All"
 msgstr "Tümünü seç"
 
-msgid "Empty line above"
-msgstr "Üste boş satır"
+msgid "Insert empty line above"
+msgstr "Üste boş satır ekle"
 
-msgid "End of next line"
-msgstr "Sonraki satırın sonu"
+msgid "Move to next line end"
+msgstr "Sonraki satırın sonuna git"
 
-msgid "End of previous line"
-msgstr "Önceki satırın sonu"
+msgid "Move to previous line end"
+msgstr "Önceki satırın sonuna git"
 
 msgid "Move 5 lines up"
 msgstr "5 satır yukarı"
@@ -3106,17 +3106,17 @@ msgstr "5 satır yukarı"
 msgid "Duplicate line"
 msgstr "Satırı çoğalt"
 
-msgid "Space after next character"
-msgstr "Sonraki karakterden sonra boşluk"
+msgid "Insert space after next character"
+msgstr "Sonraki karakterden sonra boşluk ekle"
 
-msgid "Empty line below"
-msgstr "Alta boş satır"
+msgid "Insert empty line below"
+msgstr "Alta boş satır ekle"
 
-msgid "Cut word under cursor"
-msgstr "İmleçteki kelimeyi kes"
+msgid "Cut word"
+msgstr "Kelimeyi kes"
 
-msgid "Copy word under cursor"
-msgstr "İmleçteki kelimeyi kopyala"
+msgid "Copy word"
+msgstr "Kelimeyi kopyala"
 
 msgid "Paste on new line above"
 msgstr "Üstte yeni satıra yapıştır"
@@ -3124,11 +3124,11 @@ msgstr "Üstte yeni satıra yapıştır"
 msgid "Replace word with clipboard"
 msgstr "Kelimeyi panodakiyle değiştir"
 
-msgid "Start of next line"
-msgstr "Sonraki satırın başı"
+msgid "Move to next line start"
+msgstr "Sonraki satırın başına git"
 
-msgid "Start of previous line"
-msgstr "Önceki satırın başı"
+msgid "Move to previous line start"
+msgstr "Önceki satırın başına git"
 
 msgid "Move 5 lines down"
 msgstr "5 satır aşağı"
@@ -3163,14 +3163,14 @@ msgstr "Satır metnini kopyala"
 msgid "Select line text"
 msgstr "Satır metnini seç"
 
-msgid "Select word under cursor"
-msgstr "İmleçteki kelimeyi seç"
+msgid "Select word"
+msgstr "Kelimeyi seç"
 
-msgid "Replace to line start with clipboard"
-msgstr "Satır başına kadar panodakiyle değiştir"
+msgid "Replace text to line start with clipboard"
+msgstr "Satır başına kadar olan metni panodakiyle değiştir"
 
-msgid "Replace to line end with clipboard"
-msgstr "Satır sonuna kadar panodakiyle değiştir"
+msgid "Replace text to line end with clipboard"
+msgstr "Satır sonuna kadar olan metni panodakiyle değiştir"
 
 msgid "Replace line text with clipboard"
 msgstr "Satır metnini panodakiyle değiştir"

@@ -3115,14 +3115,14 @@ msgstr "Keymap: {}"
 msgid "Select All"
 msgstr "Επιλογή όλων"
 
-msgid "Empty line above"
-msgstr "Κενή γραμμή από πάνω"
+msgid "Insert empty line above"
+msgstr "Εισαγωγή κενής γραμμής από πάνω"
 
-msgid "End of next line"
-msgstr "Τέλος επόμενης γραμμής"
+msgid "Move to next line end"
+msgstr "Στο τέλος της επόμενης γραμμής"
 
-msgid "End of previous line"
-msgstr "Τέλος προηγούμενης γραμμής"
+msgid "Move to previous line end"
+msgstr "Στο τέλος της προηγούμενης γραμμής"
 
 msgid "Move 5 lines up"
 msgstr "5 γραμμές πάνω"
@@ -3130,17 +3130,17 @@ msgstr "5 γραμμές πάνω"
 msgid "Duplicate line"
 msgstr "Διπλασιασμός γραμμής"
 
-msgid "Space after next character"
-msgstr "Κενό μετά τον επόμενο χαρακτήρα"
+msgid "Insert space after next character"
+msgstr "Εισαγωγή κενού μετά τον επόμενο χαρακτήρα"
 
-msgid "Empty line below"
-msgstr "Κενή γραμμή από κάτω"
+msgid "Insert empty line below"
+msgstr "Εισαγωγή κενής γραμμής από κάτω"
 
-msgid "Cut word under cursor"
-msgstr "Αποκοπή λέξης κάτω από τον δρομέα"
+msgid "Cut word"
+msgstr "Αποκοπή λέξης"
 
-msgid "Copy word under cursor"
-msgstr "Αντιγραφή λέξης κάτω από τον δρομέα"
+msgid "Copy word"
+msgstr "Αντιγραφή λέξης"
 
 msgid "Paste on new line above"
 msgstr "Επικόλληση σε νέα γραμμή από πάνω"
@@ -3148,11 +3148,11 @@ msgstr "Επικόλληση σε νέα γραμμή από πάνω"
 msgid "Replace word with clipboard"
 msgstr "Αντικατάσταση λέξης με το πρόχειρο"
 
-msgid "Start of next line"
-msgstr "Αρχή επόμενης γραμμής"
+msgid "Move to next line start"
+msgstr "Στην αρχή της επόμενης γραμμής"
 
-msgid "Start of previous line"
-msgstr "Αρχή προηγούμενης γραμμής"
+msgid "Move to previous line start"
+msgstr "Στην αρχή της προηγούμενης γραμμής"
 
 msgid "Move 5 lines down"
 msgstr "5 γραμμές κάτω"
@@ -3187,14 +3187,14 @@ msgstr "Αντιγραφή κειμένου γραμμής"
 msgid "Select line text"
 msgstr "Επιλογή κειμένου γραμμής"
 
-msgid "Select word under cursor"
-msgstr "Επιλογή λέξης κάτω από τον δρομέα"
+msgid "Select word"
+msgstr "Επιλογή λέξης"
 
-msgid "Replace to line start with clipboard"
-msgstr "Αντικατάσταση έως την αρχή της γραμμής με το πρόχειρο"
+msgid "Replace text to line start with clipboard"
+msgstr "Αντικατάσταση κειμένου έως την αρχή της γραμμής με το πρόχειρο"
 
-msgid "Replace to line end with clipboard"
-msgstr "Αντικατάσταση έως το τέλος της γραμμής με το πρόχειρο"
+msgid "Replace text to line end with clipboard"
+msgstr "Αντικατάσταση κειμένου έως το τέλος της γραμμής με το πρόχειρο"
 
 msgid "Replace line text with clipboard"
 msgstr "Αντικατάσταση κειμένου γραμμής με το πρόχειρο"

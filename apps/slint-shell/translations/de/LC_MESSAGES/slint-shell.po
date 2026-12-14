@@ -3161,14 +3161,14 @@ msgstr "Keymap: {}"
 msgid "Select All"
 msgstr "Alles auswählen"
 
-msgid "Empty line above"
-msgstr "Leerzeile darüber"
+msgid "Insert empty line above"
+msgstr "Leerzeile darüber einfügen"
 
-msgid "End of next line"
-msgstr "Ende der nächsten Zeile"
+msgid "Move to next line end"
+msgstr "Zum Ende der nächsten Zeile"
 
-msgid "End of previous line"
-msgstr "Ende der vorherigen Zeile"
+msgid "Move to previous line end"
+msgstr "Zum Ende der vorherigen Zeile"
 
 msgid "Move 5 lines up"
 msgstr "5 Zeilen nach oben"
@@ -3176,17 +3176,17 @@ msgstr "5 Zeilen nach oben"
 msgid "Duplicate line"
 msgstr "Zeile duplizieren"
 
-msgid "Space after next character"
-msgstr "Leerzeichen nach dem nächsten Zeichen"
+msgid "Insert space after next character"
+msgstr "Leerzeichen nach dem nächsten Zeichen einfügen"
 
-msgid "Empty line below"
-msgstr "Leerzeile darunter"
+msgid "Insert empty line below"
+msgstr "Leerzeile darunter einfügen"
 
-msgid "Cut word under cursor"
-msgstr "Wort unter dem Cursor ausschneiden"
+msgid "Cut word"
+msgstr "Wort ausschneiden"
 
-msgid "Copy word under cursor"
-msgstr "Wort unter dem Cursor kopieren"
+msgid "Copy word"
+msgstr "Wort kopieren"
 
 msgid "Paste on new line above"
 msgstr "In neuer Zeile darüber einfügen"
@@ -3194,11 +3194,11 @@ msgstr "In neuer Zeile darüber einfügen"
 msgid "Replace word with clipboard"
 msgstr "Wort durch Zwischenablage ersetzen"
 
-msgid "Start of next line"
-msgstr "Anfang der nächsten Zeile"
+msgid "Move to next line start"
+msgstr "Zum Anfang der nächsten Zeile"
 
-msgid "Start of previous line"
-msgstr "Anfang der vorherigen Zeile"
+msgid "Move to previous line start"
+msgstr "Zum Anfang der vorherigen Zeile"
 
 msgid "Move 5 lines down"
 msgstr "5 Zeilen nach unten"
@@ -3233,14 +3233,14 @@ msgstr "Zeilentext kopieren"
 msgid "Select line text"
 msgstr "Zeilentext auswählen"
 
-msgid "Select word under cursor"
-msgstr "Wort unter dem Cursor auswählen"
+msgid "Select word"
+msgstr "Wort auswählen"
 
-msgid "Replace to line start with clipboard"
-msgstr "Bis Zeilenanfang durch Zwischenablage ersetzen"
+msgid "Replace text to line start with clipboard"
+msgstr "Text bis Zeilenanfang durch Zwischenablage ersetzen"
 
-msgid "Replace to line end with clipboard"
-msgstr "Bis Zeilenende durch Zwischenablage ersetzen"
+msgid "Replace text to line end with clipboard"
+msgstr "Text bis Zeilenende durch Zwischenablage ersetzen"
 
 msgid "Replace line text with clipboard"
 msgstr "Zeilentext durch Zwischenablage ersetzen"

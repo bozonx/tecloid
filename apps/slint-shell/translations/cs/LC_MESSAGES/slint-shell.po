@@ -3110,14 +3110,14 @@ msgstr "Keymap: {}"
 msgid "Select All"
 msgstr "Vybrat vše"
 
-msgid "Empty line above"
-msgstr "Prázdný řádek nad"
+msgid "Insert empty line above"
+msgstr "Vložit prázdný řádek nad"
 
-msgid "End of next line"
-msgstr "Konec dalšího řádku"
+msgid "Move to next line end"
+msgstr "Na konec dalšího řádku"
 
-msgid "End of previous line"
-msgstr "Konec předchozího řádku"
+msgid "Move to previous line end"
+msgstr "Na konec předchozího řádku"
 
 msgid "Move 5 lines up"
 msgstr "O 5 řádků nahoru"
@@ -3125,17 +3125,17 @@ msgstr "O 5 řádků nahoru"
 msgid "Duplicate line"
 msgstr "Duplikovat řádek"
 
-msgid "Space after next character"
-msgstr "Mezera za dalším znakem"
+msgid "Insert space after next character"
+msgstr "Vložit mezeru za dalším znakem"
 
-msgid "Empty line below"
-msgstr "Prázdný řádek pod"
+msgid "Insert empty line below"
+msgstr "Vložit prázdný řádek pod"
 
-msgid "Cut word under cursor"
-msgstr "Vyjmout slovo pod kurzorem"
+msgid "Cut word"
+msgstr "Vyjmout slovo"
 
-msgid "Copy word under cursor"
-msgstr "Kopírovat slovo pod kurzorem"
+msgid "Copy word"
+msgstr "Kopírovat slovo"
 
 msgid "Paste on new line above"
 msgstr "Vložit na nový řádek nad"
@@ -3143,11 +3143,11 @@ msgstr "Vložit na nový řádek nad"
 msgid "Replace word with clipboard"
 msgstr "Nahradit slovo schránkou"
 
-msgid "Start of next line"
-msgstr "Začátek dalšího řádku"
+msgid "Move to next line start"
+msgstr "Na začátek dalšího řádku"
 
-msgid "Start of previous line"
-msgstr "Začátek předchozího řádku"
+msgid "Move to previous line start"
+msgstr "Na začátek předchozího řádku"
 
 msgid "Move 5 lines down"
 msgstr "O 5 řádků dolů"
@@ -3182,14 +3182,14 @@ msgstr "Kopírovat text řádku"
 msgid "Select line text"
 msgstr "Vybrat text řádku"
 
-msgid "Select word under cursor"
-msgstr "Vybrat slovo pod kurzorem"
+msgid "Select word"
+msgstr "Vybrat slovo"
 
-msgid "Replace to line start with clipboard"
-msgstr "Nahradit po začátek řádku schránkou"
+msgid "Replace text to line start with clipboard"
+msgstr "Nahradit text po začátek řádku schránkou"
 
-msgid "Replace to line end with clipboard"
-msgstr "Nahradit po konec řádku schránkou"
+msgid "Replace text to line end with clipboard"
+msgstr "Nahradit text po konec řádku schránkou"
 
 msgid "Replace line text with clipboard"
 msgstr "Nahradit text řádku schránkou"

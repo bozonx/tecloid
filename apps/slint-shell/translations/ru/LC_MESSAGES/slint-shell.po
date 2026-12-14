@@ -2827,13 +2827,13 @@ msgstr "Keymap: {}"
 msgid "Select All"
 msgstr "Выделить всё"
 
-msgid "Empty line above"
-msgstr "Пустая строка выше"
+msgid "Insert empty line above"
+msgstr "Вставить пустую строку выше"
 
-msgid "End of next line"
+msgid "Move to next line end"
 msgstr "В конец следующей строки"
 
-msgid "End of previous line"
+msgid "Move to previous line end"
 msgstr "В конец предыдущей строки"
 
 msgid "Move 5 lines up"
@@ -2842,35 +2842,35 @@ msgstr "Вверх на 5 строк"
 msgid "Duplicate line"
 msgstr "Дублировать строку"
 
-msgid "Space after next character"
-msgstr "Пробел после следующего символа"
+msgid "Insert space after next character"
+msgstr "Вставить пробел после следующего символа"
 
-msgid "Empty line below"
-msgstr "Пустая строка ниже"
+msgid "Insert empty line below"
+msgstr "Вставить пустую строку ниже"
 
-msgid "Cut word under cursor"
-msgstr "Вырезать слово под курсором"
+msgid "Cut word"
+msgstr "Вырезать слово"
 
-msgid "Copy word under cursor"
-msgstr "Копировать слово под курсором"
+msgid "Copy word"
+msgstr "Копировать слово"
 
 msgid "Paste on new line above"
-msgstr "Вставить строкой выше"
+msgstr "Вставить на новой строке выше"
 
 msgid "Replace word with clipboard"
-msgstr "Заменить слово из буфера обмена"
+msgstr "Вставить вместо слова"
 
-msgid "Start of next line"
+msgid "Move to next line start"
 msgstr "В начало следующей строки"
 
-msgid "Start of previous line"
+msgid "Move to previous line start"
 msgstr "В начало предыдущей строки"
 
 msgid "Move 5 lines down"
 msgstr "Вниз на 5 строк"
 
 msgid "Paste on new line below"
-msgstr "Вставить строкой ниже"
+msgstr "Вставить на новой строке ниже"
 
 msgid "Cut to line start"
 msgstr "Вырезать до начала строки"
@@ -2899,17 +2899,17 @@ msgstr "Копировать текст строки"
 msgid "Select line text"
 msgstr "Выделить текст строки"
 
-msgid "Select word under cursor"
-msgstr "Выделить слово под курсором"
+msgid "Select word"
+msgstr "Выделить слово"
 
-msgid "Replace to line start with clipboard"
-msgstr "Заменить до начала строки из буфера обмена"
+msgid "Replace text to line start with clipboard"
+msgstr "Вставить вместо текста до начала строки"
 
-msgid "Replace to line end with clipboard"
-msgstr "Заменить до конца строки из буфера обмена"
+msgid "Replace text to line end with clipboard"
+msgstr "Вставить вместо текста до конца строки"
 
 msgid "Replace line text with clipboard"
-msgstr "Заменить текст строки из буфера обмена"
+msgstr "Вставить вместо текста строки"
 
 msgid "Select 5 lines down"
 msgstr "Выделить 5 строк вниз"

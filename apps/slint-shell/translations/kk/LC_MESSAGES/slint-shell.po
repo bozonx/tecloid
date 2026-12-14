@@ -3088,13 +3088,13 @@ msgstr "Keymap: {}"
 msgid "Select All"
 msgstr "Барлығын таңдау"
 
-msgid "Empty line above"
-msgstr "Жоғарыда бос жол"
+msgid "Insert empty line above"
+msgstr "Жоғарыда бос жол қою"
 
-msgid "End of next line"
+msgid "Move to next line end"
 msgstr "Келесі жолдың соңына"
 
-msgid "End of previous line"
+msgid "Move to previous line end"
 msgstr "Алдыңғы жолдың соңына"
 
 msgid "Move 5 lines up"
@@ -3103,17 +3103,17 @@ msgstr "5 жол жоғары"
 msgid "Duplicate line"
 msgstr "Жолды қайталау"
 
-msgid "Space after next character"
-msgstr "Келесі таңбадан кейін бос орын"
+msgid "Insert space after next character"
+msgstr "Келесі таңбадан кейін бос орын қою"
 
-msgid "Empty line below"
-msgstr "Төменде бос жол"
+msgid "Insert empty line below"
+msgstr "Төменде бос жол қою"
 
-msgid "Cut word under cursor"
-msgstr "Курсор астындағы сөзді қиып алу"
+msgid "Cut word"
+msgstr "Сөзді қиып алу"
 
-msgid "Copy word under cursor"
-msgstr "Курсор астындағы сөзді көшіру"
+msgid "Copy word"
+msgstr "Сөзді көшіру"
 
 msgid "Paste on new line above"
 msgstr "Жоғарыдағы жаңа жолға қою"
@@ -3121,10 +3121,10 @@ msgstr "Жоғарыдағы жаңа жолға қою"
 msgid "Replace word with clipboard"
 msgstr "Сөзді алмасу буферімен ауыстыру"
 
-msgid "Start of next line"
+msgid "Move to next line start"
 msgstr "Келесі жолдың басына"
 
-msgid "Start of previous line"
+msgid "Move to previous line start"
 msgstr "Алдыңғы жолдың басына"
 
 msgid "Move 5 lines down"
@@ -3160,14 +3160,14 @@ msgstr "Жол мәтінін көшіру"
 msgid "Select line text"
 msgstr "Жол мәтінін ерекшелеу"
 
-msgid "Select word under cursor"
-msgstr "Курсор астындағы сөзді ерекшелеу"
+msgid "Select word"
+msgstr "Сөзді ерекшелеу"
 
-msgid "Replace to line start with clipboard"
-msgstr "Жол басына дейін алмасу буферімен ауыстыру"
+msgid "Replace text to line start with clipboard"
+msgstr "Жол басына дейінгі мәтінді алмасу буферімен ауыстыру"
 
-msgid "Replace to line end with clipboard"
-msgstr "Жол соңына дейін алмасу буферімен ауыстыру"
+msgid "Replace text to line end with clipboard"
+msgstr "Жол соңына дейінгі мәтінді алмасу буферімен ауыстыру"
 
 msgid "Replace line text with clipboard"
 msgstr "Жол мәтінін алмасу буферімен ауыстыру"

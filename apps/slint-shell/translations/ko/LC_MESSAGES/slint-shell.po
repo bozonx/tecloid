@@ -3044,14 +3044,14 @@ msgstr "Keymap: {}"
 msgid "Select All"
 msgstr "모두 선택"
 
-msgid "Empty line above"
-msgstr "위에 빈 줄"
+msgid "Insert empty line above"
+msgstr "위에 빈 줄 삽입"
 
-msgid "End of next line"
-msgstr "다음 줄 끝"
+msgid "Move to next line end"
+msgstr "다음 줄 끝으로 이동"
 
-msgid "End of previous line"
-msgstr "이전 줄 끝"
+msgid "Move to previous line end"
+msgstr "이전 줄 끝으로 이동"
 
 msgid "Move 5 lines up"
 msgstr "5줄 위로"
@@ -3059,17 +3059,17 @@ msgstr "5줄 위로"
 msgid "Duplicate line"
 msgstr "줄 복제"
 
-msgid "Space after next character"
-msgstr "다음 문자 뒤에 공백"
+msgid "Insert space after next character"
+msgstr "다음 문자 뒤에 공백 삽입"
 
-msgid "Empty line below"
-msgstr "아래 빈 줄"
+msgid "Insert empty line below"
+msgstr "아래에 빈 줄 삽입"
 
-msgid "Cut word under cursor"
-msgstr "커서 위치의 단어 잘라내기"
+msgid "Cut word"
+msgstr "단어 잘라내기"
 
-msgid "Copy word under cursor"
-msgstr "커서 위치의 단어 복사"
+msgid "Copy word"
+msgstr "단어 복사"
 
 msgid "Paste on new line above"
 msgstr "위쪽 새 줄에 붙여넣기"
@@ -3077,11 +3077,11 @@ msgstr "위쪽 새 줄에 붙여넣기"
 msgid "Replace word with clipboard"
 msgstr "단어를 클립보드로 바꾸기"
 
-msgid "Start of next line"
-msgstr "다음 줄 시작"
+msgid "Move to next line start"
+msgstr "다음 줄 처음으로 이동"
 
-msgid "Start of previous line"
-msgstr "이전 줄 시작"
+msgid "Move to previous line start"
+msgstr "이전 줄 처음으로 이동"
 
 msgid "Move 5 lines down"
 msgstr "5줄 아래로"
@@ -3116,14 +3116,14 @@ msgstr "줄 텍스트 복사"
 msgid "Select line text"
 msgstr "줄 텍스트 선택"
 
-msgid "Select word under cursor"
-msgstr "커서 위치의 단어 선택"
+msgid "Select word"
+msgstr "단어 선택"
 
-msgid "Replace to line start with clipboard"
-msgstr "줄 시작까지 클립보드로 바꾸기"
+msgid "Replace text to line start with clipboard"
+msgstr "줄 시작까지의 텍스트를 클립보드로 바꾸기"
 
-msgid "Replace to line end with clipboard"
-msgstr "줄 끝까지 클립보드로 바꾸기"
+msgid "Replace text to line end with clipboard"
+msgstr "줄 끝까지의 텍스트를 클립보드로 바꾸기"
 
 msgid "Replace line text with clipboard"
 msgstr "줄 텍스트를 클립보드로 바꾸기"

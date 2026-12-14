@@ -3044,14 +3044,14 @@ msgstr "Keymap：{}"
 msgid "Select All"
 msgstr "全选"
 
-msgid "Empty line above"
-msgstr "上方插入空行"
+msgid "Insert empty line above"
+msgstr "在上方插入空行"
 
-msgid "End of next line"
-msgstr "下一行末尾"
+msgid "Move to next line end"
+msgstr "移到下一行末尾"
 
-msgid "End of previous line"
-msgstr "上一行末尾"
+msgid "Move to previous line end"
+msgstr "移到上一行末尾"
 
 msgid "Move 5 lines up"
 msgstr "上移 5 行"
@@ -3059,17 +3059,17 @@ msgstr "上移 5 行"
 msgid "Duplicate line"
 msgstr "复制当前行"
 
-msgid "Space after next character"
-msgstr "在下一个字符后加空格"
+msgid "Insert space after next character"
+msgstr "在下一个字符后插入空格"
 
-msgid "Empty line below"
-msgstr "下方插入空行"
+msgid "Insert empty line below"
+msgstr "在下方插入空行"
 
-msgid "Cut word under cursor"
-msgstr "剪切光标处的单词"
+msgid "Cut word"
+msgstr "剪切单词"
 
-msgid "Copy word under cursor"
-msgstr "复制光标处的单词"
+msgid "Copy word"
+msgstr "复制单词"
 
 msgid "Paste on new line above"
 msgstr "粘贴到上方新行"
@@ -3077,11 +3077,11 @@ msgstr "粘贴到上方新行"
 msgid "Replace word with clipboard"
 msgstr "用剪贴板替换单词"
 
-msgid "Start of next line"
-msgstr "下一行开头"
+msgid "Move to next line start"
+msgstr "移到下一行开头"
 
-msgid "Start of previous line"
-msgstr "上一行开头"
+msgid "Move to previous line start"
+msgstr "移到上一行开头"
 
 msgid "Move 5 lines down"
 msgstr "下移 5 行"
@@ -3116,14 +3116,14 @@ msgstr "复制行文本"
 msgid "Select line text"
 msgstr "选择行文本"
 
-msgid "Select word under cursor"
-msgstr "选择光标处的单词"
+msgid "Select word"
+msgstr "选择单词"
 
-msgid "Replace to line start with clipboard"
-msgstr "用剪贴板替换到行首"
+msgid "Replace text to line start with clipboard"
+msgstr "用剪贴板替换到行首的文本"
 
-msgid "Replace to line end with clipboard"
-msgstr "用剪贴板替换到行尾"
+msgid "Replace text to line end with clipboard"
+msgstr "用剪贴板替换到行尾的文本"
 
 msgid "Replace line text with clipboard"
 msgstr "用剪贴板替换行文本"

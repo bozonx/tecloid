@@ -3124,14 +3124,14 @@ msgstr "Keymap: {}"
 msgid "Select All"
 msgstr "Selecionar tudo"
 
-msgid "Empty line above"
-msgstr "Linha vazia acima"
+msgid "Insert empty line above"
+msgstr "Inserir linha vazia acima"
 
-msgid "End of next line"
-msgstr "Fim da linha seguinte"
+msgid "Move to next line end"
+msgstr "Ir para o fim da linha seguinte"
 
-msgid "End of previous line"
-msgstr "Fim da linha anterior"
+msgid "Move to previous line end"
+msgstr "Ir para o fim da linha anterior"
 
 msgid "Move 5 lines up"
 msgstr "Subir 5 linhas"
@@ -3139,17 +3139,17 @@ msgstr "Subir 5 linhas"
 msgid "Duplicate line"
 msgstr "Duplicar linha"
 
-msgid "Space after next character"
-msgstr "Espaço após o próximo caractere"
+msgid "Insert space after next character"
+msgstr "Inserir espaço após o próximo caractere"
 
-msgid "Empty line below"
-msgstr "Linha vazia abaixo"
+msgid "Insert empty line below"
+msgstr "Inserir linha vazia abaixo"
 
-msgid "Cut word under cursor"
-msgstr "Cortar a palavra sob o cursor"
+msgid "Cut word"
+msgstr "Cortar palavra"
 
-msgid "Copy word under cursor"
-msgstr "Copiar a palavra sob o cursor"
+msgid "Copy word"
+msgstr "Copiar palavra"
 
 msgid "Paste on new line above"
 msgstr "Colar em uma nova linha acima"
@@ -3157,11 +3157,11 @@ msgstr "Colar em uma nova linha acima"
 msgid "Replace word with clipboard"
 msgstr "Substituir a palavra pela área de transferência"
 
-msgid "Start of next line"
-msgstr "Início da linha seguinte"
+msgid "Move to next line start"
+msgstr "Ir para o início da linha seguinte"
 
-msgid "Start of previous line"
-msgstr "Início da linha anterior"
+msgid "Move to previous line start"
+msgstr "Ir para o início da linha anterior"
 
 msgid "Move 5 lines down"
 msgstr "Descer 5 linhas"
@@ -3196,14 +3196,14 @@ msgstr "Copiar o texto da linha"
 msgid "Select line text"
 msgstr "Selecionar o texto da linha"
 
-msgid "Select word under cursor"
-msgstr "Selecionar a palavra sob o cursor"
+msgid "Select word"
+msgstr "Selecionar palavra"
 
-msgid "Replace to line start with clipboard"
-msgstr "Substituir até o início da linha pela área de transferência"
+msgid "Replace text to line start with clipboard"
+msgstr "Substituir texto até o início da linha pela área de transferência"
 
-msgid "Replace to line end with clipboard"
-msgstr "Substituir até o fim da linha pela área de transferência"
+msgid "Replace text to line end with clipboard"
+msgstr "Substituir texto até o fim da linha pela área de transferência"
 
 msgid "Replace line text with clipboard"
 msgstr "Substituir o texto da linha pela área de transferência"

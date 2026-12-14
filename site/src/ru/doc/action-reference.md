@@ -16,35 +16,41 @@ description: Полный список встроенных макросов, д
 
 | Действие | Название в окне выбора |
 | --- | --- |
-| `builtin:insertEmptyLineAbove` | Пустая строка выше |
-| `builtin:goToNextLineEnd` | В конец следующей строки |
-| `builtin:goToPreviousLineEnd` | В конец предыдущей строки |
-| `builtin:goTo5LinesUp` | Вверх на 5 строк |
-| `builtin:duplicateLine` | Дублировать строку |
-| `builtin:insertSpaceAfterNextChar` | Пробел после следующего символа |
-| `builtin:insertEmptyLineBelow` | Пустая строка ниже |
-| `builtin:cutWord` | Вырезать слово под курсором |
-| `builtin:copyWord` | Копировать слово под курсором |
-| `builtin:pasteOnNewLineAbove` | Вставить строкой выше |
-| `builtin:replaceWordWithClipboard` | Заменить слово из буфера обмена |
-| `builtin:goToNextLineStart` | В начало следующей строки |
 | `builtin:goToPreviousLineStart` | В начало предыдущей строки |
+| `builtin:goToPreviousLineEnd` | В конец предыдущей строки |
+| `builtin:goToNextLineStart` | В начало следующей строки |
+| `builtin:goToNextLineEnd` | В конец следующей строки |
+| `builtin:goTo5LinesUp` | Вверх на 5 строк |
 | `builtin:goTo5LinesDown` | Вниз на 5 строк |
-| `builtin:pasteOnNewLineBelow` | Вставить строкой ниже |
+| `builtin:insertEmptyLineAbove` | Вставить пустую строку выше |
+| `builtin:insertEmptyLineBelow` | Вставить пустую строку ниже |
+| `builtin:duplicateLine` | Дублировать строку |
+| `builtin:pasteOnNewLineAbove` | Вставить на новой строке выше |
+| `builtin:pasteOnNewLineBelow` | Вставить на новой строке ниже |
+| `builtin:insertSpaceAfterNextChar` | Вставить пробел после следующего символа |
+| `builtin:selectWord` | Выделить слово |
+| `builtin:selectLineText` | Выделить текст строки |
+| `builtin:select5LinesUp` | Выделить 5 строк вверх |
+| `builtin:select5LinesDown` | Выделить 5 строк вниз |
+| `builtin:copyWord` | Копировать слово |
+| `builtin:copyToLineStart` | Копировать до начала строки |
+| `builtin:copyToLineEnd` | Копировать до конца строки |
+| `builtin:copyLineText` | Копировать текст строки |
+| `builtin:cutWord` | Вырезать слово |
 | `builtin:cutToLineStart` | Вырезать до начала строки |
 | `builtin:cutToLineEnd` | Вырезать до конца строки |
 | `builtin:cutLineText` | Вырезать текст строки |
 | `builtin:cutLine` | Вырезать строку целиком |
-| `builtin:select5LinesUp` | Выделить 5 строк вверх |
-| `builtin:copyToLineStart` | Копировать до начала строки |
-| `builtin:copyToLineEnd` | Копировать до конца строки |
-| `builtin:copyLineText` | Копировать текст строки |
-| `builtin:selectLineText` | Выделить текст строки |
-| `builtin:selectWord` | Выделить слово под курсором |
-| `builtin:replaceToLineStartWithClipboard` | Заменить до начала строки из буфера обмена |
-| `builtin:replaceToLineEndWithClipboard` | Заменить до конца строки из буфера обмена |
-| `builtin:replaceLineTextWithClipboard` | Заменить текст строки из буфера обмена |
-| `builtin:select5LinesDown` | Выделить 5 строк вниз |
+| `builtin:replaceWordWithClipboard` | Вставить вместо слова |
+| `builtin:replaceToLineStartWithClipboard` | Вставить вместо текста до начала строки |
+| `builtin:replaceToLineEndWithClipboard` | Вставить вместо текста до конца строки |
+| `builtin:replaceLineTextWithClipboard` | Вставить вместо текста строки |
+
+::: info ℹ️ Особенности некоторых макросов
+- **Текст строки и строка целиком:** `builtin:cutLineText` вырезает только текст и оставляет пустую строку, а `builtin:cutLine` дополнительно удаляет символ переноса строки. Макросы `selectLineText`, `copyLineText` и `replaceLineTextWithClipboard` также работают с текстом строки без переноса.
+- **Макросы со словом** (`selectWord`, `copyWord`, `cutWord`, `replaceWordWithClipboard`) переходят к концу слова и выделяют его назад: курсор может стоять в начале или середине слова; если курсор стоит в самом конце слова, захватится следующее слово.
+- **Вставить пробел после следующего символа** (`builtin:insertSpaceAfterNextChar`) сдвигает курсор на один символ вправо и вводит пробел — удобно для выхода из скобок или кавычек.
+:::
 
 ## Tecloid
 

@@ -3126,13 +3126,13 @@ msgstr "Keymap: {}"
 msgid "Select All"
 msgstr "Вибрати все"
 
-msgid "Empty line above"
-msgstr "Порожній рядок вище"
+msgid "Insert empty line above"
+msgstr "Вставити порожній рядок вище"
 
-msgid "End of next line"
+msgid "Move to next line end"
 msgstr "У кінець наступного рядка"
 
-msgid "End of previous line"
+msgid "Move to previous line end"
 msgstr "У кінець попереднього рядка"
 
 msgid "Move 5 lines up"
@@ -3141,17 +3141,17 @@ msgstr "Вгору на 5 рядків"
 msgid "Duplicate line"
 msgstr "Дублювати рядок"
 
-msgid "Space after next character"
-msgstr "Пробіл після наступного символу"
+msgid "Insert space after next character"
+msgstr "Вставити пробіл після наступного символу"
 
-msgid "Empty line below"
-msgstr "Порожній рядок нижче"
+msgid "Insert empty line below"
+msgstr "Вставити порожній рядок нижче"
 
-msgid "Cut word under cursor"
-msgstr "Вирізати слово під курсором"
+msgid "Cut word"
+msgstr "Вирізати слово"
 
-msgid "Copy word under cursor"
-msgstr "Копіювати слово під курсором"
+msgid "Copy word"
+msgstr "Копіювати слово"
 
 msgid "Paste on new line above"
 msgstr "Вставити рядком вище"
@@ -3159,10 +3159,10 @@ msgstr "Вставити рядком вище"
 msgid "Replace word with clipboard"
 msgstr "Замінити слово з буфера обміну"
 
-msgid "Start of next line"
+msgid "Move to next line start"
 msgstr "На початок наступного рядка"
 
-msgid "Start of previous line"
+msgid "Move to previous line start"
 msgstr "На початок попереднього рядка"
 
 msgid "Move 5 lines down"
@@ -3198,14 +3198,14 @@ msgstr "Копіювати текст рядка"
 msgid "Select line text"
 msgstr "Виділити текст рядка"
 
-msgid "Select word under cursor"
-msgstr "Виділити слово під курсором"
+msgid "Select word"
+msgstr "Виділити слово"
 
-msgid "Replace to line start with clipboard"
-msgstr "Замінити до початку рядка з буфера обміну"
+msgid "Replace text to line start with clipboard"
+msgstr "Замінити текст до початку рядка вмістом буфера обміну"
 
-msgid "Replace to line end with clipboard"
-msgstr "Замінити до кінця рядка з буфера обміну"
+msgid "Replace text to line end with clipboard"
+msgstr "Замінити текст до кінця рядка вмістом буфера обміну"
 
 msgid "Replace line text with clipboard"
 msgstr "Замінити текст рядка з буфера обміну"
