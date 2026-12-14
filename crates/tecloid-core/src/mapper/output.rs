@@ -512,15 +512,26 @@ pub(super) fn process_iteration_with<D: LoopDriver, S: EventSink, E: SideEffects
     let now = driver.now();
     let pending = effects.text_pending();
     engine.set_text_pending(pending, now);
-    let mut wait = engine
-        .next_deadline(now)
-        .map(|d| d.min(MAX_WAIT))
-        .unwrap_or(MAX_WAIT);
+    let tick_now = driver.settling_since().map_or(now, |at| now.min(at));
+    let debounce_wait = driver
+        .debounce_deadline()
+        .map(|until| until.saturating_duration_since(now));
+    let engine_wait = engine.next_deadline(tick_now).map(|d| {
+        if d.is_zero() || driver.settling_since().is_none() {
+            d
+        } else {
+            // While `tick_now` is clamped to a settling physical release,
+            // future engine deadlines cannot fire until debounce settles.
+            let remaining = (tick_now + d).saturating_duration_since(now);
+            debounce_wait.map_or(remaining, |deb| remaining.max(deb))
+        }
+    });
+    let mut wait = engine_wait.map(|d| d.min(MAX_WAIT)).unwrap_or(MAX_WAIT);
     if let Some(until) = hold.deadline(now) {
         wait = wait.min(until.saturating_duration_since(now));
     }
-    if let Some(until) = driver.debounce_deadline() {
-        wait = wait.min(until.saturating_duration_since(now));
+    if let Some(deb) = debounce_wait {
+        wait = wait.min(deb);
     }
 
     driver.wait(wait)?;
@@ -969,6 +980,8 @@ mod tests {
         waits: VecDeque<Result<bool, String>>,
         fetches: VecDeque<Result<Vec<(KeyCode, bool)>, String>>,
         seen_waits: Vec<Duration>,
+        debounce_until: Option<Instant>,
+        settling_at: Option<Instant>,
     }
 
     impl FakeDriver {
@@ -982,6 +995,8 @@ mod tests {
                 waits: waits.into(),
                 fetches: fetches.into(),
                 seen_waits: Vec::new(),
+                debounce_until: None,
+                settling_at: None,
             }
         }
     }
@@ -989,6 +1004,14 @@ mod tests {
     impl LoopDriver for FakeDriver {
         fn now(&mut self) -> Instant {
             self.now_values.pop_front().expect("now value")
+        }
+
+        fn debounce_deadline(&self) -> Option<Instant> {
+            self.debounce_until
+        }
+
+        fn settling_since(&self) -> Option<Instant> {
+            self.settling_at
         }
 
         fn wait(&mut self, timeout: Duration) -> Result<bool, String> {
@@ -2295,6 +2318,36 @@ mod tests {
 
         flush_out_with(&mut FakeSink::default(), &mut effects, &mut copy_stroke()).unwrap();
         assert_eq!(effects.copies_sent, 1);
+    }
+
+    #[test]
+    fn process_iteration_waits_for_debounce_instead_of_spinning_on_clamped_deadline() {
+        let start = Instant::now();
+        let cfg: MapperConfig = serde_json::from_value(serde_json::json!({
+            "rules": [
+                {"key": "CapsLock", "tapAction": "Ctrl+KeyV", "holdTimeoutMs": 155}
+            ]
+        }))
+        .unwrap();
+        let mut engine = Engine::new(&cfg);
+        let mut out = Vec::new();
+        // Hold deadline is at start + 155 ms.
+        engine.handle_key_event(KeyCode::KEY_CAPSLOCK, true, start, &mut out);
+
+        // Physical release arrived at 152 ms and settles at 164 ms; wall clock is
+        // already at 155 ms (past the engine hold deadline, but clamped to 152 ms).
+        let now = start + Duration::from_millis(155);
+        let mut driver = FakeDriver::new(vec![now, now], vec![Ok(false)], vec![Ok(Vec::new())]);
+        driver.settling_at = Some(start + Duration::from_millis(152));
+        driver.debounce_until = Some(start + Duration::from_millis(164));
+
+        let mut hold = OutputHold::default();
+        let mut sink = FakeSink::default();
+        let mut effects = FakeEffects::default();
+        process_iteration_with(&mut driver, &mut engine, &mut hold, &mut sink, &mut effects, &mut out)
+            .unwrap();
+
+        assert_eq!(driver.seen_waits, vec![Duration::from_millis(9)]);
     }
 
 }

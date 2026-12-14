@@ -2,6 +2,8 @@
 
 use super::*;
 
+const LAYER_EXIT_GRACE: Duration = Duration::from_millis(40);
+
 impl Engine {
     /// Promote every rule currently in WaitingDecision to HoldActive
     /// (hold gets committed). Called from `on_press` for any new key to
@@ -92,7 +94,7 @@ impl Engine {
         }
         // Modifier releases deferred behind the resolved taps.
         if self.deciding_key().is_none() && !self.long_hold_undecided(pressed) {
-            self.drain_decision_buffer(out);
+            self.drain_decision_buffer(now, out);
         }
     }
 
@@ -156,7 +158,7 @@ impl Engine {
             }
             if down {
                 if !self.decision_buffer.is_empty() {
-                    self.resolve_deciding_as_hold(out);
+                    self.resolve_deciding_as_hold(now, out);
                     return self.permissive_intercept(key, down, now, out);
                 }
                 return false;
@@ -186,7 +188,7 @@ impl Engine {
                 self.resolve_deciding_as_tap(deciding, now, out);
                 return self.permissive_intercept(key, down, now, out);
             }
-            self.resolve_deciding_as_hold(out);
+            self.resolve_deciding_as_hold(now, out);
             // Replay may start another decision and buffer this key's press
             // again. Resolve that decision before allowing its release through.
             return self.permissive_intercept(key, down, now, out);
@@ -336,28 +338,66 @@ impl Engine {
             self.fire_tap(key, &pending.rule.tap, now, out);
         }
         self.virt.oneshot.insert(key);
-        self.drain_decision_buffer(out);
+        self.drain_decision_buffer(now, out);
     }
 
     /// Commit the current deciding key as a hold, then replay any buffered
     /// events in order.
-    pub(super) fn resolve_deciding_as_hold(&mut self, out: &mut Vec<EngineOutput>) {
+    pub(super) fn resolve_deciding_as_hold(&mut self, now: Instant, out: &mut Vec<EngineOutput>) {
         if let Some(key) = self.deciding_key() {
             self.commit_hold(key, out);
         }
-        self.drain_decision_buffer(out);
+        self.drain_decision_buffer(now, out);
     }
 
     /// Replay all deferred presses/releases in order once a decision has
     /// resolved. Each event carries its original timestamp so downstream
     /// deadlines (a replayed rule key opening its own decision) stay
     /// anchored to when the key was physically pressed.
-    pub(super) fn drain_decision_buffer(&mut self, out: &mut Vec<EngineOutput>) {
+    pub(super) fn drain_decision_buffer(&mut self, now: Instant, out: &mut Vec<EngineOutput>) {
         if self.decision_buffer.is_empty() {
             return;
         }
         let buffered = std::mem::take(&mut self.decision_buffer);
-        for ev in buffered {
+        for (idx, ev) in buffered.iter().enumerate() {
+            if !self.layer_exit_buffer.is_empty() {
+                if ev.down {
+                    self.physical_down.remove(&ev.key);
+                    self.press_at.remove(&ev.key);
+                }
+                if !self.intercept_layer_exit(ev.key, ev.down, ev.at, out) {
+                    self.process_key_event(ev.key, ev.down, ev.at, out);
+                }
+                continue;
+            }
+            if ev.down && self.layers.top_presses > 0 && ev.at + LAYER_EXIT_GRACE > now {
+                let later = &buffered[idx..];
+                let saved_press = self.press_at.remove(&ev.key);
+                let was_down = self.physical_down.remove(&ev.key);
+                let only_triggers_or_later = self.physical_down.iter().all(|&held| {
+                    self.is_any_layer_trigger(held)
+                        || self.virt.oneshot.contains(&held)
+                        || later.iter().any(|l| l.down && l.key == held)
+                }) && self.virt.emitted.keys().all(|&held| {
+                    self.is_any_layer_trigger(held)
+                        || (!self.physical_down.contains(&held)
+                            && !later.iter().any(|l| !l.down && l.key == held))
+                });
+                if only_triggers_or_later && self.can_defer_layer_exit(ev.key) {
+                    self.layer_exit_buffer.push(BufferedEvent {
+                        key: ev.key,
+                        down: true,
+                        at: ev.at,
+                    });
+                    continue;
+                }
+                if was_down {
+                    self.physical_down.insert(ev.key);
+                }
+                if let Some(at) = saved_press {
+                    self.press_at.insert(ev.key, at);
+                }
+            }
             // Replayed keys complete chords as live ones do (Shift+Slash
             // rolled under an undecided key is still that chord).
             if !self.handle_chord(ev.key, ev.down, ev.at, out) {
@@ -429,6 +469,7 @@ impl Engine {
         key: KeyCode,
         out: &mut Vec<EngineOutput>,
     ) {
+        let prev_top = self.layers.top().map(str::to_owned);
         if let Some(id) = &rule.layer_id {
             let mut held_mods = Vec::new();
             if let Some(triggers) = self.layers.triggers.get_mut(id) {
@@ -451,6 +492,9 @@ impl Engine {
             }
             HoldOutputMode::Swallow => {}
         }
+        if prev_top.as_deref() != self.layers.top() {
+            self.flush_layer_exit_buffer(out);
+        }
     }
 
     pub(super) fn currently_down(&self, key: KeyCode) -> bool {
@@ -464,7 +508,6 @@ impl Engine {
     /// Deadline for a buffered press waiting to see whether an already-used
     /// held layer is being released right now (cross-hand / wireless split skew).
     pub(super) fn layer_exit_deadline(&self) -> Option<Instant> {
-        const LAYER_EXIT_GRACE: Duration = Duration::from_millis(25);
         self.layer_exit_buffer
             .first()
             .map(|ev| ev.at + LAYER_EXIT_GRACE)
@@ -517,17 +560,7 @@ impl Engine {
             return true;
         }
 
-        if down
-            && !is_mouse_button(key)
-            && self.deciding_key().is_none()
-            && self.chords.buffer.is_empty()
-            && !self.chords.consumed.contains(&key)
-            && !self.pending.contains_key(&key)
-            && self.layers.top_presses > 0
-            && !self.is_top_layer_trigger(key)
-            && self.only_layer_triggers_down()
-            && self.lookup_mapping(key).is_some()
-        {
+        if down && self.only_layer_triggers_down() && self.can_defer_layer_exit(key) {
             self.layer_exit_buffer.push(BufferedEvent {
                 key,
                 down: true,
@@ -538,10 +571,21 @@ impl Engine {
         false
     }
 
+    fn can_defer_layer_exit(&self, key: KeyCode) -> bool {
+        !is_mouse_button(key)
+            && self.deciding_key().is_none()
+            && self.chords.buffer.is_empty()
+            && !self.chords.consumed.contains(&key)
+            && !self.pending.contains_key(&key)
+            && self.layers.top_presses > 0
+            && !self.is_top_layer_trigger(key)
+            && self.lookup_mapping(key).is_some()
+    }
+
     fn only_layer_triggers_down(&self) -> bool {
         self.physical_down
             .iter()
-            .all(|&held| self.is_any_layer_trigger(held))
+            .all(|&held| self.is_any_layer_trigger(held) || self.virt.oneshot.contains(&held))
             && self
                 .virt
                 .emitted

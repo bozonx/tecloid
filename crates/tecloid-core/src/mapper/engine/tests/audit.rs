@@ -710,7 +710,7 @@ fn layer_exit_cross_hand_press_lands_on_base_layer_while_nested_tap_stays_in_lay
     // Intentional second tap inside the layer (KeyL pressed AND released while
     // AltLeft stays held) still executes the layer action.
     let trace = timeline(
-        cfg,
+        cfg.clone(),
         &[
             (KeyCode::KEY_LEFTALT, true, 0),
             (KeyCode::KEY_C, true, 40),
@@ -728,6 +728,112 @@ fn layer_exit_cross_hand_press_lands_on_base_layer_while_nested_tap_stays_in_lay
             Raw(KeyCode::KEY_F13, false),
             Press(KeyCode::KEY_RIGHT, vec![KeyCode::KEY_LEFTMETA]),
             Release(KeyCode::KEY_RIGHT, vec![KeyCode::KEY_LEFTMETA]),
+        ]
+    );
+
+    // Cross-hand release lag of 35 ms (within 40 ms LAYER_EXIT_GRACE) still
+    // lands KeyL on the base layer.
+    let trace = timeline(
+        cfg.clone(),
+        &[
+            (KeyCode::KEY_LEFTALT, true, 0),
+            (KeyCode::KEY_C, true, 40),
+            (KeyCode::KEY_C, false, 85),
+            (KeyCode::KEY_L, true, 130),
+            (KeyCode::KEY_LEFTALT, false, 165),
+            (KeyCode::KEY_L, false, 200),
+        ],
+        &[100, 150, 175],
+    );
+    assert_eq!(
+        trace,
+        [
+            Press(KeyCode::KEY_F13, vec![]),
+            Raw(KeyCode::KEY_F13, false),
+            Raw(KeyCode::KEY_L, true),
+            Raw(KeyCode::KEY_L, false),
+        ]
+    );
+
+    // Fast roll where right-hand KeyL lands before left-hand KeyC releases
+    // while AltLeft is still in WaitingDecision: KeyC↑ commits the layer for
+    // KeyC, and KeyL waits for AltLeft↑ (23 ms later) instead of firing
+    // tileWindowRight.
+    let trace = timeline(
+        cfg.clone(),
+        &[
+            (KeyCode::KEY_LEFTALT, true, 0),
+            (KeyCode::KEY_C, true, 35),
+            (KeyCode::KEY_L, true, 85),
+            (KeyCode::KEY_C, false, 92),
+            (KeyCode::KEY_LEFTALT, false, 115),
+            (KeyCode::KEY_L, false, 160),
+        ],
+        &[100, 130],
+    );
+    assert_eq!(
+        trace,
+        [
+            Press(KeyCode::KEY_F13, vec![]),
+            Raw(KeyCode::KEY_F13, false),
+            Raw(KeyCode::KEY_L, true),
+            Raw(KeyCode::KEY_L, false),
+        ]
+    );
+
+    // Same fast roll in `edit` layer (`CapsLock + KeyL` -> `Space` before
+    // `KeyL↑` and `CapsLock↑`): types Space on base layer instead of Backspace.
+    let trace = timeline(
+        cfg,
+        &[
+            (KeyCode::KEY_CAPSLOCK, true, 0),
+            (KeyCode::KEY_L, true, 35),
+            (KeyCode::KEY_SPACE, true, 85),
+            (KeyCode::KEY_L, false, 92),
+            (KeyCode::KEY_CAPSLOCK, false, 115),
+            (KeyCode::KEY_SPACE, false, 160),
+        ],
+        &[100, 130],
+    );
+    assert_eq!(
+        trace,
+        [
+            Press(KeyCode::KEY_RIGHT, vec![]),
+            Raw(KeyCode::KEY_RIGHT, false),
+            Raw(KeyCode::KEY_SPACE, true),
+            Raw(KeyCode::KEY_SPACE, false),
+        ]
+    );
+
+    // Already-active layer (`AltLeft` held past timeout) where `KeyC` fires a
+    // oneshot action (`text:`) and `KeyL↓` overlaps the tail of `KeyC` before
+    // `KeyC↑` and `AltLeft↑`: still lands on the base layer.
+    let oneshot_cfg = serde_json::json!({
+        "rules": [
+            {"key": "AltLeft", "tapAction": "Ctrl+KeyC", "layerId": "desktop", "holdTimeoutMs": 150}
+        ],
+        "layerKeymaps": {
+            "desktop": {"keys": {"KeyC": "text:ok", "KeyL": "Meta+ArrowRight"}}
+        }
+    });
+    let trace = timeline(
+        oneshot_cfg,
+        &[
+            (KeyCode::KEY_LEFTALT, true, 0),
+            (KeyCode::KEY_C, true, 210),
+            (KeyCode::KEY_L, true, 245),
+            (KeyCode::KEY_C, false, 250),
+            (KeyCode::KEY_LEFTALT, false, 270),
+            (KeyCode::KEY_L, false, 310),
+        ],
+        &[160, 260, 285],
+    );
+    assert_eq!(
+        trace,
+        [
+            Text("ok".into()),
+            Raw(KeyCode::KEY_L, true),
+            Raw(KeyCode::KEY_L, false),
         ]
     );
 }

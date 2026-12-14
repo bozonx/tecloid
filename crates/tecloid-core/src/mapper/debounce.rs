@@ -7,19 +7,22 @@
 //! presses:
 //!   * **Initial press**: delivered immediately (`0 ms` delay) when the key is
 //!     not in post-release cooldown.
-//!   * **Release settle (`8 ms`)**: a key release waits briefly before
-//!     delivery; if the same switch bounces back down within `8 ms`, both
-//!     transitions cancel out so a held layer/modifier key never misfires its
-//!     tap action.
-//!   * **Post-release cooldown (`20 ms`)**: a same-key press arriving within
-//!     `20 ms` after a release waits until the cooldown ends; if it releases
-//!     again before then, the chatter pulse cancels out, whereas a genuine
-//!     rapid re-press that remains held is delivered once the cooldown passes.
+//!   * **Release settle (`12 ms`)**: a key release waits briefly before
+//!     delivery; if the same switch bounces back down within `12 ms` (matching
+//!     `libinput`'s spurious-release threshold and covering 125 Hz / BLE
+//!     polling intervals), both transitions cancel out so a held
+//!     layer/modifier key never misfires its tap action.
+//!   * **Post-release cooldown (`25 ms`, capped at `50 ms` across chains)**: a
+//!     same-key press arriving within `25 ms` after a release waits until the
+//!     cooldown ends; if it releases again before then, the chatter pulse
+//!     cancels out and extends the cooldown (up to `50 ms` from the original
+//!     release), whereas a genuine rapid re-press that remains held is
+//!     delivered once the cooldown passes.
 //!
-//! Subsequent keyboard events while a transition settles stay ordered behind it
-//! with their original hardware timestamps preserved. Pointer movement and
-//! mouse buttons bypass the queue so cursor motion and clickpad frame splitting
-//! keep zero latency.
+//! Subsequent keyboard events, mouse clicks, and scroll wheel frames while a
+//! transition settles stay ordered behind it with their original hardware
+//! timestamps preserved. Pure pointer motion bypasses the queue so cursor
+//! movement keeps zero latency.
 
 use super::key_code::KeyCode;
 use super::keys::MOUSE_BUTTON_CODES;
@@ -28,11 +31,23 @@ use std::collections::{HashMap, VecDeque};
 use std::time::{Duration, Instant};
 
 /// Window during which a `up → down` micro-break on a held key cancels out.
-pub(super) const RELEASE_SETTLE: Duration = Duration::from_millis(8);
+/// Matches `libinput`'s `DEBOUNCE_TIME_SPURIOUS` (12 ms), covering 125 Hz USB
+/// and BLE polling intervals without delaying initial key presses.
+pub(super) const RELEASE_SETTLE: Duration = Duration::from_millis(12);
 
 /// Window after a physical release timestamp during which a short `down → up`
-/// bounce pulse on the same switch is suppressed.
-pub(super) const REPRESS_COOLDOWN: Duration = Duration::from_millis(20);
+/// bounce pulse on the same switch is suppressed (matches `libinput`'s 25 ms).
+pub(super) const REPRESS_COOLDOWN: Duration = Duration::from_millis(25);
+
+/// Maximum span from the original release across chained bounce extensions, so
+/// a continuously chattering switch cannot lock out a genuine re-press.
+pub(super) const MAX_COOLDOWN_SPAN: Duration = Duration::from_millis(50);
+
+#[derive(Clone, Copy)]
+struct Cooldown {
+    until: Instant,
+    max_until: Instant,
+}
 
 enum QueuedItem {
     Ready(DriverInput),
@@ -55,13 +70,13 @@ enum QueuedItem {
 #[derive(Default)]
 pub(super) struct KeyDebouncer {
     queue: VecDeque<QueuedItem>,
-    cooldown_until: HashMap<KeyCode, Instant>,
+    cooldown: HashMap<KeyCode, Cooldown>,
 }
 
 impl KeyDebouncer {
     pub(super) fn clear(&mut self) {
         self.queue.clear();
-        self.cooldown_until.clear();
+        self.cooldown.clear();
     }
 
     /// Nearest instant at which a buffered press or release finishes settling.
@@ -110,7 +125,7 @@ impl KeyDebouncer {
             self.ingest(input, physical_switch, &mut out);
         }
         self.flush_settled(now, &mut out);
-        self.cooldown_until.retain(|_, until| *until > now);
+        self.cooldown.retain(|_, cd| cd.until > now);
         out
     }
 
@@ -120,7 +135,14 @@ impl KeyDebouncer {
         physical_switch: bool,
         out: &mut Vec<DriverInput>,
     ) {
+        if is_pure_pointer_motion(&input) {
+            out.push(input);
+            return;
+        }
         if !physical_switch {
+            if let Some(at) = input_timestamp(&input) {
+                self.flush_settled(at, out);
+            }
             if let DriverInput::Key { key, down, .. } = &input
                 && !is_mouse_button(*key)
             {
@@ -129,7 +151,7 @@ impl KeyDebouncer {
                         return;
                     }
                     let _ = self.cancel_settling_release(*key);
-                    self.cooldown_until.remove(key);
+                    self.cooldown.remove(key);
                 } else {
                     let _ = self.cancel_settling_release(*key);
                 }
@@ -162,19 +184,19 @@ impl KeyDebouncer {
                     if self.has_settling_press(key) {
                         return;
                     }
-                    if let Some(&until) = self.cooldown_until.get(&key)
-                        && at < until
+                    if let Some(&cd) = self.cooldown.get(&key)
+                        && at < cd.until
                     {
                         self.queue.push_back(QueuedItem::SettlingPress {
                             key,
                             at,
-                            settle_at: until,
+                            settle_at: cd.until,
                             #[cfg(target_os = "linux")]
                             source,
                         });
                         return;
                     }
-                    self.cooldown_until.remove(&key);
+                    self.cooldown.remove(&key);
                     let ready = DriverInput::Key {
                         key,
                         down: true,
@@ -189,13 +211,9 @@ impl KeyDebouncer {
                     }
                 } else {
                     if self.cancel_settling_press(key) {
-                        let extended = self
-                            .cooldown_until
-                            .get(&key)
-                            .copied()
-                            .unwrap_or(at)
-                            .max(at + RELEASE_SETTLE);
-                        self.cooldown_until.insert(key, extended);
+                        if let Some(cd) = self.cooldown.get_mut(&key) {
+                            cd.until = cd.until.max((at + REPRESS_COOLDOWN).min(cd.max_until));
+                        }
                         self.flush_settled(at, out);
                         return;
                     }
@@ -223,9 +241,18 @@ impl KeyDebouncer {
                         .push_back(QueuedItem::Ready(DriverInput::Repeat(key)));
                 }
             }
-            // Pointer axes, overlapping mouse buttons and primary/extra mouse
-            // buttons pass straight through without waiting on keyboard settle.
-            passthrough => out.push(passthrough),
+            // Mouse clicks, scrolls and touchpad taps stay ordered behind any
+            // settling keyboard release so they cannot overtake modifier up.
+            other => {
+                if let Some(at) = input_timestamp(&other) {
+                    self.flush_settled(at, out);
+                }
+                if self.queue.is_empty() {
+                    out.push(other);
+                } else {
+                    self.queue.push_back(QueuedItem::Ready(other));
+                }
+            }
         }
     }
 
@@ -295,8 +322,9 @@ impl KeyDebouncer {
                         source,
                     }) = self.queue.pop_front()
                     {
-                        self.cooldown_until
-                            .insert(key, (at + REPRESS_COOLDOWN).max(settle_at));
+                        let until = (at + REPRESS_COOLDOWN).max(settle_at);
+                        let max_until = (at + MAX_COOLDOWN_SPAN).max(until);
+                        self.cooldown.insert(key, Cooldown { until, max_until });
                         out.push(DriverInput::Key {
                             key,
                             down: false,
@@ -315,7 +343,7 @@ impl KeyDebouncer {
                         ..
                     }) = self.queue.pop_front()
                     {
-                        self.cooldown_until.remove(&key);
+                        self.cooldown.remove(&key);
                         out.push(DriverInput::Key {
                             key,
                             down: true,
@@ -333,6 +361,48 @@ impl KeyDebouncer {
 
 fn is_mouse_button(key: KeyCode) -> bool {
     MOUSE_BUTTON_CODES.contains(&key.code())
+}
+
+fn input_timestamp(input: &DriverInput) -> Option<Instant> {
+    match input {
+        DriverInput::Key { at, .. } => Some(*at),
+        DriverInput::Repeat(_) => None,
+        #[cfg(target_os = "linux")]
+        DriverInput::Pointer { at, .. } | DriverInput::OverlappingButton { at, .. } => Some(*at),
+        #[cfg(target_os = "windows")]
+        DriverInput::Scroll { at, .. } => Some(*at),
+    }
+}
+
+/// Pure cursor movement (no wheel axes or touchpad tap tools) does not
+/// interact with engine modifier/layer state and bypasses keyboard settle.
+fn is_pure_pointer_motion(input: &DriverInput) -> bool {
+    #[cfg(target_os = "linux")]
+    if let DriverInput::Pointer { event, .. } = input {
+        let affects_engine = event.iter().any(|ev| {
+            (ev.event_type() == evdev::EventType::RELATIVE
+                && matches!(
+                    evdev::RelativeAxisCode(ev.code()),
+                    evdev::RelativeAxisCode::REL_WHEEL
+                        | evdev::RelativeAxisCode::REL_HWHEEL
+                        | evdev::RelativeAxisCode::REL_WHEEL_HI_RES
+                        | evdev::RelativeAxisCode::REL_HWHEEL_HI_RES
+                ))
+                || (ev.event_type() == evdev::EventType::KEY
+                    && ev.value() == 1
+                    && matches!(
+                        evdev::KeyCode::new(ev.code()),
+                        evdev::KeyCode::BTN_TOUCH
+                            | evdev::KeyCode::BTN_TOOL_DOUBLETAP
+                            | evdev::KeyCode::BTN_TOOL_TRIPLETAP
+                            | evdev::KeyCode::BTN_TOOL_QUADTAP
+                    ))
+        });
+        return !affects_engine;
+    }
+    #[cfg(not(target_os = "linux"))]
+    let _ = input;
+    false
 }
 
 #[cfg(test)]
@@ -382,7 +452,7 @@ mod tests {
         assert!(out.is_empty());
         assert!(debouncer.next_deadline().is_none());
 
-        // Real release at 300 ms settles cleanly 8 ms later.
+        // Real release at 300 ms settles cleanly 12 ms later.
         let out = debouncer.process(
             [key_input(KeyCode::KEY_CAPSLOCK, false, start, 300)],
             start + Duration::from_millis(300),
@@ -392,8 +462,29 @@ mod tests {
             debouncer.settling_release_since(),
             Some(start + Duration::from_millis(300))
         );
-        let out = debouncer.process([], start + Duration::from_millis(308));
+        let out = debouncer.process([], start + Duration::from_millis(312));
         assert_eq!(edges(&out, start), [(KeyCode::KEY_CAPSLOCK, false, 300)]);
+    }
+
+    #[test]
+    fn micro_break_of_10ms_is_absorbed() {
+        let start = Instant::now();
+        let mut debouncer = KeyDebouncer::default();
+
+        let out = debouncer.process([key_input(KeyCode::KEY_CAPSLOCK, true, start, 0)], start);
+        assert_eq!(edges(&out, start), [(KeyCode::KEY_CAPSLOCK, true, 0)]);
+
+        // 10 ms micro-break (e.g. 125 Hz USB / BLE single missed poll) cancels.
+        let out1 = debouncer.process(
+            [key_input(KeyCode::KEY_CAPSLOCK, false, start, 50)],
+            start + Duration::from_millis(50),
+        );
+        let out2 = debouncer.process(
+            [key_input(KeyCode::KEY_CAPSLOCK, true, start, 60)],
+            start + Duration::from_millis(60),
+        );
+        assert!(out1.is_empty() && out2.is_empty());
+        assert!(debouncer.next_deadline().is_none());
     }
 
     #[test]
@@ -402,24 +493,24 @@ mod tests {
         let mut debouncer = KeyDebouncer::default();
         let mut emitted = Vec::new();
 
-        // CapsLock tapped with both fast (<8 ms) and slower (12 ms) post-release
-        // chatter pulses that previously produced double or triple paste.
+        // CapsLock tapped with both fast (<12 ms) and spaced (12–15 ms apart)
+        // post-release chatter pulses that previously produced double/triple paste.
         for (down, ms) in [
             (true, 0),
             (false, 70),
             (true, 74),
             (false, 77),
-            (true, 88),
-            (false, 92),
-            (true, 97),
-            (false, 100),
+            (true, 92),
+            (false, 96),
+            (true, 108),
+            (false, 112),
         ] {
             emitted.extend(debouncer.process(
                 [key_input(KeyCode::KEY_CAPSLOCK, down, start, ms)],
                 start + Duration::from_millis(ms),
             ));
         }
-        emitted.extend(debouncer.process([], start + Duration::from_millis(130)));
+        emitted.extend(debouncer.process([], start + Duration::from_millis(160)));
 
         assert_eq!(
             edges(&emitted, start),
@@ -440,12 +531,12 @@ mod tests {
                 key_input(KeyCode::KEY_CAPSLOCK, true, start, 0),
                 key_input(KeyCode::KEY_CAPSLOCK, false, start, 60),
             ],
-            start + Duration::from_millis(68),
-        );
-        // Re-pressed 12 ms after release (inside 20 ms cooldown) and held down.
-        emitted.extend(debouncer.process(
-            [key_input(KeyCode::KEY_CAPSLOCK, true, start, 72)],
             start + Duration::from_millis(72),
+        );
+        // Re-pressed 15 ms after release (inside 25 ms cooldown) and held down.
+        emitted.extend(debouncer.process(
+            [key_input(KeyCode::KEY_CAPSLOCK, true, start, 75)],
+            start + Duration::from_millis(75),
         ));
         assert_eq!(
             edges(&emitted, start),
@@ -455,14 +546,48 @@ mod tests {
             ]
         );
 
-        // Still held at 80 ms (end of cooldown) -> press is delivered.
-        emitted.extend(debouncer.process([], start + Duration::from_millis(80)));
+        // Still held at 85 ms (end of 25 ms cooldown) -> press is delivered.
+        emitted.extend(debouncer.process([], start + Duration::from_millis(85)));
         assert_eq!(
             edges(&emitted, start),
             [
                 (KeyCode::KEY_CAPSLOCK, true, 0),
                 (KeyCode::KEY_CAPSLOCK, false, 60),
-                (KeyCode::KEY_CAPSLOCK, true, 72),
+                (KeyCode::KEY_CAPSLOCK, true, 75),
+            ]
+        );
+    }
+
+    #[test]
+    fn chained_chatter_cooldown_is_capped_for_genuine_repress() {
+        let start = Instant::now();
+        let mut debouncer = KeyDebouncer::default();
+        let mut emitted = Vec::new();
+
+        // Release at 60 ms -> max cooldown cap at 60 + 50 = 110 ms.
+        for (down, ms) in [
+            (true, 0),
+            (false, 60),
+            (true, 76),
+            (false, 80),
+            (true, 95),
+            (false, 98),
+            // Genuine re-press at 105 ms held down.
+            (true, 105),
+        ] {
+            emitted.extend(debouncer.process(
+                [key_input(KeyCode::KEY_CAPSLOCK, down, start, ms)],
+                start + Duration::from_millis(ms),
+            ));
+        }
+        // Delivered at cap (110 ms), never locked out.
+        emitted.extend(debouncer.process([], start + Duration::from_millis(110)));
+        assert_eq!(
+            edges(&emitted, start),
+            [
+                (KeyCode::KEY_CAPSLOCK, true, 0),
+                (KeyCode::KEY_CAPSLOCK, false, 60),
+                (KeyCode::KEY_CAPSLOCK, true, 105),
             ]
         );
     }
@@ -484,7 +609,7 @@ mod tests {
         );
         assert!(out1.is_empty() && out2.is_empty());
 
-        let out3 = debouncer.process([], start + Duration::from_millis(68));
+        let out3 = debouncer.process([], start + Duration::from_millis(72));
         assert_eq!(
             edges(&out3, start),
             [
@@ -492,6 +617,74 @@ mod tests {
                 (KeyCode::KEY_L, true, 64),
             ]
         );
+    }
+
+    #[test]
+    fn mouse_click_and_scroll_wait_behind_settling_release_while_motion_bypasses() {
+        let start = Instant::now();
+        let mut debouncer = KeyDebouncer::default();
+
+        let _ = debouncer.process([key_input(KeyCode::KEY_LEFTCTRL, true, start, 0)], start);
+        // Ctrl released at 60 ms -> settles at 72 ms.
+        let out1 = debouncer.process(
+            [key_input(KeyCode::KEY_LEFTCTRL, false, start, 60)],
+            start + Duration::from_millis(60),
+        );
+        assert!(out1.is_empty());
+
+        // Mouse click at 64 ms must stay ordered behind Ctrl release.
+        let out_click = debouncer.process(
+            [key_input(KeyCode::BTN_LEFT, true, start, 64)],
+            start + Duration::from_millis(64),
+        );
+        assert!(out_click.is_empty());
+
+        // Pure pointer motion on Linux bypasses the queue immediately.
+        #[cfg(target_os = "linux")]
+        {
+            let motion = DriverInput::Pointer {
+                source: 1,
+                event: vec![evdev::InputEvent::new(
+                    evdev::EventType::RELATIVE.0,
+                    evdev::RelativeAxisCode::REL_X.0,
+                    5,
+                )],
+                at: start + Duration::from_millis(65),
+            };
+            let out_motion = debouncer.process_tagged(
+                [(motion, false)],
+                start + Duration::from_millis(65),
+            );
+            assert_eq!(out_motion.len(), 1);
+            assert!(matches!(out_motion[0], DriverInput::Pointer { .. }));
+
+            // Scroll wheel frame stays ordered behind Ctrl release.
+            let wheel = DriverInput::Pointer {
+                source: 1,
+                event: vec![evdev::InputEvent::new(
+                    evdev::EventType::RELATIVE.0,
+                    evdev::RelativeAxisCode::REL_WHEEL.0,
+                    1,
+                )],
+                at: start + Duration::from_millis(66),
+            };
+            let out_wheel = debouncer.process_tagged(
+                [(wheel, false)],
+                start + Duration::from_millis(66),
+            );
+            assert!(out_wheel.is_empty());
+        }
+
+        let settled = debouncer.process([], start + Duration::from_millis(72));
+        assert_eq!(
+            edges(&settled, start),
+            [
+                (KeyCode::KEY_LEFTCTRL, false, 60),
+                (KeyCode::BTN_LEFT, true, 64),
+            ]
+        );
+        #[cfg(target_os = "linux")]
+        assert!(matches!(settled.last(), Some(DriverInput::Pointer { .. })));
     }
 
     #[test]

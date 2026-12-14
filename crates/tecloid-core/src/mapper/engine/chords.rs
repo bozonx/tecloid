@@ -198,7 +198,7 @@ impl Engine {
         self.chords.active.insert(owner, keys);
         self.chords.suppressed.insert(owner, suppressed);
         self.start_rule(owner, rule, at, out);
-        self.drain_decision_buffer(out);
+        self.drain_decision_buffer(at, out);
         for ev in after {
             self.handle_event(ev.key, ev.down, ev.at, out);
         }

@@ -29,7 +29,7 @@ const MOUSE_RETRY: Duration = Duration::from_secs(1);
 /// Minimum settle window between a `/dev/uinput` keyboard event and an EIS text
 /// commit on the side-effect worker, so `libinput` delivers preceding key
 /// presses or modifier releases (e.g. `Space`, `Shift` release) before EIS text.
-const UINPUT_TEXT_SETTLE: Duration = Duration::from_millis(8);
+const UINPUT_TEXT_SETTLE: Duration = Duration::from_millis(12);
 
 static UINPUT_EPOCH: OnceLock<Instant> = OnceLock::new();
 static LAST_UINPUT_KEY_NS: AtomicU64 = AtomicU64::new(0);

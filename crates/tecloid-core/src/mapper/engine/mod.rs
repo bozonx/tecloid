@@ -259,7 +259,7 @@ impl Engine {
         }
         if self.deciding_key().is_none() && !self.long_hold_undecided(KeyCode::KEY_RESERVED) {
             // Modifier releases deferred behind a long hold that just fired.
-            self.drain_decision_buffer(out);
+            self.drain_decision_buffer(now, out);
         }
         self.runner.tick(&mut self.virt, now, out);
 
@@ -288,7 +288,7 @@ impl Engine {
             self.commit_hold(k, out);
             // A hold that timed out while presses were buffered behind it
             // (permissive-hold mode) must now replay them in the held context.
-            self.drain_decision_buffer(out);
+            self.drain_decision_buffer(now, out);
         }
         for k in expired_second {
             let pending = self.pending.remove(&k);
@@ -377,10 +377,10 @@ impl Engine {
         // Keys pressed after the deciding key must not be overtaken by the
         // scroll either (a layer key, then Shift, then the wheel).
         if self.deciding_key().is_some() && !self.decision_buffer.is_empty() {
-            self.resolve_deciding_as_hold(out);
+            self.resolve_deciding_as_hold(at, out);
         }
         if self.deciding_key().is_none() {
-            self.drain_decision_buffer(out);
+            self.drain_decision_buffer(at, out);
         }
         if !self.layers.active.is_empty() {
             self.layers.used = true;
@@ -436,10 +436,10 @@ impl Engine {
                 // pressed after a layer key, then a click). A key and a click
                 // both inside the press make it a hold.
                 if self.deciding_key().is_some() && !self.decision_buffer.is_empty() {
-                    self.resolve_deciding_as_hold(out);
+                    self.resolve_deciding_as_hold(now, out);
                 }
                 if self.deciding_key().is_none() {
-                    self.drain_decision_buffer(out);
+                    self.drain_decision_buffer(now, out);
                 }
                 if !self.layers.active.is_empty() {
                     self.layers.used = true;
@@ -665,12 +665,12 @@ impl Engine {
         ) && !self.timeout_taps(key)
         {
             self.commit_hold(key, out);
-            self.drain_decision_buffer(out);
+            self.drain_decision_buffer(now, out);
         }
         if self.layer_chord_released_first(key, now) {
             // The buffered key replays inside the layer before it ends.
             self.commit_hold(key, out);
-            self.drain_decision_buffer(out);
+            self.drain_decision_buffer(now, out);
         }
         self.long_holds.remove(&key);
         if let Some(pending) = self.pending.get(&key).cloned() {
@@ -716,7 +716,7 @@ impl Engine {
             // The deciding key resolved as a tap (permissive-hold mode) —
             // replay any presses that were deferred behind its decision.
             // No-op in eager mode and for HoldActive/WaitingSecond releases.
-            self.drain_decision_buffer(out);
+            self.drain_decision_buffer(now, out);
             return;
         }
 
