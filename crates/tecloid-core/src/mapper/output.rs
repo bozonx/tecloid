@@ -1072,7 +1072,7 @@ mod tests {
                 },
                 EngineOutput::Literal("must not type".into()),
                 EngineOutput::RunSystem(SystemAction::AppEvent(
-                    crate::config::app_action::AppAction::parse("showSettings").unwrap(),
+                    crate::config::app_action::AppAction::parse("showWindow").unwrap(),
                 )),
                 EngineOutput::RunCommand(ProcessInvocation {
                     program: "unused".into(),
@@ -1163,7 +1163,7 @@ mod tests {
             },
             EngineOutput::Literal("tail".into()),
             EngineOutput::RunSystem(SystemAction::AppEvent(
-                crate::config::app_action::AppAction::parse("showSettings").unwrap(),
+                crate::config::app_action::AppAction::parse("showWindow").unwrap(),
             )),
             EngineOutput::RunCommand(ProcessInvocation {
                 program: "sh".into(),
@@ -1208,7 +1208,7 @@ mod tests {
             ]
         );
         assert_eq!(effects.texts, vec!["tail".to_string()]);
-        assert_eq!(effects.systems, vec!["app:ShowSettings".to_string()]);
+        assert_eq!(effects.systems, vec!["app:ShowWindow".to_string()]);
         assert_eq!(
             effects.commands,
             vec!["cmd:sh:[\"-lc\", \"notify-send done\"]".to_string()]
@@ -1491,7 +1491,7 @@ mod tests {
         // Other app actions and releases with nothing held change nothing.
         hold.release();
         let settings = EngineOutput::RunSystem(SystemAction::AppEvent(
-            crate::config::app_action::AppAction::parse("showSettings").unwrap(),
+            crate::config::app_action::AppAction::parse("showWindow").unwrap(),
         ));
         iterate!(&mut hold, start, vec![settings, key_a(false)]);
         assert_eq!(sink.batches.len(), 4);

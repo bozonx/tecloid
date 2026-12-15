@@ -403,7 +403,7 @@ pub const GAME_MODE_APP_ACTIONS: [&str; 4] = [
 /// App actions without a number: the menus on their last used page and
 /// the settings window.
 pub const WINDOW_APP_ACTIONS: [&str; 3] =
-    ["showQuickMenuRecent", "showEmojiMenuRecent", "showSettings"];
+    ["showQuickMenuRecent", "showEmojiMenuRecent", "showWindow"];
 
 pub fn app_action_name(id: &str) -> Option<ActionName> {
     numbered(id, &NUMBERED_APP_ACTIONS)
@@ -883,7 +883,7 @@ mod tests {
         assert_eq!(app_action_name("activateKeymap1000"), None);
         assert_eq!(app_action_name("showEmojiMenu1000"), None);
         assert!(app_action_name("showQuickMenuRecent").is_some());
-        assert!(app_action_name("showSettings").is_some());
+        assert!(app_action_name("showWindow").is_some());
     }
 
     #[test]

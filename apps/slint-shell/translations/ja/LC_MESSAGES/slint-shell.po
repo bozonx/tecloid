@@ -2143,8 +2143,8 @@ msgstr "クイックアクションメニューを最後に使ったページで
 msgid "Show Emoji & Symbols menu on the last used page"
 msgstr "「絵文字と記号」メニューを最後に使ったページで表示"
 
-msgid "Show the settings window"
-msgstr "設定ウィンドウを表示"
+msgid "Show the application window"
+msgstr "アプリケーションウィンドウを表示"
 
 msgid "Activate keymap {}"
 msgstr "Keymap {} を有効にする"

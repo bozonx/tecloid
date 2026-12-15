@@ -2170,8 +2170,8 @@ msgstr "Hızlı eylem menüsünü son kullanılan sayfada göster"
 msgid "Show Emoji & Symbols menu on the last used page"
 msgstr "Emoji ve semboller menüsünü son kullanılan sayfada göster"
 
-msgid "Show the settings window"
-msgstr "Ayarlar penceresini göster"
+msgid "Show the application window"
+msgstr "Uygulama penceresini göster"
 
 msgid "Activate keymap {}"
 msgstr "{} Keymap'ini etkinleştir"

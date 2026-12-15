@@ -297,7 +297,7 @@ impl Command {
                     None => ShellCommand::Show(Window::Popup(popup)),
                 }
             }
-            AppAction::ShowSettings => ShellCommand::Show(Window::Settings),
+            AppAction::ShowWindow => ShellCommand::Show(Window::Settings),
             AppAction::GameMode(mode) => ShellCommand::GameMode(mode),
             AppAction::ActivateKeymap(_) => return None,
         })
@@ -531,7 +531,7 @@ mod tests {
             Some(ShellCommand::GameMode(GameMode::Toggle))
         );
         assert_eq!(
-            Command::from_app_action(AppAction::ShowSettings),
+            Command::from_app_action(AppAction::ShowWindow),
             Some(ShellCommand::Show(Window::Settings))
         );
     }

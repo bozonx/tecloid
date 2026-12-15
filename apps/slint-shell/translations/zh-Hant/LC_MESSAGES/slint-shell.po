@@ -2139,8 +2139,8 @@ msgstr "在上次使用的頁面上顯示快速操作選單"
 msgid "Show Emoji & Symbols menu on the last used page"
 msgstr "在上次使用的頁面上顯示表情符號和符號選單"
 
-msgid "Show the settings window"
-msgstr "顯示設定視窗"
+msgid "Show the application window"
+msgstr "顯示應用程式視窗"
 
 msgid "Activate keymap {}"
 msgstr "啟用 Keymap {}"

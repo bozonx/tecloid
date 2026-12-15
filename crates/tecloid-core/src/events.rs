@@ -395,7 +395,7 @@ mod tests {
         entry.recv_timeout(Duration::from_secs(1)).unwrap();
         for _ in 0..PENDING_LIMIT * 4 {
             bus.emit(CoreEvent::AppAction(
-                crate::config::app_action::AppAction::ShowSettings,
+                crate::config::app_action::AppAction::ShowWindow,
             ));
             bus.emit(CoreEvent::ActionUnavailable("sys:test".into()));
         }

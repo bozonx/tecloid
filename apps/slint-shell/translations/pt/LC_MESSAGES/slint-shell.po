@@ -2185,8 +2185,8 @@ msgstr "Mostrar o menu de ações rápidas na última página usada"
 msgid "Show Emoji & Symbols menu on the last used page"
 msgstr "Mostrar o menu Emoji e símbolos na última página usada"
 
-msgid "Show the settings window"
-msgstr "Mostrar a janela de configurações"
+msgid "Show the application window"
+msgstr "Mostrar a janela do aplicativo"
 
 msgid "Activate keymap {}"
 msgstr "Ativar Keymap {}"

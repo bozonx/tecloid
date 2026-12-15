@@ -2208,8 +2208,8 @@ msgstr "Schnellaktionsmenü auf der zuletzt verwendeten Seite anzeigen"
 msgid "Show Emoji & Symbols menu on the last used page"
 msgstr "Menü „Emojis und Symbole“ auf der zuletzt verwendeten Seite anzeigen"
 
-msgid "Show the settings window"
-msgstr "Einstellungsfenster anzeigen"
+msgid "Show the application window"
+msgstr "Anwendungsfenster anzeigen"
 
 msgid "Activate keymap {}"
 msgstr "Keymap {} aktivieren"

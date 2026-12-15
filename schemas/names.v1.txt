@@ -36,7 +36,7 @@ action app:showQuickMenu8
 action app:showQuickMenu9
 action app:showQuickMenu<1..=999>
 action app:showQuickMenuRecent
-action app:showSettings
+action app:showWindow
 action app:toggleGameMode
 action builtin:copyLineText
 action builtin:copyToLineEnd

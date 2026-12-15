@@ -2174,8 +2174,8 @@ msgstr "სწრაფი მოქმედებების მენიუ�
 msgid "Show Emoji & Symbols menu on the last used page"
 msgstr "„Emoji და სიმბოლოების“ მენიუს ჩვენება ბოლოს გამოყენებულ გვერდზე"
 
-msgid "Show the settings window"
-msgstr "პარამეტრების ფანჯრის ჩვენება"
+msgid "Show the application window"
+msgstr "აპლიკაციის ფანჯრის ჩვენება"
 
 msgid "Activate keymap {}"
 msgstr "Keymap {}-ის გააქტიურება"

@@ -2193,8 +2193,8 @@ msgstr "Pokaż menu szybkich akcji na ostatnio używanej stronie"
 msgid "Show Emoji & Symbols menu on the last used page"
 msgstr "Pokaż menu Emoji i symbole na ostatnio używanej stronie"
 
-msgid "Show the settings window"
-msgstr "Pokaż okno ustawień"
+msgid "Show the application window"
+msgstr "Pokaż okno aplikacji"
 
 msgid "Activate keymap {}"
 msgstr "Aktywuj Keymap {}"

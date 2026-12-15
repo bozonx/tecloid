@@ -2060,8 +2060,8 @@ msgstr "Показать меню быстрых действий на посл�
 msgid "Show Emoji & Symbols menu on the last used page"
 msgstr "Показать меню emoji и символов на последней открытой странице"
 
-msgid "Show the settings window"
-msgstr "Показать окно настроек"
+msgid "Show the application window"
+msgstr "Показать окно приложения"
 
 msgid "Activate keymap {}"
 msgstr "Активировать Keymap {}"

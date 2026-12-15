@@ -2176,8 +2176,8 @@ msgid "Show Emoji & Symbols menu on the last used page"
 msgstr ""
 "Az Emoji és szimbólumok menü megjelenítése az utoljára használt oldalon"
 
-msgid "Show the settings window"
-msgstr "Beállítások ablak megjelenítése"
+msgid "Show the application window"
+msgstr "Alkalmazásablak megjelenítése"
 
 msgid "Activate keymap {}"
 msgstr "A(z) {} Keymap aktiválása"

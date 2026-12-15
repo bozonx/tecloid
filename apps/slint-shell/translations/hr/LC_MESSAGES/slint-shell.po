@@ -2186,8 +2186,8 @@ msgstr "Prikaži izbornik brzih radnji na zadnjoj korištenoj stranici"
 msgid "Show Emoji & Symbols menu on the last used page"
 msgstr "Prikaži izbornik Emoji i simboli na zadnjoj korištenoj stranici"
 
-msgid "Show the settings window"
-msgstr "Prikaži prozor postavki"
+msgid "Show the application window"
+msgstr "Prikaži prozor aplikacije"
 
 msgid "Activate keymap {}"
 msgstr "Aktiviraj Keymap {}"

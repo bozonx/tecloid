@@ -2182,8 +2182,8 @@ msgstr "Zobrazit nabídku rychlých akcí na poslední použité stránce"
 msgid "Show Emoji & Symbols menu on the last used page"
 msgstr "Zobrazit nabídku Emoji a symboly na poslední použité stránce"
 
-msgid "Show the settings window"
-msgstr "Zobrazit okno nastavení"
+msgid "Show the application window"
+msgstr "Zobrazit okno aplikace"
 
 msgid "Activate keymap {}"
 msgstr "Aktivovat Keymap {}"

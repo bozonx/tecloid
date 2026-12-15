@@ -2192,8 +2192,8 @@ msgstr "Afișează meniul de acțiuni rapide pe ultima pagină folosită"
 msgid "Show Emoji & Symbols menu on the last used page"
 msgstr "Afișează meniul Emoji și simboluri pe ultima pagină folosită"
 
-msgid "Show the settings window"
-msgstr "Afișează fereastra de setări"
+msgid "Show the application window"
+msgstr "Afișează fereastra aplicației"
 
 msgid "Activate keymap {}"
 msgstr "Activează Keymap-ul {}"

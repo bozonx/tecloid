@@ -2137,8 +2137,8 @@ msgstr "빠른 작업 메뉴를 마지막으로 사용한 페이지로 표시"
 msgid "Show Emoji & Symbols menu on the last used page"
 msgstr "이모지 및 기호 메뉴를 마지막으로 사용한 페이지로 표시"
 
-msgid "Show the settings window"
-msgstr "설정 창 표시"
+msgid "Show the application window"
+msgstr "애플리케이션 창 표시"
 
 msgid "Activate keymap {}"
 msgstr "Keymap {} 활성화"

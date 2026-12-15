@@ -2175,8 +2175,8 @@ msgstr "Жылдам әрекеттер мәзірін соңғы пайдала
 msgid "Show Emoji & Symbols menu on the last used page"
 msgstr "Соңғы пайдаланылған бетте Эмодзилер мен таңбалар мәзірін көрсету"
 
-msgid "Show the settings window"
-msgstr "Баптаулар терезесін көрсету"
+msgid "Show the application window"
+msgstr "Қолданба терезесін көрсету"
 
 msgid "Activate keymap {}"
 msgstr "{} Keymap-ын іске қосу"

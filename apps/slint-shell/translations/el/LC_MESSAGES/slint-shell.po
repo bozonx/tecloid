@@ -2177,8 +2177,8 @@ msgstr "Εμφάνιση του μενού γρήγορων ενεργειών �
 msgid "Show Emoji & Symbols menu on the last used page"
 msgstr "Εμφάνιση του μενού Emoji και σύμβολα στην τελευταία σελίδα που χρησιμοποιήθηκε"
 
-msgid "Show the settings window"
-msgstr "Εμφάνιση του παραθύρου ρυθμίσεων"
+msgid "Show the application window"
+msgstr "Εμφάνιση του παραθύρου της εφαρμογής"
 
 msgid "Activate keymap {}"
 msgstr "Ενεργοποίηση της Keymap {}"
