@@ -120,7 +120,6 @@ export component SettingsWindow inherits Window {
         root.delete-macro = -1;
         root.delete-macro-step = -1;
         DragDrop.cancel();
-        if page == Page.keymaps { KeymapLibrary.refresh(); }
         if page == Page.rules { RulesEditor.refresh(); }
         if page == Page.layers || page == Page.keyboard { LayersEditor.refresh(); }
         if page == Page.menus { MenuEditor.open(kind); }
@@ -202,8 +201,8 @@ export component SettingsWindow inherits Window {
                         accessible-label: KeymapLibrary.active-text();
                         accessible-expandable: !KeymapLibrary.automatic;
                         accessible-expanded: active-menu.is-open;
-                        accessible-action-default => { if !KeymapLibrary.automatic { KeymapLibrary.refresh(); active-menu.show(); KeyboardFocus.focus-checked(); } }
-                        active-focus := ActionFocus { enabled: !KeymapLibrary.automatic; opens-menu: true; activated => { KeymapLibrary.refresh(); active-menu.show(); KeyboardFocus.focus-checked(); } }
+                        accessible-action-default => { if !KeymapLibrary.automatic { active-menu.show(); KeyboardFocus.focus-checked(); } }
+                        active-focus := ActionFocus { enabled: !KeymapLibrary.automatic; opens-menu: true; activated => { active-menu.show(); KeyboardFocus.focus-checked(); } }
                         FocusRing { focused: active-focus.has-focus; border-radius: Theme.radius; }
                         width: root.compact-header ? 150px : 180px; height: Theme.control-height-l; border-radius: Theme.radius; background: Theme.surface; border-width: 1px; border-color: Theme.border;
                         HorizontalLayout { padding: Theme.space-m; spacing: Theme.space-s;
@@ -211,7 +210,7 @@ export component SettingsWindow inherits Window {
                             ElidedText { accessible-live-region: polite; text: KeymapLibrary.active-text(); color: KeymapLibrary.active-error.id != "" ? Theme.error : Theme.text; vertical-alignment: center; }
                             if !KeymapLibrary.automatic: Image { width: 12px; source: @image-url("icons/chevron-down.svg"); colorize: Theme.muted; }
                         }
-                        TouchArea { enabled: !KeymapLibrary.automatic; mouse-cursor: pointer; clicked => { active-focus.focus(); KeymapLibrary.refresh(); active-menu.show(); KeyboardFocus.focus-checked(); } }
+                        TouchArea { enabled: !KeymapLibrary.automatic; mouse-cursor: pointer; clicked => { active-focus.focus(); active-menu.show(); KeyboardFocus.focus-checked(); } }
                         Tooltip { TooltipText { text: KeymapLibrary.active-text() + "\n" + (KeymapLibrary.automatic ? @tr("Current active keymap (selected automatically by switching rules)") : @tr("Current active keymap — click to switch")); } }
                     }
                     Rectangle { width: 1px; background: Theme.divider; }

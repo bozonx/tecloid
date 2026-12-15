@@ -139,8 +139,8 @@ pub(super) fn reset_context(ui: &SettingsWindow, document: &Document, state: &mu
     refresh_context(ui, document);
 }
 
-/// Reload the open keymap from disk before starting the mapper when it is
-/// the active keymap and has no unsaved edits in the editor.
+/// Reload the open keymap from disk during an explicit refresh when it has no
+/// unsaved edits in the editor.
 pub(super) fn reload_if_clean(
     ui: &SettingsWindow,
     document: &Document,
@@ -149,13 +149,6 @@ pub(super) fn reload_if_clean(
     let Some(name) = current_name(&document.read()) else {
         return Ok(());
     };
-    let active_id = document
-        .read()
-        .active_keymap_id(&AutoSwitchContext::current())
-        .map_err(config_error)?;
-    if active_id.as_deref() != Some(user_keymap_id(&name).as_str()) {
-        return Ok(());
-    }
     if ui
         .global::<crate::ui::MacroEditor>()
         .get_has_unsaved_changes()

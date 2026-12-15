@@ -100,10 +100,6 @@ export global KeymapLibrary {
     callback reorder(int, int);
     callback discard-current();
     callback close-current();
-    /// Reload the open keymap from disk before starting the mapper when it is
-    /// the active keymap and has no unsaved editor changes. Returns false if
-    /// reloading failed.
-    callback reload-if-clean() -> bool;
     callback activate-current();
     /// Replace the working copy with the keymap at an index.
     callback load(int);

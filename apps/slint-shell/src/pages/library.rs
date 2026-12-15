@@ -404,6 +404,9 @@ fn library_action(
     let id = user_keymap_id(&name);
     match action {
         LibraryAction::Activate => {
+            if document.read().settings().manual_keymap_id.as_deref() == Some(id.as_str()) {
+                return Ok(Msg::None);
+            }
             edit(ui, document, state, |config| {
                 config.update_settings(|settings| settings.manual_keymap_id = Some(id))
             })?;
@@ -602,10 +605,19 @@ pub(super) fn bind(ui: &SettingsWindow, document: &Rc<Document>) {
     });
 
     on!(ui, library.on_refresh, doc = document, state = state => |ui| {
+        let reload_result = reload_if_clean(&ui, &doc, &state);
         let mut current = state.borrow_mut();
         current.languages = None;
-        let result = refresh(&ui, &doc, &mut current).map(|()| Msg::None);
+        let list_result = refresh(&ui, &doc, &mut current);
         drop(current);
+        let runtime_result = doc.sync_runtime(true).map_err(io);
+        if runtime_result.is_err() {
+            refresh_active(&ui, &doc);
+        }
+        let result = reload_result
+            .and(list_result)
+            .and(runtime_result)
+            .map(|()| Msg::None);
         report(&ui, &state, result);
     });
     on!(ui, library.on_select, state = state => |ui, index| {
@@ -698,15 +710,6 @@ pub(super) fn bind(ui: &SettingsWindow, document: &Rc<Document>) {
             Msg::None
         });
         report(&ui, &state, result);
-    });
-    on!(ui, library.on_reload_if_clean, doc = document, state = state => |ui| {
-        match reload_if_clean(&ui, &doc, &state) {
-            Ok(()) => true,
-            Err(error) => {
-                report(&ui, &state, Err(error));
-                false
-            }
-        }
     });
     on!(ui, library.on_activate_current, doc = document, state = state => |ui| {
         let id = doc.read().settings().editing_keymap_id.clone();
@@ -1249,11 +1252,10 @@ mod tests {
     }
 
     #[test]
-    fn reload_if_clean_reloads_saved_active_keymap_and_keeps_unsaved_edits() {
+    fn refresh_reloads_clean_open_keymap_and_keeps_unsaved_edits() {
         let (_dir, document, ui) = bound_document();
         let library = ui.global::<KeymapLibrary>();
         let paths = document.read().paths().clone();
-        library.invoke_action(0, LibraryAction::Activate);
         paths
             .save_user_keymap(
                 "A",
@@ -1261,14 +1263,15 @@ mod tests {
                 true,
             )
             .unwrap();
-        assert!(library.invoke_reload_if_clean());
+        library.invoke_refresh();
         assert_eq!(
             document.read().keymap().description.as_deref(),
             Some("external 1")
         );
         assert!(!library.get_dirty());
+        assert_eq!(library.get_status().id, "");
 
-        // Unsaved editor changes are preserved when starting the mapper.
+        // Unsaved editor changes are preserved when refreshing from disk.
         document
             .edit(View::Rules, |config| {
                 config.update_keymap(|keymap| keymap.description = Some("unsaved".into()))
@@ -1281,20 +1284,20 @@ mod tests {
                 true,
             )
             .unwrap();
-        assert!(library.invoke_reload_if_clean());
+        library.invoke_refresh();
         assert_eq!(
             document.read().keymap().description.as_deref(),
             Some("unsaved")
         );
 
-        // Once clean again, a broken file on disk fails the reload.
+        // Once clean again, a broken file on disk reports an error on refresh.
         library.invoke_discard_current();
         assert_eq!(
             document.read().keymap().description.as_deref(),
             Some("external 2")
         );
         std::fs::write(paths.keymap_path("A").unwrap(), "{ broken").unwrap();
-        assert!(!library.invoke_reload_if_clean());
+        library.invoke_refresh();
         assert_ne!(library.get_status().id, "");
     }
 
