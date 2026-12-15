@@ -325,7 +325,7 @@ diagnostics report it and the mapper does not start with it.
   (past the end does nothing and shows a notice), `showQuickMenuRecent`,
   `showEmojiMenuRecent` (open the menu on its last used page, rather than a
   fixed page number),
-  `showWindow`, `activateKeymapN` (by `settings.keymaps.order`),
+  `showAppWindow`, `activateKeymapN` (by `settings.keymaps.order`),
   `toggleGameMode`, `setGameModeAuto|On|Off`.
 
 **Numbered slots.** Every numbered family (`switchToDesktopN`,

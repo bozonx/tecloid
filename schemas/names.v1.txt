@@ -12,6 +12,7 @@ action app:activateKeymap<1..=999>
 action app:setGameModeAuto
 action app:setGameModeOff
 action app:setGameModeOn
+action app:showAppWindow
 action app:showEmojiMenu1
 action app:showEmojiMenu10
 action app:showEmojiMenu2
@@ -36,7 +37,6 @@ action app:showQuickMenu8
 action app:showQuickMenu9
 action app:showQuickMenu<1..=999>
 action app:showQuickMenuRecent
-action app:showWindow
 action app:toggleGameMode
 action builtin:copyLineText
 action builtin:copyToLineEnd

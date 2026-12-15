@@ -67,7 +67,7 @@ description: Полный список встроенных макросов, д
 | `app:showQuickMenuN`      | Показать страницу N меню быстрых действий                     |
 | `app:showQuickMenuRecent` | Показать меню быстрых действий на последней открытой странице |
 | `app:activateKeymapN`     | Активировать Keymap N                                         |
-| `app:showWindow`          | Показать окно приложения                                      |
+| `app:showAppWindow`       | Показать окно приложения                                      |
 
 
 ## Системные действия

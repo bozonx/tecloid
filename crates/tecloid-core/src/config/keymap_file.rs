@@ -1268,8 +1268,8 @@ mod tests {
         }
         // The old prefix is an unknown action type, not an alias.
         assert_eq!(
-            super::super::actions::Action::parse(Some("tecloid:showWindow")),
-            super::super::actions::Action::Unknown("tecloid:showWindow".into())
+            super::super::actions::Action::parse(Some("tecloid:showAppWindow")),
+            super::super::actions::Action::Unknown("tecloid:showAppWindow".into())
         );
     }
 

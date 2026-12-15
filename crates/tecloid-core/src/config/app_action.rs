@@ -23,7 +23,7 @@ pub enum AppAction {
         menu: Menu,
         page: Option<NonZeroU32>,
     },
-    ShowWindow,
+    ShowAppWindow,
     ActivateKeymap(NonZeroU32),
     GameMode(GameModeRequest),
 }
@@ -51,7 +51,7 @@ impl AppAction {
                 menu: Menu::Emoji,
                 page: None,
             },
-            "showWindow" => Self::ShowWindow,
+            "showAppWindow" => Self::ShowAppWindow,
             "activateKeymap" => Self::ActivateKeymap(NonZeroU32::new(n)?),
             "setGameModeAuto" => Self::GameMode(GameModeRequest::Auto),
             "setGameModeOn" => Self::GameMode(GameModeRequest::On),

@@ -392,7 +392,7 @@ mod tests {
         for (name, event) in [
             ("showQuickMenuRecent", AppAction::ShowMenu { menu: Menu::Quick, page: None }),
             ("showEmojiMenuRecent", AppAction::ShowMenu { menu: Menu::Emoji, page: None }),
-            ("showWindow", AppAction::ShowWindow),
+            ("showAppWindow", AppAction::ShowAppWindow),
             ("activateKeymap1", AppAction::ActivateKeymap(NonZeroU32::new(1).unwrap())),
             ("activateKeymap5", AppAction::ActivateKeymap(NonZeroU32::new(5).unwrap())),
         ] {
@@ -462,7 +462,7 @@ mod tests {
             assert!(is_known(&id), "{id}");
         }
         assert!(matches!(
-            resolve_app("showWindow"),
+            resolve_app("showAppWindow"),
             Some(SystemAction::AppEvent(_))
         ));
     }
