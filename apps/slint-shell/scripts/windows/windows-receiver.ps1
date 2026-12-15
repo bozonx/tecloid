@@ -239,7 +239,13 @@ $timer.Add_Tick({
             'notepad' {
                 Remove-Item (Join-Path $Output 'notepad.json') -ErrorAction SilentlyContinue
                 $before = @(Get-Process notepad -ErrorAction SilentlyContinue | ForEach-Object Id)
-                Start-Process notepad
+                if ($command.fresh_document) {
+                    $document = Join-Path $Output ("notepad-" + [guid]::NewGuid() + ".txt")
+                    [IO.File]::WriteAllText($document, '')
+                    Start-Process notepad -ArgumentList ('"{0}"' -f $document)
+                } else {
+                    Start-Process notepad
+                }
                 $deadline = (Get-Date).AddSeconds(30)
                 do {
                     $script:notepad = Get-Process notepad -ErrorAction SilentlyContinue | Where-Object {

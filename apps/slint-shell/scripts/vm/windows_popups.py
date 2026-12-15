@@ -238,17 +238,19 @@ def check_popups(vm, ps, report, extended=False):
         clipboard = probe.receiver("clipboard-formats", seed=True)["clipboard"]
         if not all(clipboard.values()):
             raise StepFailed(f"Clipboard fixture is incomplete: {clipboard}")
-        probe.command("receiver", "notepad", wait_response=False)
+        probe.command("receiver", "notepad", wait_response=False, fresh_document=True)
         try:
-            wait_for("interactive Notepad", 45, lambda: state().get("active"))
-            vm.qmp.tap("ctrl-n")
-            wait_for("empty Notepad tab", 10, lambda: exact_text(""))
+            wait_for("empty Notepad document", 45, lambda: exact_text(""))
             expected = "?!:#; "
             vm.qmp.type_ascii(expected)
             baseline = wait_for("Notepad punctuation", 10, lambda: exact_text(expected))
             if baseline.get("font_size") is None:
                 raise StepFailed(f"Notepad did not report the starting font size: {baseline}")
+            vm.qmp.tap("f11")
+            expected += "❓"
+            wait_for("mapped question mark in Notepad", 10, lambda: exact_text(expected))
             for popup, key, piece in (
+                ("emoji", "s", "❓"),
                 ("emoji", "t", "💪"),
                 ("quick", "e", "Have a nice day!"),
                 ("quick", "e", "Have a nice day!"),
