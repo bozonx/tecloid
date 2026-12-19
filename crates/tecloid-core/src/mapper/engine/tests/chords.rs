@@ -289,6 +289,24 @@ fn trigger_chord_window_comes_from_settings() {
 }
 
 #[test]
+fn standard_mode_uses_default_trigger_chord_window() {
+    let mut cfg =
+        config_with_rule(serde_json::json!({"key": "KeyJ+KeyK", "tapAction": "text:esc"}));
+    cfg.settings.in_development = Some(false);
+    cfg.settings.trigger_chord_timeout_ms = 120;
+
+    let mut engine = Engine::new(&cfg);
+    let now = Instant::now();
+    engine.handle_key_event(KeyCode::KEY_J, true, now, &mut Vec::new());
+    assert_eq!(
+        engine.next_deadline(now),
+        Some(Duration::from_millis(
+            crate::config::timing::DEFAULT_TRIGGER_CHORD_MS
+        ))
+    );
+}
+
+#[test]
 fn trigger_chord_late_press_before_tick_does_not_extend_stale_window() {
     let cfg = config_with_rule(serde_json::json!({"key": "KeyJ+KeyK", "tapAction": "text:esc"}));
     let mut engine = Engine::new(&cfg);

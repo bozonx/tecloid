@@ -790,7 +790,7 @@ export component SettingsPage inherits PageLayout {
                     TitledCard {
                         accessible-name: @tr("Timing");
                         HorizontalLayout { vertical-stretch: 0; spacing: Theme.space-xl; alignment: start;
-                            TimingField {
+                            if AppState.in-development: TimingField {
                                 label: @tr("Simultaneous presses");
                                 info: @tr("For rules triggered by several keys pressed together, such as KeyJ+KeyK. All keys must go down within this time, in any order. Until then the first key is held back; if the combination does not complete, it is typed as usual. Modifiers are never held back.")
                                 + "\n\n" + @tr("Higher: the combination is easier to hit, but typing with these keys lags slightly. Applies to all rules; a rule cannot override it.")

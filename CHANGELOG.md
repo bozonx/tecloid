@@ -5,6 +5,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 New entries go under `[Unreleased]`; `cargo release` turns it into a dated version section.
 
 ## [Unreleased]
+- Custom simultaneous-press timing is available under In development. In standard mode, chord triggers use the default 50 ms window.
 - Left Hand Control adds Redo on Select+Z and types a hyphen from Symbols+BracketLeft.
 - The command line accepts `--minimized`, `--version` and `--help`. Autostart uses `--minimized` to launch in the tray. Open popups from the tray or keymap actions.
 - Filtered mechanical switch chatter on grabbed keyboards (mid-hold micro-breaks and post-release bounce pulses), preventing spurious single, double, or triple tap actions on held or tapped layer keys such as Caps Lock.

@@ -465,7 +465,11 @@ impl Engine {
                 layer_maps,
                 layer_hold_mods,
                 default_mod_delay,
-                trigger_chord_timeout: Duration::from_millis(cfg.settings.trigger_chord_timeout_ms),
+                trigger_chord_timeout: Duration::from_millis(if in_development {
+                    cfg.settings.trigger_chord_timeout_ms
+                } else {
+                    crate::config::timing::DEFAULT_TRIGGER_CHORD_MS
+                }),
             },
             physical_down: HashSet::new(),
             last_activity: None,
