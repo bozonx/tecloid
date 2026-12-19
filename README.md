@@ -49,7 +49,7 @@ TECLOID_POPUPS=auto cargo run --locked -p slint-shell --features spell   # layer
 The app starts hidden in the tray. Control the running instance with the CLI:
 
 ```sh
-target/debug/tecloid show settings      # show emoji|quick, hide, toggle-mapper, game, quit, --help
+target/debug/tecloid show emoji         # show quick, optional page number, --help
 ```
 
 Debug builds keep their config in `dev-files/` inside the repository and never

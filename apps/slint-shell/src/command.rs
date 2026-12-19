@@ -1,7 +1,7 @@
 //! Typed shell commands and their IPC wire format.
 //!
 //! The wire format stays plain text (`show emoji`, `preferences dark ru`, …)
-//! because the CLI, benchmark scripts and the Spell worker all speak it.
+//! for the activation client, the Spell worker and the test harness.
 
 use crate::i18n::Language;
 use std::{fmt, sync::Arc, time::Instant};
@@ -117,7 +117,7 @@ impl ThemeMode {
     }
 }
 
-/// Game-mode control from the tray, the CLI or a key binding.
+/// Game-mode control from the tray or a key binding.
 pub use tecloid_core::config::app_action::GameModeRequest as GameMode;
 
 /// Resolved appearance shared with the Spell worker.
@@ -278,8 +278,8 @@ impl Endpoint {
     }
 }
 
-pub const USAGE: &str = "usage: tecloid [--version | --help | --background | show emoji|quick [page] | show settings | hide | toggle-mapper | \
-game auto|on|off|toggle | preferences system|light|dark en|ru|de|fr|es|it|pt|pl|tr|uk|cs|hu|ro|el|hr|ka|kk|zh-Hans|zh-Hant|ja|ko | execute <action> | ping | quit]";
+pub const USAGE: &str =
+    "usage: tecloid [--version | --help | --background | show emoji [page] | show quick [page]]";
 
 impl Command {
     pub fn from_app_action(
@@ -303,14 +303,21 @@ impl Command {
         })
     }
 
-    /// Parse command-line arguments. `execute` takes the rest of the line
-    /// verbatim, so an action may contain spaces.
+    /// Parse public popup commands. The IPC parser also serves internal callers.
     pub fn parse_args(args: &[String]) -> Result<Self, String> {
         match args {
-            [first, rest @ ..] if first == "execute" && !rest.is_empty() => {
-                Ok(Self::Execute(rest.join(" ")))
+            [show, popup] | [show, popup, _] if show == "show" => {
+                let popup = match popup.as_str() {
+                    "emoji" => Popup::Emoji,
+                    "quick" => Popup::Quick,
+                    _ => return Err(USAGE.into()),
+                };
+                match args.get(2) {
+                    Some(page) => Ok(Self::ShowPage(popup, parse_page(page).map_err(|_| USAGE)?)),
+                    None => Ok(Self::Show(Window::Popup(popup))),
+                }
             }
-            _ => Self::parse(&args.join(" ")),
+            _ => Err(USAGE.into()),
         }
     }
 
@@ -318,17 +325,17 @@ impl Command {
         if let Some(contents) = value.strip_prefix("popup-contents ") {
             return serde_json::from_str(contents)
                 .map(Self::PopupContents)
-                .map_err(|_| USAGE.into());
+                .map_err(|_| invalid_command());
         }
         if let Some(keymap) = value.strip_prefix("popup-keymap ") {
             return serde_json::from_str(keymap)
                 .map(Self::PopupKeymap)
-                .map_err(|_| USAGE.into());
+                .map_err(|_| invalid_command());
         }
         if let Some(hint) = value.strip_prefix("layer-hint ") {
             return serde_json::from_str(hint)
                 .map(Self::LayerHint)
-                .map_err(|_| USAGE.into());
+                .map_err(|_| invalid_command());
         }
         if let Some(action) = value.strip_prefix("execute ") {
             return Ok(Self::Execute(action.into()));
@@ -336,11 +343,7 @@ impl Command {
         let words: Vec<&str> = value.split_whitespace().collect();
         let command = match words.as_slice() {
             ["show", popup @ ("emoji" | "quick"), page] => {
-                let page = page
-                    .parse::<u32>()
-                    .ok()
-                    .filter(|page| *page >= 1)
-                    .ok_or(USAGE)?;
+                let page = parse_page(page)?;
                 Self::ShowPage(
                     if *popup == "emoji" {
                         Popup::Emoji
@@ -361,7 +364,7 @@ impl Command {
                 "on" => GameMode::On,
                 "off" => GameMode::Off,
                 "toggle" => GameMode::Toggle,
-                _ => return Err(USAGE.into()),
+                _ => return Err(invalid_command()),
             }),
             ["quit"] => Self::Quit,
             ["ping"] => Self::Ping,
@@ -370,7 +373,7 @@ impl Command {
                     .iter()
                     .any(|flag| !matches!(*flag, "high-contrast" | "reduce-motion"))
                 {
-                    return Err(USAGE.into());
+                    return Err(invalid_command());
                 }
                 Self::Preferences(Preferences {
                     theme: match *theme {
@@ -378,17 +381,28 @@ impl Command {
                         "light" => ThemeMode::Light,
                         "dark" => ThemeMode::Dark,
                         "eink" => ThemeMode::EInk,
-                        _ => return Err(USAGE.into()),
+                        _ => return Err(invalid_command()),
                     },
-                    language: Language::from_code(language).ok_or(USAGE)?,
+                    language: Language::from_code(language).ok_or_else(invalid_command)?,
                     high_contrast: flags.contains(&"high-contrast"),
                     reduce_motion: flags.contains(&"reduce-motion"),
                 })
             }
-            _ => return Err(USAGE.into()),
+            _ => return Err(invalid_command()),
         };
         Ok(command)
     }
+}
+
+fn invalid_command() -> String {
+    "invalid command".into()
+}
+
+fn parse_page(page: &str) -> Result<u32, String> {
+    page.parse::<u32>()
+        .ok()
+        .filter(|page| *page >= 1)
+        .ok_or_else(invalid_command)
 }
 
 impl fmt::Display for Command {
@@ -556,14 +570,33 @@ mod tests {
     fn command_line_arguments() {
         let args = |values: &[&str]| values.iter().map(|v| v.to_string()).collect::<Vec<_>>();
         assert_eq!(
-            Command::parse_args(&args(&["execute", "text:a  b"])),
-            Ok(Command::Execute("text:a  b".into()))
+            Command::parse_args(&args(&["show", "emoji"])),
+            Ok(Command::Show(Window::EMOJI))
         );
         assert_eq!(
             Command::parse_args(&args(&["show", "quick", "2"])),
             Ok(Command::ShowPage(Popup::Quick, 2))
         );
-        assert!(Command::parse_args(&args(&["execute"])).is_err());
+        for rejected in [
+            &["show", "settings"][..],
+            &["toggle-settings"],
+            &["toggle-mapper"],
+            &["preferences", "dark", "ru"],
+            &["game", "on"],
+            &["execute", "text:a  b"],
+            &["hide"],
+            &["ping"],
+            &["quit"],
+            &["show emoji"],
+            &["show", "emoji", "0"],
+            &["show", "emoji", "4294967296"],
+            &["show", "quick", "1", "2"],
+        ] {
+            assert!(
+                Command::parse_args(&args(rejected)).is_err(),
+                "{rejected:?}"
+            );
+        }
     }
 
     #[test]

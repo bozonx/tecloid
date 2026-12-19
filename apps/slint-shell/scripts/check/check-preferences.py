@@ -5,6 +5,9 @@ import sys
 import tempfile
 import time
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "vm"))
+import test_ipc_client as ipc
+
 root = Path(__file__).resolve().parents[2]
 binary = Path(os.environ.get('TECLOID_BIN', root.parents[1] / 'target/debug/tecloid')).resolve()
 output = Path(sys.argv[1] if len(sys.argv) > 1 else tempfile.mkdtemp(prefix='tecloid-3b-ipc-'))
@@ -26,7 +29,7 @@ socket = Path(env['XDG_RUNTIME_DIR']) / 'tecloid-slint-shell' / env['TECLOID_SOC
 
 
 def send(command):
-    subprocess.run([binary, *command.split()], env=env, check=True, capture_output=True, timeout=4)
+    ipc.send(command, env)
 
 
 with (output / 'preferences.log').open('w') as log:
@@ -35,10 +38,8 @@ with (output / 'preferences.log').open('w') as log:
         for _ in range(100):
             if process.poll() is not None:
                 raise RuntimeError(f'shell exited during startup; see {output}')
-            if socket.exists():
-                result = subprocess.run([binary, 'ping'], env=env, capture_output=True, timeout=4)
-                if result.returncode == 0:
-                    break
+            if socket.exists() and ipc.ready(env):
+                break
             time.sleep(.1)
         else:
             raise RuntimeError(f'startup timeout; see {output}')
@@ -94,7 +95,7 @@ hint_log_path = output / 'preferences-hint.log'
 
 
 def send_hint(command):
-    subprocess.run([binary, *command.split()], env=hint_env, check=True, capture_output=True, timeout=4)
+    ipc.send(command, hint_env)
 
 
 with hint_log_path.open('w') as log:
@@ -106,7 +107,7 @@ with hint_log_path.open('w') as log:
             if (
                 hint_socket.exists()
                 and 'Spell ready:' in hint_log_path.read_text()
-                and subprocess.run([binary, 'ping'], env=hint_env, capture_output=True, timeout=4).returncode == 0
+                and ipc.ready(hint_env)
             ):
                 break
             time.sleep(.1)

@@ -133,7 +133,7 @@ def main():
         vm.start(show=args.manual)
         vm.wait_ssh()
         vm.ssh(f"mkdir -p {GUEST}")
-        for name in ("linux-guest.py", "text_corpus.py"):
+        for name in ("linux-guest.py", "text_corpus.py", "test_ipc_client.py"):
             vm.copy_to(Path(__file__).with_name(name), "tecloid-e2e/")
         session = guest("wait-session --timeout 180")
         if session != "x11":

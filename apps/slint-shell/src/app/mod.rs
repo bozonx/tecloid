@@ -209,7 +209,7 @@ impl App {
                 match crate::game_mode::apply(mode, self.document().as_deref()) {
                     Ok(status) => {
                         self.game_mode_changed(&status);
-                        // A key binding or the CLI has no visible control.
+                        // A key binding has no visible control.
                         if !matches!(source, Source::Button | Source::Tray) {
                             self.announce_game_mode(status.active);
                         }

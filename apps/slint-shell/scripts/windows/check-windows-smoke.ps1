@@ -137,9 +137,7 @@ try {
     # ExitCode when the process exits before WaitForExit acquires the handle.
     $null = $server.Handle
     Wait-Until 'IPC readiness' {
-        $ErrorActionPreference = 'Continue'
-        & $exe ping 2>$null | Out-Null
-        return $LASTEXITCODE -eq 0
+        return (Test-IpcReady)
     }
     Assert-WindowsTestOwner $server
     # Independent keymaps must not overwrite each other's authentication token.
@@ -151,17 +149,15 @@ try {
         $null = $peer.Handle
         Wait-Until 'isolated peer readiness' {
             if ($peer.HasExited) { throw 'Isolated peer exited during startup' }
-            $ErrorActionPreference = 'Continue'
-            & $exe ping 2>$null | Out-Null
-            return $LASTEXITCODE -eq 0
+            return (Test-IpcReady)
         }
         Assert-WindowsTestOwner $peer
-        Invoke-Checked $exe @('quit')
+        Send-TestIpc 'quit'
         if (-not $peer.WaitForExit(20000) -or $peer.ExitCode -ne 0) { throw 'Isolated peer did not quit cleanly' }
     } finally {
         try { Stop-WindowsTestProcess $peer } finally { Restore-WindowsTest $peerSaved }
     }
-    Invoke-Checked $exe @('ping')
+    Send-TestIpc 'ping'
     Assert-WindowsTestOwner $server
     # Second launch must delegate to the existing process and terminate.
     $second = Start-Process $exe -WorkingDirectory $root -PassThru
@@ -171,7 +167,7 @@ try {
         throw 'Second instance did not delegate'
     }
     if ($second.ExitCode -ne 0) { throw "Second instance exited with $($second.ExitCode)" }
-    Invoke-Checked $exe @('hide')
+    Send-TestIpc 'hide'
     foreach ($popup in @('emoji', 'quick')) {
         for ($cycle = 1; $cycle -le 3; $cycle++) {
             $before = 0
@@ -184,16 +180,16 @@ try {
                 $rows = @(Import-Csv $env:TECLOID_METRICS)
                 @($rows | Where-Object { $_.event -eq 't2_shown' -and $_.window -eq $popup }).Count -ge $cycle
             }
-            Invoke-Checked $exe @('hide')
+            Send-TestIpc 'hide'
             Wait-Until "$popup hide" {
                 @(Import-Csv $env:TECLOID_METRICS | Where-Object { $_.event -eq 'hidden' -and $_.window -eq $popup }).Count -gt $before
             }
         }
     }
-    Invoke-Checked $exe @('show', 'settings')
-    Invoke-Checked $exe @('preferences', 'dark', 'ru')
-    Invoke-Checked $exe @('preferences', 'light', 'en')
-    Invoke-Checked $exe @('quit')
+    Send-TestIpc 'show settings'
+    Send-TestIpc 'preferences dark ru'
+    Send-TestIpc 'preferences light en'
+    Send-TestIpc 'quit'
     if (-not $server.WaitForExit(20000)) { throw 'Server did not exit after quit' }
     if ($server.ExitCode -ne 0) { throw "Server exited with $($server.ExitCode)" }
     if (Get-NetTCPConnection -LocalPort ([int]$env:TECLOID_PORT) -State Listen -ErrorAction SilentlyContinue) {

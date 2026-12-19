@@ -35,7 +35,7 @@ try {
     $deadline = (Get-Date).AddSeconds(30)
     do {
         $ErrorActionPreference = 'Continue'
-        & $Exe show settings 2>$null | Out-Null
+        & $Exe 2>$null | Out-Null
         $ready = $LASTEXITCODE -eq 0
         $ErrorActionPreference = 'Stop'
         if (-not $ready) { Start-Sleep -Milliseconds 200 }

@@ -75,7 +75,7 @@ fn persist(control: gamemode::GameModeControl, document: Option<&Document>) -> R
 }
 
 /// What the effective state is now, for a notification after a change
-/// the user cannot see in the window (a key binding, the CLI).
+/// the user cannot see in the window (such as a key binding).
 pub(crate) fn status_message(status: &GameModeStatus) -> Msg {
     match status.control {
         gamemode::GameModeControl::Auto => automatic_message(status),

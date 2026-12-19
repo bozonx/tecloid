@@ -199,7 +199,7 @@ class LinuxStandTests(unittest.TestCase):
         args = SimpleNamespace(absent=True, timeout=90)
         with patch.object(guest.time, "monotonic", side_effect=[0, 1]), \
                 patch.object(guest, "processes", return_value=["123"]), \
-                patch.object(guest, "app") as app:
+                patch.object(guest, "app_ipc") as app:
             with self.assertRaises(SystemExit):
                 guest.cmd_wait_app(args)
             app.assert_not_called()
@@ -209,7 +209,7 @@ class LinuxStandTests(unittest.TestCase):
         with patch.object(guest.time, "monotonic", side_effect=[0, 1, 45, 90]), \
                 patch.object(guest.time, "sleep") as sleep, \
                 patch.object(guest, "processes", return_value=[]), \
-                patch.object(guest, "app", return_value=SimpleNamespace(returncode=1)) as app:
+                patch.object(guest, "app_ipc", return_value=SimpleNamespace(returncode=1)) as app:
             guest.cmd_wait_app(args)
             self.assertEqual(app.call_count, 2)
             self.assertEqual(sleep.call_count, 2)

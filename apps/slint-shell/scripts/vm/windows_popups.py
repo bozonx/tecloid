@@ -1,6 +1,7 @@
 """Native hotkey -> popup selection -> foreground editor acceptance."""
 
 import json
+from pathlib import Path
 import subprocess
 import time
 
@@ -21,12 +22,17 @@ def check_popups(vm, ps, report, extended=False):
         return sum(len(row) == 6 and row[3] == stage and (popup is None or row[1] == popup)
                    and (source is None or row[2] == source) for row in rows)
 
-    def shell_cli(*arguments):
-        metadata = json.loads(probe.read(ready))
+    ipc_script = (Path(__file__).resolve().parents[1] / "windows" /
+                  "test-ipc-client.ps1").read_text(encoding="utf-8")
+
+    def shell_ipc(metadata, command):
         environment = (f"$env:TECLOID_DEV_DIR = '{metadata['keymap']}'; "
                        f"$env:TECLOID_PORT = '{metadata['port']}'; ")
-        probe.ps(environment + f"& '{metadata['exe']}' " + " ".join(arguments) +
-                 "; if ($LASTEXITCODE -ne 0) { throw 'Shell command failed' }", timeout=30)
+        probe.ps("$ErrorActionPreference = 'Stop'; " + environment + ipc_script +
+                 f"\nSend-TestIpc '{command}'", timeout=30)
+
+    def shell_command(*arguments):
+        shell_ipc(json.loads(probe.read(ready)), " ".join(arguments))
 
     def select(popup, key, expected):
         probe.reset()
@@ -102,7 +108,7 @@ def check_popups(vm, ps, report, extended=False):
             vm.qmp.screendump(vm.logs / f"tray-settings-{stage}.png")
             vm.qmp.click(tray["x"], tray["y"])
 
-        shell_cli("show", "settings")
+        shell_command("show", "settings")
         wait_for("initial Settings visible", 10, lambda: settings()["visible"])
         probe.reset()
         if not settings()["visible"]:
@@ -283,12 +289,9 @@ def check_popups(vm, ps, report, extended=False):
 
     def keymap_remap_restart():
         metadata = json.loads(probe.read(ready))
-        environment = (f"$env:TECLOID_DEV_DIR = '{metadata['keymap']}'; "
-                       f"$env:TECLOID_PORT = '{metadata['port']}'; ")
 
         def command(*arguments):
-            probe.ps(environment + f"& '{metadata['exe']}' " + " ".join(arguments) +
-                     "; if ($LASTEXITCODE -ne 0) { throw 'Shell command failed' }", timeout=30)
+            shell_ipc(metadata, " ".join(arguments))
 
         command("game", "off")
         command("toggle-mapper")
@@ -323,11 +326,6 @@ def check_popups(vm, ps, report, extended=False):
 
     def explorer_restart():
         metadata = json.loads(probe.read(ready))
-
-        def shell_command(arguments):
-            ps(f"$env:TECLOID_DEV_DIR = '{metadata['keymap']}'; "
-               f"$env:TECLOID_PORT = '{metadata['port']}'; & '{metadata['exe']}' {arguments}; "
-               "if ($LASTEXITCODE) { throw 'Shell command failed' }", timeout=30)
 
         shell_command("toggle-mapper")
         try:
@@ -412,10 +410,7 @@ def check_popups(vm, ps, report, extended=False):
     def crash_owner():
         nonlocal app_crashed
         metadata = json.loads(probe.read(ready))
-        environment = (f"$env:TECLOID_DEV_DIR = '{metadata['keymap']}'; "
-                       f"$env:TECLOID_PORT = '{metadata['port']}'; ")
-        ps(environment + f"& '{metadata['exe']}' toggle-mapper; "
-           "if ($LASTEXITCODE -ne 0) { throw 'Mapper toggle failed' }", timeout=30)
+        shell_ipc(metadata, "toggle-mapper")
         since = probe.reset()
         try:
             probe.press("f")
@@ -443,7 +438,7 @@ def check_popups(vm, ps, report, extended=False):
     completed = False
     try:
         report.step("shell-keymap-remap-restart", keymap_remap_restart, fatal=True)
-        shell_cli("toggle-mapper")
+        shell_command("toggle-mapper")
         try:
             report.step("tray-settings-toggle", tray_toggle)
             for name, popup, key, text in (
@@ -470,7 +465,7 @@ def check_popups(vm, ps, report, extended=False):
                     except (StepFailed, OSError):
                         report.skip("popup-elevated-uipi-diagnostics", "could not capture screenshot")
         finally:
-            shell_cli("toggle-mapper")
+            shell_command("toggle-mapper")
         if extended:
             if not report.step("shell-explorer-restart", explorer_restart):
                 try:

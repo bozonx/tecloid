@@ -92,6 +92,7 @@ def main():
         vm.wait_ssh()
         vm.ssh(f"mkdir -p {GUEST}")
         vm.copy_to(Path(__file__).with_name("linux-guest.py"), "tecloid-e2e/")
+        vm.copy_to(Path(__file__).with_name("test_ipc_client.py"), "tecloid-e2e/")
         vm.copy_to(Path(__file__).with_name("text_corpus.py"), "tecloid-e2e/")
         guest("wait-session --timeout 180")
         info = vm.ssh("cat /etc/os-release; gnome-shell --version; "
@@ -233,7 +234,7 @@ call("ShowLayerHint", "(su)", "null", 6)
             if vm.ssh("pgrep -u $(id -u) -x tecloid").strip() != pid:
                 raise StepFailed("tray recovery restarted the application")
 
-        vm.ssh("~/.local/bin/tecloid hide")
+        guest("hide-popup")
         disable_host()
         wait_for("settings fallback after tray host loss", settings_focused)
         vm.qmp.screendump(vm.logs / "tray-host-absent.png")

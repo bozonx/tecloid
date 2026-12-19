@@ -1,8 +1,8 @@
 //! Slint shell of Tecloid.
 //!
 //! One binary runs the settings process (`app`), the Spell
-//! popup worker (`--spell-worker`, Linux + feature `spell`) and a CLI client
-//! that forwards a command to a running instance over IPC.
+//! popup worker (`--spell-worker`, Linux + feature `spell`) and an activation client
+//! that opens a popup in the running instance over IPC.
 //! On Windows it also hosts the private input guard, before UI or config startup.
 
 // Runtime paths return errors instead of panicking; tests may unwrap (clippy.toml).
@@ -50,8 +50,8 @@ const HELP: &str = concat!(
     env!("CARGO_PKG_VERSION"),
     "\n\nWithout arguments starts the application and opens the settings window, or shows\n\
      the settings window of the instance that is already running. With --background,\n\
-     starts in the tray (or does nothing if already running). With a command, sends it\n\
-     to the running instance.\n\n"
+     starts in the tray (or does nothing if already running). The show commands\n\
+     open a popup in the running instance.\n\n"
 );
 
 /// Entry point shared by all roles; `args` excludes the program name.

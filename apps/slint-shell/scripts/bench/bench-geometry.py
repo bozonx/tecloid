@@ -6,6 +6,9 @@ import subprocess
 import sys
 import time
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "vm"))
+import test_ipc_client as ipc
+
 if not os.environ.get('WAYLAND_DISPLAY', '').startswith('tecloid-stage3a-'):
     raise SystemExit('Run only inside the dedicated tecloid-stage3a-* virtual compositor')
 root = Path(__file__).resolve().parents[2]
@@ -25,7 +28,7 @@ env = dict(os.environ, TECLOID_POPUPS='spell', SLINT_BACKEND='winit-skia-softwar
 with (output / 'server.log').open('w') as log:
     server = subprocess.Popen([binary], env=env, stdout=log, stderr=log)
     def command(*args):
-        subprocess.run([binary, *args], env=env, check=True, capture_output=True, timeout=5)
+        ipc.send(" ".join(args), env)
     def observe():
         children = Path(f'/proc/{server.pid}/task/{server.pid}/children').read_text().split()
         return json.loads(subprocess.check_output([probe, str(server.pid), *children, *[str(f.pid) for f in fixtures]], text=True, timeout=5))
@@ -67,7 +70,7 @@ with (output / 'server.log').open('w') as log:
             try:
                 command('ping')
                 break
-            except subprocess.CalledProcessError:
+            except OSError:
                 if time.monotonic() > deadline:
                     raise
                 time.sleep(.1)

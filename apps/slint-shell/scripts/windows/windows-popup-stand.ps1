@@ -26,10 +26,7 @@ try {
         $null = $process.Handle
         $deadline = (Get-Date).AddSeconds(30)
         do {
-            $ErrorActionPreference = 'Continue'
-            & $exe ping 2>$null | Out-Null
-            $ready = $LASTEXITCODE -eq 0
-            $ErrorActionPreference = 'Stop'
+            $ready = Test-IpcReady
             if ($process.HasExited) { throw 'Popup shell exited during startup' }
             if ((Get-Date) -gt $deadline) { throw 'Popup shell did not become ready' }
             if (-not $ready) { Start-Sleep -Milliseconds 100 }
@@ -51,8 +48,7 @@ try {
         if (Test-Path $restart) {
             Remove-Item $restart
             Assert-WindowsTestOwner $process
-            & $exe quit
-            if ($LASTEXITCODE -ne 0) { throw 'Shell restart quit failed' }
+            Send-TestIpc 'quit'
             if (-not $process.WaitForExit(15000)) { throw 'Shell did not quit for restart' }
             if ($process.ExitCode -ne 0) { throw 'Shell restart exit failed' }
             $process = Start-Shell

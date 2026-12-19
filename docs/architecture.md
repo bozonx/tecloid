@@ -62,7 +62,7 @@ One binary, three roles:
    process, used with `TECLOID_POPUPS=auto|spell`. The parent restarts it at most
    three times a minute and restores theme and language; the worker exits on
    parent exit or stdin EOF.
-3. **CLI client** (any command): sends one command over IPC and exits.
+3. **Activation client** (`show emoji|quick [page]`): requests a popup over IPC and exits.
    `--version`/`--help` need no instance.
 
 On Linux the mapper holds an account-wide file lock across runtime directories.
@@ -79,7 +79,7 @@ when multiple settings processes run.
 - Wire format: one JSON line with a text command; reply `queued` or `error: …`.
   `queued` means accepted by the target's queue, not executed. Action errors are
   delivered through events and notifications.
-- `command::Command` is the CLI/IPC representation; `ShellCommand` and
+- `command::Command` is the wire representation; `ShellCommand` and
   `WorkerCommand` are per-executor sets (`TryFrom` rejects the wrong target, so
   the worker cannot be asked to show settings). `source` is provenance metadata
   for focus and game mode, not authorization.
@@ -88,9 +88,10 @@ when multiple settings processes run.
   error the sender stops and reports; a new worker gets a new socket and the
   current config. The UI thread never waits on the socket.
 
-CLI commands and the wire format are a public contract (see
+Launch options, popup commands and the wire format are a public contract (see
 [AGENTS.md](../AGENTS.md#compatibility-contract)). Syntax: `USAGE` in
-`src/command.rs`.
+`src/command.rs`. Repository test scripts use the wire format directly for lifecycle
+and appearance checks.
 
 ## Configuration flow
 

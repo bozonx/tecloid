@@ -7,6 +7,9 @@ import tempfile
 import time
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "vm"))
+import test_ipc_client as ipc
+
 binary = Path(sys.argv[1]).resolve()
 
 
@@ -51,14 +54,7 @@ with tempfile.TemporaryDirectory() as directory:
             if not children:
                 raise RuntimeError("Spell worker was not started")
             while time.monotonic() < deadline:
-                ping = subprocess.run(
-                    [binary, "ping"],
-                    env=env,
-                    stdout=subprocess.DEVNULL,
-                    stderr=subprocess.DEVNULL,
-                    timeout=5,
-                )
-                if ping.returncode == 0:
+                if ipc.ready(env):
                     break
                 time.sleep(0.05)
             else:
@@ -89,8 +85,8 @@ with tempfile.TemporaryDirectory() as directory:
             print("worker crash reported; replacement started; parent remained responsive")
         finally:
             try:
-                subprocess.run([binary, "quit"], env=env, timeout=5, check=False)
-            except subprocess.TimeoutExpired:
+                ipc.send("quit", env)
+            except OSError:
                 pass
             try:
                 server.wait(timeout=5)

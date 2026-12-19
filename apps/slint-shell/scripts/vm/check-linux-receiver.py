@@ -65,7 +65,7 @@ def main():
         vm.start()
         vm.wait_ssh()
         vm.ssh("mkdir -p ~/tecloid-e2e")
-        for name in ("linux-guest.py", "text_corpus.py"):
+        for name in ("linux-guest.py", "text_corpus.py", "test_ipc_client.py"):
             vm.copy_to(Path(__file__).with_name(name), "tecloid-e2e/")
         ReceiverProbe(vm).guest("wait-session")
 

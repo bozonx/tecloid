@@ -163,6 +163,7 @@ def main():
     def upload():
         vm.ssh(f"mkdir -p {GUEST}")
         vm.copy_to(Path(__file__).with_name("linux-guest.py"), "tecloid-e2e/")
+        vm.copy_to(Path(__file__).with_name("test_ipc_client.py"), "tecloid-e2e/")
         vm.copy_to(Path(__file__).with_name("text_corpus.py"), "tecloid-e2e/")
         vm.copy_to(package, "tecloid-e2e/")
         if previous:

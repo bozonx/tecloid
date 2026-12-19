@@ -59,7 +59,7 @@ SLINT_LIVE_PREVIEW=1 cargo run -p slint-shell --features slint/live-preview --fe
 
 Launching `tecloid` manually opens the settings window; `--background` starts
 hidden in the tray (used by system autostart). You can also open settings from
-the tray or with `target/debug/tecloid show settings`.
+the tray or with `target/debug/tecloid`.
 
 Live Preview reloads pure `.slint` changes only; renaming a property or callback
 used from Rust needs a rebuild. Quit the running instance first. Never enable
@@ -71,14 +71,10 @@ Renderer of the settings window: `SLINT_BACKEND=winit-skia` (default, GPU) or
 ### CLI
 
 ```sh
-target/debug/tecloid show settings      # show emoji|quick [page]
-target/debug/tecloid hide
-target/debug/tecloid toggle-mapper
-target/debug/tecloid game toggle        # auto|on|off|toggle
-target/debug/tecloid preferences dark ru
-target/debug/tecloid execute <action>
-target/debug/tecloid ping
-target/debug/tecloid quit
+target/debug/tecloid                    # open settings
+target/debug/tecloid --background       # launch in the tray
+target/debug/tecloid show emoji          # open a popup in the running app
+target/debug/tecloid show quick 2        # open a specific page
 target/debug/tecloid --version          # --version / --help need no instance
 ```
 
@@ -89,7 +85,6 @@ one holds the lock):
 
 ```sh
 TECLOID_DEV_DIR=/tmp/tecloid-dev TECLOID_SOCKET=tecloid-dev.sock cargo run -p slint-shell
-TECLOID_SOCKET=tecloid-dev.sock target/debug/tecloid quit
 ```
 
 ## Paths
@@ -145,7 +140,7 @@ Every user-visible change gets an entry under `## [Unreleased]` in
 ## Troubleshooting
 
 - **Second launch opens settings instead of a new instance:** the socket is
-  taken. Use `tecloid quit` to stop that instance. On Unix, use both a separate
+  taken. Use the tray menu to quit that instance. On Unix, use both a separate
   `TECLOID_DEV_DIR` and a separate `TECLOID_SOCKET` to run in parallel. A stale
   socket after a crash is removed on the next start.
 - **First build is very slow or fails in Skia:** check clang, cmake, ninja, Python.

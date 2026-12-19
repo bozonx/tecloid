@@ -7,6 +7,9 @@ import subprocess
 import sys
 import time
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "vm"))
+import test_ipc_client as ipc
+
 root = Path(__file__).resolve().parents[2]
 binary = Path(os.environ.get('TECLOID_BIN', root.parents[1] / 'target/debug/tecloid')).resolve()
 output = Path(sys.argv[1]).resolve()
@@ -23,7 +26,7 @@ socket = Path(env['XDG_RUNTIME_DIR']) / 'tecloid-slint-shell' / env['TECLOID_SOC
 samples = []
 
 def command(*args):
-    subprocess.run([binary, *args], env=env, check=True, timeout=4, capture_output=True)
+    ipc.send(" ".join(args), env)
 
 def sample(label):
     result = subprocess.check_output([root / 'scripts/bench/mem.sh', str(server.pid), label], text=True)

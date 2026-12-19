@@ -70,7 +70,7 @@ def main():
         print(f"Artifacts: {vm.logs}", flush=True)
         vm.wait_ssh()
         vm.ssh(f"mkdir -p {work}")
-        for name in ("linux-guest.py", "text_corpus.py"):
+        for name in ("linux-guest.py", "text_corpus.py", "test_ipc_client.py"):
             vm.copy_to(Path(__file__).with_name(name), "tecloid-e2e/")
         guest("wait-session --x11" if args.x11 else "wait-session")
         vm.copy_to(args.package, "tecloid-e2e/")
@@ -203,7 +203,8 @@ def main():
                     f"journalctl --user -b -u tecloid-benchmark-app --since=@{since} "
                     "--no-pager -o short-monotonic", check=False)
                 (vm.logs / f"{mode}.log").write_text(log)
-                vm.ssh("systemctl --user stop tecloid-benchmark-field; tecloid quit", check=False)
+                vm.ssh("systemctl --user stop tecloid-benchmark-field", check=False)
+                guest("quit-app", check=False)
                 receiver.communicate(timeout=15)
     except Exception as error:
         print(f"Benchmark failed: {error}", file=sys.stderr, flush=True)

@@ -1,3 +1,5 @@
+. (Join-Path $PSScriptRoot 'test-ipc-client.ps1')
+
 # Shared isolation and process ownership checks for native Windows acceptance.
 function Initialize-WindowsTest([string]$Output) {
     if ([System.Diagnostics.Process]::GetCurrentProcess().SessionId -eq 0) {

@@ -10,6 +10,6 @@ count="${2:-20}"
 for ((i=0; i<count; i++)); do
     "$bin" show "$popup"
     sleep "${TECLOID_DWELL:-0.5}"
-    "$bin" hide
+    python3 "$root/scripts/vm/test_ipc_client.py" hide
     sleep 0.2
 done

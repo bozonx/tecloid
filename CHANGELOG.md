@@ -5,6 +5,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 New entries go under `[Unreleased]`; `cargo release` turns it into a dated version section.
 
 ## [Unreleased]
+- The public command line now provides launch options and `show emoji|quick [page]` for desktop shortcuts and scripts. Use the tray or settings window to control the mapper, appearance, game mode and application exit.
 - Filtered mechanical switch chatter on grabbed keyboards (mid-hold micro-breaks and post-release bounce pulses), preventing spurious single, double, or triple tap actions on held or tapped layer keys such as Caps Lock.
 - Improved layer and chord timing: cross-hand keys pressed slightly before releasing an already-used layer trigger land on the base layer instead of misfiring in the exiting layer; non-typing layer triggers (`Tab`, `ContextMenu`) are no longer forced to tap immediately after typing a letter; fast simultaneous two-hand layer chords released slightly out of order still execute the layer action; and rolling a layer tap key into a held modifier rule no longer misfires layer shortcuts or stale base chords.
 - `sys:switchToKeyboardLayoutN` now updates the mapper's cached keyboard layout immediately on dispatch, so layout-conditioned rules match the very next key press without waiting for asynchronous desktop notifications.

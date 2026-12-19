@@ -23,6 +23,8 @@ import sys
 import tempfile
 import time
 
+import test_ipc_client as ipc
+
 from text_corpus import TEXT_CORPUS, TEXT_UNICODE
 
 APP_ID = "dev.bozonx.tecloid"
@@ -180,6 +182,15 @@ def binary():
 def app(*arguments, timeout=10):
     return subprocess.run([binary(), *arguments], capture_output=True, text=True,
                           timeout=timeout)
+
+
+def app_ipc(*arguments):
+    command = " ".join(arguments)
+    try:
+        ipc.send(command)
+        return subprocess.CompletedProcess(arguments, 0, "", "")
+    except OSError as error:
+        return subprocess.CompletedProcess(arguments, 1, "", str(error))
 
 
 def session_pid(group=None):
@@ -516,15 +527,19 @@ def cmd_wait_app(args):
     if getattr(args, "absent", False):
         deadline = time.monotonic() + args.timeout
         while time.monotonic() < deadline:
-            if processes() or app("ping").returncode == 0:
+            if processes() or app_ipc("ping").returncode == 0:
                 fail("Tecloid started with autostart disabled")
             time.sleep(1)
         return
-    wait("an answer to `ping`", args.timeout, lambda: app("ping").returncode == 0)
+    wait("an answer to `ping`", args.timeout, lambda: app_ipc("ping").returncode == 0)
+
+
+def cmd_hide_popup(_args):
+    app_ipc("hide").check_returncode()
 
 
 def cmd_quit_app(args):
-    app("quit")
+    app_ipc("quit")
     wait("the process to exit", 15,
          lambda: subprocess.run(["pgrep", "-u", str(os.getuid()), "-x", "tecloid"],
                                 capture_output=True).returncode != 0)
@@ -542,7 +557,7 @@ def cmd_mapper(args):
 
 def cmd_toggle_mapper(args):
     before = mapper_running()
-    if app("toggle-mapper").returncode:
+    if app_ipc("toggle-mapper").returncode:
         fail("toggle-mapper failed")
     wait(f"the mapper to {'stop' if before else 'start'}", 15,
          lambda: mapper_running() != before)
@@ -550,7 +565,7 @@ def cmd_toggle_mapper(args):
 
 def cmd_set_mapper(args):
     enabled = args.state == "on"
-    if mapper_running() != enabled and app("toggle-mapper").returncode:
+    if mapper_running() != enabled and app_ipc("toggle-mapper").returncode:
         fail("toggle-mapper failed")
     wait(f"the mapper to be {args.state}", 15, lambda: mapper_running() == enabled)
     # uinput disappears on the worker before the shell processes its completion
@@ -779,14 +794,14 @@ def cmd_popups(args):
                     wait(f"{popup} {event}", 15,
                          lambda: metric_count(popup, event) > before[event])
         finally:
-            result = app("hide")
+            result = app_ipc("hide")
             if result.returncode:
                 fail(f"hide: {result.stdout}{result.stderr}")
         if x11:
             wait_x11_popup(popup, hidden=True)
         else:
             wait(f"{popup} hidden", 15, lambda: metric_count(popup, "hidden") > before["hidden"])
-    if app("ping").returncode:
+    if app_ipc("ping").returncode:
         fail("the instance stopped answering after the popups")
 
 
@@ -979,7 +994,7 @@ def cmd_lock_screen(args):
 
 
 def cmd_game(args):
-    result = app("game", args.mode)
+    result = app_ipc("game", args.mode)
     if result.returncode:
         fail(f"game {args.mode}: {result.stdout}{result.stderr}")
 
@@ -1082,10 +1097,13 @@ def cmd_cli(args):
     time.sleep(2)
     if processes() != before:
         fail(f"a second launch left processes {processes()} (before {before})")
-    for arguments in (("hide",), ("ping",), ("--version",), ("--help",)):
+    for arguments in (("show", "quick"), ("--version",), ("--help",)):
         result = app(*arguments)
         if result.returncode:
             fail(f"{' '.join(arguments)}: {result.stdout}{result.stderr}")
+    if app("ping").returncode == 0:
+        fail("internal IPC command accepted by the public CLI")
+    app_ipc("hide")
     print(app("--version").stdout.strip())
 
 
@@ -1109,18 +1127,18 @@ def cmd_second_instance(args):
         ])
         try:
             os.environ["TECLOID_SOCKET"] = "tecloid-e2e-second"
-            wait("the second instance to answer", 30, lambda: app("ping").returncode == 0)
+            wait("the second instance to answer", 30, lambda: app_ipc("ping").returncode == 0)
             time.sleep(5)
             if virtual_keyboards() != 1:
                 fail(f"{virtual_keyboards()} mapper virtual keyboards with two instances")
             if "already active in another process" not in log.read_text(errors="replace"):
                 fail("the second instance did not report the mapper lock; see second.log")
         finally:
-            app("quit")
+            app_ipc("quit")
             del os.environ["TECLOID_SOCKET"]
             time.sleep(2)
             subprocess.run(["systemctl", "--user", "stop", unit], capture_output=True)
-    if app("ping").returncode or not mapper_running():
+    if app_ipc("ping").returncode or not mapper_running():
         fail("the first instance or its mapper stopped")
 
 
@@ -1162,6 +1180,7 @@ def main():
     p.add_argument("--absent", action="store_true")
     p.add_argument("--timeout", type=float, default=60)
     sub.add_parser("quit-app")
+    sub.add_parser("hide-popup")
     sub.add_parser("resources")
     p = sub.add_parser("clipboard")
     p.add_argument("--value")

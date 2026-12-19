@@ -34,22 +34,17 @@ try {
         $null = $process.Handle
         $deadline = (Get-Date).AddSeconds(20)
         do {
-            $ErrorActionPreference = 'Continue'
-            & $exe ping 2>$null | Out-Null
-            $ready = $LASTEXITCODE -eq 0
-            $ErrorActionPreference = 'Stop'
+            $ready = Test-IpcReady
             if ($process.HasExited -or (Get-Date) -gt $deadline) { throw 'Upgrade application did not become ready' }
             Start-Sleep -Milliseconds 100
         } while (-not $ready)
         Assert-WindowsTestOwner $process
         if ($index -eq 0) {
-            & $exe preferences dark ru | Out-Null
-            if ($LASTEXITCODE) { throw 'Previous version did not apply preferences' }
-            & $exe game on | Out-Null
-            if ($LASTEXITCODE) { throw 'Previous version did not save game mode' }
+            Send-TestIpc 'preferences dark ru'
+            Send-TestIpc 'game on'
         }
-        & $exe quit | Out-Null
-        if ($LASTEXITCODE -or -not $process.WaitForExit(10000) -or $process.ExitCode) { throw 'Upgrade shutdown failed' }
+        Send-TestIpc 'quit'
+        if (-not $process.WaitForExit(10000) -or $process.ExitCode) { throw 'Upgrade shutdown failed' }
         $keymap = Join-Path $env:TECLOID_DEV_DIR 'windows\AppData\Roaming\dev.bozonx.tecloid'
         if ($index -eq 0) {
             $before = @{}

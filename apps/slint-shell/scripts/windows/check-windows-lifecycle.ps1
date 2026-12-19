@@ -26,11 +26,7 @@ function Wait-ForServer {
 
     for ($attempt = 0; $attempt -lt 100; $attempt++) {
         Start-Sleep -Milliseconds 100
-        $ErrorActionPreference = 'Continue'
-        & $exe ping 2>$null | Out-Null
-        $pingExit = $LASTEXITCODE
-        $ErrorActionPreference = 'Stop'
-        if ($pingExit -eq 0) {
+        if (Test-IpcReady) {
             Assert-WindowsTestOwner $Process
             return
         }
@@ -69,15 +65,15 @@ function Test-Quit {
     $null = $process.Handle
     $script:processes.Add($process)
     Wait-ForServer $process
-    Invoke-Client 'preferences dark ru'
-    Invoke-Client 'game on'
+    Send-TestIpc 'preferences dark ru'
+    Send-TestIpc 'game on'
     $isolatedConfig = Join-Path $env:TECLOID_DEV_DIR 'windows\AppData\Roaming\dev.bozonx.tecloid\config.json'
     $deadline = (Get-Date).AddSeconds(10)
     while (-not (Test-Path $isolatedConfig)) {
         if ((Get-Date) -gt $deadline) { throw 'Release did not save to isolated storage' }
         Start-Sleep -Milliseconds 100
     }
-    Invoke-Client 'game auto'
+    Send-TestIpc 'game auto'
     if ($Visible) {
         & $exe show emoji | Out-Null
         if ($LASTEXITCODE -ne 0) {
@@ -85,21 +81,8 @@ function Test-Quit {
         }
         Wait-Metric 't2_shown' 1
     }
-    & $exe quit | Out-Null
-    if ($LASTEXITCODE -ne 0) {
-        throw "$Scenario quit failed with exit code $LASTEXITCODE"
-    }
+    Send-TestIpc 'quit'
     Assert-Stopped $process $Scenario
-}
-
-function Invoke-Client {
-    param([string]$Command)
-
-    $arguments = $Command.Split(' ')
-    & $exe @arguments | Out-Null
-    if ($LASTEXITCODE -ne 0) {
-        throw "IPC command '$Command' failed with exit code $LASTEXITCODE"
-    }
 }
 
 function Test-Stress {
@@ -119,9 +102,9 @@ function Test-Stress {
     $samples = @()
     $stressDeadline = (Get-Date).AddSeconds($StressSeconds)
     for ($cycle = 1; $cycle -le $StressCycles -or (Get-Date) -lt $stressDeadline; $cycle++) {
-        Invoke-Client $(if ($cycle % 2) { 'show emoji' } else { 'show quick' })
+        Send-TestIpc $(if ($cycle % 2) { 'show emoji' } else { 'show quick' })
         Wait-Metric 't2_shown' $cycle
-        Invoke-Client 'hide'
+        Send-TestIpc 'hide'
         Wait-Metric 'hidden' $cycle
         if ($cycle % 10 -eq 0) {
             Start-Sleep -Milliseconds 100
@@ -168,7 +151,7 @@ function Test-Stress {
     Write-Host "Actual popup cycles: $cycleCount; working set growth: $workingSetGrowth; handle growth: $handleGrowth"
     $samples | ConvertTo-Csv -NoTypeInformation | Out-Host
 
-    Invoke-Client 'quit'
+    Send-TestIpc 'quit'
     Assert-Stopped $process $scenario
     Remove-Item Env:TECLOID_METRICS -ErrorAction SilentlyContinue
 }
