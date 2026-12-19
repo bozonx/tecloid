@@ -59,8 +59,10 @@ themeConfig:
             link: 'ivan-k-methods'
           - text: 'Left Hand Control'
             link: 'lhc'
-          - text: 'Работа с текстами и списками дел с помощью эмодзи'
-            link: 'list-editing'
+          - text: 'Рекомендации по использованию Left Hand Control'
+            link: 'lhc-recomendations'
+          - text: 'MarkEmo'
+            link: 'markemo'
           - text: 'Использование текстовых сниппетов'
             link: 'text-snippets'
 
