@@ -10,9 +10,8 @@
 //!   * Releases settle for 12 ms (25 ms for Caps Lock). A re-press
 //!     within this interval bridges a loss of contact during a hold.
 //!   * Re-presses within 25 ms of release are checked for short pulses.
-//!     Caps Lock uses the remaining 25 ms of the 50 ms chatter budget
-//!     after its longer release settle. A pulse starting near the end of
-//!     a window still gets up to 12 ms to settle, bounded by that budget.
+//!     Caps Lock and Backspace use a 50 ms window. A re-press starting
+//!     inside it gets a full 12 ms to settle, even across the boundary.
 //!
 //! Subsequent keyboard events, mouse clicks, and scroll wheel frames while a
 //! transition settles stay ordered behind it with their original hardware
@@ -42,6 +41,10 @@ pub(super) const MAX_COOLDOWN_SPAN: Duration = Duration::from_millis(50);
 struct Cooldown {
     until: Instant,
     max_until: Instant,
+}
+
+fn extended_cooldown(key: KeyCode) -> bool {
+    matches!(key, KeyCode::KEY_CAPSLOCK | KeyCode::KEY_BACKSPACE)
 }
 
 enum QueuedItem {
@@ -131,10 +134,13 @@ impl KeyDebouncer {
             out.push(input);
             return;
         }
+        // A single hardware frame can report several keys at the same
+        // timestamp. Give every switch a chance to cancel its bounce at
+        // the deadline before settling that timestamp at the end of the batch.
+        if let Some(at) = input_timestamp(&input) {
+            self.flush_settled_before(at, out);
+        }
         if !physical_switch {
-            if let Some(at) = input_timestamp(&input) {
-                self.flush_settled(at, out);
-            }
             if let DriverInput::Key { key, down, .. } = &input
                 && !is_mouse_button(*key)
             {
@@ -163,31 +169,25 @@ impl KeyDebouncer {
                 #[cfg(target_os = "linux")]
                 source,
             } if !is_mouse_button(key) => {
-                // Settle strictly earlier transitions inside a batch first, so
-                // an opposite transition arriving at the exact `settle_at`
-                // millisecond still cancels its bounce pair.
-                self.flush_settled_before(at, out);
                 if down {
                     if self.cancel_settling_release(key) {
-                        self.flush_settled(at, out);
                         return;
                     }
-                    self.flush_settled(at, out);
                     if self.has_settling_press(key) {
                         return;
                     }
                     if let Some(cd) = self.cooldown.get_mut(&key)
                         && at < cd.until
                     {
-                        // Keep the cooldown alive through the pulse, including
-                        // when the driver wakes at the old deadline.
-                        let stable = (at + RELEASE_SETTLE).min(cd.max_until);
-                        let settle_at = if key == KeyCode::KEY_CAPSLOCK {
+                        let stable = at + RELEASE_SETTLE;
+                        let settle_at = if extended_cooldown(key) {
+                            // Only this pulse may outlive the window. A later
+                            // press must not inherit its extended deadline.
                             stable
                         } else {
-                            cd.until.max(stable)
+                            cd.until = cd.until.max(stable.min(cd.max_until));
+                            cd.until
                         };
-                        cd.until = cd.until.max(settle_at);
                         self.queue.push_back(QueuedItem::SettlingPress {
                             key,
                             at,
@@ -215,10 +215,8 @@ impl KeyDebouncer {
                         if let Some(cd) = self.cooldown.get_mut(&key) {
                             cd.until = cd.until.max((at + REPRESS_COOLDOWN).min(cd.max_until));
                         }
-                        self.flush_settled(at, out);
                         return;
                     }
-                    self.flush_settled(at, out);
                     if self.has_settling_release(key) {
                         return;
                     }
@@ -250,9 +248,6 @@ impl KeyDebouncer {
             // Mouse clicks, scrolls and touchpad taps stay ordered behind any
             // settling keyboard release so they cannot overtake modifier up.
             other => {
-                if let Some(at) = input_timestamp(&other) {
-                    self.flush_settled(at, out);
-                }
                 if self.queue.is_empty() {
                     out.push(other);
                 } else {
@@ -320,7 +315,7 @@ impl KeyDebouncer {
                     key, at, settle_at, ..
                 } if settled(settle_at) => {
                     let max_until = at + MAX_COOLDOWN_SPAN;
-                    let until = if key == KeyCode::KEY_CAPSLOCK {
+                    let until = if extended_cooldown(key) {
                         max_until
                     } else {
                         at + REPRESS_COOLDOWN
@@ -907,6 +902,142 @@ mod tests {
                 } else {
                     assert_eq!(presses, [KeyCode::KEY_RIGHT]);
                 }
+            }
+        }
+    }
+
+    #[test]
+    fn same_frame_key_order_does_not_split_a_caps_hold_or_repeat_a_paste() {
+        let caps = KeyCode::KEY_CAPSLOCK;
+        let dot = KeyCode::KEY_DOT;
+        let space = KeyCode::KEY_SPACE;
+        for interval in [1, 8, 1000] {
+            for reverse in [false, true] {
+                let mut hold = [
+                    (caps, true, 0),
+                    (caps, false, 40),
+                    (dot, true, 65),
+                    (caps, true, 65),
+                    (dot, false, 125),
+                    (caps, false, 300),
+                ];
+                let mut tap = [
+                    (caps, true, 0),
+                    (caps, false, 70),
+                    (caps, true, 100),
+                    (space, true, 112),
+                    (caps, false, 112),
+                    (space, false, 170),
+                ];
+                if reverse {
+                    hold.swap(2, 3);
+                    tap.swap(3, 4);
+                }
+                assert_eq!(mapped_presses(&hold, interval), [KeyCode::KEY_RIGHT]);
+                assert_eq!(mapped_presses(&tap, interval), [KeyCode::KEY_V, space]);
+            }
+        }
+    }
+
+    #[test]
+    fn same_frame_backspace_bounce_does_not_switch_off_screen() {
+        let b = KeyCode::KEY_BACKSPACE;
+        let alt = KeyCode::KEY_LEFTALT;
+        let c = KeyCode::KEY_C;
+        for interval in [1, 8, 1000] {
+            assert_eq!(
+                mapped_presses(
+                    &[
+                        (b, true, 0),
+                        (b, false, 70),
+                        (alt, true, 85),
+                        (b, true, 93),
+                        (c, true, 105),
+                        (b, false, 105),
+                        (c, false, 165),
+                        (alt, false, 180)
+                    ],
+                    interval
+                ),
+                [b, KeyCode::KEY_F14]
+            );
+        }
+    }
+
+    #[test]
+    fn layout_switch_then_typing_keeps_space_and_letters_on_base_layer() {
+        let alt = KeyCode::KEY_LEFTALT;
+        let c = KeyCode::KEY_C;
+        let l = KeyCode::KEY_L;
+        let space = KeyCode::KEY_SPACE;
+        for interval in [1, 8, 1000] {
+            for release_c in [80, 110, 135] {
+                for gap in [0, 1, 11, 12, 13, 40] {
+                    let mut events = [
+                        (alt, true, 0),
+                        (c, true, 45),
+                        (c, false, release_c),
+                        (alt, false, 100),
+                        (l, true, 100 + gap),
+                        (space, true, 155),
+                        (l, false, 170),
+                        (l, true, 195),
+                        (space, false, 205),
+                        (l, false, 235),
+                    ];
+                    events.sort_by_key(|e| e.2);
+                    assert_eq!(
+                        mapped_presses(&events, interval),
+                        [KeyCode::KEY_F14, l, space, l],
+                        "interval={interval}, release_c={release_c}, gap={gap}"
+                    );
+                }
+            }
+        }
+    }
+
+    #[test]
+    fn late_pulses_get_a_full_settle_without_extending_the_repress_window() {
+        let caps = KeyCode::KEY_CAPSLOCK;
+        let b = KeyCode::KEY_BACKSPACE;
+        let alt = KeyCode::KEY_LEFTALT;
+        for interval in [1, 8, 1000] {
+            for (gap, duration, genuine) in [
+                (25, 6, false),
+                (45, 6, false),
+                (49, 12, false),
+                (49, 13, true),
+                (50, 6, true),
+            ] {
+                let down = 70 + gap;
+                let up = down + duration;
+                let paste = mapped_presses(
+                    &[
+                        (caps, true, 0),
+                        (caps, false, 70),
+                        (caps, true, down),
+                        (caps, false, up),
+                    ],
+                    interval,
+                );
+                assert_eq!(paste, vec![KeyCode::KEY_V; if genuine { 2 } else { 1 }]);
+                let desktop = mapped_presses(
+                    &[
+                        (b, true, 0),
+                        (b, false, 70),
+                        (alt, true, 85),
+                        (b, true, down),
+                        (b, false, up),
+                        (alt, false, 210),
+                    ],
+                    interval,
+                );
+                let expected = if genuine {
+                    KeyCode::KEY_F13
+                } else {
+                    KeyCode::KEY_C
+                };
+                assert_eq!(desktop, [b, expected]);
             }
         }
     }
