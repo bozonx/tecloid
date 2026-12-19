@@ -498,7 +498,7 @@ impl LoopDriver for HookDriver {
     fn settling_since(&self) -> Option<Instant> {
         self.debouncer
             .as_ref()
-            .and_then(super::debounce::KeyDebouncer::settling_release_since)
+            .and_then(super::debounce::KeyDebouncer::settling_since)
     }
 
     fn wait(&mut self, timeout: Duration) -> Result<bool, String> {

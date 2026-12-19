@@ -882,7 +882,7 @@ impl LoopDriver for MultiDeviceLoopDriver {
     }
 
     fn settling_since(&self) -> Option<Instant> {
-        self.debouncer.settling_release_since()
+        self.debouncer.settling_since()
     }
 
     fn wait(&mut self, timeout: Duration) -> Result<bool, String> {

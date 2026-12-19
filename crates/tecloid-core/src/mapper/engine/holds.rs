@@ -270,7 +270,7 @@ impl Engine {
     /// stays a tap.
     pub(super) fn layer_chord_released_first(&self, key: KeyCode, now: Instant) -> bool {
         /// Shorter overlaps on sequential presses are typing rolls.
-        const LAYER_CHORD_OVERLAP: Duration = Duration::from_millis(50);
+        const LAYER_CHORD_OVERLAP: Duration = Duration::from_millis(40);
         /// Keys pressed almost together as a two-hand chord need less overlap.
         const SIMULTANEOUS_CHORD_PRESS: Duration = Duration::from_millis(35);
         const SIMULTANEOUS_MIN_OVERLAP: Duration = Duration::from_millis(25);

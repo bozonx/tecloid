@@ -5,6 +5,8 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 New entries go under `[Unreleased]`; `cargo release` turns it into a dated version section.
 
 ## [Unreleased]
+- In permissive hold mode, releasing a non-typing layer trigger first now keeps the mapped key in its layer after 40 ms of overlap (previously 50 ms). The shorter threshold for near-simultaneous presses is unchanged.
+- Caps Lock now bridges contact gaps up to 25 ms. Rapid re-presses get up to 12 ms to settle within the 50 ms chatter limit, reducing duplicate pastes and accidental layer actions. Buffered presses and releases keep their original order and stop hold timers from overtaking them.
 - Custom simultaneous-press timing is available under In development. In standard mode, chord triggers use the default 50 ms window.
 - Left Hand Control adds Redo on Select+Z and types a hyphen from Symbols+BracketLeft.
 - The command line accepts `--minimized`, `--version` and `--help`. Autostart uses `--minimized` to launch in the tray. Open popups from the tray or keymap actions.

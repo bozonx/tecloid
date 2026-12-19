@@ -438,8 +438,8 @@ pub(super) trait LoopDriver {
     fn debounce_deadline(&self) -> Option<Instant> {
         None
     }
-    /// Earliest hardware timestamp of a physical release still settling in
-    /// hardware debounce, so hold timers do not expire past a physical release.
+    /// Earliest hardware timestamp of a transition still settling in
+    /// hardware debounce, so hold timers do not expire past queued input.
     fn settling_since(&self) -> Option<Instant> {
         None
     }
@@ -520,7 +520,7 @@ pub(super) fn process_iteration_with<D: LoopDriver, S: EventSink, E: SideEffects
         if d.is_zero() || driver.settling_since().is_none() {
             d
         } else {
-            // While `tick_now` is clamped to a settling physical release,
+            // While `tick_now` is clamped to a settling transition,
             // future engine deadlines cannot fire until debounce settles.
             let remaining = (tick_now + d).saturating_duration_since(now);
             debounce_wait.map_or(remaining, |deb| remaining.max(deb))

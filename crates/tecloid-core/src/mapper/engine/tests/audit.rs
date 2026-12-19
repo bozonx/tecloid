@@ -1058,3 +1058,34 @@ fn rolling_layer_tap_into_held_modifier_or_space_does_not_misfire_tyco() {
         ]
     );
 }
+
+#[test]
+fn russian_shift_chords_do_not_send_copy_or_native_punctuation() {
+    let cfg: MapperConfig = serde_json::from_value(serde_json::json!({
+        "rules": [
+            {"key":"ShiftLeft","tapAction":"Ctrl+KeyC","tapDecision":"holdOnOtherKeyPress"},
+            {"key":"Slash","tapAction":"text:ё","conditionKeyboardLayouts":["ru"]},
+            {"key":"ShiftLeft+Slash","tapAction":"text:Ё","conditionKeyboardLayouts":["ru"]},
+            {"key":"ShiftLeft+KeyM","tapAction":"text:ъ","conditionKeyboardLayouts":["ru"]}
+        ]
+    })).unwrap();
+    let mut engine = Engine::new(&cfg);
+    engine.set_context_source(Box::new(|| AutoSwitchContext {
+        system_layout: Some("ru".into()),
+        ..Default::default()
+    }));
+    let out = run(&mut engine, &[
+        (KeyCode::KEY_LEFTSHIFT, true),
+        (KeyCode::KEY_SLASH, true),
+        (KeyCode::KEY_SLASH, false),
+        (KeyCode::KEY_M, true),
+        (KeyCode::KEY_LEFTSHIFT, false),
+        (KeyCode::KEY_M, false),
+    ]);
+    let text: Vec<_> = out.iter().filter_map(|event| match event {
+        EngineOutput::Literal(s) => Some(s.as_str()),
+        EngineOutput::KeyRaw { key: KeyCode::KEY_LEFTSHIFT, .. } => None,
+        _ => panic!("unexpected output from text chord"),
+    }).collect();
+    assert_eq!(text, ["Ё", "ъ"]);
+}
