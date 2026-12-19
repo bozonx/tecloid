@@ -165,7 +165,7 @@ def main():
             try:
                 for trial in range(args.trials + 1):
                     before = int(guest("popup-count emoji t4_focused"))
-                    vm.ssh("tecloid show emoji")
+                    vm.ssh("python3 ~/tecloid-e2e/test_ipc_client.py show emoji")
                     guest(f"popup-wait emoji t4_focused --after {before}")
                     start = time.monotonic_ns()
                     vm.qmp._keys(["q"], True)

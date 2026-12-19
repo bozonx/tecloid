@@ -518,7 +518,7 @@ def cmd_start_app(args):
         env.append(f"YDOTOOL_SOCKET={args.ydotool_socket}")
     command = [binary()]
     if args.background:
-        command.append("--background")
+        command.append("--minimized")
     systemd_run("tecloid-e2e-app", command, APP_LOG, env)
     cmd_wait_app(args)
 

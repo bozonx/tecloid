@@ -1,8 +1,7 @@
 //! Slint shell of Tecloid.
 //!
 //! One binary runs the settings process (`app`), the Spell
-//! popup worker (`--spell-worker`, Linux + feature `spell`) and an activation client
-//! that opens a popup in the running instance over IPC.
+//! popup worker (`--spell-worker`, Linux + feature `spell`).
 //! On Windows it also hosts the private input guard, before UI or config startup.
 
 // Runtime paths return errors instead of panicking; tests may unwrap (clippy.toml).
@@ -45,13 +44,13 @@ pub use pages::bind_document;
 
 use std::time::Instant;
 
+const USAGE: &str = "usage: tecloid [--minimized | --version | --help]";
+
 const HELP: &str = concat!(
     "Tecloid ",
     env!("CARGO_PKG_VERSION"),
-    "\n\nWithout arguments starts the application and opens the settings window, or shows\n\
-     the settings window of the instance that is already running. With --background,\n\
-     starts in the tray (or does nothing if already running). The show commands\n\
-     open a popup in the running instance.\n\n"
+    "\n\nWithout arguments, opens the settings window. With --minimized, starts in the\n\
+     tray or leaves the running instance as it is.\n\n"
 );
 
 /// Entry point shared by all roles; `args` excludes the program name.
@@ -62,15 +61,23 @@ pub fn run(args: Vec<String>) -> Result<(), Box<dyn std::error::Error>> {
     }
     let start = Instant::now();
     match args.as_slice() {
-        [flag] if flag == "--version" || flag == "-V" => {
+        [flag] if flag == "--version" => {
             println!("tecloid {}", env!("CARGO_PKG_VERSION"));
             return Ok(());
         }
-        [flag] if flag == "--help" || flag == "-h" => {
-            println!("{HELP}{}", command::USAGE);
+        [flag] if flag == "--help" => {
+            println!("{HELP}{USAGE}");
             return Ok(());
         }
         _ => {}
+    }
+    #[cfg(all(feature = "spell", target_os = "linux"))]
+    let spell_worker = args == ["--spell-worker"];
+    #[cfg(not(all(feature = "spell", target_os = "linux")))]
+    let spell_worker = false;
+    let minimized = args == [tecloid_core::autostart::MINIMIZED_ARG];
+    if !args.is_empty() && !minimized && !spell_worker {
+        return Err(USAGE.into());
     }
     env_logger::Builder::from_env(
         env_logger::Env::default()
@@ -78,17 +85,10 @@ pub fn run(args: Vec<String>) -> Result<(), Box<dyn std::error::Error>> {
     )
     .init();
     #[cfg(all(feature = "spell", target_os = "linux"))]
-    if args == ["--spell-worker"] {
+    if spell_worker {
         return spell::run(start);
     }
-    if args == [tecloid_core::autostart::BACKGROUND_ARG] {
-        return app::run(start, true);
-    }
-    if !args.is_empty() {
-        let command = command::Command::parse_args(&args)?;
-        return ipc::client(&command);
-    }
-    app::run(start, false)
+    app::run(start, minimized)
 }
 
 #[cfg(test)]

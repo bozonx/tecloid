@@ -407,10 +407,10 @@ fn receive(
     Ok(())
 }
 
-/// CLI entry: forward one command to the running instance.
-pub fn client(command: &Command) -> Result<(), Box<dyn std::error::Error>> {
+pub fn show_existing_settings() -> Result<(), Box<dyn std::error::Error>> {
+    let command = Command::Show(crate::command::Window::Settings);
     #[cfg(unix)]
-    return unix_client(command, None);
+    return unix_client(&command, Some(Instant::now() + STARTUP_TIMEOUT));
     #[cfg(windows)]
     {
         let auth = std::fs::read_to_string(token_path()?)?;
@@ -418,21 +418,13 @@ pub fn client(command: &Command) -> Result<(), Box<dyn std::error::Error>> {
         stream.set_timeout(CLIENT_TIMEOUT)?;
         exchange(
             stream,
-            command,
+            &command,
             Source::Ipc,
             Instant::now(),
             None,
             Some(auth.trim().to_owned()),
         )
     }
-}
-
-pub fn show_existing_settings() -> Result<(), Box<dyn std::error::Error>> {
-    let command = Command::Show(crate::command::Window::Settings);
-    #[cfg(unix)]
-    return unix_client(&command, Some(Instant::now() + STARTUP_TIMEOUT));
-    #[cfg(windows)]
-    client(&command)
 }
 
 #[cfg(unix)]

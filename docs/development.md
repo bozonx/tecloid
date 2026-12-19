@@ -57,9 +57,11 @@ cargo build --release --locked -p slint-shell --features spell        # release 
 SLINT_LIVE_PREVIEW=1 cargo run -p slint-shell --features slint/live-preview --features spell  # .slint hot reload
 ```
 
-Launching `tecloid` manually opens the settings window; `--background` starts
+Launching `tecloid` manually opens the settings window; `--minimized` starts
 hidden in the tray (used by system autostart). You can also open settings from
-the tray or with `target/debug/tecloid`.
+the tray or with `target/debug/tecloid`. When upgrading a development build
+that registered the former startup flag, launch the new binary once manually
+before the next login to refresh the active autostart command.
 
 Live Preview reloads pure `.slint` changes only; renaming a property or callback
 used from Rust needs a rebuild. Quit the running instance first. Never enable
@@ -72,13 +74,11 @@ Renderer of the settings window: `SLINT_BACKEND=winit-skia` (default, GPU) or
 
 ```sh
 target/debug/tecloid                    # open settings
-target/debug/tecloid --background       # launch in the tray
-target/debug/tecloid show emoji          # open a popup in the running app
-target/debug/tecloid show quick 2        # open a specific page
+target/debug/tecloid --minimized       # launch in the tray
 target/debug/tecloid --version          # --version / --help need no instance
 ```
 
-Full syntax: `USAGE` in `apps/slint-shell/src/command.rs`.
+Full syntax: `USAGE` in `apps/slint-shell/src/lib.rs`.
 
 A second instance next to the main one (its mapper will not start while the main
 one holds the lock):

@@ -75,10 +75,7 @@ function Test-Quit {
     }
     Send-TestIpc 'game auto'
     if ($Visible) {
-        & $exe show emoji | Out-Null
-        if ($LASTEXITCODE -ne 0) {
-            throw "$Scenario show failed with exit code $LASTEXITCODE"
-        }
+        Send-TestIpc 'show emoji'
         Wait-Metric 't2_shown' 1
     }
     Send-TestIpc 'quit'

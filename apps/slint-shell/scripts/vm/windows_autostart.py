@@ -107,9 +107,9 @@ def cycle(vm, ps, work, previous=None):
                 raise StepFailed(verdict)
 
             expected = (
-                (f'"{executable}" --background',)
+                (f'"{executable}" --minimized',)
                 if enable and expect_background
-                else (f'"{executable}"', f'"{executable}" --background')
+                else (f'"{executable}"', f'"{executable}" --minimized')
                 if enable
                 else ('',)
             )
@@ -170,7 +170,7 @@ def cycle(vm, ps, work, previous=None):
         ps(f"$ErrorActionPreference='Stop'; Copy-Item '{current}' '{executable}' -Force")
         if ps(f"(Get-ItemProperty '{RUN}').'{APP_ID}'").strip() != registration:
             raise StepFailed('Portable executable replacement changed startup registration')
-        enabled(expect_hidden='--background' in registration)
+        enabled(expect_hidden='--minimized' in registration)
     toggle_startup(False)
     ps(f"& '{executable}' quit; if ($LASTEXITCODE) {{ throw 'Could not quit before login test' }}")
     reboot(vm, ps)

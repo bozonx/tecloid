@@ -278,9 +278,6 @@ impl Endpoint {
     }
 }
 
-pub const USAGE: &str =
-    "usage: tecloid [--version | --help | --background | show emoji [page] | show quick [page]]";
-
 impl Command {
     pub fn from_app_action(
         action: tecloid_core::config::app_action::AppAction,
@@ -301,24 +298,6 @@ impl Command {
             AppAction::GameMode(mode) => ShellCommand::GameMode(mode),
             AppAction::ActivateKeymap(_) => return None,
         })
-    }
-
-    /// Parse public popup commands. The IPC parser also serves internal callers.
-    pub fn parse_args(args: &[String]) -> Result<Self, String> {
-        match args {
-            [show, popup] | [show, popup, _] if show == "show" => {
-                let popup = match popup.as_str() {
-                    "emoji" => Popup::Emoji,
-                    "quick" => Popup::Quick,
-                    _ => return Err(USAGE.into()),
-                };
-                match args.get(2) {
-                    Some(page) => Ok(Self::ShowPage(popup, parse_page(page).map_err(|_| USAGE)?)),
-                    None => Ok(Self::Show(Window::Popup(popup))),
-                }
-            }
-            _ => Err(USAGE.into()),
-        }
     }
 
     pub fn parse(value: &str) -> Result<Self, String> {
@@ -564,39 +543,6 @@ mod tests {
         assert!(Command::parse("show nothing").is_err());
         assert!(Command::parse("game maybe").is_err());
         assert!(Command::parse("preferences dim ru").is_err());
-    }
-
-    #[test]
-    fn command_line_arguments() {
-        let args = |values: &[&str]| values.iter().map(|v| v.to_string()).collect::<Vec<_>>();
-        assert_eq!(
-            Command::parse_args(&args(&["show", "emoji"])),
-            Ok(Command::Show(Window::EMOJI))
-        );
-        assert_eq!(
-            Command::parse_args(&args(&["show", "quick", "2"])),
-            Ok(Command::ShowPage(Popup::Quick, 2))
-        );
-        for rejected in [
-            &["show", "settings"][..],
-            &["toggle-settings"],
-            &["toggle-mapper"],
-            &["preferences", "dark", "ru"],
-            &["game", "on"],
-            &["execute", "text:a  b"],
-            &["hide"],
-            &["ping"],
-            &["quit"],
-            &["show emoji"],
-            &["show", "emoji", "0"],
-            &["show", "emoji", "4294967296"],
-            &["show", "quick", "1", "2"],
-        ] {
-            assert!(
-                Command::parse_args(&args(rejected)).is_err(),
-                "{rejected:?}"
-            );
-        }
     }
 
     #[test]

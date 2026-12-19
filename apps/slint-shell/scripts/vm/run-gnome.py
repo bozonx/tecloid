@@ -293,7 +293,7 @@ call("ShowLayerHint", "(su)", "null", 6)
 
         def emoji():
             before = int(guest("popup-count emoji t4_focused"))
-            vm.ssh("~/.local/bin/tecloid show emoji")
+            vm.ssh("python3 ~/tecloid-e2e/test_ipc_client.py show emoji")
             guest(f"popup-wait emoji t4_focused --after {before}")
             vm.qmp.tap("q")
 

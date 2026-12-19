@@ -16,7 +16,7 @@ use crate::storage::StoragePaths;
 pub const SUPPORTED: bool = cfg!(any(target_os = "linux", target_os = "windows"));
 
 /// CLI flag written into autostart entries so login launch stays in the tray.
-pub const BACKGROUND_ARG: &str = "--background";
+pub const MINIMIZED_ARG: &str = "--minimized";
 
 /// Register or remove the launch on startup. Registering again refreshes the
 /// executable path, e.g. after the application was moved or upgraded.
@@ -201,19 +201,19 @@ fn desktop_entry(executable: &str) -> Result<String, String> {
     let try_exec = executable.replace('\\', "\\\\");
     Ok(format!(
         "[Desktop Entry]\nType=Application\nName=Tecloid\n\
-         Icon={APP_ID}\nExec=\"{exec}\" {BACKGROUND_ARG}\nTryExec={try_exec}\nTerminal=false\n\
+         Icon={APP_ID}\nExec=\"{exec}\" {MINIMIZED_ARG}\nTryExec={try_exec}\nTerminal=false\n\
          X-GNOME-Autostart-enabled=true\n"
     ))
 }
 
-/// Windows `Run` value: quoted executable with [`BACKGROUND_ARG`]; quotes keep
+/// Windows `Run` value: quoted executable with [`MINIMIZED_ARG`]; quotes keep
 /// a path with spaces one argument.
 #[cfg(any(target_os = "windows", test))]
 fn windows_command_line(executable: &str) -> Result<String, String> {
     if executable.contains('"') {
         return Err("autostart executable path contains a quote".into());
     }
-    Ok(format!("\"{executable}\" {BACKGROUND_ARG}"))
+    Ok(format!("\"{executable}\" {MINIMIZED_ARG}"))
 }
 
 #[cfg(target_os = "windows")]
@@ -331,7 +331,7 @@ mod tests {
     fn desktop_entry_escapes_the_executable() {
         let text = desktop_entry("/opt/a b/$test%/back\\slash/tecloid").unwrap();
         assert!(
-            text.contains("Exec=\"/opt/a b/\\\\$test%%/back\\\\\\\\slash/tecloid\" --background\n")
+            text.contains("Exec=\"/opt/a b/\\\\$test%%/back\\\\\\\\slash/tecloid\" --minimized\n")
         );
         assert!(text.contains("TryExec=/opt/a b/$test%/back\\\\slash/tecloid\n"));
         assert!(entry_active(&text));
@@ -342,7 +342,7 @@ mod tests {
     fn windows_command_line_quotes_path_and_passes_background_flag() {
         assert_eq!(
             windows_command_line(r"C:\Program Files\Tecloid\tecloid.exe").unwrap(),
-            r#""C:\Program Files\Tecloid\tecloid.exe" --background"#
+            r#""C:\Program Files\Tecloid\tecloid.exe" --minimized"#
         );
         assert!(windows_command_line(r#"C:\bad"path\tecloid.exe"#).is_err());
     }

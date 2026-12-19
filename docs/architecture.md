@@ -62,8 +62,7 @@ One binary, three roles:
    process, used with `TECLOID_POPUPS=auto|spell`. The parent restarts it at most
    three times a minute and restores theme and language; the worker exits on
    parent exit or stdin EOF.
-3. **Activation client** (`show emoji|quick [page]`): requests a popup over IPC and exits.
-   `--version`/`--help` need no instance.
+A repeated launch opens Settings in the running instance over IPC.
 
 On Linux the mapper holds an account-wide file lock across runtime directories.
 On Windows it holds a named mutex. This keeps keyboard grabs exclusive even
@@ -192,8 +191,7 @@ parent). Layers: Emoji 520×460, Quick 520×500, overlay, anchored bottom with a
 px margin; `TECLOID_OUTPUT` picks the monitor. Spell lifecycle patches are in
 `vendor/spell-framework/PATCHES.md`.
 
-Popups open from `app:` actions in the keymap, from the tray, and over IPC
-(`show emoji|quick [page]`); the tray, `show emoji|quick` without a page and
+Popups open from `app:` actions in the keymap and from the tray. The tray and
 `show*MenuRecent` open on the last used page, while `show*MenuN` jump to a
 specific page (if that page does not exist, nothing opens and a notice is
 shown). Cells are chosen by the
