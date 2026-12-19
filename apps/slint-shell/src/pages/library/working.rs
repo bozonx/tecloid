@@ -90,12 +90,18 @@ impl DirtyFlags {
 /// Name of the keymap the mapper uses now and the automatic rule that
 /// chose it.
 pub fn refresh_active(ui: &SettingsWindow, document: &Document) {
+    let automatic = {
+        let config = document.read();
+        let settings = config.settings();
+        settings.in_development && settings.keymap_mode == KeymapMode::Auto
+    };
     let (label, matched, message) = active_context(
         document,
         &AutoSwitchContext::current(),
         tecloid_core::mapper::runtime::status().running,
     );
     let library = ui.global::<KeymapLibrary>();
+    library.set_automatic(automatic);
     library.set_active_error(message.to_ui());
     library.set_active_label(label.into());
     library.set_auto_matched(matched);

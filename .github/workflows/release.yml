@@ -30,7 +30,7 @@ jobs:
 
   metadata:
     name: Release metadata
-    if: github.ref_type == 'tag'
+    if: github.event_name == 'push' && github.ref_type == 'tag'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -41,7 +41,7 @@ jobs:
 
   build-linux:
     name: Build Linux x86_64
-    needs: [verify, metadata]
+    needs: metadata
     # A skipped metadata job (manual run) must not skip the build.
     if: ${{ !failure() && !cancelled() }}
     runs-on: ubuntu-latest
@@ -155,8 +155,8 @@ jobs:
 
   draft-release:
     name: Draft release
-    needs: [rpmlint, smoke-packages, verify-artifacts]
-    if: github.ref_type == 'tag'
+    needs: [verify, rpmlint, smoke-packages, verify-artifacts]
+    if: github.event_name == 'push' && github.ref_type == 'tag'
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -170,7 +170,6 @@ jobs:
         with:
           name: linux-x86_64
           path: artifacts
-
 
       - name: Verify checksums
         working-directory: artifacts

@@ -9,6 +9,7 @@ pub(crate) const KEYBOARD_KEY_CODES: RangeInclusive<u16> = 1..=248;
 pub(crate) const EXTENDED_KEY_CODES: RangeInclusive<u16> = 0x160..=0x2bf;
 // D-pad and grip buttons sit inside the extended keyboard range.
 pub(crate) const GAMEPAD_BUTTON_CODES: RangeInclusive<u16> = 0x220..=0x227;
+#[cfg(any(target_os = "linux", target_os = "windows", test))]
 pub(crate) const MOUSE_BUTTON_CODES: RangeInclusive<u16> = 0x110..=0x11f;
 
 // Codes and canonical names newer than the `evdev` crate's constants

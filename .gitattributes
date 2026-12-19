@@ -1,0 +1,4 @@
+# Compatibility tests compare the generated text with these files byte for byte.
+schemas/*.json text eol=lf
+schemas/*.txt text eol=lf
+crates/tecloid-core/fixtures/*.json text eol=lf

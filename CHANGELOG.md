@@ -5,6 +5,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 New entries go under `[Unreleased]`; `cargo release` turns it into a dated version section.
 
 ## [Unreleased]
+- The keymap library now hides automatic switching controls immediately when In development is turned off.
 - Fixed a debounce boundary where another key in the same input frame could split a Caps Lock hold, repeat a paste or trigger Desktop+Backspace after Backspace was released.
 - In permissive hold mode, releasing a non-typing layer trigger first now keeps the mapped key in its layer after 40 ms of overlap (previously 50 ms). The shorter threshold for near-simultaneous presses is unchanged.
 - Caps Lock now bridges contact gaps up to 25 ms. Caps Lock and Backspace re-presses starting within 50 ms of release now get a full 12 ms to settle, reducing duplicate pastes and accidental layer actions. Very short intentional repeats in this window may be filtered. Buffered presses and releases keep their original order and stop hold timers from overtaking them.

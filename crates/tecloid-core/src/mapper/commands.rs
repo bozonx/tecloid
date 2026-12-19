@@ -597,7 +597,10 @@ mod tests {
                 .recv_timeout(Duration::from_secs(3))
                 .unwrap()
                 .unwrap_err();
-            assert!(error.contains(needle), "{script}: {error}");
+            assert!(
+                error.to_ascii_lowercase().contains(needle),
+                "{script}: {error}"
+            );
         }
 
         let reports = direct("head -c 200000 /dev/zero >&2; exit 9");

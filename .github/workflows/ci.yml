@@ -88,7 +88,8 @@ jobs:
           SLINT_BACKEND: winit-skia-software
           WINIT_UNIX_BACKEND: wayland
         run: |
-          export XDG_RUNTIME_DIR="$(mktemp -d)"
+          XDG_RUNTIME_DIR=$(mktemp -d)
+          export XDG_RUNTIME_DIR
           export WAYLAND_DISPLAY=wayland-ci
           export TECLOID_DEV_DIR="$XDG_RUNTIME_DIR/tecloid"
           weston --backend=headless --renderer=pixman --socket="$WAYLAND_DISPLAY" \
@@ -102,7 +103,7 @@ jobs:
             rm -rf -- "$XDG_RUNTIME_DIR"
           }
           trap cleanup EXIT
-          for attempt in {1..100}; do
+          for _attempt in {1..100}; do
             [ -S "$XDG_RUNTIME_DIR/$WAYLAND_DISPLAY" ] && break
             kill -0 "$weston_pid"
             sleep 0.1
@@ -223,8 +224,17 @@ jobs:
       - name: Checkout
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
+      - name: Read pinned toolchain
+        id: toolchain
+        run: |
+          channel=$(sed -n 's/^channel = "\(.*\)"$/\1/p' rust-toolchain.toml)
+          test -n "$channel"
+          echo "channel=$channel" >> "$GITHUB_OUTPUT"
+
       # Advisories (RustSec), licences, banned/duplicate crates and sources; see deny.toml.
       - name: cargo deny check
         uses: EmbarkStudios/cargo-deny-action@3c6349835b2b7b196a839186cb8b78e02f7b5f25 # v2
         with:
           command: check
+          arguments: --locked --all-features
+          rust-version: ${{ steps.toolchain.outputs.channel }}

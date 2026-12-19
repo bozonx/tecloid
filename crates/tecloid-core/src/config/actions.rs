@@ -42,6 +42,29 @@ pub const PREFIXES: [&str; 9] = [
     "text:", "macro:", "builtin:", "cmd:", "sys:", "app:", "kde:", "xdg:", "pause:",
 ];
 
+/// PC chords (Linux, Windows) or, with `macos`, the Cmd and Option chords
+/// of Cocoa text fields, where Home and End scroll instead of moving the
+/// caret.
+pub(crate) fn fixed_system_chord(id: &str, macos: bool) -> Option<&'static str> {
+    let (pc, mac) = match id {
+        "moveWordLeft" => ("Ctrl+ArrowLeft", "Alt+ArrowLeft"),
+        "moveWordRight" => ("Ctrl+ArrowRight", "Alt+ArrowRight"),
+        "selectWordLeft" => ("Ctrl+Shift+ArrowLeft", "Alt+Shift+ArrowLeft"),
+        "selectWordRight" => ("Ctrl+Shift+ArrowRight", "Alt+Shift+ArrowRight"),
+        "deleteWordBackward" => ("Ctrl+Backspace", "Alt+Backspace"),
+        "deleteWordForward" => ("Ctrl+Delete", "Alt+Delete"),
+        "moveToLineStart" => ("Home", "Meta+ArrowLeft"),
+        "moveToLineEnd" => ("End", "Meta+ArrowRight"),
+        "selectToLineStart" => ("Shift+Home", "Shift+Meta+ArrowLeft"),
+        "selectToLineEnd" => ("Shift+End", "Shift+Meta+ArrowRight"),
+        "moveToDocumentStart" => ("Ctrl+Home", "Meta+ArrowUp"),
+        "moveToDocumentEnd" => ("Ctrl+End", "Meta+ArrowDown"),
+        "switchWindow" => ("Alt+Tab", "Meta+Tab"),
+        _ => return None,
+    };
+    Some(if macos { mac } else { pc })
+}
+
 impl Action {
     /// The variant `prefix` (one of [`PREFIXES`]) builds from `payload`.
     fn with_prefix(prefix: &str, payload: &str) -> Option<Self> {
@@ -114,8 +137,9 @@ impl Action {
                 }
                 #[cfg(not(any(target_os = "linux", target_os = "windows")))]
                 {
-                    crate::mapper::shortcuts::fixed_keystroke(id)
-                        .is_some_and(|ks| !ks.mods.is_empty())
+                    fixed_system_chord(id, cfg!(target_os = "macos"))
+                        .and_then(super::key_catalog::chord_keys)
+                        .is_some_and(|keys| keys.len() > 1)
                 }
             }
             _ => false,

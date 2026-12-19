@@ -78,7 +78,7 @@ target/debug/tecloid --minimized       # launch in the tray
 target/debug/tecloid --version          # --version / --help need no instance
 ```
 
-Full syntax: `USAGE` in `apps/slint-shell/src/lib.rs`.
+Full syntax: `USAGE` in `apps/slint-shell/src/command.rs`.
 
 A second instance next to the main one (its mapper will not start while the main
 one holds the lock):
@@ -136,6 +136,8 @@ focused diffs.
 
 Every user-visible change gets an entry under `## [Unreleased]` in
 `CHANGELOG.md` ([release.md](release.md#changelog)).
+For a release rehearsal, tagging and package acceptance, follow
+[the release procedure](release.md#flow).
 
 ## Troubleshooting
 

@@ -309,20 +309,16 @@ impl Default for GameModeDoc {
 
 /// Game detection sources; each platform uses only the ones it supports.
 #[cfg_attr(test, derive(schemars::JsonSchema))]
+#[cfg_attr(test, schemars(default = "schema_detectors_default"))]
 #[derive(Serialize, Deserialize)]
 #[serde(rename_all = "camelCase", deny_unknown_fields, default)]
 struct DetectorsDoc {
-    #[cfg_attr(test, schemars(default = "yes"))]
     gamemoded: bool,
     fullscreen: bool,
     steam: bool,
-    #[cfg_attr(test, schemars(default = "yes"))]
     lutris: bool,
-    #[cfg_attr(test, schemars(default = "yes"))]
     heroic: bool,
-    #[cfg_attr(test, schemars(default = "yes"))]
     umu: bool,
-    #[cfg_attr(test, schemars(default = "yes"))]
     gamescope: bool,
     app_category: bool,
     game_bar: bool,

@@ -14,6 +14,7 @@
 
 use super::action::{Keystroke, parse_action};
 use super::key_code::KeyCode as K;
+use crate::config::actions::fixed_system_chord;
 
 /// Editing command run by its standard application shortcut.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -131,30 +132,7 @@ enum InTerminal {
 /// Chord of a `sys:` id that is the same standard shortcut in every
 /// application on this OS.
 pub fn fixed_keystroke(id: &str) -> Option<Keystroke> {
-    parse_action(fixed_chord(id, cfg!(target_os = "macos"))?)
-}
-
-/// PC chords (Linux, Windows) or, with `macos`, the Cmd and Option chords
-/// of Cocoa text fields, where Home and End scroll instead of moving the
-/// caret.
-fn fixed_chord(id: &str, macos: bool) -> Option<&'static str> {
-    let (pc, mac) = match id {
-        "moveWordLeft" => ("Ctrl+ArrowLeft", "Alt+ArrowLeft"),
-        "moveWordRight" => ("Ctrl+ArrowRight", "Alt+ArrowRight"),
-        "selectWordLeft" => ("Ctrl+Shift+ArrowLeft", "Alt+Shift+ArrowLeft"),
-        "selectWordRight" => ("Ctrl+Shift+ArrowRight", "Alt+Shift+ArrowRight"),
-        "deleteWordBackward" => ("Ctrl+Backspace", "Alt+Backspace"),
-        "deleteWordForward" => ("Ctrl+Delete", "Alt+Delete"),
-        "moveToLineStart" => ("Home", "Meta+ArrowLeft"),
-        "moveToLineEnd" => ("End", "Meta+ArrowRight"),
-        "selectToLineStart" => ("Shift+Home", "Shift+Meta+ArrowLeft"),
-        "selectToLineEnd" => ("Shift+End", "Shift+Meta+ArrowRight"),
-        "moveToDocumentStart" => ("Ctrl+Home", "Meta+ArrowUp"),
-        "moveToDocumentEnd" => ("Ctrl+End", "Meta+ArrowDown"),
-        "switchWindow" => ("Alt+Tab", "Meta+Tab"),
-        _ => return None,
-    };
-    Some(if macos { mac } else { pc })
+    parse_action(fixed_system_chord(id, cfg!(target_os = "macos"))?)
 }
 
 /// The keys `command` sends now, for the focused window and active layout;
@@ -365,7 +343,7 @@ mod tests {
             run(E::PreviousTab),
             Some((vec![K::KEY_LEFTCTRL, K::KEY_LEFTSHIFT], K::KEY_TAB))
         );
-        let mac = |id| chord(&parse_action(fixed_chord(id, true).unwrap()).unwrap());
+        let mac = |id| chord(&parse_action(fixed_system_chord(id, true).unwrap()).unwrap());
         assert_eq!(mac("moveWordLeft"), (vec![K::KEY_LEFTALT], K::KEY_LEFT));
         assert_eq!(mac("moveToLineStart"), (vec![K::KEY_LEFTMETA], K::KEY_LEFT));
         assert_eq!(
@@ -377,7 +355,7 @@ mod tests {
 
     #[test]
     fn line_ids_keep_pc_keys() {
-        let pc = |id| chord(&parse_action(fixed_chord(id, false).unwrap()).unwrap());
+        let pc = |id| chord(&parse_action(fixed_system_chord(id, false).unwrap()).unwrap());
         assert_eq!(pc("moveToLineStart"), (vec![], K::KEY_HOME));
         assert_eq!(pc("selectToLineStart"), (vec![K::KEY_LEFTSHIFT], K::KEY_HOME));
         assert_eq!(pc("selectToLineEnd"), (vec![K::KEY_LEFTSHIFT], K::KEY_END));

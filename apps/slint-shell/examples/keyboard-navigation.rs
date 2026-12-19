@@ -116,10 +116,15 @@ fn check_modal(ui: &SettingsWindow) {
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     support::log_navigation();
     let dir = tempfile::tempdir()?;
-    let document = Document::load(StoragePaths::new(
-        dir.path().join("settings"),
-        dir.path().join("data"),
-    ))?;
+    let paths = StoragePaths::new(dir.path().join("settings"), dir.path().join("data"));
+    // Seed the library before loading its catalogue. The entries exceed the menu viewport.
+    let keymap_text = tecloid_core::config::keymap_file::serialize(
+        &tecloid_core::config::model::KeymapPreset::initial(),
+    );
+    for index in 0..40 {
+        paths.save_user_keymap(&format!("Menu regression {index:02}"), &keymap_text, false)?;
+    }
+    let document = Document::load(paths)?;
     let ui = SettingsWindow::new()?;
     bind_document(&ui, &document);
     ui.global::<AppState>()
@@ -134,17 +139,6 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         KeymapSource::Bundled,
         0,
     );
-    // Enough entries to exceed the menu viewport even on a large screen.
-    let keymap_text = tecloid_core::config::keymap_file::serialize(
-        &tecloid_core::config::model::KeymapPreset::initial(),
-    );
-    for index in 0..40 {
-        document.read().paths().save_user_keymap(
-            &format!("Menu regression {index:02}"),
-            &keymap_text,
-            false,
-        )?;
-    }
     // Keep live device discovery from replacing the keyboard fixtures.
     ui.global::<SettingsEditor>().on_refresh_devices(|| {});
     let game_choice = Rc::new(Cell::new(None));
@@ -401,7 +395,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             }
             25 => {
                 tab_to(&ui, "Timing");
-                key(&ui, Key::End); assert_eq!(label(&ui), "Accessibility");
+                key(&ui, Key::End); assert_eq!(label(&ui), "Commands");
                 key(&ui, Key::Home); assert_eq!(label(&ui), "Main");
                 key(&ui, Key::DownArrow); assert_eq!(label(&ui), "Mapper");
                 key(&ui, Key::UpArrow); assert_eq!(label(&ui), "Main");

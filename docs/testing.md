@@ -10,7 +10,7 @@ results of a run apply to the sources it recorded, not automatically to HEAD.
 | L0    | Unit / component / integration tests: core, config → engine, IPC, i18n, Slint pages on a test platform                                           | CI (`ci.yml`), Linux/Windows/macOS        | Every push/PR                                                               |     |
 | L0+   | UI scenarios (`examples/`) under headless Weston: real pointer/key events, geometry, navigation, themes. Does not cover KDE, tray, Spell, portal | CI                                        | Every push/PR                                                               |     |
 | L1    | Mapper e2e: evdev → engine → uinput without a desktop                                                                                            | Host; CI (missing `uinput` fails the job) | Every PR                                                                    |     |
-| L2    | Package smoke: install/remove in containers                                                                                                      | CI (`release.yml`), Docker                | Release tag                                                                 |     |
+| L2    | Package smoke: install/remove in containers                                                                                                      | CI (`release.yml`), Docker                | Release rehearsal, release tag                                              |     |
 | L3    | Desktop scenarios in a real KDE Wayland session + L1                                                                                             | Developer machine                         | Before a release, after UI changes                                          |     |
 | L4    | Disposable KVM/QEMU VMs: package install, permissions, relogin, autostart, tray, mapper, portal, upgrade, removal                                | Local VMs                                 | Before a release, after packaging/permissions/autostart/tray/portal changes |     |
 | L5    | Manual acceptance on physical hardware                                                                                                           | Real machines                             | Before a release                                                            |     |
@@ -622,8 +622,10 @@ The operator checklist, scope selection and expected results live in
 
 ## Before a release
 
-Automated: L0–L2 green, L3 on current `main`, L4 at least Fedora KDE (rpm) and
-Debian 13 KDE (deb), Windows VM `--suite full` after changes to portable code.
+Before tagging, require green L0–L2 and run L3 on current `main`. Run the
+Windows VM with `--suite full` after changes to portable code. Before
+publishing, run L4 on the draft's packages in at least Fedora KDE (rpm) and
+Debian 13 KDE (deb). See the [release procedure](release.md#flow).
 
 Manual checks are tiered. The full checklist is not repeated for every release;
 automated L0–L4 covers installation, permissions, autostart, portal, upgrade and
