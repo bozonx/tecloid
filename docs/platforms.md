@@ -6,20 +6,20 @@ Cinnamon is its acceptance target; other X11 desktops (Xfce, MATE, …) use the
 same generic X11 backends and are best effort without a VM stand. Other
 environments compile and partly work; implemented code is not acceptance.
 
-| Concern | KDE | GNOME | Cinnamon (X11, Linux Mint) | Other X11 (Xfce, MATE, …) | Sway / Hyprland | Windows | macOS |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| Key interception | ✅ evdev + uinput | ✅ | ✅ | ✅ | ✅ | ✅ session-wide `WH_KEYBOARD_LL` + `SendInput` | ❌ stub |
-| Literal text (`text:`) | ✅ Direct EIS text on compatible KWin, portal libei, data-control clipboard | ⚠ GNOME CommitText, portal keyboard and Clipboard portal | ✅ `xdotool` (XTEST) or `ydotool`, without portal consent | ⚠ same as Cinnamon | ⚠ backend dependent | ✅ Unicode `SendInput` | ❌ mapper; popups only |
-| Keyboard layout | ✅ D-Bus `org.kde.keyboard` | ⚠ extension | ✅ XKB group + `_XKB_RULES_NAMES` (≤ 4 layouts) | ✅ same | 🚧 | ✅ foreground window input language | 🚧 |
-| Standard shortcuts (`sys:copy`, `sys:undo`, `sys:moveWordLeft`, …) | ✅ layout via XKB, terminals by window class | ✅ | ✅ | ✅ | ✅ | ✅ layout via `VkKeyScanEx` | ❌ mapper |
-| System actions (`sys:`) | ✅ kglobalaccel, `org.kde.keyboard`, ScreenSaver | ⚠ extension; Super+Arrow / Super+N for side tiling and task entries 1–9; Meta+V for clipboard history; no `showDesktop`, top/bottom tiling | ✅ EWMH (desktops, window state, show desktop), XKB layouts, Muffin keys for tiling, Expo over `org.Cinnamon`, menu via Super, Meta+V for clipboard history, `cinnamon-screensaver-command`, `xset`; no next/previous screen, task entries | ⚠ EWMH, XKB, Meta+V for clipboard history, `loginctl lock-session`, `xset`; no tiling, overview, launcher | 🚧 | ⚠ no desktop switching by number or moving windows between desktops; taskbar entries 1–10 | ❌ |
-| `kde:` shortcuts | ✅ | — | — | — | — | — | — |
-| `xdg:` app actions | ✅ | ✅ | ✅ | ✅ | ✅ | — | — |
-| Held-layer hint and keymap/copy OSD | ✅ | ⚠ extension | ✅ | ⚠ same as Cinnamon | ⚠ backend dependent | ✅ Slint overlays without focus | — |
-| Layer-shell popups (Spell) | ✅ | ❌ winit | ❌ winit | ❌ winit | ✅ not accepted | — | — |
-| Active window / fullscreen | ✅ KWin script → D-Bus | ⚠ extension | ✅ `xprop` (+ `xdotool` for titles, `xrandr`) | ✅ same | ✅ IPC; other wlroots via `wlr-foreign-toplevel` | ✅ Win32, `SetWinEventHook` | ⚠ `NSWorkspace`, `CGWindowList` (untested) |
-| Game mode: GameMode daemon | ✅ D-Bus | ✅ | ✅ | ✅ | ✅ | — | — |
-| Game mode: known games | ✅ Steam, Lutris, Heroic, umu, gamescope, `.desktop` `Game` | ✅ | ✅ | ✅ | ✅ | ✅ Steam `RunningAppID`, Game Bar list | ⚠ `Info.plist` category |
+| Concern | KDE | GNOME | Cinnamon (X11, Linux Mint) | Other X11 (Xfce, MATE, …) | Sway / Hyprland | Windows |
+| --- | --- | --- | --- | --- | --- | --- |
+| Key interception | ✅ evdev + uinput | ✅ | ✅ | ✅ | ✅ | ✅ session-wide `WH_KEYBOARD_LL` + `SendInput` |
+| Literal text (`text:`) | ✅ Direct EIS text on compatible KWin, portal libei, data-control clipboard | ⚠ GNOME CommitText, portal keyboard and Clipboard portal | ✅ `xdotool` (XTEST) or `ydotool`, without portal consent | ⚠ same as Cinnamon | ⚠ backend dependent | ✅ Unicode `SendInput` |
+| Keyboard layout | ✅ D-Bus `org.kde.keyboard` | ⚠ extension | ✅ XKB group + `_XKB_RULES_NAMES` (≤ 4 layouts) | ✅ same | 🚧 | ✅ foreground window input language |
+| Standard shortcuts (`sys:copy`, `sys:undo`, `sys:moveWordLeft`, …) | ✅ layout via XKB, terminals by window class | ✅ | ✅ | ✅ | ✅ | ✅ layout via `VkKeyScanEx` |
+| System actions (`sys:`) | ✅ kglobalaccel, `org.kde.keyboard`, ScreenSaver | ⚠ extension; Super+Arrow / Super+N for side tiling and task entries 1–9; Meta+V for clipboard history; no `showDesktop`, top/bottom tiling | ✅ EWMH (desktops, window state, show desktop), XKB layouts, Muffin keys for tiling, Expo over `org.Cinnamon`, menu via Super, Meta+V for clipboard history, `cinnamon-screensaver-command`, `xset`; no next/previous screen, task entries | ⚠ EWMH, XKB, Meta+V for clipboard history, `loginctl lock-session`, `xset`; no tiling, overview, launcher | 🚧 | ⚠ no desktop switching by number or moving windows between desktops; taskbar entries 1–10 |
+| `kde:` shortcuts | ✅ | — | — | — | — | — |
+| `xdg:` app actions | ✅ | ✅ | ✅ | ✅ | ✅ | — |
+| Held-layer hint and keymap/copy OSD | ✅ | ⚠ extension | ✅ | ⚠ same as Cinnamon | ⚠ backend dependent | ✅ Slint overlays without focus |
+| Layer-shell popups (Spell) | ✅ | ❌ winit | ❌ winit | ❌ winit | ✅ not accepted | — |
+| Active window / fullscreen | ✅ KWin script → D-Bus | ⚠ extension | ✅ `xprop` (+ `xdotool` for titles, `xrandr`) | ✅ same | ✅ IPC; other wlroots via `wlr-foreign-toplevel` | ✅ Win32, `SetWinEventHook` |
+| Game mode: GameMode daemon | ✅ D-Bus | ✅ | ✅ | ✅ | ✅ | — |
+| Game mode: known games | ✅ Steam, Lutris, Heroic, umu, gamescope, `.desktop` `Game` | ✅ | ✅ | ✅ | ✅ | ✅ Steam `RunningAppID`, Game Bar list |
 
 🚧 = skeleton returning `Ok(None)`/`None`; ❌ = explicit "not implemented"
 error. Both compile and are safe to ship.
@@ -293,10 +293,8 @@ multiple keyboards, real sleep/wake and multi-monitor DPI need operator results.
 
 ## macOS
 
-Shell only: tray, popups with native insertion via Enigo after
-foreground checks (needs Accessibility permission). No interception and no
-mapper macros; device controls are disabled. CI checks build, tests and clippy;
-there is no desktop acceptance.
+macOS is outside the supported platforms for this release. The repository
+contains an experimental shell and popup insertion implementation for future work.
 
 ## Adding a backend
 

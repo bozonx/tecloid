@@ -5,9 +5,10 @@ physical keyboard, applies layers, rules, macros and commands, and emits the
 result through a virtual device. It lives in the system tray; Emoji and Quick
 action popups open from global hotkeys.
 
-Supported platforms: **Linux, KDE Plasma 6 and GNOME on Wayland** (GNOME needs
-the bundled Shell extension). Windows 11 has a mapper backend and a
-portable build; macOS has the shell without key interception. Details:
+Supported Linux environments include **KDE Plasma 6 and GNOME on Wayland**
+(GNOME needs the bundled Shell extension) and **Cinnamon on X11**. Windows 11
+has a mapper backend and a local portable build. GitHub releases ship Linux
+packages. macOS is outside the current support scope. Details:
 [platforms](docs/platforms.md).
 
 ## Features

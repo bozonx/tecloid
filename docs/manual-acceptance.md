@@ -3,9 +3,9 @@
 
 ## What requires an operator
 
-The primary acceptance target is **KDE Plasma 6 on Wayland**. GNOME, Windows
-and macOS sections below are supplemental platform checks, not release gates
-substituting for KDE. A VM operator run does not prove physical hardware behavior.
+The primary acceptance target is **KDE Plasma 6 on Wayland**. GNOME and
+Windows have supplemental platform checks. Physical hardware behavior requires
+an operator run on the target hardware.
 
 Use [testing.md](testing.md) for automated commands and VM preparation. Do not
 rerun the entire checklist by hand just to reproduce a green automated suite.
@@ -66,7 +66,6 @@ check. Keep completed copies, logs and screenshots outside Git.
 | Ubuntu GNOME + application tar.gz | Common, mapper, Linux, GNOME, lifecycle | Supported; bundled Shell extension required |
 | Linux Mint Cinnamon (X11) + DEB | Common, mapper, Linux, Cinnamon X11, lifecycle | Supported; X11 acceptance target |
 | Windows 11 + portable ZIP | Common, mapper, Windows, lifecycle | Implemented Windows features; desktop actions have explicit gaps |
-| macOS | Common shell checks, macOS, supported lifecycle checks | Shell only; mapper/layers/macros are N/A |
 
 See [platforms.md](platforms.md) for capabilities. Sway/Hyprland and X11 desktops
 other than Cinnamon are not additional acceptance targets; an exploratory run
@@ -93,11 +92,11 @@ Suggested temporary assignments (create them in the editor, not by modifying
 `config.json`): F6 → `KeyB`, F7 → `sys:selectAll`, F8 → `text:❓`,
 F9 → `text:Привет 🙂`. Also create a layer mapping J → K, a macro typing
 `one`, pausing, then typing `two`, and a command launching a harmless editor.
-Choose a spare key for the layer/tap-hold tests. macOS skips these assignments.
+Choose a spare key for the layer/tap-hold tests.
 
 ### Common: launch, settings and popups
 
-- [ ] Launch from the application menu/overview (or the extracted Windows/macOS
+- [ ] Launch from the application menu/overview (or the extracted Windows
   application). Tecloid opens; its icon is visible in the tray/menu bar.
 - [ ] Close settings with the window close button. The application stays alive;
   reopen settings from the tray/menu bar.
@@ -324,27 +323,12 @@ extract the candidate ZIP and generate a checklist with the package identity.
   Use the VM result for `shell-mapper-crash-held` to verify guard cleanup and
   ordinary typing after termination.
 
-### macOS (shell only)
-
-- [ ] Launch the application, open/close settings from the menu-bar icon and
-  verify saved preferences after relaunch.
-- [ ] Without Accessibility permission, request popup insertion and verify a
-  clear failure. Grant permission through macOS settings and retry successfully.
-- [ ] Invoke Emoji and Quick popups from an editor, choose/cancel using keyboard
-  and mouse, and verify exact insertion and focus return. Repeat with two windows
-  of the same application to check destination protection.
-- [ ] Check themes, scaling, language and keyboard-only settings navigation.
-- [ ] Mapper/device controls are disabled or clearly unsupported. Mark keyboard
-  interception, layers, mapper macros and unsupported system actions N/A; do not
-  report them as working merely because the shell opens.
-
 ### Lifecycle: repeat on each applicable platform
 
 - [ ] Quit through Tecloid, then relaunch. Tray/menu-bar state is clean; settings
   and test keymap remain, and no duplicate mapper/process survives.
 - [ ] Enable autostart and **reboot/sign out and in**. The application starts in
-  the background; verify the tray and a remap before opening settings (shell/tray
-  only on macOS where supported).
+  the background; verify the tray and a remap before opening settings.
 - [ ] Disable autostart, reboot/relogin, and observe for at least 90 seconds
   (120 seconds on Windows). Tecloid does not launch. Start it manually afterward.
 - [ ] Re-enable autostart and repeat login. Startup and mappings recover. Mark
@@ -401,6 +385,5 @@ N/A: platform capability reason:
 ```
 
 A release report must retain the gaps: e.g. one-monitor VM is not multi-monitor
-acceptance, successful shell launch is not macOS mapper acceptance, and a
-GNOME run is not KDE acceptance.
+acceptance, and a GNOME run is not KDE acceptance.
 

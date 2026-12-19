@@ -7,7 +7,7 @@ results of a run apply to the sources it recorded, not automatically to HEAD.
 
 | Level | What                                                                                                                                             | Where                                     | When                                                                        |     |
 | ----- | ------------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------- | --------------------------------------------------------------------------- | --- |
-| L0    | Unit / component / integration tests: core, config → engine, IPC, i18n, Slint pages on a test platform                                           | CI (`ci.yml`), Linux/Windows/macOS        | Every push/PR                                                               |     |
+| L0    | Unit / component / integration tests: core, config → engine, IPC, i18n, Slint pages on a test platform                                           | CI (`ci.yml`), Linux/Windows              | Every push/PR                                                               |     |
 | L0+   | UI scenarios (`examples/`) under headless Weston: real pointer/key events, geometry, navigation, themes. Does not cover KDE, tray, Spell, portal | CI                                        | Every push/PR                                                               |     |
 | L1    | Mapper e2e: evdev → engine → uinput without a desktop                                                                                            | Host; CI (missing `uinput` fails the job) | Every PR                                                                    |     |
 | L2    | Package smoke: install/remove in containers                                                                                                      | CI (`release.yml`), Docker                | Release rehearsal, release tag                                              |     |
@@ -40,7 +40,7 @@ cargo test --locked -p <crate> --lib --tests               # skips examples
 ```
 
 Do not raise `CARGO_BUILD_JOBS` / `RUST_TEST_THREADS`; they may be limited on
-purpose. On Windows/macOS run natively:
+purpose. On Windows run natively:
 `cargo test --locked -p tecloid-core -p slint-shell --all-targets` and
 `cargo check --release --locked -p slint-shell`; on Windows also
 `scripts/windows/check-windows-syntax.ps1`.
@@ -676,7 +676,6 @@ Additionally run the checklist sections touched by the release diff:
 | Windows backend or portable code | Windows 11 (plus VM `--suite full`) |
 | Device handling, hotplug, suspend, DPI | Physical hardware |
 | Packaging, autostart, install paths | Lifecycle |
-| macOS shell | macOS (shell only) |
 
 Record the exact environment, package/SHA, which tier was run and every remaining
 gap as shown in the checklist's result template. A release smoke is not full
