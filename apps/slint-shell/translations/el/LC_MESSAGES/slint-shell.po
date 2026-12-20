@@ -438,8 +438,8 @@ msgstr "Όνομα σελίδας"
 msgid "Untitled"
 msgstr "Χωρίς τίτλο"
 
-msgid "Emoji cells accept at most 100 Unicode code points."
-msgstr "Τα κελιά emoji δέχονται έως 100 σημεία κώδικα Unicode."
+msgid "Emoji cells accept at most 64 KiB of UTF-8 text."
+msgstr "Τα κελιά emoji δέχονται έως 64 KiB κειμένου UTF-8."
 
 msgid "Command ID: 1–64 letters, digits, underscores or hyphens."
 msgstr "Αναγνωριστικό εντολής: 1–64 γράμματα, ψηφία, κάτω παύλες ή παύλες."

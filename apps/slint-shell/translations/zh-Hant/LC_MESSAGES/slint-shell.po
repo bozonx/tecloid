@@ -433,8 +433,8 @@ msgstr "頁面名稱"
 msgid "Untitled"
 msgstr "未命名"
 
-msgid "Emoji cells accept at most 100 Unicode code points."
-msgstr "表情符號儲存格最多接受 100 個 Unicode 碼位。"
+msgid "Emoji cells accept at most 64 KiB of UTF-8 text."
+msgstr "表情符號儲存格最多接受 64 KiB 的 UTF-8 文字。"
 
 msgid "Command ID: 1–64 letters, digits, underscores or hyphens."
 msgstr "指令 ID：1–64 個字母、數字、底線或連字號。"

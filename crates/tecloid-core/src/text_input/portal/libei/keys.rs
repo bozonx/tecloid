@@ -75,11 +75,17 @@ impl LibeiBackend {
         let table_identity = self.table.as_ref().map(|(identity, _)| *identity);
         request.check()?;
         let text = text.replace("\r\n", "\n");
-        if missing_characters(&table, &text) {
+        let prefer_paste =
+            clipboard_fallback.is_some() && crate::text_input::prefer_clipboard_paste(&text);
+        if prefer_paste || missing_characters(&table, &text) {
             if let Some(shortcut) = clipboard_fallback {
-                log::debug!(
-                    "[text] libei + clipboard: pasting entire string; keymap lacks a character"
-                );
+                if prefer_paste {
+                    log::debug!("[text] libei + clipboard: pasting long or multi-line text");
+                } else {
+                    log::debug!(
+                        "[text] libei + clipboard: pasting entire string; keymap lacks a character"
+                    );
+                }
                 return self.paste_text(&text, shortcut, request);
             }
             return Err(TextInputFailure::MissingCharacters);

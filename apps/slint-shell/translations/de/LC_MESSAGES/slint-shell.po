@@ -438,8 +438,8 @@ msgstr "Seitenname"
 msgid "Untitled"
 msgstr "Unbenannt"
 
-msgid "Emoji cells accept at most 100 Unicode code points."
-msgstr "Emoji-Zellen erlauben höchstens 100 Unicode-Codepunkte."
+msgid "Emoji cells accept at most 64 KiB of UTF-8 text."
+msgstr "Emoji-Zellen erlauben höchstens 64 KiB UTF-8-Text."
 
 msgid "Command ID: 1–64 letters, digits, underscores or hyphens."
 msgstr "Befehls-ID: 1–64 Buchstaben, Ziffern, Unterstriche oder Bindestriche."

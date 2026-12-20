@@ -437,8 +437,8 @@ msgstr "Název stránky"
 msgid "Untitled"
 msgstr "Bez názvu"
 
-msgid "Emoji cells accept at most 100 Unicode code points."
-msgstr "Buňky emoji přijímají nejvýše 100 kódových bodů Unicode."
+msgid "Emoji cells accept at most 64 KiB of UTF-8 text."
+msgstr "Buňky emoji přijímají nejvýše 64 KiB textu UTF-8."
 
 msgid "Command ID: 1–64 letters, digits, underscores or hyphens."
 msgstr "ID příkazu: 1–64 písmen, číslic, podtržítek nebo pomlček."

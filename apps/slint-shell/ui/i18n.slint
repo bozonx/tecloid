@@ -197,7 +197,7 @@ export global Locale {
         if m.id == "macro-timeout" { return @tr("Macro timed out and was stopped."); }
         if m.id == "macro-command-failed" { return @tr("Macro stopped because a command failed."); }
         if m.id == "macro-cycle" { return @tr("Macro references cannot form a cycle"); }
-        if m.id == "menu-emoji-cell" { return @tr("Emoji cells accept at most 100 Unicode code points."); }
+        if m.id == "menu-emoji-cell" { return @tr("Emoji cells accept at most 64 KiB of UTF-8 text."); }
         if m.id == "menu-command-id" { return @tr("Command ID: 1–64 letters, digits, underscores or hyphens."); }
         if m.id == "menu-duplicate-command" { return @tr("Command IDs must be unique."); }
         if m.id == "menu-empty-command" { return @tr("Enter a shell command."); }

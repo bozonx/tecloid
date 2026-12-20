@@ -2,7 +2,7 @@
 
 use std::time::{Duration, Instant};
 
-pub(super) const MAX_TEXT_BYTES: usize = 1024 * 1024;
+pub(super) const MAX_TEXT_BYTES: usize = crate::config::limits::MAX_TEXT_BYTES;
 const QUEUE_TIMEOUT: Duration = Duration::from_secs(15);
 const PREPARE_TIMEOUT: Duration = Duration::from_secs(15);
 const IDLE_TIMEOUT: Duration = Duration::from_secs(15);

@@ -444,8 +444,8 @@ msgstr "Название страницы"
 msgid "Untitled"
 msgstr "Без названия"
 
-msgid "Emoji cells accept at most 100 Unicode code points."
-msgstr "Ячейка эмоджи вмещает не более 100 кодовых точек Unicode."
+msgid "Emoji cells accept at most 64 KiB of UTF-8 text."
+msgstr "Ячейка эмоджи вмещает не более 64 КиБ текста UTF-8."
 
 msgid "Command ID: 1–64 letters, digits, underscores or hyphens."
 msgstr "ID команды: 1–64 латинских буквы, цифры, подчёркивания или дефисы."

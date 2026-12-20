@@ -93,7 +93,8 @@ impl ConfigDocument {
         let candidate = &merged;
         for page in &candidate.emoji_pages {
             if page.cells.iter().any(|(key, value)| {
-                !LEFT_HAND_HOTKEYS.contains(&key.as_str()) || value.chars().take(101).count() > 100
+                !LEFT_HAND_HOTKEYS.contains(&key.as_str())
+                    || value.len() > super::limits::MAX_TEXT_BYTES
             }) {
                 return Err(ConfigError::Menu(MenuIssue::EmojiCell));
             }
@@ -559,17 +560,15 @@ mod tests {
     }
 
     #[test]
-    fn emoji_limit_counts_unicode_code_points_and_preserves_rejected_edits() {
+    fn emoji_limit_matches_max_text_bytes_and_preserves_rejected_edits() {
         let dir = tempfile::tempdir().unwrap();
         let paths = StoragePaths::new(dir.path().join("config"), dir.path().join("data"));
         let mut doc = ConfigDocument::load(paths).unwrap();
-        // Supplementary-plane emoji use two UTF-16 units, but one code point.
-        // Combining marks and ZWJ are separate code points, as the UI explains.
+        let limit = super::super::limits::MAX_TEXT_BYTES;
         for text in [
-            "a".repeat(100),
-            "🙂".repeat(100),
-            "e\u{301}".repeat(50),
-            "👩\u{200d}💻".repeat(33) + "!",
+            "a".repeat(limit),
+            "я".repeat(limit / 2),
+            "🙂".repeat(limit / 4),
         ] {
             let baseline = doc.keymap().clone();
             let mut candidate = baseline.clone();

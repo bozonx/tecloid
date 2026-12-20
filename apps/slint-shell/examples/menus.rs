@@ -448,7 +448,11 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         assert!(e.invoke_show_page());
         assert!(!e.get_has_unsaved_changes());
         assert_eq!(loaded().keymap().emoji_pages[0].cells["KeyQ"], "Preview 🙂");
-        e.set_value("🙂".repeat(101).into());
+        e.set_value(
+            "🙂"
+                .repeat(tecloid_core::config::limits::MAX_TEXT_BYTES / 4 + 1)
+                .into(),
+        );
         e.invoke_set_cell();
         assert!(!e.invoke_show_page());
         e.invoke_refresh();

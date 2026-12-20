@@ -437,8 +437,8 @@ msgstr "Naziv stranice"
 msgid "Untitled"
 msgstr "Bez naziva"
 
-msgid "Emoji cells accept at most 100 Unicode code points."
-msgstr "Ćelije za emoji prihvaćaju najviše 100 Unicode kodnih točaka."
+msgid "Emoji cells accept at most 64 KiB of UTF-8 text."
+msgstr "Ćelije za emoji prihvaćaju najviše 64 KiB UTF-8 teksta."
 
 msgid "Command ID: 1–64 letters, digits, underscores or hyphens."
 msgstr "ID naredbe: 1–64 slova, znamenke, podvlake ili crtice."

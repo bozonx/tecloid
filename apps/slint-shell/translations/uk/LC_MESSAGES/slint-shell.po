@@ -437,8 +437,8 @@ msgstr "Назва сторінки"
 msgid "Untitled"
 msgstr "Без назви"
 
-msgid "Emoji cells accept at most 100 Unicode code points."
-msgstr "Клітинка емодзі вміщує не більше 100 кодових точок Unicode."
+msgid "Emoji cells accept at most 64 KiB of UTF-8 text."
+msgstr "Клітинка емодзі вміщує не більше 64 КіБ тексту UTF-8."
 
 msgid "Command ID: 1–64 letters, digits, underscores or hyphens."
 msgstr "ID команди: 1–64 літери, цифри, підкреслення або дефіси."

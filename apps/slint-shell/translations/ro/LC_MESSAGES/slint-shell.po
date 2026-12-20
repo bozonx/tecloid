@@ -437,8 +437,8 @@ msgstr "Numele paginii"
 msgid "Untitled"
 msgstr "Fără titlu"
 
-msgid "Emoji cells accept at most 100 Unicode code points."
-msgstr "Celulele emoji acceptă cel mult 100 de puncte de cod Unicode."
+msgid "Emoji cells accept at most 64 KiB of UTF-8 text."
+msgstr "Celulele emoji acceptă cel mult 64 KiB de text UTF-8."
 
 msgid "Command ID: 1–64 letters, digits, underscores or hyphens."
 msgstr "ID comandă: 1–64 de litere, cifre, caractere de subliniere sau cratime."

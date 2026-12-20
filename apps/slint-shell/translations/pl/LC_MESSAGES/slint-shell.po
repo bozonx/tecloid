@@ -439,8 +439,8 @@ msgstr "Nazwa strony"
 msgid "Untitled"
 msgstr "Bez nazwy"
 
-msgid "Emoji cells accept at most 100 Unicode code points."
-msgstr "Komórki emoji mieszczą maksymalnie 100 punktów kodowych Unicode."
+msgid "Emoji cells accept at most 64 KiB of UTF-8 text."
+msgstr "Komórki emoji mieszczą maksymalnie 64 KiB tekstu UTF-8."
 
 msgid "Command ID: 1–64 letters, digits, underscores or hyphens."
 msgstr ""

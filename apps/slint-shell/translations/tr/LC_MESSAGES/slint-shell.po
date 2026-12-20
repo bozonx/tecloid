@@ -435,8 +435,8 @@ msgstr "Sayfa adı"
 msgid "Untitled"
 msgstr "Adsız"
 
-msgid "Emoji cells accept at most 100 Unicode code points."
-msgstr "Emoji hücreleri en fazla 100 Unicode kod noktası kabul eder."
+msgid "Emoji cells accept at most 64 KiB of UTF-8 text."
+msgstr "Emoji hücreleri en fazla 64 KiB UTF-8 metin kabul eder."
 
 msgid "Command ID: 1–64 letters, digits, underscores or hyphens."
 msgstr "Komut kimliği: 1–64 harf, rakam, alt çizgi veya kısa çizgi."

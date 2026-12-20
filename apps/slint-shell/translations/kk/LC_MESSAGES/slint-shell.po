@@ -435,8 +435,8 @@ msgstr "Бет атауы"
 msgid "Untitled"
 msgstr "Атаусыз"
 
-msgid "Emoji cells accept at most 100 Unicode code points."
-msgstr "Эмодзи ұяшықтары ең көбі 100 Unicode код нүктесін қабылдайды."
+msgid "Emoji cells accept at most 64 KiB of UTF-8 text."
+msgstr "Эмодзи ұяшықтары ең көбі 64 КиБ UTF-8 мәтінін қабылдайды."
 
 msgid "Command ID: 1–64 letters, digits, underscores or hyphens."
 msgstr "Пәрмен ID: 1–64 әріп, цифр, астыңғы сызық немесе дефис."

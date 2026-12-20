@@ -438,8 +438,8 @@ msgstr "გვერდის სახელი"
 msgid "Untitled"
 msgstr "უსათაურო"
 
-msgid "Emoji cells accept at most 100 Unicode code points."
-msgstr "ემოჯის უჯრები იღებს მაქსიმუმ 100 Unicode კოდურ წერტილს."
+msgid "Emoji cells accept at most 64 KiB of UTF-8 text."
+msgstr "ემოჯის უჯრები იღებს მაქსიმუმ 64 KiB UTF-8 ტექსტს."
 
 msgid "Command ID: 1–64 letters, digits, underscores or hyphens."
 msgstr "ბრძანების ID: 1–64 ასო, ციფრი, ქვედა ხაზი ან დეფისი."

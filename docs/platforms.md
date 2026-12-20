@@ -184,8 +184,9 @@ compares app and process. With a supported detector but no target, input is
 rejected.
 
 `linux.textMode`: `libeiWithClipboardFallback` types via libei and pastes the
-whole text through the clipboard if the layout lacks a character; `libeiOnly`
-rejects such text; `portalKeycode`, `clipboardPaste`, `ydotool`, `xdotool` and
+whole text through the clipboard if the layout lacks a character, the text has
+32 or more characters, or it spans multiple lines; `libeiOnly`
+rejects text with characters outside the layout; `portalKeycode`, `clipboardPaste`, `ydotool`, `xdotool` and
 `gnomeCommitText` each use their named mechanism. Failures are reported without
 trying another method. This applies to single-character actions too.
 
@@ -271,7 +272,10 @@ Windows ones (redo `Ctrl+Y`). User `Ctrl+KeyC` chords stay physical. Settings
 - An input guard process (same binary, private role started before config/UI)
   releases journaled keys if the owner is killed.
 - Text actions in Tecloid settings commit Unicode directly to the focused
-  field. Mapped text actions in external apps use paced Unicode `SendInput`.
+  field. Mapped text actions in external apps use paced Unicode `SendInput` for
+  short single-line text, and paste plain Unicode text through the clipboard
+  (restoring the previous clipboard contents if the temporary offer still owns
+  it) for texts of 32 or more characters or multi-line text.
   Emoji and Quick actions paste plain Unicode text in one operation and
   restore the previous clipboard contents if their temporary offer still owns
   the clipboard.

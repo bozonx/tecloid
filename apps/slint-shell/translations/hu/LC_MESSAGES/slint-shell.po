@@ -439,8 +439,8 @@ msgstr "Az oldal neve"
 msgid "Untitled"
 msgstr "Névtelen"
 
-msgid "Emoji cells accept at most 100 Unicode code points."
-msgstr "Az emoji cellák legfeljebb 100 Unicode-kódpontot fogadnak el."
+msgid "Emoji cells accept at most 64 KiB of UTF-8 text."
+msgstr "Az emoji cellák legfeljebb 64 KiB UTF-8 szöveget fogadnak el."
 
 msgid "Command ID: 1–64 letters, digits, underscores or hyphens."
 msgstr "Parancsazonosító: 1–64 betű, számjegy, aláhúzás vagy kötőjel."
