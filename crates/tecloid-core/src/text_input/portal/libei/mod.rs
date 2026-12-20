@@ -123,6 +123,12 @@ impl LibeiBackend {
             }
             input.utf8(chunk);
             device.frame(serial, monotonic_micros());
+            if let Err(e) = self.context.flush() {
+                device.stop_emulating(serial);
+                return Err(TextInputFailure::BackendUnavailable(format!(
+                    "EI flush: {e}"
+                )));
+            }
             request.mark_progress();
         }
         device.stop_emulating(serial);

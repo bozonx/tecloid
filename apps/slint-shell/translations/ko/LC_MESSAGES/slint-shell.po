@@ -2377,8 +2377,8 @@ msgstr "ydotool"
 msgid "xdotool"
 msgstr "xdotool"
 
-msgid "Types with the current keyboard layout, or pastes the whole text when a character is unavailable. Paste requires Wayland, clipboard access and a supported paste shortcut. A large or slow clipboard can prevent paste. Cancels when a detected destination changes."
-msgstr "현재 키보드 레이아웃으로 입력하고, 입력할 수 없는 문자가 있으면 전체 텍스트를 붙여넣습니다. 붙여넣기에는 Wayland, 클립보드 접근 권한, 지원되는 붙여넣기 단축키가 필요합니다. 클립보드가 크거나 느리면 붙여넣지 못할 수 있습니다. 감지된 대상이 바뀌면 취소됩니다."
+msgid "Types with the current keyboard layout, or pastes the whole text when a character is unavailable, the text has 32 or more characters, or it spans multiple lines. Paste requires Wayland, clipboard access and a supported paste shortcut. A large or slow clipboard can prevent paste. Cancels when a detected destination changes."
+msgstr "현재 키보드 레이아웃으로 입력하고, 입력할 수 없는 문자가 있거나 32자 이상이거나 여러 줄이면 전체 텍스트를 붙여넣습니다. 붙여넣기에는 Wayland, 클립보드 접근 권한, 지원되는 붙여넣기 단축키가 필요합니다. 클립보드가 크거나 느리면 붙여넣지 못할 수 있습니다. 감지된 대상이 바뀌면 취소됩니다."
 
 msgid "Types only through libei using the current keyboard layout and Caps Lock state. Skips text with unavailable characters. Requires portal permission. Cancels when a detected destination changes."
 msgstr "현재 키보드 레이아웃과 Caps Lock 상태를 사용해 libei로만 입력합니다. 입력할 수 없는 문자가 있는 텍스트는 건너뜁니다. 포털 권한이 필요합니다. 감지된 대상이 바뀌면 취소됩니다."
@@ -3595,8 +3595,8 @@ msgstr "저장된 텍스트 입력 방식은 이 세션에서 사용할 수 없�
 msgid "These shortcuts apply to the Paste action. EIS sends text directly, including in terminals."
 msgstr "이 단축키는 붙여넣기 동작에 사용됩니다. EIS는 터미널에서도 텍스트를 직접 전송합니다."
 
-msgid "Sends up to 254 UTF-8 bytes directly. Requires a KDE Wayland session with EIS text support and portal permission."
-msgstr "최대 254바이트의 UTF-8 텍스트를 직접 보냅니다. EIS 텍스트를 지원하는 KDE Wayland와 포털 권한이 필요합니다."
+msgid "Sends UTF-8 text directly without using the clipboard. Requires a KDE Wayland session with EIS text support and portal permission."
+msgstr "클립보드를 사용하지 않고 UTF-8 텍스트를 직접 보냅니다. EIS 텍스트를 지원하는 KDE Wayland 세션과 포털 권한이 필요합니다."
 
 msgid "Not suitable"
 msgstr "사용할 수 없음"

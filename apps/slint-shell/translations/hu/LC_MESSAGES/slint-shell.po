@@ -2415,8 +2415,8 @@ msgstr "ydotool"
 msgid "xdotool"
 msgstr "xdotool"
 
-msgid "Types with the current keyboard layout, or pastes the whole text when a character is unavailable. Paste requires Wayland, clipboard access and a supported paste shortcut. A large or slow clipboard can prevent paste. Cancels when a detected destination changes."
-msgstr "Az aktuális billentyűzetkiosztással gépel, vagy beilleszti a teljes szöveget, ha egy karakter nem elérhető. A beillesztéshez Wayland, vágólap-hozzáférés és egy támogatott beillesztési parancsikon szükséges. A nagy vagy lassú vágólap megakadályozhatja a beillesztést. Megszakítja, ha az észlelt célállomás megváltozik."
+msgid "Types with the current keyboard layout, or pastes the whole text when a character is unavailable, the text has 32 or more characters, or it spans multiple lines. Paste requires Wayland, clipboard access and a supported paste shortcut. A large or slow clipboard can prevent paste. Cancels when a detected destination changes."
+msgstr "Az aktuális billentyűzetkiosztással gépel, vagy beilleszti a teljes szöveget, ha egy karakter nem elérhető, a szöveg legalább 32 karakterből áll vagy több soros. A beillesztéshez Wayland, vágólap-hozzáférés és támogatott beillesztési gyorsbillentyű szükséges. A nagy vagy lassú vágólap megakadályozhatja a beillesztést. Megszakad, ha az észlelt cél megváltozik."
 
 msgid "Types only through libei using the current keyboard layout and Caps Lock state. Skips text with unavailable characters. Requires portal permission. Cancels when a detected destination changes."
 msgstr "Csak a libei-n keresztül ír be a jelenlegi billentyűzetkiosztás és Caps Lock állapot használatával. Kihagyja a nem elérhető karaktereket tartalmazó szöveget. Portálengedély szükséges. Megszakítja, ha az észlelt célállomás megváltozik."
@@ -3644,8 +3644,8 @@ msgstr "A mentett szövegbeviteli mód ebben a munkamenetben nem érhető el."
 msgid "These shortcuts apply to the Paste action. EIS sends text directly, including in terminals."
 msgstr "Ezek a gyorsbillentyűk a Beillesztés művelethez tartoznak. Az EIS közvetlenül küldi a szöveget, a terminálokban is."
 
-msgid "Sends up to 254 UTF-8 bytes directly. Requires a KDE Wayland session with EIS text support and portal permission."
-msgstr "Közvetlenül küld legfeljebb 254 bájt UTF-8 szöveget. EIS-szövegtámogatással rendelkező KDE Wayland és portálengedély szükséges."
+msgid "Sends UTF-8 text directly without using the clipboard. Requires a KDE Wayland session with EIS text support and portal permission."
+msgstr "Közvetlenül küldi el az UTF-8 szöveget a vágólap használata nélkül. EIS-szövegtámogatással rendelkező KDE Wayland munkamenet és portálengedély szükséges."
 
 msgid "Not suitable"
 msgstr "Nem megfelelő"

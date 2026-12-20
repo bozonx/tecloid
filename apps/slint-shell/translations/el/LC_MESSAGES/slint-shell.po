@@ -2418,8 +2418,8 @@ msgstr "ydotool"
 msgid "xdotool"
 msgstr "xdotool"
 
-msgid "Types with the current keyboard layout, or pastes the whole text when a character is unavailable. Paste requires Wayland, clipboard access and a supported paste shortcut. A large or slow clipboard can prevent paste. Cancels when a detected destination changes."
-msgstr "Πληκτρολογεί με την τρέχουσα διάταξη πληκτρολογίου ή επικολλά ολόκληρο το κείμενο όταν ένας χαρακτήρας δεν είναι διαθέσιμος. Η επικόλληση απαιτεί Wayland, πρόσβαση στο πρόχειρο και μια υποστηριζόμενη συντόμευση επικόλλησης. Ένα μεγάλο ή αργό πρόχειρο μπορεί να αποτρέψει την επικόλληση. Ακυρώνεται όταν αλλάζει ένας εντοπισμένος προορισμός."
+msgid "Types with the current keyboard layout, or pastes the whole text when a character is unavailable, the text has 32 or more characters, or it spans multiple lines. Paste requires Wayland, clipboard access and a supported paste shortcut. A large or slow clipboard can prevent paste. Cancels when a detected destination changes."
+msgstr "Πληκτρολογεί με την τρέχουσα διάταξη πληκτρολογίου ή επικολλά ολόκληρο το κείμενο όταν ένας χαρακτήρας δεν είναι διαθέσιμος, το κείμενο έχει 32 ή περισσότερους χαρακτήρες ή εκτείνεται σε πολλές γραμμές. Η επικόλληση απαιτεί Wayland, πρόσβαση στο πρόχειρο και υποστηριζόμενη συντόμευση επικόλλησης. Ένα μεγάλο ή αργό πρόχειρο μπορεί να εμποδίσει την επικόλληση. Ακυρώνεται όταν αλλάξει ένας εντοπισμένος προορισμός."
 
 msgid "Types only through libei using the current keyboard layout and Caps Lock state. Skips text with unavailable characters. Requires portal permission. Cancels when a detected destination changes."
 msgstr "Πληκτρολογεί μόνο μέσω libei χρησιμοποιώντας την τρέχουσα διάταξη πληκτρολογίου και την κατάσταση Caps Lock. Παραλείπει κείμενο με μη διαθέσιμους χαρακτήρες. Απαιτεί άδεια πύλης. Ακυρώνεται όταν αλλάζει ένας εντοπισμένος προορισμός."
@@ -3666,8 +3666,8 @@ msgstr "Η αποθηκευμένη μέθοδος εισαγωγής κειμέ
 msgid "These shortcuts apply to the Paste action. EIS sends text directly, including in terminals."
 msgstr "Αυτές οι συντομεύσεις ισχύουν για την ενέργεια «Επικόλληση». Το EIS στέλνει το κείμενο απευθείας, και στα τερματικά."
 
-msgid "Sends up to 254 UTF-8 bytes directly. Requires a KDE Wayland session with EIS text support and portal permission."
-msgstr "Στέλνει απευθείας έως 254 byte UTF-8. Απαιτεί KDE Wayland με υποστήριξη κειμένου EIS και άδεια από την πύλη."
+msgid "Sends UTF-8 text directly without using the clipboard. Requires a KDE Wayland session with EIS text support and portal permission."
+msgstr "Στέλνει κείμενο UTF-8 απευθείας χωρίς χρήση του προχείρου. Απαιτεί συνεδρία KDE Wayland με υποστήριξη κειμένου EIS και άδεια πύλης."
 
 msgid "Not suitable"
 msgstr "Ακατάλληλο"

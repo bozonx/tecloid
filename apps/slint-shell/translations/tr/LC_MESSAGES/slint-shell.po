@@ -2411,8 +2411,8 @@ msgstr "ydotool"
 msgid "xdotool"
 msgstr "xdotool"
 
-msgid "Types with the current keyboard layout, or pastes the whole text when a character is unavailable. Paste requires Wayland, clipboard access and a supported paste shortcut. A large or slow clipboard can prevent paste. Cancels when a detected destination changes."
-msgstr "Geçerli klavye düzeniyle yazar veya bir karakter kullanılamadığında metnin tamamını yapıştırır. Yapıştırma için Wayland, pano erişimi ve desteklenen bir yapıştırma kısayolu gerekir. Büyük veya yavaş bir pano yapıştırmayı engelleyebilir. Algılanan bir hedef değiştiğinde iptal edilir."
+msgid "Types with the current keyboard layout, or pastes the whole text when a character is unavailable, the text has 32 or more characters, or it spans multiple lines. Paste requires Wayland, clipboard access and a supported paste shortcut. A large or slow clipboard can prevent paste. Cancels when a detected destination changes."
+msgstr "Geçerli klavye düzeniyle yazar ya da bir karakter kullanılamadığında, metin 32 veya daha fazla karakter içerdiğinde veya birden çok satıra yayıldığında metnin tamamını yapıştırır. Yapıştırma için Wayland, pano erişimi ve desteklenen bir yapıştırma kısayolu gerekir. Büyük veya yavaş bir pano yapıştırmayı engelleyebilir. Algılanan hedef değiştiğinde iptal edilir."
 
 msgid "Types only through libei using the current keyboard layout and Caps Lock state. Skips text with unavailable characters. Requires portal permission. Cancels when a detected destination changes."
 msgstr "Yalnızca libei üzerinden, geçerli klavye düzenini ve Caps Lock durumunu kullanarak yazar. Kullanılamayan karakter içeren metni atlar. Portal izni gerektirir. Algılanan bir hedef değiştiğinde iptal edilir."
@@ -3642,8 +3642,8 @@ msgstr "Kaydedilen metin giriş yöntemi bu oturumda kullanılamıyor."
 msgid "These shortcuts apply to the Paste action. EIS sends text directly, including in terminals."
 msgstr "Bu kısayollar Yapıştır eylemi için geçerlidir. EIS, terminallerde de metni doğrudan gönderir."
 
-msgid "Sends up to 254 UTF-8 bytes directly. Requires a KDE Wayland session with EIS text support and portal permission."
-msgstr "254 bayta kadar UTF-8 metni doğrudan gönderir. EIS metin desteği olan KDE Wayland ve portal izni gerekir."
+msgid "Sends UTF-8 text directly without using the clipboard. Requires a KDE Wayland session with EIS text support and portal permission."
+msgstr "UTF-8 metnini panoyu kullanmadan doğrudan gönderir. EIS metin desteğine sahip bir KDE Wayland oturumu ve portal izni gerekir."
 
 msgid "Not suitable"
 msgstr "Uygun değil"

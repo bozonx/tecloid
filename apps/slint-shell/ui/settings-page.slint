@@ -722,14 +722,14 @@ export component SettingsPage inherits PageLayout {
                                 vertical-stretch: 0; wrap: word-wrap;
                                 color: text-input.method-row < 0 ? Theme.warning : Theme.muted;
                                 text: text-input.method-row < 0 ? @tr("The saved text input method is unavailable in this session.") : [
-                                    @tr("Types with the current keyboard layout, or pastes the whole text when a character is unavailable. Paste requires Wayland, clipboard access and a supported paste shortcut. A large or slow clipboard can prevent paste. Cancels when a detected destination changes."),
+                                    @tr("Types with the current keyboard layout, or pastes the whole text when a character is unavailable, the text has 32 or more characters, or it spans multiple lines. Paste requires Wayland, clipboard access and a supported paste shortcut. A large or slow clipboard can prevent paste. Cancels when a detected destination changes."),
                                     @tr("Types only through libei using the current keyboard layout and Caps Lock state. Skips text with unavailable characters. Requires portal permission. Cancels when a detected destination changes."),
                                     @tr("Types only through NotifyKeyboardKeycode using the KDE keyboard layout and readable keyboard state. Skips text with unavailable characters. Requires portal permission. Cancels when a detected destination changes."),
                                     @tr("Pastes with the configured shortcut on Wayland: data-control on KDE, Clipboard portal on GNOME. Preserves all formats within size and time limits. Tecloid then owns the restored clipboard until another app copies; quitting can clear it. A new user copy takes precedence."),
                                     @tr("Runs \"ydotool type\" only. Needs ydotool and its ydotoold service running. Reliable for Latin text only. On an error, stops without switching methods."),
                                     @tr("Types through XTest in an X11 session. Requires xdotool."),
                                     @tr("Commits the whole text to the focused Wayland field through the GNOME Shell extension."),
-                                    @tr("Sends up to 254 UTF-8 bytes directly. Requires a KDE Wayland session with EIS text support and portal permission."),
+                                    @tr("Sends UTF-8 text directly without using the clipboard. Requires a KDE Wayland session with EIS text support and portal permission."),
                                 ][SettingsEditor.text-mode-index];
                             }
                         }

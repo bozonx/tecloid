@@ -2425,8 +2425,8 @@ msgstr "ydotool"
 msgid "xdotool"
 msgstr "xdotool"
 
-msgid "Types with the current keyboard layout, or pastes the whole text when a character is unavailable. Paste requires Wayland, clipboard access and a supported paste shortcut. A large or slow clipboard can prevent paste. Cancels when a detected destination changes."
-msgstr "Píše s aktuálním rozložením klávesnice nebo vloží celý text, když znak není k dispozici. Vložení vyžaduje Wayland, přístup do schránky a podporovanou zkratku pro vkládání. Velká nebo pomalá schránka může zabránit vkládání. Zruší se, když se změní detekovaný cíl."
+msgid "Types with the current keyboard layout, or pastes the whole text when a character is unavailable, the text has 32 or more characters, or it spans multiple lines. Paste requires Wayland, clipboard access and a supported paste shortcut. A large or slow clipboard can prevent paste. Cancels when a detected destination changes."
+msgstr "Píše pomocí aktuálního rozložení klávesnice, nebo vloží celý text, pokud znak není dostupný, text má 32 nebo více znaků nebo má více řádků. Vložení vyžaduje Wayland, přístup ke schránce a podporovanou zkratku pro vložení. Velká nebo pomalá schránka může vložení zabránit. Zruší se, když se zjistí změna cíle."
 
 msgid "Types only through libei using the current keyboard layout and Caps Lock state. Skips text with unavailable characters. Requires portal permission. Cancels when a detected destination changes."
 msgstr "Píše pouze přes libei s použitím aktuálního rozložení klávesnice a stavu Caps Lock. Přeskočí text s nedostupnými znaky. Vyžaduje povolení portálu. Zruší se, když se změní detekovaný cíl."
@@ -3661,8 +3661,8 @@ msgstr "Uložená metoda zadávání textu není v této relaci dostupná."
 msgid "These shortcuts apply to the Paste action. EIS sends text directly, including in terminals."
 msgstr "Tyto zkratky platí pro akci Vložit. EIS odesílá text přímo, a to i v terminálech."
 
-msgid "Sends up to 254 UTF-8 bytes directly. Requires a KDE Wayland session with EIS text support and portal permission."
-msgstr "Odesílá přímo až 254 bajtů UTF-8. Vyžaduje KDE Wayland s podporou textu EIS a oprávnění portálu."
+msgid "Sends UTF-8 text directly without using the clipboard. Requires a KDE Wayland session with EIS text support and portal permission."
+msgstr "Odesílá text UTF-8 přímo bez použití schránky. Vyžaduje relaci KDE Wayland s podporou textu EIS a oprávnění portálu."
 
 msgid "Not suitable"
 msgstr "Nevhodné"

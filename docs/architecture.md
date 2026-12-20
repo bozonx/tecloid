@@ -169,9 +169,10 @@ once in `src/app/mapper.rs` and posts to the Slint event loop.
   dispatch. An explicitly selected method must either perform the operation or
   report its failure through `CoreEvent::TextInputFailed`. Only the explicit
   libei + clipboard mode may switch mechanisms: if the active keymap cannot
-  represent the entire string, paste it once before typing any characters.
+  represent the entire string, the text has 32 or more characters, or it spans
+  multiple lines, paste it once before typing any characters.
   A lost focus, timeout, denied permission or partial write must end the job.
-- **Text input** (`text_input/`): jobs ≤ 1 MiB, ≤ 16 queued, 15 s queue age,
+- **Text input** (`text_input/`): jobs ≤ 64 KiB, ≤ 16 queued, 15 s queue age,
   15 s without progress. Keys pressed after a `text:` wait until it is typed
   (dropped after 4 s with a notice). The destination window is captured with the
   job and rechecked before input; see [platforms.md](platforms.md#text-input).

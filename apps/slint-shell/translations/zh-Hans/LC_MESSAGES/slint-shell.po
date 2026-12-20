@@ -2378,8 +2378,8 @@ msgstr "ydotool"
 msgid "xdotool"
 msgstr "xdotool"
 
-msgid "Types with the current keyboard layout, or pastes the whole text when a character is unavailable. Paste requires Wayland, clipboard access and a supported paste shortcut. A large or slow clipboard can prevent paste. Cancels when a detected destination changes."
-msgstr "使用当前键盘布局输入，或在某个字符无法输入时粘贴整段文本。粘贴需要 Wayland、剪贴板访问权限和受支持的粘贴快捷键。剪贴板过大或过慢可能导致无法粘贴。检测到的目标发生变化时会取消。"
+msgid "Types with the current keyboard layout, or pastes the whole text when a character is unavailable, the text has 32 or more characters, or it spans multiple lines. Paste requires Wayland, clipboard access and a supported paste shortcut. A large or slow clipboard can prevent paste. Cancels when a detected destination changes."
+msgstr "使用当前键盘布局输入，或在某个字符不可用、文本达到 32 个或更多字符或包含多行时粘贴整段文本。粘贴需要 Wayland、剪贴板访问权限和受支持的粘贴快捷键。剪贴板过大或过慢可能会阻止粘贴。检测到目标窗口变化时会取消。"
 
 msgid "Types only through libei using the current keyboard layout and Caps Lock state. Skips text with unavailable characters. Requires portal permission. Cancels when a detected destination changes."
 msgstr "仅通过 libei，使用当前键盘布局和大写锁定状态输入。跳过含有无法输入字符的文本。需要门户授权。检测到的目标发生变化时会取消。"
@@ -3595,8 +3595,8 @@ msgstr "已保存的文本输入方式在此会话中不可用。"
 msgid "These shortcuts apply to the Paste action. EIS sends text directly, including in terminals."
 msgstr "这些快捷键用于“粘贴”操作。EIS 会直接发送文本，在终端中也是如此。"
 
-msgid "Sends up to 254 UTF-8 bytes directly. Requires a KDE Wayland session with EIS text support and portal permission."
-msgstr "直接发送最多 254 字节的 UTF-8 文本。需要支持 EIS 文本的 KDE Wayland 会话和门户权限。"
+msgid "Sends UTF-8 text directly without using the clipboard. Requires a KDE Wayland session with EIS text support and portal permission."
+msgstr "直接发送 UTF-8 文本而不使用剪贴板。需要支持 EIS 文本的 KDE Wayland 会话和门户权限。"
 
 msgid "Not suitable"
 msgstr "不适用"

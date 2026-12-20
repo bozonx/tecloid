@@ -2414,8 +2414,8 @@ msgstr "ydotool"
 msgid "xdotool"
 msgstr "xdotool"
 
-msgid "Types with the current keyboard layout, or pastes the whole text when a character is unavailable. Paste requires Wayland, clipboard access and a supported paste shortcut. A large or slow clipboard can prevent paste. Cancels when a detected destination changes."
-msgstr "Ағымдағы пернетақта орналасуымен тереді немесе қандай да бір таңба жоқ болса, бүкіл мәтінді қояды. Қою үшін Wayland, алмасу буферіне қатынау және қолдау көрсетілетін қою тіркесімі қажет. Үлкен немесе баяу алмасу буфері қоюға кедергі келтіруі мүмкін. Анықталған мақсат өзгерсе, тоқтатылады."
+msgid "Types with the current keyboard layout, or pastes the whole text when a character is unavailable, the text has 32 or more characters, or it spans multiple lines. Paste requires Wayland, clipboard access and a supported paste shortcut. A large or slow clipboard can prevent paste. Cancels when a detected destination changes."
+msgstr "Ағымдағы пернетақта орналасуымен тереді немесе таңба қолжетімсіз болса, мәтін 32 не одан көп таңбадан тұрса не бірнеше жолды қамтыса, бүкіл мәтінді қояды. Қою үшін Wayland, алмасу буферіне қатынау және қолдау көрсетілетін қою тіркесімі қажет. Үлкен немесе баяу алмасу буфері қоюға кедергі келтіруі мүмкін. Анықталған мақсат өзгерсе, тоқтатылады."
 
 msgid "Types only through libei using the current keyboard layout and Caps Lock state. Skips text with unavailable characters. Requires portal permission. Cancels when a detected destination changes."
 msgstr "Тек libei арқылы ағымдағы пернетақта орналасуы мен Caps Lock күйін пайдаланып тереді. Қолжетімсіз таңбалары бар мәтінді өткізіп жібереді. Портал рұқсаты қажет. Анықталған мақсат өзгерсе, тоқтатылады."
@@ -3639,8 +3639,8 @@ msgstr "Сақталған мәтін енгізу әдісі осы сеанс�
 msgid "These shortcuts apply to the Paste action. EIS sends text directly, including in terminals."
 msgstr "Бұл перне тіркесімдері «Қою» әрекетіне қолданылады. EIS мәтінді терминалдарда да тікелей жібереді."
 
-msgid "Sends up to 254 UTF-8 bytes directly. Requires a KDE Wayland session with EIS text support and portal permission."
-msgstr "254 байтқа дейінгі UTF-8 мәтінін тікелей жібереді. EIS мәтінін қолдайтын KDE Wayland және портал рұқсаты қажет."
+msgid "Sends UTF-8 text directly without using the clipboard. Requires a KDE Wayland session with EIS text support and portal permission."
+msgstr "UTF-8 мәтінін алмасу буферін қолданбай тікелей жібереді. EIS мәтінін қолдайтын KDE Wayland сеансы және портал рұқсаты қажет."
 
 msgid "Not suitable"
 msgstr "Жарамсыз"

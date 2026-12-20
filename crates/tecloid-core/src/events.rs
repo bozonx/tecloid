@@ -109,6 +109,7 @@ impl ClipboardFailureKind {
             Self::Permission
         } else if detail.contains("not consumed")
             || detail.contains("text transfer did not complete")
+            || detail.contains("did not read the clipboard")
         {
             Self::NotConsumed
         } else {

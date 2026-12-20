@@ -2384,8 +2384,8 @@ msgstr "ydotool"
 msgid "xdotool"
 msgstr "xdotool"
 
-msgid "Types with the current keyboard layout, or pastes the whole text when a character is unavailable. Paste requires Wayland, clipboard access and a supported paste shortcut. A large or slow clipboard can prevent paste. Cancels when a detected destination changes."
-msgstr "現在のキーボードレイアウトで入力し、入力できない文字がある場合はテキスト全体を貼り付けます。貼り付けには Wayland、クリップボードへのアクセス、対応する貼り付けショートカットが必要です。クリップボードが大きいか遅いと貼り付けられない場合があります。検出した入力先が変わるとキャンセルされます。"
+msgid "Types with the current keyboard layout, or pastes the whole text when a character is unavailable, the text has 32 or more characters, or it spans multiple lines. Paste requires Wayland, clipboard access and a supported paste shortcut. A large or slow clipboard can prevent paste. Cancels when a detected destination changes."
+msgstr "現在のキーボードレイアウトで入力し、入力できない文字がある場合、32文字以上の場合、または複数行にわたる場合はテキスト全体を貼り付けます。貼り付けには Wayland、クリップボードへのアクセス、対応する貼り付けショートカットが必要です。クリップボードが大きいか遅いと貼り付けられない場合があります。検出した入力先が変わるとキャンセルされます。"
 
 msgid "Types only through libei using the current keyboard layout and Caps Lock state. Skips text with unavailable characters. Requires portal permission. Cancels when a detected destination changes."
 msgstr "現在のキーボードレイアウトと Caps Lock の状態を使って、libei 経由でのみ入力します。入力できない文字を含むテキストはスキップします。ポータルの許可が必要です。検出した入力先が変わるとキャンセルされます。"
@@ -3606,8 +3606,8 @@ msgstr "保存されたテキスト入力方式はこのセッションでは利
 msgid "These shortcuts apply to the Paste action. EIS sends text directly, including in terminals."
 msgstr "これらのショートカットは「貼り付け」アクションに使われます。EIS は端末でもテキストを直接送信します。"
 
-msgid "Sends up to 254 UTF-8 bytes directly. Requires a KDE Wayland session with EIS text support and portal permission."
-msgstr "最大 254 バイトの UTF-8 テキストを直接送信します。EIS テキスト対応の KDE Wayland とポータルの許可が必要です。"
+msgid "Sends UTF-8 text directly without using the clipboard. Requires a KDE Wayland session with EIS text support and portal permission."
+msgstr "クリップボードを使わずに UTF-8 テキストを直接送信します。EIS テキスト対応の KDE Wayland セッションとポータルの許可が必要です。"
 
 msgid "Not suitable"
 msgstr "使用不可"
