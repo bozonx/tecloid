@@ -120,6 +120,18 @@ pub enum SystemAction {
 }
 
 impl SystemAction {
+    pub(super) fn switches_layout(&self) -> bool {
+        match self {
+            #[cfg(target_os = "linux")]
+            Self::Dbus(call) => call.switches_layout(),
+            #[cfg(target_os = "linux")]
+            Self::X11(crate::platform::x11::X11Action::SwitchLayout(_)) => true,
+            #[cfg(target_os = "windows")]
+            Self::Windows(super::windows::system::WindowsAction::SwitchLayout(_)) => true,
+            _ => false,
+        }
+    }
+
     /// Whether the shell answers this action by showing a popup that takes
     /// the keyboard focus.
     pub fn opens_popup(&self) -> bool {

@@ -105,7 +105,7 @@ Debug builds and tests never touch the real user config. Use `dev-files/`,
 
 | Variable | Purpose |
 | --- | --- |
-| `RUST_LOG` | Log filter, default `info,zbus=warn,tracing=warn`. Mapper trace: `RUST_LOG=info,tecloid_core::mapper::trace=debug` (text is logged by length only) |
+| `RUST_LOG` | Log filter, default `info,zbus=warn,tracing=warn`. Mapper trace: `RUST_LOG=info,tecloid_core::mapper::trace=debug` (text is logged by length only). For switch chatter, use `RUST_LOG=info,tecloid_core::mapper::debounce=debug` to compare raw and accepted key transitions by timestamp. Key codes can reveal typed secrets. Use only for controlled test input. |
 | `TECLOID_DEV_DIR` | Explicit config/data base directory (also for isolated release acceptance) |
 | `TECLOID_POPUPS` | `winit` / `auto` / `spell` |
 | `SLINT_BACKEND` | Settings window renderer |

@@ -11,7 +11,8 @@
 //!     within this interval bridges a loss of contact during a hold.
 //!   * Re-presses within 25 ms of release are checked for short pulses.
 //!     Caps Lock and Backspace use a 50 ms window. A re-press starting
-//!     inside it gets a full 12 ms to settle, even across the boundary.
+//!     inside it gets at least 12 ms to settle, even across the boundary.
+//!     Backspace after a new modifier gets 20 ms.
 //!
 //! Subsequent keyboard events, mouse clicks, and scroll wheel frames while a
 //! transition settles stay ordered behind it with their original hardware
@@ -68,11 +69,13 @@ enum QueuedItem {
 #[derive(Default)]
 pub(super) struct KeyDebouncer {
     queue: VecDeque<QueuedItem>,
+    last_modifier: Option<Instant>,
     cooldown: HashMap<KeyCode, Cooldown>,
 }
 
 impl KeyDebouncer {
     pub(super) fn clear(&mut self) {
+        self.last_modifier = None;
         self.queue.clear();
         self.cooldown.clear();
     }
@@ -122,10 +125,25 @@ impl KeyDebouncer {
     ) -> Vec<DriverInput> {
         let mut out = Vec::new();
         for (input, physical_switch) in inputs {
+            if let DriverInput::Key { key, down, at, .. } = &input
+                && physical_switch && !is_mouse_button(*key)
+            {
+                log::debug!(target: "tecloid_core::mapper::debounce", "raw {key:?} down={down} at={at:?}");
+                if *down && super::output::is_modifier(*key) {
+                    self.last_modifier = Some(*at);
+                }
+            }
             self.ingest(input, physical_switch, &mut out);
         }
         self.flush_settled(now, &mut out);
         self.cooldown.retain(|_, cd| cd.until > now);
+        if log::log_enabled!(target: "tecloid_core::mapper::debounce", log::Level::Debug) {
+            for input in &out {
+                if let DriverInput::Key { key, down, at, .. } = input {
+                    log::debug!(target: "tecloid_core::mapper::debounce", "accepted {key:?} down={down} at={at:?}");
+                }
+            }
+        }
         out
     }
 
@@ -179,7 +197,15 @@ impl KeyDebouncer {
                     if let Some(cd) = self.cooldown.get_mut(&key)
                         && at < cd.until
                     {
-                        let stable = at + RELEASE_SETTLE;
+                        // A bouncing Backspace can become a shortcut on a newly
+                        // pressed modifier. Leave ordinary repeats unchanged.
+                        let stable = if key == KeyCode::KEY_BACKSPACE
+                            && self.last_modifier.is_some_and(|m| m + MAX_COOLDOWN_SPAN >= cd.max_until)
+                        {
+                            at + Duration::from_millis(20)
+                        } else {
+                            at + RELEASE_SETTLE
+                        };
                         let settle_at = if extended_cooldown(key) {
                             // Only this pulse may outlive the window. A later
                             // press must not inherit its extended deadline.
@@ -887,7 +913,7 @@ mod tests {
         let caps = KeyCode::KEY_CAPSLOCK;
         let dot = KeyCode::KEY_DOT;
         for interval in [1, 8, 1000] {
-            for overlap in [39, 40, 41] {
+            for overlap in [24, 25, 26, 35, 39, 40, 41] {
                 let presses = mapped_presses(
                     &[
                         (caps, true, 0),
@@ -897,7 +923,7 @@ mod tests {
                     ],
                     interval,
                 );
-                if overlap < 40 {
+                if overlap < 25 {
                     assert_eq!(presses, [KeyCode::KEY_V, dot]);
                 } else {
                     assert_eq!(presses, [KeyCode::KEY_RIGHT]);
@@ -997,6 +1023,71 @@ mod tests {
     }
 
     #[test]
+    fn repeated_backspace_without_a_new_modifier_keeps_fast_typing() {
+        let b = KeyCode::KEY_BACKSPACE;
+        for interval in [1, 8, 1000] {
+            assert_eq!(
+                mapped_presses(
+                    &[(b, true, 0), (b, false, 70), (b, true, 90), (b, false, 103)],
+                    interval
+                ),
+                [b, b]
+            );
+        }
+    }
+
+    #[test]
+    fn seeded_chatter_preserves_exact_paste_and_space_order() {
+        let caps = KeyCode::KEY_CAPSLOCK;
+        let space = KeyCode::KEY_SPACE;
+        let mut seed = 7919u32;
+        for _ in 0..128 {
+            seed = seed.wrapping_mul(1664525).wrapping_add(1013904223);
+            let gap = 26 + u64::from(seed % 24);
+            let pulse = 1 + u64::from((seed >> 8) % 12);
+            let events = [
+                (caps, true, 0),
+                (caps, false, 60),
+                (caps, true, 60 + gap),
+                (space, true, 61 + gap),
+                (caps, false, 60 + gap + pulse),
+                (space, false, 160),
+                (KeyCode::KEY_L, true, 165),
+                (KeyCode::KEY_L, false, 210),
+            ];
+            for interval in [1, 8, 1000] {
+                assert_eq!(
+                    mapped_presses(&events, interval),
+                    [KeyCode::KEY_V, space, KeyCode::KEY_L]
+                );
+            }
+        }
+    }
+
+    #[test]
+    fn overlap_with_layout_key_released_before_alt_keeps_next_letter() {
+        let alt = KeyCode::KEY_LEFTALT;
+        let c = KeyCode::KEY_C;
+        let l = KeyCode::KEY_L;
+        for interval in [1, 8, 1000] {
+            assert_eq!(
+                mapped_presses(
+                    &[
+                        (alt, true, 0),
+                        (c, true, 45),
+                        (l, true, 90),
+                        (c, false, 95),
+                        (alt, false, 105),
+                        (l, false, 150)
+                    ],
+                    interval
+                ),
+                [KeyCode::KEY_F14, l]
+            );
+        }
+    }
+
+    #[test]
     fn late_pulses_get_a_full_settle_without_extending_the_repress_window() {
         let caps = KeyCode::KEY_CAPSLOCK;
         let b = KeyCode::KEY_BACKSPACE;
@@ -1007,6 +1098,8 @@ mod tests {
                 (45, 6, false),
                 (49, 12, false),
                 (49, 13, true),
+                (49, 20, true),
+                (49, 21, true),
                 (50, 6, true),
             ] {
                 let down = 70 + gap;
@@ -1032,7 +1125,7 @@ mod tests {
                     ],
                     interval,
                 );
-                let expected = if genuine {
+                let expected = if gap >= 50 || duration > 20 {
                     KeyCode::KEY_F13
                 } else {
                     KeyCode::KEY_C

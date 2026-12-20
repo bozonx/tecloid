@@ -5,6 +5,8 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 New entries go under `[Unreleased]`; `cargo release` turns it into a dated version section.
 
 ## [Unreleased]
+- Dispatch keyboard layout switches before evaluating subsequent keys in the same input batch. In permissive mode, Ctrl+Left/Right word jumps now need only 25 ms of overlap when the layer trigger is released first.
+- Backspace re-presses within 50 ms of release now settle for 20 ms if a modifier was pressed in between. This filters accidental shortcuts but can suppress very short intentional repeats.
 - The keymap library now hides automatic switching controls immediately when In development is turned off.
 - Fixed a debounce boundary where another key in the same input frame could split a Caps Lock hold, repeat a paste or trigger Desktop+Backspace after Backspace was released.
 - In permissive hold mode, releasing a non-typing layer trigger first now keeps the mapped key in its layer after 40 ms of overlap (previously 50 ms). The shorter threshold for near-simultaneous presses is unchanged.
