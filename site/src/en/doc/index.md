@@ -1,20 +1,15 @@
 ---
-title: Overview
-description: How to get started with Tecloid and find help with keyboard rules.
+title: Tecloid User Documentation
+description: Where to start and how the Tecloid documentation is organized.
 ---
+# Tecloid User Documentation
 
-# Tecloid user guide
+Tecloid is a versatile, full-featured keyboard mapper with a graphical interface for desktop operating systems: Linux and Windows (macOS is not yet supported). It also serves as the platform for the [Left Hand Control](./lhc) keymap.
 
-A **keymap** holds your keyboard assignments. A **rule** tells Tecloid which key or shortcut to listen for (the trigger), when the rule applies (for example, in a particular keyboard layout), and what happens when you press it.
+To learn more about the app, see [About Tecloid](./about). For key concepts and terms, visit the [Glossary](./glossary).
 
-## Try a rule
+## Where to start
 
-Open a keymap for editing, go to **Rules** and add a rule. Choose `CapsLock` as the trigger, leave the condition set to **Always**, and choose `Escape` for a short press. With that keymap active and the mapper running, open a menu and tap Caps Lock. The menu should close as if you had pressed Escape.
-
-You can also use a held trigger to activate a layer until you release it. A single-key trigger can have a separate action for a double press.
-
-## Detailed guides in Russian
-
-- [Getting started](../../ru/doc/getting-started) covers choosing a keymap and starting the mapper.
-- [Rules and triggers](../../ru/doc/rules) explains how to assign a trigger, set a condition and edit or disable a rule.
-- [Advanced rule settings](../../ru/doc/rules#advanced-settings) covers held modifiers and timing. See [rule priority](../../ru/doc/advanced#rule-priority) when several rules share a trigger.
+1. [Install Tecloid](./installation)
+2. Follow [Getting Started](./getting-started)
+3. If something doesn't work, check [Troubleshooting](./troubleshooting)
