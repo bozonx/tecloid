@@ -17,4 +17,4 @@ You can also use a held trigger to activate a layer until you release it. A sing
 
 - [Getting started](../../ru/doc/getting-started) covers choosing a keymap and starting the mapper.
 - [Rules and triggers](../../ru/doc/rules) explains how to assign a trigger, set a condition and edit or disable a rule.
-- [Advanced rule settings](../../ru/doc/rules#дополнительные-параметры-правила) covers held modifiers and timing. See [rule priority](../../ru/doc/advanced#приоритет-правил) when several rules share a trigger.
+- [Advanced rule settings](../../ru/doc/rules#advanced-settings) covers held modifiers and timing. See [rule priority](../../ru/doc/advanced#rule-priority) when several rules share a trigger.

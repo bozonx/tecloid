@@ -58,11 +58,11 @@ themeConfig:
           - text: 'Left Hand Control'
             link: 'lhc'
           - text: 'Рекомендации по использованию Left Hand Control'
-            link: 'lhc-recomendations'
+            link: 'lhc-recommendations'
           - text: 'MarkEmo'
             link: 'markemo'
           - text: 'Использование текстовых сниппетов'
-            link: 'text-snippets'
+            link: 'snippets'
 
   nav:
     - text: '📖 Документация'
