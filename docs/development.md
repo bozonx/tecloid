@@ -45,6 +45,10 @@ For systems without logind or operation outside an active local session,
 explicitly add the user with `sudo usermod -aG input "$USER"` and log in again.
 This fallback grants persistent access to all input devices, including from SSH.
 
+Removing the udev rule does not immediately revoke ACLs already granted in the
+current session. End the local session or reboot after removing permissions.
+Other system rules may independently grant access to some devices.
+
 Runtime needs per feature: mapper — `/dev/input` read + `/dev/uinput` write;
 `text:` — `xdg-desktop-portal` with the DE
 backend; active-window conditions — see [platforms.md](platforms.md).
@@ -79,7 +83,7 @@ target/debug/tecloid --minimized       # launch in the tray
 target/debug/tecloid --version          # --version / --help need no instance
 ```
 
-Full syntax: `USAGE` in `apps/slint-shell/src/command.rs`.
+Full syntax: `USAGE` in `apps/slint-shell/src/lib.rs`.
 
 A second instance next to the main one (its mapper will not start while the main
 one holds the lock):
@@ -106,7 +110,7 @@ Debug builds and tests never touch the real user config. Use `dev-files/`,
 
 | Variable | Purpose |
 | --- | --- |
-| `RUST_LOG` | Log filter, default `info,zbus=warn,tracing=warn`. Mapper trace: `RUST_LOG=info,tecloid_core::mapper::trace=debug` (text is logged by length only). For switch chatter, use `RUST_LOG=info,tecloid_core::mapper::debounce=debug` to compare raw and accepted key transitions by timestamp. Key codes can reveal typed secrets. Use only for controlled test input. |
+| `RUST_LOG` | Log filter, default `info,zbus=warn,tracing=warn,spell_framework=warn`. Mapper trace: `RUST_LOG=info,tecloid_core::mapper::trace=debug` (text is logged by length only). For switch chatter, use `RUST_LOG=info,tecloid_core::mapper::debounce=debug` to compare raw and accepted key transitions by timestamp. Key codes can reveal typed secrets. Use only for controlled test input. |
 | `TECLOID_DEV_DIR` | Explicit config/data base directory (also for isolated release acceptance) |
 | `TECLOID_POPUPS` | `winit` / `auto` / `spell` |
 | `SLINT_BACKEND` | Settings window renderer |
@@ -158,10 +162,6 @@ For a release rehearsal, tagging and package acceptance, follow
 - **Windows: `Access is denied (os error 5)` at link:** quit the running
   `tecloid.exe` before rebuilding. PowerShell shows Cargo's stderr in red; trust
   `$LASTEXITCODE`.
-
-Removing the rule does not immediately revoke ACLs already granted in the
-current session. End the local session or reboot after removing permissions.
-Other system rules may independently grant access to some devices.
 
 ## Experimental features and debug isolation
 

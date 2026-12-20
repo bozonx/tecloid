@@ -51,18 +51,21 @@ UI, it belongs in `tecloid-core`. The core never calls Slint.
 
 ## Processes
 
-One binary, three roles:
+One binary hosts the application roles:
 
-1. **Settings process** (no arguments): tray, settings window, mapper, watchers,
-   winit popups, IPC server. A second launch without arguments opens settings
-   of the process at the same IPC endpoint. On Unix, the settings process also
-   locks its settings directory, so parallel instances require separate
-   endpoints and separate settings directories.
+1. **Settings process** (no arguments or `--minimized`): tray, settings window,
+   mapper, watchers, winit popups, IPC server. A repeated launch without
+   arguments opens settings in the process at the same IPC endpoint;
+   `--minimized` starts in the tray (or leaves a running instance as it is). On
+   Unix, the settings process also locks its settings directory, so parallel
+   instances require separate endpoints and separate settings directories.
 2. **Spell worker** (`--spell-worker`): both layer-shell popups in a child
-   process, used with `TECLOID_POPUPS=auto|spell`. The parent restarts it at most
-   three times a minute and restores theme and language; the worker exits on
-   parent exit or stdin EOF.
-A repeated launch opens Settings in the running instance over IPC.
+   process, used with `TECLOID_POPUPS=auto|spell` on Linux. The parent restarts
+   it at most three times a minute and restores theme and language; the worker
+   exits on parent exit or stdin EOF.
+
+On Windows, the same binary also dispatches the private input guard before UI or
+config startup.
 
 On Linux the mapper holds an account-wide file lock across runtime directories.
 On Windows it holds a named mutex. This keeps keyboard grabs exclusive even
@@ -89,8 +92,8 @@ when multiple settings processes run.
   current config. The UI thread never waits on the socket.
 
 Launch options, popup commands and the wire format are a public contract (see
-[AGENTS.md](../AGENTS.md#compatibility-contract)). Syntax: `USAGE` in
-`src/command.rs`. Repository test scripts use the wire format directly for lifecycle
+[AGENTS.md](../AGENTS.md#compatibility-contract)). Launch syntax: `USAGE` in
+`src/lib.rs`. Repository test scripts use the wire format directly for lifecycle
 and appearance checks.
 
 ## Configuration flow

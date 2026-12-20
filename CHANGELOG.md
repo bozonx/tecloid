@@ -5,6 +5,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 New entries go under `[Unreleased]`; `cargo release` turns it into a dated version section.
 
 ## [Unreleased]
+- Updated the Text action tooltip in the action picker to reflect configurable Linux text input methods and the 64 KiB UTF-8 limit, localized the keymap OSD label across all 20 UI languages, and aligned keyboard press/tap and swallow terminology across translations.
 - Chord rules combining a modifier, a held layer trigger, and a key (such as `Shift+Tab+Q` for `sys:redo`) now keep the layer held across repeated presses and no longer expire after the simultaneous-press window, fixing `Shift+Tab+Q` triggering Undo instead of Redo on Windows.
 - Removed extra variation selectors from the `❓` emoji cell in the bundled Left Hand Control keymap so it inserts without a trailing blank space on Windows.
 - On Windows, passive OSD and layer-hint overlays now use `WS_EX_NOACTIVATE` so they do not steal foreground focus from the target window, and popup text return tolerates a transient null foreground window while closing.
