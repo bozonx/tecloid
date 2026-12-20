@@ -22,8 +22,12 @@ fn bundled_lhc_redo_consumes_shift() {
                 (shift, false),
             ],
         );
+        let edits: Vec<_> = out
+            .iter()
+            .filter(|output| matches!(output, EngineOutput::EditShortcut { .. }))
+            .collect();
         assert!(matches!(
-            out.as_slice(),
+            edits.as_slice(),
             [EngineOutput::EditShortcut { command: EditCommand::Redo, held, .. }] if held.is_empty()
         ));
     }
@@ -67,6 +71,135 @@ fn bundled_lhc_redo_consumes_shift() {
         out.as_slice(),
         [EngineOutput::EditShortcut { command: EditCommand::Undo, held, .. }] if held.is_empty()
     ));
+}
+
+#[test]
+fn bundled_lhc_redo_works_while_tab_layer_is_held_and_reused() {
+    use crate::config::{bundled::BUNDLED, model::ResolvedAppConfig};
+    use crate::mapper::shortcuts::EditCommand;
+    use KeyCode as K;
+
+    let keymap = BUNDLED[0].keymap().unwrap();
+    let resolved = ResolvedAppConfig::from_parts(Default::default(), keymap, None);
+    let config = MapperConfig::try_from(&resolved).unwrap();
+
+    // 1. Shift + Tab held past both combo and hold timeouts, then repeated Q.
+    for shift in [K::KEY_LEFTSHIFT, K::KEY_RIGHTSHIFT] {
+        let mut engine = Engine::new(&config);
+        let mut out = Vec::new();
+        let start = Instant::now();
+        for (key, down, ms) in [
+            (shift, true, 0),
+            (K::KEY_TAB, true, 20),
+            (K::KEY_Q, true, 350),
+            (K::KEY_Q, false, 380),
+            (K::KEY_Q, true, 430),
+            (K::KEY_Q, false, 460),
+            (K::KEY_TAB, false, 500),
+            (shift, false, 520),
+        ] {
+            let at = start + Duration::from_millis(ms);
+            engine.tick(at, &mut out);
+            engine.handle_key_event(key, down, at, &mut out);
+        }
+        let edits: Vec<_> = out
+            .iter()
+            .filter_map(|o| match o {
+                EngineOutput::EditShortcut { command, held, .. } => Some((*command, held.clone())),
+                _ => None,
+            })
+            .collect();
+        assert_eq!(
+            edits,
+            vec![
+                (EditCommand::Redo, vec![]),
+                (EditCommand::Redo, vec![]),
+            ]
+        );
+        assert!(engine.pending.is_empty());
+        assert!(engine.layers.active.is_empty());
+        assert!(engine.chords.consumed.is_empty());
+        assert!(engine.virt.emitted.is_empty());
+    }
+
+    // 2. Tab held for Undo, then Shift added for repeated Redo, then Shift
+    // released for Undo again — without releasing Tab.
+    let mut engine = Engine::new(&config);
+    let mut out = Vec::new();
+    let start = Instant::now();
+    for (key, down, ms) in [
+        (K::KEY_TAB, true, 0),
+        (K::KEY_Q, true, 250),
+        (K::KEY_Q, false, 280),
+        (K::KEY_LEFTSHIFT, true, 320),
+        (K::KEY_Q, true, 400),
+        (K::KEY_Q, false, 430),
+        (K::KEY_Q, true, 480),
+        (K::KEY_Q, false, 510),
+        (K::KEY_LEFTSHIFT, false, 550),
+        (K::KEY_Q, true, 600),
+        (K::KEY_Q, false, 630),
+        (K::KEY_TAB, false, 680),
+    ] {
+        let at = start + Duration::from_millis(ms);
+        engine.tick(at, &mut out);
+        engine.handle_key_event(key, down, at, &mut out);
+    }
+    let edits: Vec<_> = out
+        .iter()
+        .filter_map(|o| match o {
+            EngineOutput::EditShortcut { command, held, .. } => Some((*command, held.clone())),
+            _ => None,
+        })
+        .collect();
+    assert_eq!(
+        edits,
+        vec![
+            (EditCommand::Undo, vec![]),
+            (EditCommand::Redo, vec![]),
+            (EditCommand::Redo, vec![]),
+            (EditCommand::Undo, vec![]),
+        ]
+    );
+    assert!(
+        !out.iter()
+            .any(|o| matches!(o, EngineOutput::KeyRaw { key: K::KEY_TAB, .. })),
+        "holding Tab for layer+redo must not emit a Tab tap"
+    );
+    assert!(engine.pending.is_empty());
+    assert!(engine.layers.active.is_empty());
+    assert!(engine.chords.consumed.is_empty());
+    assert!(engine.virt.emitted.is_empty());
+
+    // 3. Shift + Tab held past combo timeout (50ms) while Tab is still
+    // undecided (before 200ms hold timeout), then Q.
+    let mut engine = Engine::new(&config);
+    let mut out = Vec::new();
+    let start = Instant::now();
+    for (key, down, ms) in [
+        (K::KEY_LEFTSHIFT, true, 0),
+        (K::KEY_TAB, true, 20),
+        (K::KEY_Q, true, 120),
+        (K::KEY_Q, false, 150),
+        (K::KEY_TAB, false, 180),
+        (K::KEY_LEFTSHIFT, false, 200),
+    ] {
+        let at = start + Duration::from_millis(ms);
+        engine.tick(at, &mut out);
+        engine.handle_key_event(key, down, at, &mut out);
+    }
+    let edits: Vec<_> = out
+        .iter()
+        .filter_map(|o| match o {
+            EngineOutput::EditShortcut { command, held, .. } => Some((*command, held.clone())),
+            _ => None,
+        })
+        .collect();
+    assert_eq!(edits, vec![(EditCommand::Redo, vec![])]);
+    assert!(engine.pending.is_empty());
+    assert!(engine.layers.active.is_empty());
+    assert!(engine.chords.consumed.is_empty());
+    assert!(engine.virt.emitted.is_empty());
 }
 
 #[test]

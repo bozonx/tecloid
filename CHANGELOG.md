@@ -5,6 +5,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 New entries go under `[Unreleased]`; `cargo release` turns it into a dated version section.
 
 ## [Unreleased]
+- Chord rules combining a modifier, a held layer trigger, and a key (such as `Shift+Tab+Q` for `sys:redo`) now keep the layer held across repeated presses and no longer expire after the simultaneous-press window, fixing `Shift+Tab+Q` triggering Undo instead of Redo on Windows.
 - Removed extra variation selectors from the `❓` emoji cell in the bundled Left Hand Control keymap so it inserts without a trailing blank space on Windows.
 - On Windows, passive OSD and layer-hint overlays now use `WS_EX_NOACTIVATE` so they do not steal foreground focus from the target window, and popup text return tolerates a transient null foreground window while closing.
 - On Windows, single-instance IPC now uses a per-user Named Pipe (`\\.\pipe\tecloid-slint-shell-<sid>`, overridable via `TECLOID_PIPE`) with a user-only DACL and `PIPE_REJECT_REMOTE_CLIENTS` instead of a loopback TCP port and token file.
