@@ -30,7 +30,7 @@ const features = [
   {
     icon: 'fa6-solid:desktop',
     title: 'Linux и Windows',
-    text: 'Нативная поддержка KDE Plasma 6 Wayland с pop-up окнами layer-shell, GNOME, Cinnamon на X11 (Linux Mint), а также бэкенд для Windows.',
+    text: 'Нативная поддержка KDE Plasma 6 Wayland с попап-окнами layer-shell, GNOME, Cinnamon на X11 (Linux Mint), а также бэкенд для Windows.',
   },
 ]
 </script>
