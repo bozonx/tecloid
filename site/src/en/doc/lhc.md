@@ -10,7 +10,7 @@ The name Left Hand Control (LHC for short) speaks for itself — it is a keymap 
 
 Left Hand Control is a complete rethink of how you work with a keyboard — specifically, everything that is *not* typing text. That is the boundary of LHC: it handles shortcuts, layers, symbols, macros, and actions, not text-entry layouts. As a result, Left Hand Control is fully compatible with touch typing, ergonomic layouts like Dvorak and Colemak, and any keyboard layout for any language.
 
-Please read the recommendations for [getting started with LHC](./lhc-recommendations#getting-started). That page also includes a suggested [LHC learning plan](./lhc-recommendations#learning-plan). You can also inspect the [JSON](https://github.com/bozonx/tecloid/blob/main/crates/tecloid-core/assets/LHC1_by_Ivan_K.json) for this keymap.
+Please read the recommendations for [getting started with LHC](./lhc-recommendations#getting-started). That page also includes a suggested [LHC learning plan](./lhc-recommendations#learning-plan). You can also inspect the [JSON](https://github.com/bozonx/tecloid/blob/main/crates/tecloid-core/assets/lhc1.json) for this keymap.
 
 ## Goals of Left Hand Control {#goals}
 

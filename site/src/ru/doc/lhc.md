@@ -10,7 +10,7 @@ description: Знакомство с картой клавиш Left Hand Control
 
 Left Hand Control — это полный пересмотр подхода работы за компьютером с использованием клавиатуры, а конкретно всех аспектов, которые не касаются ввода текста. Это и есть граница LHC — он отвечает за шорткаты, слои, символы, макросы и вызов действий, но не за способы ввода текста. Поэтому Left Hand Control полностью совместим с десятипальцевой слепой печатью, продвинутыми языковыми раскладками, такими как Dvorak и Colemak, а также с любыми языковыми раскладками.
 
-Ознакомьтесь, пожалуйста, с рекомендациями по началу [использования LHC](./lhc-recommendations#getting-started). На той же странице есть рекомендованный [план изучения LHC](./lhc-recommendations#learning-plan). Также можете посмотреть [JSON](https://github.com/bozonx/tecloid/blob/main/crates/tecloid-core/assets/LHC1_by_Ivan_K.json) этой карты клавиш.
+Ознакомьтесь, пожалуйста, с рекомендациями по началу [использования LHC](./lhc-recommendations#getting-started). На той же странице есть рекомендованный [план изучения LHC](./lhc-recommendations#learning-plan). Также можете посмотреть [JSON](https://github.com/bozonx/tecloid/blob/main/crates/tecloid-core/assets/lhc1.json) этой карты клавиш.
 
 ## Цели создания Left Hand Control {#goals}
 

@@ -71,7 +71,7 @@ If the popup is already open and you press the key that opened it again — or a
 
 ## Usage ideas
 
-- The most obvious use is a page for system actions like sleep, turn off screen, toggle fullscreen, take a screenshot, and so on. You can see an example page like this in the [LHC keymap](https://github.com/bozonx/tecloid/blob/main/crates/tecloid-core/assets/LHC1_by_Ivan_K.json)
+- The most obvious use is a page for system actions like sleep, turn off screen, toggle fullscreen, take a screenshot, and so on. You can see an example page like this in the [LHC keymap](https://github.com/bozonx/tecloid/blob/main/crates/tecloid-core/assets/lhc1.json)
 - You can put together a page of frequently used text snippets for different situations — for example, working with AI agents. Check out [this page](./snippets) for ideas
 - The quick actions menu is also great for holding keyboard shortcuts for the apps you use. It makes the most sense to put shortcuts you don't hit very often here: you can spot them visually instead of memorizing them all
 
