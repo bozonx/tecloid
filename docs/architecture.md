@@ -72,9 +72,10 @@ when multiple settings processes run.
 
 - Linux/macOS: Unix socket in a private `0700` directory
   (`$XDG_RUNTIME_DIR/tecloid-slint-shell/`, or `<temp>/tecloid-slint-shell-<uid>/`).
-- Windows: loopback TCP `127.0.0.1:43176` (`TECLOID_PORT`), every request signed
-  with a token from `%LOCALAPPDATA%\tecloid-slint-shell\ipc-token` (or the
-  `TECLOID_DEV_DIR` tree).
+- Windows: per-user named pipe (`\\.\pipe\tecloid-slint-shell-<sid>`, or
+  `\\.\pipe\<TECLOID_PIPE>`) created with `FILE_FLAG_FIRST_PIPE_INSTANCE`,
+  `PIPE_REJECT_REMOTE_CLIENTS`, and a protected DACL granting access only to
+  the current user SID.
 - Wire format: one JSON line with a text command; reply `queued` or `error: …`.
   `queued` means accepted by the target's queue, not executed. Action errors are
   delivered through events and notifications.

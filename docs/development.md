@@ -112,7 +112,7 @@ Debug builds and tests never touch the real user config. Use `dev-files/`,
 | `SLINT_BACKEND` | Settings window renderer |
 | `TECLOID_OUTPUT=<name>` | Monitor for Spell popups |
 | `TECLOID_SOCKET` | IPC socket name (parallel instance) |
-| `TECLOID_PORT` | Windows IPC port |
+| `TECLOID_PIPE` | Windows IPC named pipe name (parallel instance) |
 | `TECLOID_METRICS=<file.csv>` | Popup latency CSV (worker writes `<file>.spell.csv`) |
 | `TECLOID_INSERT=1`, `TECLOID_TEST_INJECT=1`, `TECLOID_ISOLATED_INPUT`, `TECLOID_SPELL_LIFECYCLE`, `TECLOID_SPELL_INITIAL` | Diagnostic stands only (feature `probes`, benches) |
 

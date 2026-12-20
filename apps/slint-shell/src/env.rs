@@ -2,8 +2,8 @@
 
 /// IPC socket name of this process (Linux/macOS).
 pub const SOCKET: &str = "TECLOID_SOCKET";
-/// Loopback IPC port (Windows).
-pub const PORT: &str = "TECLOID_PORT";
+/// Named pipe name of this process (Windows).
+pub const PIPE: &str = "TECLOID_PIPE";
 /// IPC socket of the settings process, given to the Spell worker.
 pub const PARENT_SOCKET: &str = "TECLOID_PARENT_SOCKET";
 /// CSV file for timing metrics.

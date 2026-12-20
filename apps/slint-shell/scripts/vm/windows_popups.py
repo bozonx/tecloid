@@ -27,7 +27,7 @@ def check_popups(vm, ps, report, extended=False):
 
     def shell_ipc(metadata, command):
         environment = (f"$env:TECLOID_DEV_DIR = '{metadata['keymap']}'; "
-                       f"$env:TECLOID_PORT = '{metadata['port']}'; ")
+                       f"$env:TECLOID_PIPE = '{metadata['pipe']}'; ")
         probe.ps("$ErrorActionPreference = 'Stop'; " + environment + ipc_script +
                  f"\nSend-TestIpc '{command}'", timeout=30)
 
@@ -485,12 +485,12 @@ def check_popups(vm, ps, report, extended=False):
             report.skip("popup-failure-screenshot", "screenshot failed; original scenario failure preserved")
         raise
     finally:
-        # Only this isolated instance owns the advertised keymap and port.
+        # Only this isolated instance owns the advertised keymap and pipe.
         try:
             if not app_crashed:
                 metadata = json.loads(probe.read(ready))
                 command = (f"$env:TECLOID_DEV_DIR = '{metadata['keymap']}'; "
-                           f"$env:TECLOID_PORT = '{metadata['port']}'; & '{metadata['exe']}' quit; "
+                           f"$env:TECLOID_PIPE = '{metadata['pipe']}'; & '{metadata['exe']}' quit; "
                            "if ($LASTEXITCODE -ne 0) { throw 'Popup shell quit failed' }")
                 probe.ps(command, timeout=30)
         except (StepFailed, subprocess.TimeoutExpired, ValueError, OSError):

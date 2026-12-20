@@ -47,8 +47,8 @@ function Assert-Stopped {
     if (Get-Process -Id $Process.Id -ErrorAction SilentlyContinue) {
         throw "$Scenario process $($Process.Id) is still present"
     }
-    if (Get-NetTCPConnection -LocalAddress 127.0.0.1 -LocalPort ([int]$env:TECLOID_PORT) -State Listen -ErrorAction SilentlyContinue) {
-        throw "$Scenario test IPC listener is still present"
+    if (Test-IpcPipePresent) {
+        throw "$Scenario test IPC pipe is still present"
     }
 }
 
@@ -184,8 +184,8 @@ try {
     if ($spellMessage -notmatch 'Spell popups are available only on Linux Wayland') {
         throw "Unexpected spell diagnostic: $spellMessage"
     }
-    if (Get-NetTCPConnection -LocalAddress 127.0.0.1 -LocalPort ([int]$env:TECLOID_PORT) -State Listen -ErrorAction SilentlyContinue) {
-        throw 'Spell failure left the test IPC listener present'
+    if (Test-IpcPipePresent) {
+        throw 'Spell failure left the test IPC pipe present'
     }
 
     Write-Host 'WINDOWS LIFECYCLE CHECK PASSED' -ForegroundColor Green
