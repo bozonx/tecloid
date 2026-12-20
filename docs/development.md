@@ -11,12 +11,13 @@ are required.
 ```sh
 # Arch / Manjaro
 sudo pacman -S --needed base-devel clang cmake ninja python pkgconf \
-  fontconfig freetype2 libxkbcommon wayland wl-clipboard
+  fontconfig freetype2 libxkbcommon wayland
 # Debian / Ubuntu
 sudo apt install build-essential clang cmake ninja-build python3 pkg-config \
-  libfontconfig1-dev libfreetype-dev libxkbcommon-dev libwayland-dev \
-  wl-clipboard
+  libfontconfig1-dev libfreetype-dev libxkbcommon-dev libwayland-dev
 ```
+
+`wl-clipboard` is only needed for Wayland clipboard tests and VM stands.
 
 Optional tools: `cargo-deny` (`cargo install --locked cargo-deny`),
 `cargo-release`, `nfpm` (packages), `desktop-file-validate`, `kwin_wayland` +

@@ -1,6 +1,6 @@
 # Tecloid for Linux
 
-Keyboard mapper for KDE Plasma 6 and GNOME on Wayland. Before extracting, download
+Keyboard mapper for KDE Plasma 6 and GNOME on Wayland, and Cinnamon on X11. Before extracting, download
 `SHA256SUMS` from the same release page and verify the archive with
 `sha256sum -c --ignore-missing SHA256SUMS`. Changes are listed in `CHANGELOG.md`.
 
@@ -24,6 +24,9 @@ the desktop backend (`xdg-desktop-portal-kde` on KDE).
 GNOME 46–51: run `./install-gnome-extension.sh`, log in again,
 then `gnome-extensions enable tecloid@bozonx.dev`. The tray needs an
 AppIndicator extension.
+
+X11 (Cinnamon): install `xdotool` for `text:` input. Window conditions and
+turning off the screen work directly through X11 without extra utilities.
 
 ## Update and remove
 

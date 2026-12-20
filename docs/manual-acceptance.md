@@ -234,8 +234,8 @@ results separately. The acceptance fixture must not silently change host setting
 ### Cinnamon X11 (Linux Mint)
 
 - [ ] The session is X11 (`echo $XDG_SESSION_TYPE` → `x11`, not the
-  experimental Cinnamon Wayland session). `xdotool`, `xprop` and `xset` are
-  installed (recommended by the DEB).
+  experimental Cinnamon Wayland session). `xdotool` is installed (recommended by
+  the DEB) for `text:` input.
 - [ ] Tecloid appears in the Cinnamon menu; the tray icon is on the panel and its
   menu opens settings. Restart Cinnamon (Ctrl+Alt+Esc): the icon returns without
   a second Tecloid process.

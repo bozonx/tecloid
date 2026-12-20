@@ -75,11 +75,13 @@ Tecloid поддерживается в **Linux** с распространён�
 
 #### X11
 
-Для работы Tecloid, установленного из архива, в сеансе X11 нужно установить следующие утилиты: `xdotool`, `xprop` и `xset`.
+При установке из `.deb` или `.rpm` утилита `xdotool` подтягивается автоматически через рекомендуемые зависимости. При установке из архива `.tar.gz` для ввода текста (`text:`) в сеансе X11 установите `xdotool` вручную:
 
-```sh
-sudo apt install xdotool x11-utils x11-xserver-utils
-```
+- **Debian, Ubuntu, Linux Mint** — `sudo apt install xdotool`
+- **Fedora** — `sudo dnf install xdotool`
+- **Arch Linux, EndeavourOS, Manjaro** — `sudo pacman -S xdotool`
+
+Условия по активному окну (включая заголовок и полноэкранный режим) и действие «Выключить экран» работают напрямую через X11 без дополнительных утилит.
 
 ### Обновление и удаление приложения
 

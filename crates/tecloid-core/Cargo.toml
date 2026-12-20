@@ -21,8 +21,8 @@ reis = "0.7.1"
 wayland-client.workspace = true
 wayland-protocols = { workspace = true, features = ["client", "staging"] }
 wayland-protocols-wlr = { version = "0.3", features = ["client"] }
-# EWMH window actions and the XKB group on X11.
-x11rb = { version = "0.14", features = ["xkb"] }
+# EWMH window/active-window queries, RandR monitors, DPMS screen-off, and XKB.
+x11rb = { version = "0.14", features = ["dpms", "randr", "xkb"] }
 zbus.workspace = true
 
 [target.'cfg(target_os = "windows")'.dependencies]
