@@ -197,7 +197,7 @@ fn restore_target(
         return Err("target window is no longer valid".into());
     }
     let foreground = unsafe { GetForegroundWindow() }.0 as isize;
-    if foreground != target.window && Some(foreground) != selection_context {
+    if foreground != 0 && foreground != target.window && Some(foreground) != selection_context {
         return Err("foreground changed after selection".into());
     }
     if foreground != target.window {

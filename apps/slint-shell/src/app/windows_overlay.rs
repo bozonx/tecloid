@@ -22,7 +22,8 @@ use windows::Win32::{
         GetMonitorInfoW, MONITOR_DEFAULTTONEAREST, MONITORINFO, MonitorFromPoint, MonitorFromWindow,
     },
     UI::WindowsAndMessaging::{
-        GetCursorPos, GetForegroundWindow, LWA_ALPHA, SetLayeredWindowAttributes,
+        GWL_EXSTYLE, GetCursorPos, GetForegroundWindow, GetWindowLongPtrW, LWA_ALPHA,
+        SetLayeredWindowAttributes, SetWindowLongPtrW, WS_EX_NOACTIVATE, WS_EX_TOOLWINDOW,
     },
 };
 
@@ -107,6 +108,13 @@ fn show_at_bottom(window: &Window, size: LogicalSize<f64>) -> Result<(), String>
                 return Err("overlay does not have a Win32 window handle".to_owned());
             };
             let hwnd = HWND(handle.hwnd.get() as _);
+            // Keep passive overlays from stealing foreground focus or appearing
+            // in the taskbar/Alt+Tab when shown.
+            let ex_style = unsafe { GetWindowLongPtrW(hwnd, GWL_EXSTYLE) };
+            let desired = ex_style | WS_EX_NOACTIVATE.0 as isize | WS_EX_TOOLWINDOW.0 as isize;
+            if desired != ex_style {
+                unsafe { SetWindowLongPtrW(hwnd, GWL_EXSTYLE, desired) };
+            }
             unsafe { SetLayeredWindowAttributes(hwnd, COLORREF(0), 255, LWA_ALPHA) }
                 .map_err(|error| error.to_string())?;
             Ok(native
