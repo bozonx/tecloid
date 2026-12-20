@@ -2007,8 +2007,8 @@ msgstr "工作目錄（預設為主目錄）"
 msgid "Text to type when the action is invoked:"
 msgstr "呼叫操作時要輸入的文字："
 
-msgid "Enter literal text without the text: prefix. Line breaks, spaces and tabs are preserved. On Linux, text is inserted into the active application via the desktop portal; permission may be required. Text injection by the mapper is not implemented on macOS."
-msgstr "輸入不帶 text: 字首的原樣文字。換行、空格和製表符會被保留。在 Linux 上，文字透過桌面門戶插入到活動應用中；可能需要授權。macOS 上尚未實現映射器的文字輸入。"
+msgid "Enter literal text without the text: prefix. Line breaks, spaces, tabs and any Unicode characters (including emoji) are preserved, up to 64 KiB UTF-8. On Linux, the text input method is configured in Settings → Mapper → Text input."
+msgstr "請直接輸入文字，不要包含 text: 前綴。換行符號、空格、定位字元以及包含表情符號在內的任意 Unicode 字元都會保留，最大支援 64 KiB UTF-8。在 Linux 上，可在 設定 → 映射器 → 文字輸入 中設定輸入方式。"
 
 msgid ""
 "Commands run with sh -lc in the background. The mapper does not wait for "
@@ -3039,7 +3039,7 @@ msgid ""
 msgstr "未知的操作型別。它可能來自更新版本的應用。"
 
 msgid "Keymap: {}"
-msgstr "Keymap：{}"
+msgstr "按鍵對應：{}"
 
 msgid "Select All"
 msgstr "全選"

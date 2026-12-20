@@ -2043,8 +2043,8 @@ msgstr "Munkakönyvtár (alapértelmezés szerint a saját mappa)"
 msgid "Text to type when the action is invoked:"
 msgstr "A beírandó szöveg a művelet meghívásakor:"
 
-msgid "Enter literal text without the text: prefix. Line breaks, spaces and tabs are preserved. On Linux, text is inserted into the active application via the desktop portal; permission may be required. Text injection by the mapper is not implemented on macOS."
-msgstr "Írja be a szó szerinti szöveget a text: előtag nélkül. A sortörések, szóközök és tabulátorok megmaradnak. Linuxon a szöveg az asztali portálon keresztül kerül az aktív alkalmazásba; ehhez engedély kellhet. A leképező szövegbevitele macOS rendszeren nincs megvalósítva."
+msgid "Enter literal text without the text: prefix. Line breaks, spaces, tabs and any Unicode characters (including emoji) are preserved, up to 64 KiB UTF-8. On Linux, the text input method is configured in Settings → Mapper → Text input."
+msgstr "Adja meg a szöveget közvetlenül a text: előtag nélkül. A sortörések, szóközök, tabulátorok és bármely Unicode-karakter (beleértve az emojikat is) megmaradnak, legfeljebb 64 KiB UTF-8 méretig. Linuxon a szövegbeviteli mód a Beállítások → Leképező → Szövegbevitel menüpontban állítható be."
 
 msgid ""
 "Commands run with sh -lc in the background. The mapper does not wait for "
@@ -3088,7 +3088,7 @@ msgstr ""
 "származik."
 
 msgid "Keymap: {}"
-msgstr "Keymap: {}"
+msgstr "Billentyűtérkép: {}"
 
 msgid "Select All"
 msgstr "Összes kijelölése"
@@ -3774,7 +3774,7 @@ msgid "Keeps a key or combination pressed for as long as the layer is active, ev
 msgstr "Mindaddig lenyomva tart egy billentyűt vagy kombinációt, amíg a réteg aktív, még bármely rétegbillentyű lenyomása előtt (például Alt+kattintáshoz vagy átlátszó billentyűkhöz). Vegyes rétegben az Alt+Tab jellegű parancsokhoz inkább a rétegbillentyű „Módosítók nyomva tartása” opcióját használja."
 
 msgid "Late tap"
-msgstr "Késői érintés"
+msgstr "Késői lenyomás"
 
 msgid "Holding activates the layer as usual. Released within twice the hold threshold ({} ms) with nothing pressed, clicked or scrolled meanwhile, the trigger still runs its tap. Useful for typing keys such as Space or punctuation."
 msgstr "A lenyomva tartás a szokásos módon aktiválja a réteget. Ha a tartási küszöb kétszeresén ({} ms) belül elengedi anélkül, hogy közben más billentyűt nyomna, kattintana vagy görgetne, a kiváltó mégis végrehajtja az érintési műveletet. Hasznos gépelési billentyűkhöz, például szóközhoz vagy írásjelekhez."

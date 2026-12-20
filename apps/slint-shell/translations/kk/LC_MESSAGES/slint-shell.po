@@ -274,7 +274,7 @@ msgid "Layer (hold)"
 msgstr "Қабат (ұстап тұру)"
 
 msgid "Double-tap action"
-msgstr "Екі рет түрту әрекеті"
+msgstr "Екі рет басу әрекеті"
 
 msgid "Hold button"
 msgstr "Ұсталатын түйме"
@@ -2045,8 +2045,8 @@ msgstr "Жұмыс каталогы (әдепкі бойынша үй катал
 msgid "Text to type when the action is invoked:"
 msgstr "Әрекет шақырылғанда терілетін мәтін:"
 
-msgid "Enter literal text without the text: prefix. Line breaks, spaces and tabs are preserved. On Linux, text is inserted into the active application via the desktop portal; permission may be required. Text injection by the mapper is not implemented on macOS."
-msgstr "Тура мәтінді text: префиксінсіз енгізіңіз. Жол үзілімдері, бос орындар мен табуляциялар сақталады. Linux жүйесінде мәтін белсенді қолданбаға жұмыс үстелі порталы арқылы енгізіледі; рұқсат қажет болуы мүмкін. Маппердің мәтін енгізуі macOS жүйесінде іске асырылмаған."
+msgid "Enter literal text without the text: prefix. Line breaks, spaces, tabs and any Unicode characters (including emoji) are preserved, up to 64 KiB UTF-8. On Linux, the text input method is configured in Settings → Mapper → Text input."
+msgstr "Мәтінді text: префиксінсіз тікелей енгізіңіз. Жол үзілімдері, бос орындар, табуляция және кез келген Unicode таңбалары (эмодзиді қоса) сақталады, 64 КиБ UTF-8 дейін. Linux жүйесінде мәтін енгізу әдісі Баптаулар → Маппер → Мәтін енгізу бөлімінде бапталады."
 
 msgid ""
 "Commands run with sh -lc in the background. The mapper does not wait for "
@@ -3083,7 +3083,7 @@ msgid ""
 msgstr "Белгісіз әрекет түрі. Ол қолданбаның жаңарақ нұсқасынан келуі мүмкін."
 
 msgid "Keymap: {}"
-msgstr "Keymap: {}"
+msgstr "Перне картасы: {}"
 
 msgid "Select All"
 msgstr "Барлығын таңдау"

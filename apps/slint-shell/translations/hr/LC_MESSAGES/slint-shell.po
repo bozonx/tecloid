@@ -231,7 +231,7 @@ msgid "Trigger key"
 msgstr "Tipka okidača"
 
 msgid "Tap action"
-msgstr "Radnja na dodir"
+msgstr "Radnja na pritisak"
 
 msgid "Layout conditions (comma separated)"
 msgstr "Uvjeti rasporeda (odvojeni zarezima)"
@@ -276,7 +276,7 @@ msgid "Layer (hold)"
 msgstr "Sloj (držanje)"
 
 msgid "Double-tap action"
-msgstr "Radnja dvostrukog dodira"
+msgstr "Radnja dvostrukog pritiska"
 
 msgid "Hold button"
 msgstr "Držani gumb"
@@ -2054,8 +2054,8 @@ msgstr "Radni direktorij (zadano osobna mapa)"
 msgid "Text to type when the action is invoked:"
 msgstr "Tekst za upisivanje kada se radnja pozove:"
 
-msgid "Enter literal text without the text: prefix. Line breaks, spaces and tabs are preserved. On Linux, text is inserted into the active application via the desktop portal; permission may be required. Text injection by the mapper is not implemented on macOS."
-msgstr "Unesite doslovni tekst bez prefiksa text:. Prijelomi redaka, razmaci i tabulatori se čuvaju. Na Linuxu se tekst umeće u aktivnu aplikaciju putem portala radne površine; može biti potrebno dopuštenje. Umetanje teksta maperom nije implementirano na macOS-u."
+msgid "Enter literal text without the text: prefix. Line breaks, spaces, tabs and any Unicode characters (including emoji) are preserved, up to 64 KiB UTF-8. On Linux, the text input method is configured in Settings → Mapper → Text input."
+msgstr "Unesite tekst izravno bez prefiksa text:. Prijelomi redaka, razmaci, tabulatori i svi Unicode znakovi (uključujući emoji) ostaju sačuvani, do 64 KiB UTF-8. Na Linuxu se način unosa teksta postavlja u Postavke → Maper → Unos teksta."
 
 msgid ""
 "Commands run with sh -lc in the background. The mapper does not wait for "
@@ -2952,7 +2952,7 @@ msgid "Used when a long-hold action is selected."
 msgstr "Koristi se kada je odabrana radnja dugog držanja."
 
 msgid "Double-tap interval, ms"
-msgstr "Interval dvostrukog dodira, ms"
+msgstr "Interval dvostrukog pritiska, ms"
 
 msgid "Double-tap actions are available only for single-key triggers."
 msgstr "Radnje dvostrukog dodira dostupne su samo za okidače s jednom tipkom."
@@ -3111,7 +3111,7 @@ msgid ""
 msgstr "Nepoznata vrsta radnje. Možda dolazi iz novije verzije aplikacije."
 
 msgid "Keymap: {}"
-msgstr "Keymap: {}"
+msgstr "Mapa tipki: {}"
 
 msgid "Select All"
 msgstr "Odaberi sve"
@@ -3797,7 +3797,7 @@ msgid "Keeps a key or combination pressed for as long as the layer is active, ev
 msgstr "Drži tipku ili kombinaciju pritisnutom sve dok je sloj aktivan, čak i prije pritiska bilo koje tipke sloja (npr. za Alt+klik ili prozirne tipke). Za prečace poput Alt+Tab unutar mješovitog sloja umjesto toga upotrijebite „Drži modifikatore“ na tipki sloja."
 
 msgid "Late tap"
-msgstr "Kasni dodir"
+msgstr "Kasni pritisak"
 
 msgid "Holding activates the layer as usual. Released within twice the hold threshold ({} ms) with nothing pressed, clicked or scrolled meanwhile, the trigger still runs its tap. Useful for typing keys such as Space or punctuation."
 msgstr "Držanje aktivira sloj kao i obično. Ako se okidač otpusti unutar dvostrukog praga držanja ({} ms) bez pritiskanja tipki, klikanja ili pomicanja u međuvremenu, ipak izvršava radnju kratkog pritiska. Korisno za tipke za tipkanje poput razmaknice ili interpunkcije."

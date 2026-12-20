@@ -2009,8 +2009,8 @@ msgstr "작업 디렉터리(기본값은 홈)"
 msgid "Text to type when the action is invoked:"
 msgstr "동작을 실행할 때 입력할 텍스트:"
 
-msgid "Enter literal text without the text: prefix. Line breaks, spaces and tabs are preserved. On Linux, text is inserted into the active application via the desktop portal; permission may be required. Text injection by the mapper is not implemented on macOS."
-msgstr "text: 접두사 없이 텍스트를 그대로 입력하세요. 줄 바꿈, 공백, 탭은 유지됩니다. Linux에서는 데스크톱 포털을 통해 활성 앱에 텍스트가 삽입되며 권한이 필요할 수 있습니다. 매퍼의 텍스트 입력은 macOS에서 구현되지 않았습니다."
+msgid "Enter literal text without the text: prefix. Line breaks, spaces, tabs and any Unicode characters (including emoji) are preserved, up to 64 KiB UTF-8. On Linux, the text input method is configured in Settings → Mapper → Text input."
+msgstr "text: 접두사 없이 텍스트를 직접 입력하세요. 줄 바꿈, 공백, 탭 및 이모티콘을 포함한 모든 유니코드 문자가 그대로 유지됩니다(최대 64 KiB UTF-8). Linux에서는 설정 → 매퍼 → 텍스트 입력에서 입력 방식을 설정할 수 있습니다."
 
 msgid ""
 "Commands run with sh -lc in the background. The mapper does not wait for "
@@ -3039,7 +3039,7 @@ msgid ""
 msgstr "알 수 없는 동작 유형입니다. 애플리케이션의 최신 버전에서 만든 것일 수 있습니다."
 
 msgid "Keymap: {}"
-msgstr "Keymap: {}"
+msgstr "키맵: {}"
 
 msgid "Select All"
 msgstr "모두 선택"

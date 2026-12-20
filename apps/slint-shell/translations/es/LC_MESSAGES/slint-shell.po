@@ -2045,8 +2045,8 @@ msgstr "Directorio de trabajo (carpeta personal por defecto)"
 msgid "Text to type when the action is invoked:"
 msgstr "Texto que se escribirá al invocar la acción:"
 
-msgid "Enter literal text without the text: prefix. Line breaks, spaces and tabs are preserved. On Linux, text is inserted into the active application via the desktop portal; permission may be required. Text injection by the mapper is not implemented on macOS."
-msgstr "Introduzca el texto literal sin el prefijo text:. Se conservan los saltos de línea, los espacios y las tabulaciones. En Linux, el texto se inserta en la aplicación activa mediante el portal del escritorio; puede requerirse permiso. La inserción de texto por el mapeador no está implementada en macOS."
+msgid "Enter literal text without the text: prefix. Line breaks, spaces, tabs and any Unicode characters (including emoji) are preserved, up to 64 KiB UTF-8. On Linux, the text input method is configured in Settings → Mapper → Text input."
+msgstr "Introduce el texto directamente sin el prefijo text:. Se conservan saltos de línea, espacios, tabulaciones y cualquier carácter Unicode (incluidos emoji), hasta 64 KiB UTF-8. En Linux, el método de entrada de texto se configura en Configuración → Mapeador → Entrada de texto."
 
 msgid ""
 "Commands run with sh -lc in the background. The mapper does not wait for "
@@ -3102,7 +3102,7 @@ msgstr ""
 "de la aplicación."
 
 msgid "Keymap: {}"
-msgstr "Keymap: {}"
+msgstr "Mapa de teclas: {}"
 
 msgid "Select All"
 msgstr "Seleccionar todo"

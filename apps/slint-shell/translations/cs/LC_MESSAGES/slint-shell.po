@@ -2049,8 +2049,8 @@ msgstr "Pracovní adresář (výchozí je domovská složka)"
 msgid "Text to type when the action is invoked:"
 msgstr "Text, který se má napsat při vyvolání akce:"
 
-msgid "Enter literal text without the text: prefix. Line breaks, spaces and tabs are preserved. On Linux, text is inserted into the active application via the desktop portal; permission may be required. Text injection by the mapper is not implemented on macOS."
-msgstr "Zadejte doslovný text bez předpony text:. Zalomení řádků, mezery a tabulátory se zachovají. V Linuxu se text vkládá do aktivní aplikace přes portál pracovního prostředí; může být vyžadováno povolení. Vkládání textu mapovačem není v macOS implementováno."
+msgid "Enter literal text without the text: prefix. Line breaks, spaces, tabs and any Unicode characters (including emoji) are preserved, up to 64 KiB UTF-8. On Linux, the text input method is configured in Settings → Mapper → Text input."
+msgstr "Zadejte text přímo bez předpony text:. Zalomení řádků, mezery, tabulátory a jakékoli znaky Unicode (včetně emoji) se zachovají, až do 64 KiB UTF-8. V Linuxu se způsob zadávání textu nastavuje v Nastavení → Mapovač → Zadávání textu."
 
 msgid ""
 "Commands run with sh -lc in the background. The mapper does not wait for "
@@ -3105,7 +3105,7 @@ msgid ""
 msgstr "Neznámý typ akce. Může pocházet z novější verze aplikace."
 
 msgid "Keymap: {}"
-msgstr "Keymap: {}"
+msgstr "Mapa kláves: {}"
 
 msgid "Select All"
 msgstr "Vybrat vše"
@@ -3791,7 +3791,7 @@ msgid "Keeps a key or combination pressed for as long as the layer is active, ev
 msgstr "Drží klávesu nebo kombinaci stisknutou po celou dobu aktivity vrstvy, ještě před stiskem jakékoli klávesy ve vrstvě (například pro Alt+kliknutí nebo průhledné klávesy). Pro zkratky jako Alt+Tab ve smíšené vrstvě použijte místo toho volbu „Držet modifikátory“ na klávese vrstvy."
 
 msgid "Late tap"
-msgstr "Pozdní klepnutí"
+msgstr "Pozdní stisk"
 
 msgid "Holding activates the layer as usual. Released within twice the hold threshold ({} ms) with nothing pressed, clicked or scrolled meanwhile, the trigger still runs its tap. Useful for typing keys such as Space or punctuation."
 msgstr "Podržení aktivuje vrstvu jako obvykle. Pokud je spoušť uvolněna do dvojnásobku prahu podržení ({} ms) bez stisknutí jiné klávesy, kliknutí nebo posouvání mezitím, provede přesto svou akci klepnutí. Užitečné pro psací klávesy, jako je mezerník nebo interpunkce."

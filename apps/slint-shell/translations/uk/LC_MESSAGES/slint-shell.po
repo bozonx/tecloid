@@ -360,7 +360,7 @@ msgid "Transparent"
 msgstr "Прозорий"
 
 msgid "Swallow"
-msgstr "Подавити"
+msgstr "Поглинати"
 
 msgid "Action"
 msgstr "Дія"
@@ -2055,8 +2055,8 @@ msgstr "Робочий каталог (домашній за замовчува�
 msgid "Text to type when the action is invoked:"
 msgstr "Текст для введення під час виклику дії:"
 
-msgid "Enter literal text without the text: prefix. Line breaks, spaces and tabs are preserved. On Linux, text is inserted into the active application via the desktop portal; permission may be required. Text injection by the mapper is not implemented on macOS."
-msgstr "Введіть дослівний текст без префікса text:. Розриви рядків, пробіли та табуляції зберігаються. У Linux текст вставляється в активну програму через портал робочого середовища; може знадобитися дозвіл. Введення тексту мапером не реалізовано у macOS."
+msgid "Enter literal text without the text: prefix. Line breaks, spaces, tabs and any Unicode characters (including emoji) are preserved, up to 64 KiB UTF-8. On Linux, the text input method is configured in Settings → Mapper → Text input."
+msgstr "Введіть текст безпосередньо, без префікса text:. Переноси рядків, пробіли, табуляція та будь-які символи Unicode (включно з емодзі) зберігаються, до 64 КіБ UTF-8. У Linux спосіб введення налаштовується в Налаштування → Мапер → Введення тексту."
 
 msgid ""
 "Commands run with sh -lc in the background. The mapper does not wait for "
@@ -3121,7 +3121,7 @@ msgid ""
 msgstr "Невідомий тип дії. Можливо, він із новішої версії програми."
 
 msgid "Keymap: {}"
-msgstr "Keymap: {}"
+msgstr "Карта клавіш: {}"
 
 msgid "Select All"
 msgstr "Вибрати все"

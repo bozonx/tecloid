@@ -276,7 +276,7 @@ msgid "Layer (hold)"
 msgstr "Livello (mantieni)"
 
 msgid "Double-tap action"
-msgstr "Azione al doppio tocco"
+msgstr "Azione alla doppia pressione"
 
 msgid "Hold button"
 msgstr "Pulsante tenuto premuto"
@@ -2058,8 +2058,8 @@ msgstr "Directory di lavoro (home per impostazione predefinita)"
 msgid "Text to type when the action is invoked:"
 msgstr "Testo da digitare quando viene richiamata l'azione:"
 
-msgid "Enter literal text without the text: prefix. Line breaks, spaces and tabs are preserved. On Linux, text is inserted into the active application via the desktop portal; permission may be required. Text injection by the mapper is not implemented on macOS."
-msgstr "Inserisci il testo letterale senza il prefisso text:. Interruzioni di riga, spazi e tabulazioni vengono mantenuti. Su Linux il testo viene inserito nell'applicazione attiva tramite il portale desktop; potrebbe essere richiesta un'autorizzazione. L'inserimento di testo da parte del mapper non è implementato su macOS."
+msgid "Enter literal text without the text: prefix. Line breaks, spaces, tabs and any Unicode characters (including emoji) are preserved, up to 64 KiB UTF-8. On Linux, the text input method is configured in Settings → Mapper → Text input."
+msgstr "Inserisci il testo direttamente senza il prefisso text:. Interruzioni di riga, spazi, tabulazioni e qualsiasi carattere Unicode (inclusi gli emoji) vengono preservati, fino a 64 KiB UTF-8. Su Linux il metodo di inserimento testo si configura in Impostazioni → Mapper → Inserimento testo."
 
 msgid ""
 "Commands run with sh -lc in the background. The mapper does not wait for "
@@ -2954,7 +2954,7 @@ msgid "Used when a long-hold action is selected."
 msgstr "Usato quando è selezionata un'azione alla pressione lunga."
 
 msgid "Double-tap interval, ms"
-msgstr "Intervallo del doppio tocco, ms"
+msgstr "Intervallo della doppia pressione, ms"
 
 msgid "Double-tap actions are available only for single-key triggers."
 msgstr ""
@@ -3124,7 +3124,7 @@ msgstr ""
 "dell'applicazione."
 
 msgid "Keymap: {}"
-msgstr "Keymap: {}"
+msgstr "Mappa dei tasti: {}"
 
 msgid "Select All"
 msgstr "Seleziona tutto"
@@ -3810,7 +3810,7 @@ msgid "Keeps a key or combination pressed for as long as the layer is active, ev
 msgstr "Mantiene premuto un tasto o una combinazione finché il livello è attivo, anche prima di premere qualsiasi tasto del livello (ad esempio per Alt+clic o tasti trasparenti). Per scorciatoie come Alt+Tab in un livello misto, usa invece «Mantieni modificatori» sul tasto del livello."
 
 msgid "Late tap"
-msgstr "Tocco tardivo"
+msgstr "Pressione tardiva"
 
 msgid "Holding activates the layer as usual. Released within twice the hold threshold ({} ms) with nothing pressed, clicked or scrolled meanwhile, the trigger still runs its tap. Useful for typing keys such as Space or punctuation."
 msgstr "Tenere premuto attiva il livello come al solito. Se rilasciato entro il doppio della soglia di mantenimento ({} ms) senza premere tasti, cliccare o scorrere nel frattempo, il trigger esegue comunque la sua azione di tocco. Utile per i tasti di digitazione come Spazio o la punteggiatura."

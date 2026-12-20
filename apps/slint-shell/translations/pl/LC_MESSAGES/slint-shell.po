@@ -2060,8 +2060,8 @@ msgstr "Katalog roboczy (domyślnie home)"
 msgid "Text to type when the action is invoked:"
 msgstr "Tekst do wpisania po wywołaniu akcji:"
 
-msgid "Enter literal text without the text: prefix. Line breaks, spaces and tabs are preserved. On Linux, text is inserted into the active application via the desktop portal; permission may be required. Text injection by the mapper is not implemented on macOS."
-msgstr "Wprowadź tekst dosłowny bez prefiksu text:. Podziały wierszy, spacje i tabulatory są zachowywane. W systemie Linux tekst jest wstawiany do aktywnej aplikacji przez portal pulpitu; może być wymagane zezwolenie. Wprowadzanie tekstu przez maper nie jest zaimplementowane w systemie macOS."
+msgid "Enter literal text without the text: prefix. Line breaks, spaces, tabs and any Unicode characters (including emoji) are preserved, up to 64 KiB UTF-8. On Linux, the text input method is configured in Settings → Mapper → Text input."
+msgstr "Wpisz tekst bezpośrednio, bez prefiksu text:. Podziały wiersza, spacje, tabulatory oraz dowolne znaki Unicode (w tym emoji) są zachowywane, do 64 KiB UTF-8. W systemie Linux metodę wprowadzania tekstu ustawia się w Ustawienia → Maper → Wprowadzanie tekstu."
 
 msgid ""
 "Commands run with sh -lc in the background. The mapper does not wait for "
@@ -3115,7 +3115,7 @@ msgid ""
 msgstr "Nieznany typ akcji. Może pochodzić z nowszej wersji aplikacji."
 
 msgid "Keymap: {}"
-msgstr "Keymap: {}"
+msgstr "Mapa klawiszy: {}"
 
 msgid "Select All"
 msgstr "Zaznacz wszystko"
@@ -3801,7 +3801,7 @@ msgid "Keeps a key or combination pressed for as long as the layer is active, ev
 msgstr "Utrzymuje wciśnięty klawisz lub kombinację przez cały czas aktywności warstwy, jeszcze przed naciśnięciem jakiegokolwiek klawisza warstwy (np. dla Alt+kliknięcie lub klawiszy przezroczystych). Dla skrótów takich jak Alt+Tab w warstwie mieszanej użyj zamiast tego opcji „Przytrzymuj modyfikatory” na klawiszu warstwy."
 
 msgid "Late tap"
-msgstr "Późne stuknięcie"
+msgstr "Późne naciśnięcie"
 
 msgid "Holding activates the layer as usual. Released within twice the hold threshold ({} ms) with nothing pressed, clicked or scrolled meanwhile, the trigger still runs its tap. Useful for typing keys such as Space or punctuation."
 msgstr "Przytrzymanie włącza warstwę jak zwykle. Po zwolnieniu w czasie dwukrotności progu przytrzymania ({} ms) bez naciskania klawiszy, klikania ani przewijania w międzyczasie wyzwalacz nadal wykona akcję kliknięcia. Przydatne dla klawiszy pisania, takich jak Spacja lub znaki interpunkcyjne."

@@ -229,7 +229,7 @@ msgid "Trigger key"
 msgstr "Tetik tuşu"
 
 msgid "Tap action"
-msgstr "Dokunma eylemi"
+msgstr "Basma eylemi"
 
 msgid "Layout conditions (comma separated)"
 msgstr "Düzen koşulları (virgülle ayrılmış)"
@@ -274,7 +274,7 @@ msgid "Layer (hold)"
 msgstr "Katman (basılı tutma)"
 
 msgid "Double-tap action"
-msgstr "Çift dokunma eylemi"
+msgstr "Çift basma eylemi"
 
 msgid "Hold button"
 msgstr "Basılı tutulan düğme"
@@ -2040,8 +2040,8 @@ msgstr "Çalışma dizini (varsayılan olarak ev dizini)"
 msgid "Text to type when the action is invoked:"
 msgstr "Eylem çağrıldığında yazılacak metin:"
 
-msgid "Enter literal text without the text: prefix. Line breaks, spaces and tabs are preserved. On Linux, text is inserted into the active application via the desktop portal; permission may be required. Text injection by the mapper is not implemented on macOS."
-msgstr "Düz metni text: öneki olmadan girin. Satır sonları, boşluklar ve sekmeler korunur. Linux'ta metin, masaüstü portalı aracılığıyla etkin uygulamaya eklenir; izin gerekebilir. Eşleyici ile metin ekleme macOS'ta uygulanmamıştır."
+msgid "Enter literal text without the text: prefix. Line breaks, spaces, tabs and any Unicode characters (including emoji) are preserved, up to 64 KiB UTF-8. On Linux, the text input method is configured in Settings → Mapper → Text input."
+msgstr "Metni text: öneki olmadan doğrudan girin. Satır sonları, boşluklar, sekmeler ve emoji dahil tüm Unicode karakterleri korunur (en fazla 64 KiB UTF-8). Linux'ta metin giriş yöntemi Ayarlar → Eşleyici → Metin girişi bölümünden yapılandırılır."
 
 msgid ""
 "Commands run with sh -lc in the background. The mapper does not wait for "
@@ -2929,7 +2929,7 @@ msgid "Used when a long-hold action is selected."
 msgstr "Uzun basılı tutma eylemi seçildiğinde kullanılır."
 
 msgid "Double-tap interval, ms"
-msgstr "Çift dokunma aralığı, ms"
+msgstr "Çift basma aralığı, ms"
 
 msgid "Double-tap actions are available only for single-key triggers."
 msgstr "Çift dokunma eylemleri yalnızca tek tuşlu tetikleyiciler için kullanılabilir."
@@ -3086,7 +3086,7 @@ msgstr ""
 "Bilinmeyen eylem türü. Uygulamanın daha yeni bir sürümünden gelebilir."
 
 msgid "Keymap: {}"
-msgstr "Keymap: {}"
+msgstr "Tuş haritası: {}"
 
 msgid "Select All"
 msgstr "Tümünü seç"
@@ -3772,7 +3772,7 @@ msgid "Keeps a key or combination pressed for as long as the layer is active, ev
 msgstr "Katman etkin olduğu sürece, herhangi bir katman tuşuna basılmadan önce bile bir tuşu veya kombinasyonu basılı tutar (örneğin Alt+tıklama veya şeffaf tuşlar için). Karma katmandaki Alt+Tab gibi kısayollar için bunun yerine katman tuşunda “Değiştiricileri basılı tut” seçeneğini kullanın."
 
 msgid "Late tap"
-msgstr "Geç dokunuş"
+msgstr "Geç basma"
 
 msgid "Holding activates the layer as usual. Released within twice the hold threshold ({} ms) with nothing pressed, clicked or scrolled meanwhile, the trigger still runs its tap. Useful for typing keys such as Space or punctuation."
 msgstr "Basılı tutma katmanı her zamanki gibi etkinleştirir. Bu arada başka bir tuşa basmadan, tıklamadan veya kaydırmadan basılı tutma eşiğinin iki katı ({} ms) içinde bırakılırsa tetikleyici yine de dokunuş eylemini çalıştırır. Boşluk veya noktalama gibi yazma tuşları için kullanışlıdır."

@@ -277,7 +277,7 @@ msgid "Layer (hold)"
 msgstr "ფენა (შეკავება)"
 
 msgid "Double-tap action"
-msgstr "ორმაგი შეხების მოქმედება"
+msgstr "ორმაგი დაჭერის მოქმედება"
 
 msgid "Hold button"
 msgstr "დაჭერილი ღილაკი"
@@ -2044,8 +2044,8 @@ msgstr "სამუშაო დირექტორია (ნაგული
 msgid "Text to type when the action is invoked:"
 msgstr "ტექსტი, რომელიც უნდა აკრიფოთ მოქმედების გამოძახებისას:"
 
-msgid "Enter literal text without the text: prefix. Line breaks, spaces and tabs are preserved. On Linux, text is inserted into the active application via the desktop portal; permission may be required. Text injection by the mapper is not implemented on macOS."
-msgstr "შეიყვანეთ ლიტერალური ტექსტი text: პრეფიქსის გარეშე. ხაზის გადატანები, ჰარები და ტაბულაციები ინახება. Linux-ზე ტექსტი აქტიურ აპლიკაციაში სამუშაო გარემოს პორტალით ჩაისმება; შეიძლება საჭირო გახდეს ნებართვა. მაპერის მიერ ტექსტის ჩასმა macOS-ზე არ არის რეალიზებული."
+msgid "Enter literal text without the text: prefix. Line breaks, spaces, tabs and any Unicode characters (including emoji) are preserved, up to 64 KiB UTF-8. On Linux, the text input method is configured in Settings → Mapper → Text input."
+msgstr "შეიყვანეთ ტექსტი პირდაპირ, text: პრეფიქსის გარეშე. ხაზის გადატანები, ინტერვალები, ტაბულაცია და ნებისმიერი Unicode სიმბოლო (ემოჯის ჩათვლით) შენარჩუნებულია, 64 KiB UTF-8-მდე. Linux-ზე ტექსტის შეყვანის მეთოდი კონფიგურირდება: პარამეტრები → მაპერი → ტექსტის შეყვანა."
 
 msgid ""
 "Commands run with sh -lc in the background. The mapper does not wait for "
@@ -3083,7 +3083,7 @@ msgstr ""
 "უცნობი მოქმედების ტიპი. ის შეიძლება მოდიოდეს აპლიკაციის უახლესი ვერსიიდან."
 
 msgid "Keymap: {}"
-msgstr "Keymap: {}"
+msgstr "კლავიშების რუკა: {}"
 
 msgid "Select All"
 msgstr "ყველას მონიშვნა"

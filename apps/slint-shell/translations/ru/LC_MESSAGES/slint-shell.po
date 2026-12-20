@@ -1946,8 +1946,8 @@ msgstr "Рабочая папка (по умолчанию домашняя)"
 msgid "Text to type when the action is invoked:"
 msgstr "Текст который будет напечатан при вызове действия:"
 
-msgid "Enter literal text without the text: prefix. Line breaks, spaces and tabs are preserved. On Linux, text is inserted into the active application via the desktop portal; permission may be required. Text injection by the mapper is not implemented on macOS."
-msgstr "Введите текст без префикса text:. Переносы строк, пробелы и табуляция сохраняются. На Linux текст вставляется в активное приложение через портал рабочего стола; может потребоваться разрешение. Ввод текста через маппер на macOS пока не реализован."
+msgid "Enter literal text without the text: prefix. Line breaks, spaces, tabs and any Unicode characters (including emoji) are preserved, up to 64 KiB UTF-8. On Linux, the text input method is configured in Settings → Mapper → Text input."
+msgstr "Введите текст напрямую, без префикса text:. Переносы строк, пробелы, табуляция и любые символы Unicode (включая эмодзи) сохраняются, до 64 КиБ UTF-8. В Linux способ ввода настраивается в Настройки → Маппер → Ввод текста."
 
 msgid "Commands run with sh -lc in the background. The mapper does not wait for completion or collect output. An empty name uses the command itself as its label. The working directory defaults to your home folder; scripts need execute permission. Command execution must be enabled in settings."
 msgstr "Команды запускаются через sh -lc в фоне. Mapper не ждёт завершения и не собирает вывод. Если название пустое, используется сама команда. По умолчанию рабочая папка — домашняя; скрипту нужны права на выполнение. Выполнение команд должно быть включено в настройках."
@@ -2822,7 +2822,7 @@ msgid "Unknown action type. It may come from a newer version of the application.
 msgstr "Неизвестный тип действия. Возможно, он из более новой версии приложения."
 
 msgid "Keymap: {}"
-msgstr "Keymap: {}"
+msgstr "Карта клавиш: {}"
 
 msgid "Select All"
 msgstr "Выделить всё"
