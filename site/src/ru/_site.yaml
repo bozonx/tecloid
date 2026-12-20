@@ -49,7 +49,7 @@ themeConfig:
             link: 'advanced'
           - text: 'Решение проблем'
             link: 'troubleshooting'
-          - text: 'Рекомендации по составлению своих раскладок'
+          - text: 'Рекомендации по составлению своих карт клавиш'
             link: 'custom-keymap'
       - text: 'Методики Айвана Кея'
         items:
