@@ -142,10 +142,11 @@ For a release rehearsal, tagging and package acceptance, follow
 
 ## Troubleshooting
 
-- **Second launch opens settings instead of a new instance:** the socket is
-  taken. Use the tray menu to quit that instance. On Unix, use both a separate
-  `TECLOID_DEV_DIR` and a separate `TECLOID_SOCKET` to run in parallel. A stale
-  socket after a crash is removed on the next start.
+- **Second launch opens settings instead of a new instance:** the socket or
+  named pipe is taken. Use the tray menu to quit that instance. Use both a
+  separate `TECLOID_DEV_DIR` and a separate `TECLOID_SOCKET` (Unix) or
+  `TECLOID_PIPE` (Windows) to run in parallel. A stale socket after a crash is
+  removed on the next start.
 - **First build is very slow or fails in Skia:** check clang, cmake, ninja, Python.
 - **Monochrome or boxed emoji:** use `winit-skia`. The app draws emoji with the bundled
   CBDT font `apps/slint-shell/ui/fonts/TecloidEmoji.ttf` (Noto Color Emoji renamed to

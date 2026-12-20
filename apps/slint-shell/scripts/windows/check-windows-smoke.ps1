@@ -137,7 +137,7 @@ try {
         return (Test-IpcReady)
     }
     Assert-WindowsTestOwner $server
-    # Independent keymaps must not overwrite each other's authentication token.
+    # Independent instances with separate pipes must not interfere with each other.
     $peerSaved = Initialize-WindowsTest (Join-Path $output 'peer')
     try {
         $peer = Start-Process $exe -WorkingDirectory $root -PassThru `

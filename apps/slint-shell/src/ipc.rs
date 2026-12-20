@@ -98,9 +98,6 @@ struct Request {
     trigger_ns: Option<u128>,
     command: String,
     token: Option<String>,
-    /// Windows only: proof that the client runs as the same user.
-    #[serde(default)]
-    auth: Option<String>,
 }
 
 /// Private directory holding the sockets; created `0700` when missing and
@@ -167,7 +164,7 @@ mod win_pipe {
     };
     use windows::Win32::Storage::FileSystem::{
         CreateFileW, FILE_FLAG_FIRST_PIPE_INSTANCE, FILE_FLAG_OVERLAPPED, FILE_SHARE_NONE,
-        FlushFileBuffers, OPEN_EXISTING, PIPE_ACCESS_DUPLEX, ReadFile, WriteFile,
+        OPEN_EXISTING, PIPE_ACCESS_DUPLEX, ReadFile, WriteFile,
     };
     use windows::Win32::System::IO::{CancelIoEx, GetOverlappedResult, OVERLAPPED};
     use windows::Win32::System::Pipes::{
@@ -214,8 +211,25 @@ mod win_pipe {
         Ok(OwnedHandle(handle))
     }
 
+    pub fn create_io_event() -> io::Result<OwnedHandle> {
+        create_event(true)
+    }
+
     pub fn create_stop_event() -> io::Result<OwnedHandle> {
         create_event(true)
+    }
+
+    fn win32_code(error: &windows::core::Error) -> Option<u32> {
+        let hresult = error.code().0 as u32;
+        (hresult >> 16 == 0x8007).then_some(hresult & 0xFFFF)
+    }
+
+    pub fn is_client_disconnect(error: &io::Error) -> bool {
+        error.kind() == io::ErrorKind::BrokenPipe
+            || matches!(
+                error.raw_os_error(),
+                Some(code) if code == ERROR_BROKEN_PIPE.0 as i32 || code == ERROR_NO_DATA.0 as i32
+            )
     }
 
     pub fn signal_event(event: &OwnedHandle) {
@@ -314,13 +328,14 @@ mod win_pipe {
                 Some(&sa),
             )
         };
+        // Capture `GetLastError()` before `LocalFree` can overwrite it.
+        let last_error = (handle == INVALID_HANDLE_VALUE).then(io::Error::last_os_error);
         // SAFETY: `sd.0` was allocated by `ConvertStringSecurityDescriptorToSecurityDescriptorW`.
         unsafe {
             let _ = LocalFree(Some(HLOCAL(sd.0)));
         }
 
-        if handle == INVALID_HANDLE_VALUE {
-            let error = io::Error::last_os_error();
+        if let Some(error) = last_error {
             if matches!(
                 error.raw_os_error(),
                 Some(code) if code == ERROR_ACCESS_DENIED.0 as i32 || code == ERROR_PIPE_BUSY.0 as i32
@@ -335,8 +350,13 @@ mod win_pipe {
         Ok(OwnedHandle(handle))
     }
 
-    pub fn connect_server(pipe: &OwnedHandle, stop_event: &OwnedHandle) -> io::Result<bool> {
-        let io_event = create_event(true)?;
+    pub fn connect_server(
+        pipe: &OwnedHandle,
+        io_event: &OwnedHandle,
+        stop_event: &OwnedHandle,
+    ) -> io::Result<bool> {
+        // SAFETY: resetting event before starting overlapped `ConnectNamedPipe`.
+        unsafe { ResetEvent(io_event.raw()) }.map_err(io::Error::from)?;
         let mut overlapped = OVERLAPPED {
             hEvent: io_event.raw(),
             ..Default::default()
@@ -346,11 +366,11 @@ mod win_pipe {
         match result {
             Ok(()) => return Ok(true),
             Err(error) => {
-                let code = error.code().0 as u32 & 0xFFFF;
-                if code == ERROR_PIPE_CONNECTED.0 {
+                let code = win32_code(&error);
+                if code == Some(ERROR_PIPE_CONNECTED.0) {
                     return Ok(true);
                 }
-                if code != ERROR_IO_PENDING.0 {
+                if code != Some(ERROR_IO_PENDING.0) {
                     return Err(io::Error::from(error));
                 }
             }
@@ -378,8 +398,53 @@ mod win_pipe {
     pub fn disconnect_server(pipe: &OwnedHandle) {
         // SAFETY: `pipe` is a valid server pipe handle.
         unsafe {
-            let _ = FlushFileBuffers(pipe.raw());
             let _ = DisconnectNamedPipe(pipe.raw());
+        }
+    }
+
+    /// Wait for the client to close after reading the reply (bounded by `deadline`
+    /// and `stop_event`), then disconnect the pipe instance.
+    pub fn drain_and_disconnect_server(
+        pipe: &OwnedHandle,
+        io_event: &OwnedHandle,
+        stop_event: &OwnedHandle,
+        deadline: Instant,
+    ) {
+        let mut sink = [0u8; 64];
+        loop {
+            let remaining = deadline.saturating_duration_since(Instant::now());
+            if remaining.is_zero() {
+                break;
+            }
+            match read_overlapped(
+                pipe.raw(),
+                &mut sink,
+                io_event.raw(),
+                Some(stop_event.raw()),
+                remaining,
+            ) {
+                Ok(0) | Err(_) => break,
+                Ok(_) => {}
+            }
+        }
+        disconnect_server(pipe);
+    }
+
+    fn overlapped_transferred(pipe: HANDLE, overlapped: &OVERLAPPED) -> io::Result<usize> {
+        let mut transferred = 0u32;
+        // SAFETY: overlapped I/O completed or returned synchronously.
+        match unsafe { GetOverlappedResult(pipe, overlapped, &mut transferred, false) } {
+            Ok(()) => Ok(transferred as usize),
+            Err(error) => {
+                let code = win32_code(&error);
+                if code == Some(ERROR_BROKEN_PIPE.0) || code == Some(ERROR_NO_DATA.0) {
+                    Ok(0)
+                } else if code == Some(ERROR_MORE_DATA.0) {
+                    Ok(transferred as usize)
+                } else {
+                    Err(io::Error::from(error))
+                }
+            }
         }
     }
 
@@ -400,21 +465,7 @@ mod win_pipe {
             unsafe { WaitForSingleObject(io_event, timeout_ms) }
         };
         if wait == WAIT_OBJECT_0 {
-            let mut transferred = 0u32;
-            // SAFETY: overlapped I/O signaled completion.
-            match unsafe { GetOverlappedResult(pipe, overlapped, &mut transferred, false) } {
-                Ok(()) => Ok(transferred as usize),
-                Err(error) => {
-                    let code = error.code().0 as u32 & 0xFFFF;
-                    if code == ERROR_BROKEN_PIPE.0 || code == ERROR_NO_DATA.0 {
-                        Ok(0)
-                    } else if code == ERROR_MORE_DATA.0 {
-                        Ok(transferred as usize)
-                    } else {
-                        Err(io::Error::from(error))
-                    }
-                }
-            }
+            overlapped_transferred(pipe, overlapped)
         } else {
             // SAFETY: cancel pending I/O and wait for cancellation before `overlapped` is dropped.
             unsafe {
@@ -455,20 +506,19 @@ mod win_pipe {
             hEvent: io_event,
             ..Default::default()
         };
-        let mut read = 0u32;
         // SAFETY: `buf` and `overlapped` stay valid until `ReadFile` completes or is cancelled.
-        let result = unsafe { ReadFile(pipe, Some(buf), Some(&mut read), Some(&mut overlapped)) };
+        let result = unsafe { ReadFile(pipe, Some(buf), None, Some(&mut overlapped)) };
         match result {
-            Ok(()) => Ok(read as usize),
+            Ok(()) => overlapped_transferred(pipe, &overlapped),
             Err(error) => {
-                let code = error.code().0 as u32 & 0xFFFF;
-                if code == ERROR_IO_PENDING.0 {
+                let code = win32_code(&error);
+                if code == Some(ERROR_IO_PENDING.0) {
                     wait_overlapped(pipe, &overlapped, io_event, stop_event, timeout)
-                } else if code == ERROR_BROKEN_PIPE.0 || code == ERROR_NO_DATA.0 {
+                } else if code == Some(ERROR_BROKEN_PIPE.0) || code == Some(ERROR_NO_DATA.0) {
                     Ok(0)
-                } else if code == ERROR_MORE_DATA.0 {
-                    Ok(read as usize)
-                } else if code == ERROR_OPERATION_ABORTED.0 {
+                } else if code == Some(ERROR_MORE_DATA.0) {
+                    overlapped_transferred(pipe, &overlapped)
+                } else if code == Some(ERROR_OPERATION_ABORTED.0) {
                     Err(io::Error::new(
                         io::ErrorKind::ConnectionAborted,
                         "IPC server stopped",
@@ -501,15 +551,13 @@ mod win_pipe {
                 hEvent: io_event,
                 ..Default::default()
             };
-            let mut written = 0u32;
             // SAFETY: `data` and `overlapped` stay valid until `WriteFile` completes or is cancelled.
-            let result =
-                unsafe { WriteFile(pipe, Some(data), Some(&mut written), Some(&mut overlapped)) };
+            let result = unsafe { WriteFile(pipe, Some(data), None, Some(&mut overlapped)) };
             let n = match result {
-                Ok(()) => written as usize,
+                Ok(()) => overlapped_transferred(pipe, &overlapped)?,
                 Err(error) => {
-                    let code = error.code().0 as u32 & 0xFFFF;
-                    if code == ERROR_IO_PENDING.0 {
+                    let code = win32_code(&error);
+                    if code == Some(ERROR_IO_PENDING.0) {
                         wait_overlapped(pipe, &overlapped, io_event, stop_event, remaining)?
                     } else {
                         return Err(io::Error::from(error));
@@ -529,7 +577,7 @@ mod win_pipe {
 
     pub struct PipeRequestReader<'a> {
         pipe: &'a OwnedHandle,
-        io_event: OwnedHandle,
+        io_event: &'a OwnedHandle,
         stop_event: Option<&'a OwnedHandle>,
         deadline: Instant,
         stopped: &'a AtomicBool,
@@ -538,17 +586,18 @@ mod win_pipe {
     impl<'a> PipeRequestReader<'a> {
         pub fn new(
             pipe: &'a OwnedHandle,
+            io_event: &'a OwnedHandle,
             stop_event: Option<&'a OwnedHandle>,
             deadline: Instant,
             stopped: &'a AtomicBool,
-        ) -> io::Result<Self> {
-            Ok(Self {
+        ) -> Self {
+            Self {
                 pipe,
-                io_event: create_event(true)?,
+                io_event,
                 stop_event,
                 deadline,
                 stopped,
-            })
+            }
         }
     }
 
@@ -602,16 +651,16 @@ mod win_pipe {
                         });
                     }
                     Err(error) => {
-                        let code = error.code().0 as u32 & 0xFFFF;
+                        let code = win32_code(&error);
                         let remaining = deadline.saturating_duration_since(Instant::now());
                         if remaining.is_zero() {
                             return Err(io::Error::from(error));
                         }
-                        if code == ERROR_PIPE_BUSY.0 {
-                            let wait_ms = remaining.as_millis().min(200) as u32;
+                        if code == Some(ERROR_PIPE_BUSY.0) {
+                            let wait_ms = remaining.as_millis().clamp(1, 200) as u32;
                             // SAFETY: `wide_path` is valid.
                             let _ = unsafe { WaitNamedPipeW(PCWSTR(wide_path.as_ptr()), wait_ms) };
-                        } else if code == ERROR_FILE_NOT_FOUND.0 {
+                        } else if code == Some(ERROR_FILE_NOT_FOUND.0) {
                             std::thread::sleep(Duration::from_millis(20).min(remaining));
                         } else {
                             return Err(io::Error::from(error));
@@ -799,7 +848,7 @@ impl Server {
                     deadline: Instant::now() + REQUEST_TIMEOUT,
                     stopped: &stopped,
                 };
-                let reply = reply(receive(reader, &dispatch, endpoint, None));
+                let reply = reply(receive(reader, &dispatch, endpoint));
                 if stopped.load(Ordering::Acquire) {
                     break;
                 }
@@ -822,45 +871,48 @@ impl Server {
             .map_err(|_| std::io::Error::other("IPC pipe lock poisoned"))?
             .take()
             .ok_or_else(|| std::io::Error::other("IPC server already started"))?;
+        let io_event = win_pipe::create_io_event()?;
         let stopped = self.stopped.clone();
         let stop_event = self.stop_event.clone();
         let thread = std::thread::spawn(move || {
             while !stopped.load(Ordering::Acquire) {
-                match win_pipe::connect_server(&pipe, &stop_event) {
+                match win_pipe::connect_server(&pipe, &io_event, &stop_event) {
                     Ok(true) => {}
                     Ok(false) => break,
+                    Err(error) if win_pipe::is_client_disconnect(&error) => {
+                        win_pipe::disconnect_server(&pipe);
+                        continue;
+                    }
                     Err(error) => {
                         log::warn!("IPC accept: {error}");
                         break;
                     }
                 }
-                let reply = match win_pipe::PipeRequestReader::new(
+                let deadline = Instant::now() + REQUEST_TIMEOUT;
+                let reader = win_pipe::PipeRequestReader::new(
                     &pipe,
+                    &io_event,
                     Some(&stop_event),
-                    Instant::now() + REQUEST_TIMEOUT,
+                    deadline,
                     &stopped,
-                ) {
-                    Ok(reader) => reply(receive(reader, &dispatch, endpoint, None)),
-                    Err(error) => {
-                        log::warn!("IPC reader: {error}");
-                        win_pipe::disconnect_server(&pipe);
-                        continue;
-                    }
-                };
+                );
+                let reply = reply(receive(reader, &dispatch, endpoint));
                 if stopped.load(Ordering::Acquire) {
                     win_pipe::disconnect_server(&pipe);
                     break;
                 }
-                if let Ok(io_event) = win_pipe::create_stop_event() {
-                    let _ = win_pipe::write_all_overlapped(
-                        pipe.raw(),
-                        reply.as_bytes(),
-                        io_event.raw(),
-                        Some(stop_event.raw()),
-                        Instant::now() + REQUEST_TIMEOUT,
-                    );
+                let wrote = win_pipe::write_all_overlapped(
+                    pipe.raw(),
+                    reply.as_bytes(),
+                    io_event.raw(),
+                    Some(stop_event.raw()),
+                    deadline,
+                );
+                if wrote.is_ok() {
+                    win_pipe::drain_and_disconnect_server(&pipe, &io_event, &stop_event, deadline);
+                } else {
+                    win_pipe::disconnect_server(&pipe);
                 }
-                win_pipe::disconnect_server(&pipe);
             }
         });
         *self
@@ -911,15 +963,11 @@ fn receive(
     stream: impl Read,
     dispatch: &Dispatch,
     endpoint: Endpoint,
-    auth: Option<&str>,
 ) -> Result<(), Box<dyn std::error::Error>> {
     let mut line = String::new();
     BufReader::new(stream.take(MAX_REQUEST_BYTES)).read_line(&mut line)?;
     let received = Instant::now();
     let request: Request = serde_json::from_str(&line)?;
-    if auth.is_some() && request.auth.as_deref() != auth {
-        return Err("not authorized".into());
-    }
     let command = Command::parse(&request.command)?;
     endpoint.validate(&command)?;
     dispatch(
@@ -945,7 +993,7 @@ pub fn show_existing_settings() -> Result<(), Box<dyn std::error::Error>> {
             .saturating_duration_since(Instant::now())
             .max(Duration::from_millis(1));
         stream.set_timeout(timeout);
-        exchange(stream, &command, Source::Ipc, start, None, None)
+        exchange(stream, &command, Source::Ipc, start, None)
     }
 }
 
@@ -964,7 +1012,7 @@ fn unix_client(
             .max(Duration::from_millis(1))
     });
     stream.set_timeout(timeout)?;
-    exchange(stream, command, Source::Ipc, start, token, None)
+    exchange(stream, command, Source::Ipc, start, token)
 }
 
 #[cfg(unix)]
@@ -998,7 +1046,7 @@ pub fn send(
 ) -> Result<(), Box<dyn std::error::Error>> {
     let stream = UnixStream::connect(socket_path(name)?)?;
     stream.set_timeout(CLIENT_TIMEOUT)?;
-    exchange(stream, command, source, start, token, None)
+    exchange(stream, command, source, start, token)
 }
 
 trait Stream: Read + Write {
@@ -1023,7 +1071,6 @@ fn exchange(
     source: Source,
     start: Instant,
     token: Option<String>,
-    auth: Option<String>,
 ) -> Result<(), Box<dyn std::error::Error>> {
     let request = Request {
         command: command.to_string(),
@@ -1033,7 +1080,6 @@ fn exchange(
             .checked_sub(start.elapsed())
             .and_then(|time| time.duration_since(UNIX_EPOCH).ok())
             .map(|duration| duration.as_nanos()),
-        auth,
     };
     writeln!(stream, "{}", serde_json::to_string(&request)?)?;
     let mut reply = String::new();
@@ -1102,12 +1148,13 @@ mod tests {
     fn connection_pair() -> (win_pipe::OwnedHandle, win_pipe::PipeClient) {
         let path = test_pipe_path("pair");
         let server = win_pipe::create_server_pipe(&path).unwrap();
+        let io_event = win_pipe::create_io_event().unwrap();
         let stop = win_pipe::create_stop_event().unwrap();
         let client_path = path.clone();
         let connector = std::thread::spawn(move || {
             win_pipe::PipeClient::connect(&client_path, Instant::now() + CLIENT_TIMEOUT).unwrap()
         });
-        assert!(win_pipe::connect_server(&server, &stop).unwrap());
+        assert!(win_pipe::connect_server(&server, &io_event, &stop).unwrap());
         let client = connector.join().unwrap();
         (server, client)
     }
@@ -1122,48 +1169,23 @@ mod tests {
         (dispatch, seen)
     }
 
-    fn line(command: &str, auth: Option<&str>) -> Vec<u8> {
+    fn line(command: &str) -> Vec<u8> {
         let request = Request {
             source: None,
             trigger_ns: None,
             command: command.into(),
             token: None,
-            auth: auth.map(str::to_owned),
         };
         format!("{}\n", serde_json::to_string(&request).unwrap()).into_bytes()
     }
 
     #[test]
-    fn requests_need_the_token_when_one_is_set() {
+    fn valid_and_invalid_requests_are_handled() {
         let (dispatch, seen) = dispatch();
-        assert!(
-            receive(
-                &line("ping", None)[..],
-                &dispatch,
-                Endpoint::Settings,
-                Some("secret")
-            )
-            .is_err()
-        );
-        assert!(
-            receive(
-                &line("ping", Some("wrong"))[..],
-                &dispatch,
-                Endpoint::Settings,
-                Some("secret")
-            )
-            .is_err()
-        );
-        receive(
-            &line("ping", Some("secret"))[..],
-            &dispatch,
-            Endpoint::Settings,
-            Some("secret"),
-        )
-        .unwrap();
-        receive(&line("hide", None)[..], &dispatch, Endpoint::Settings, None).unwrap();
+        receive(&line("ping")[..], &dispatch, Endpoint::Settings).unwrap();
+        receive(&line("hide")[..], &dispatch, Endpoint::Settings).unwrap();
         assert_eq!(*seen.lock().unwrap(), [Command::Ping, Command::Hide]);
-        assert!(receive(&b"not json\n"[..], &dispatch, Endpoint::Settings, None).is_err());
+        assert!(receive(&b"not json\n"[..], &dispatch, Endpoint::Settings).is_err());
     }
 
     #[cfg(unix)]
@@ -1264,10 +1286,70 @@ mod tests {
         drop(server);
     }
 
-    #[cfg(unix)]
+    #[cfg(windows)]
+    #[test]
+    fn pipe_names_reject_separators_and_empty() {
+        assert!(win_pipe::pipe_path("").is_err());
+        assert!(win_pipe::pipe_path(r"a\b").is_err());
+        assert!(win_pipe::pipe_path("a/b").is_err());
+        assert_eq!(win_pipe::pipe_path("valid").unwrap(), r"\\.\pipe\valid");
+    }
+
+    #[cfg(windows)]
+    #[test]
+    fn concurrent_binds_allow_only_one_pipe_instance() {
+        let path = test_pipe_path("concurrent");
+        let barrier = Arc::new(std::sync::Barrier::new(2));
+        let threads: Vec<_> = (0..2)
+            .map(|_| {
+                let path = path.clone();
+                let barrier = barrier.clone();
+                std::thread::spawn(move || {
+                    barrier.wait();
+                    let result = Server::bind_pipe(&path);
+                    barrier.wait();
+                    match result {
+                        Ok(server) => {
+                            drop(server);
+                            true
+                        }
+                        Err(error) => {
+                            assert_eq!(error.kind(), std::io::ErrorKind::AddrInUse);
+                            false
+                        }
+                    }
+                })
+            })
+            .collect();
+        let won = threads
+            .into_iter()
+            .map(|thread| usize::from(thread.join().unwrap()))
+            .sum::<usize>();
+        assert_eq!(won, 1);
+        drop(Server::bind_pipe(&path).unwrap());
+    }
+
+    #[cfg(windows)]
+    #[test]
+    fn duplicate_launch_retries_until_the_pipe_exists() {
+        let path = test_pipe_path("retry");
+        let server_path = path.clone();
+        let server_thread = std::thread::spawn(move || {
+            std::thread::sleep(Duration::from_millis(40));
+            let server = win_pipe::create_server_pipe(&server_path).unwrap();
+            let io_event = win_pipe::create_io_event().unwrap();
+            let stop = win_pipe::create_stop_event().unwrap();
+            assert!(win_pipe::connect_server(&server, &io_event, &stop).unwrap());
+            win_pipe::disconnect_server(&server);
+        });
+        let client = win_pipe::PipeClient::connect(&path, Instant::now() + CLIENT_TIMEOUT).unwrap();
+        drop(client);
+        server_thread.join().unwrap();
+    }
+
     #[test]
     fn trickling_requests_cannot_extend_the_deadline() {
-        let (reader, mut writer) = UnixStream::pair().unwrap();
+        let (reader, mut writer) = connection_pair();
         let finished = Arc::new(AtomicBool::new(false));
         let done = finished.clone();
         let writing = std::thread::spawn(move || {
@@ -1282,16 +1364,23 @@ mod tests {
         let (dispatch, seen) = dispatch();
         let stopped = AtomicBool::new(false);
         let start = Instant::now();
-        let result = receive(
-            RequestReader {
-                stream: &reader,
-                deadline: start + Duration::from_millis(100),
-                stopped: &stopped,
-            },
-            &dispatch,
-            Endpoint::Settings,
+        #[cfg(unix)]
+        let inner = RequestReader {
+            stream: &reader,
+            deadline: start + Duration::from_millis(100),
+            stopped: &stopped,
+        };
+        #[cfg(windows)]
+        let io_event = win_pipe::create_io_event().unwrap();
+        #[cfg(windows)]
+        let inner = win_pipe::PipeRequestReader::new(
+            &reader,
+            &io_event,
             None,
+            start + Duration::from_millis(100),
+            &stopped,
         );
+        let result = receive(inner, &dispatch, Endpoint::Settings);
         let elapsed = start.elapsed();
         finished.store(true, Ordering::Release);
         writing.join().unwrap();
@@ -1327,13 +1416,15 @@ mod tests {
                 stopped: &stop,
             };
             #[cfg(windows)]
+            let io_event = win_pipe::create_io_event().unwrap();
+            #[cfg(windows)]
             let inner = win_pipe::PipeRequestReader::new(
                 &reader,
+                &io_event,
                 Some(&stop_event_reader),
                 Instant::now() + Duration::from_secs(5),
                 &stop,
-            )
-            .unwrap();
+            );
             let result = receive(
                 ObservedReader {
                     inner,
@@ -1341,7 +1432,6 @@ mod tests {
                 },
                 &dispatch,
                 Endpoint::Settings,
-                None,
             );
             let kind = result
                 .unwrap_err()
@@ -1364,11 +1454,14 @@ mod tests {
         assert!(seen.lock().unwrap().is_empty());
     }
 
-    #[cfg(unix)]
     #[test]
     fn stopping_the_server_joins_its_thread_and_is_repeatable() {
+        #[cfg(unix)]
         let dir = tempfile::tempdir().unwrap();
+        #[cfg(unix)]
         let server = Server::bind_path(dir.path().join("ipc.sock")).unwrap();
+        #[cfg(windows)]
+        let server = Server::bind_pipe(&test_pipe_path("stop")).unwrap();
         server.start(Endpoint::Settings, dispatch().0).unwrap();
         assert!(server.thread.lock().unwrap().is_some());
         server.stop();
@@ -1391,13 +1484,15 @@ mod tests {
                 stopped: &stopped,
             };
             #[cfg(windows)]
+            let io_event = win_pipe::create_io_event().unwrap();
+            #[cfg(windows)]
             let inner = win_pipe::PipeRequestReader::new(
                 &reader,
+                &io_event,
                 None,
                 Instant::now() + CLIENT_TIMEOUT,
                 &stopped,
-            )
-            .unwrap();
+            );
             receive(
                 ObservedReader {
                     inner,
@@ -1405,11 +1500,10 @@ mod tests {
                 },
                 &dispatch,
                 Endpoint::Settings,
-                None,
             )
             .map_err(|error| error.to_string())
         });
-        let payload = line("hide", None);
+        let payload = line("hide");
         let middle = payload.len() / 2;
         writer.write_all(&payload[..middle]).unwrap();
         reading.recv_timeout(CLIENT_TIMEOUT).unwrap();
@@ -1446,7 +1540,7 @@ mod tests {
         stream.set_timeout(Duration::from_secs(2));
         // Exercise the full server path; the reader test above synchronizes
         // on the first fragment to check that partial lines are not dispatched.
-        let payload = line("hide", None);
+        let payload = line("hide");
         let middle = payload.len() / 2;
         stream.write_all(&payload[..middle]).unwrap();
         stream.write_all(&payload[middle..]).unwrap();
@@ -1466,12 +1560,7 @@ mod tests {
     fn failed_dispatch_and_wrong_endpoint_are_not_acknowledged() {
         let dispatch: Dispatch = Arc::new(|_, _, _, _| Err("UI queue closed".into()));
         assert_eq!(
-            reply(receive(
-                &line("ping", None)[..],
-                &dispatch,
-                Endpoint::Settings,
-                None
-            )),
+            reply(receive(&line("ping")[..], &dispatch, Endpoint::Settings)),
             "error: UI queue closed\n"
         );
         let (dispatch, seen) = self::dispatch();
@@ -1480,7 +1569,7 @@ mod tests {
             ("execute KeyA", Endpoint::PopupWorker),
             ("show settings", Endpoint::PopupWorker),
         ] {
-            assert!(receive(&line(command, None)[..], &dispatch, endpoint, None).is_err());
+            assert!(receive(&line(command)[..], &dispatch, endpoint).is_err());
         }
         assert!(seen.lock().unwrap().is_empty());
     }

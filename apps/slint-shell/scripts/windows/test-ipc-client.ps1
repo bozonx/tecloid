@@ -1,14 +1,16 @@
 # Send an internal command to an isolated Windows test instance.
 function Send-TestIpc([string]$Command) {
     $request = @{ command = $Command } | ConvertTo-Json -Compress
-    $client = [IO.Pipes.NamedPipeClientStream]::new('.', $env:TECLOID_PIPE, [IO.Pipes.PipeDirection]::InOut)
+    $client = [IO.Pipes.NamedPipeClientStream]::new('.', $env:TECLOID_PIPE, [IO.Pipes.PipeDirection]::InOut, [IO.Pipes.PipeOptions]::Asynchronous)
     try {
         $client.Connect(2000)
         $bytes = [Text.Encoding]::UTF8.GetBytes($request + "`n")
         $client.Write($bytes, 0, $bytes.Length)
         $client.Flush()
         $reader = [IO.StreamReader]::new($client)
-        $reply = $reader.ReadLine()
+        $task = $reader.ReadLineAsync()
+        if (-not $task.Wait(2000)) { throw "Test IPC command '$Command' timed out" }
+        $reply = $task.Result
         if ($reply -cne 'queued') { throw "Test IPC command '$Command' failed: $reply" }
     } finally {
         $client.Dispose()
@@ -16,7 +18,7 @@ function Send-TestIpc([string]$Command) {
 }
 
 function Test-IpcPipePresent {
-    return Test-Path "\\.\pipe\$env:TECLOID_PIPE"
+    return @([IO.Directory]::GetFiles('\\.\pipe\', $env:TECLOID_PIPE)).Count -gt 0
 }
 
 function Test-IpcReady {

@@ -48,8 +48,7 @@ try {
         $keymap = Join-Path $env:TECLOID_DEV_DIR 'windows\AppData\Roaming\dev.bozonx.tecloid'
         if ($index -eq 0) {
             $before = @{}
-            # IPC credentials rotate on each start; only durable user data is retained.
-            foreach ($file in Get-ChildItem $keymap -Recurse -File | Where-Object Name -ne 'ipc-token') {
+            foreach ($file in Get-ChildItem $keymap -Recurse -File) {
                 $before[$file.FullName] = (Get-FileHash $file.FullName).Hash
             }
             if (-not $before.ContainsKey((Join-Path $keymap 'config.json'))) { throw 'Previous version saved no configuration file' }

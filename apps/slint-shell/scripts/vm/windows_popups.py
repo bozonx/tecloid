@@ -415,9 +415,9 @@ def check_popups(vm, ps, report, extended=False):
         try:
             probe.press("f")
             wait_for("application holds virtual Ctrl", 10, lambda: (17, True) in probe.transitions(since))
-            ps(f"$listeners = @(Get-NetTCPConnection -LocalAddress 127.0.0.1 -LocalPort {metadata['port']} -State Listen); "
-               f"if ($listeners.Count -ne 1 -or $listeners[0].OwningProcess -ne {metadata['pid']}) "
-               "{ throw 'Application ownership changed before crash' }; "
+            ps(f"Get-Process -Id {metadata['pid']} -ErrorAction Stop | Out-Null; "
+               f"if (@([IO.Directory]::GetFiles('\\\\.\\pipe\\', '{metadata['pipe']}')).Count -ne 1) "
+               "{ throw 'Application pipe missing before crash' }; "
                f"Set-Content '{WORK}\\popups\\expect-crash' -Value 1; "
                f"Stop-Process -Id {metadata['pid']} -Force", timeout=30)
             app_crashed = True

@@ -287,7 +287,7 @@ Windows ones (redo `Ctrl+Y`). User `Ctrl+KeyC` chords stay physical. Settings
   (`-NoProfile -NonInteractive -ExecutionPolicy Bypass`, no console).
   Layout conditions use language codes such as `en` and cannot distinguish
   layouts with the same language code. File dialogs use the common item dialog.
-- IPC: loopback TCP with a token ([architecture.md](architecture.md#ipc)).
+- IPC: per-user named pipe with a user-only DACL ([architecture.md](architecture.md#ipc)).
 - Distribution: portable ZIP, not Authenticode-signed; needs the MSVC v14
   redistributable.
 
