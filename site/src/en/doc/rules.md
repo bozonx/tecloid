@@ -35,7 +35,7 @@ The trigger value is a key code or a combination of key codes joined by `+`. See
 
 In the rule card header is the condition button, which opens the condition picker. By default it reads **Always**, meaning no checks are run before the rule fires. Once you add conditions, the header displays **If:** followed by the active condition list.
 
-A rule condition checks the current system keyboard layout. For example, you can have certain characters typed or actions triggered only when the Russian layout is active.
+A rule condition checks the current system keyboard layout. For example, you can have certain characters typed or actions triggered only when the English layout is active.
 
 ::: tip 💡
 If two rules share the same trigger, place the layout-specific rule above the **Always** rule. See [Rule priority](./advanced#rule-priority) for details.

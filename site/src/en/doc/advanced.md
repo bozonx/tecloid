@@ -18,7 +18,7 @@ A single Tecloid instance runs per user session, but the settings window and key
 
 ## From keypress to action
 
-The mapper intercepts key presses and releases at the level of **physical key codes** — before the operating system applies your keyboard layout (English, Russian, Dvorak, etc.) — and emits the resulting events through virtual input devices. On Linux, only the devices you select are intercepted. On Windows, keyboards (and mouse buttons, if enabled) are intercepted within the user session, while synthetic input from other automation tools is passed through without being intercepted again.
+The mapper intercepts key presses and releases at the level of **physical key codes** — before the operating system applies your keyboard layout (QWERTY, Dvorak, Colemak, etc.) — and emits the resulting events through virtual input devices. On Linux, only the devices you select are intercepted. On Windows, keyboards (and mouse buttons, if enabled) are intercepted within the user session, while synthetic input from other automation tools is passed through without being intercepted again.
 
 Keys that have no matching binding in the active keymap pass straight through to the system unchanged. When a binding does exist, the outcome of each keypress is decided in four steps:
 
@@ -43,7 +43,7 @@ Selecting your mouse and touchpad in [device settings](./settings#linux-devices)
 
 If a keymap contains multiple enabled rules with the same trigger, Tecloid checks them **top to bottom** in the order they appear on the [Rules](./rules) tab and applies the **first** one whose conditions match.
 
-That's why a specific conditional rule (for example, one restricted to the Russian layout) must be placed **above** a general rule with the condition set to **Always** for the same trigger — otherwise the general rule matches first and the next one is never reached.
+That's why a specific conditional rule (for example, one restricted to the English layout) must be placed **above** a general rule with the condition set to **Always** for the same trigger — otherwise the general rule matches first and the next one is never reached.
 
 There is one exception to list order: rules that specify a particular modifier side (such as `ControlLeft`) always take priority over rules with a generic modifier (`Control`), regardless of where they sit in the list.
 
