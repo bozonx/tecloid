@@ -265,8 +265,14 @@ impl<'de> Deserialize<'de> for TerminalPasteDoc {
         if value == SAME_AS_PASTE {
             return Ok(Self(None));
         }
-        PasteShortcut::deserialize(serde::de::value::StrDeserializer::<D::Error>::new(&value))
-            .map(|shortcut| Self(Some(shortcut)))
+        let shortcut =
+            PasteShortcut::deserialize(serde::de::value::StrDeserializer::<D::Error>::new(&value))?;
+        if shortcut == PasteShortcut::Auto {
+            return Err(serde::de::Error::custom(format!(
+                "unsupported paste shortcut \"{value}\", expected \"{SAME_AS_PASTE}\" or a concrete shortcut"
+            )));
+        }
+        Ok(Self(Some(shortcut)))
     }
 }
 
@@ -277,7 +283,11 @@ impl schemars::JsonSchema for TerminalPasteDoc {
     }
 
     fn json_schema(_: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        let mut values: Vec<&str> = PasteShortcut::ALL.map(PasteShortcut::as_str).into();
+        let mut values: Vec<&str> = PasteShortcut::ALL
+            .into_iter()
+            .filter(|shortcut| *shortcut != PasteShortcut::Auto)
+            .map(PasteShortcut::as_str)
+            .collect();
         values.push(SAME_AS_PASTE);
         schemars::json_schema!({ "type": "string", "enum": values })
     }
@@ -1091,10 +1101,6 @@ mod tests {
             Some(PasteShortcut::PasteKey)
         );
         assert_eq!(
-            shortcut(json!({"terminalPasteShortcut": "auto"})),
-            Some(PasteShortcut::Auto)
-        );
-        assert_eq!(
             shortcut(json!({"terminalPasteShortcut": "sameAsPaste"})),
             None
         );
@@ -1107,8 +1113,10 @@ mod tests {
             shortcut(json!({"terminalPasteShortcut": "ShiftLeft+Ctrl+KeyV"})),
             Some(PasteShortcut::CtrlShiftV)
         );
-        let null = config(json!({"linux": {"terminalPasteShortcut": null}}));
-        assert!(parse(&null).is_err());
+        for bad in [json!("auto"), Value::Null] {
+            let invalid = config(json!({"linux": {"terminalPasteShortcut": bad}}));
+            assert!(parse(&invalid).is_err(), "accepted {bad}");
+        }
     }
 
     #[test]

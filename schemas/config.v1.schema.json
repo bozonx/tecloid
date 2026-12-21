@@ -466,7 +466,6 @@
     },
     "TerminalPasteShortcut": {
       "enum": [
-        "auto",
         "Shift+Insert",
         "Ctrl+KeyV",
         "Ctrl+Shift+KeyV",

@@ -772,7 +772,9 @@ fn from_doc(doc: KeymapDoc) -> Result<KeymapPreset, String> {
             id: layer.id.clone(),
         });
         let mut extra_key_order: Vec<String> = Vec::new();
-        for code in layer.extra_key_order.into_iter().map(canonical_key_code) {
+        for code in layer.extra_key_order {
+            non_empty(&code, &format!("extraKeyOrder of layer {}", layer.id))?;
+            let code = canonical_key_code(code);
             if extra_key_order.contains(&code) {
                 return Err(format!(
                     "layer {}: extraKeyOrder lists {code} twice",
@@ -879,7 +881,7 @@ fn from_doc(doc: KeymapDoc) -> Result<KeymapPreset, String> {
     for command in doc.commands {
         non_empty(&command.id, "command id")?;
         commands.push(Command {
-            name: command.name.unwrap_or_else(|| command.id.clone()),
+            name: command.name.unwrap_or_default(),
             id: command.id,
             posix_script: command.sh,
             powershell_script: command.powershell,
@@ -1118,7 +1120,7 @@ fn to_doc(preset: &KeymapPreset) -> KeymapDoc {
         .filter(|command| !command.id.is_empty())
         .map(|command| CommandDoc {
             id: command.id.clone(),
-            name: name(&command.name, &command.id),
+            name: text(&command.name),
             sh: text(&command.posix_script).unwrap_or_default(),
             powershell: text(&command.powershell_script).unwrap_or_default(),
             working_directory: command.working_directory.as_deref().and_then(text),
@@ -1250,6 +1252,8 @@ mod tests {
         for body in [
             json!({"layers": [{"id": "a", "keys": {"KeyH": "KeyA", "keyh": "KeyB"}}]}),
             json!({"layers": [{"id": "a", "extraKeyOrder": ["F13", "f13"]}]}),
+            json!({"layers": [{"id": "a", "extraKeyOrder": [""]}]}),
+            json!({"layers": [{"id": "a", "extraKeyOrder": ["   "]}]}),
             json!({"layers": [{"id": "a", "name": ""}]}),
             json!({"layers": [{"id": "a", "description": " "}]}),
             json!({"meta": {"name": ""}}),
@@ -1294,6 +1298,7 @@ mod tests {
         let saved = serialize(&preset);
         let reloaded = parse(&saved).unwrap().unwrap();
         assert_eq!(reloaded.layers[0].name, "a");
+        assert!(reloaded.commands[0].name.is_empty());
         assert!(!reloaded.rules[0].retro_tap);
         assert!(!saved.contains("powershell") && !saved.contains("meta"));
     }

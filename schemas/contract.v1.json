@@ -308,7 +308,6 @@
     "holdOnOtherKeyPress"
   ],
   "config/$defs/TerminalPasteShortcut": [
-    "auto",
     "Shift+Insert",
     "Ctrl+KeyV",
     "Ctrl+Shift+KeyV",

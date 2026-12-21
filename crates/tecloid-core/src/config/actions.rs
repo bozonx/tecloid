@@ -538,11 +538,7 @@ pub fn catalog(config: &ResolvedAppConfig, keymaps: &[String]) -> Vec<CatalogEnt
     }));
     out.extend(config.commands.iter().map(|command| CatalogEntry {
         action: Action::Command(command.id.clone()),
-        name: ActionName::Verbatim(if command.name.is_empty() {
-            command.posix_script.clone()
-        } else {
-            command.name.clone()
-        }),
+        name: ActionName::Verbatim(command.display_name().to_owned()),
     }));
     out.extend(system_actions());
     // Existing pages and keymaps, plus numbers `config` binds although
