@@ -3735,3 +3735,36 @@ msgstr "按住會照常啟用層。如果在按住閾值的兩倍（{} ms）內�
 
 msgid "Used for single-key triggers that activate a layer without holding another key or swallowing the tap."
 msgstr "僅用於啟用層且不同時按住其他按鍵、也不吞掉輕按的單鍵觸發器。"
+
+msgid "About"
+msgstr "關於"
+
+msgid "Version {}"
+msgstr "版本 {}"
+
+msgid "Copy version"
+msgstr "複製版本號"
+
+msgid "Keyboard mapper with layers, rules, macros and popups."
+msgstr "支援層、規則、巨集與彈出式選單的鍵盤對應工具。"
+
+msgid "License: {}"
+msgstr "授權條款：{}"
+
+msgid "Documentation"
+msgstr "說明文件"
+
+msgid "About Tecloid"
+msgstr "關於 Tecloid"
+
+msgid "Press F1 anywhere in this window to open documentation for the current screen."
+msgstr "在此視窗任意位置按 F1 即可開啟目前畫面的說明文件。"
+
+msgid "Project"
+msgstr "專案"
+
+msgid "Source code on GitHub"
+msgstr "GitHub 上的原始碼"
+
+msgid "Report an issue"
+msgstr "回報問題"

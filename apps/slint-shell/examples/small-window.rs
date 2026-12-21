@@ -306,6 +306,9 @@ const STEPS: &[Step] = &[
     ("settings-commands", |ui| {
         ui.global::<SettingsEditor>().set_tab(SettingsTab::Commands)
     }),
+    ("settings-about", |ui| {
+        ui.global::<SettingsEditor>().set_tab(SettingsTab::About)
+    }),
     ("settings-invalid-advanced", |ui| {
         ui.global::<AppState>().set_in_development(false);
         let e = ui.global::<SettingsEditor>();

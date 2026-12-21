@@ -3806,3 +3806,36 @@ msgstr "Το κράτημα ενεργοποιεί το επίπεδο κανο�
 
 msgid "Used for single-key triggers that activate a layer without holding another key or swallowing the tap."
 msgstr "Χρησιμοποιείται για σκανδάλες ενός πλήκτρου που ενεργοποιούν επίπεδο χωρίς κράτημα άλλου πλήκτρου ή απορρόφηση του πατήματος."
+
+msgid "About"
+msgstr "Σχετικά"
+
+msgid "Version {}"
+msgstr "Έκδοση {}"
+
+msgid "Copy version"
+msgstr "Αντιγραφή έκδοσης"
+
+msgid "Keyboard mapper with layers, rules, macros and popups."
+msgstr "Εφαρμογή αντιστοίχισης πληκτρολογίου με επίπεδα, κανόνες, μακροεντολές και αναδυόμενα μενού."
+
+msgid "License: {}"
+msgstr "Άδεια χρήσης: {}"
+
+msgid "Documentation"
+msgstr "Τεκμηρίωση"
+
+msgid "About Tecloid"
+msgstr "Σχετικά με το Tecloid"
+
+msgid "Press F1 anywhere in this window to open documentation for the current screen."
+msgstr "Πατήστε F1 οπουδήποτε σε αυτό το παράθυρο για να ανοίξετε την τεκμηρίωση της τρέχουσας οθόνης."
+
+msgid "Project"
+msgstr "Έργο"
+
+msgid "Source code on GitHub"
+msgstr "Πηγαίος κώδικας στο GitHub"
+
+msgid "Report an issue"
+msgstr "Αναφορά προβλήματος"

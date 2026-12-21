@@ -3820,3 +3820,36 @@ msgstr "Tenere premuto attiva il livello come al solito. Se rilasciato entro il 
 
 msgid "Used for single-key triggers that activate a layer without holding another key or swallowing the tap."
 msgstr "Usato per trigger a tasto singolo che attivano un livello senza tenere premuto un altro tasto o assorbire il tocco."
+
+msgid "About"
+msgstr "Informazioni"
+
+msgid "Version {}"
+msgstr "Versione {}"
+
+msgid "Copy version"
+msgstr "Copia versione"
+
+msgid "Keyboard mapper with layers, rules, macros and popups."
+msgstr "Rimappatore di tastiera con livelli, regole, macro e finestre popup."
+
+msgid "License: {}"
+msgstr "Licenza: {}"
+
+msgid "Documentation"
+msgstr "Documentazione"
+
+msgid "About Tecloid"
+msgstr "Informazioni su Tecloid"
+
+msgid "Press F1 anywhere in this window to open documentation for the current screen."
+msgstr "Premi F1 in qualsiasi punto di questa finestra per aprire la documentazione della schermata corrente."
+
+msgid "Project"
+msgstr "Progetto"
+
+msgid "Source code on GitHub"
+msgstr "Codice sorgente su GitHub"
+
+msgid "Report an issue"
+msgstr "Segnala un problema"

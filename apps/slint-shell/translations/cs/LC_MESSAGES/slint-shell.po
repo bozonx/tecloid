@@ -3801,3 +3801,36 @@ msgstr "Podržení aktivuje vrstvu jako obvykle. Pokud je spoušť uvolněna do 
 
 msgid "Used for single-key triggers that activate a layer without holding another key or swallowing the tap."
 msgstr "Používá se pro jednoklávesové spouště aktivující vrstvu bez držení jiné klávesy a bez pohlcení klepnutí."
+
+msgid "About"
+msgstr "O aplikaci"
+
+msgid "Version {}"
+msgstr "Verze {}"
+
+msgid "Copy version"
+msgstr "Kopírovat verzi"
+
+msgid "Keyboard mapper with layers, rules, macros and popups."
+msgstr "Mapovač klávesnice s vrstvami, pravidly, makry a vyskakovacími okny."
+
+msgid "License: {}"
+msgstr "Licence: {}"
+
+msgid "Documentation"
+msgstr "Dokumentace"
+
+msgid "About Tecloid"
+msgstr "O aplikaci Tecloid"
+
+msgid "Press F1 anywhere in this window to open documentation for the current screen."
+msgstr "Stisknutím F1 kdekoli v tomto okně otevřete dokumentaci pro aktuální obrazovku."
+
+msgid "Project"
+msgstr "Projekt"
+
+msgid "Source code on GitHub"
+msgstr "Zdrojový kód na GitHubu"
+
+msgid "Report an issue"
+msgstr "Nahlásit problém"

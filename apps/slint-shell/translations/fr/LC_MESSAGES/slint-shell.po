@@ -3837,3 +3837,36 @@ msgstr "Maintenir active la couche comme d’habitude. S’il est relâché dans
 
 msgid "Used for single-key triggers that activate a layer without holding another key or swallowing the tap."
 msgstr "Utilisé pour les déclencheurs à une seule touche qui activent une couche sans maintenir une autre touche ni absorber la frappe."
+
+msgid "About"
+msgstr "À propos"
+
+msgid "Version {}"
+msgstr "Version {}"
+
+msgid "Copy version"
+msgstr "Copier la version"
+
+msgid "Keyboard mapper with layers, rules, macros and popups."
+msgstr "Mappeur de clavier avec couches, règles, macros et menus contextuels."
+
+msgid "License: {}"
+msgstr "Licence : {}"
+
+msgid "Documentation"
+msgstr "Documentation"
+
+msgid "About Tecloid"
+msgstr "À propos de Tecloid"
+
+msgid "Press F1 anywhere in this window to open documentation for the current screen."
+msgstr "Appuyez sur F1 n'importe où dans cette fenêtre pour ouvrir la documentation de l'écran actuel."
+
+msgid "Project"
+msgstr "Projet"
+
+msgid "Source code on GitHub"
+msgstr "Code source sur GitHub"
+
+msgid "Report an issue"
+msgstr "Signaler un problème"

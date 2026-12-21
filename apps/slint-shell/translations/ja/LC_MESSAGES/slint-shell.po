@@ -3746,3 +3746,36 @@ msgstr "長押しで通常どおりレイヤーが有効になります。その
 
 msgid "Used for single-key triggers that activate a layer without holding another key or swallowing the tap."
 msgstr "別のキーを押し続けず、タップも無効化せずにレイヤーを有効にする単一キートリガーで使用されます。"
+
+msgid "About"
+msgstr "このアプリについて"
+
+msgid "Version {}"
+msgstr "バージョン {}"
+
+msgid "Copy version"
+msgstr "バージョンをコピー"
+
+msgid "Keyboard mapper with layers, rules, macros and popups."
+msgstr "レイヤー、ルール、マクロ、ポップアップを備えたキーボードマッパー。"
+
+msgid "License: {}"
+msgstr "ライセンス: {}"
+
+msgid "Documentation"
+msgstr "ドキュメント"
+
+msgid "About Tecloid"
+msgstr "Tecloid について"
+
+msgid "Press F1 anywhere in this window to open documentation for the current screen."
+msgstr "このウィンドウ内のどこでも F1 キーを押すと、現在の画面のドキュメントが開きます。"
+
+msgid "Project"
+msgstr "プロジェクト"
+
+msgid "Source code on GitHub"
+msgstr "GitHub のソースコード"
+
+msgid "Report an issue"
+msgstr "問題を報告"

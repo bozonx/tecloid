@@ -3735,3 +3735,36 @@ msgstr "길게 누르면 평소처럼 레이어가 활성화됩니다. 그사이
 
 msgid "Used for single-key triggers that activate a layer without holding another key or swallowing the tap."
 msgstr "다른 키를 함께 누르거나 탭을 삼키지 않고 레이어를 활성화하는 단일 키 트리거에 사용됩니다."
+
+msgid "About"
+msgstr "정보"
+
+msgid "Version {}"
+msgstr "버전 {}"
+
+msgid "Copy version"
+msgstr "버전 복사"
+
+msgid "Keyboard mapper with layers, rules, macros and popups."
+msgstr "레이어, 규칙, 매크로 및 팝업을 지원하는 키보드 매퍼입니다."
+
+msgid "License: {}"
+msgstr "라이선스: {}"
+
+msgid "Documentation"
+msgstr "문서"
+
+msgid "About Tecloid"
+msgstr "Tecloid 정보"
+
+msgid "Press F1 anywhere in this window to open documentation for the current screen."
+msgstr "이 창의 아무 곳에서나 F1 키를 누르면 현재 화면의 문서가 열립니다."
+
+msgid "Project"
+msgstr "프로젝트"
+
+msgid "Source code on GitHub"
+msgstr "GitHub 소스 코드"
+
+msgid "Report an issue"
+msgstr "문제 신고"

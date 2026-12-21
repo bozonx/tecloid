@@ -3784,3 +3784,36 @@ msgstr "A lenyomva tartás a szokásos módon aktiválja a réteget. Ha a tartá
 
 msgid "Used for single-key triggers that activate a layer without holding another key or swallowing the tap."
 msgstr "Olyan egybillentyűs kiváltókhoz használatos, amelyek réteget aktiválnak más billentyű nyomva tartása és az érintés elnyelése nélkül."
+
+msgid "About"
+msgstr "Névjegy"
+
+msgid "Version {}"
+msgstr "Verzió: {}"
+
+msgid "Copy version"
+msgstr "Verzió másolása"
+
+msgid "Keyboard mapper with layers, rules, macros and popups."
+msgstr "Billentyűzetleképező rétegekkel, szabályokkal, makrókkal és felugró ablakokkal."
+
+msgid "License: {}"
+msgstr "Licenc: {}"
+
+msgid "Documentation"
+msgstr "Dokumentáció"
+
+msgid "About Tecloid"
+msgstr "A Tecloid névjegye"
+
+msgid "Press F1 anywhere in this window to open documentation for the current screen."
+msgstr "Nyomja meg az F1 billentyűt bárhol ebben az ablakban az aktuális képernyő dokumentációjának megnyitásához."
+
+msgid "Project"
+msgstr "Projekt"
+
+msgid "Source code on GitHub"
+msgstr "Forráskód a GitHubon"
+
+msgid "Report an issue"
+msgstr "Probléma jelentése"

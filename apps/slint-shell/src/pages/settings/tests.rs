@@ -820,3 +820,10 @@ fn mapper_start_saves_valid_drafts_and_routes_invalid_drafts_to_settings() {
     assert_eq!(e.get_tab(), crate::ui::SettingsTab::KeyBehavior);
     assert_eq!(document.read().settings().default_hold_timeout_ms, 350);
 }
+
+#[test]
+fn about_tab_exposes_package_version() {
+    let (_dir, _document, ui) = bound_settings();
+    let e = ui.global::<SettingsEditor>();
+    assert_eq!(e.get_app_version().as_str(), env!("CARGO_PKG_VERSION"));
+}

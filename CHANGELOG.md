@@ -5,6 +5,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 New entries go under `[Unreleased]`; `cargo release` turns it into a dated version section.
 
 ## [Unreleased]
+- Added an **About** tab in Settings showing the Tecloid version (with a copy button), license, localized documentation links, an `F1` help hint, and GitHub project links.
 - Added a short description and documentation link to the bundled Left Hand Control (`lhc1`) keymap metadata, and updated `F1` in the settings window to open the matching documentation page in the browser in the active UI language.
 - GNOME Shell extension (`tecloid@bozonx.dev`, version 5) now centers Emoji and Quick actions popups on the active monitor when activating them.
 - Renamed the system tray menu entry from “Settings” to “Open Tecloid” to better reflect that it opens the main application window.

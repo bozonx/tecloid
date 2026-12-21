@@ -5,7 +5,7 @@ import { ResettableField, TextField } from "controls.slint";
 import { NotificationCenter } from "notifications.slint";
 import { PageContent, ScrollView } from "scroll.slint";
 import { AppState } from "app-state.slint";
-import { Alert, Badge, Divider, FieldLabel, IconButton, InfoTip, ButtonGroup } from "controls.slint";
+import { Alert, Badge, CardTitle, Divider, FieldLabel, IconButton, InfoTip, ButtonGroup, LinkButton } from "controls.slint";
 import { KeymapLibrary } from "library.slint";
 import { DeviceChoice, DeviceDialog, InputNodeIcon, InputNodeLabels, InputNodeStatus } from "device-picker.slint";
 import { Theme } from "theme.slint";
@@ -25,6 +25,11 @@ export struct CommandAssignmentRow { keymap-name: string, first: bool, name: str
 export global SettingsEditor {
     callback reset-text-permissions();
     callback open-directory(string);
+    in property <string> app-version;
+    /// Open a documentation page by slug in the current UI language.
+    callback open-doc(string);
+    callback open-repo();
+    callback open-issues();
     in-out property <bool> in-development;
     in-out property <bool> launch-on-startup;
     in-out property <bool> start-mapper-on-launch;
@@ -350,8 +355,8 @@ export component SettingsPage inherits PageLayout {
                 padding: 0px;
                 spacing: Theme.space-s;
                 alignment: start;
-                for label[index] in [@tr("Main"), @tr("Mapper"), @tr("Timing"), @tr("Game mode"), @tr("Commands")]: Rectangle {
-                    property <SettingsTab> tab-id: [SettingsTab.general, SettingsTab.mapper, SettingsTab.key-behavior, SettingsTab.game-mode, SettingsTab.commands][index];
+                for label[index] in [@tr("Main"), @tr("Mapper"), @tr("Timing"), @tr("Game mode"), @tr("Commands"), @tr("About")]: Rectangle {
+                    property <SettingsTab> tab-id: [SettingsTab.general, SettingsTab.mapper, SettingsTab.key-behavior, SettingsTab.game-mode, SettingsTab.commands, SettingsTab.about][index];
                     visible: (tab-id != SettingsTab.game-mode && tab-id != SettingsTab.commands) || AppState.in-development;
                     height: self.visible ? max(38px, tab-row.preferred-height) : 0px;
                     border-radius: Theme.radius;
@@ -383,7 +388,8 @@ export component SettingsPage inherits PageLayout {
                                     : tab-id == SettingsTab.mapper ? @image-url("icons/usb.svg")
                                     : tab-id == SettingsTab.key-behavior ? @image-url("icons/timer.svg")
                                     : tab-id == SettingsTab.game-mode ? @image-url("icons/gamepad-2.svg")
-                                    : @image-url("icons/terminal.svg");
+                                    : tab-id == SettingsTab.commands ? @image-url("icons/terminal.svg")
+                                    : @image-url("icons/info.svg");
                                 colorize: SettingsEditor.tab == tab-id ? Theme.accent : Theme.muted;
                             }
                         }
@@ -419,7 +425,7 @@ export component SettingsPage inherits PageLayout {
         Rectangle { width: Theme.space-xl; horizontal-stretch: 0; }
         content := ScrollView {
             accessible-role: tab-panel;
-            accessible-label: [@tr("Main"), @tr("Mapper"), @tr("Timing"), @tr("Game mode"), @tr("Commands")][SettingsEditor.tab == SettingsTab.general ? 0 : SettingsEditor.tab == SettingsTab.mapper ? 1 : SettingsEditor.tab == SettingsTab.key-behavior ? 2 : SettingsEditor.tab == SettingsTab.game-mode ? 3 : 4];
+            accessible-label: [@tr("Main"), @tr("Mapper"), @tr("Timing"), @tr("Game mode"), @tr("Commands"), @tr("About")][SettingsEditor.tab == SettingsTab.general ? 0 : SettingsEditor.tab == SettingsTab.mapper ? 1 : SettingsEditor.tab == SettingsTab.key-behavior ? 2 : SettingsEditor.tab == SettingsTab.game-mode ? 3 : SettingsEditor.tab == SettingsTab.commands ? 4 : 5];
             viewport-width: self.visible-width;
             viewport-height: settings-content.preferred-height;
             viewport-x: 0px;
@@ -1041,6 +1047,61 @@ export component SettingsPage inherits PageLayout {
                                 saved(index, pattern, window-only) => { SettingsEditor.save-process(index, pattern, window-only, true); }
                                 removed(index) => { SettingsEditor.delete-process(index); }
                             }
+                        }
+                    }
+                }
+                if SettingsEditor.tab == SettingsTab.about: Section {
+                    accessible-label: @tr("About");
+                    TitledCard {
+                        accessible-name: @tr("About");
+                        HorizontalLayout {
+                            spacing: Theme.space-xl;
+                            alignment: start;
+                            vertical-stretch: 0;
+                            VerticalLayout {
+                                alignment: center;
+                                Image { width: 44px; height: 44px; source: @image-url("../assets/icon.svg"); }
+                            }
+                            VerticalLayout {
+                                spacing: Theme.space-xs;
+                                alignment: center;
+                                horizontal-stretch: 1;
+                                CardTitle { text: @tr("Tecloid"); }
+                                HorizontalLayout {
+                                    spacing: Theme.space-s;
+                                    alignment: start;
+                                    Text { text: @tr("Version {}", SettingsEditor.app-version); color: Theme.muted; vertical-alignment: center; }
+                                    IconButton { icon: @image-url("icons/copy.svg"); label: @tr("Copy version"); clicked => { root.copy-path(SettingsEditor.app-version); } }
+                                }
+                            }
+                        }
+                        Text { text: @tr("Keyboard mapper with layers, rules, macros and popups."); color: Theme.text; wrap: word-wrap; max-width: Theme.text-column; }
+                        Text { text: @tr("License: {}", "GPL-3.0-or-later"); color: Theme.muted; font-size: Theme.font-body; wrap: word-wrap; }
+                    }
+                    TitledCard {
+                        title: @tr("Documentation");
+                        VerticalLayout {
+                            spacing: Theme.space-s;
+                            alignment: start;
+                            vertical-stretch: 0;
+                            HorizontalLayout { alignment: start; LinkButton { text: @tr("About Tecloid"); clicked => { SettingsEditor.open-doc("about"); } } }
+                            HorizontalLayout { alignment: start; LinkButton { text: @tr("Keymaps"); clicked => { SettingsEditor.open-doc("keymaps"); } } }
+                            HorizontalLayout { alignment: start; LinkButton { text: @tr("Rules"); clicked => { SettingsEditor.open-doc("rules"); } } }
+                            HorizontalLayout { alignment: start; LinkButton { text: @tr("Layers"); clicked => { SettingsEditor.open-doc("layers"); } } }
+                            HorizontalLayout { alignment: start; LinkButton { text: @tr("Actions"); clicked => { SettingsEditor.open-doc("actions"); } } }
+                            HorizontalLayout { alignment: start; LinkButton { text: @tr("Settings"); clicked => { SettingsEditor.open-doc("settings"); } } }
+                        }
+                        Divider {}
+                        Text { text: @tr("Press F1 anywhere in this window to open documentation for the current screen."); color: Theme.muted; font-size: Theme.font-body; wrap: word-wrap; max-width: Theme.text-column; }
+                    }
+                    TitledCard {
+                        title: @tr("Project");
+                        VerticalLayout {
+                            spacing: Theme.space-s;
+                            alignment: start;
+                            vertical-stretch: 0;
+                            HorizontalLayout { alignment: start; LinkButton { text: @tr("Source code on GitHub"); clicked => { SettingsEditor.open-repo(); } } }
+                            HorizontalLayout { alignment: start; LinkButton { text: @tr("Report an issue"); clicked => { SettingsEditor.open-issues(); } } }
                         }
                     }
                 }

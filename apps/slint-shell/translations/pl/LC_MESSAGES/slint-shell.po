@@ -3811,3 +3811,36 @@ msgstr "Przytrzymanie włącza warstwę jak zwykle. Po zwolnieniu w czasie dwukr
 
 msgid "Used for single-key triggers that activate a layer without holding another key or swallowing the tap."
 msgstr "Używane dla jednoklawiszowych wyzwalaczy włączających warstwę bez przytrzymywania innego klawisza i bez pochłaniania kliknięcia."
+
+msgid "About"
+msgstr "O aplikacji"
+
+msgid "Version {}"
+msgstr "Wersja {}"
+
+msgid "Copy version"
+msgstr "Kopiuj wersję"
+
+msgid "Keyboard mapper with layers, rules, macros and popups."
+msgstr "Maper klawiatury z warstwami, regułami, makrami i wyskakującymi menu."
+
+msgid "License: {}"
+msgstr "Licencja: {}"
+
+msgid "Documentation"
+msgstr "Dokumentacja"
+
+msgid "About Tecloid"
+msgstr "O Tecloid"
+
+msgid "Press F1 anywhere in this window to open documentation for the current screen."
+msgstr "Naciśnij F1 w dowolnym miejscu tego okna, aby otworzyć dokumentację dla bieżącego ekranu."
+
+msgid "Project"
+msgstr "Projekt"
+
+msgid "Source code on GitHub"
+msgstr "Kod źródłowy na GitHubie"
+
+msgid "Report an issue"
+msgstr "Zgłoś problem"

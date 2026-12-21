@@ -2,12 +2,16 @@
 
 use crate::{
     i18n::Language,
-    ui::{ActionPicker, MenuEditor, MenuKind, Page, SettingsWindow},
+    ui::{ActionPicker, MenuEditor, MenuKind, Page, SettingsEditor, SettingsTab, SettingsWindow},
 };
 use slint::ComponentHandle;
 
 /// Base URL of the published Tecloid user documentation.
 pub const BASE_URL: &str = "https://bozonx.github.io/tecloid";
+
+/// Source repository and issue tracker URLs.
+pub const REPO_URL: &str = "https://github.com/bozonx/tecloid";
+pub const ISSUES_URL: &str = "https://github.com/bozonx/tecloid/issues";
 
 /// Language path segment on the documentation site; falls back to English
 /// when the UI language has no published documentation translation.
@@ -32,6 +36,7 @@ pub fn url(language: Language, slug: &str) -> String {
 /// Documentation page slug matching the current settings screen or open picker.
 pub fn slug_for_state(
     page: Page,
+    settings_tab: SettingsTab,
     menu_kind: MenuKind,
     picker_open: bool,
     picker_key_only: bool,
@@ -45,7 +50,10 @@ pub fn slug_for_state(
     }
     match page {
         Page::Keymaps => "keymaps",
-        Page::Settings => "settings",
+        Page::Settings => match settings_tab {
+            SettingsTab::About => "about",
+            _ => "settings",
+        },
         Page::Rules => "rules",
         Page::Layers | Page::Keyboard => "layers",
         Page::Macros => "actions",
@@ -61,6 +69,7 @@ pub fn url_for_window(ui: &SettingsWindow, language: Language) -> String {
     let picker = ui.global::<ActionPicker>();
     let slug = slug_for_state(
         ui.get_page(),
+        ui.global::<SettingsEditor>().get_tab(),
         ui.global::<MenuEditor>().get_kind(),
         picker.get_opened(),
         picker.get_key_only(),
@@ -92,43 +101,113 @@ mod tests {
     #[test]
     fn maps_every_page_and_picker_to_a_doc_slug() {
         assert_eq!(
-            slug_for_state(Page::Keymaps, MenuKind::Emoji, false, false),
+            slug_for_state(
+                Page::Keymaps,
+                SettingsTab::General,
+                MenuKind::Emoji,
+                false,
+                false
+            ),
             "keymaps"
         );
         assert_eq!(
-            slug_for_state(Page::Settings, MenuKind::Emoji, false, false),
+            slug_for_state(
+                Page::Settings,
+                SettingsTab::General,
+                MenuKind::Emoji,
+                false,
+                false
+            ),
             "settings"
         );
         assert_eq!(
-            slug_for_state(Page::Rules, MenuKind::Emoji, false, false),
+            slug_for_state(
+                Page::Settings,
+                SettingsTab::About,
+                MenuKind::Emoji,
+                false,
+                false
+            ),
+            "about"
+        );
+        assert_eq!(
+            slug_for_state(
+                Page::Rules,
+                SettingsTab::General,
+                MenuKind::Emoji,
+                false,
+                false
+            ),
             "rules"
         );
         assert_eq!(
-            slug_for_state(Page::Layers, MenuKind::Emoji, false, false),
+            slug_for_state(
+                Page::Layers,
+                SettingsTab::General,
+                MenuKind::Emoji,
+                false,
+                false
+            ),
             "layers"
         );
         assert_eq!(
-            slug_for_state(Page::Keyboard, MenuKind::Emoji, false, false),
+            slug_for_state(
+                Page::Keyboard,
+                SettingsTab::General,
+                MenuKind::Emoji,
+                false,
+                false
+            ),
             "layers"
         );
         assert_eq!(
-            slug_for_state(Page::Macros, MenuKind::Emoji, false, false),
+            slug_for_state(
+                Page::Macros,
+                SettingsTab::General,
+                MenuKind::Emoji,
+                false,
+                false
+            ),
             "actions"
         );
         assert_eq!(
-            slug_for_state(Page::Menus, MenuKind::Emoji, false, false),
+            slug_for_state(
+                Page::Menus,
+                SettingsTab::General,
+                MenuKind::Emoji,
+                false,
+                false
+            ),
             "emoji"
         );
         assert_eq!(
-            slug_for_state(Page::Menus, MenuKind::Quick, false, false),
+            slug_for_state(
+                Page::Menus,
+                SettingsTab::General,
+                MenuKind::Quick,
+                false,
+                false
+            ),
             "quick-actions"
         );
         assert_eq!(
-            slug_for_state(Page::Rules, MenuKind::Emoji, true, false),
+            slug_for_state(
+                Page::Rules,
+                SettingsTab::General,
+                MenuKind::Emoji,
+                true,
+                false
+            ),
             "actions"
         );
         assert_eq!(
-            slug_for_state(Page::Rules, MenuKind::Emoji, true, true),
+            slug_for_state(
+                Page::Rules,
+                SettingsTab::General,
+                MenuKind::Emoji,
+                true,
+                true
+            ),
             "key-codes"
         );
     }
