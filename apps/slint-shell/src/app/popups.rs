@@ -235,7 +235,15 @@ impl App {
                 if source == Source::Tray {
                     self.return_input.borrow_mut().discard();
                 } else {
-                    self.return_input.borrow_mut().capture();
+                    #[cfg(target_os = "windows")]
+                    let settings_window = self
+                        .settings
+                        .window()
+                        .with_winit_window(crate::text_editing::native_window_handle)
+                        .flatten();
+                    #[cfg(not(target_os = "windows"))]
+                    let settings_window = None;
+                    self.return_input.borrow_mut().capture(settings_window);
                 }
             }
             self.popups.session.borrow_mut().take_pending(popup);

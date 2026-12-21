@@ -24,12 +24,12 @@ pub struct ReturnInput {
 }
 
 impl ReturnInput {
-    pub fn capture(&mut self) {
+    pub fn capture(&mut self, settings_window: Option<isize>) {
         GENERATION.fetch_add(1, Ordering::SeqCst);
         let target = capture_target();
         if target
             .as_ref()
-            .is_some_and(|target| i64::from(target.process_id) == i64::from(std::process::id()))
+            .is_some_and(|target| is_own_non_destination(target, settings_window))
         {
             return;
         }
@@ -43,7 +43,9 @@ impl ReturnInput {
 
     #[cfg(target_os = "windows")]
     pub fn check_target_privileges(&self) -> Result<(), String> {
-        if let Some(target) = &self.target {
+        if let Some(target) = &self.target
+            && target.process_id != std::process::id()
+        {
             tecloid_core::platform::check_text_input_access(target.process_id)?;
         }
         Ok(())
@@ -125,8 +127,9 @@ impl ReturnInput {
                     );
                     return;
                 }
-                if let Err(error) = type_text(&text, check, || timing.borrow_mut().mark_progress())
-                {
+                if let Err(error) = type_text(&target, &text, check, || {
+                    timing.borrow_mut().mark_progress()
+                }) {
                     report(
                         tecloid_core::events::TextInputFailure::NativeInput(error.to_string()),
                         &error.to_string(),
@@ -245,11 +248,28 @@ fn modifiers_released() -> bool {
 }
 
 #[cfg(target_os = "windows")]
+fn is_own_non_destination(target: &Target, settings_window: Option<isize>) -> bool {
+    target.process_id == std::process::id() && Some(target.window) != settings_window
+}
+
+#[cfg(target_os = "windows")]
 fn type_text(
+    target: &Target,
     text: &str,
     valid: impl Fn() -> bool,
     mut progress: impl FnMut(),
 ) -> Result<(), Box<dyn std::error::Error>> {
+    if target.process_id == std::process::id() {
+        if text.contains('\0') {
+            return Err("NUL cannot be typed into native text fields".into());
+        }
+        tecloid_core::events::emit(tecloid_core::events::CoreEvent::LocalTextInput {
+            window: target.window,
+            text: text.to_owned(),
+        });
+        progress();
+        return Ok(());
+    }
     tecloid_core::text_input::paste(text, valid)?;
     progress();
     Ok(())
@@ -290,7 +310,13 @@ fn modifiers_released() -> bool {
 }
 
 #[cfg(target_os = "macos")]
+fn is_own_non_destination(target: &Target, _settings_window: Option<isize>) -> bool {
+    i64::from(target.process_id) == i64::from(std::process::id())
+}
+
+#[cfg(target_os = "macos")]
 fn type_text(
+    _target: &Target,
     text: &str,
     valid: impl Fn() -> bool,
     mut progress: impl FnMut(),

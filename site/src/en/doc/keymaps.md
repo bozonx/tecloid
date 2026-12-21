@@ -66,7 +66,7 @@ The mapper uses only one keymap at a time; for it to take effect, you must activ
 
 - **Don't confuse the edited keymap with the active one.** A common mistake is having one keymap active while editing another and wondering why your changes aren't working. Click [Activate] on the card of the keymap you want (the **Active** badge will appear), or pick it from the active keymap menu in the top bar
 - **Remember to start the mapper.** Even with the right keymap activated, nothing will happen if the mapper is stopped — click [Start] in the top bar
-- **No need to restart the mapper** when switching the active keymap or editing it — everything updates live, and changes to the active keymap apply immediately even before you save
+- **No need to restart the mapper** when switching the active keymap or editing it — everything updates live, and changes to the active keymap apply immediately even before you save. You can also start the mapper without an active keymap (as long as at least one input device is selected): as soon as you create or activate a keymap, it takes effect right away
 
 If something isn't working, check the common causes in [Keymap changes aren't taking effect](./troubleshooting#keymap-assignment).
 

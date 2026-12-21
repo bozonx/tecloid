@@ -18,7 +18,7 @@ The top bar is always visible in the main window and gives you access to the mai
 - **Keymaps** (left) — opens the library of all your [keymaps](./keymaps), where you can create, activate, rename, reorder, duplicate, delete, and open them for editing
 - **Settings** (left) — opens general [application settings](./settings) (language, theme, autostart, device selection, text input, and timing). These settings apply globally, are not stored in keymap files, and save automatically as soon as you change them
 - **Active keymap menu** (right) — shows the name of the keymap the mapper is currently using. Click it to open a dropdown list and switch the active keymap from anywhere in the window (Tecloid also reloads the file list from the `keymaps` folder at the same time)
-- **[Start] / [Stop] button** (right) — turns mapper key interception on or off. The button becomes enabled once at least one input device is selected under **Settings → Mapper → Devices**
+- **[Start] / [Stop] button** (right) — turns mapper key interception on or off. The button becomes enabled once at least one input device is selected under **Settings → Mapper → Devices** (an active keymap is not required to start — the mapper picks it up live as soon as you create or activate one)
 
 ## How to Open and Edit a Keymap {#keymap-editor}
 
