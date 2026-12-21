@@ -57,12 +57,12 @@ export global Locale {
         if m.id == "game-mode-manual-on" { return @tr("Game mode is on (set manually)"); }
         if m.id == "game-mode-manual-off" { return @tr("Game mode is off (set manually)"); }
         if m.id == "game-mode-in-development" { return @tr("Game mode is not available yet."); }
-        if m.id == "builtin-macro" && m.arg == "goToPreviousLineStart" { return @tr("Move to previous line start"); }
-        if m.id == "builtin-macro" && m.arg == "goToPreviousLineEnd" { return @tr("Move to previous line end"); }
-        if m.id == "builtin-macro" && m.arg == "goToNextLineStart" { return @tr("Move to next line start"); }
-        if m.id == "builtin-macro" && m.arg == "goToNextLineEnd" { return @tr("Move to next line end"); }
-        if m.id == "builtin-macro" && m.arg == "goTo5LinesUp" { return @tr("Move 5 lines up"); }
-        if m.id == "builtin-macro" && m.arg == "goTo5LinesDown" { return @tr("Move 5 lines down"); }
+        if m.id == "builtin-macro" && m.arg == "moveToPreviousLineStart" { return @tr("Move to previous line start"); }
+        if m.id == "builtin-macro" && m.arg == "moveToPreviousLineEnd" { return @tr("Move to previous line end"); }
+        if m.id == "builtin-macro" && m.arg == "moveToNextLineStart" { return @tr("Move to next line start"); }
+        if m.id == "builtin-macro" && m.arg == "moveToNextLineEnd" { return @tr("Move to next line end"); }
+        if m.id == "builtin-macro" && m.arg == "move5LinesUp" { return @tr("Move 5 lines up"); }
+        if m.id == "builtin-macro" && m.arg == "move5LinesDown" { return @tr("Move 5 lines down"); }
         if m.id == "builtin-macro" && m.arg == "insertEmptyLineAbove" { return @tr("Insert empty line above"); }
         if m.id == "builtin-macro" && m.arg == "insertEmptyLineBelow" { return @tr("Insert empty line below"); }
         if m.id == "builtin-macro" && m.arg == "duplicateLine" { return @tr("Duplicate line"); }
@@ -81,7 +81,7 @@ export global Locale {
         if m.id == "builtin-macro" && m.arg == "cutToLineStart" { return @tr("Cut to line start"); }
         if m.id == "builtin-macro" && m.arg == "cutToLineEnd" { return @tr("Cut to line end"); }
         if m.id == "builtin-macro" && m.arg == "cutLineText" { return @tr("Cut line text"); }
-        if m.id == "builtin-macro" && m.arg == "cutLine" { return @tr("Cut whole line"); }
+        if m.id == "builtin-macro" && m.arg == "cutWholeLine" { return @tr("Cut whole line"); }
         if m.id == "builtin-macro" && m.arg == "replaceWordWithClipboard" { return @tr("Replace word with clipboard"); }
         if m.id == "builtin-macro" && m.arg == "replaceToLineStartWithClipboard" { return @tr("Replace text to line start with clipboard"); }
         if m.id == "builtin-macro" && m.arg == "replaceToLineEndWithClipboard" { return @tr("Replace text to line end with clipboard"); }

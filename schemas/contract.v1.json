@@ -183,6 +183,9 @@
   "config/$defs/KeymapsDoc/properties/commandsAllowed/type": [
     "array"
   ],
+  "config/$defs/KeymapsDoc/properties/folder/minLength": [
+    1
+  ],
   "config/$defs/KeymapsDoc/properties/folder/type": [
     "string"
   ],

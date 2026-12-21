@@ -16,32 +16,32 @@ pub struct BuiltinMacro {
 pub const BUILTIN_MACROS: &[BuiltinMacro] = &[
     // Navigation
     BuiltinMacro {
-        id: "goToPreviousLineStart",
+        id: "moveToPreviousLineStart",
         name: "Move to previous line start",
         steps: &["ArrowUp", "sys:moveToLineStart"],
     },
     BuiltinMacro {
-        id: "goToPreviousLineEnd",
+        id: "moveToPreviousLineEnd",
         name: "Move to previous line end",
         steps: &["ArrowUp", "sys:moveToLineEnd"],
     },
     BuiltinMacro {
-        id: "goToNextLineStart",
+        id: "moveToNextLineStart",
         name: "Move to next line start",
         steps: &["ArrowDown", "sys:moveToLineStart"],
     },
     BuiltinMacro {
-        id: "goToNextLineEnd",
+        id: "moveToNextLineEnd",
         name: "Move to next line end",
         steps: &["ArrowDown", "sys:moveToLineEnd"],
     },
     BuiltinMacro {
-        id: "goTo5LinesUp",
+        id: "move5LinesUp",
         name: "Move 5 lines up",
         steps: &["ArrowUp", "ArrowUp", "ArrowUp", "ArrowUp", "ArrowUp"],
     },
     BuiltinMacro {
-        id: "goTo5LinesDown",
+        id: "move5LinesDown",
         name: "Move 5 lines down",
         steps: &[
             "ArrowDown",
@@ -175,7 +175,7 @@ pub const BUILTIN_MACROS: &[BuiltinMacro] = &[
         steps: &["sys:moveToLineStart", "sys:selectToLineEnd", "sys:cut"],
     },
     BuiltinMacro {
-        id: "cutLine",
+        id: "cutWholeLine",
         name: "Cut whole line",
         steps: &[
             "sys:moveToLineStart",

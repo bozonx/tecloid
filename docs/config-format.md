@@ -46,7 +46,8 @@ part of version 1 under the same rules.
   backup is not replaced).
 - `config.json` is written in full, defaults included, so changing a default
   affects only new installations and settings added later. Only fields whose
-  absence has its own meaning are left out (`manualKeymap` before a choice,
+  absence has its own meaning are left out (`keymaps.folder` for the default
+  data folder, `manualKeymap` before a choice,
   `ydotoolPath`/`xdotoolPath` = search `PATH`). In keymaps, a missing rule or
   macro timing means "inherit `settings.timing`", and is therefore not
   written. Input-affecting defaults still change only as a user-visible
@@ -259,7 +260,7 @@ diagnostics report it and the mapper does not start with it.
   `ScrollUp` and `ScrollDown` are keyboard keys (`KEY_SCROLLUP`,
   `KEY_SCROLLDOWN`), not the mouse wheel. `WheelUp`, `WheelDown`, `WheelLeft`
   and `WheelRight` are reserved for the wheel and never name a key.
-- **Built-in macros** (`mapper/builtin_macros.rs`) start with a verb: `goTo…`,
+- **Built-in macros** (`mapper/builtin_macros.rs`) start with a verb: `move…`,
   `select…`, `copy…`, `cut…`, `paste…`, `replace…WithClipboard`, `insert…`,
   `duplicate…`. `builtin:` and `macro:` namespaces are independent.
   Their clipboard and word steps are `sys:` shortcuts (`sys:copy`,
@@ -372,6 +373,7 @@ Example with every field (the application writes all of them except
       "macroStepPauseMs": 20, "macroModifierDelayMs": 5, "macroTimeoutMs": 10000
     },
     "keymaps": {
+      "folder": "/home/user/tecloid-keymaps",
       "mode": "manual",
       "manualKeymap": "user:Main",
       "order": ["user:Main", "user:Blender"],
@@ -419,6 +421,7 @@ Example with every field (the application writes all of them except
 | `interface.locale` | `auto`, `en`, `ru`, `de`, `fr`, `es`, `it`, `pt`, `pl`, `tr`, `uk`, `cs`, `hu`, `ro`, `el`, `hr`, `ka`, `kk`, `zh-Hans`, `zh-Hant`, `ja`, `ko` | `auto` |
 | `devices.keyboards`, `devices.mice` | device ids, see [Device ids](#device-ids). The list is the set of devices Tecloid grabs; the active keymap applies to all of them as to one keyboard (shared modifier, layer and tap-hold state), order has no meaning, an empty list means none is chosen. Linux accepts multiple nodes in each list. Older builds that enforce the single-node limit reject longer lists. Per-device keymaps, if added, will be a separate field | empty |
 | `timing.tapDecision` | `permissiveHold` or `holdOnOtherKeyPress` | `permissiveHold` |
+| `keymaps.folder` | custom folder for user keymap files; missing = default data folder; empty/blank string is an error | — |
 | `keymaps.mode` | `manual` (`manualKeymap`) or `auto` (first matching `auto.rules[]`, else `auto.fallback`) | `manual` |
 | `keymaps.manualKeymap`, `keymaps.order[]`, `keymaps.auto.rules[].keymap`, `keymaps.auto.fallback` | keymap ids `user:<name>` with a valid library name; any other string is a load error, a missing keymap is a diagnostic | — |
 | `keymaps.order` | library order; numbers for `activateKeymapN`; unlisted keymaps follow; each id at most once | empty |

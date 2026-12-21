@@ -1,6 +1,6 @@
 //! Keymap library: creating, copying, renaming and deleting user keymaps.
 
-use std::path::{MAIN_SEPARATOR, Path, PathBuf};
+use std::path::{Path, PathBuf};
 
 use crate::{
     config::{
@@ -87,12 +87,7 @@ impl ConfigDocument {
                 let value = folder.to_str().ok_or_else(|| {
                     ConfigError::Io("the keymaps folder path is not valid UTF-8".into())
                 })?;
-                // Keep the last component intact through the existing config parser.
-                Ok(if value.trim_end() == value {
-                    value.to_owned()
-                } else {
-                    format!("{value}{MAIN_SEPARATOR}")
-                })
+                Ok(value.to_owned())
             })
             .transpose()?;
         if stored == self.settings().keymaps_dir {
