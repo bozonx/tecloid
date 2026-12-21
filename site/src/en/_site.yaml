@@ -1,4 +1,4 @@
-# yaml-language-server: $schema=../../../../vitepress-theme-neptu/packages/blog/schema/site.schema.json
+# yaml-language-server: $schema=../../node_modules/vitepress-theme-neptu/schema/site.schema.json
 
 lang: 'en-US'
 title: 'Tecloid'
