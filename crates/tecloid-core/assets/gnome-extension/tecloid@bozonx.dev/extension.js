@@ -31,6 +31,11 @@ export default class Bridge extends Extension {
         this._object = Gio.DBusExportedObject.wrapJSObject(XML, this);
         this._object.export(Gio.DBus.session, PATH);
         this._focusId = global.display.connect('notify::focus-window', () => this._watchWindow());
+        this._mapId = global.window_manager.connect('map', (_wm, actor) => {
+            const window = actor?.meta_window;
+            if (window?.get_wm_class() === 'dev.bozonx.tecloid.popup')
+                this._centerPopup(window);
+        });
         this._sourceId = this._sources.connect('current-source-changed', () => this._changed());
         this._listId = this._sources.connect('sources-changed', () => this._changed());
         this._keymapId = this._sources.keyboardManager?.connect?.('keymap-changed', () => this._changed());
@@ -43,6 +48,7 @@ export default class Bridge extends Extension {
         this._changed();
         this._disconnectWindow();
         global.display.disconnect(this._focusId);
+        global.window_manager.disconnect(this._mapId);
         this._sources.disconnect(this._sourceId);
         this._sources.disconnect(this._listId);
         if (this._keymapId)
