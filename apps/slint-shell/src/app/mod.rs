@@ -455,6 +455,14 @@ fn bind_shell(app: &Rc<App>) {
                     .invoke_navigate(crate::ui::Page::Settings, crate::ui::MenuKind::Emoji);
             })
         });
+    app.settings.global::<AppState>().on_open_help(|| {
+        with_app(|app| {
+            let url = crate::docs::url_for_window(&app.settings, app.preferences.get().language);
+            if let Err(error) = tecloid_core::platform::open_url(&url) {
+                log::warn!("open documentation {url}: {error}");
+            }
+        })
+    });
 }
 
 impl App {

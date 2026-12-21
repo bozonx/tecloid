@@ -179,6 +179,14 @@ pub fn bind_document_with_input(
     let menus = menus::bind(ui, document);
     picker::bind(ui, document, input, picker::Drafts { macros, menus });
     settings::bind(ui, document);
+    let app_state = ui.global::<crate::ui::AppState>();
+    on!(ui, app_state.on_open_help, doc = document => |ui| {
+        let language = crate::i18n::Language::resolve(doc.read().settings().locale);
+        let url = crate::docs::url_for_window(&ui, language);
+        if let Err(error) = tecloid_core::platform::open_url(&url) {
+            log::warn!("open documentation {url}: {error}");
+        }
+    });
     let library = ui.global::<crate::ui::KeymapLibrary>();
     on!(ui, library.on_discard_drafts => |ui| {
         ui.global::<crate::ui::MacroEditor>().invoke_refresh();

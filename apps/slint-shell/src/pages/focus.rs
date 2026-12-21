@@ -174,7 +174,6 @@ fn navigation_key(key: &Key) -> bool {
                 | NamedKey::PageDown
                 | NamedKey::Enter
                 | NamedKey::Space
-                | NamedKey::F1
         )
     ) || matches!(key, Key::Character(text) if text == " ")
 }
@@ -725,20 +724,6 @@ pub(super) fn bind(ui: &SettingsWindow) {
         window.ensure_tree_instantiated();
         window.focus_item.borrow().upgrade().is_some_and(|item| item.is_visible_or_clipped_by_flickable())
     });
-    on!(ui, focus.on_describe => |ui| {
-        let Some(item) = WindowInner::from_pub(ui.window()).focus_item.borrow().upgrade() else {
-            return Default::default();
-        };
-        let item = nearest_accessible_item(item);
-        let mut lines = Vec::new();
-        for property in [AccessibleStringProperty::Label, AccessibleStringProperty::Value, AccessibleStringProperty::Description] {
-            if let Some(value) = item.accessible_string_property(property).filter(|value| !value.is_empty()) {
-                let value = value.to_string();
-                if !lines.contains(&value) { lines.push(value); }
-            }
-        }
-        lines.join("\n").into()
-    });
     on!(ui, focus.on_save, state = state => |ui| {
         let mut state = state.borrow_mut();
         restore(&ui, &mut state, &[]);
@@ -841,7 +826,6 @@ mod tests {
             NamedKey::PageDown,
             NamedKey::Enter,
             NamedKey::Space,
-            NamedKey::F1,
         ] {
             assert!(navigation_key(&Key::Named(key)));
         }

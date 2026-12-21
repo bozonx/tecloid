@@ -483,3 +483,30 @@ fn client_rect_on_screen(window: HWND) -> Option<RECT> {
     rect.bottom += origin.y;
     Some(rect)
 }
+
+/// Open a URL with the default Windows handler via ShellExecuteW.
+pub(crate) fn open_url(url: &str) -> Result<(), String> {
+    use windows::Win32::UI::Shell::ShellExecuteW;
+    use windows::Win32::UI::WindowsAndMessaging::SW_SHOWNORMAL;
+    use windows::core::{PCWSTR, w};
+
+    let wide: Vec<u16> = url.encode_utf16().chain(std::iter::once(0)).collect();
+    let result = unsafe {
+        ShellExecuteW(
+            None,
+            w!("open"),
+            PCWSTR(wide.as_ptr()),
+            None,
+            None,
+            SW_SHOWNORMAL,
+        )
+    };
+    if (result.0 as isize) > 32 {
+        Ok(())
+    } else {
+        Err(format!(
+            "ShellExecuteW failed with code {}",
+            result.0 as isize
+        ))
+    }
+}

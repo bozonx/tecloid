@@ -145,6 +145,10 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let choice = game_choice.clone();
     ui.global::<AppState>()
         .on_set_game_control(move |control| choice.set(Some(control)));
+    let help_opened = Rc::new(Cell::new(0_u32));
+    let help_counter = help_opened.clone();
+    ui.global::<AppState>()
+        .on_open_help(move || help_counter.set(help_counter.get() + 1));
     ui.show()?;
     ui.window().set_size(slint::LogicalSize::new(1120., 760.));
     let weak = ui.as_weak();
@@ -255,9 +259,10 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                 assert!(WindowInner::from_pub(ui.window()).active_popups().is_empty());
                 assert_eq!(focused(&ui), initiator.borrow().as_ref().unwrap().upgrade().unwrap());
                 key(&ui, Key::F1);
-                assert!(!WindowInner::from_pub(ui.window()).active_popups().is_empty(), "F1 exposes full focused help");
+                assert_eq!(help_opened.get(), 1, "F1 requests contextual documentation");
+                assert!(WindowInner::from_pub(ui.window()).active_popups().is_empty());
             }
-            14 => { key(&ui, Key::Escape); }
+            14 => {}
             15 => {
                 assert!(WindowInner::from_pub(ui.window()).active_popups().is_empty());
                 tab_to(&ui, "Game mode: Auto. ");

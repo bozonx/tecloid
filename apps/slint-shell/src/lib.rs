@@ -17,6 +17,7 @@ pub mod ui {
 
 mod app;
 pub mod command;
+pub mod docs;
 pub mod document;
 pub mod env;
 mod game_mode;
