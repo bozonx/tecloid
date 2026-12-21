@@ -14,9 +14,9 @@ For example, instead of typing "Pick up where you left off" or "Go ahead with ev
 
 Snippets are often quite short—50 characters or less—so it can feel like you’re not saving much time and might as well type them out. Even for short phrases, though, there are solid reasons to use them:
 
-- **Less fatigue.** What wears you down isn’t just thinking and typing—it’s friction. Doing the same repetitive thing over and over when you *know* it could be simpler drains energy and takes the joy out of working. Turning even a short phrase like "Continue" into a snippet cuts down that fatigue and gives you a tiny hit of satisfaction from streamlining your workflow.
-- **No unnecessary hand trips.** Typing even a short word means pulling your right hand off the mouse and back to the keyboard, which adds pointless movement. A snippet can be opened and inserted entirely with your left hand.
-- **Better than maintaining AI skills for tiny prompts.** With AI, you constantly repeat prompts like "Continue," "Go ahead with everything you recommend," and other small prompt fragments. Writing a formal skill for each one is overkill—you have to maintain it, it goes stale, and keeping skills in sync across multiple AI agents is a pain.
+- **Less fatigue.** What wears you down isn’t just thinking and typing—it’s friction. Doing the same repetitive thing over and over when you *know* it could be simpler drains energy and takes the joy out of working. Turning even a short phrase like "Continue" into a snippet cuts down that fatigue and gives you a tiny hit of satisfaction from streamlining your workflow
+- **No unnecessary hand trips.** Typing even a short word means pulling your right hand off the mouse and back to the keyboard, which adds pointless movement. A snippet can be opened and inserted entirely with your left hand
+- **Better than maintaining AI skills for tiny prompts.** With AI, you constantly repeat prompts like "Continue," "Go ahead with everything you recommend," and other small prompt fragments. Writing a formal skill for each one is overkill—you have to maintain it, it goes stale, and keeping skills in sync across multiple AI agents is a pain
 
 ## Build your own snippets page
 
@@ -53,6 +53,8 @@ Here are a few starter ideas—pick the ones that fit you or use them to spark y
 - Dig deeper and give a detailed answer with links to sources
 - Save this to memory
 - Give me a short summary
+- Fix typos as well as grammar, syntax, and punctuation errors. Do not change the meaning, word choices, or tone
+- Before you start, ask me clarifying questions if anything is unclear
 
 Instead of creating full skills for recurring tasks or sub-tasks, you can make snippets. For example, developers can keep a couple of quick code-audit prompts handy:
 
@@ -61,11 +63,11 @@ Instead of creating full skills for recurring tasks or sub-tasks, you can make s
 
 ### Snippets for developers and sysadmins
 
-- `// TODO`
-- `// FIXME`
-- `npm run dev` (or any command you run constantly)
-- `docker compose down && docker compose up`
-- `~/myWorkspace/cleanup.sh` — the path to a cleanup script you often paste into a terminal
+- // TODO
+- // FIXME
+- npm run dev (or any command you run constantly)
+- docker compose down && docker compose up
+- ~/cleanup.sh — the path to a cleanup script you often paste into a terminal
 
 If you still write code by hand, you can also keep snippets for `if/else` blocks, `switch` statements, `for` loops, and so on.
 
@@ -73,13 +75,13 @@ If you still write code by hand, you can also keep snippets for `if/else` blocks
 
 If you work solo in a repository, you’ll rarely read old commit descriptions—so there’s little reason to write essays. A simple trick is to use a single English verb in its base form:
 
-- `Add` — when you added something
-- `Fix` — when you fixed something
-- `Change` — when you changed something
-- `Refactor` — when you refactored code
-- `Test` — when you added, removed, or updated tests
-- `Doc` — when you worked on documentation
-- `Delete` — when you deleted something
+- Add — when you added something
+- Fix — when you fixed something
+- Change — when you changed something
+- Refactor — when you refactored code
+- Test — when you added, removed, or updated tests
+- Doc — when you worked on documentation
+- Delete — when you deleted something
 
 ### Quick replies for clients and team chats
 
@@ -89,10 +91,22 @@ If you work solo in a repository, you’ll rarely read old commit descriptions�
 - Let’s discuss this in the meeting
 - Dear colleagues
 - Done—please check
+- Could you please
+- Sorry for the inconvenience
+- Best regards
+- Looking forward to your reply
+- Give me a couple of minutes, I’ll get back to you shortly
 
-Also:
+Also, if you use different email sign-offs depending on who you’re writing to, save each signature as a snippet.
 
-- If you use different email sign-offs depending on who you’re writing to, save each signature as a snippet
+### Phrases for assistants and secretaries
+
+- Got it, I’m on it
+- Checking on this, I’ll get back to you
+- Reminder: the meeting starts in 15 minutes
+- The document is ready—sending it over for approval
+- Someone called and asked you to call back—it was...
+- Please confirm if this time works for you
 
 ### Phrases for men texting their wife
 
@@ -123,3 +137,5 @@ A few more ideas:
 - On LinkedIn, save the word `Interested` for replying to `#we_are_hiring` posts
 - If you blog, save your post footer so you don’t have to retype it every time
 - Save your go-to hashtags as one snippet, then just delete the ones you don’t need before posting
+- If you regularly post prices or exchange rates, save a post template and just plug in the updated numbers
+- You can do the same for any other recurring announcements or listings
