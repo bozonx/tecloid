@@ -65,11 +65,13 @@ themeConfig:
             link: 'snippets'
 
   nav:
-    - text: '📖 Docs'
+    - text: 'Documentation'
       link: '/${localeIndex}/doc'
-    - text: 'GitHub'
-      link: 'https://github.com/bozonx/tecloid'
+    - text: 'Left Hand Control'
+      link: '/${localeIndex}/doc/lhc'
+    - text: 'Download'
+      link: '/${localeIndex}/doc/installation'
 
   footer:
-    message: 'Released under the MIT License.'
+    message: 'Released under the GPL-3.0-or-later License.'
     copyright: 'Copyright © 2026-present Tecloid'

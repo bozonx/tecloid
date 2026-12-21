@@ -7,5 +7,5 @@ themeConfig:
     name: 'Tecloid'
     url: '${config.siteUrl}'
     logo: '${config.siteUrl}/img/home-logo.svg'
-  colorPicker: true
-  stylePicker: true
+  colorPicker: false
+  stylePicker: false
