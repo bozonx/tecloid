@@ -282,7 +282,7 @@ a GLIBC version absent in the guests. A package's version alone does not prove i
 Local VM location is saved in ignored `dev-files/vm/manual.json`:
 
 ```json
-{"vm_root": "/mnt/disk2/vm"}
+{"vm_root": "/path/to/vms"}
 ```
 
 You can override it with `TECLOID_VM_ROOT` or `--vm-root`. This directory contains
