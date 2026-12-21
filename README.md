@@ -91,8 +91,18 @@ UI scenarios, desktop checks and VM acceptance stands:
   - [Translations (i18n)](docs/i18n.md) & [UI principles](docs/ui-principles.md)
   - [Release](docs/release.md) — release flow, compatibility gate, artefacts
 - [Instructions for AI agents](AGENTS.md)
-- [Changelog](CHANGELOG.md) · [Security policy](SECURITY.md)
+- [Contributing](CONTRIBUTING.md) · [Changelog](CHANGELOG.md) · [Security policy](SECURITY.md)
 
 User documentation is published on the documentation site (`site/`).
 
-License: [GPL-3.0-or-later](LICENSE).
+## License and trademarks
+
+- **Source code:** [GPL-3.0-or-later](LICENSE).
+- **Trademarks and branding:** Use of the **Tecloid** name, logos, icons, and
+  official identifiers is governed by [TRADEMARK.md](TRADEMARK.md). Linux
+  distributions and community package repositories are welcome to package
+  unmodified Tecloid under its original name; unofficial publication in app
+  stores under the Tecloid brand is not permitted.
+- **Contributions:** Please read [CONTRIBUTING.md](CONTRIBUTING.md) and the
+  [Contributor License Agreement (CLA)](CLA.md) before submitting a pull
+  request.
