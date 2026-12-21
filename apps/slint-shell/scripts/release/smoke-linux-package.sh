@@ -1,7 +1,7 @@
 #!/bin/sh
 # Install a release package in a disposable container as root, check its files,
 # libraries and non-graphical commands, then remove it.
-# Usage: smoke-linux-package.sh <file.deb|file.rpm|file.tar.gz>
+# Usage: smoke-linux-package.sh <file.deb|file.rpm|file.pkg.tar.zst|file.tar.gz>
 set -eu
 
 package=$(realpath -- "$1")
@@ -43,6 +43,10 @@ case "$package" in
             zypper --non-interactive install --allow-unsigned-rpm "$package" desktop-file-utils AppStream
         fi
         ;;
+    *.pkg.tar.zst)
+        pacman -Sy --noconfirm --needed desktop-file-utils appstream >/dev/null
+        pacman -U --noconfirm "$package"
+        ;;
     *.tar.gz)
         pacman -Sy --noconfirm --needed fontconfig freetype2 libxkbcommon wayland \
             desktop-file-utils appstream >/dev/null
@@ -79,6 +83,7 @@ trap 'rm -rf -- "$work"' EXIT
 case "$package" in
     *.deb) dpkg-query -L tecloid > "$work/manifest" ;;
     *.rpm) rpm -ql tecloid > "$work/manifest" ;;
+    *.pkg.tar.zst) pacman -Qlq tecloid > "$work/manifest" ;;
 esac
 # Package managers list shared directories alongside package files.
 while IFS= read -r path; do
@@ -112,6 +117,13 @@ case "$package" in
         else zypper --non-interactive remove tecloid; fi
         if rpm -q tecloid >/dev/null; then
             echo 'RPM package is still installed' >&2
+            exit 1
+        fi
+        ;;
+    *.pkg.tar.zst)
+        pacman -R --noconfirm tecloid
+        if pacman -Q tecloid >/dev/null 2>&1; then
+            echo 'Arch package is still installed' >&2
             exit 1
         fi
         ;;

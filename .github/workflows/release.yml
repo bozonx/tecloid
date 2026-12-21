@@ -112,7 +112,7 @@ jobs:
           rpmlint artifacts/*.rpm
 
   smoke-packages:
-    name: Smoke / ${{ matrix.image }}
+    name: Smoke / ${{ matrix.image }} (${{ matrix.package }})
     needs: build-linux
     if: ${{ !cancelled() && needs.build-linux.result == 'success' }}
     runs-on: ubuntu-latest
@@ -127,6 +127,7 @@ jobs:
           - { image: 'ubuntu:24.04', package: '*.deb' }
           - { image: 'fedora:latest', package: '*.rpm' }
           - { image: 'opensuse/tumbleweed', package: '*.rpm' }
+          - { image: 'archlinux:latest', package: '*.pkg.tar.zst' }
           - { image: 'archlinux:latest', package: '*.tar.gz' }
     steps:
       - name: Checkout
@@ -185,6 +186,7 @@ jobs:
             artifacts/*.tar.gz
             artifacts/*.deb
             artifacts/*.rpm
+            artifacts/*.pkg.tar.zst
             artifacts/*.tar.xz
 
       - name: Create draft release

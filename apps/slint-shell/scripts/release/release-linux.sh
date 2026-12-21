@@ -1,6 +1,6 @@
 #!/bin/sh
-# Build every Linux release artifact (tar.gz, deb, rpm, vendored sources,
-# SHA256SUMS) into <cargo-target>/release-artifacts. Needs nfpm in PATH.
+# Build every Linux release artifact (tar.gz, deb, rpm, pkg.tar.zst, vendored
+# sources, SHA256SUMS) into <cargo-target>/release-artifacts. Needs nfpm in PATH.
 set -eu
 
 repo_dir=$(CDPATH= cd -- "$(dirname -- "$0")/../../../.." && pwd)
@@ -41,6 +41,8 @@ VERSION=$version nfpm package -f "$staging/nfpm.yaml" -p deb \
     -t "$out/tecloid_${version}_amd64.deb"
 VERSION=$version nfpm package -f "$staging/nfpm.yaml" -p rpm \
     -t "$out/tecloid-$version-1.x86_64.rpm"
+VERSION=$version nfpm package -f "$staging/nfpm.yaml" -p archlinux \
+    -t "$out/tecloid-$version-1-x86_64.pkg.tar.zst"
 
 # Offline distribution builds and the GPL source offer need every dependency.
 vendor_name="tecloid-$version-vendor"
@@ -51,5 +53,5 @@ cargo vendor --locked --versioned-dirs "$staging/$vendor_name/vendor" \
     > "$staging/$vendor_name/.cargo/config.toml"
 tar -cJf "$out/$vendor_name.tar.xz" -C "$staging" "$vendor_name"
 
-(cd -- "$out" && sha256sum -- *.tar.gz *.deb *.rpm *.tar.xz > SHA256SUMS)
+(cd -- "$out" && sha256sum -- *.tar.gz *.deb *.rpm *.pkg.tar.zst *.tar.xz > SHA256SUMS)
 echo "Release artifacts: $out"

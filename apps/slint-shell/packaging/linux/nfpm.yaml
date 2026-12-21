@@ -1,4 +1,4 @@
-# deb and rpm packages built by nfpm from the release binary; built by
+# deb, rpm and archlinux packages built by nfpm from the release binary; built by
 # scripts/release/release-linux.sh, which substitutes @BINARY@ and @CHANGELOG@
 # (nfpm does not expand variables in paths) and passes VERSION in the environment.
 name: tecloid
@@ -86,6 +86,10 @@ contents:
     type: license
     file_info: { mode: 0644 }
     packager: rpm
+  - src: LICENSE
+    dst: /usr/share/licenses/tecloid/LICENSE
+    file_info: { mode: 0644 }
+    packager: archlinux
 
 scripts:
   postinstall: apps/slint-shell/packaging/linux/scripts/postinstall.sh
@@ -115,6 +119,19 @@ overrides:
     recommends:
       - xdg-desktop-portal
       - xdotool
+  archlinux:
+    depends:
+      - glibc
+      - gcc-libs
+      - libxkbcommon
+      - fontconfig
+      - freetype2
+      - wayland
+
+archlinux:
+  packager: bozonx <bozonx@users.noreply.github.com>
+  scripts:
+    postupgrade: apps/slint-shell/packaging/linux/scripts/postinstall.sh
 
 rpm:
   group: Applications/System

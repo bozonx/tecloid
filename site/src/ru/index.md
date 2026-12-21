@@ -197,7 +197,7 @@ blocks:
     width: default
     eyebrow: Установка
     title: Готов к работе сразу после установки
-    text: Пакеты .deb и .rpm для Linux сами настраивают правила доступа к устройствам ввода — перезагрузка и ручная правка групп не требуются. Для Windows 11 доступна портативная сборка, не требующая установки.
+    text: Пакеты .deb, .rpm и .pkg.tar.zst для Linux сами настраивают правила доступа к устройствам ввода — перезагрузка и ручная правка групп не требуются. Для Windows 11 доступна портативная сборка, не требующая установки.
     items:
       - label: Debian / Ubuntu / Mint
         lang: bash
@@ -211,12 +211,16 @@ blocks:
         lang: bash
         code: sudo zypper install ./tecloid-*.rpm
         caption: Поддерживаются openSUSE Tumbleweed и Leap 16 (KDE Plasma 6 и GNOME).
-      - label: Arch / .tar.gz
+      - label: Arch / Manjaro
+        lang: bash
+        code: sudo pacman -U ./tecloid-*.pkg.tar.zst
+        caption: Arch Linux, EndeavourOS, CachyOS, Manjaro. Автоматически настраивает доступ к /dev/uinput для текущей локальной сессии.
+      - label: Другие / .tar.gz
         lang: bash
         code: |
           ./install-linux.sh
           ./install-linux.sh permissions
-        caption: Устанавливает бинарник в ~/.local без sudo; команда permissions один раз добавляет правило udev.
+        caption: "Для Bazzite, атомарных сборок и других дистрибутивов: ставит бинарник в ~/.local без sudo; команда permissions один раз добавляет правило udev."
       - label: Windows 11
         lang: text
         code: Распакуйте ZIP-архив из GitHub Releases и запустите tecloid.exe

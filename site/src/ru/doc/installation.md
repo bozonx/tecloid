@@ -20,11 +20,12 @@ Tecloid поддерживается в **Linux** с распространён�
 | Debian, Ubuntu, Kubuntu, Linux Mint, Pop!\_OS, Zorin OS, Elementary OS, KDE neon, MX Linux, TUXEDO OS | `.deb`    | `sudo apt install ./tecloid_*.deb`               |
 | Fedora                                                                                                | `.rpm`    | `sudo dnf install ./tecloid-*.rpm`               |
 | openSUSE                                                                                              | `.rpm`    | `sudo zypper install ./tecloid-*.rpm`            |
-| Arch Linux, EndeavourOS, CachyOS, Manjaro, Bazzite                                                    | `.tar.gz` | См. [установку из архива](#install-from-archive) |
+| Arch Linux, EndeavourOS, CachyOS, Manjaro                                                             | `.pkg.tar.zst` | `sudo pacman -U ./tecloid-*.pkg.tar.zst`         |
+| Bazzite, Fedora Silverblue / Kinoite и другие дистрибутивы                                            | `.tar.gz`      | См. [установку из архива](#install-from-archive) |
 
 
 ::: info ℹ️ После установки из пакета всё будет готово к использованию
-Пакеты `.deb` и `.rpm` при установке автоматически настраивают доступ к устройствам для переназначения клавиш, всё будет работать сразу после установки без перезагрузки.
+Пакеты `.deb`, `.rpm` и `.pkg.tar.zst` при установке автоматически настраивают доступ к устройствам для переназначения клавиш, всё будет работать сразу после установки без перезагрузки.
 
 Если у вас GNOME и вы после установки пакета не видите значок Tecloid в трее, то установите или включите AppIndicator. См. [Значок Tecloid в верхней панели GNOME](#gnome-tray-icon).
 :::
@@ -63,7 +64,7 @@ Tecloid поддерживается в **Linux** с распространён�
 
 ##### Значок Tecloid в верхней панели GNOME {#gnome-tray-icon}
 
-Значок Tecloid и его меню в GNOME показывает отдельное расширение **AppIndicator and KStatusNotifierItem Support**. При установке Tecloid из `.deb`, `.rpm` или архива AppIndicator автоматически не устанавливается. Если он уже установлен и включён, дополнительных действий не требуется.
+Значок Tecloid и его меню в GNOME показывает отдельное расширение **AppIndicator and KStatusNotifierItem Support**. При установке Tecloid из `.deb`, `.rpm`, `.pkg.tar.zst` или архива AppIndicator автоматически не устанавливается. Если он уже установлен и включён, дополнительных действий не требуется.
 
 Чтобы установить расширение, выполните:
 
@@ -75,7 +76,7 @@ Tecloid поддерживается в **Linux** с распространён�
 
 #### X11
 
-При установке из `.deb` или `.rpm` утилита `xdotool` подтягивается автоматически через рекомендуемые зависимости. При установке из архива `.tar.gz` для ввода текста (`text:`) в сеансе X11 установите `xdotool` вручную:
+При установке из `.deb` или `.rpm` утилита `xdotool` подтягивается автоматически через рекомендуемые зависимости. При установке из `.pkg.tar.zst` или архива `.tar.gz` для ввода текста (`text:`) в сеансе X11 установите `xdotool` вручную:
 
 - **Debian, Ubuntu, Linux Mint** — `sudo apt install xdotool`
 - **Fedora** — `sudo dnf install xdotool`
@@ -85,7 +86,7 @@ Tecloid поддерживается в **Linux** с распространён�
 
 ### Обновление и удаление приложения
 
-Пакеты `.deb` и `.rpm` обновляются и удаляются обычным менеджером пакетов.
+Пакеты `.deb`, `.rpm` и `.pkg.tar.zst` обновляются и удаляются обычным менеджером пакетов.
 
 Для обновления Tecloid, установленного из архива, выйдите из программы и запустите `install-linux.sh` из распакованного архива с новой версией приложения.
 
