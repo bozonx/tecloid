@@ -55,6 +55,9 @@ case "$package" in
         prefix="$work/prefix"
         TECLOID_INSTALL_PREFIX=$prefix sh "$work"/tecloid-*/install-linux.sh
         check_binary "$prefix/bin/tecloid"
+        # Re-run installer to exercise the archive upgrade path.
+        TECLOID_INSTALL_PREFIX=$prefix sh "$work"/tecloid-*/install-linux.sh
+        check_binary "$prefix/bin/tecloid"
         desktop-file-validate "$prefix/share/applications/$app_id.desktop"
         validate_metainfo "$prefix/share/metainfo/$app_id.metainfo.xml"
         TECLOID_INSTALL_PREFIX=$prefix sh "$prefix/lib/$app_id/install-linux.sh" uninstall
@@ -103,6 +106,18 @@ cp "$fixtures/config.v1.defaults.linux.json" "$config"
 cp "$fixtures/keymap.v1.json" "$keymap"
 chown -R "$test_user" "$test_home"
 sha256sum "$config" "$keymap" > "$work/user-data.sha256"
+
+# Reinstall over the existing installation to exercise the upgrade path.
+case "$package" in
+    *.deb) apt-get install -y -qq --reinstall "$package" >/dev/null ;;
+    *.rpm)
+        if command -v dnf >/dev/null 2>&1; then dnf reinstall -y -q "$package"
+        else zypper --non-interactive install --force --allow-unsigned-rpm "$package"; fi
+        ;;
+    *.pkg.tar.zst) pacman -U --noconfirm "$package" ;;
+esac
+check_binary /usr/bin/tecloid
+sha256sum -c "$work/user-data.sha256"
 
 case "$package" in
     *.deb)

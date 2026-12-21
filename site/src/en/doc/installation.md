@@ -54,11 +54,13 @@ Make sure these dependencies are installed (most systems already have them):
 
 #### GNOME
 
-When installing from the archive on GNOME, you also need to install the Tecloid extension so it can read the active window and keyboard layout and run system actions:
+On GNOME (whether installed from a package or the archive), install the Tecloid Shell extension so it can read the active window and keyboard layout and run system actions:
 
-1. Run `install-gnome-extension.sh`
+1. Run `/usr/share/tecloid/install-gnome-extension.sh` (for `.deb`, `.rpm`, `.pkg.tar.zst`) or `./install-gnome-extension.sh` (from the extracted `.tar.gz` archive)
 2. Log out and log back in
 3. Enable the extension: `gnome-extensions enable tecloid@bozonx.dev`
+
+When updating Tecloid to a release that updates the extension, re-run step 1 and log out and back in. To remove the extension, run the same script with `uninstall`.
 
 ##### Tecloid icon in the GNOME top bar {#gnome-tray-icon}
 

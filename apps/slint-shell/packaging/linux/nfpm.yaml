@@ -127,6 +127,9 @@ overrides:
       - fontconfig
       - freetype2
       - wayland
+    recommends:
+      - xdg-desktop-portal
+      - xdotool
 
 archlinux:
   packager: bozonx <bozonx@users.noreply.github.com>

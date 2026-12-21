@@ -7,8 +7,8 @@ window, a system tray icon, and Emoji / Quick actions popups.
 
 Supported Linux environments include **KDE Plasma 6 and GNOME on Wayland**
 (GNOME requires the bundled Shell extension) and **Cinnamon on X11**. Windows 11
-has a mapper backend and a local portable build. GitHub releases ship Linux
-packages. macOS is outside the current support scope. See
+has a mapper backend and a portable x64 ZIP. GitHub releases ship Linux
+packages and the Windows ZIP. macOS is outside the current support scope. See
 [platforms](docs/platforms.md) for the full capability matrix.
 
 ## Capabilities
