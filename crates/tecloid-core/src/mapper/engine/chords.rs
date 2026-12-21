@@ -90,7 +90,8 @@ impl Engine {
                             || buffered.contains(member)
                             || self.chord_member_ready(keys, *member, at)
                     })
-                    && (!is_shortcut_chord(keys) || self.only_chord_modifiers_held(keys))
+                    && (!(is_shortcut_chord(keys) || self.is_layer_shortcut_chord(keys))
+                        || self.only_chord_modifiers_held(keys))
             })
             .max_by_key(|(keys, _)| keys.len())
             .cloned()
@@ -102,12 +103,55 @@ impl Engine {
     /// A modifier can be held before the other keys of a chord, as in an
     /// ordinary shortcut. Chords made entirely of modifiers still time out.
     fn chord_member_ready(&self, keys: &[KeyCode], member: KeyCode, at: Instant) -> bool {
+        let acts_as_layer_mod =
+            self.is_layer_shortcut_chord(keys) && self.is_layer_trigger_key(member);
         self.physical_down.contains(&member)
             && self.press_at.get(&member).is_some_and(|pressed| *pressed <= at)
-            && !self.chord_member_leaked(member)
-            && ((self.holds_modifier_for_chord(member)
-                && keys.iter().any(|key| !is_modifier_key(*key)))
+            && (acts_as_layer_mod || !self.chord_member_leaked(member))
+            && (acts_as_layer_mod
+                || (self.holds_modifier_for_chord(member)
+                    && keys.iter().any(|key| !is_modifier_key(*key)))
                 || !self.chord_member_late(member, at))
+    }
+
+    /// True when `key` is a non-modifier key whose active rule holds a layer.
+    fn is_layer_trigger_key(&self, key: KeyCode) -> bool {
+        !is_modifier_key(key)
+            && self
+                .active_rule_for_key(key)
+                .is_some_and(|rule| rule.layer_id.is_some())
+    }
+
+    /// A modifier + held layer trigger + single main key (e.g. `Shift+Tab+KeyQ`
+    /// where `Tab` holds a layer): acts like a shortcut over that layer rather
+    /// than a simultaneous key combo, so the layer trigger may be held across
+    /// multiple presses and is not subject to the combo window.
+    fn is_layer_shortcut_chord(&self, keys: &[KeyCode]) -> bool {
+        let mut has_mod = false;
+        let mut has_layer = false;
+        let mut main_keys = 0;
+        for &key in keys {
+            if self.holds_modifier_for_chord(key) {
+                has_mod = true;
+            } else if self.is_layer_trigger_key(key) {
+                has_layer = true;
+            } else {
+                main_keys += 1;
+            }
+        }
+        has_mod && has_layer && main_keys == 1
+    }
+
+    /// True when the topmost active layer was activated by a key in `keys`.
+    fn top_layer_owned_by(&self, keys: &[KeyCode]) -> bool {
+        let Some(top) = self.layers.top() else {
+            return false;
+        };
+        self.layers
+            .triggers
+            .get(top)
+            .and_then(|triggers| triggers.last())
+            .is_some_and(|trigger| keys.contains(&trigger.key))
     }
 
     /// True when `member` is a physical modifier that still holds a modifier
@@ -142,7 +186,8 @@ impl Engine {
         let has_main_key = keys.iter().any(|key| !is_modifier_key(*key));
         self.keymap.chord_rules.iter().any(|(longer, rule)| {
             // A shortcut's modifiers come before its main key, never after.
-            !(has_main_key && is_shortcut_chord(longer))
+            !(has_main_key
+                && (is_shortcut_chord(longer) || self.is_layer_shortcut_chord(longer)))
                 && longer.len() > keys.len()
                 && keys.iter().all(|key| longer.contains(key))
                 && self.chord_eligible(longer, rule)
@@ -176,11 +221,31 @@ impl Engine {
         // A completed chord is a different trigger from any member's
         // pending single tap, even inside that member's double-tap window.
         self.flush_waiting_second(at, out);
-        let owner = keys[0];
+        let layer_shortcut = self.is_layer_shortcut_chord(&keys);
+        let mut chord_members = Vec::with_capacity(keys.len());
         let mut suppressed = Vec::new();
         self.decision_buffer
             .retain(|event| !keys.contains(&event.key));
         for member in &keys {
+            // In a modified layer shortcut (`Shift+Tab+KeyQ`), keep the layer
+            // trigger holding its layer so further layer presses or repeated
+            // shortcuts continue to work while it stays down.
+            if layer_shortcut
+                && self.is_layer_trigger_key(*member)
+                && let Some(pending) = self.pending.get_mut(member)
+                && pending.rule.layer_id.is_some()
+            {
+                let needs_commit = !matches!(pending.phase, RulePhase::HoldActive);
+                let hold_rule = needs_commit.then(|| pending.rule.clone());
+                pending.phase = RulePhase::HoldActive;
+                if let Some(hold_rule) = hold_rule {
+                    self.commit_hold_with(&hold_rule, *member, out);
+                }
+                self.layers.used = true;
+                self.layers.presses += 1;
+                self.layers.top_presses += 1;
+                continue;
+            }
             self.long_holds.remove(member);
             let pending = self.pending.remove(member);
             if let Some(pending) = pending
@@ -194,8 +259,10 @@ impl Engine {
             self.release_emitted(*member, out);
             self.virt.oneshot.remove(member);
             self.chords.consumed.insert(*member);
+            chord_members.push(*member);
         }
-        self.chords.active.insert(owner, keys);
+        let owner = chord_members[0];
+        self.chords.active.insert(owner, chord_members);
         self.chords.suppressed.insert(owner, suppressed);
         self.start_rule(owner, rule, at, out);
         self.drain_decision_buffer(at, out);
@@ -276,7 +343,9 @@ impl Engine {
     /// they act unless the top layer maps one of their members. They never
     /// reuse a key owned by an active chord and obey the rule's conditions.
     pub(super) fn chord_eligible(&self, keys: &[KeyCode], rule: &RuleEntry) -> bool {
-        keys.iter().all(|member| self.lookup_mapping(*member).is_none())
+        let owns_top_layer =
+            self.is_layer_shortcut_chord(keys) && self.top_layer_owned_by(keys);
+        (owns_top_layer || keys.iter().all(|member| self.lookup_mapping(*member).is_none()))
             && !keys
                 .iter()
                 .any(|member| self.chords.consumed.contains(member))
@@ -336,7 +405,10 @@ impl Engine {
     pub(super) fn starts_trigger_chord(&self, key: KeyCode) -> bool {
         !is_modifier_key(key)
             && self.keymap.chord_rules.iter().any(|(keys, rule)| {
-                keys.contains(&key) && !is_shortcut_chord(keys) && self.chord_eligible(keys, rule)
+                keys.contains(&key)
+                    && !is_shortcut_chord(keys)
+                    && !self.is_layer_shortcut_chord(keys)
+                    && self.chord_eligible(keys, rule)
             })
     }
 

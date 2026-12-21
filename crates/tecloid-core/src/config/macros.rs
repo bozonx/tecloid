@@ -101,8 +101,7 @@ pub fn validate(config: &ResolvedAppConfig, item: &Macro) -> Result<(), ConfigEr
 }
 
 pub(crate) fn validate_step(config: &ResolvedAppConfig, raw: &str) -> Result<(), ConfigError> {
-    let raw = raw.trim();
-    if raw.is_empty() {
+    if raw.trim().is_empty() {
         return Ok(());
     }
     let action = Action::parse(Some(raw));
@@ -571,5 +570,14 @@ mod tests {
         assert!(usage(&renamed, "a").is_empty());
         assert_eq!(usage(&config, "a").len(), 4);
         assert!(analyze(&renamed).errors.iter().all(Option::is_none));
+    }
+
+    #[test]
+    fn validate_step_rejects_whitespace_around_prefixes() {
+        let config =
+            ResolvedAppConfig::from_parts(Default::default(), KeymapPreset::initial(), None);
+        assert!(validate_step(&config, " macro:a").is_err());
+        assert!(validate_step(&config, " sys:copy").is_err());
+        assert!(validate_step(&config, "text:  spaces ").is_ok());
     }
 }

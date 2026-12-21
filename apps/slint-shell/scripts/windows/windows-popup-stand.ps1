@@ -32,7 +32,7 @@ try {
             if (-not $ready) { Start-Sleep -Milliseconds 100 }
         } while (-not $ready)
         Assert-WindowsTestOwner $process
-        $metadata = @{ pid = $process.Id; port = $env:TECLOID_PORT; keymap = $env:TECLOID_DEV_DIR; exe = $exe } |
+        $metadata = @{ pid = $process.Id; pipe = $env:TECLOID_PIPE; keymap = $env:TECLOID_DEV_DIR; exe = $exe } |
             ConvertTo-Json -Compress
         $readyPath = Join-Path $Output 'ready.json'
         [IO.File]::WriteAllText("$readyPath.tmp", $metadata, $encoding)

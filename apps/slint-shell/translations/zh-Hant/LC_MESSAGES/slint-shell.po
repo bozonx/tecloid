@@ -88,6 +88,9 @@ msgstr "結束"
 msgid "Settings"
 msgstr "設定"
 
+msgid "Open Tecloid"
+msgstr "開啟 Tecloid"
+
 msgid "Mapper on / off"
 msgstr "映射器開/關"
 
@@ -433,8 +436,8 @@ msgstr "頁面名稱"
 msgid "Untitled"
 msgstr "未命名"
 
-msgid "Emoji cells accept at most 100 Unicode code points."
-msgstr "表情符號儲存格最多接受 100 個 Unicode 碼位。"
+msgid "Emoji cells accept at most 64 KiB of UTF-8 text."
+msgstr "表情符號儲存格最多接受 64 KiB 的 UTF-8 文字。"
 
 msgid "Command ID: 1–64 letters, digits, underscores or hyphens."
 msgstr "指令 ID：1–64 個字母、數字、底線或連字號。"
@@ -2007,8 +2010,8 @@ msgstr "工作目錄（預設為主目錄）"
 msgid "Text to type when the action is invoked:"
 msgstr "呼叫操作時要輸入的文字："
 
-msgid "Enter literal text without the text: prefix. Line breaks, spaces and tabs are preserved. On Linux, text is inserted into the active application via the desktop portal; permission may be required. Text injection by the mapper is not implemented on macOS."
-msgstr "輸入不帶 text: 字首的原樣文字。換行、空格和製表符會被保留。在 Linux 上，文字透過桌面門戶插入到活動應用中；可能需要授權。macOS 上尚未實現映射器的文字輸入。"
+msgid "Enter literal text without the text: prefix. Line breaks, spaces, tabs and any Unicode characters (including emoji) are preserved, up to 64 KiB UTF-8. On Linux, the text input method is configured in Settings → Mapper → Text input."
+msgstr "請直接輸入文字，不要包含 text: 前綴。換行符號、空格、定位字元以及包含表情符號在內的任意 Unicode 字元都會保留，最大支援 64 KiB UTF-8。在 Linux 上，可在 設定 → 映射器 → 文字輸入 中設定輸入方式。"
 
 msgid ""
 "Commands run with sh -lc in the background. The mapper does not wait for "
@@ -2378,8 +2381,8 @@ msgstr "ydotool"
 msgid "xdotool"
 msgstr "xdotool"
 
-msgid "Types with the current keyboard layout, or pastes the whole text when a character is unavailable. Paste requires Wayland, clipboard access and a supported paste shortcut. A large or slow clipboard can prevent paste. Cancels when a detected destination changes."
-msgstr "使用當前鍵盤佈局輸入，或在某個字元無法輸入時貼上整段文字。貼上需要 Wayland、剪貼簿訪問許可權和受支援的貼上快捷鍵。剪貼簿過大或過慢可能導致無法貼上。檢測到的目標發生變化時會取消。"
+msgid "Types with the current keyboard layout, or pastes the whole text when a character is unavailable, the text has 32 or more characters, or it spans multiple lines. Paste requires Wayland, clipboard access and a supported paste shortcut. A large or slow clipboard can prevent paste. Cancels when a detected destination changes."
+msgstr "使用目前鍵盤配置輸入，或在某個字元無法使用、文字達到 32 個或更多字元或包含多行時貼上整段文字。貼上需要 Wayland、剪貼簿存取權限和受支援的貼上快捷鍵。剪貼簿過大或過慢可能會阻止貼上。偵測到目標視窗變更時會取消。"
 
 msgid "Types only through libei using the current keyboard layout and Caps Lock state. Skips text with unavailable characters. Requires portal permission. Cancels when a detected destination changes."
 msgstr "僅透過 libei，使用當前鍵盤佈局和大寫鎖定狀態輸入。跳過含有無法輸入字元的文字。需要門戶授權。檢測到的目標發生變化時會取消。"
@@ -3039,7 +3042,7 @@ msgid ""
 msgstr "未知的操作型別。它可能來自更新版本的應用。"
 
 msgid "Keymap: {}"
-msgstr "Keymap：{}"
+msgstr "按鍵對應：{}"
 
 msgid "Select All"
 msgstr "全選"
@@ -3595,8 +3598,8 @@ msgstr "已儲存的文字輸入方式在此工作階段中無法使用。"
 msgid "These shortcuts apply to the Paste action. EIS sends text directly, including in terminals."
 msgstr "這些快捷鍵用於「貼上」動作。EIS 會直接傳送文字，在終端機中也是如此。"
 
-msgid "Sends up to 254 UTF-8 bytes directly. Requires a KDE Wayland session with EIS text support and portal permission."
-msgstr "直接傳送最多 254 位元組的 UTF-8 文字。需要支援 EIS 文字的 KDE Wayland 工作階段與入口網站權限。"
+msgid "Sends UTF-8 text directly without using the clipboard. Requires a KDE Wayland session with EIS text support and portal permission."
+msgstr "直接傳送 UTF-8 文字而不使用剪貼簿。需要支援 EIS 文字的 KDE Wayland 工作階段和入口網站權限。"
 
 msgid "Not suitable"
 msgstr "不適用"

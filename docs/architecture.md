@@ -51,18 +51,21 @@ UI, it belongs in `tecloid-core`. The core never calls Slint.
 
 ## Processes
 
-One binary, three roles:
+One binary hosts the application roles:
 
-1. **Settings process** (no arguments): tray, settings window, mapper, watchers,
-   winit popups, IPC server. A second launch without arguments opens settings
-   of the process at the same IPC endpoint. On Unix, the settings process also
-   locks its settings directory, so parallel instances require separate
-   endpoints and separate settings directories.
+1. **Settings process** (no arguments or `--minimized`): tray, settings window,
+   mapper, watchers, winit popups, IPC server. A repeated launch without
+   arguments opens settings in the process at the same IPC endpoint;
+   `--minimized` starts in the tray (or leaves a running instance as it is). On
+   Unix, the settings process also locks its settings directory, so parallel
+   instances require separate endpoints and separate settings directories.
 2. **Spell worker** (`--spell-worker`): both layer-shell popups in a child
-   process, used with `TECLOID_POPUPS=auto|spell`. The parent restarts it at most
-   three times a minute and restores theme and language; the worker exits on
-   parent exit or stdin EOF.
-A repeated launch opens Settings in the running instance over IPC.
+   process, used with `TECLOID_POPUPS=auto|spell` on Linux. The parent restarts
+   it at most three times a minute and restores theme and language; the worker
+   exits on parent exit or stdin EOF.
+
+On Windows, the same binary also dispatches the private input guard before UI or
+config startup.
 
 On Linux the mapper holds an account-wide file lock across runtime directories.
 On Windows it holds a named mutex. This keeps keyboard grabs exclusive even
@@ -72,9 +75,10 @@ when multiple settings processes run.
 
 - Linux/macOS: Unix socket in a private `0700` directory
   (`$XDG_RUNTIME_DIR/tecloid-slint-shell/`, or `<temp>/tecloid-slint-shell-<uid>/`).
-- Windows: loopback TCP `127.0.0.1:43176` (`TECLOID_PORT`), every request signed
-  with a token from `%LOCALAPPDATA%\tecloid-slint-shell\ipc-token` (or the
-  `TECLOID_DEV_DIR` tree).
+- Windows: per-user named pipe (`\\.\pipe\tecloid-slint-shell-<sid>`, or
+  `\\.\pipe\<TECLOID_PIPE>`) created with `FILE_FLAG_FIRST_PIPE_INSTANCE`,
+  `PIPE_REJECT_REMOTE_CLIENTS`, and a protected DACL granting access only to
+  the current user SID.
 - Wire format: one JSON line with a text command; reply `queued` or `error: …`.
   `queued` means accepted by the target's queue, not executed. Action errors are
   delivered through events and notifications.
@@ -88,8 +92,8 @@ when multiple settings processes run.
   current config. The UI thread never waits on the socket.
 
 Launch options, popup commands and the wire format are a public contract (see
-[AGENTS.md](../AGENTS.md#compatibility-contract)). Syntax: `USAGE` in
-`src/command.rs`. Repository test scripts use the wire format directly for lifecycle
+[AGENTS.md](../AGENTS.md#compatibility-contract)). Launch syntax: `USAGE` in
+`src/lib.rs`. Repository test scripts use the wire format directly for lifecycle
 and appearance checks.
 
 ## Configuration flow
@@ -169,9 +173,10 @@ once in `src/app/mapper.rs` and posts to the Slint event loop.
   dispatch. An explicitly selected method must either perform the operation or
   report its failure through `CoreEvent::TextInputFailed`. Only the explicit
   libei + clipboard mode may switch mechanisms: if the active keymap cannot
-  represent the entire string, paste it once before typing any characters.
+  represent the entire string, the text has 32 or more characters, or it spans
+  multiple lines, paste it once before typing any characters.
   A lost focus, timeout, denied permission or partial write must end the job.
-- **Text input** (`text_input/`): jobs ≤ 1 MiB, ≤ 16 queued, 15 s queue age,
+- **Text input** (`text_input/`): jobs ≤ 64 KiB, ≤ 16 queued, 15 s queue age,
   15 s without progress. Keys pressed after a `text:` wait until it is typed
   (dropped after 4 s with a notice). The destination window is captured with the
   job and rechecked before input; see [platforms.md](platforms.md#text-input).

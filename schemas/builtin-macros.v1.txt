@@ -2,21 +2,21 @@ copyLineText: sys:moveToLineStart | sys:selectToLineEnd | sys:copy | sys:moveToL
 copyToLineEnd: sys:selectToLineEnd | sys:copy | sys:moveToLineEnd
 copyToLineStart: sys:selectToLineStart | sys:copy | sys:moveToLineStart
 copyWord: sys:moveWordRight | sys:selectWordLeft | sys:copy | ArrowLeft
-cutLine: sys:moveToLineStart | sys:selectToLineEnd | sys:cut | Delete
 cutLineText: sys:moveToLineStart | sys:selectToLineEnd | sys:cut
 cutToLineEnd: sys:selectToLineEnd | sys:cut
 cutToLineStart: sys:selectToLineStart | sys:cut
+cutWholeLine: sys:moveToLineStart | sys:selectToLineEnd | sys:cut | Delete
 cutWord: sys:moveWordRight | sys:selectWordLeft | sys:cut
 duplicateLine: sys:moveToLineEnd | sys:selectToLineStart | sys:copy | sys:moveToLineEnd | Enter | sys:paste
-goTo5LinesDown: ArrowDown | ArrowDown | ArrowDown | ArrowDown | ArrowDown
-goTo5LinesUp: ArrowUp | ArrowUp | ArrowUp | ArrowUp | ArrowUp
-goToNextLineEnd: ArrowDown | sys:moveToLineEnd
-goToNextLineStart: ArrowDown | sys:moveToLineStart
-goToPreviousLineEnd: ArrowUp | sys:moveToLineEnd
-goToPreviousLineStart: ArrowUp | sys:moveToLineStart
 insertEmptyLineAbove: sys:moveToLineStart | Enter | ArrowUp
 insertEmptyLineBelow: sys:moveToLineEnd | Enter
 insertSpaceAfterNextChar: ArrowRight | Space
+move5LinesDown: ArrowDown | ArrowDown | ArrowDown | ArrowDown | ArrowDown
+move5LinesUp: ArrowUp | ArrowUp | ArrowUp | ArrowUp | ArrowUp
+moveToNextLineEnd: ArrowDown | sys:moveToLineEnd
+moveToNextLineStart: ArrowDown | sys:moveToLineStart
+moveToPreviousLineEnd: ArrowUp | sys:moveToLineEnd
+moveToPreviousLineStart: ArrowUp | sys:moveToLineStart
 pasteOnNewLineAbove: sys:moveToLineStart | Enter | ArrowUp | sys:paste
 pasteOnNewLineBelow: sys:moveToLineEnd | Enter | sys:paste
 replaceLineTextWithClipboard: sys:moveToLineStart | sys:selectToLineEnd | sys:paste

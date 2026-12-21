@@ -1135,6 +1135,14 @@ mod tests {
         for (detail, id) in [
             ("clipboard is too large to preserve", "text-clipboard-limit"),
             (
+                "Windows clipboard is too large to preserve",
+                "text-clipboard-limit",
+            ),
+            (
+                "too many Windows clipboard formats to preserve",
+                "text-clipboard-limit",
+            ),
+            (
                 "saving clipboard timed out; clipboard left unchanged",
                 "text-clipboard-limit",
             ),
@@ -1148,6 +1156,10 @@ mod tests {
             ),
             (
                 "clipboard text transfer did not complete in time",
+                "text-clipboard-not-consumed",
+            ),
+            (
+                "the focused app did not read the clipboard",
                 "text-clipboard-not-consumed",
             ),
             (

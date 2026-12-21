@@ -91,6 +91,9 @@ msgstr "Выход"
 msgid "Settings"
 msgstr "Настройки"
 
+msgid "Open Tecloid"
+msgstr "Открыть Tecloid"
+
 msgid "Mapper on / off"
 msgstr "Mapper вкл / выкл"
 
@@ -444,8 +447,8 @@ msgstr "Название страницы"
 msgid "Untitled"
 msgstr "Без названия"
 
-msgid "Emoji cells accept at most 100 Unicode code points."
-msgstr "Ячейка эмоджи вмещает не более 100 кодовых точек Unicode."
+msgid "Emoji cells accept at most 64 KiB of UTF-8 text."
+msgstr "Ячейка эмоджи вмещает не более 64 КиБ текста UTF-8."
 
 msgid "Command ID: 1–64 letters, digits, underscores or hyphens."
 msgstr "ID команды: 1–64 латинских буквы, цифры, подчёркивания или дефисы."
@@ -1946,8 +1949,8 @@ msgstr "Рабочая папка (по умолчанию домашняя)"
 msgid "Text to type when the action is invoked:"
 msgstr "Текст который будет напечатан при вызове действия:"
 
-msgid "Enter literal text without the text: prefix. Line breaks, spaces and tabs are preserved. On Linux, text is inserted into the active application via the desktop portal; permission may be required. Text injection by the mapper is not implemented on macOS."
-msgstr "Введите текст без префикса text:. Переносы строк, пробелы и табуляция сохраняются. На Linux текст вставляется в активное приложение через портал рабочего стола; может потребоваться разрешение. Ввод текста через маппер на macOS пока не реализован."
+msgid "Enter literal text without the text: prefix. Line breaks, spaces, tabs and any Unicode characters (including emoji) are preserved, up to 64 KiB UTF-8. On Linux, the text input method is configured in Settings → Mapper → Text input."
+msgstr "Введите текст напрямую, без префикса text:. Переносы строк, пробелы, табуляция и любые символы Unicode (включая эмодзи) сохраняются, до 64 КиБ UTF-8. В Linux способ ввода настраивается в Настройки → Маппер → Ввод текста."
 
 msgid "Commands run with sh -lc in the background. The mapper does not wait for completion or collect output. An empty name uses the command itself as its label. The working directory defaults to your home folder; scripts need execute permission. Command execution must be enabled in settings."
 msgstr "Команды запускаются через sh -lc в фоне. Mapper не ждёт завершения и не собирает вывод. Если название пустое, используется сама команда. По умолчанию рабочая папка — домашняя; скрипту нужны права на выполнение. Выполнение команд должно быть включено в настройках."
@@ -2272,8 +2275,8 @@ msgstr "ydotool"
 msgid "xdotool"
 msgstr "xdotool"
 
-msgid "Types with the current keyboard layout, or pastes the whole text when a character is unavailable. Paste requires Wayland, clipboard access and a supported paste shortcut. A large or slow clipboard can prevent paste. Cancels when a detected destination changes."
-msgstr "Вводит текст в текущей раскладке или вставляет его целиком, если символ недоступен. Для вставки нужны Wayland, доступ к буферу и поддерживаемое сочетание. Большой или медленный буфер может помешать вставке. При обнаруженной смене целевого окна ввод отменяется."
+msgid "Types with the current keyboard layout, or pastes the whole text when a character is unavailable, the text has 32 or more characters, or it spans multiple lines. Paste requires Wayland, clipboard access and a supported paste shortcut. A large or slow clipboard can prevent paste. Cancels when a detected destination changes."
+msgstr "Вводит текст в текущей раскладке или вставляет его целиком, если символ недоступен, в тексте от 32 символов или несколько строк. Для вставки нужны Wayland, доступ к буферу и поддерживаемое сочетание. Большой или медленный буфер может помешать вставке. При обнаруженной смене целевого окна ввод отменяется."
 
 msgid "Types only through libei using the current keyboard layout and Caps Lock state. Skips text with unavailable characters. Requires portal permission. Cancels when a detected destination changes."
 msgstr "Вводит только через libei с учётом текущей раскладки и Caps Lock. Пропускает текст с недоступными символами. Требует разрешения портала. При обнаруженной смене целевого окна ввод отменяется."
@@ -2822,7 +2825,7 @@ msgid "Unknown action type. It may come from a newer version of the application.
 msgstr "Неизвестный тип действия. Возможно, он из более новой версии приложения."
 
 msgid "Keymap: {}"
-msgstr "Keymap: {}"
+msgstr "Карта клавиш: {}"
 
 msgid "Select All"
 msgstr "Выделить всё"
@@ -3375,8 +3378,8 @@ msgstr "Сохранённый способ ввода текста недост
 msgid "These shortcuts apply to the Paste action. EIS sends text directly, including in terminals."
 msgstr "Эти сочетания используются для действия «Вставить». EIS передаёт текст напрямую, в том числе в терминалах."
 
-msgid "Sends up to 254 UTF-8 bytes directly. Requires a KDE Wayland session with EIS text support and portal permission."
-msgstr "Отправляет до 254 байт UTF-8 напрямую. Нужны KDE Wayland с поддержкой текста EIS и разрешение портала."
+msgid "Sends UTF-8 text directly without using the clipboard. Requires a KDE Wayland session with EIS text support and portal permission."
+msgstr "Отправляет текст UTF-8 напрямую без использования буфера обмена. Нужны KDE Wayland с поддержкой текста EIS и разрешение портала."
 
 msgid "Not suitable"
 msgstr "Не подходит"

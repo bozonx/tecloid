@@ -7,7 +7,7 @@
 //!   * Sway            -> swaymsg get_tree, events from `swaymsg subscribe`
 //!   * other Wayland   -> wlr foreign-toplevel events (`wlr`) where the
 //!                        compositor offers them (niri, Wayfire, labwc, …)
-//!   * X11 (any DE)    -> xprop (+ xdotool for titles), events from `xprop -spy`
+//!   * X11 (any DE)    -> x11rb (EWMH + RandR), PropertyNotify on root
 //!   * GNOME Wayland   -> optional Tecloid Shell extension
 //!   * everything else -> None (condition will not match)
 //! ```
@@ -61,9 +61,7 @@ pub(super) fn availability() -> crate::gamemode::DetectorAvailability {
         };
     }
     let available = match (session.desktop, session.session_type) {
-        (_, SessionType::X11) => {
-            command_available("xprop") && (!super::titles_needed() || command_available("xdotool"))
-        }
+        (_, SessionType::X11) => events_active() || crate::platform::x11::Display::open().is_ok(),
         (Desktop::Kde, SessionType::Wayland) => kwin::active() || command_available("kdotool"),
         (Desktop::Hyprland, SessionType::Wayland) => command_available("hyprctl"),
         (Desktop::Sway, SessionType::Wayland) => command_available("swaymsg"),
@@ -99,8 +97,6 @@ fn gnome_reachable() -> bool {
 pub(super) fn missing_tool() -> Option<&'static str> {
     let session = crate::platform::linux::detect();
     let tools: &[&'static str] = match (session.desktop, session.session_type) {
-        (_, SessionType::X11) if super::titles_needed() => &["xprop", "xdotool"],
-        (_, SessionType::X11) => &["xprop"],
         (Desktop::Kde, SessionType::Wayland) if kwin::active() => &[],
         (Desktop::Kde, SessionType::Wayland) => &["kdotool"],
         (Desktop::Hyprland, SessionType::Wayland) => &["hyprctl"],
@@ -163,10 +159,7 @@ pub(super) fn start_events() -> bool {
             Command::new("swaymsg").args(["-m", "-r", "-t", "subscribe", "[\"window\"]"]),
             |line| sway_event_relevant(line, super::titles_needed()),
         ),
-        (_, SessionType::X11) => command_events(
-            Command::new("xprop").args(["-root", "-spy", "_NET_ACTIVE_WINDOW"]),
-            |_| true,
-        ),
+        (_, SessionType::X11) => x11_events(),
         (desktop, session) if uses_wlr(&desktop, session) => wlr::start().then_some(Events::Wlr),
         _ => None,
     };
@@ -303,6 +296,33 @@ fn hyprland_events() -> Option<Events> {
                             error.kind(),
                             std::io::ErrorKind::WouldBlock | std::io::ErrorKind::TimedOut
                         ) => {}
+                    Err(_) => break,
+                }
+            }
+            thread_alive.store(false, Ordering::SeqCst);
+        })
+        .ok()?;
+    Some(Events::Socket { stop, alive })
+}
+
+fn x11_events() -> Option<Events> {
+    let display = crate::platform::x11::Display::open()
+        .inspect_err(|error| log::debug!("[active-window] X11 events: {error}"))
+        .ok()?;
+    let atom = display
+        .subscribe_active_window()
+        .inspect_err(|error| log::debug!("[active-window] X11 subscribe: {error}"))
+        .ok()?;
+    let stop = Arc::new(AtomicBool::new(false));
+    let alive = Arc::new(AtomicBool::new(true));
+    let (thread_stop, thread_alive) = (stop.clone(), alive.clone());
+    std::thread::Builder::new()
+        .name("active-window-events".into())
+        .spawn(move || {
+            while !thread_stop.load(Ordering::SeqCst) {
+                match display.wait_active_window_event(atom, 1000) {
+                    Ok(true) => super::wake(),
+                    Ok(false) => {}
                     Err(_) => break,
                 }
             }
@@ -453,60 +473,34 @@ pub(super) fn window_from_json(
 }
 
 fn detect_x11(titles: bool) -> Result<Option<ActiveWindow>, ()> {
-    let output = run_cmd_with_timeout(
-        Command::new("xprop").args(["-root", "_NET_ACTIVE_WINDOW"]),
-        COMMAND_TIMEOUT_MS,
-    )
-    .ok_or(())?;
-    if !output.status.success() {
-        return Err(());
-    }
-    let stdout = String::from_utf8_lossy(&output.stdout);
-    let window_id = stdout.split_whitespace().last().ok_or(())?;
-    if window_id == "0x0" {
+    let display = crate::platform::x11::Display::open().map_err(|_| ())?;
+    let Some(window) = display.active_window_opt().map_err(|_| ())? else {
         return Ok(None);
-    }
-    if !window_id.starts_with("0x") {
-        return Err(());
-    }
-    x11_window(window_id, titles, true)
+    };
+    x11_window(&display, window, titles, true)
 }
 
 /// One X11 window; `geometry` also checks whether a borderless window
-/// covers a monitor, which costs two more commands.
-fn x11_window(window_id: &str, titles: bool, geometry: bool) -> Result<Option<ActiveWindow>, ()> {
+/// covers a monitor.
+fn x11_window(
+    display: &crate::platform::x11::Display,
+    window: u32,
+    titles: bool,
+    geometry: bool,
+) -> Result<Option<ActiveWindow>, ()> {
     let title = if titles {
-        x11_title(window_id)?
+        display.window_title(window).unwrap_or_default()
     } else {
         String::new()
     };
-    let class_output = run_cmd_with_timeout(
-        Command::new("xprop").args([
-            "-id",
-            window_id,
-            "WM_CLASS",
-            "_NET_WM_PID",
-            "_NET_WM_STATE",
-            "_NET_WM_BYPASS_COMPOSITOR",
-        ]),
-        COMMAND_TIMEOUT_MS,
-    )
-    .ok_or(())?;
-    if !class_output.status.success() {
-        return Err(());
-    }
-    let stdout = String::from_utf8_lossy(&class_output.stdout);
-    let app_id = parse_wm_class(&stdout);
-    let pid = stdout
-        .lines()
-        .find(|line| line.starts_with("_NET_WM_PID"))
-        .and_then(|line| line.split_once('='))
-        .and_then(|(_, value)| value.trim().parse().ok());
+    let app_id = display.wm_class(window).unwrap_or_default();
+    let pid = display.window_pid(window).ok().flatten();
     let process_name = process_name(pid);
     if title.is_empty() && app_id.is_empty() && process_name.is_none() {
         return Ok(None);
     }
-    let fullscreen = x11_fullscreen_hint(&stdout) || (geometry && x11_covers_monitor(window_id));
+    let fullscreen = display.window_has_fullscreen_hint(window).unwrap_or(false)
+        || (geometry && x11_covers_monitor(display, window));
     Ok(Some(ActiveWindow {
         title,
         app_id,
@@ -515,122 +509,17 @@ fn x11_window(window_id: &str, titles: bool, geometry: bool) -> Result<Option<Ac
     }))
 }
 
-/// Fullscreen as the window declares it: the EWMH state, or the request
-/// to bypass the compositor that SDL and most games make in fullscreen.
-fn x11_fullscreen_hint(xprop: &str) -> bool {
-    xprop.contains("_NET_WM_STATE_FULLSCREEN")
-        || xprop.lines().any(|line| {
-            line.starts_with("_NET_WM_BYPASS_COMPOSITOR")
-                && line
-                    .split_once('=')
-                    .is_some_and(|(_, value)| value.trim() == "1")
-        })
-}
-
 /// Whether the window covers a whole monitor: many games use a borderless
 /// window instead of real fullscreen. A decorated maximized window does
-/// not, its client area is smaller. Needs `xdotool`; monitors come from
-/// `xrandr`, or the whole screen without it.
-fn x11_covers_monitor(window_id: &str) -> bool {
-    let Some(window) = run_cmd_with_timeout(
-        Command::new("xdotool").args(["getwindowgeometry", "--shell", window_id]),
-        COMMAND_TIMEOUT_MS,
-    )
-    .filter(|output| output.status.success())
-    .and_then(|output| parse_xdotool_geometry(&String::from_utf8_lossy(&output.stdout))) else {
+/// not, its client area is smaller.
+fn x11_covers_monitor(display: &crate::platform::x11::Display, window: u32) -> bool {
+    let Ok(Some(rect)) = display.window_rect(window) else {
         return false;
     };
-    let monitors = run_cmd_with_timeout(
-        Command::new("xrandr").arg("--listactivemonitors"),
-        COMMAND_TIMEOUT_MS,
-    )
-    .filter(|output| output.status.success())
-    .map(|output| parse_xrandr_monitors(&String::from_utf8_lossy(&output.stdout)))
-    .filter(|monitors| !monitors.is_empty())
-    .or_else(|| {
-        run_cmd_with_timeout(
-            Command::new("xdotool").arg("getdisplaygeometry"),
-            COMMAND_TIMEOUT_MS,
-        )
-        .filter(|output| output.status.success())
-        .and_then(|output| {
-            let text = String::from_utf8_lossy(&output.stdout);
-            let mut size = text.split_whitespace().map(str::parse::<i64>);
-            Some(vec![Rect {
-                x: 0,
-                y: 0,
-                width: size.next()?.ok()?,
-                height: size.next()?.ok()?,
-            }])
-        })
-    })
-    .unwrap_or_default();
-    monitors.iter().any(|monitor| window.covers(monitor))
-}
-
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-struct Rect {
-    x: i64,
-    y: i64,
-    width: i64,
-    height: i64,
-}
-
-impl Rect {
-    fn covers(&self, other: &Rect) -> bool {
-        self.x <= other.x
-            && self.y <= other.y
-            && self.x + self.width >= other.x + other.width
-            && self.y + self.height >= other.y + other.height
-    }
-}
-
-/// `xdotool getwindowgeometry --shell` prints `X=…`, `Y=…`, `WIDTH=…`,
-/// `HEIGHT=…` lines.
-fn parse_xdotool_geometry(text: &str) -> Option<Rect> {
-    let value = |name: &str| {
-        text.lines()
-            .find_map(|line| line.strip_prefix(name)?.strip_prefix('='))
-            .and_then(|value| value.trim().parse().ok())
-    };
-    Some(Rect {
-        x: value("X")?,
-        y: value("Y")?,
-        width: value("WIDTH")?,
-        height: value("HEIGHT")?,
-    })
-}
-
-/// Monitors from `xrandr --listactivemonitors`: lines like
-/// ` 0: +*DP-1 2560/597x1440/336+0+0  DP-1`.
-fn parse_xrandr_monitors(text: &str) -> Vec<Rect> {
-    text.lines()
-        .filter_map(|line| {
-            let geometry = line.split_whitespace().nth(2)?;
-            let (width, rest) = geometry.split_once('/')?;
-            let (_, rest) = rest.split_once('x')?;
-            let (height, rest) = rest.split_once('/')?;
-            let mut offsets = rest.splitn(3, '+').skip(1);
-            Some(Rect {
-                x: offsets.next()?.parse().ok()?,
-                y: offsets.next()?.parse().ok()?,
-                width: width.parse().ok()?,
-                height: height.parse().ok()?,
-            })
-        })
-        .collect()
-}
-
-fn x11_title(window_id: &str) -> Result<String, ()> {
-    let output = run_cmd_with_timeout(
-        Command::new("xdotool").args(["getwindowname", window_id]),
-        COMMAND_TIMEOUT_MS,
-    )
-    .ok_or(())?;
-    if !output.status.success() {
-        return Err(());
-    }
-    Ok(String::from_utf8_lossy(&output.stdout).trim().to_string())
+    display
+        .monitors()
+        .iter()
+        .any(|monitor| rect.covers(monitor))
 }
 
 /// Applications with open windows in this session.
@@ -656,14 +545,16 @@ pub(super) fn open_windows() -> Vec<OpenWindow> {
             }
             windows
         }
-        (_, SessionType::X11) => x11_client_ids()
-            .iter()
-            .filter_map(|id| {
-                x11_window(id, command_available("xdotool"), false)
-                    .ok()
-                    .flatten()
+        (_, SessionType::X11) => crate::platform::x11::Display::open()
+            .map(|display| {
+                display
+                    .client_list()
+                    .unwrap_or_default()
+                    .into_iter()
+                    .filter_map(|id| x11_window(&display, id, true, false).ok().flatten())
+                    .collect()
             })
-            .collect(),
+            .unwrap_or_default(),
         _ => Vec::new(),
     };
     windows
@@ -711,56 +602,6 @@ fn collect_sway_windows(node: &serde_json::Value, out: &mut Vec<ActiveWindow>) {
     }
 }
 
-fn x11_client_ids() -> Vec<String> {
-    let Some(output) = run_cmd_with_timeout(
-        Command::new("xprop").args(["-root", "_NET_CLIENT_LIST"]),
-        COMMAND_TIMEOUT_MS,
-    ) else {
-        return Vec::new();
-    };
-    parse_client_list(&String::from_utf8_lossy(&output.stdout))
-}
-
-/// Window ids of `_NET_CLIENT_LIST(WINDOW): window id # 0x1, 0x2`.
-fn parse_client_list(stdout: &str) -> Vec<String> {
-    stdout
-        .split_once('#')
-        .map(|(_, ids)| {
-            ids.split(',')
-                .map(str::trim)
-                .filter(|id| id.starts_with("0x"))
-                .map(str::to_owned)
-                .collect()
-        })
-        .unwrap_or_default()
-}
-
-// Parses `xprop WM_CLASS` output of the form:
-//   WM_CLASS(STRING) = "instance", "Class"
-// Returns the class (second value) when present, otherwise the instance,
-// otherwise empty.
-pub(crate) fn parse_wm_class(stdout: &str) -> String {
-    let line = stdout
-        .lines()
-        .find(|l| l.contains("WM_CLASS"))
-        .unwrap_or("");
-    let Some((_, rhs)) = line.split_once('=') else {
-        return String::new();
-    };
-    let mut parts: Vec<String> = rhs
-        .split(',')
-        .map(|s| s.trim().trim_matches('"').to_string())
-        .filter(|s| !s.is_empty())
-        .collect();
-    if parts.len() >= 2 {
-        parts.remove(1)
-    } else if !parts.is_empty() {
-        parts.remove(0)
-    } else {
-        String::new()
-    }
-}
-
 pub(crate) fn parse_hyprctl_json(stdout: &str) -> Option<ActiveWindow> {
     let value: serde_json::Value = serde_json::from_str(stdout).ok()?;
     window_from_json(&value, "title", "class")
@@ -777,31 +618,6 @@ mod tests {
         let xwayland = serde_json::json!({"floating_nodes": [{"focused": true, "name": "Game", "app_id": null, "window_properties": {"class": "Game.exe"}}]});
         assert_eq!(find_focused_window(&xwayland).unwrap().app_id, "Game.exe");
         assert!(find_focused_window(&serde_json::json!({"focused": true, "name": null})).is_none());
-    }
-
-    #[test]
-    fn x11_fullscreen_hints_and_geometry() {
-        assert!(x11_fullscreen_hint(
-            "_NET_WM_STATE(ATOM) = _NET_WM_STATE_FULLSCREEN, _NET_WM_STATE_FOCUSED"
-        ));
-        assert!(x11_fullscreen_hint(
-            "_NET_WM_BYPASS_COMPOSITOR(CARDINAL) = 1"
-        ));
-        assert!(!x11_fullscreen_hint(
-            "_NET_WM_BYPASS_COMPOSITOR(CARDINAL) = 2"
-        ));
-        assert!(!x11_fullscreen_hint(
-            "_NET_WM_BYPASS_COMPOSITOR:  not found.\n_NET_WM_STATE(ATOM) = _NET_WM_STATE_MAXIMIZED_VERT"
-        ));
-        let window =
-            parse_xdotool_geometry("WINDOW=1\nX=2560\nY=0\nWIDTH=1920\nHEIGHT=1080\nSCREEN=0\n")
-                .unwrap();
-        let monitors = parse_xrandr_monitors(
-            "Monitors: 2\n 0: +*DP-1 2560/597x1440/336+0+0  DP-1\n 1: +HDMI-1 1920/527x1080/296+2560+0  HDMI-1\n",
-        );
-        assert_eq!(monitors.len(), 2);
-        assert!(!window.covers(&monitors[0]));
-        assert!(window.covers(&monitors[1]));
     }
 
     #[test]
@@ -877,15 +693,6 @@ mod tests {
     }
 
     #[test]
-    fn parses_x11_client_list() {
-        assert_eq!(
-            parse_client_list("_NET_CLIENT_LIST(WINDOW): window id # 0x1a00003, 0x2c00004\n"),
-            ["0x1a00003", "0x2c00004"]
-        );
-        assert!(parse_client_list("_NET_CLIENT_LIST:  not found.\n").is_empty());
-    }
-
-    #[test]
     fn sway_lists_every_window() {
         let tree = serde_json::json!({"nodes": [{"pid": 0, "nodes": [
             {"pid": 10, "name": "A", "app_id": "a"},
@@ -898,24 +705,6 @@ mod tests {
             .map(|window| window.app_id.as_str())
             .collect();
         assert_eq!(ids, ["a", "B"]);
-    }
-
-    #[test]
-    fn parses_wm_class_class_value() {
-        let s = "WM_CLASS(STRING) = \"firefox\", \"firefox\"\n";
-        assert_eq!(parse_wm_class(s), "firefox");
-    }
-
-    #[test]
-    fn parses_wm_class_with_distinct_values() {
-        let s = "WM_CLASS(STRING) = \"navigator\", \"Firefox\"\n";
-        assert_eq!(parse_wm_class(s), "Firefox");
-    }
-
-    #[test]
-    fn parses_wm_class_single_value() {
-        let s = "WM_CLASS(STRING) = \"only\"\n";
-        assert_eq!(parse_wm_class(s), "only");
     }
 
     #[test]

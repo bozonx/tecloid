@@ -90,6 +90,9 @@ msgstr "Έξοδος"
 msgid "Settings"
 msgstr "Ρυθμίσεις"
 
+msgid "Open Tecloid"
+msgstr "Άνοιγμα του Tecloid"
+
 msgid "Mapper on / off"
 msgstr "Αντιστοιχιστής ενεργός / ανενεργός"
 
@@ -438,8 +441,8 @@ msgstr "Όνομα σελίδας"
 msgid "Untitled"
 msgstr "Χωρίς τίτλο"
 
-msgid "Emoji cells accept at most 100 Unicode code points."
-msgstr "Τα κελιά emoji δέχονται έως 100 σημεία κώδικα Unicode."
+msgid "Emoji cells accept at most 64 KiB of UTF-8 text."
+msgstr "Τα κελιά emoji δέχονται έως 64 KiB κειμένου UTF-8."
 
 msgid "Command ID: 1–64 letters, digits, underscores or hyphens."
 msgstr "Αναγνωριστικό εντολής: 1–64 γράμματα, ψηφία, κάτω παύλες ή παύλες."
@@ -2047,8 +2050,8 @@ msgstr "Φάκελος εργασίας (προεπιλογή ο προσωπι�
 msgid "Text to type when the action is invoked:"
 msgstr "Κείμενο που θα πληκτρολογηθεί όταν καλείται η ενέργεια:"
 
-msgid "Enter literal text without the text: prefix. Line breaks, spaces and tabs are preserved. On Linux, text is inserted into the active application via the desktop portal; permission may be required. Text injection by the mapper is not implemented on macOS."
-msgstr "Εισαγάγετε κυριολεκτικό κείμενο χωρίς το πρόθεμα text:. Οι αλλαγές γραμμής, τα κενά και οι στηλοθέτες διατηρούνται. Στο Linux, το κείμενο εισάγεται στην ενεργή εφαρμογή μέσω της πύλης επιφάνειας εργασίας· μπορεί να απαιτείται άδεια. Η εισαγωγή κειμένου από τον αντιστοιχιστή δεν έχει υλοποιηθεί σε macOS."
+msgid "Enter literal text without the text: prefix. Line breaks, spaces, tabs and any Unicode characters (including emoji) are preserved, up to 64 KiB UTF-8. On Linux, the text input method is configured in Settings → Mapper → Text input."
+msgstr "Εισαγάγετε το κείμενο απευθείας χωρίς το πρόθεμα text:. Οι αλλαγές γραμμής, τα κενά, οι στηλοθέτες και οποιοιδήποτε χαρακτήρες Unicode (συμπεριλαμβανομένων emoji) διατηρούνται, έως 64 KiB UTF-8. Στο Linux, η μέθοδος εισαγωγής κειμένου ρυθμίζεται στις Ρυθμίσεις → Αντιστοιχιστής → Εισαγωγή κειμένου."
 
 msgid ""
 "Commands run with sh -lc in the background. The mapper does not wait for "
@@ -2418,8 +2421,8 @@ msgstr "ydotool"
 msgid "xdotool"
 msgstr "xdotool"
 
-msgid "Types with the current keyboard layout, or pastes the whole text when a character is unavailable. Paste requires Wayland, clipboard access and a supported paste shortcut. A large or slow clipboard can prevent paste. Cancels when a detected destination changes."
-msgstr "Πληκτρολογεί με την τρέχουσα διάταξη πληκτρολογίου ή επικολλά ολόκληρο το κείμενο όταν ένας χαρακτήρας δεν είναι διαθέσιμος. Η επικόλληση απαιτεί Wayland, πρόσβαση στο πρόχειρο και μια υποστηριζόμενη συντόμευση επικόλλησης. Ένα μεγάλο ή αργό πρόχειρο μπορεί να αποτρέψει την επικόλληση. Ακυρώνεται όταν αλλάζει ένας εντοπισμένος προορισμός."
+msgid "Types with the current keyboard layout, or pastes the whole text when a character is unavailable, the text has 32 or more characters, or it spans multiple lines. Paste requires Wayland, clipboard access and a supported paste shortcut. A large or slow clipboard can prevent paste. Cancels when a detected destination changes."
+msgstr "Πληκτρολογεί με την τρέχουσα διάταξη πληκτρολογίου ή επικολλά ολόκληρο το κείμενο όταν ένας χαρακτήρας δεν είναι διαθέσιμος, το κείμενο έχει 32 ή περισσότερους χαρακτήρες ή εκτείνεται σε πολλές γραμμές. Η επικόλληση απαιτεί Wayland, πρόσβαση στο πρόχειρο και υποστηριζόμενη συντόμευση επικόλλησης. Ένα μεγάλο ή αργό πρόχειρο μπορεί να εμποδίσει την επικόλληση. Ακυρώνεται όταν αλλάξει ένας εντοπισμένος προορισμός."
 
 msgid "Types only through libei using the current keyboard layout and Caps Lock state. Skips text with unavailable characters. Requires portal permission. Cancels when a detected destination changes."
 msgstr "Πληκτρολογεί μόνο μέσω libei χρησιμοποιώντας την τρέχουσα διάταξη πληκτρολογίου και την κατάσταση Caps Lock. Παραλείπει κείμενο με μη διαθέσιμους χαρακτήρες. Απαιτεί άδεια πύλης. Ακυρώνεται όταν αλλάζει ένας εντοπισμένος προορισμός."
@@ -3110,7 +3113,7 @@ msgstr ""
 "εφαρμογής."
 
 msgid "Keymap: {}"
-msgstr "Keymap: {}"
+msgstr "Χάρτης πλήκτρων: {}"
 
 msgid "Select All"
 msgstr "Επιλογή όλων"
@@ -3666,8 +3669,8 @@ msgstr "Η αποθηκευμένη μέθοδος εισαγωγής κειμέ
 msgid "These shortcuts apply to the Paste action. EIS sends text directly, including in terminals."
 msgstr "Αυτές οι συντομεύσεις ισχύουν για την ενέργεια «Επικόλληση». Το EIS στέλνει το κείμενο απευθείας, και στα τερματικά."
 
-msgid "Sends up to 254 UTF-8 bytes directly. Requires a KDE Wayland session with EIS text support and portal permission."
-msgstr "Στέλνει απευθείας έως 254 byte UTF-8. Απαιτεί KDE Wayland με υποστήριξη κειμένου EIS και άδεια από την πύλη."
+msgid "Sends UTF-8 text directly without using the clipboard. Requires a KDE Wayland session with EIS text support and portal permission."
+msgstr "Στέλνει κείμενο UTF-8 απευθείας χωρίς χρήση του προχείρου. Απαιτεί συνεδρία KDE Wayland με υποστήριξη κειμένου EIS και άδεια πύλης."
 
 msgid "Not suitable"
 msgstr "Ακατάλληλο"

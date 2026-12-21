@@ -90,6 +90,9 @@ msgstr "Salir"
 msgid "Settings"
 msgstr "Configuración"
 
+msgid "Open Tecloid"
+msgstr "Abrir Tecloid"
+
 msgid "Mapper on / off"
 msgstr "Mapeador activado/desactivado"
 
@@ -437,8 +440,8 @@ msgstr "Nombre de la página"
 msgid "Untitled"
 msgstr "Sin título"
 
-msgid "Emoji cells accept at most 100 Unicode code points."
-msgstr "Las celdas de emoji admiten como máximo 100 puntos de código Unicode."
+msgid "Emoji cells accept at most 64 KiB of UTF-8 text."
+msgstr "Las celdas de emoji admiten como máximo 64 KiB de texto UTF-8."
 
 msgid "Command ID: 1–64 letters, digits, underscores or hyphens."
 msgstr "ID de comando: de 1 a 64 letras, dígitos, guiones bajos o guiones."
@@ -2045,8 +2048,8 @@ msgstr "Directorio de trabajo (carpeta personal por defecto)"
 msgid "Text to type when the action is invoked:"
 msgstr "Texto que se escribirá al invocar la acción:"
 
-msgid "Enter literal text without the text: prefix. Line breaks, spaces and tabs are preserved. On Linux, text is inserted into the active application via the desktop portal; permission may be required. Text injection by the mapper is not implemented on macOS."
-msgstr "Introduzca el texto literal sin el prefijo text:. Se conservan los saltos de línea, los espacios y las tabulaciones. En Linux, el texto se inserta en la aplicación activa mediante el portal del escritorio; puede requerirse permiso. La inserción de texto por el mapeador no está implementada en macOS."
+msgid "Enter literal text without the text: prefix. Line breaks, spaces, tabs and any Unicode characters (including emoji) are preserved, up to 64 KiB UTF-8. On Linux, the text input method is configured in Settings → Mapper → Text input."
+msgstr "Introduce el texto directamente sin el prefijo text:. Se conservan saltos de línea, espacios, tabulaciones y cualquier carácter Unicode (incluidos emoji), hasta 64 KiB UTF-8. En Linux, el método de entrada de texto se configura en Configuración → Mapeador → Entrada de texto."
 
 msgid ""
 "Commands run with sh -lc in the background. The mapper does not wait for "
@@ -2417,8 +2420,8 @@ msgstr "ydotool"
 msgid "xdotool"
 msgstr "xdotool"
 
-msgid "Types with the current keyboard layout, or pastes the whole text when a character is unavailable. Paste requires Wayland, clipboard access and a supported paste shortcut. A large or slow clipboard can prevent paste. Cancels when a detected destination changes."
-msgstr "Escribe con la distribución de teclado actual o pega el texto completo cuando un carácter no está disponible. Pegar requiere Wayland, acceso al portapapeles y un atajo de pegado compatible. Un portapapeles grande o lento puede impedir el pegado. Se cancela si cambia un destino detectado."
+msgid "Types with the current keyboard layout, or pastes the whole text when a character is unavailable, the text has 32 or more characters, or it spans multiple lines. Paste requires Wayland, clipboard access and a supported paste shortcut. A large or slow clipboard can prevent paste. Cancels when a detected destination changes."
+msgstr "Escribe con la distribución de teclado actual o pega todo el texto cuando un carácter no está disponible, el texto tiene 32 o más caracteres o abarca varias líneas. Pegar requiere Wayland, acceso al portapapeles y un atajo de pegado compatible. Un portapapeles grande o lento puede impedir el pegado. Se cancela cuando cambia un destino detectado."
 
 msgid "Types only through libei using the current keyboard layout and Caps Lock state. Skips text with unavailable characters. Requires portal permission. Cancels when a detected destination changes."
 msgstr "Escribe solo mediante libei con la distribución de teclado actual y el estado de Bloq Mayús. Omite el texto con caracteres no disponibles. Requiere permiso del portal. Se cancela si cambia un destino detectado."
@@ -3102,7 +3105,7 @@ msgstr ""
 "de la aplicación."
 
 msgid "Keymap: {}"
-msgstr "Keymap: {}"
+msgstr "Mapa de teclas: {}"
 
 msgid "Select All"
 msgstr "Seleccionar todo"
@@ -3658,8 +3661,8 @@ msgstr "El método de entrada de texto guardado no está disponible en esta sesi
 msgid "These shortcuts apply to the Paste action. EIS sends text directly, including in terminals."
 msgstr "Estos atajos se aplican a la acción «Pegar». EIS envía el texto directamente, también en los terminales."
 
-msgid "Sends up to 254 UTF-8 bytes directly. Requires a KDE Wayland session with EIS text support and portal permission."
-msgstr "Envía directamente hasta 254 bytes UTF-8. Requiere KDE Wayland con soporte de texto EIS y permiso del portal."
+msgid "Sends UTF-8 text directly without using the clipboard. Requires a KDE Wayland session with EIS text support and portal permission."
+msgstr "Envía texto UTF-8 directamente sin usar el portapapeles. Requiere una sesión de KDE Wayland con compatibilidad con texto EIS y permiso del portal."
 
 msgid "Not suitable"
 msgstr "No adecuado"

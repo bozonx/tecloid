@@ -301,8 +301,8 @@ const MACOS_UNSUPPORTED_SYSTEM_ACTIONS: [&str; 20] = [
 
 /// Numbered actions (`switchToDesktopN`, `showQuickMenuN`,
 /// `activateKeymapN`, …) accept any `N` in `1..=MAX_SLOT`; one rule for all
-/// families. At run time a menu number past the last page opens the last
-/// page, a keymap number past the library shows a notice.
+/// families. At run time a menu number past the last page does nothing and
+/// shows a notice, and a keymap number past the library shows a notice.
 ///
 /// Menu pages and keymaps are addressed by position on purpose, not by id:
 /// the user binds keys to slots once and changes what a key opens by
@@ -538,11 +538,7 @@ pub fn catalog(config: &ResolvedAppConfig, keymaps: &[String]) -> Vec<CatalogEnt
     }));
     out.extend(config.commands.iter().map(|command| CatalogEntry {
         action: Action::Command(command.id.clone()),
-        name: ActionName::Verbatim(if command.name.is_empty() {
-            command.posix_script.clone()
-        } else {
-            command.name.clone()
-        }),
+        name: ActionName::Verbatim(command.display_name().to_owned()),
     }));
     out.extend(system_actions());
     // Existing pages and keymaps, plus numbers `config` binds although

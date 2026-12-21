@@ -247,6 +247,7 @@
         },
         "folder": {
           "description": "Custom folder for user keymap files; missing uses the default data folder.",
+          "minLength": 1,
           "type": "string"
         },
         "manualKeymap": {
@@ -465,7 +466,6 @@
     },
     "TerminalPasteShortcut": {
       "enum": [
-        "auto",
         "Shift+Insert",
         "Ctrl+KeyV",
         "Ctrl+Shift+KeyV",

@@ -32,7 +32,8 @@
 //! Text modes must never silently switch injection mechanisms: hidden fallbacks
 //! mask failures and make backend debugging unreliable. The only allowed fallback
 //! is the explicitly selected libei + clipboard mode, which pastes the whole text
-//! when the keymap lacks a character. It still requires a working libei session.
+//! when the keymap lacks a character, the text has 32 or more characters, or it
+//! spans multiple lines. It still requires a working libei session.
 //! Every failure is reported as `CoreEvent::TextInputFailed`, never retried
 //! through another input method.
 //! ```

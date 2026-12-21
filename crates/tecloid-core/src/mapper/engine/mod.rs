@@ -1365,3 +1365,15 @@ fn is_printable_key(key: KeyCode) -> bool {
 
 #[cfg(test)]
 mod tests;
+
+#[cfg(all(test, target_os = "linux"))]
+impl Engine {
+    pub(super) fn install_test_layout_switch(&mut self) {
+        self.keymap.layer_maps.get_mut("desktop").expect("test desktop layer").insert(
+            KeyCode::KEY_C,
+            CompiledAction::System(crate::mapper::system::SystemAction::X11(
+                crate::platform::x11::X11Action::SwitchLayout(1),
+            )),
+        );
+    }
+}

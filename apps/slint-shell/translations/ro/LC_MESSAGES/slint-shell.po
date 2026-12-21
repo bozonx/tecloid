@@ -92,6 +92,9 @@ msgstr "Ieșire"
 msgid "Settings"
 msgstr "Setări"
 
+msgid "Open Tecloid"
+msgstr "Deschide Tecloid"
+
 msgid "Mapper on / off"
 msgstr "Mapper pornit/oprit"
 
@@ -437,8 +440,8 @@ msgstr "Numele paginii"
 msgid "Untitled"
 msgstr "Fără titlu"
 
-msgid "Emoji cells accept at most 100 Unicode code points."
-msgstr "Celulele emoji acceptă cel mult 100 de puncte de cod Unicode."
+msgid "Emoji cells accept at most 64 KiB of UTF-8 text."
+msgstr "Celulele emoji acceptă cel mult 64 KiB de text UTF-8."
 
 msgid "Command ID: 1–64 letters, digits, underscores or hyphens."
 msgstr "ID comandă: 1–64 de litere, cifre, caractere de subliniere sau cratime."
@@ -2058,8 +2061,8 @@ msgstr "Director de lucru (implicit directorul personal)"
 msgid "Text to type when the action is invoked:"
 msgstr "Text de introdus când acțiunea este invocată:"
 
-msgid "Enter literal text without the text: prefix. Line breaks, spaces and tabs are preserved. On Linux, text is inserted into the active application via the desktop portal; permission may be required. Text injection by the mapper is not implemented on macOS."
-msgstr "Introduceți textul literal fără prefixul text:. Rândurile noi, spațiile și tabulatorii se păstrează. Pe Linux, textul este inserat în aplicația activă prin portalul desktop; poate fi necesară o permisiune. Inserarea de text de către mapper nu este implementată pe macOS."
+msgid "Enter literal text without the text: prefix. Line breaks, spaces, tabs and any Unicode characters (including emoji) are preserved, up to 64 KiB UTF-8. On Linux, the text input method is configured in Settings → Mapper → Text input."
+msgstr "Introduceți textul direct, fără prefixul text:. Întreruperile de linie, spațiile, taburile și orice caractere Unicode (inclusiv emoji) sunt păstrate, până la 64 KiB UTF-8. Pe Linux, metoda de introducere a textului se configurează în Setări → Mapper → Introducere text."
 
 msgid ""
 "Commands run with sh -lc in the background. The mapper does not wait for "
@@ -2435,8 +2438,8 @@ msgstr "ydotool"
 msgid "xdotool"
 msgstr "xdotool"
 
-msgid "Types with the current keyboard layout, or pastes the whole text when a character is unavailable. Paste requires Wayland, clipboard access and a supported paste shortcut. A large or slow clipboard can prevent paste. Cancels when a detected destination changes."
-msgstr "Introduce cu aranjamentul curent al tastaturii sau lipește tot textul când un caracter nu este disponibil. Lipirea necesită Wayland, acces la clipboard și o combinație de lipire acceptată. Un clipboard mare sau lent poate împiedica lipirea. Se anulează dacă o destinație detectată se schimbă."
+msgid "Types with the current keyboard layout, or pastes the whole text when a character is unavailable, the text has 32 or more characters, or it spans multiple lines. Paste requires Wayland, clipboard access and a supported paste shortcut. A large or slow clipboard can prevent paste. Cancels when a detected destination changes."
+msgstr "Tastează cu aranjamentul curent al tastaturii sau lipește întregul text când un caracter nu este disponibil, textul are 32 sau mai multe caractere ori se întinde pe mai multe rânduri. Lipirea necesită Wayland, acces la clipboard și o scurtătură de lipire acceptată. Un clipboard mare sau lent poate împiedica lipirea. Se anulează când destinația detectată se schimbă."
 
 msgid "Types only through libei using the current keyboard layout and Caps Lock state. Skips text with unavailable characters. Requires portal permission. Cancels when a detected destination changes."
 msgstr "Introduce doar prin libei, folosind aranjamentul curent al tastaturii și starea Caps Lock. Omite textul cu caractere indisponibile. Necesită permisiunea portalului. Se anulează dacă o destinație detectată se schimbă."
@@ -3124,7 +3127,7 @@ msgstr ""
 "aplicației."
 
 msgid "Keymap: {}"
-msgstr "Keymap: {}"
+msgstr "Hartă de taste: {}"
 
 msgid "Select All"
 msgstr "Selectează tot"
@@ -3684,8 +3687,8 @@ msgstr "Metoda salvată de introducere a textului nu este disponibilă în aceas
 msgid "These shortcuts apply to the Paste action. EIS sends text directly, including in terminals."
 msgstr "Aceste scurtături se aplică acțiunii „Lipește”. EIS trimite textul direct, inclusiv în terminale."
 
-msgid "Sends up to 254 UTF-8 bytes directly. Requires a KDE Wayland session with EIS text support and portal permission."
-msgstr "Trimite direct până la 254 de octeți UTF-8. Necesită KDE Wayland cu suport pentru text EIS și permisiunea portalului."
+msgid "Sends UTF-8 text directly without using the clipboard. Requires a KDE Wayland session with EIS text support and portal permission."
+msgstr "Trimite text UTF-8 direct, fără a folosi clipboardul. Necesită o sesiune KDE Wayland cu suport pentru text EIS și permisiunea portalului."
 
 msgid "Not suitable"
 msgstr "Nepotrivit"

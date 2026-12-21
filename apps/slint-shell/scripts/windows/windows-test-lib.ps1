@@ -10,7 +10,7 @@ function Initialize-WindowsTest([string]$Output) {
         throw 'Run acceptance without elevation.'
     }
     $saved = @{}
-    foreach ($name in @('TECLOID_DEV_DIR', 'TECLOID_PORT', 'TECLOID_POPUPS', 'TECLOID_METRICS', 'SLINT_BACKEND')) {
+    foreach ($name in @('TECLOID_DEV_DIR', 'TECLOID_PIPE', 'TECLOID_POPUPS', 'TECLOID_METRICS', 'SLINT_BACKEND')) {
         $saved[$name] = [Environment]::GetEnvironmentVariable($name, 'Process')
     }
     New-Item -ItemType Directory -Force -Path $Output | Out-Null
@@ -18,9 +18,7 @@ function Initialize-WindowsTest([string]$Output) {
     $env:TECLOID_POPUPS = 'winit'
     $env:SLINT_BACKEND = 'winit-skia-software'
     Remove-Item Env:TECLOID_METRICS -ErrorAction SilentlyContinue
-    $listener = New-Object System.Net.Sockets.TcpListener([System.Net.IPAddress]::Loopback, 0)
-    $listener.Start()
-    try { $env:TECLOID_PORT = [string]$listener.LocalEndpoint.Port } finally { $listener.Stop() }
+    $env:TECLOID_PIPE = "tecloid-test-$([guid]::NewGuid().ToString('N'))"
     return $saved
 }
 
@@ -39,9 +37,8 @@ function Restore-WindowsTest($Saved) {
 
 function Assert-WindowsTestOwner([System.Diagnostics.Process]$Process) {
     if ($Process.HasExited) { throw "Test process exited with code $($Process.ExitCode)" }
-    $listeners = @(Get-NetTCPConnection -LocalAddress 127.0.0.1 -LocalPort ([int]$env:TECLOID_PORT) -State Listen -ErrorAction SilentlyContinue)
-    if ($listeners.Count -ne 1 -or $listeners[0].OwningProcess -ne $Process.Id) {
-        throw 'IPC listener does not belong to the test process'
+    if (-not (Test-IpcPipePresent)) {
+        throw 'IPC pipe is not present for the test process'
     }
 }
 

@@ -14,7 +14,8 @@ site (`site/`). Agent rules: [AGENTS.md](../AGENTS.md).
 | [i18n.md](i18n.md) | Translations, `@tr`, `i18n::Msg`, PO rules |
 | [ui-principles.md](ui-principles.md) | Rules for the settings UI and popups |
 | [release.md](release.md) | Release flow, compatibility gate, CHANGELOG, artefacts, workflow |
-| [design/](design/) | Proposals not yet implemented: [chord input](design/chord-input.md), [XKB extra symbols](design/xkb-extra-symbols.md) |
+| [popup-text-latency.md](popup-text-latency.md) | Measured Emoji popup insertion latency across desktop environments and reproduction steps |
+| [design/](design/) | Design notes: [chord input](design/chord-input.md), [XKB extra symbols](design/xkb-extra-symbols.md) (proposals), [format stabilization](design/format-stabilization.md) (implemented) |
 
 Elsewhere in the tree: `apps/slint-shell/vendor/*/PATCHES.md` (vendored crate
 patches), `apps/slint-shell/ui/widgets/README.md` (local Fluent widget copy),

@@ -90,6 +90,9 @@ msgstr "Шығу"
 msgid "Settings"
 msgstr "Баптаулар"
 
+msgid "Open Tecloid"
+msgstr "Tecloid қолданбасын ашу"
+
 msgid "Mapper on / off"
 msgstr "Маппер қосу / өшіру"
 
@@ -274,7 +277,7 @@ msgid "Layer (hold)"
 msgstr "Қабат (ұстап тұру)"
 
 msgid "Double-tap action"
-msgstr "Екі рет түрту әрекеті"
+msgstr "Екі рет басу әрекеті"
 
 msgid "Hold button"
 msgstr "Ұсталатын түйме"
@@ -435,8 +438,8 @@ msgstr "Бет атауы"
 msgid "Untitled"
 msgstr "Атаусыз"
 
-msgid "Emoji cells accept at most 100 Unicode code points."
-msgstr "Эмодзи ұяшықтары ең көбі 100 Unicode код нүктесін қабылдайды."
+msgid "Emoji cells accept at most 64 KiB of UTF-8 text."
+msgstr "Эмодзи ұяшықтары ең көбі 64 КиБ UTF-8 мәтінін қабылдайды."
 
 msgid "Command ID: 1–64 letters, digits, underscores or hyphens."
 msgstr "Пәрмен ID: 1–64 әріп, цифр, астыңғы сызық немесе дефис."
@@ -2045,8 +2048,8 @@ msgstr "Жұмыс каталогы (әдепкі бойынша үй катал
 msgid "Text to type when the action is invoked:"
 msgstr "Әрекет шақырылғанда терілетін мәтін:"
 
-msgid "Enter literal text without the text: prefix. Line breaks, spaces and tabs are preserved. On Linux, text is inserted into the active application via the desktop portal; permission may be required. Text injection by the mapper is not implemented on macOS."
-msgstr "Тура мәтінді text: префиксінсіз енгізіңіз. Жол үзілімдері, бос орындар мен табуляциялар сақталады. Linux жүйесінде мәтін белсенді қолданбаға жұмыс үстелі порталы арқылы енгізіледі; рұқсат қажет болуы мүмкін. Маппердің мәтін енгізуі macOS жүйесінде іске асырылмаған."
+msgid "Enter literal text without the text: prefix. Line breaks, spaces, tabs and any Unicode characters (including emoji) are preserved, up to 64 KiB UTF-8. On Linux, the text input method is configured in Settings → Mapper → Text input."
+msgstr "Мәтінді text: префиксінсіз тікелей енгізіңіз. Жол үзілімдері, бос орындар, табуляция және кез келген Unicode таңбалары (эмодзиді қоса) сақталады, 64 КиБ UTF-8 дейін. Linux жүйесінде мәтін енгізу әдісі Баптаулар → Маппер → Мәтін енгізу бөлімінде бапталады."
 
 msgid ""
 "Commands run with sh -lc in the background. The mapper does not wait for "
@@ -2414,8 +2417,8 @@ msgstr "ydotool"
 msgid "xdotool"
 msgstr "xdotool"
 
-msgid "Types with the current keyboard layout, or pastes the whole text when a character is unavailable. Paste requires Wayland, clipboard access and a supported paste shortcut. A large or slow clipboard can prevent paste. Cancels when a detected destination changes."
-msgstr "Ағымдағы пернетақта орналасуымен тереді немесе қандай да бір таңба жоқ болса, бүкіл мәтінді қояды. Қою үшін Wayland, алмасу буферіне қатынау және қолдау көрсетілетін қою тіркесімі қажет. Үлкен немесе баяу алмасу буфері қоюға кедергі келтіруі мүмкін. Анықталған мақсат өзгерсе, тоқтатылады."
+msgid "Types with the current keyboard layout, or pastes the whole text when a character is unavailable, the text has 32 or more characters, or it spans multiple lines. Paste requires Wayland, clipboard access and a supported paste shortcut. A large or slow clipboard can prevent paste. Cancels when a detected destination changes."
+msgstr "Ағымдағы пернетақта орналасуымен тереді немесе таңба қолжетімсіз болса, мәтін 32 не одан көп таңбадан тұрса не бірнеше жолды қамтыса, бүкіл мәтінді қояды. Қою үшін Wayland, алмасу буферіне қатынау және қолдау көрсетілетін қою тіркесімі қажет. Үлкен немесе баяу алмасу буфері қоюға кедергі келтіруі мүмкін. Анықталған мақсат өзгерсе, тоқтатылады."
 
 msgid "Types only through libei using the current keyboard layout and Caps Lock state. Skips text with unavailable characters. Requires portal permission. Cancels when a detected destination changes."
 msgstr "Тек libei арқылы ағымдағы пернетақта орналасуы мен Caps Lock күйін пайдаланып тереді. Қолжетімсіз таңбалары бар мәтінді өткізіп жібереді. Портал рұқсаты қажет. Анықталған мақсат өзгерсе, тоқтатылады."
@@ -3083,7 +3086,7 @@ msgid ""
 msgstr "Белгісіз әрекет түрі. Ол қолданбаның жаңарақ нұсқасынан келуі мүмкін."
 
 msgid "Keymap: {}"
-msgstr "Keymap: {}"
+msgstr "Перне картасы: {}"
 
 msgid "Select All"
 msgstr "Барлығын таңдау"
@@ -3639,8 +3642,8 @@ msgstr "Сақталған мәтін енгізу әдісі осы сеанс�
 msgid "These shortcuts apply to the Paste action. EIS sends text directly, including in terminals."
 msgstr "Бұл перне тіркесімдері «Қою» әрекетіне қолданылады. EIS мәтінді терминалдарда да тікелей жібереді."
 
-msgid "Sends up to 254 UTF-8 bytes directly. Requires a KDE Wayland session with EIS text support and portal permission."
-msgstr "254 байтқа дейінгі UTF-8 мәтінін тікелей жібереді. EIS мәтінін қолдайтын KDE Wayland және портал рұқсаты қажет."
+msgid "Sends UTF-8 text directly without using the clipboard. Requires a KDE Wayland session with EIS text support and portal permission."
+msgstr "UTF-8 мәтінін алмасу буферін қолданбай тікелей жібереді. EIS мәтінін қолдайтын KDE Wayland сеансы және портал рұқсаты қажет."
 
 msgid "Not suitable"
 msgstr "Жарамсыз"

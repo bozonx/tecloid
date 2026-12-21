@@ -11,12 +11,13 @@ are required.
 ```sh
 # Arch / Manjaro
 sudo pacman -S --needed base-devel clang cmake ninja python pkgconf \
-  fontconfig freetype2 libxkbcommon wayland wl-clipboard
+  fontconfig freetype2 libxkbcommon wayland
 # Debian / Ubuntu
 sudo apt install build-essential clang cmake ninja-build python3 pkg-config \
-  libfontconfig1-dev libfreetype-dev libxkbcommon-dev libwayland-dev \
-  wl-clipboard
+  libfontconfig1-dev libfreetype-dev libxkbcommon-dev libwayland-dev
 ```
+
+`wl-clipboard` is only needed for Wayland clipboard tests and VM stands.
 
 Optional tools: `cargo-deny` (`cargo install --locked cargo-deny`),
 `cargo-release`, `nfpm` (packages), `desktop-file-validate`, `kwin_wayland` +
@@ -43,6 +44,10 @@ active. Existing group memberships are retained.
 For systems without logind or operation outside an active local session,
 explicitly add the user with `sudo usermod -aG input "$USER"` and log in again.
 This fallback grants persistent access to all input devices, including from SSH.
+
+Removing the udev rule does not immediately revoke ACLs already granted in the
+current session. End the local session or reboot after removing permissions.
+Other system rules may independently grant access to some devices.
 
 Runtime needs per feature: mapper — `/dev/input` read + `/dev/uinput` write;
 `text:` — `xdg-desktop-portal` with the DE
@@ -78,7 +83,7 @@ target/debug/tecloid --minimized       # launch in the tray
 target/debug/tecloid --version          # --version / --help need no instance
 ```
 
-Full syntax: `USAGE` in `apps/slint-shell/src/command.rs`.
+Full syntax: `USAGE` in `apps/slint-shell/src/lib.rs`.
 
 A second instance next to the main one (its mapper will not start while the main
 one holds the lock):
@@ -105,13 +110,13 @@ Debug builds and tests never touch the real user config. Use `dev-files/`,
 
 | Variable | Purpose |
 | --- | --- |
-| `RUST_LOG` | Log filter, default `info,zbus=warn,tracing=warn`. Mapper trace: `RUST_LOG=info,tecloid_core::mapper::trace=debug` (text is logged by length only) |
+| `RUST_LOG` | Log filter, default `info,zbus=warn,tracing=warn,spell_framework=warn`. Mapper trace: `RUST_LOG=info,tecloid_core::mapper::trace=debug` (text is logged by length only). For switch chatter, use `RUST_LOG=info,tecloid_core::mapper::debounce=debug` to compare raw and accepted key transitions by timestamp. Key codes can reveal typed secrets. Use only for controlled test input. |
 | `TECLOID_DEV_DIR` | Explicit config/data base directory (also for isolated release acceptance) |
 | `TECLOID_POPUPS` | `winit` / `auto` / `spell` |
 | `SLINT_BACKEND` | Settings window renderer |
 | `TECLOID_OUTPUT=<name>` | Monitor for Spell popups |
 | `TECLOID_SOCKET` | IPC socket name (parallel instance) |
-| `TECLOID_PORT` | Windows IPC port |
+| `TECLOID_PIPE` | Windows IPC named pipe name (parallel instance) |
 | `TECLOID_METRICS=<file.csv>` | Popup latency CSV (worker writes `<file>.spell.csv`) |
 | `TECLOID_INSERT=1`, `TECLOID_TEST_INJECT=1`, `TECLOID_ISOLATED_INPUT`, `TECLOID_SPELL_LIFECYCLE`, `TECLOID_SPELL_INITIAL` | Diagnostic stands only (feature `probes`, benches) |
 
@@ -141,10 +146,11 @@ For a release rehearsal, tagging and package acceptance, follow
 
 ## Troubleshooting
 
-- **Second launch opens settings instead of a new instance:** the socket is
-  taken. Use the tray menu to quit that instance. On Unix, use both a separate
-  `TECLOID_DEV_DIR` and a separate `TECLOID_SOCKET` to run in parallel. A stale
-  socket after a crash is removed on the next start.
+- **Second launch opens settings instead of a new instance:** the socket or
+  named pipe is taken. Use the tray menu to quit that instance. Use both a
+  separate `TECLOID_DEV_DIR` and a separate `TECLOID_SOCKET` (Unix) or
+  `TECLOID_PIPE` (Windows) to run in parallel. A stale socket after a crash is
+  removed on the next start.
 - **First build is very slow or fails in Skia:** check clang, cmake, ninja, Python.
 - **Monochrome or boxed emoji:** use `winit-skia`. The app draws emoji with the bundled
   CBDT font `apps/slint-shell/ui/fonts/TecloidEmoji.ttf` (Noto Color Emoji renamed to
@@ -156,10 +162,6 @@ For a release rehearsal, tagging and package acceptance, follow
 - **Windows: `Access is denied (os error 5)` at link:** quit the running
   `tecloid.exe` before rebuilding. PowerShell shows Cargo's stderr in red; trust
   `$LASTEXITCODE`.
-
-Removing the rule does not immediately revoke ACLs already granted in the
-current session. End the local session or reboot after removing permissions.
-Other system rules may independently grant access to some devices.
 
 ## Experimental features and debug isolation
 

@@ -32,7 +32,7 @@
 //!   * Linux + GNOME — optional Shell extension, fixed action allowlist.
 //!   * Linux + Cinnamon (X11) — EWMH/XKB plus Cinnamon's D-Bus, keys and
 //!     screensaver.
-//!   * Linux + other X11 desktops — EWMH/XKB, `loginctl`, `xset`.
+//!   * Linux + other X11 desktops — EWMH/XKB, `loginctl`, DPMS.
 //!   * Linux + Sway / other Wayland compositors — skeleton.
 //!   * Windows — every id with a documented Win32 API or fixed system
 //!     shortcut; virtual-desktop ids have no public API there.
@@ -120,6 +120,18 @@ pub enum SystemAction {
 }
 
 impl SystemAction {
+    pub(super) fn switches_layout(&self) -> bool {
+        match self {
+            #[cfg(target_os = "linux")]
+            Self::Dbus(call) => call.switches_layout(),
+            #[cfg(target_os = "linux")]
+            Self::X11(crate::platform::x11::X11Action::SwitchLayout(_)) => true,
+            #[cfg(target_os = "windows")]
+            Self::Windows(super::windows::system::WindowsAction::SwitchLayout(_)) => true,
+            _ => false,
+        }
+    }
+
     /// Whether the shell answers this action by showing a popup that takes
     /// the keyboard focus.
     pub fn opens_popup(&self) -> bool {
@@ -668,6 +680,7 @@ mod linux_tests {
             ("moveWindowToPreviousDesktop", X11Action::MoveWindowBy(-1)),
             ("closeWindow", X11Action::CloseWindow),
             ("showDesktop", X11Action::ToggleShowDesktop),
+            ("turnOffScreen", X11Action::TurnOffScreen),
             (
                 "maximizeWindowVertically",
                 X11Action::ToggleMaximize { vertical: true, horizontal: false },
@@ -811,7 +824,7 @@ mod x11_generic {
             "showDesktop" => X11Action::ToggleShowDesktop,
             // logind asks the session's screen locker to lock.
             "lockSession" => return Some(process("loginctl", &["lock-session"])),
-            "turnOffScreen" => return Some(process("xset", &["dpms", "force", "off"])),
+            "turnOffScreen" => X11Action::TurnOffScreen,
             _ => {
                 log::debug!("[sys/x11] {name:?}: no EWMH equivalent");
                 return None;

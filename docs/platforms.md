@@ -12,12 +12,12 @@ environments compile and partly work; implemented code is not acceptance.
 | Literal text (`text:`) | ✅ Direct EIS text on compatible KWin, portal libei, data-control clipboard | ⚠ GNOME CommitText, portal keyboard and Clipboard portal | ✅ `xdotool` (XTEST) or `ydotool`, without portal consent | ⚠ same as Cinnamon | ⚠ backend dependent | ✅ Unicode `SendInput` |
 | Keyboard layout | ✅ D-Bus `org.kde.keyboard` | ⚠ extension | ✅ XKB group + `_XKB_RULES_NAMES` (≤ 4 layouts) | ✅ same | 🚧 | ✅ foreground window input language |
 | Standard shortcuts (`sys:copy`, `sys:undo`, `sys:moveWordLeft`, …) | ✅ layout via XKB, terminals by window class | ✅ | ✅ | ✅ | ✅ | ✅ layout via `VkKeyScanEx` |
-| System actions (`sys:`) | ✅ kglobalaccel, `org.kde.keyboard`, ScreenSaver | ⚠ extension; Super+Arrow / Super+N for side tiling and task entries 1–9; Meta+V for clipboard history; no `showDesktop`, top/bottom tiling | ✅ EWMH (desktops, window state, show desktop), XKB layouts, Muffin keys for tiling, Expo over `org.Cinnamon`, menu via Super, Meta+V for clipboard history, `cinnamon-screensaver-command`, `xset`; no next/previous screen, task entries | ⚠ EWMH, XKB, Meta+V for clipboard history, `loginctl lock-session`, `xset`; no tiling, overview, launcher | 🚧 | ⚠ no desktop switching by number or moving windows between desktops; taskbar entries 1–10 |
+| System actions (`sys:`) | ✅ kglobalaccel, `org.kde.keyboard`, ScreenSaver | ⚠ extension; Super+Arrow / Super+N for side tiling and task entries 1–9; Meta+V for clipboard history; no `showDesktop`, top/bottom tiling | ✅ EWMH (desktops, window state, show desktop), XKB layouts, DPMS screen-off, Muffin keys for tiling, Expo over `org.Cinnamon`, menu via Super, Meta+V for clipboard history, `cinnamon-screensaver-command`; no next/previous screen, task entries | ⚠ EWMH, XKB, DPMS screen-off, Meta+V for clipboard history, `loginctl lock-session`; no tiling, overview, launcher | 🚧 | ⚠ no desktop switching by number or moving windows between desktops; taskbar entries 1–10 |
 | `kde:` shortcuts | ✅ | — | — | — | — | — |
 | `xdg:` app actions | ✅ | ✅ | ✅ | ✅ | ✅ | — |
 | Held-layer hint and keymap/copy OSD | ✅ | ⚠ extension | ✅ | ⚠ same as Cinnamon | ⚠ backend dependent | ✅ Slint overlays without focus |
 | Layer-shell popups (Spell) | ✅ | ❌ winit | ❌ winit | ❌ winit | ✅ not accepted | — |
-| Active window / fullscreen | ✅ KWin script → D-Bus | ⚠ extension | ✅ `xprop` (+ `xdotool` for titles, `xrandr`) | ✅ same | ✅ IPC; other wlroots via `wlr-foreign-toplevel` | ✅ Win32, `SetWinEventHook` |
+| Active window / fullscreen | ✅ KWin script → D-Bus | ⚠ extension | ✅ EWMH + RandR (`x11rb`) | ✅ same | ✅ IPC; other wlroots via `wlr-foreign-toplevel` | ✅ Win32, `SetWinEventHook` |
 | Game mode: GameMode daemon | ✅ D-Bus | ✅ | ✅ | ✅ | ✅ | — |
 | Game mode: known games | ✅ Steam, Lutris, Heroic, umu, gamescope, `.desktop` `Game` | ✅ | ✅ | ✅ | ✅ | ✅ Steam `RunningAppID`, Game Bar list |
 
@@ -32,9 +32,9 @@ Platform code stays behind `#[cfg]` and target-specific dependencies.
 Runtime requirements: keyboard/mouse/touchpad event-node read and `/dev/uinput` write (tag
 `uaccess` in an active local session; `input` is a fallback, see [development.md](development.md#device-access-linux));
 `xdg-desktop-portal` with the DE backend for `text:` on Wayland; `hyprctl` /
-`swaymsg` on Hyprland / Sway; on X11 `xdotool` (text, title conditions),
-`xprop` (window conditions) and `xset` (`sys:turnOffScreen`), which the deb/rpm
-recommend (`xdotool`, `x11-utils`/`xprop`, `x11-xserver-utils`/`xset`). KDE Wayland
+`swaymsg` on Hyprland / Sway; on X11 `xdotool` (for `text:` input only, which
+the deb/rpm recommend). Window conditions, titles, fullscreen detection and
+`sys:turnOffScreen` use X11 directly (`x11rb`: EWMH, RandR, DPMS). KDE Wayland
 needs nothing extra (a persistent KWin script reports focus over D-Bus; calls not
 from KWin are ignored).
 
@@ -113,8 +113,8 @@ GNOME no longer ships an X11 session.
   (maximize, vertical/horizontal, keep above), `_NET_SHOWING_DESKTOP`. Cinnamon
   adds Muffin's default Super+Arrow tiling, Super for the menu, `ShowExpo` on
   `org.Cinnamon` for `showOverview` and `cinnamon-screensaver-command --lock`.
-  Other X11 desktops lock through `loginctl lock-session`. `turnOffScreen` runs
-  `xset dpms force off`. Tiling and the application menu depend on the default
+  Other X11 desktops lock through `loginctl lock-session`. `turnOffScreen` uses
+  X11 DPMS directly (`dpms::force_level`). Tiling and the application menu depend on the default
   Cinnamon bindings. Moving windows between monitors and activating numbered
   task-manager entries are unavailable. Clipboard history sends Super+V and
   requires a clipboard manager bound to it.
@@ -127,8 +127,9 @@ GNOME no longer ships an X11 session.
   model then behaves as on GNOME. Focus return relies on the window manager.
   Popup text checks the original window against the current EWMH window ID.
 - **Tray**: Cinnamon's `xapp-sn-watcher` provides `org.kde.StatusNotifierWatcher`.
-- **Active window / fullscreen**: `xprop -spy` on the root window, titles with
-  `xdotool`, fullscreen by `_NET_WM_STATE_FULLSCREEN` or monitor geometry.
+- **Active window / fullscreen**: EWMH properties and `PropertyNotify` on the
+  root window via `x11rb`, titles from `_NET_WM_NAME`/`WM_NAME`, fullscreen by
+  `_NET_WM_STATE_FULLSCREEN`, `_NET_WM_BYPASS_COMPOSITOR`, or RandR monitor geometry.
 
 ### GNOME
 
@@ -183,8 +184,9 @@ compares app and process. With a supported detector but no target, input is
 rejected.
 
 `linux.textMode`: `libeiWithClipboardFallback` types via libei and pastes the
-whole text through the clipboard if the layout lacks a character; `libeiOnly`
-rejects such text; `portalKeycode`, `clipboardPaste`, `ydotool`, `xdotool` and
+whole text through the clipboard if the layout lacks a character, the text has
+32 or more characters, or it spans multiple lines; `libeiOnly`
+rejects text with characters outside the layout; `portalKeycode`, `clipboardPaste`, `ydotool`, `xdotool` and
 `gnomeCommitText` each use their named mechanism. Failures are reported without
 trying another method. This applies to single-character actions too.
 
@@ -270,7 +272,10 @@ Windows ones (redo `Ctrl+Y`). User `Ctrl+KeyC` chords stay physical. Settings
 - An input guard process (same binary, private role started before config/UI)
   releases journaled keys if the owner is killed.
 - Text actions in Tecloid settings commit Unicode directly to the focused
-  field. Mapped text actions in external apps use paced Unicode `SendInput`.
+  field. Mapped text actions in external apps use paced Unicode `SendInput` for
+  short single-line text, and paste plain Unicode text through the clipboard
+  (restoring the previous clipboard contents if the temporary offer still owns
+  it) for texts of 32 or more characters or multi-line text.
   Emoji and Quick actions paste plain Unicode text in one operation and
   restore the previous clipboard contents if their temporary offer still owns
   the clipboard.
@@ -282,7 +287,7 @@ Windows ones (redo `Ctrl+Y`). User `Ctrl+KeyC` chords stay physical. Settings
   (`-NoProfile -NonInteractive -ExecutionPolicy Bypass`, no console).
   Layout conditions use language codes such as `en` and cannot distinguish
   layouts with the same language code. File dialogs use the common item dialog.
-- IPC: loopback TCP with a token ([architecture.md](architecture.md#ipc)).
+- IPC: per-user named pipe with a user-only DACL ([architecture.md](architecture.md#ipc)).
 - Distribution: portable ZIP, not Authenticode-signed; needs the MSVC v14
   redistributable.
 

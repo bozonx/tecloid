@@ -27,7 +27,7 @@ def check_popups(vm, ps, report, extended=False):
 
     def shell_ipc(metadata, command):
         environment = (f"$env:TECLOID_DEV_DIR = '{metadata['keymap']}'; "
-                       f"$env:TECLOID_PORT = '{metadata['port']}'; ")
+                       f"$env:TECLOID_PIPE = '{metadata['pipe']}'; ")
         probe.ps("$ErrorActionPreference = 'Stop'; " + environment + ipc_script +
                  f"\nSend-TestIpc '{command}'", timeout=30)
 
@@ -415,9 +415,9 @@ def check_popups(vm, ps, report, extended=False):
         try:
             probe.press("f")
             wait_for("application holds virtual Ctrl", 10, lambda: (17, True) in probe.transitions(since))
-            ps(f"$listeners = @(Get-NetTCPConnection -LocalAddress 127.0.0.1 -LocalPort {metadata['port']} -State Listen); "
-               f"if ($listeners.Count -ne 1 -or $listeners[0].OwningProcess -ne {metadata['pid']}) "
-               "{ throw 'Application ownership changed before crash' }; "
+            ps(f"Get-Process -Id {metadata['pid']} -ErrorAction Stop | Out-Null; "
+               f"if (@([IO.Directory]::GetFiles('\\\\.\\pipe\\', '{metadata['pipe']}')).Count -ne 1) "
+               "{ throw 'Application pipe missing before crash' }; "
                f"Set-Content '{WORK}\\popups\\expect-crash' -Value 1; "
                f"Stop-Process -Id {metadata['pid']} -Force", timeout=30)
             app_crashed = True
@@ -485,12 +485,12 @@ def check_popups(vm, ps, report, extended=False):
             report.skip("popup-failure-screenshot", "screenshot failed; original scenario failure preserved")
         raise
     finally:
-        # Only this isolated instance owns the advertised keymap and port.
+        # Only this isolated instance owns the advertised keymap and pipe.
         try:
             if not app_crashed:
                 metadata = json.loads(probe.read(ready))
                 command = (f"$env:TECLOID_DEV_DIR = '{metadata['keymap']}'; "
-                           f"$env:TECLOID_PORT = '{metadata['port']}'; & '{metadata['exe']}' quit; "
+                           f"$env:TECLOID_PIPE = '{metadata['pipe']}'; & '{metadata['exe']}' quit; "
                            "if ($LASTEXITCODE -ne 0) { throw 'Popup shell quit failed' }")
                 probe.ps(command, timeout=30)
         except (StepFailed, subprocess.TimeoutExpired, ValueError, OSError):

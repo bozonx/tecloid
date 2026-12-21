@@ -138,8 +138,11 @@ impl Open {
             } else {
                 if medium == TYMED_HGLOBAL {
                     let len = unsafe { GlobalSize(windows::Win32::Foundation::HGLOBAL(source.0)) };
-                    if len == 0 || len > bytes_left {
+                    if len == 0 {
                         return Err(unsupported(format));
+                    }
+                    if len > bytes_left {
+                        return Err("Windows clipboard is too large to preserve".into());
                     }
                     bytes_left -= len;
                 }

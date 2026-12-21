@@ -696,6 +696,12 @@ fn text_tx() -> &'static mpsc::SyncSender<(String, TextRequest)> {
                                 request.mark_progress();
                                 return Ok(());
                             }
+                            if crate::text_input::prefer_clipboard_paste(&text) {
+                                crate::text_input::paste(&text, || request.check().is_ok())
+                                    .map_err(TextInputFailure::Clipboard)?;
+                                request.mark_progress();
+                                return Ok(());
+                            }
                             input::type_unicode_with_progress(
                                 &text,
                                 || request.check().is_ok(),

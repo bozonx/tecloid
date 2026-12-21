@@ -22,7 +22,7 @@ macro_rules! bundled {
 }
 
 /// Bundled keymaps in the order the library offers them.
-pub const BUNDLED: &[BundledKeymap] = bundled!["LHC1_by_Ivan_K"];
+pub const BUNDLED: &[BundledKeymap] = bundled!["lhc1"];
 
 impl BundledKeymap {
     /// Author's display name, or the asset filename when it is absent or blank.

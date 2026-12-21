@@ -1,22 +1,24 @@
 # Send an internal command to an isolated Windows test instance.
 function Send-TestIpc([string]$Command) {
-    $tokenPath = Join-Path $env:TECLOID_DEV_DIR 'windows\AppData\Roaming\dev.bozonx.tecloid\ipc-token'
-    $request = @{ command = $Command; auth = [IO.File]::ReadAllText($tokenPath).Trim() } |
-        ConvertTo-Json -Compress
-    $client = [Net.Sockets.TcpClient]::new()
+    $request = @{ command = $Command } | ConvertTo-Json -Compress
+    $client = [IO.Pipes.NamedPipeClientStream]::new('.', $env:TECLOID_PIPE, [IO.Pipes.PipeDirection]::InOut, [IO.Pipes.PipeOptions]::Asynchronous)
     try {
-        $client.Connect([Net.IPAddress]::Loopback, [int]$env:TECLOID_PORT)
-        $stream = $client.GetStream()
-        $stream.ReadTimeout = 2000
-        $stream.WriteTimeout = 2000
+        $client.Connect(2000)
         $bytes = [Text.Encoding]::UTF8.GetBytes($request + "`n")
-        $stream.Write($bytes, 0, $bytes.Length)
-        $reader = [IO.StreamReader]::new($stream)
-        $reply = $reader.ReadLine()
+        $client.Write($bytes, 0, $bytes.Length)
+        $client.Flush()
+        $reader = [IO.StreamReader]::new($client)
+        $task = $reader.ReadLineAsync()
+        if (-not $task.Wait(2000)) { throw "Test IPC command '$Command' timed out" }
+        $reply = $task.Result
         if ($reply -cne 'queued') { throw "Test IPC command '$Command' failed: $reply" }
     } finally {
         $client.Dispose()
     }
+}
+
+function Test-IpcPipePresent {
+    return @([IO.Directory]::GetFiles('\\.\pipe\', $env:TECLOID_PIPE)).Count -gt 0
 }
 
 function Test-IpcReady {

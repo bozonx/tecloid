@@ -92,6 +92,9 @@ msgstr "Izlaz"
 msgid "Settings"
 msgstr "Postavke"
 
+msgid "Open Tecloid"
+msgstr "Otvori Tecloid"
+
 msgid "Mapper on / off"
 msgstr "Maper uključen/isključen"
 
@@ -231,7 +234,7 @@ msgid "Trigger key"
 msgstr "Tipka okidača"
 
 msgid "Tap action"
-msgstr "Radnja na dodir"
+msgstr "Radnja na pritisak"
 
 msgid "Layout conditions (comma separated)"
 msgstr "Uvjeti rasporeda (odvojeni zarezima)"
@@ -276,7 +279,7 @@ msgid "Layer (hold)"
 msgstr "Sloj (držanje)"
 
 msgid "Double-tap action"
-msgstr "Radnja dvostrukog dodira"
+msgstr "Radnja dvostrukog pritiska"
 
 msgid "Hold button"
 msgstr "Držani gumb"
@@ -437,8 +440,8 @@ msgstr "Naziv stranice"
 msgid "Untitled"
 msgstr "Bez naziva"
 
-msgid "Emoji cells accept at most 100 Unicode code points."
-msgstr "Ćelije za emoji prihvaćaju najviše 100 Unicode kodnih točaka."
+msgid "Emoji cells accept at most 64 KiB of UTF-8 text."
+msgstr "Ćelije za emoji prihvaćaju najviše 64 KiB UTF-8 teksta."
 
 msgid "Command ID: 1–64 letters, digits, underscores or hyphens."
 msgstr "ID naredbe: 1–64 slova, znamenke, podvlake ili crtice."
@@ -2054,8 +2057,8 @@ msgstr "Radni direktorij (zadano osobna mapa)"
 msgid "Text to type when the action is invoked:"
 msgstr "Tekst za upisivanje kada se radnja pozove:"
 
-msgid "Enter literal text without the text: prefix. Line breaks, spaces and tabs are preserved. On Linux, text is inserted into the active application via the desktop portal; permission may be required. Text injection by the mapper is not implemented on macOS."
-msgstr "Unesite doslovni tekst bez prefiksa text:. Prijelomi redaka, razmaci i tabulatori se čuvaju. Na Linuxu se tekst umeće u aktivnu aplikaciju putem portala radne površine; može biti potrebno dopuštenje. Umetanje teksta maperom nije implementirano na macOS-u."
+msgid "Enter literal text without the text: prefix. Line breaks, spaces, tabs and any Unicode characters (including emoji) are preserved, up to 64 KiB UTF-8. On Linux, the text input method is configured in Settings → Mapper → Text input."
+msgstr "Unesite tekst izravno bez prefiksa text:. Prijelomi redaka, razmaci, tabulatori i svi Unicode znakovi (uključujući emoji) ostaju sačuvani, do 64 KiB UTF-8. Na Linuxu se način unosa teksta postavlja u Postavke → Maper → Unos teksta."
 
 msgid ""
 "Commands run with sh -lc in the background. The mapper does not wait for "
@@ -2425,8 +2428,8 @@ msgstr "ydotool"
 msgid "xdotool"
 msgstr "xdotool"
 
-msgid "Types with the current keyboard layout, or pastes the whole text when a character is unavailable. Paste requires Wayland, clipboard access and a supported paste shortcut. A large or slow clipboard can prevent paste. Cancels when a detected destination changes."
-msgstr "Upisuje s trenutnim rasporedom tipkovnice ili lijepi cijeli tekst kada znak nije dostupan. Za lijepljenje je potreban Wayland, pristup međuspremniku i podržani prečac za lijepljenje. Velik ili spor međuspremnik može spriječiti lijepljenje. Otkazuje se kada se otkriveno odredište promijeni."
+msgid "Types with the current keyboard layout, or pastes the whole text when a character is unavailable, the text has 32 or more characters, or it spans multiple lines. Paste requires Wayland, clipboard access and a supported paste shortcut. A large or slow clipboard can prevent paste. Cancels when a detected destination changes."
+msgstr "Upisuje s trenutnim rasporedom tipkovnice ili lijepi cijeli tekst kada znak nije dostupan, tekst ima 32 ili više znakova ili se proteže kroz više redaka. Za lijepljenje je potreban Wayland, pristup međuspremniku i podržani prečac za lijepljenje. Velik ili spor međuspremnik može spriječiti lijepljenje. Otkazuje se kada se otkriveno odredište promijeni."
 
 msgid "Types only through libei using the current keyboard layout and Caps Lock state. Skips text with unavailable characters. Requires portal permission. Cancels when a detected destination changes."
 msgstr "Upisuje samo kroz libei koristeći trenutni raspored tipkovnice i stanje Caps Lock. Preskače tekst s nedostupnim znakovima. Zahtijeva dozvolu portala. Otkazuje se kada se otkriveno odredište promijeni."
@@ -2952,7 +2955,7 @@ msgid "Used when a long-hold action is selected."
 msgstr "Koristi se kada je odabrana radnja dugog držanja."
 
 msgid "Double-tap interval, ms"
-msgstr "Interval dvostrukog dodira, ms"
+msgstr "Interval dvostrukog pritiska, ms"
 
 msgid "Double-tap actions are available only for single-key triggers."
 msgstr "Radnje dvostrukog dodira dostupne su samo za okidače s jednom tipkom."
@@ -3111,7 +3114,7 @@ msgid ""
 msgstr "Nepoznata vrsta radnje. Možda dolazi iz novije verzije aplikacije."
 
 msgid "Keymap: {}"
-msgstr "Keymap: {}"
+msgstr "Mapa tipki: {}"
 
 msgid "Select All"
 msgstr "Odaberi sve"
@@ -3667,8 +3670,8 @@ msgstr "Spremljena metoda unosa teksta nije dostupna u ovoj sesiji."
 msgid "These shortcuts apply to the Paste action. EIS sends text directly, including in terminals."
 msgstr "Ovi prečaci vrijede za radnju „Zalijepi”. EIS šalje tekst izravno, uključujući u terminalima."
 
-msgid "Sends up to 254 UTF-8 bytes directly. Requires a KDE Wayland session with EIS text support and portal permission."
-msgstr "Izravno šalje do 254 bajta UTF-8. Potreban je KDE Wayland s podrškom za EIS tekst i dopuštenje portala."
+msgid "Sends UTF-8 text directly without using the clipboard. Requires a KDE Wayland session with EIS text support and portal permission."
+msgstr "Izravno šalje UTF-8 tekst bez korištenja međuspremnika. Potrebna je KDE Wayland sesija s podrškom za EIS tekst i dopuštenje portala."
 
 msgid "Not suitable"
 msgstr "Nije prikladno"
@@ -3797,7 +3800,7 @@ msgid "Keeps a key or combination pressed for as long as the layer is active, ev
 msgstr "Drži tipku ili kombinaciju pritisnutom sve dok je sloj aktivan, čak i prije pritiska bilo koje tipke sloja (npr. za Alt+klik ili prozirne tipke). Za prečace poput Alt+Tab unutar mješovitog sloja umjesto toga upotrijebite „Drži modifikatore“ na tipki sloja."
 
 msgid "Late tap"
-msgstr "Kasni dodir"
+msgstr "Kasni pritisak"
 
 msgid "Holding activates the layer as usual. Released within twice the hold threshold ({} ms) with nothing pressed, clicked or scrolled meanwhile, the trigger still runs its tap. Useful for typing keys such as Space or punctuation."
 msgstr "Držanje aktivira sloj kao i obično. Ako se okidač otpusti unutar dvostrukog praga držanja ({} ms) bez pritiskanja tipki, klikanja ili pomicanja u međuvremenu, ipak izvršava radnju kratkog pritiska. Korisno za tipke za tipkanje poput razmaknice ili interpunkcije."

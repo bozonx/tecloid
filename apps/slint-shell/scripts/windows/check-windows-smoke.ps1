@@ -16,7 +16,7 @@ $exe = Join-Path $root 'target\debug\tecloid.exe'
 $server = $null
 $second = $null
 $peer = $null
-$variables = @('TECLOID_DEV_DIR', 'TECLOID_PORT', 'TECLOID_POPUPS', 'TECLOID_METRICS', 'SLINT_BACKEND', 'TECLOID_EDITOR_SNAPSHOTS', 'TECLOID_SMALL_LANGUAGE', 'TECLOID_SMALL_TEXT_SCALE')
+$variables = @('TECLOID_DEV_DIR', 'TECLOID_PIPE', 'TECLOID_POPUPS', 'TECLOID_METRICS', 'SLINT_BACKEND', 'TECLOID_EDITOR_SNAPSHOTS', 'TECLOID_SMALL_LANGUAGE', 'TECLOID_SMALL_TEXT_SCALE')
 $saved = @{}
 foreach ($name in $variables) { $saved[$name] = [Environment]::GetEnvironmentVariable($name, 'Process') }
 
@@ -70,11 +70,8 @@ New-Item -ItemType Directory -Force -Path $output | Out-Null
 $env:TECLOID_DEV_DIR = Join-Path $output ([guid]::NewGuid().ToString())
 $env:TECLOID_POPUPS = 'winit'
 $env:SLINT_BACKEND = 'winit-skia-software'
-# Select an unused loopback port so another running instance cannot satisfy ping.
-$listener = New-Object System.Net.Sockets.TcpListener([System.Net.IPAddress]::Loopback, 0)
-$listener.Start()
-$env:TECLOID_PORT = [string]$listener.LocalEndpoint.Port
-$listener.Stop()
+# Select a unique named pipe so another running instance cannot satisfy ping.
+$env:TECLOID_PIPE = "tecloid-smoke-$([guid]::NewGuid().ToString('N'))"
 $env:TECLOID_EDITOR_SNAPSHOTS = Join-Path $output 'snapshots'
 New-Item -ItemType Directory -Force -Path $env:TECLOID_EDITOR_SNAPSHOTS | Out-Null
 $env:TECLOID_METRICS = Join-Path $output 'metrics.csv'
@@ -140,7 +137,7 @@ try {
         return (Test-IpcReady)
     }
     Assert-WindowsTestOwner $server
-    # Independent keymaps must not overwrite each other's authentication token.
+    # Independent instances with separate pipes must not interfere with each other.
     $peerSaved = Initialize-WindowsTest (Join-Path $output 'peer')
     try {
         $peer = Start-Process $exe -WorkingDirectory $root -PassThru `
@@ -192,8 +189,8 @@ try {
     Send-TestIpc 'quit'
     if (-not $server.WaitForExit(20000)) { throw 'Server did not exit after quit' }
     if ($server.ExitCode -ne 0) { throw "Server exited with $($server.ExitCode)" }
-    if (Get-NetTCPConnection -LocalPort ([int]$env:TECLOID_PORT) -State Listen -ErrorAction SilentlyContinue) {
-        throw 'IPC listener leaked after quit'
+    if (Test-IpcPipePresent) {
+        throw 'IPC pipe leaked after quit'
     }
     if ((Get-Content (Join-Path $output 'stderr.log') -Raw) -match 'panicked at') {
         throw 'Server log contains a panic'

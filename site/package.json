@@ -13,12 +13,9 @@
   },
   "dependencies": {
     "vitepress": "2.0.0-alpha.18",
-    "vitepress-theme-neptu": "file:../../vitepress-theme-neptu/packages/blog",
-    "vitepress-theme-neptu-landing": "file:../../vitepress-theme-neptu/packages/landing",
+    "vitepress-theme-neptu": "^0.20.1",
+    "vitepress-theme-neptu-landing": "^0.20.1",
     "vue": "^3.5.40"
-  },
-  "overrides": {
-    "vitepress-theme-neptu": "file:../../vitepress-theme-neptu/packages/blog"
   },
   "devDependencies": {
     "@types/node": "^26.0.0",

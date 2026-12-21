@@ -88,6 +88,9 @@ msgstr "終了"
 msgid "Settings"
 msgstr "設定"
 
+msgid "Open Tecloid"
+msgstr "Tecloid を開く"
+
 msgid "Mapper on / off"
 msgstr "マッパーのオン/オフ"
 
@@ -433,8 +436,8 @@ msgstr "ページ名"
 msgid "Untitled"
 msgstr "無題"
 
-msgid "Emoji cells accept at most 100 Unicode code points."
-msgstr "絵文字セルには最大 100 個の Unicode コードポイントを入力できます。"
+msgid "Emoji cells accept at most 64 KiB of UTF-8 text."
+msgstr "絵文字セルには最大 64 KiB の UTF-8 テキストを入力できます。"
 
 msgid "Command ID: 1–64 letters, digits, underscores or hyphens."
 msgstr "コマンド ID: 1 ～ 64 の文字、数字、アンダースコア、またはハイフン。"
@@ -2014,8 +2017,8 @@ msgstr "作業ディレクトリ (既定はホーム)"
 msgid "Text to type when the action is invoked:"
 msgstr "アクションの呼び出し時に入力するテキスト:"
 
-msgid "Enter literal text without the text: prefix. Line breaks, spaces and tabs are preserved. On Linux, text is inserted into the active application via the desktop portal; permission may be required. Text injection by the mapper is not implemented on macOS."
-msgstr "text: プレフィックスなしでテキストをそのまま入力します。改行、スペース、タブは保持されます。Linux では、テキストはデスクトップポータル経由でアクティブなアプリに挿入されます。許可が必要になる場合があります。マッパーによるテキスト入力は macOS では実装されていません。"
+msgid "Enter literal text without the text: prefix. Line breaks, spaces, tabs and any Unicode characters (including emoji) are preserved, up to 64 KiB UTF-8. On Linux, the text input method is configured in Settings → Mapper → Text input."
+msgstr "text: 接頭辞を付けずにテキストをそのまま入力してください。改行、スペース、タブ、絵文字を含む任意の Unicode 文字がそのまま保持されます（最大 64 KiB UTF-8）。Linux では、設定 → マッパー → テキスト入力 で入力方式を設定できます。"
 
 msgid ""
 "Commands run with sh -lc in the background. The mapper does not wait for "
@@ -2384,8 +2387,8 @@ msgstr "ydotool"
 msgid "xdotool"
 msgstr "xdotool"
 
-msgid "Types with the current keyboard layout, or pastes the whole text when a character is unavailable. Paste requires Wayland, clipboard access and a supported paste shortcut. A large or slow clipboard can prevent paste. Cancels when a detected destination changes."
-msgstr "現在のキーボードレイアウトで入力し、入力できない文字がある場合はテキスト全体を貼り付けます。貼り付けには Wayland、クリップボードへのアクセス、対応する貼り付けショートカットが必要です。クリップボードが大きいか遅いと貼り付けられない場合があります。検出した入力先が変わるとキャンセルされます。"
+msgid "Types with the current keyboard layout, or pastes the whole text when a character is unavailable, the text has 32 or more characters, or it spans multiple lines. Paste requires Wayland, clipboard access and a supported paste shortcut. A large or slow clipboard can prevent paste. Cancels when a detected destination changes."
+msgstr "現在のキーボードレイアウトで入力し、入力できない文字がある場合、32文字以上の場合、または複数行にわたる場合はテキスト全体を貼り付けます。貼り付けには Wayland、クリップボードへのアクセス、対応する貼り付けショートカットが必要です。クリップボードが大きいか遅いと貼り付けられない場合があります。検出した入力先が変わるとキャンセルされます。"
 
 msgid "Types only through libei using the current keyboard layout and Caps Lock state. Skips text with unavailable characters. Requires portal permission. Cancels when a detected destination changes."
 msgstr "現在のキーボードレイアウトと Caps Lock の状態を使って、libei 経由でのみ入力します。入力できない文字を含むテキストはスキップします。ポータルの許可が必要です。検出した入力先が変わるとキャンセルされます。"
@@ -3047,7 +3050,7 @@ msgid ""
 msgstr "不明なアクション タイプです。新しいバージョンのアプリケーションからのものである可能性があります。"
 
 msgid "Keymap: {}"
-msgstr "Keymap: {}"
+msgstr "キーマップ: {}"
 
 msgid "Select All"
 msgstr "すべて選択"
@@ -3606,8 +3609,8 @@ msgstr "保存されたテキスト入力方式はこのセッションでは利
 msgid "These shortcuts apply to the Paste action. EIS sends text directly, including in terminals."
 msgstr "これらのショートカットは「貼り付け」アクションに使われます。EIS は端末でもテキストを直接送信します。"
 
-msgid "Sends up to 254 UTF-8 bytes directly. Requires a KDE Wayland session with EIS text support and portal permission."
-msgstr "最大 254 バイトの UTF-8 テキストを直接送信します。EIS テキスト対応の KDE Wayland とポータルの許可が必要です。"
+msgid "Sends UTF-8 text directly without using the clipboard. Requires a KDE Wayland session with EIS text support and portal permission."
+msgstr "クリップボードを使わずに UTF-8 テキストを直接送信します。EIS テキスト対応の KDE Wayland セッションとポータルの許可が必要です。"
 
 msgid "Not suitable"
 msgstr "使用不可"

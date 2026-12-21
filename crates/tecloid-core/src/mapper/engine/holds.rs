@@ -262,9 +262,9 @@ impl Engine {
 
     /// True when the undecided layer key `key`, released at `now`, was held
     /// together with a non-modifier key its layer maps: that key is still down
-    /// and either overlapped for at least `LAYER_CHORD_OVERLAP` or was pressed
-    /// nearly simultaneously (`<= SIMULTANEOUS_CHORD_PRESS`) with at least
-    /// `SIMULTANEOUS_MIN_OVERLAP` overlap. A quick CapsLock+J or CapsLock+Period
+    /// and overlapped for at least `LAYER_CHORD_OVERLAP`. Word jumps and
+    /// near-simultaneous presses only require `SIMULTANEOUS_MIN_OVERLAP`.
+    /// A quick CapsLock+J or CapsLock+Period
     /// released in the wrong order is still the layer, whereas rolling a layer
     /// tap into a modifier/hold key (`AltLeft` Copy -> held `MetaLeft` Ctrl)
     /// stays a tap.
@@ -289,8 +289,17 @@ impl Engine {
                 let overlap = now.saturating_duration_since(event.at);
                 let simultaneous = event.at.saturating_duration_since(pending.pressed_at)
                     <= SIMULTANEOUS_CHORD_PRESS;
+                // Word jumps are often quick two-hand flicks even when
+                // the layer finger leads. Keep plain arrows and desktop
+                // shortcuts on the normal roll threshold.
+                let Some(action) = self.keymap.layer_maps.get(layer).and_then(|keys| keys.get(&event.key)) else {
+                    return false;
+                };
+                let word_jump = matches!(action, CompiledAction::Stroke(ks)
+                    if matches!(ks.key, KeyCode::KEY_LEFT | KeyCode::KEY_RIGHT)
+                    && ks.mods.as_slice() == [KeyCode::KEY_LEFTCTRL]);
                 let enough_overlap = overlap >= LAYER_CHORD_OVERLAP
-                    || (simultaneous && overlap >= SIMULTANEOUS_MIN_OVERLAP);
+                    || ((simultaneous || word_jump) && overlap >= SIMULTANEOUS_MIN_OVERLAP);
                 event.down
                     && self.physical_down.contains(&event.key)
                     && enough_overlap
@@ -298,11 +307,6 @@ impl Engine {
                     && !self
                         .active_rule_for_key(event.key)
                         .is_some_and(|rule| rule.has_hold())
-                    && self
-                        .keymap
-                        .layer_maps
-                        .get(layer)
-                        .is_some_and(|keys| keys.contains_key(&event.key))
             })
     }
 

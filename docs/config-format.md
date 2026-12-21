@@ -46,7 +46,8 @@ part of version 1 under the same rules.
   backup is not replaced).
 - `config.json` is written in full, defaults included, so changing a default
   affects only new installations and settings added later. Only fields whose
-  absence has its own meaning are left out (`manualKeymap` before a choice,
+  absence has its own meaning are left out (`keymaps.folder` for the default
+  data folder, `manualKeymap` before a choice,
   `ydotoolPath`/`xdotoolPath` = search `PATH`). In keymaps, a missing rule or
   macro timing means "inherit `settings.timing`", and is therefore not
   written. Input-affecting defaults still change only as a user-visible
@@ -259,7 +260,7 @@ diagnostics report it and the mapper does not start with it.
   `ScrollUp` and `ScrollDown` are keyboard keys (`KEY_SCROLLUP`,
   `KEY_SCROLLDOWN`), not the mouse wheel. `WheelUp`, `WheelDown`, `WheelLeft`
   and `WheelRight` are reserved for the wheel and never name a key.
-- **Built-in macros** (`mapper/builtin_macros.rs`) start with a verb: `goTo…`,
+- **Built-in macros** (`mapper/builtin_macros.rs`) start with a verb: `move…`,
   `select…`, `copy…`, `cut…`, `paste…`, `replace…WithClipboard`, `insert…`,
   `duplicate…`. `builtin:` and `macro:` namespaces are independent.
   Their clipboard and word steps are `sys:` shortcuts (`sys:copy`,
@@ -290,8 +291,7 @@ diagnostics report it and the mapper does not start with it.
   Ctrl+Shift+T opens a tab); on Windows terminals copy is Ctrl+Insert and
   tabs switch with Ctrl+Tab / Ctrl+Shift+Tab. On
   Linux `paste` uses `linux.pasteShortcut` (`auto`: Ctrl+V, Ctrl+Shift+V in
-  terminals). With `experimental` enabled, `terminalPasteShortcut` can override
-  it in terminals. Copy and cut do not depend on either paste setting. Text and window chords:
+  terminals), and `terminalPasteShortcut` can override it in terminals. Copy and cut do not depend on either paste setting. Text and window chords:
   `moveWordLeft`/`Right`, `selectWordLeft`/`Right`,
   `deleteWordBackward`/`Forward`, `moveToLineStart`/`End` (Home/End),
   `selectToLineStart`/`End` (Shift+Home/End),
@@ -372,6 +372,7 @@ Example with every field (the application writes all of them except
       "macroStepPauseMs": 20, "macroModifierDelayMs": 5, "macroTimeoutMs": 10000
     },
     "keymaps": {
+      "folder": "/home/user/tecloid-keymaps",
       "mode": "manual",
       "manualKeymap": "user:Main",
       "order": ["user:Main", "user:Blender"],
@@ -417,8 +418,9 @@ Example with every field (the application writes all of them except
 | `interface.layerHint` | overlay with the held layer's keys | `false` |
 | `interface.copyOsd` | on-screen notice when Tecloid sends a copy shortcut (Linux and Windows with `experimental` enabled) | `false` |
 | `interface.locale` | `auto`, `en`, `ru`, `de`, `fr`, `es`, `it`, `pt`, `pl`, `tr`, `uk`, `cs`, `hu`, `ro`, `el`, `hr`, `ka`, `kk`, `zh-Hans`, `zh-Hant`, `ja`, `ko` | `auto` |
-| `devices.keyboards`, `devices.mice` | device ids, see [Device ids](#device-ids). The list is the set of devices Tecloid grabs; the active keymap applies to all of them as to one keyboard (shared modifier, layer and tap-hold state), order has no meaning, an empty list means none is chosen. Linux accepts multiple nodes in each list. Older builds that enforce the single-node limit reject longer lists. Per-device keymaps, if added, will be a separate field | empty |
+| `devices.keyboards`, `devices.mice` | device ids, see [Device ids](#device-ids). The list is the set of devices Tecloid grabs; the active keymap applies to all of them as to one keyboard (shared modifier, layer and tap-hold state), order has no meaning, an empty list means none is chosen. Linux accepts multiple nodes in each list. Per-device keymaps, if added, will be a separate field | empty |
 | `timing.tapDecision` | `permissiveHold` or `holdOnOtherKeyPress` | `permissiveHold` |
+| `keymaps.folder` | custom folder for user keymap files; missing = default data folder; empty/blank string is an error | — |
 | `keymaps.mode` | `manual` (`manualKeymap`) or `auto` (first matching `auto.rules[]`, else `auto.fallback`) | `manual` |
 | `keymaps.manualKeymap`, `keymaps.order[]`, `keymaps.auto.rules[].keymap`, `keymaps.auto.fallback` | keymap ids `user:<name>` with a valid library name; any other string is a load error, a missing keymap is a diagnostic | — |
 | `keymaps.order` | library order; numbers for `activateKeymapN`; unlisted keymaps follow; each id at most once | empty |
@@ -431,7 +433,7 @@ Example with every field (the application writes all of them except
 | `gameMode.processes[]` | `name` pattern (not blank, no `title:`: a process has no title), `foregroundOnly` (default `true`), `exclude` (default `false`) | — |
 | `linux.textMode` | `libeiWithClipboardFallback`, `libeiOnly`, `portalKeycode`, `clipboardPaste`, `ydotool`, `xdotool`, `gnomeCommitText`, `libeiText` | `libeiWithClipboardFallback` when omitted; new installations use the session recommendation |
 | `linux.pasteShortcut` | `auto` (Ctrl+V; Ctrl+Shift+V in terminals), `Shift+Insert`, `Ctrl+KeyV`, `Ctrl+Shift+KeyV` (modifier order irrelevant), `Paste` (the Paste key) | `auto` |
-| `linux.terminalPasteShortcut` | same values or `sameAsPaste`; only applied with `experimental` enabled | `sameAsPaste` |
+| `linux.terminalPasteShortcut` | `sameAsPaste`, `Shift+Insert`, `Ctrl+KeyV`, `Ctrl+Shift+KeyV` (modifier order irrelevant), `Paste` | `sameAsPaste` |
 | `linux.ydotoolPath`, `xdotoolPath` | program path; missing = search `PATH`; empty string is an error | — |
 
 Not persisted: open editor, current page, selected layer.
@@ -509,7 +511,7 @@ are listed in `schemas/names.v1.txt` as `device …`.
 - **`meta`** (optional strings `name`, `author`, `keymapVersion`, `description`):
   author data, kept on edit/copy/rename; not an id and not used for updates.
 - **Layers:** `id` required, `name` defaults to `id` (an equal name is not
-  written; same for macros and commands), optional `description` shown in
+  written; same for macros), optional `description` shown in
   the editor. In `keys`, `null` swallows the key and
   a missing key is transparent (base rules; layers held underneath do not mix in). A key is a
   string or `{ "action", "holdModifiers"? }`. `holdModifiers: true` keeps the
@@ -536,7 +538,8 @@ are listed in `schemas/names.v1.txt` as `device …`.
 - **Macros:** `steps` are action strings including `pause:<ms>`; `stepPauseMs`
   and `modifierDelayMs` override `settings.timing` (missing inherits the global
   value, not the caller's). No cycles; expansion ≤ 1000 entries, nesting ≤ 10.
-- **Commands:** `sh` (POSIX sh, Linux/macOS, run with `sh -lc`) and
+- **Commands:** `id` required, optional `name` (when absent, the UI displays the
+  command's script), `sh` (POSIX sh, Linux/macOS, run with `sh -lc`) and
   `powershell` (Windows); a command without a script for the running OS is
   skipped with a notice. `workingDirectory` defaults to home; `~/…` and
   relative paths resolve from home. Run only when the keymap is listed in `settings.keymaps.commandsAllowed`.

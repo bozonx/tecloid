@@ -1,16 +1,23 @@
-//! X11 session helpers: EWMH window/desktop requests and the XKB group.
+//! X11 session helpers: EWMH window/desktop requests, active-window queries,
+//! RandR monitors, DPMS screen-off, and the XKB group.
 //!
 //! Every EWMH-compliant window manager (Muffin/Cinnamon, Xfwm, Marco,
 //! Openbox, KWin and Mutter on X11) honours these root-window client
-//! messages, so the same code serves every X11 desktop without helper
-//! binaries. Layout names come from the `_XKB_RULES_NAMES` root property
-//! that `setxkbmap` and the desktops' keyboard daemons keep current.
+//! messages and properties, so the same code serves every X11 desktop without
+//! helper binaries. Layout names come from the `_XKB_RULES_NAMES` root
+//! property that `setxkbmap` and the desktops' keyboard daemons keep current.
 
+use std::os::fd::AsFd;
+
+use nix::poll::{PollFd, PollFlags, PollTimeout, poll};
 use x11rb::connection::Connection;
+use x11rb::protocol::Event;
+use x11rb::protocol::dpms;
+use x11rb::protocol::randr;
 use x11rb::protocol::xkb::{self, ConnectionExt as _};
 use x11rb::protocol::xproto::{
-    AtomEnum, ClientMessageEvent, ConnectionExt as _, EventMask, InputFocus, MapState, ModMask,
-    Window,
+    AtomEnum, ChangeWindowAttributesAux, ClientMessageEvent, ConnectionExt as _, EventMask,
+    InputFocus, MapState, ModMask, Window,
 };
 use x11rb::rust_connection::RustConnection;
 
@@ -34,13 +41,33 @@ pub enum X11Action {
     },
     ToggleKeepAbove,
     ToggleShowDesktop,
+    TurnOffScreen,
     /// Zero-based XKB group.
     SwitchLayout(u32),
+}
+
+/// Screen or window rectangle in root-window coordinates.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct Rect {
+    pub x: i64,
+    pub y: i64,
+    pub width: i64,
+    pub height: i64,
+}
+
+impl Rect {
+    pub fn covers(&self, other: &Rect) -> bool {
+        self.x <= other.x
+            && self.y <= other.y
+            && self.x + self.width >= other.x + other.width
+            && self.y + self.height >= other.y + other.height
+    }
 }
 
 /// One X11 connection with the root window of its default screen.
 pub struct Display {
     conn: RustConnection,
+    screen: usize,
     root: Window,
     xkb: bool,
 }
@@ -92,7 +119,12 @@ impl Display {
             .map_err(err)?
             .reply()
             .is_ok_and(|reply| reply.supported);
-        Ok(Self { conn, root, xkb })
+        Ok(Self {
+            conn,
+            screen,
+            root,
+            xkb,
+        })
     }
 
     fn atom(&self, name: &str) -> Result<u32, String> {
@@ -121,9 +153,207 @@ impl Display {
     }
 
     pub(crate) fn active_window(&self) -> Result<Window, String> {
-        self.root_cardinal("_NET_ACTIVE_WINDOW", AtomEnum::WINDOW)?
-            .filter(|window| *window != 0)
+        self.active_window_opt()?
             .ok_or_else(|| "X11: no active window".to_owned())
+    }
+
+    pub fn active_window_opt(&self) -> Result<Option<Window>, String> {
+        Ok(self
+            .root_cardinal("_NET_ACTIVE_WINDOW", AtomEnum::WINDOW)?
+            .filter(|window| *window != 0))
+    }
+
+    pub fn client_list(&self) -> Result<Vec<Window>, String> {
+        let atom = self.atom("_NET_CLIENT_LIST")?;
+        let reply = self
+            .conn
+            .get_property(false, self.root, atom, AtomEnum::WINDOW, 0, 4096)
+            .map_err(err)?
+            .reply()
+            .map_err(err)?;
+        Ok(reply
+            .value32()
+            .map(|values| values.collect())
+            .unwrap_or_default())
+    }
+
+    pub fn wm_class(&self, window: Window) -> Result<String, String> {
+        let atom = self.atom("WM_CLASS")?;
+        let reply = self
+            .conn
+            .get_property(false, window, atom, AtomEnum::STRING, 0, 1024)
+            .map_err(err)?
+            .reply()
+            .map_err(err)?;
+        Ok(parse_wm_class_bytes(&reply.value))
+    }
+
+    pub fn window_title(&self, window: Window) -> Result<String, String> {
+        for name in ["_NET_WM_NAME", "WM_NAME"] {
+            let atom = self.atom(name)?;
+            let reply = self
+                .conn
+                .get_property(false, window, atom, AtomEnum::ANY, 0, 4096)
+                .map_err(err)?
+                .reply()
+                .map_err(err)?;
+            let title = String::from_utf8_lossy(&reply.value).trim().to_owned();
+            if !title.is_empty() {
+                return Ok(title);
+            }
+        }
+        Ok(String::new())
+    }
+
+    pub fn window_pid(&self, window: Window) -> Result<Option<u64>, String> {
+        Ok(self
+            .cardinal(window, "_NET_WM_PID", AtomEnum::CARDINAL)?
+            .map(u64::from))
+    }
+
+    pub fn window_has_fullscreen_hint(&self, window: Window) -> Result<bool, String> {
+        let state_atom = self.atom("_NET_WM_STATE")?;
+        let fullscreen_atom = self.atom("_NET_WM_STATE_FULLSCREEN")?;
+        let reply = self
+            .conn
+            .get_property(false, window, state_atom, AtomEnum::ATOM, 0, 256)
+            .map_err(err)?
+            .reply()
+            .map_err(err)?;
+        if reply
+            .value32()
+            .is_some_and(|mut atoms| atoms.any(|atom| atom == fullscreen_atom))
+        {
+            return Ok(true);
+        }
+        Ok(self.cardinal(window, "_NET_WM_BYPASS_COMPOSITOR", AtomEnum::CARDINAL)? == Some(1))
+    }
+
+    pub fn window_rect(&self, window: Window) -> Result<Option<Rect>, String> {
+        let geom = self
+            .conn
+            .get_geometry(window)
+            .map_err(err)?
+            .reply()
+            .map_err(err)?;
+        let coords = self
+            .conn
+            .translate_coordinates(window, self.root, 0, 0)
+            .map_err(err)?
+            .reply()
+            .map_err(err)?;
+        Ok(Some(Rect {
+            x: coords.dst_x.into(),
+            y: coords.dst_y.into(),
+            width: geom.width.into(),
+            height: geom.height.into(),
+        }))
+    }
+
+    pub fn monitors(&self) -> Vec<Rect> {
+        let monitors = randr::get_monitors(&self.conn, self.root, true)
+            .ok()
+            .and_then(|cookie| cookie.reply().ok())
+            .map(|reply| {
+                reply
+                    .monitors
+                    .into_iter()
+                    .map(|monitor| Rect {
+                        x: monitor.x.into(),
+                        y: monitor.y.into(),
+                        width: monitor.width.into(),
+                        height: monitor.height.into(),
+                    })
+                    .collect::<Vec<_>>()
+            })
+            .unwrap_or_default();
+        if monitors.is_empty() {
+            vec![self.screen_rect()]
+        } else {
+            monitors
+        }
+    }
+
+    fn screen_rect(&self) -> Rect {
+        let screen = &self.conn.setup().roots[self.screen];
+        Rect {
+            x: 0,
+            y: 0,
+            width: screen.width_in_pixels.into(),
+            height: screen.height_in_pixels.into(),
+        }
+    }
+
+    pub fn subscribe_active_window(&self) -> Result<u32, String> {
+        let aux = ChangeWindowAttributesAux::new().event_mask(EventMask::PROPERTY_CHANGE);
+        self.conn
+            .change_window_attributes(self.root, &aux)
+            .map_err(err)?;
+        self.conn.flush().map_err(err)?;
+        self.atom("_NET_ACTIVE_WINDOW")
+    }
+
+    pub fn wait_active_window_event(
+        &self,
+        active_window_atom: u32,
+        timeout_ms: u16,
+    ) -> Result<bool, String> {
+        if self.drain_active_window_events(active_window_atom)? {
+            return Ok(true);
+        }
+        let mut fds = [PollFd::new(self.conn.stream().as_fd(), PollFlags::POLLIN)];
+        let ready = match poll(&mut fds, PollTimeout::from(timeout_ms)) {
+            Ok(ready) => ready,
+            Err(nix::errno::Errno::EINTR) => return Ok(false),
+            Err(error) => return Err(err(error)),
+        };
+        if ready == 0 {
+            return Ok(false);
+        }
+        let revents = fds[0].revents().unwrap_or_else(PollFlags::empty);
+        if revents.intersects(PollFlags::POLLERR | PollFlags::POLLHUP | PollFlags::POLLNVAL) {
+            return Err("X11: event connection closed".into());
+        }
+        self.drain_active_window_events(active_window_atom)
+    }
+
+    fn drain_active_window_events(&self, active_window_atom: u32) -> Result<bool, String> {
+        let mut matched = false;
+        while let Some(event) = self.conn.poll_for_event().map_err(err)? {
+            if let Event::PropertyNotify(ev) = event
+                && ev.window == self.root
+                && ev.atom == active_window_atom
+            {
+                matched = true;
+            }
+        }
+        Ok(matched)
+    }
+
+    fn turn_off_screen(&self) -> Result<(), String> {
+        let capable = dpms::capable(&self.conn)
+            .map_err(err)?
+            .reply()
+            .map_err(err)?
+            .capable;
+        if !capable {
+            return Err("X11: DPMS is not supported".into());
+        }
+        let enabled = dpms::info(&self.conn)
+            .map_err(err)?
+            .reply()
+            .map_err(err)?
+            .state;
+        if !enabled {
+            dpms::enable(&self.conn)
+                .map_err(err)?
+                .check()
+                .map_err(err)?;
+        }
+        dpms::force_level(&self.conn, dpms::DPMSMode::OFF)
+            .map_err(err)?
+            .check()
+            .map_err(err)
     }
 
     pub fn pointer_position(&self) -> Result<(i32, i32), String> {
@@ -289,6 +519,7 @@ impl Display {
                     [u32::from(showing == 0), 0, 0, 0, 0],
                 )
             }
+            X11Action::TurnOffScreen => self.turn_off_screen(),
             X11Action::SwitchLayout(group) => self.lock_group(group),
         }
     }
@@ -372,6 +603,20 @@ impl Display {
     }
 }
 
+/// `WM_CLASS` is `instance\0Class\0`. Returns the class (second value) when
+/// present, otherwise the instance, otherwise empty.
+pub(crate) fn parse_wm_class_bytes(value: &[u8]) -> String {
+    let mut parts = value
+        .split(|byte| *byte == 0)
+        .map(|part| String::from_utf8_lossy(part).trim().to_owned())
+        .filter(|part| !part.is_empty());
+    match (parts.next(), parts.next()) {
+        (_, Some(class)) => class,
+        (Some(instance), None) => instance,
+        (None, None) => String::new(),
+    }
+}
+
 /// `_XKB_RULES_NAMES` is `rules\0model\0layouts\0variants\0options\0`.
 pub(crate) fn parse_rules_names(value: &[u8]) -> Vec<(String, String)> {
     let fields: Vec<_> = value
@@ -405,7 +650,40 @@ pub(crate) fn parse_rules_names(value: &[u8]) -> Vec<(String, String)> {
 
 #[cfg(test)]
 mod tests {
-    use super::{parse_rules_names, wrapped_desktop};
+    use super::{Rect, parse_rules_names, parse_wm_class_bytes, wrapped_desktop};
+
+    #[test]
+    fn wm_class_prefers_class_then_instance() {
+        assert_eq!(parse_wm_class_bytes(b"firefox\0firefox\0"), "firefox");
+        assert_eq!(parse_wm_class_bytes(b"navigator\0Firefox\0"), "Firefox");
+        assert_eq!(parse_wm_class_bytes(b"only\0"), "only");
+        assert_eq!(parse_wm_class_bytes(b"\0\0"), "");
+        assert_eq!(parse_wm_class_bytes(b""), "");
+    }
+
+    #[test]
+    fn rect_covers_monitor() {
+        let primary = Rect {
+            x: 0,
+            y: 0,
+            width: 2560,
+            height: 1440,
+        };
+        let secondary = Rect {
+            x: 2560,
+            y: 0,
+            width: 1920,
+            height: 1080,
+        };
+        let window = Rect {
+            x: 2560,
+            y: 0,
+            width: 1920,
+            height: 1080,
+        };
+        assert!(!window.covers(&primary));
+        assert!(window.covers(&secondary));
+    }
 
     #[test]
     fn moving_a_window_wraps_at_both_ends() {

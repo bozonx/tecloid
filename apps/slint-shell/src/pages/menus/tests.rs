@@ -58,9 +58,10 @@ fn conflicting_save_preserves_draft_and_baseline() {
 fn invalid_menu_does_not_overwrite_saved_pages_and_can_be_corrected() {
     let (_dir, document) = super::super::test_document();
     let mut state = state(&document);
-    state.keymap.emoji_pages[0]
-        .cells
-        .insert("KeyQ".into(), "x".repeat(101));
+    state.keymap.emoji_pages[0].cells.insert(
+        "KeyQ".into(),
+        "x".repeat(tecloid_core::config::limits::MAX_TEXT_BYTES + 1),
+    );
     let saved = document.read().keymap().emoji_pages.clone();
     assert!(persist(&document, &mut state).is_err());
     assert_eq!(document.read().keymap().emoji_pages, saved);
@@ -228,7 +229,11 @@ fn preview_saves_pending_edits_and_rejects_invalid_or_conflicting_drafts() {
         Some("Just typed 🙂")
     );
 
-    e.set_value("🙂".repeat(101).into());
+    e.set_value(
+        "🙂"
+            .repeat(tecloid_core::config::limits::MAX_TEXT_BYTES / 4 + 1)
+            .into(),
+    );
     e.invoke_set_cell();
     assert!(!e.invoke_show_page());
     assert_eq!(e.get_status().id, "menu-emoji-cell");

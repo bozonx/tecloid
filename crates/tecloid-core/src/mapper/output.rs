@@ -633,6 +633,14 @@ pub(super) fn process_iteration_with<D: LoopDriver, S: EventSink, E: SideEffects
             if during_macro {
                 hold.hold_typed(out_buf, start, arrived);
             }
+            // Dispatch a layout change before evaluating the next key's
+            // layout conditions, even when both arrived in one read.
+            if !click && out_buf[start..].iter().any(|event|
+                matches!(event, EngineOutput::RunSystem(action) if action.switches_layout()))
+            {
+                hold.gate(out_buf, arrived, effects.text_pending());
+                flush_out_with(sink, effects, out_buf)?;
+            }
             if click {
                 hold.gate(out_buf, arrived, effects.text_pending());
                 hold.flush_pointer_modifiers(out_buf);
@@ -653,7 +661,7 @@ pub(super) fn process_iteration_with<D: LoopDriver, S: EventSink, E: SideEffects
     Ok(())
 }
 
-fn is_modifier(key: KeyCode) -> bool {
+pub(super) fn is_modifier(key: KeyCode) -> bool {
     matches!(
         key,
         KeyCode::KEY_LEFTCTRL
@@ -916,6 +924,7 @@ mod tests {
         systems: Vec<String>,
         commands: Vec<String>,
         held_layers: Vec<crate::mapper::layer_state::HeldLayerState>,
+        layout_changed: std::sync::Arc<std::sync::atomic::AtomicBool>,
         copies_sent: usize,
         text_pending: bool,
     }
@@ -949,6 +958,9 @@ mod tests {
         }
 
         fn run_system(&mut self, action: &SystemAction) {
+            if action.switches_layout() {
+                self.layout_changed.store(true, std::sync::atomic::Ordering::Relaxed);
+            }
             let label = match action {
                 SystemAction::Edit(command) => format!("edit:{command:?}"),
                 SystemAction::Keys(ks) => format!("keys:{ks:?}"),
@@ -1022,6 +1034,73 @@ mod tests {
         fn fetch_key_events(&mut self) -> Result<Vec<(KeyCode, bool)>, String> {
             self.fetches.pop_front().unwrap_or_else(|| Ok(Vec::new()))
         }
+    }
+
+
+    #[cfg(target_os = "linux")]
+    #[test]
+    fn layout_switch_precedes_conditional_chord_in_one_read() {
+        use std::sync::atomic::Ordering;
+        let cfg = serde_json::from_value(serde_json::json!({
+            "rules":[
+                {"key":"AltLeft","layerId":"desktop"},
+                {"key":"ShiftLeft+Slash","tapAction":"text:Ё","conditionKeyboardLayouts":["ru"]}
+            ],
+            "layerKeymaps":{"desktop":{"keys":{"KeyC":"F14","KeyL":"F15"}}}
+        }))
+        .unwrap();
+        let mut engine = Engine::new(&cfg);
+        engine.install_test_layout_switch();
+        let mut effects = FakeEffects::default();
+        let changed = effects.layout_changed.clone();
+        engine.set_context_source(Box::new(move || {
+            crate::config::auto_switch::AutoSwitchContext {
+                system_layout: Some(
+                    if changed.load(Ordering::Relaxed) {
+                        "ru"
+                    } else {
+                        "us"
+                    }
+                    .into(),
+                ),
+                ..Default::default()
+            }
+        }));
+        let keys = vec![
+            (KeyCode::KEY_LEFTALT, true),
+            (KeyCode::KEY_C, true),
+            (KeyCode::KEY_C, false),
+            (KeyCode::KEY_LEFTALT, false),
+            (KeyCode::KEY_LEFTSHIFT, true),
+            (KeyCode::KEY_SLASH, true),
+            (KeyCode::KEY_SLASH, false),
+            (KeyCode::KEY_LEFTSHIFT, false),
+        ];
+        let mut driver = FakeDriver::new(
+            vec![Instant::now(); keys.len() + 2],
+            vec![Ok(true)],
+            vec![Ok(keys)],
+        );
+        let mut sink = FakeSink::default();
+        process_iteration_with(
+            &mut driver,
+            &mut engine,
+            &mut OutputHold::default(),
+            &mut sink,
+            &mut effects,
+            &mut vec![],
+        )
+        .unwrap();
+        assert_eq!(effects.systems.len(), 1);
+        assert_eq!(effects.texts, ["Ё"]);
+        assert!(
+            sink.batches
+                .iter()
+                .flatten()
+                .all(|&(code, _)| code == KeyCode::KEY_LEFTSHIFT.code()),
+            "{:?}",
+            sink.batches
+        );
     }
 
     fn empty_cfg() -> MapperConfig {

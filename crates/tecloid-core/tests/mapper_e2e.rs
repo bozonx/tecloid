@@ -308,12 +308,15 @@ fn mapper_e2e_passthrough_keeps_unmapped_keys() {
     let mut keyboard = Keyboard::new();
     let mut mapper = Mapper::start(&keyboard, json!({}));
     keyboard.tap(KeyCode::KEY_A);
+    keyboard.tap(KeyCode::KEY_SPACE);
     keyboard.tap(KeyCode::KEY_S);
     assert_eq!(
         mapper.keys(),
         [
             down(KeyCode::KEY_A),
             up(KeyCode::KEY_A),
+            down(KeyCode::KEY_SPACE),
+            up(KeyCode::KEY_SPACE),
             down(KeyCode::KEY_S),
             up(KeyCode::KEY_S)
         ]

@@ -92,6 +92,9 @@ msgstr "Вийти"
 msgid "Settings"
 msgstr "Налаштування"
 
+msgid "Open Tecloid"
+msgstr "Відкрити Tecloid"
+
 msgid "Mapper on / off"
 msgstr "Мапер увімк./вимк."
 
@@ -360,7 +363,7 @@ msgid "Transparent"
 msgstr "Прозорий"
 
 msgid "Swallow"
-msgstr "Подавити"
+msgstr "Поглинати"
 
 msgid "Action"
 msgstr "Дія"
@@ -437,8 +440,8 @@ msgstr "Назва сторінки"
 msgid "Untitled"
 msgstr "Без назви"
 
-msgid "Emoji cells accept at most 100 Unicode code points."
-msgstr "Клітинка емодзі вміщує не більше 100 кодових точок Unicode."
+msgid "Emoji cells accept at most 64 KiB of UTF-8 text."
+msgstr "Клітинка емодзі вміщує не більше 64 КіБ тексту UTF-8."
 
 msgid "Command ID: 1–64 letters, digits, underscores or hyphens."
 msgstr "ID команди: 1–64 літери, цифри, підкреслення або дефіси."
@@ -2055,8 +2058,8 @@ msgstr "Робочий каталог (домашній за замовчува�
 msgid "Text to type when the action is invoked:"
 msgstr "Текст для введення під час виклику дії:"
 
-msgid "Enter literal text without the text: prefix. Line breaks, spaces and tabs are preserved. On Linux, text is inserted into the active application via the desktop portal; permission may be required. Text injection by the mapper is not implemented on macOS."
-msgstr "Введіть дослівний текст без префікса text:. Розриви рядків, пробіли та табуляції зберігаються. У Linux текст вставляється в активну програму через портал робочого середовища; може знадобитися дозвіл. Введення тексту мапером не реалізовано у macOS."
+msgid "Enter literal text without the text: prefix. Line breaks, spaces, tabs and any Unicode characters (including emoji) are preserved, up to 64 KiB UTF-8. On Linux, the text input method is configured in Settings → Mapper → Text input."
+msgstr "Введіть текст безпосередньо, без префікса text:. Переноси рядків, пробіли, табуляція та будь-які символи Unicode (включно з емодзі) зберігаються, до 64 КіБ UTF-8. У Linux спосіб введення налаштовується в Налаштування → Мапер → Введення тексту."
 
 msgid ""
 "Commands run with sh -lc in the background. The mapper does not wait for "
@@ -2431,8 +2434,8 @@ msgstr "ydotool"
 msgid "xdotool"
 msgstr "xdotool"
 
-msgid "Types with the current keyboard layout, or pastes the whole text when a character is unavailable. Paste requires Wayland, clipboard access and a supported paste shortcut. A large or slow clipboard can prevent paste. Cancels when a detected destination changes."
-msgstr "Друкує з поточною розкладкою клавіатури або вставляє весь текст, якщо якогось символу немає. Для вставлення потрібні Wayland, доступ до буфера обміну та підтримувана комбінація вставлення. Великий або повільний буфер обміну може завадити вставленню. Скасовується, якщо змінюється визначене місце призначення."
+msgid "Types with the current keyboard layout, or pastes the whole text when a character is unavailable, the text has 32 or more characters, or it spans multiple lines. Paste requires Wayland, clipboard access and a supported paste shortcut. A large or slow clipboard can prevent paste. Cancels when a detected destination changes."
+msgstr "Друкує з поточною розкладкою клавіатури або вставляє весь текст, якщо символ недоступний, у тексті від 32 символів або кілька рядків. Для вставлення потрібні Wayland, доступ до буфера обміну та підтримувана комбінація вставлення. Великий або повільний буфер обміну може завадити вставленню. Скасовується, якщо змінюється визначене місце призначення."
 
 msgid "Types only through libei using the current keyboard layout and Caps Lock state. Skips text with unavailable characters. Requires portal permission. Cancels when a detected destination changes."
 msgstr "Друкує лише через libei з поточною розкладкою клавіатури та станом Caps Lock. Пропускає текст із недоступними символами. Потрібен дозвіл порталу. Скасовується, якщо змінюється визначене місце призначення."
@@ -3121,7 +3124,7 @@ msgid ""
 msgstr "Невідомий тип дії. Можливо, він із новішої версії програми."
 
 msgid "Keymap: {}"
-msgstr "Keymap: {}"
+msgstr "Карта клавіш: {}"
 
 msgid "Select All"
 msgstr "Вибрати все"
@@ -3677,8 +3680,8 @@ msgstr "Збережений спосіб введення тексту недо
 msgid "These shortcuts apply to the Paste action. EIS sends text directly, including in terminals."
 msgstr "Ці сполучення клавіш використовуються для дії «Вставити». EIS надсилає текст напряму, зокрема в терміналах."
 
-msgid "Sends up to 254 UTF-8 bytes directly. Requires a KDE Wayland session with EIS text support and portal permission."
-msgstr "Надсилає до 254 байтів UTF-8 напряму. Потрібні KDE Wayland із підтримкою тексту EIS і дозвіл порталу."
+msgid "Sends UTF-8 text directly without using the clipboard. Requires a KDE Wayland session with EIS text support and portal permission."
+msgstr "Надсилає текст UTF-8 напряму без використання буфера обміну. Потрібен сеанс KDE Wayland із підтримкою тексту EIS і дозвіл порталу."
 
 msgid "Not suitable"
 msgstr "Не підходить"

@@ -234,8 +234,7 @@ fn validate_macro_step(
 
     errors: &mut Vec<String>,
 ) {
-    let action = action.trim();
-    if action.is_empty() {
+    if action.trim().is_empty() {
         return;
     }
     if matches!(Action::parse(Some(action)), Action::Pause(_)) {
@@ -265,8 +264,7 @@ fn validate_action(
 
     errors: &mut Vec<String>,
 ) {
-    let action = action.trim();
-    if action.is_empty() {
+    if action.trim().is_empty() {
         return;
     }
     if matches!(kind, ActionKind::HoldKeystroke) {
@@ -413,7 +411,8 @@ mod tests {
             .unwrap();
             validate_config(&cfg)
         };
-        assert!(check("  text:hi", "pause:1").is_ok());
+        assert!(check("text:hi", "pause:1").is_ok());
+        assert!(check("  text:hi", "pause:1").is_err());
         assert!(
             check("sys:switchToDesktop10", "macro:m2").is_err(),
             "unknown macro"
@@ -797,5 +796,24 @@ mod tests {
         cfg.layer_keymaps.insert("nav".into(), km);
         let err = validate_config(&cfg).expect_err("validation should fail");
         assert!(err.contains("unknown action \"BadAction!!!\""));
+    }
+
+    #[test]
+    fn rejects_whitespace_around_action_prefixes() {
+        for bad in [" macro:a", " sys:copy"] {
+            let mut cfg = empty_cfg();
+            cfg.macros.push(Macro {
+                id: "m1".into(),
+                steps: vec![MacroStep {
+                    action: bad.into(),
+                }],
+                step_pause_ms: None,
+                modifier_delay_ms: None,
+            });
+            assert!(
+                validate_config(&cfg).is_err(),
+                "expected validation error for {bad:?}"
+            );
+        }
     }
 }

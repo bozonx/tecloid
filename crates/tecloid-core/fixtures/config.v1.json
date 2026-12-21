@@ -29,6 +29,7 @@
       "macroTimeoutMs": 20000
     },
     "keymaps": {
+      "folder": "/home/user/tecloid-keymaps",
       "mode": "auto",
       "manualKeymap": "user:Main",
       "order": ["user:Main", "user:Blender"],

@@ -103,11 +103,8 @@ overrides:
       - libwayland-client0
     recommends:
       - xdg-desktop-portal
-      - wl-clipboard
-      # X11 desktops (Cinnamon): text, window conditions, screen off.
+      # X11 desktops (Cinnamon): text input.
       - xdotool
-      - x11-utils
-      - x11-xserver-utils
   rpm:
     depends:
       - libstdc++.so.6()(64bit)
@@ -117,10 +114,7 @@ overrides:
       - libwayland-client.so.0()(64bit)
     recommends:
       - xdg-desktop-portal
-      - wl-clipboard
       - xdotool
-      - xprop
-      - xset
 
 rpm:
   group: Applications/System

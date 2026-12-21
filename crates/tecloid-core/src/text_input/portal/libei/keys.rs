@@ -1,6 +1,7 @@
 //! Typing through the libei keyboard device: keysyms of the keymap the
 //! compositor sent, and the whole-string clipboard paste of
-//! `libeiWithClipboardFallback` when the keymap lacks a character.
+//! `libeiWithClipboardFallback` when the keymap lacks a character, the text
+//! has 32 or more characters, or it spans multiple lines.
 //!
 //! Needs no layout reported by the desktop; only the group falls back to the
 //! active layout index when the compositor has not reported one yet.
@@ -27,7 +28,8 @@ use crate::text_input::portal::{
 
 impl LibeiBackend {
     /// Type `text`, pasting it with `clipboard_fallback` when the layout
-    /// lacks a character. `Err` means the EI connection is unusable; other
+    /// lacks a character, the text has 32 or more characters, or it spans
+    /// multiple lines. `Err` means the EI connection is unusable; other
     /// failures are reported and leave the session open.
     pub(in crate::text_input::portal) fn type_text(
         &mut self,
@@ -71,10 +73,17 @@ impl LibeiBackend {
         hardware
             .modifiers_released()
             .map_err(temporary_input_failure)?;
+        request.check()?;
+        let text = text.replace("\r\n", "\n").replace('\r', "\n");
+        if let Some(shortcut) = clipboard_fallback
+            && crate::text_input::prefer_clipboard_paste(&text)
+        {
+            log::debug!("[text] libei + clipboard: pasting long or multi-line text");
+            return self.paste_text(&text, shortcut, request);
+        }
         let table = self.key_table()?;
         let table_identity = self.table.as_ref().map(|(identity, _)| *identity);
         request.check()?;
-        let text = text.replace("\r\n", "\n");
         if missing_characters(&table, &text) {
             if let Some(shortcut) = clipboard_fallback {
                 log::debug!(

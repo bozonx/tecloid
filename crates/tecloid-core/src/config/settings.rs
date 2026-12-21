@@ -155,9 +155,9 @@ struct KeymapsDoc {
     /// Custom folder for user keymap files; missing uses the default data folder.
     #[serde(
         skip_serializing_if = "Option::is_none",
-        deserialize_with = "schema::non_null"
+        deserialize_with = "schema::text"
     )]
-    #[cfg_attr(test, schemars(with = "String"))]
+    #[cfg_attr(test, schemars(with = "String", length(min = 1)))]
     folder: Option<String>,
     mode: KeymapMode,
     /// Keymap used in manual mode; missing: none chosen yet.
@@ -265,8 +265,14 @@ impl<'de> Deserialize<'de> for TerminalPasteDoc {
         if value == SAME_AS_PASTE {
             return Ok(Self(None));
         }
-        PasteShortcut::deserialize(serde::de::value::StrDeserializer::<D::Error>::new(&value))
-            .map(|shortcut| Self(Some(shortcut)))
+        let shortcut =
+            PasteShortcut::deserialize(serde::de::value::StrDeserializer::<D::Error>::new(&value))?;
+        if shortcut == PasteShortcut::Auto {
+            return Err(serde::de::Error::custom(format!(
+                "unsupported paste shortcut \"{value}\", expected \"{SAME_AS_PASTE}\" or a concrete shortcut"
+            )));
+        }
+        Ok(Self(Some(shortcut)))
     }
 }
 
@@ -277,7 +283,11 @@ impl schemars::JsonSchema for TerminalPasteDoc {
     }
 
     fn json_schema(_: &mut schemars::SchemaGenerator) -> schemars::Schema {
-        let mut values: Vec<&str> = PasteShortcut::ALL.map(PasteShortcut::as_str).into();
+        let mut values: Vec<&str> = PasteShortcut::ALL
+            .into_iter()
+            .filter(|shortcut| *shortcut != PasteShortcut::Auto)
+            .map(PasteShortcut::as_str)
+            .collect();
         values.push(SAME_AS_PASTE);
         schemars::json_schema!({ "type": "string", "enum": values })
     }
@@ -547,10 +557,7 @@ fn from_doc(doc: ConfigDoc) -> Result<AppSettings, String> {
         macro_timeout_ms: timing.macro_timeout_ms,
         input_device_paths: keyboard_device,
         input_mouse_device_paths: mouse_device,
-        keymaps_dir: keymaps
-            .folder
-            .map(|value| value.trim().to_owned())
-            .filter(|value| !value.is_empty()),
+        keymaps_dir: keymaps.folder,
         editing_keymap_id: None,
         keymap_mode: keymaps.mode,
         manual_keymap_id: keymap_ref(keymaps.manual_keymap, "settings.keymaps.manualKeymap")?,
@@ -939,6 +946,9 @@ mod tests {
             json!({"devices": {"mice": [""]}}),
             json!({"devices": {"tablets": []}}),
             json!({"keymaps": {"manualKeymap": "Main"}}),
+            json!({"keymaps": {"folder": ""}}),
+            json!({"keymaps": {"folder": "   "}}),
+            json!({"keymaps": {"folder": null}}),
             json!({"keymaps": {"manualKeymap": "user:"}}),
             json!({"keymaps": {"manualKeymap": "user: Main"}}),
             json!({"keymaps": {"order": ["user:A", "user:A"]}}),
@@ -971,6 +981,7 @@ mod tests {
             input_device_paths: vec!["/dev/input/by-id/kbd".into()],
             input_mouse_device_paths: vec!["/dev/input/by-id/mouse".into()],
             keymap_mode: KeymapMode::Auto,
+            keymaps_dir: Some("/opt/tecloid/keymaps".into()),
             manual_keymap_id: Some("user:Other".into()),
             keymap_order: vec!["user:Other".into(), "user:Main".into()],
             auto_rules: vec![AutoRule {
@@ -1021,6 +1032,7 @@ mod tests {
         assert!(raw.get("state").is_none());
         assert_eq!(raw["settings"]["gameMode"]["control"], "on");
         let keymaps = &raw["settings"]["keymaps"];
+        assert_eq!(keymaps["folder"], "/opt/tecloid/keymaps");
         assert_eq!(keymaps["mode"], "auto");
         assert_eq!(keymaps["order"], json!(["user:Other", "user:Main"]));
         assert!(raw["state"].get("keymapOrder").is_none());
@@ -1089,10 +1101,6 @@ mod tests {
             Some(PasteShortcut::PasteKey)
         );
         assert_eq!(
-            shortcut(json!({"terminalPasteShortcut": "auto"})),
-            Some(PasteShortcut::Auto)
-        );
-        assert_eq!(
             shortcut(json!({"terminalPasteShortcut": "sameAsPaste"})),
             None
         );
@@ -1105,8 +1113,10 @@ mod tests {
             shortcut(json!({"terminalPasteShortcut": "ShiftLeft+Ctrl+KeyV"})),
             Some(PasteShortcut::CtrlShiftV)
         );
-        let null = config(json!({"linux": {"terminalPasteShortcut": null}}));
-        assert!(parse(&null).is_err());
+        for bad in [json!("auto"), Value::Null] {
+            let invalid = config(json!({"linux": {"terminalPasteShortcut": bad}}));
+            assert!(parse(&invalid).is_err(), "accepted {bad}");
+        }
     }
 
     #[test]
