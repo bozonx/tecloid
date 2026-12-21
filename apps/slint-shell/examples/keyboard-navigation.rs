@@ -400,7 +400,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             }
             25 => {
                 tab_to(&ui, "Timing");
-                key(&ui, Key::End); assert_eq!(label(&ui), "Commands");
+                key(&ui, Key::End); assert_eq!(label(&ui), "About");
                 key(&ui, Key::Home); assert_eq!(label(&ui), "Main");
                 key(&ui, Key::DownArrow); assert_eq!(label(&ui), "Mapper");
                 key(&ui, Key::UpArrow); assert_eq!(label(&ui), "Main");
