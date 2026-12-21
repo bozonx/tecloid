@@ -90,6 +90,9 @@ msgstr "Έξοδος"
 msgid "Settings"
 msgstr "Ρυθμίσεις"
 
+msgid "Open Tecloid"
+msgstr "Άνοιγμα του Tecloid"
+
 msgid "Mapper on / off"
 msgstr "Αντιστοιχιστής ενεργός / ανενεργός"
 

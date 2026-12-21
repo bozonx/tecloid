@@ -90,6 +90,9 @@ msgstr "გასვლა"
 msgid "Settings"
 msgstr "პარამეტრები"
 
+msgid "Open Tecloid"
+msgstr "Tecloid-ის გახსნა"
+
 msgid "Mapper on / off"
 msgstr "მაპერის ჩართვა/გამორთვა"
 

@@ -90,6 +90,9 @@ msgstr "Çıkış"
 msgid "Settings"
 msgstr "Ayarlar"
 
+msgid "Open Tecloid"
+msgstr "Tecloid'i aç"
+
 msgid "Mapper on / off"
 msgstr "Eşleyiciyi açma/kapama"
 

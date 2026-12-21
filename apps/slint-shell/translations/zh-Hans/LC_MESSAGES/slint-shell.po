@@ -88,6 +88,9 @@ msgstr "退出"
 msgid "Settings"
 msgstr "设置"
 
+msgid "Open Tecloid"
+msgstr "打开 Tecloid"
+
 msgid "Mapper on / off"
 msgstr "映射器开/关"
 

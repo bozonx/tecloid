@@ -91,6 +91,9 @@ msgstr "Выход"
 msgid "Settings"
 msgstr "Настройки"
 
+msgid "Open Tecloid"
+msgstr "Открыть Tecloid"
+
 msgid "Mapper on / off"
 msgstr "Mapper вкл / выкл"
 

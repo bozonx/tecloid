@@ -92,6 +92,9 @@ msgstr "Ukončit"
 msgid "Settings"
 msgstr "Nastavení"
 
+msgid "Open Tecloid"
+msgstr "Otevřít Tecloid"
+
 msgid "Mapper on / off"
 msgstr "Zapnutí/vypnutí mapovače"
 

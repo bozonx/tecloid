@@ -90,6 +90,9 @@ msgstr "Шығу"
 msgid "Settings"
 msgstr "Баптаулар"
 
+msgid "Open Tecloid"
+msgstr "Tecloid қолданбасын ашу"
+
 msgid "Mapper on / off"
 msgstr "Маппер қосу / өшіру"
 

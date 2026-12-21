@@ -92,6 +92,9 @@ msgstr "Ieșire"
 msgid "Settings"
 msgstr "Setări"
 
+msgid "Open Tecloid"
+msgstr "Deschide Tecloid"
+
 msgid "Mapper on / off"
 msgstr "Mapper pornit/oprit"
 

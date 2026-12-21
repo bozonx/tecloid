@@ -90,6 +90,9 @@ msgstr "Quitter"
 msgid "Settings"
 msgstr "Paramètres"
 
+msgid "Open Tecloid"
+msgstr "Ouvrir Tecloid"
+
 msgid "Mapper on / off"
 msgstr "Mappeur activé/désactivé"
 

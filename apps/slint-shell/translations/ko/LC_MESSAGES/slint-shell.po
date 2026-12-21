@@ -88,6 +88,9 @@ msgstr "종료"
 msgid "Settings"
 msgstr "설정"
 
+msgid "Open Tecloid"
+msgstr "Tecloid 열기"
+
 msgid "Mapper on / off"
 msgstr "매퍼 켜기/끄기"
 

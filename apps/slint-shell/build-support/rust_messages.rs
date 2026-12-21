@@ -2,7 +2,7 @@
 
 pub const MESSAGES: &[(&str, &str)] = &[
     ("ApplicationName", "Tecloid"),
-    ("Settings", "Settings"),
+    ("Settings", "Open Tecloid"),
     ("Quick", "Quick actions"),
     ("ToggleMapper", "Mapper on / off"),
     ("Quit", "Quit"),

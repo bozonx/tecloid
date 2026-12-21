@@ -90,6 +90,9 @@ msgstr "Kilépés"
 msgid "Settings"
 msgstr "Beállítások"
 
+msgid "Open Tecloid"
+msgstr "Tecloid megnyitása"
+
 msgid "Mapper on / off"
 msgstr "Leképező be/ki"
 

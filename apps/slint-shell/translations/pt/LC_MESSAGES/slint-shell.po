@@ -90,6 +90,9 @@ msgstr "Sair"
 msgid "Settings"
 msgstr "Configurações"
 
+msgid "Open Tecloid"
+msgstr "Abrir o Tecloid"
+
 msgid "Mapper on / off"
 msgstr "Ativar/desativar mapeador"
 

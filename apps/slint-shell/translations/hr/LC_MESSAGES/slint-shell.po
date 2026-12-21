@@ -92,6 +92,9 @@ msgstr "Izlaz"
 msgid "Settings"
 msgstr "Postavke"
 
+msgid "Open Tecloid"
+msgstr "Otvori Tecloid"
+
 msgid "Mapper on / off"
 msgstr "Maper uključen/isključen"
 
