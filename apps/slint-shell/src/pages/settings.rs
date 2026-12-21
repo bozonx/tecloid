@@ -1009,6 +1009,7 @@ pub(super) fn bind(ui: &SettingsWindow, document: &Rc<Document>) {
             });
         });
     }
+    e.set_app_version(env!("CARGO_PKG_VERSION").into());
     e.set_text_modes(strings(TextMode::ALL.map(TextMode::as_str)));
     e.set_fullscreen_non_games(
         tecloid_core::gamemode::FULLSCREEN_NON_GAMES
@@ -1082,6 +1083,23 @@ pub(super) fn bind(ui: &SettingsWindow, document: &Rc<Document>) {
                 }
             });
         });
+    });
+    on!(ui, e.on_open_doc, doc = document => |_ui, slug| {
+        let language = crate::i18n::Language::resolve(doc.read().settings().locale);
+        let url = crate::docs::url(language, &slug);
+        if let Err(error) = tecloid_core::platform::open_url(&url) {
+            log::warn!("open documentation {url}: {error}");
+        }
+    });
+    e.on_open_repo(|| {
+        if let Err(error) = tecloid_core::platform::open_url(crate::docs::REPO_URL) {
+            log::warn!("open repository {}: {error}", crate::docs::REPO_URL);
+        }
+    });
+    e.on_open_issues(|| {
+        if let Err(error) = tecloid_core::platform::open_url(crate::docs::ISSUES_URL) {
+            log::warn!("open issues {}: {error}", crate::docs::ISSUES_URL);
+        }
     });
     on!(ui, e.on_apply_keymaps_dir, doc = document => |ui, path| {
         apply_keymaps_dir(&ui, &doc, Some(std::path::Path::new(path.as_str())));

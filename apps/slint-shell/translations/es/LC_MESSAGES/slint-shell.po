@@ -3798,3 +3798,36 @@ msgstr "Mantener pulsado activa la capa como de costumbre. Si se suelta dentro d
 
 msgid "Used for single-key triggers that activate a layer without holding another key or swallowing the tap."
 msgstr "Se usa para disparadores de una sola tecla que activan una capa sin mantener otra tecla ni absorber la pulsación."
+
+msgid "About"
+msgstr "Acerca de"
+
+msgid "Version {}"
+msgstr "Versión {}"
+
+msgid "Copy version"
+msgstr "Copiar versión"
+
+msgid "Keyboard mapper with layers, rules, macros and popups."
+msgstr "Mapeador de teclado con capas, reglas, macros y ventanas emergentes."
+
+msgid "License: {}"
+msgstr "Licencia: {}"
+
+msgid "Documentation"
+msgstr "Documentación"
+
+msgid "About Tecloid"
+msgstr "Acerca de Tecloid"
+
+msgid "Press F1 anywhere in this window to open documentation for the current screen."
+msgstr "Pulse F1 en cualquier lugar de esta ventana para abrir la documentación de la pantalla actual."
+
+msgid "Project"
+msgstr "Proyecto"
+
+msgid "Source code on GitHub"
+msgstr "Código fuente en GitHub"
+
+msgid "Report an issue"
+msgstr "Informar de un problema"

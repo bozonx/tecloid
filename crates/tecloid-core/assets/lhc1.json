@@ -3,7 +3,8 @@
   "meta": {
     "name": "Left Hand Control",
     "author": "Ivan K",
-    "keymapVersion": "1"
+    "keymapVersion": "1",
+    "description": "Left-hand-focused keymap for navigation, text editing, symbols, and system control. See how it works and full details at https://bozonx.github.io/tecloid/en/doc/lhc"
   },
   "layers": [
     {

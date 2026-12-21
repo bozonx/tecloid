@@ -269,3 +269,45 @@ mod tests {
 pub use macos::{
     NativeTextTarget, capture_text_target, restore_text_target, text_modifiers_released,
 };
+
+/// Open an HTTP(S) URL in the user's default browser.
+pub fn open_url(url: &str) -> Result<(), String> {
+    if !url.starts_with("https://") && !url.starts_with("http://") {
+        return Err(format!("refusing to open non-HTTP URL: {url}"));
+    }
+    #[cfg(target_os = "linux")]
+    {
+        std::process::Command::new("xdg-open")
+            .arg(url)
+            .spawn()
+            .map(|_| ())
+            .map_err(|e| e.to_string())
+    }
+    #[cfg(target_os = "macos")]
+    {
+        std::process::Command::new("open")
+            .arg(url)
+            .spawn()
+            .map(|_| ())
+            .map_err(|e| e.to_string())
+    }
+    #[cfg(target_os = "windows")]
+    {
+        windows::open_url(url)
+    }
+    #[cfg(not(any(target_os = "linux", target_os = "macos", target_os = "windows")))]
+    {
+        let _ = url;
+        Err("opening URLs is not implemented on this platform".into())
+    }
+}
+
+#[cfg(test)]
+mod open_url_tests {
+    #[test]
+    fn open_url_rejects_non_http_schemes() {
+        for bad in ["file:///etc/passwd", "javascript:alert(1)", "", "/tmp/foo"] {
+            assert!(super::open_url(bad).is_err(), "{bad}");
+        }
+    }
+}

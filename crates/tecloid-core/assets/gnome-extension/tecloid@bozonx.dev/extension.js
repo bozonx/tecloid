@@ -31,6 +31,11 @@ export default class Bridge extends Extension {
         this._object = Gio.DBusExportedObject.wrapJSObject(XML, this);
         this._object.export(Gio.DBus.session, PATH);
         this._focusId = global.display.connect('notify::focus-window', () => this._watchWindow());
+        this._mapId = global.window_manager.connect('map', (_wm, actor) => {
+            const window = actor?.meta_window;
+            if (window?.get_wm_class() === 'dev.bozonx.tecloid.popup')
+                this._centerPopup(window);
+        });
         this._sourceId = this._sources.connect('current-source-changed', () => this._changed());
         this._listId = this._sources.connect('sources-changed', () => this._changed());
         this._keymapId = this._sources.keyboardManager?.connect?.('keymap-changed', () => this._changed());
@@ -43,6 +48,7 @@ export default class Bridge extends Extension {
         this._changed();
         this._disconnectWindow();
         global.display.disconnect(this._focusId);
+        global.window_manager.disconnect(this._mapId);
         this._sources.disconnect(this._sourceId);
         this._sources.disconnect(this._listId);
         if (this._keymapId)
@@ -263,9 +269,23 @@ export default class Bridge extends Extension {
 
     ActivateAsync([title], invocation) {
         this._withCallerWindow(title, invocation, window => {
+            if (window.get_wm_class() === 'dev.bozonx.tecloid.popup')
+                this._centerPopup(window);
             Main.activateWindow(window);
             return null;
         });
+    }
+
+    _centerPopup(window) {
+        const monitor = Main.layoutManager.currentMonitor ?? Main.layoutManager.focusMonitor;
+        if (!monitor)
+            return;
+        const rect = window.get_frame_rect();
+        if (rect.width <= 0 || rect.height <= 0)
+            return;
+        const x = monitor.x + Math.round((monitor.width - rect.width) / 2);
+        const y = monitor.y + Math.round((monitor.height - rect.height) / 2);
+        window.move_frame(false, x, y);
     }
 
     MoveToCurrentWorkspaceAsync([title], invocation) {

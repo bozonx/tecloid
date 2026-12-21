@@ -3807,3 +3807,36 @@ msgstr "Držanje aktivira sloj kao i obično. Ako se okidač otpusti unutar dvos
 
 msgid "Used for single-key triggers that activate a layer without holding another key or swallowing the tap."
 msgstr "Koristi se za okidače s jednom tipkom koji aktiviraju sloj bez držanja druge tipke i bez upijanja kratkog pritiska."
+
+msgid "About"
+msgstr "O aplikaciji"
+
+msgid "Version {}"
+msgstr "Verzija {}"
+
+msgid "Copy version"
+msgstr "Kopiraj verziju"
+
+msgid "Keyboard mapper with layers, rules, macros and popups."
+msgstr "Maper tipkovnice sa slojevima, pravilima, makroima i skočnim izbornicima."
+
+msgid "License: {}"
+msgstr "Licenca: {}"
+
+msgid "Documentation"
+msgstr "Dokumentacija"
+
+msgid "About Tecloid"
+msgstr "O aplikaciji Tecloid"
+
+msgid "Press F1 anywhere in this window to open documentation for the current screen."
+msgstr "Pritisnite F1 bilo gdje u ovom prozoru za otvaranje dokumentacije za trenutni zaslon."
+
+msgid "Project"
+msgstr "Projekt"
+
+msgid "Source code on GitHub"
+msgstr "Izvorni kod na GitHubu"
+
+msgid "Report an issue"
+msgstr "Prijavi problem"

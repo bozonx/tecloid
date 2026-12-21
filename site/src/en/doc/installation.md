@@ -19,10 +19,11 @@ For the full list of tested distributions and desktop environments, see [Linux D
 | Debian, Ubuntu, Kubuntu, Linux Mint, Pop!\_OS, Zorin OS, Elementary OS, KDE neon, MX Linux, TUXEDO OS | `.deb` | `sudo apt install ./tecloid_*.deb` |
 | Fedora | `.rpm` | `sudo dnf install ./tecloid-*.rpm` |
 | openSUSE | `.rpm` | `sudo zypper install ./tecloid-*.rpm` |
-| Arch Linux, EndeavourOS, CachyOS, Manjaro, Bazzite | `.tar.gz` | See [Installing from the archive](#install-from-archive) |
+| Arch Linux, EndeavourOS, CachyOS, Manjaro | `.pkg.tar.zst` | `sudo pacman -U ./tecloid-*.pkg.tar.zst` |
+| Bazzite, Fedora Silverblue / Kinoite, and other distributions | `.tar.gz` | See [Installing from the archive](#install-from-archive) |
 
 ::: info ℹ️ Ready to use after package installation
-The `.deb` and `.rpm` packages automatically set up device permissions for remapping during installation, so everything works right away without rebooting.
+The `.deb`, `.rpm`, and `.pkg.tar.zst` packages automatically set up device permissions for remapping during installation, so everything works right away without rebooting.
 
 If you're on GNOME and don't see the Tecloid tray icon after installing the package, install or enable AppIndicator. See [Tecloid icon in the GNOME top bar](#gnome-tray-icon).
 :::
@@ -53,15 +54,17 @@ Make sure these dependencies are installed (most systems already have them):
 
 #### GNOME
 
-When installing from the archive on GNOME, you also need to install the Tecloid extension so it can read the active window and keyboard layout and run system actions:
+On GNOME (whether installed from a package or the archive), install the Tecloid Shell extension so it can read the active window and keyboard layout and run system actions:
 
-1. Run `install-gnome-extension.sh`
+1. Run `/usr/share/tecloid/install-gnome-extension.sh` (for `.deb`, `.rpm`, `.pkg.tar.zst`) or `./install-gnome-extension.sh` (from the extracted `.tar.gz` archive)
 2. Log out and log back in
 3. Enable the extension: `gnome-extensions enable tecloid@bozonx.dev`
 
+When updating Tecloid to a release that updates the extension, re-run step 1 and log out and back in. To remove the extension, run the same script with `uninstall`.
+
 ##### Tecloid icon in the GNOME top bar {#gnome-tray-icon}
 
-In GNOME, Tecloid's tray icon and menu are displayed by a separate extension, **AppIndicator and KStatusNotifierItem Support**. Installing Tecloid from `.deb`, `.rpm`, or the archive does not install AppIndicator automatically. If it's already installed and enabled, you're all set.
+In GNOME, Tecloid's tray icon and menu are displayed by a separate extension, **AppIndicator and KStatusNotifierItem Support**. Installing Tecloid from `.deb`, `.rpm`, `.pkg.tar.zst`, or the archive does not install AppIndicator automatically. If it's already installed and enabled, you're all set.
 
 To install it:
 
@@ -73,7 +76,7 @@ If you installed it via a package manager, enable it in the **Extensions** app. 
 
 #### X11
 
-When installing from `.deb` or `.rpm`, `xdotool` is pulled in automatically as a recommended dependency. If you installed from the `.tar.gz` archive and want to type text (`text:`) in an X11 session, install `xdotool` manually:
+When installing from `.deb` or `.rpm`, `xdotool` is pulled in automatically as a recommended dependency. If you installed from `.pkg.tar.zst` or the `.tar.gz` archive and want to type text (`text:`) in an X11 session, install `xdotool` manually:
 
 - **Debian, Ubuntu, Linux Mint** — `sudo apt install xdotool`
 - **Fedora** — `sudo dnf install xdotool`
@@ -83,7 +86,7 @@ Active window conditions (including title and fullscreen state) and the "Turn of
 
 ### Updating and uninstalling
 
-Update and uninstall `.deb` and `.rpm` packages using your regular package manager.
+Update and uninstall `.deb`, `.rpm`, and `.pkg.tar.zst` packages using your regular package manager.
 
 To update a Tecloid installation from the archive, quit the app and run `install-linux.sh` from the extracted folder of the new release.
 

@@ -3509,3 +3509,36 @@ msgstr "Удержание включает слой как обычно. Есл
 
 msgid "Used for single-key triggers that activate a layer without holding another key or swallowing the tap."
 msgstr "Используется для одноклавишных триггеров, включающих слой без удержания другой клавиши и без поглощения нажатия."
+
+msgid "About"
+msgstr "О приложении"
+
+msgid "Version {}"
+msgstr "Версия {}"
+
+msgid "Copy version"
+msgstr "Скопировать версию"
+
+msgid "Keyboard mapper with layers, rules, macros and popups."
+msgstr "Маппер клавиатуры со слоями, правилами, макросами и всплывающими меню."
+
+msgid "License: {}"
+msgstr "Лицензия: {}"
+
+msgid "Documentation"
+msgstr "Документация"
+
+msgid "About Tecloid"
+msgstr "О Tecloid"
+
+msgid "Press F1 anywhere in this window to open documentation for the current screen."
+msgstr "Нажмите F1 в любом месте этого окна, чтобы открыть документацию для текущего экрана."
+
+msgid "Project"
+msgstr "Проект"
+
+msgid "Source code on GitHub"
+msgstr "Исходный код на GitHub"
+
+msgid "Report an issue"
+msgstr "Сообщить о проблеме"

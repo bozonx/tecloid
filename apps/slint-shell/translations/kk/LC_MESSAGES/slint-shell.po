@@ -3779,3 +3779,36 @@ msgstr "Ұстап тұру қабатты әдеттегідей қосады. 
 
 msgid "Used for single-key triggers that activate a layer without holding another key or swallowing the tap."
 msgstr "Басқа пернені ұстамай және басуды жұтпай қабатты қосатын бір пернелік триггерлер үшін қолданылады."
+
+msgid "About"
+msgstr "Қолданба туралы"
+
+msgid "Version {}"
+msgstr "Нұсқасы {}"
+
+msgid "Copy version"
+msgstr "Нұсқаны көшіру"
+
+msgid "Keyboard mapper with layers, rules, macros and popups."
+msgstr "Қабаттары, ережелері, макростары және қалқымалы мәзірлері бар пернетақта маппері."
+
+msgid "License: {}"
+msgstr "Лицензиясы: {}"
+
+msgid "Documentation"
+msgstr "Құжаттама"
+
+msgid "About Tecloid"
+msgstr "Tecloid туралы"
+
+msgid "Press F1 anywhere in this window to open documentation for the current screen."
+msgstr "Ағымдағы экранның құжаттамасын ашу үшін осы терезенің кез келген жерінде F1 пернесін басыңыз."
+
+msgid "Project"
+msgstr "Жоба"
+
+msgid "Source code on GitHub"
+msgstr "GitHub-тағы бастапқы код"
+
+msgid "Report an issue"
+msgstr "Мәселе туралы хабарлау"

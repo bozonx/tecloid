@@ -158,6 +158,7 @@ class AutomationGates(unittest.TestCase):
                     tf.addfile(member, io.BytesIO(value))
             (root / 'tecloid_1.0.0_amd64.deb').write_bytes(b'!<arch>\n')
             (root / f'{prefix}-1.x86_64.rpm').write_bytes(b'\xed\xab\xee\xdb')
+            (root / f'{prefix}-1-x86_64.pkg.tar.zst').write_bytes(b'\x28\xb5\x2f\xfd')
             pe = bytearray(256)
             pe[:2] = b'MZ'
             struct.pack_into('<I', pe, 60, 128)

@@ -68,8 +68,9 @@ def check(directory, version, require_vendor=False, compare_linux=False, lockfil
     archive = f'tecloid-{version}-linux-x86_64.tar.gz'
     deb = f'tecloid_{version}_amd64.deb'
     rpm = f'tecloid-{version}-1.x86_64.rpm'
+    arch = f'tecloid-{version}-1-x86_64.pkg.tar.zst'
     portable = f'tecloid-{version}-windows-x86_64.zip'
-    if not {archive, deb, rpm} <= linux or (has_windows and windows != {portable}):
+    if not {archive, deb, rpm, arch} <= linux or (has_windows and windows != {portable}):
         raise ValueError('Distribution files/version missing from checksum manifests')
     if require_vendor and f'tecloid-{version}-vendor.tar.xz' not in linux:
         raise ValueError('Offline vendor source archive is missing')
@@ -103,10 +104,12 @@ def check(directory, version, require_vendor=False, compare_linux=False, lockfil
         raise ValueError('Invalid DEB archive magic')
     if (directory / rpm).read_bytes()[:4] != b'\xed\xab\xee\xdb':
         raise ValueError('Invalid RPM magic')
+    if (directory / arch).read_bytes()[:4] != b'\x28\xb5\x2f\xfd':
+        raise ValueError('Invalid Arch package (zstd) magic')
     if compare_linux:
         if not shutil.which('bsdtar'):
             raise ValueError('--compare-linux requires the existing bsdtar tool')
-        for package in (deb, rpm):
+        for package in (deb, rpm, arch):
             listing = subprocess.check_output(['bsdtar', '-tf', str(directory / package)], text=True)
             if package == deb:
                 member = next(n for n in listing.splitlines() if n.startswith('data.tar'))

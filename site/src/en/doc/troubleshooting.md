@@ -28,7 +28,7 @@ On Windows, individual devices aren't selected — instead, use the **Intercept 
 On Linux, open **Settings → Mapper → Devices → Select devices…**:
 
 - If the device isn't listed on the **Keyboards** or **Mice** tab, switch to **All devices** and expand **Other devices** at the bottom. Touchscreens, drawing tablets, and gamepads aren't intercepted by the mapper
-- If the device row says **No access · Install rules**, udev permissions aren't set up. If you installed from the archive, run `./install-linux.sh permissions`; if you installed from `.deb` or `.rpm`, reinstall the package
+- If the device row says **No access · Install rules**, udev permissions aren't set up. If you installed from the archive, run `./install-linux.sh permissions`; if you installed from `.deb`, `.rpm`, or `.pkg.tar.zst`, reinstall the package
 - If it says **No access · Check session**, the udev rule is installed, but access is only granted to an active local graphical session (via `uaccess`), not a remote connection or another user's session
 - If it says **No access · Outside Tecloid rules**, udev hasn't tagged the device as a keyboard, mouse, touchpad, or HID keyboard — you'll need a custom udev rule for it
 
@@ -38,7 +38,7 @@ Open **Settings → Mapper** and check the status card at the top of the page:
 
 - **No input device selected** (the [Start] button is disabled, or settings were migrated from another OS) — choose a keyboard or mouse under **Devices**. Linux device paths don't apply to Windows and vice versa
 - **`/dev/uinput` is missing** (Linux) — the kernel module for creating a virtual keyboard isn't loaded. Run `sudo modprobe uinput`, or configure permissions with `./install-linux.sh permissions`, which also enables loading the module at boot
-- **No access to `/dev/uinput` or the keyboard** (Linux) — run `./install-linux.sh permissions` (for the archive install) or reinstall the `.deb` / `.rpm` package, and make sure you're in a local session
+- **No access to `/dev/uinput` or the keyboard** (Linux) — run `./install-linux.sh permissions` (for the archive install) or reinstall the `.deb` / `.rpm` / `.pkg.tar.zst` package, and make sure you're in a local session
 - **Waiting for input device** — the selected keyboard is currently disconnected (for example, a Bluetooth keyboard is off or a cable is unplugged). You don't need to stop the mapper: it will resume automatically once the device reconnects
 - **Mapper is already running in another process** — only one Tecloid instance per user account can intercept input (for example, if another copy of the app is still running). Quit the second instance before starting
 - **Error in the active keymap** — if the active keymap's rules, layers, or actions have a blocking error (such as a rule pointing to a deleted layer or an invalid key code), the mapper won't start until the error is fixed

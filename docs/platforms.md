@@ -141,8 +141,8 @@ AppIndicator host; the app keeps its tray service alive across host restarts and
 opens settings while no host exists. Popups use winit. Extension version 3
 renders the held-layer grid in GNOME Shell and uses the native OSD for keymap
 changes and copy commands. Version 4 uses the app’s resolved theme for the grid.
-Update the extension and log in again to enable
-these hints.
+Version 5 centers Emoji and Quick actions popups on the active monitor when
+activating them. Update the extension and log in again to enable these features.
 
 Bridge: object `/dev/bozonx/Tecloid/Gnome`, interface `dev.bozonx.Tecloid.Gnome`
 on the `org.gnome.Shell` bus name. Every method verifies the caller's uid; no

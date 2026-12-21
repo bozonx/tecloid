@@ -63,7 +63,7 @@ jobs:
         if: matrix.os == 'ubuntu-latest'
         run: |
           sudo apt-get update
-          sudo apt-get install -y clang cmake ninja-build libfontconfig1-dev libwayland-dev libxkbcommon-dev weston
+          sudo apt-get install -y clang cmake ninja-build desktop-file-utils libfontconfig1-dev libwayland-dev libxkbcommon-dev weston
 
       - name: Check formatting
         run: cargo fmt -p tecloid-core -p slint-shell --check
@@ -74,7 +74,9 @@ jobs:
 
       - name: Test VM controllers and release gates (no desktop)
         if: matrix.os == 'ubuntu-latest'
-        run: python3 -m unittest discover -s apps/slint-shell/scripts/vm -p 'test_*.py'
+        run: |
+          python3 -m unittest discover -s apps/slint-shell/scripts/vm -p 'test_*.py'
+          python3 apps/slint-shell/scripts/release/check-linux-install.py
 
       - name: Test Linux shell (Spell)
         if: matrix.os == 'ubuntu-latest'

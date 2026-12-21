@@ -197,7 +197,7 @@ blocks:
     width: default
     eyebrow: Installation
     title: Ready right after install — no reboot needed
-    text: The Linux .deb and .rpm packages configure input device permissions automatically. On Windows 11, Tecloid runs as a clean portable executable from a ZIP archive.
+    text: The Linux .deb, .rpm, and .pkg.tar.zst packages configure input device permissions automatically. On Windows 11, Tecloid runs as a clean portable executable from a ZIP archive.
     items:
       - label: Debian / Ubuntu / Mint
         lang: bash
@@ -211,12 +211,16 @@ blocks:
         lang: bash
         code: sudo zypper install ./tecloid-*.rpm
         caption: Tested with openSUSE Tumbleweed and Leap 16 (KDE Plasma 6 and GNOME).
-      - label: Arch / .tar.gz
+      - label: Arch / Manjaro
+        lang: bash
+        code: sudo pacman -U ./tecloid-*.pkg.tar.zst
+        caption: Arch Linux, EndeavourOS, CachyOS, Manjaro. Automatically configures /dev/uinput access for your active local session.
+      - label: Other / .tar.gz
         lang: bash
         code: |
           ./install-linux.sh
           ./install-linux.sh permissions
-        caption: Installs into ~/.local without sudo; permissions sets up the udev rule once.
+        caption: "For Bazzite, immutable systems, and other distros: installs into ~/.local without sudo; permissions sets up the udev rule once."
       - label: Windows 11
         lang: text
         code: Extract the ZIP archive from GitHub Releases and run tecloid.exe

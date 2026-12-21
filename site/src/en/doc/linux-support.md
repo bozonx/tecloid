@@ -105,12 +105,10 @@ When typing text or emoji through the portal input method, the Remote Desktop po
 
 - Unavailable actions: "Show desktop" and tiling a window to the top or bottom edge of the screen. For left (`sys:tileWindowLeft`) and right (`sys:tileWindowRight`) tiling, Tecloid sends `Super+←` and `Super+→`; for activating taskbar items 1–9, it sends `Super+1…9`. If you rebind those shortcuts in GNOME Settings, the corresponding actions may stop working
 - "Show clipboard history" (`sys:showClipboardHistory`) sends `Super+V`. By default, GNOME binds that shortcut to the notification list. To open clipboard history instead, unbind it in GNOME Settings and assign it to a third-party clipboard manager
-- Emoji and quick actions popups open as regular windows without layer-shell
 - Direct typing via `CommitText` only works in Wayland apps. For XWayland apps, pick another available typing method
 
 ### Cinnamon (X11)
 
-- Emoji and quick actions popups open as regular windows without layer-shell
 - System actions for moving a window to the next or previous monitor aren't available in Tecloid
 - Activating taskbar items by number isn't available
 - For window edge tiling, Tecloid sends `Super+←`, `Super+→`, `Super+↑`, and `Super+↓`. If you change these bindings in Cinnamon, the corresponding Tecloid actions may stop working

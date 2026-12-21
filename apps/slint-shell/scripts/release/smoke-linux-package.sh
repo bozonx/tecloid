@@ -1,7 +1,7 @@
 #!/bin/sh
 # Install a release package in a disposable container as root, check its files,
 # libraries and non-graphical commands, then remove it.
-# Usage: smoke-linux-package.sh <file.deb|file.rpm|file.tar.gz>
+# Usage: smoke-linux-package.sh <file.deb|file.rpm|file.pkg.tar.zst|file.tar.gz>
 set -eu
 
 package=$(realpath -- "$1")
@@ -43,12 +43,19 @@ case "$package" in
             zypper --non-interactive install --allow-unsigned-rpm "$package" desktop-file-utils AppStream
         fi
         ;;
+    *.pkg.tar.zst)
+        pacman -Sy --noconfirm --needed desktop-file-utils appstream >/dev/null
+        pacman -U --noconfirm "$package"
+        ;;
     *.tar.gz)
         pacman -Sy --noconfirm --needed fontconfig freetype2 libxkbcommon wayland \
             desktop-file-utils appstream >/dev/null
         work=$(mktemp -d)
         tar -xzf "$package" -C "$work"
         prefix="$work/prefix"
+        TECLOID_INSTALL_PREFIX=$prefix sh "$work"/tecloid-*/install-linux.sh
+        check_binary "$prefix/bin/tecloid"
+        # Re-run installer to exercise the archive upgrade path.
         TECLOID_INSTALL_PREFIX=$prefix sh "$work"/tecloid-*/install-linux.sh
         check_binary "$prefix/bin/tecloid"
         desktop-file-validate "$prefix/share/applications/$app_id.desktop"
@@ -79,6 +86,7 @@ trap 'rm -rf -- "$work"' EXIT
 case "$package" in
     *.deb) dpkg-query -L tecloid > "$work/manifest" ;;
     *.rpm) rpm -ql tecloid > "$work/manifest" ;;
+    *.pkg.tar.zst) pacman -Qlq tecloid > "$work/manifest" ;;
 esac
 # Package managers list shared directories alongside package files.
 while IFS= read -r path; do
@@ -99,6 +107,18 @@ cp "$fixtures/keymap.v1.json" "$keymap"
 chown -R "$test_user" "$test_home"
 sha256sum "$config" "$keymap" > "$work/user-data.sha256"
 
+# Reinstall over the existing installation to exercise the upgrade path.
+case "$package" in
+    *.deb) apt-get install -y -qq --reinstall "$package" >/dev/null ;;
+    *.rpm)
+        if command -v dnf >/dev/null 2>&1; then dnf reinstall -y -q "$package"
+        else zypper --non-interactive install --force --allow-unsigned-rpm "$package"; fi
+        ;;
+    *.pkg.tar.zst) pacman -U --noconfirm "$package" ;;
+esac
+check_binary /usr/bin/tecloid
+sha256sum -c "$work/user-data.sha256"
+
 case "$package" in
     *.deb)
         apt-get remove -y -qq tecloid >/dev/null
@@ -112,6 +132,13 @@ case "$package" in
         else zypper --non-interactive remove tecloid; fi
         if rpm -q tecloid >/dev/null; then
             echo 'RPM package is still installed' >&2
+            exit 1
+        fi
+        ;;
+    *.pkg.tar.zst)
+        pacman -R --noconfirm tecloid
+        if pacman -Q tecloid >/dev/null 2>&1; then
+            echo 'Arch package is still installed' >&2
             exit 1
         fi
         ;;

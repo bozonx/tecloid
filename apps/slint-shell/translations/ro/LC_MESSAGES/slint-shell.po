@@ -3824,3 +3824,36 @@ msgstr "Menținerea activează stratul ca de obicei. Dacă este eliberat în lim
 
 msgid "Used for single-key triggers that activate a layer without holding another key or swallowing the tap."
 msgstr "Folosit pentru declanșatoare cu o singură tastă care activează un strat fără a menține altă tastă și fără a absorbi apăsarea."
+
+msgid "About"
+msgstr "Despre"
+
+msgid "Version {}"
+msgstr "Versiunea {}"
+
+msgid "Copy version"
+msgstr "Copiază versiunea"
+
+msgid "Keyboard mapper with layers, rules, macros and popups."
+msgstr "Mapator de tastatură cu straturi, reguli, macrocomenzi și ferestre pop-up."
+
+msgid "License: {}"
+msgstr "Licență: {}"
+
+msgid "Documentation"
+msgstr "Documentație"
+
+msgid "About Tecloid"
+msgstr "Despre Tecloid"
+
+msgid "Press F1 anywhere in this window to open documentation for the current screen."
+msgstr "Apăsați F1 oriunde în această fereastră pentru a deschide documentația pentru ecranul curent."
+
+msgid "Project"
+msgstr "Proiect"
+
+msgid "Source code on GitHub"
+msgstr "Cod sursă pe GitHub"
+
+msgid "Report an issue"
+msgstr "Raportează o problemă"

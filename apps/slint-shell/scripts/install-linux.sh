@@ -56,12 +56,19 @@ case "${1:-install}" in
         for name in $bundle_files install-linux.sh; do
             rm -f -- "$app_dir/$name"
         done
-        rmdir -- "$app_dir/gnome-extension/tecloid@bozonx.dev" "$app_dir/gnome-extension"
-        if [ -d "$app_dir/icons" ]; then rmdir -- "$app_dir/icons"; fi
-        if [ -d "$app_dir" ]; then rmdir -- "$app_dir"; fi
+        for dir in \
+            "$app_dir/gnome-extension/tecloid@bozonx.dev" \
+            "$app_dir/gnome-extension" \
+            "$app_dir/icons" \
+            "$app_dir"; do
+            if [ -d "$dir" ]; then rmdir -- "$dir" 2>/dev/null || true; fi
+        done
+        if command -v update-desktop-database >/dev/null 2>&1 && [ -d "$(dirname -- "$desktop")" ]; then
+            update-desktop-database -q "$(dirname -- "$desktop")" || true
+        fi
         echo "Removed Tecloid from $prefix; configuration was retained."
-        if [ -e "$udev_rule" ]; then
-            echo "Device permissions remain; remove them with: sudo rm -f $udev_rule $modules_load"
+        if [ -e "$udev_rule" ] || [ -e "$modules_load" ]; then
+            echo "Device permissions remain; remove them with: sudo rm -f $udev_rule $modules_load && sudo udevadm control --reload-rules"
         fi
         exit 0
         ;;
@@ -88,7 +95,8 @@ case "${1:-install}" in
         as_root udevadm trigger --subsystem-match=misc --sysname-match=uinput
         as_root udevadm settle
         echo 'Removed the udev rule and uinput autoload.'
-        echo "Group membership is unchanged; leave the input group with: sudo gpasswd -d $(id -un) input"
+        user=${SUDO_USER:-$(id -un)}
+        echo "Group membership is unchanged; leave the input group with: sudo gpasswd -d $user input"
         exit 0
         ;;
     install) ;;
@@ -136,4 +144,7 @@ echo "Installed Tecloid in $app_dir."
 echo "Start with: $launcher"
 if [ ! -e "$udev_rule" ]; then
     echo "Grant keyboard and /dev/uinput access once with: $app_dir/install-linux.sh permissions"
+elif ! cmp -s -- "$bundle_dir/60-tecloid.rules" "$udev_rule" \
+    || { [ -e "$modules_load" ] && ! cmp -s -- "$bundle_dir/modules-load.conf" "$modules_load"; }; then
+    echo "Device permission rules changed; update them with: $app_dir/install-linux.sh permissions"
 fi

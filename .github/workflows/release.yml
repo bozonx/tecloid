@@ -1,9 +1,8 @@
 name: Release
 
-# A `v*` tag builds the Linux artifacts, smoke-tests packages and creates a draft
-# release; a person publishes it after the local VM acceptance (L4). A manual run
-# builds and checks the artifacts without creating a release. Windows is not
-# released yet: package-windows.ps1 stays available for local builds.
+# A `v*` tag builds the Linux and Windows artifacts, smoke-tests packages and
+# creates a draft release; a person publishes it after the local VM acceptance
+# (L4). A manual run builds and checks the artifacts without creating a release.
 on:
   push:
     tags: ['v*']
@@ -23,8 +22,6 @@ env:
 jobs:
   verify:
     uses: ./.github/workflows/ci.yml
-    with:
-      linux-only: true
     permissions:
       contents: read
 
@@ -94,6 +91,51 @@ jobs:
           path: target/release-artifacts/
           if-no-files-found: error
 
+  build-windows:
+    name: Build Windows x86_64
+    needs: metadata
+    # A skipped metadata job (manual run) must not skip the build.
+    if: ${{ !failure() && !cancelled() }}
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - name: Read pinned toolchain
+        id: toolchain
+        shell: bash
+        run: |
+          channel=$(sed -n 's/^channel = "\(.*\)"$/\1/p' rust-toolchain.toml)
+          test -n "$channel"
+          echo "channel=$channel" >> "$GITHUB_OUTPUT"
+
+      - name: Setup Rust
+        uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8 # master
+        with:
+          toolchain: ${{ steps.toolchain.outputs.channel }}
+
+      - name: Cache cargo
+        uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
+        with:
+          key: release-windows
+
+      - name: Build Windows portable ZIP
+        shell: powershell
+        run: powershell -NoProfile -File apps/slint-shell/scripts/release/package-windows.ps1
+
+      - name: Smoke-check Windows package
+        shell: powershell
+        run: |
+          $zip = (Get-Item target/release-artifacts-windows/tecloid-*-windows-x86_64.zip).FullName
+          powershell -NoProfile -File apps/slint-shell/scripts/windows/check-windows-package.ps1 -Archive $zip
+
+      - name: Upload artifacts
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: windows-x86_64
+          path: target/release-artifacts-windows/
+          if-no-files-found: error
+
   rpmlint:
     name: Lint rpm
     needs: build-linux
@@ -112,7 +154,7 @@ jobs:
           rpmlint artifacts/*.rpm
 
   smoke-packages:
-    name: Smoke / ${{ matrix.image }}
+    name: Smoke / ${{ matrix.image }} (${{ matrix.package }})
     needs: build-linux
     if: ${{ !cancelled() && needs.build-linux.result == 'success' }}
     runs-on: ubuntu-latest
@@ -127,6 +169,7 @@ jobs:
           - { image: 'ubuntu:24.04', package: '*.deb' }
           - { image: 'fedora:latest', package: '*.rpm' }
           - { image: 'opensuse/tumbleweed', package: '*.rpm' }
+          - { image: 'archlinux:latest', package: '*.pkg.tar.zst' }
           - { image: 'archlinux:latest', package: '*.tar.gz' }
     steps:
       - name: Checkout
@@ -142,8 +185,8 @@ jobs:
 
   verify-artifacts:
     name: Verify assembled distribution
-    needs: build-linux
-    if: ${{ !cancelled() && needs.build-linux.result == 'success' }}
+    needs: [build-linux, build-windows]
+    if: ${{ !cancelled() && needs.build-linux.result == 'success' && needs.build-windows.result == 'success' }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
@@ -151,10 +194,14 @@ jobs:
         with:
           name: linux-x86_64
           path: artifacts
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: windows-x86_64
+          path: artifacts
       - name: Check manifests, formats, architecture and bundled sources
         run: |
           version=$(python3 -c 'import tomllib; print(tomllib.load(open("Cargo.toml", "rb"))["workspace"]["package"]["version"])')
-          python3 apps/slint-shell/scripts/release/check-release-artifacts.py --directory artifacts --version "$version" --require-vendor
+          python3 apps/slint-shell/scripts/release/check-release-artifacts.py --directory artifacts --version "$version" --require-vendor --require-windows
 
   draft-release:
     name: Draft release
@@ -174,9 +221,16 @@ jobs:
           name: linux-x86_64
           path: artifacts
 
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: windows-x86_64
+          path: artifacts
+
       - name: Verify checksums
         working-directory: artifacts
-        run: sha256sum -c SHA256SUMS
+        run: |
+          sha256sum -c SHA256SUMS
+          sha256sum -c WINDOWS-SHA256SUMS
 
       - name: Attest build provenance
         uses: actions/attest-build-provenance@e8998f949152b193b063cb0ec769d69d929409be # v2
@@ -185,7 +239,9 @@ jobs:
             artifacts/*.tar.gz
             artifacts/*.deb
             artifacts/*.rpm
+            artifacts/*.pkg.tar.zst
             artifacts/*.tar.xz
+            artifacts/*.zip
 
       - name: Create draft release
         env:
