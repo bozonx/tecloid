@@ -14,9 +14,11 @@ blocks:
     text: Remap keys and mouse buttons, build layers and macros, and insert any Unicode symbol, emoji, or snippet regardless of your active layout. Configured in a fast native Rust & Slint UI — no hand-written config files required.
     note: GPL-3.0 · KDE Wayland, GNOME Wayland, Cinnamon X11 & Windows 11 · zero network requests
     image:
-      src: /media/hero-deck.svg
-      alt: Tecloid native layer editor window with a floating 5×3 emoji popup grid
+      src: /media/mascot.webp
+      alt: Tecloid mascot — a mechanical keycap hand with dual trackballs
       fit: contain
+      width: 563
+      height: 642
     actions:
       - text: Download
         link: '#install'

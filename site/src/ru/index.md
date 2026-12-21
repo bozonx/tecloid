@@ -14,9 +14,11 @@ blocks:
     text: Переназначайте клавиши и кнопки мыши, собирайте слои и макросы, вводите любые символы, эмодзи и сниппеты независимо от раскладки. Настраивается в лёгком нативном интерфейсе на Rust и Slint — без возни с текстовыми конфигами.
     note: GPL-3.0 · KDE Wayland, GNOME Wayland, Cinnamon X11 и Windows 11 · 0 сетевых запросов
     image:
-      src: /media/hero-deck.svg
-      alt: Главное окно редактора слоёв Tecloid и всплывающее меню эмодзи 5×3
+      src: /media/mascot.webp
+      alt: Маскот Tecloid — клавиатурная рука с клавишами и трекболами
       fit: contain
+      width: 563
+      height: 642
     actions:
       - text: Скачать
         link: '#install'

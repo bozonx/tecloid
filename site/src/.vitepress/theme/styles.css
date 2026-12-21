@@ -12,3 +12,49 @@
   background-clip: text;
   color: transparent;
 }
+
+/* Hero mascot: theme-aware framing, soft shadow in light mode, subtle halo in dark mode */
+.ln-hero__media {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.ln-hero__media .ln-media {
+  overflow: visible;
+  max-width: 24rem;
+  margin-inline: auto;
+}
+
+.ln-hero__media .ln-media img {
+  height: auto;
+  max-height: clamp(18rem, 36vw, 28rem);
+  filter: drop-shadow(0 18px 28px rgba(15, 23, 42, 0.22))
+    drop-shadow(0 4px 10px rgba(15, 23, 42, 0.12));
+}
+
+.dark .ln-hero__media::before {
+  content: '';
+  position: absolute;
+  inset: 10% 12%;
+  z-index: 0;
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    color-mix(in srgb, var(--ln-c-brand) 28%, rgba(148, 185, 255, 0.22)),
+    transparent 74%
+  );
+  filter: blur(22px);
+  pointer-events: none;
+}
+
+.dark .ln-hero__media .ln-media {
+  position: relative;
+  z-index: 1;
+}
+
+.dark .ln-hero__media .ln-media img {
+  filter: drop-shadow(0 18px 34px rgba(0, 0, 0, 0.65))
+    drop-shadow(0 0 24px color-mix(in srgb, var(--ln-c-brand) 28%, transparent));
+}
