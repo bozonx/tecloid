@@ -11,7 +11,7 @@ use slint_shell::{
 use std::{
     cell::{Cell, RefCell},
     rc::Rc,
-    time::Duration,
+    time::{Duration, Instant},
 };
 use support::snapshot;
 use tecloid_core::{config_document::KeyAssignment, storage::StoragePaths};
@@ -43,6 +43,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let weak = ui.as_weak();
     let step = Rc::new(Cell::new(0u32));
     let focused_key = RefCell::new(None);
+    let restore_deadline = Cell::new(None);
     let timer = slint::Timer::default();
     timer.start(slint::TimerMode::Repeated, Duration::from_millis(100), move || {
         let ui = weak.unwrap();
@@ -131,8 +132,15 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                 picker.set_value("ArrowDown".into());
                 picker.invoke_apply();
                 assert!(!picker.get_opened());
+                restore_deadline.set(Some(Instant::now() + Duration::from_secs(3)));
             }
             10 => {
+                // Closing the picker schedules focus restoration on the modal timer.
+                // The scenario timer can run first when a frame takes longer than expected.
+                if ui.global::<slint_shell::ui::KeyboardFocus>().get_active() {
+                    assert!(Instant::now() < restore_deadline.get().unwrap(), "picker modal focus did not clear");
+                    return;
+                }
                 let inner = i_slint_core::window::WindowInner::from_pub(window);
                 let expected = focused_key.borrow().as_ref().unwrap().upgrade().expect("key repeater survives assignment");
                 assert_eq!(inner.focus_item.borrow().upgrade(), Some(expected.clone()), "picker restores its keyboard initiator");
