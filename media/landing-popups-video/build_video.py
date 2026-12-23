@@ -384,7 +384,7 @@ def main() -> None:
     proc = subprocess.Popen(ffmpeg_mp4, stdin=subprocess.PIPE, stderr=subprocess.DEVNULL)
     assert proc.stdin is not None
 
-    poster_frame_idx = int(4.4 * FPS)  # Crisp frame showing the System 5x3 popup
+    poster_frame_idx = int(1.2 * FPS)  # Crisp frame showing the Emoji 5x3 popup
 
     for frame in range(TOTAL_FRAMES):
         t = frame / FPS
