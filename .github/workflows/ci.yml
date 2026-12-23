@@ -85,7 +85,7 @@ jobs:
       - name: Build UI scenarios
         if: matrix.os == 'ubuntu-latest'
         run: >-
-          cargo build --locked -p slint-shell --features spell
+          cargo build --locked -p slint-shell --features spell --bin tecloid
           --example editor --example interactions --example rules --example library --example macros --example menus --example popup-grid --example undo-redo --example inline-edit --example drag-scroll --example notifications --example accessibility --example keyboard-navigation --example contrast-scaling --example layer-keys --example small-window
 
       - name: Run UI scenarios (headless Wayland)
@@ -127,6 +127,8 @@ jobs:
           done
           # Pseudo-translation (~40% longer) with enlarged text at the minimum window size.
           TECLOID_SMALL_LANGUAGE=qps-ploc TECLOID_SMALL_TEXT_SCALE=1.3 timeout --kill-after=5s 90s target/debug/examples/small-window
+          # Config recovery and popup delivery with the real binary under headless Wayland.
+          timeout --kill-after=5s 90s python3 apps/slint-shell/scripts/check/check-recovery.py --binary target/debug/tecloid --popups winit
 
       - name: Clippy Linux shell (Spell)
         if: matrix.os == 'ubuntu-latest'
