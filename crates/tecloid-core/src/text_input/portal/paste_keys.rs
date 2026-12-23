@@ -37,3 +37,56 @@ pub(super) fn checked_paste_keys(
     }
     Ok(paste_keys(shortcut, v_key))
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn paste_keys_maps_every_shortcut_and_uses_v_key_override() {
+        assert_eq!(
+            paste_keys(ClipboardKeys::CtrlV, None),
+            (&[KEY_LEFTCTRL_EVDEV][..], KEY_V_EVDEV)
+        );
+        assert_eq!(
+            paste_keys(ClipboardKeys::CtrlV, Some(99)),
+            (&[KEY_LEFTCTRL_EVDEV][..], 99)
+        );
+        assert_eq!(
+            paste_keys(ClipboardKeys::CtrlShiftV, Some(42)),
+            (&[KEY_LEFTCTRL_EVDEV, KEY_LEFTSHIFT_EVDEV][..], 42)
+        );
+        assert_eq!(
+            paste_keys(ClipboardKeys::ShiftInsert, Some(99)),
+            (&[KEY_LEFTSHIFT_EVDEV][..], KEY_INSERT_EVDEV)
+        );
+        assert_eq!(
+            paste_keys(ClipboardKeys::PasteKey, Some(99)),
+            (&[][..], KEY_PASTE_EVDEV)
+        );
+    }
+
+    #[test]
+    fn checked_paste_keys_rejects_unknown_layout_only_for_letter_shortcuts() {
+        assert_eq!(
+            checked_paste_keys(ClipboardKeys::CtrlV, None),
+            Err(TextInputFailure::LayoutUnknown)
+        );
+        assert_eq!(
+            checked_paste_keys(ClipboardKeys::CtrlShiftV, None),
+            Err(TextInputFailure::LayoutUnknown)
+        );
+        assert_eq!(
+            checked_paste_keys(ClipboardKeys::CtrlV, Some(KEY_V_EVDEV)),
+            Ok((&[KEY_LEFTCTRL_EVDEV][..], KEY_V_EVDEV))
+        );
+        assert_eq!(
+            checked_paste_keys(ClipboardKeys::ShiftInsert, None),
+            Ok((&[KEY_LEFTSHIFT_EVDEV][..], KEY_INSERT_EVDEV))
+        );
+        assert_eq!(
+            checked_paste_keys(ClipboardKeys::PasteKey, None),
+            Ok((&[][..], KEY_PASTE_EVDEV))
+        );
+    }
+}

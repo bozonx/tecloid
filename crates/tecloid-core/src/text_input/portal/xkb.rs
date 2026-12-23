@@ -500,4 +500,30 @@ mod tests {
         assert!(!missing_characters(&table, "Hello\n\tWorld!"));
         assert!(missing_characters(&table, "Привет"));
     }
+
+    #[test]
+    fn shortcut_key_borrows_latin_letter_from_other_group_on_cyrillic() {
+        let layouts = [("us", ""), ("ru", "")];
+        let v_us = shortcut_key_from_names(&layouts, 0, "", 'v').expect("us v");
+        let v_ru = shortcut_key_from_names(&layouts, 1, "", 'v').expect("ru borrows us v");
+        assert_eq!(v_ru, v_us);
+        assert_eq!(paste_v_key_from_names(&layouts, 1, ""), Some(v_us));
+        assert_eq!(
+            shortcut_key_from_names(&[("ru", "")], 0, "", 'v'),
+            None,
+            "pure Cyrillic layout has no Latin v"
+        );
+    }
+
+    #[test]
+    fn table_from_names_with_caps_inverts_shift_for_letters() {
+        let normal = table_from_names_with_caps("us", None, false).expect("us normal");
+        let caps = table_from_names_with_caps("us", None, true).expect("us caps");
+        let lower_a = text_keysym('a');
+        let upper_a = text_keysym('A');
+        assert!(normal[&lower_a].mods.is_empty());
+        assert!(!normal[&upper_a].mods.is_empty());
+        assert!(!caps[&lower_a].mods.is_empty());
+        assert!(caps[&upper_a].mods.is_empty());
+    }
 }

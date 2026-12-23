@@ -6,16 +6,18 @@ use slint::{
 };
 use slint_shell::{Document, bind_document, ui::*};
 use std::{
-    cell::Cell,
     collections::VecDeque,
     rc::Rc,
-    sync::{Arc, Mutex},
+    sync::{
+        Arc, Mutex, OnceLock,
+        atomic::{AtomicU64, Ordering},
+    },
     time::{Duration, Instant},
 };
 use tecloid_core::{config::timing, storage::StoragePaths};
 
 type Tasks = Arc<Mutex<VecDeque<Box<dyn FnOnce() + Send>>>>;
-struct TestPlatform(Rc<Cell<Duration>>, Tasks);
+struct TestPlatform(Arc<AtomicU64>, Tasks);
 struct Proxy(Tasks);
 impl EventLoopProxy for Proxy {
     fn quit_event_loop(&self) -> Result<(), slint::EventLoopError> {
@@ -58,7 +60,61 @@ impl Platform for TestPlatform {
         Some(Box::new(Proxy(self.1.clone())))
     }
     fn duration_since_start(&self) -> Duration {
-        self.0.get()
+        Duration::from_millis(self.0.load(Ordering::Relaxed))
+    }
+}
+
+struct Harness {
+    clock_ms: Arc<AtomicU64>,
+    tasks: Tasks,
+}
+
+impl Harness {
+    fn set_ms(&self, ms: u64) {
+        self.clock_ms.store(ms, Ordering::Relaxed);
+    }
+
+    fn advance_ms(&self, delta: u64) {
+        self.clock_ms.fetch_add(delta, Ordering::Relaxed);
+    }
+}
+
+/// Run each test on one dedicated Slint UI thread (Slint's platform is thread-affine).
+fn with_platform(test: impl FnOnce(&Harness) + Send + 'static) {
+    type Job = Box<dyn FnOnce(&Harness) + Send>;
+    static WORKER: OnceLock<
+        std::sync::mpsc::Sender<(Job, std::sync::mpsc::Sender<std::thread::Result<()>>)>,
+    > = OnceLock::new();
+    let tx = WORKER.get_or_init(|| {
+        let (tx, rx) =
+            std::sync::mpsc::channel::<(Job, std::sync::mpsc::Sender<std::thread::Result<()>>)>();
+        std::thread::Builder::new()
+            .name("slint-test-ui".into())
+            .spawn(move || {
+                let clock_ms = Arc::new(AtomicU64::new(0));
+                let tasks = Tasks::default();
+                slint::platform::set_platform(Box::new(TestPlatform(
+                    clock_ms.clone(),
+                    tasks.clone(),
+                )))
+                .unwrap();
+                let harness = Harness { clock_ms, tasks };
+                while let Ok((job, done)) = rx.recv() {
+                    drain(&harness.tasks);
+                    let result = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+                        job(&harness);
+                    }));
+                    drain(&harness.tasks);
+                    let _ = done.send(result);
+                }
+            })
+            .unwrap();
+        tx
+    });
+    let (done_tx, done_rx) = std::sync::mpsc::channel();
+    tx.send((Box::new(test), done_tx)).unwrap();
+    if let Err(payload) = done_rx.recv().unwrap() {
+        std::panic::resume_unwind(payload);
     }
 }
 
@@ -133,148 +189,187 @@ fn game_and_drag_callbacks() -> Result<(), Box<dyn std::error::Error>> {
 }
 
 #[test]
-fn editor_callbacks_save_flush_and_debounce_without_a_desktop() {
-    let clock = Rc::new(Cell::new(Duration::ZERO));
-    let tasks = Tasks::default();
-    slint::platform::set_platform(Box::new(TestPlatform(clock.clone(), tasks.clone()))).unwrap();
-    check_first_keymap_activation().unwrap();
-    game_and_drag_callbacks().unwrap();
-    let dir = tempfile::tempdir().unwrap();
-    let paths = StoragePaths::new(dir.path().join("config"), dir.path().join("data"));
-    let document = Document::load(paths).unwrap();
-    let ui = SettingsWindow::new().unwrap();
-    bind_document(&ui, &document);
-    ui.global::<SettingsEditor>().set_in_development(true);
-    ui.global::<SettingsEditor>().invoke_save();
-    let editor = ui.global::<MacroEditor>();
-    editor.invoke_add("Draft".into());
-    let id = editor.get_macros().row_data(0).unwrap().id;
-    editor.invoke_set_field(0, MacroField::Name, "Delayed".into());
-    assert!(editor.get_has_unsaved_changes());
-    clock.set(Duration::from_millis(399));
-    slint::platform::update_timers_and_animations();
-    assert_eq!(document.read().keymap().macros[0].name, "Draft");
-    // A new keystroke restarts the debounce deadline.
-    editor.invoke_set_field(0, MacroField::Name, "Latest".into());
-    clock.set(Duration::from_millis(401));
-    slint::platform::update_timers_and_animations();
-    assert_eq!(document.read().keymap().macros[0].name, "Draft");
-    clock.set(Duration::from_millis(798));
-    slint::platform::update_timers_and_animations();
-    assert_eq!(document.read().keymap().macros[0].name, "Draft");
-    clock.set(Duration::from_millis(799));
-    slint::platform::update_timers_and_animations();
-    assert_eq!(document.read().keymap().macros[0].name, "Latest");
-    assert!(!editor.get_has_unsaved_changes());
+fn first_keymap_activation_respects_automatic_mode() {
+    with_platform(|_| check_first_keymap_activation().unwrap());
+}
 
-    editor.invoke_set_field(0, MacroField::Id, "invalid id".into());
-    let library = ui.global::<KeymapLibrary>();
-    assert!(!library.invoke_flush_drafts());
-    assert_eq!(document.read().keymap().macros[0].id, id.as_str());
-    assert!(editor.get_has_errors());
-    editor.invoke_set_field(0, MacroField::Id, id);
-    editor.invoke_set_field(0, MacroField::Name, "Saved without waiting".into());
-    assert!(library.invoke_flush_drafts());
-    assert_eq!(
-        document.read().keymap().macros[0].name,
-        "Saved without waiting"
-    );
-    let revision = document.revision();
-    assert!(library.invoke_flush_drafts());
-    assert_eq!(
-        document.revision(),
-        revision,
-        "flushing an idle draft is a no-op"
-    );
-    clock.set(Duration::from_millis(1300));
-    slint::platform::update_timers_and_animations();
-    assert_eq!(
-        document.revision(),
-        revision,
-        "flush cancels the pending save"
-    );
+#[test]
+fn game_mode_and_drag_drop_callbacks() {
+    with_platform(|_| game_and_drag_callbacks().unwrap());
+}
 
-    library.set_save_as_name("Draft regression".into());
-    library.invoke_save_as("Draft regression".into());
-    editor.invoke_set_field(0, MacroField::Name, "Saved to library immediately".into());
-    library.invoke_save_current();
-    assert_eq!(
-        document
-            .read()
-            .load_keymap("user:Draft regression")
-            .unwrap()
-            .macros[0]
-            .name,
-        "Saved to library immediately"
-    );
+#[test]
+fn macro_editor_debounces_and_flushes_drafts() {
+    with_platform(|harness| {
+        harness.set_ms(0);
+        let dir = tempfile::tempdir().unwrap();
+        let paths = StoragePaths::new(dir.path().join("config"), dir.path().join("data"));
+        let document = Document::load(paths).unwrap();
+        let ui = SettingsWindow::new().unwrap();
+        bind_document(&ui, &document);
+        ui.global::<SettingsEditor>().set_in_development(true);
+        ui.global::<SettingsEditor>().invoke_save();
+        let editor = ui.global::<MacroEditor>();
+        editor.invoke_add("Draft".into());
+        let id = editor.get_macros().row_data(0).unwrap().id;
+        editor.invoke_set_field(0, MacroField::Name, "Delayed".into());
+        assert!(editor.get_has_unsaved_changes());
+        harness.advance_ms(399);
+        slint::platform::update_timers_and_animations();
+        assert_eq!(document.read().keymap().macros[0].name, "Draft");
+        // A new keystroke restarts the debounce deadline.
+        editor.invoke_set_field(0, MacroField::Name, "Latest".into());
+        harness.advance_ms(2);
+        slint::platform::update_timers_and_animations();
+        assert_eq!(document.read().keymap().macros[0].name, "Draft");
+        harness.advance_ms(397);
+        slint::platform::update_timers_and_animations();
+        assert_eq!(document.read().keymap().macros[0].name, "Draft");
+        harness.advance_ms(1);
+        slint::platform::update_timers_and_animations();
+        assert_eq!(document.read().keymap().macros[0].name, "Latest");
+        assert!(!editor.get_has_unsaved_changes());
 
-    let menu = ui.global::<MenuEditor>();
-    menu.invoke_open(MenuKind::Emoji);
-    menu.set_page_name("Menu draft".into());
-    menu.invoke_rename_page();
-    assert!(menu.get_has_unsaved_changes());
-    assert!(library.invoke_flush_drafts());
-    assert_eq!(document.read().keymap().emoji_pages[0].name, "Menu draft");
-    assert!(!menu.get_has_unsaved_changes());
-
-    let bounds = ui.global::<Timing>();
-    for (actual, expected) in [
-        (bounds.get_tap_hold(), timing::TAP_HOLD),
-        (bounds.get_long_hold(), timing::LONG_HOLD),
-        (bounds.get_trigger_chord(), timing::TRIGGER_CHORD),
-        (bounds.get_macro_delay(), timing::MACRO_DELAY),
-        (bounds.get_pause(), timing::PAUSE),
-        (bounds.get_macro_timeout(), timing::MACRO_TIMEOUT),
-    ] {
-        assert_eq!(actual.minimum, expected.min as f32);
-        assert_eq!(actual.maximum, expected.max as f32);
-    }
-    // The activation callback must release its read guard before editing.
-    library.invoke_activate_current();
-    assert_eq!(
-        document.read().settings().manual_keymap_id.as_deref(),
-        Some("user:Draft regression")
-    );
-
-    // A corrupt file is an error row, and an older refresh cannot overwrite
-    // the metadata from a newer request.
-    let library_path = document.read().paths().keymaps_dir();
-    let path = library_path.join("Draft regression.json");
-    let original = std::fs::read_to_string(&path).unwrap();
-    std::fs::write(&path, "not json").unwrap();
-    library.invoke_refresh();
-    wait(&tasks, || {
-        library
-            .get_rows()
-            .iter()
-            .any(|row| row.loaded && !row.error.id.is_empty())
+        editor.invoke_set_field(0, MacroField::Id, "invalid id".into());
+        let library = ui.global::<KeymapLibrary>();
+        assert!(!library.invoke_flush_drafts());
+        assert_eq!(document.read().keymap().macros[0].id, id.as_str());
+        assert!(editor.get_has_errors());
+        editor.invoke_set_field(0, MacroField::Id, id);
+        editor.invoke_set_field(0, MacroField::Name, "Saved without waiting".into());
+        assert!(library.invoke_flush_drafts());
+        assert_eq!(
+            document.read().keymap().macros[0].name,
+            "Saved without waiting"
+        );
+        let revision = document.revision();
+        assert!(library.invoke_flush_drafts());
+        assert_eq!(
+            document.revision(),
+            revision,
+            "flushing an idle draft is a no-op"
+        );
+        harness.advance_ms(501);
+        slint::platform::update_timers_and_animations();
+        assert_eq!(
+            document.revision(),
+            revision,
+            "flush cancels the pending save"
+        );
     });
-    std::fs::write(&path, &original).unwrap();
-    library.invoke_refresh();
-    library.invoke_refresh();
-    wait(&tasks, || {
-        library
-            .get_rows()
-            .iter()
-            .all(|row| row.loaded && row.error.id.is_empty())
-    });
-    assert!(
-        !library
-            .get_rows()
-            .row_data(0)
-            .unwrap()
-            .summary
-            .macros
-            .eq(&0)
-    );
+}
 
-    // Disk failure is acknowledged by the inline callback without losing
-    // the last successfully persisted library contents.
-    std::fs::remove_file(&path).unwrap();
-    assert!(!library.invoke_rename(0, "Cannot rename".into()));
-    std::fs::write(&path, original).unwrap();
-    // The failed rename re-read the library without the file: show it again.
-    library.invoke_refresh();
-    let ok = library.invoke_rename(0, "Renamed".into());
-    assert!(ok, "{:?}", library.get_status());
+#[test]
+fn menu_editor_flush_timing_bounds_and_activation() {
+    with_platform(|_| {
+        let dir = tempfile::tempdir().unwrap();
+        let paths = StoragePaths::new(dir.path().join("config"), dir.path().join("data"));
+        let document = Document::load(paths).unwrap();
+        let ui = SettingsWindow::new().unwrap();
+        bind_document(&ui, &document);
+
+        let editor = ui.global::<MacroEditor>();
+        editor.invoke_add("Draft".into());
+        let library = ui.global::<KeymapLibrary>();
+        library.set_save_as_name("Draft regression".into());
+        library.invoke_save_as("Draft regression".into());
+        editor.invoke_set_field(0, MacroField::Name, "Saved to library immediately".into());
+        library.invoke_save_current();
+        assert_eq!(
+            document
+                .read()
+                .load_keymap("user:Draft regression")
+                .unwrap()
+                .macros[0]
+                .name,
+            "Saved to library immediately"
+        );
+
+        let menu = ui.global::<MenuEditor>();
+        menu.invoke_open(MenuKind::Emoji);
+        menu.set_page_name("Menu draft".into());
+        menu.invoke_rename_page();
+        assert!(menu.get_has_unsaved_changes());
+        assert!(library.invoke_flush_drafts());
+        assert_eq!(document.read().keymap().emoji_pages[0].name, "Menu draft");
+        assert!(!menu.get_has_unsaved_changes());
+
+        let bounds = ui.global::<Timing>();
+        for (actual, expected) in [
+            (bounds.get_tap_hold(), timing::TAP_HOLD),
+            (bounds.get_long_hold(), timing::LONG_HOLD),
+            (bounds.get_trigger_chord(), timing::TRIGGER_CHORD),
+            (bounds.get_macro_delay(), timing::MACRO_DELAY),
+            (bounds.get_pause(), timing::PAUSE),
+            (bounds.get_macro_timeout(), timing::MACRO_TIMEOUT),
+        ] {
+            assert_eq!(actual.minimum, expected.min as f32);
+            assert_eq!(actual.maximum, expected.max as f32);
+        }
+        // The activation callback must release its read guard before editing.
+        library.invoke_activate_current();
+        assert_eq!(
+            document.read().settings().manual_keymap_id.as_deref(),
+            Some("user:Draft regression")
+        );
+    });
+}
+
+#[test]
+fn library_refresh_handles_corrupt_files_and_disk_failure() {
+    with_platform(|harness| {
+        let dir = tempfile::tempdir().unwrap();
+        let paths = StoragePaths::new(dir.path().join("config"), dir.path().join("data"));
+        let document = Document::load(paths).unwrap();
+        let ui = SettingsWindow::new().unwrap();
+        bind_document(&ui, &document);
+
+        let editor = ui.global::<MacroEditor>();
+        editor.invoke_add("Draft".into());
+        let library = ui.global::<KeymapLibrary>();
+        library.set_save_as_name("Draft regression".into());
+        library.invoke_save_as("Draft regression".into());
+
+        // A corrupt file is an error row, and an older refresh cannot overwrite
+        // the metadata from a newer request.
+        let library_path = document.read().paths().keymaps_dir();
+        let path = library_path.join("Draft regression.json");
+        let original = std::fs::read_to_string(&path).unwrap();
+        std::fs::write(&path, "not json").unwrap();
+        library.invoke_refresh();
+        wait(&harness.tasks, || {
+            library
+                .get_rows()
+                .iter()
+                .any(|row| row.loaded && !row.error.id.is_empty())
+        });
+        std::fs::write(&path, &original).unwrap();
+        library.invoke_refresh();
+        library.invoke_refresh();
+        wait(&harness.tasks, || {
+            library
+                .get_rows()
+                .iter()
+                .all(|row| row.loaded && row.error.id.is_empty())
+        });
+        assert!(
+            !library
+                .get_rows()
+                .row_data(0)
+                .unwrap()
+                .summary
+                .macros
+                .eq(&0)
+        );
+
+        // Disk failure is acknowledged by the inline callback without losing
+        // the last successfully persisted library contents.
+        std::fs::remove_file(&path).unwrap();
+        assert!(!library.invoke_rename(0, "Cannot rename".into()));
+        std::fs::write(&path, original).unwrap();
+        // The failed rename re-read the library without the file: show it again.
+        library.invoke_refresh();
+        let ok = library.invoke_rename(0, "Renamed".into());
+        assert!(ok, "{:?}", library.get_status());
+    });
 }

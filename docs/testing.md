@@ -54,7 +54,7 @@ Pick the smallest boundary that reproduces the bug:
 | Type | Boundary | Examples |
 | --- | --- | --- |
 | Unit | One algorithm; inputs and time controlled | action parsers, validation, engine with synthetic events in `crates/tecloid-core/src/` |
-| Integration | Contract between components with real serialization/files/IPC/Slint bindings, temp resources | `tecloid-core/tests/{storage_override,config_to_engine,game_mode_lifecycle}.rs`; `slint-shell/tests/{frontend,page_callbacks,ipc}.rs`; document tests in `src/pages/*/tests.rs` |
+| Integration | Contract between components with real serialization/files/IPC/Slint bindings, temp resources | `tecloid-core/tests/{storage_override,config_to_engine,game_mode_lifecycle}.rs`; `slint-shell/tests/{frontend,page_callbacks,cli_ipc}.rs`; document tests in `src/pages/*/tests.rs` |
 | Component | Real Slint widget, stubbed save | `slint-shell/tests/inline_editors.rs` |
 | System / e2e | End-to-end through real backends; state start and end of the path | `tecloid-core/tests/mapper_e2e.rs`, VM runs |
 
