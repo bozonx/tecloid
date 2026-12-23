@@ -474,3 +474,30 @@ pub(super) fn tables_of_groups(layouts: &str, groups: u32) -> Vec<KeyTable> {
         .map(|group| keymap.key_table(group, 0))
         .collect()
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn text_keysym_maps_control_chars_to_keyboard_syms() {
+        assert_eq!(text_keysym('\n'), 0xff0d);
+        assert_eq!(text_keysym('\r'), 0xff0d);
+        assert_eq!(text_keysym('\t'), 0xff09);
+        assert_eq!(text_keysym('a'), b'a' as u32);
+    }
+
+    #[test]
+    fn shortcut_key_from_names_rejects_empty_layouts() {
+        assert_eq!(shortcut_key_from_names(&[], 0, "", 'v'), None);
+        assert_eq!(paste_v_key_from_names(&[], 0, ""), None);
+    }
+
+    #[test]
+    fn missing_characters_checks_table_membership() {
+        let table = table_from_names("us", None).expect("us keymap");
+        assert!(!missing_characters(&table, ""));
+        assert!(!missing_characters(&table, "Hello\n\tWorld!"));
+        assert!(missing_characters(&table, "Привет"));
+    }
+}

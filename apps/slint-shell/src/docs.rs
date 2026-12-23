@@ -96,6 +96,33 @@ mod tests {
             format!("{BASE_URL}/en/doc/settings")
         );
         assert_eq!(url(Language::English, ""), format!("{BASE_URL}/en/doc/"));
+        assert_eq!(
+            url(Language::English, "/lhc"),
+            format!("{BASE_URL}/en/doc/lhc")
+        );
+    }
+
+    #[test]
+    fn url_for_window_reflects_active_page_and_picker() {
+        let ui = SettingsWindow::new().expect("settings window");
+        ui.set_page(Page::Keymaps);
+        assert_eq!(
+            url_for_window(&ui, Language::Russian),
+            format!("{BASE_URL}/ru/doc/keymaps")
+        );
+        ui.set_page(Page::Menus);
+        ui.global::<MenuEditor>().set_kind(MenuKind::Quick);
+        assert_eq!(
+            url_for_window(&ui, Language::English),
+            format!("{BASE_URL}/en/doc/quick-actions")
+        );
+        let picker = ui.global::<ActionPicker>();
+        picker.set_opened(true);
+        picker.set_key_only(true);
+        assert_eq!(
+            url_for_window(&ui, Language::English),
+            format!("{BASE_URL}/en/doc/key-codes")
+        );
     }
 
     #[test]

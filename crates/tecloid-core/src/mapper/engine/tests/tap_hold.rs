@@ -2215,3 +2215,51 @@ fn keys_a_layer_ignores_do_not_turn_its_key_into_a_hold() {
         ]
     );
 }
+
+#[test]
+fn word_jump_allows_shorter_overlap_than_plain_arrow() {
+    let cfg = serde_json::json!({
+        "rules": [{"key": "CapsLock", "layerId": "nav"}],
+        "layerKeymaps": {
+            "nav": {
+                "keys": {
+                    "KeyA": "Ctrl+ArrowLeft",
+                    "KeyS": "ArrowLeft"
+                }
+            }
+        }
+    });
+    let run = |events: &[(KeyCode, bool, u64)]| {
+        let ticks: Vec<u64> = events.iter().map(|e| e.2).collect();
+        timeline(cfg.clone(), events, &ticks)
+    };
+    // Key pressed 50ms after CapsLock (not simultaneous), overlapped for 30ms
+    // (>= SIMULTANEOUS_MIN_OVERLAP 25ms, < LAYER_CHORD_OVERLAP 40ms):
+    // word jump activates the layer.
+    assert_eq!(
+        run(&[
+            (KeyCode::KEY_CAPSLOCK, true, 0),
+            (KeyCode::KEY_A, true, 50),
+            (KeyCode::KEY_CAPSLOCK, false, 80),
+            (KeyCode::KEY_A, false, 110),
+        ]),
+        [
+            TraceEvent::Press(KeyCode::KEY_LEFT, vec![KeyCode::KEY_LEFTCTRL]),
+            TraceEvent::Release(KeyCode::KEY_LEFT, vec![KeyCode::KEY_LEFTCTRL]),
+        ]
+    );
+    // Same timing with a plain arrow stays a tap + raw key.
+    assert_eq!(
+        run(&[
+            (KeyCode::KEY_CAPSLOCK, true, 0),
+            (KeyCode::KEY_S, true, 50),
+            (KeyCode::KEY_CAPSLOCK, false, 80),
+            (KeyCode::KEY_S, false, 110),
+        ]),
+        [
+            TraceEvent::Tap(KeyCode::KEY_CAPSLOCK, vec![]),
+            TraceEvent::Raw(KeyCode::KEY_S, true),
+            TraceEvent::Raw(KeyCode::KEY_S, false),
+        ]
+    );
+}
