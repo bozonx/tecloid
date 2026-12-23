@@ -226,11 +226,14 @@ jobs:
           name: windows-x86_64
           path: artifacts
 
-      - name: Verify checksums
+      - name: Verify and merge checksums
         working-directory: artifacts
         run: |
           sha256sum -c SHA256SUMS
           sha256sum -c WINDOWS-SHA256SUMS
+          cat WINDOWS-SHA256SUMS >> SHA256SUMS
+          rm WINDOWS-SHA256SUMS
+          sha256sum -c SHA256SUMS
 
       - name: Attest build provenance
         uses: actions/attest-build-provenance@e8998f949152b193b063cb0ec769d69d929409be # v2
