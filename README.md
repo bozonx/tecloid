@@ -16,6 +16,10 @@
 
 ---
 
+<p align="center">
+  <img src="site/src/public/media/feature-editor.webp" alt="Tecloid keymap editor" width="860" />
+</p>
+
 **Tecloid** intercepts physical keyboard and mouse inputs at the OS level, applies your layers, dual-role triggers, macros, and text/system actions, and emits the result through a virtual input device.
 
 Unlike firmware mappers (**QMK / Vial**), Tecloid works on **any built-in laptop keyboard, standard USB/Bluetooth keyboard, or mouse** — and types arbitrary UTF-8 symbols, emoji, and text snippets. Unlike config-file daemons (**KMonad / Kanata**), Tecloid comes with a **fast native graphical editor** (Rust + Slint), reliable **layout-independent punctuation on Wayland**, **5×3 on-screen popup grids**, and **context-aware rules** that react to the active window, keyboard layout, and game mode.

@@ -10,6 +10,10 @@ The Tecloid interface consists of three parts:
 - **System tray icon** — keep the app running in the background, quickly start or stop the mapper, and quit the application completely
 - **Popups** — compact 5×3 on-screen menus for inserting [emoji and symbols](./emoji) and running [quick actions](./quick-actions)
 
+![Tecloid main window and keymap editor](/media/feature-editor.webp)
+
+![Tecloid 5×3 on-screen popup menu](/media/feature-popups-poster.webp)
+
 ## Top Bar {#top-bar}
 
 The top bar is always visible in the main window and gives you access to the main sections and mapper status:
