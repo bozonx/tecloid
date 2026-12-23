@@ -25,7 +25,7 @@ def reboot(vm, guest):
     guest('wait-session --timeout 180')
 
 
-def disabled_cycle(vm, guest, install=None):
+def disabled_cycle(vm, guest, install=None, *, tray=True):
     guest('quit-app')
     # Model disabling in desktop settings; retain the file to test Hidden semantics.
     vm.ssh(f"cp {ENTRY} ~/tecloid-e2e/autostart-enabled.desktop && "
@@ -44,17 +44,19 @@ def disabled_cycle(vm, guest, install=None):
     reboot(vm, guest)
     guest('wait-app --timeout 90')
     guest('autostart')
-    guest('tray')
+    if tray:
+        guest('tray')
     guest('mapper --timeout 30')
-    return 'disabled across login and manual launch; restored startup, tray and mapper'
+    return 'disabled across login and manual launch; restored startup and mapper'
 
 
-def upgraded_cycle(vm, guest, install):
+def upgraded_cycle(vm, guest, install, *, tray=True):
     install()
     guest('autostart')
     guest('quit-app')
     reboot(vm, guest)
     guest('wait-app --timeout 90')
-    guest('tray')
+    if tray:
+        guest('tray')
     guest('mapper --timeout 30')
     return 'registration and session startup survived package replacement'

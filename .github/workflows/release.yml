@@ -206,10 +206,12 @@ jobs:
         with:
           name: windows-x86_64
           path: artifacts
+      - name: Install package archive tools
+        run: sudo apt-get update && sudo apt-get install -y libarchive-tools
       - name: Check manifests, formats, architecture and bundled sources
         run: |
           version=$(python3 -c 'import tomllib; print(tomllib.load(open("Cargo.toml", "rb"))["workspace"]["package"]["version"])')
-          python3 apps/slint-shell/scripts/release/check-release-artifacts.py --directory artifacts --version "$version" --require-vendor --require-windows
+          python3 apps/slint-shell/scripts/release/check-release-artifacts.py --directory artifacts --version "$version" --require-vendor --require-windows --compare-linux
 
   draft-release:
     name: Draft release

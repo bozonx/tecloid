@@ -346,7 +346,7 @@ python3 apps/slint-shell/scripts/vm/run-gnome.py --manual --vm <vm-dir> --packag
 ### GNOME
 
 ```sh
-python3 apps/slint-shell/scripts/vm/run-gnome.py --vm <vm-dir> --package <tecloid-…-linux-x86_64.tar.gz> [--examples <dir>]
+python3 apps/slint-shell/scripts/vm/run-gnome.py --vm <vm-dir> --package <release.deb|release.rpm|release.tar.gz> [--examples <dir>]
 ```
 
 Ubuntu 26.04 cloud image with `ubuntu-desktop-minimal linux-generic zenity
@@ -356,6 +356,17 @@ fonts-noto-color-emoji gnome-shell-extension-appindicator`, then
 removes the local password). A smaller smoke than KDE: installation, permissions,
 bridge, autostart, tray recovery, mapper basics, portal ASCII/Unicode with MIME
 restoration, Quick popup focus, macro. Stops at the first failure.
+`--package` also accepts a native `.deb` on Ubuntu or `.rpm` on a prepared
+Fedora GNOME guest. These runs use the packaged GNOME installer from
+`/usr/share/tecloid`, check system paths and session access to uinput, then
+remove the extension and package and compare config and keymap hashes.
+Run without `--autostart-only` to cover GNOME bridge actions and text input.
+For the RPM case, start with Fedora Workstation with GNOME Wayland and install
+`zenity python3-gobject gtk4 openssh-server desktop-file-utils wl-clipboard`
+and the utilities required by the guest runner. Prepare the disposable guest
+with `prepare-gnome-guest.sh tester` and the same VM/SSH setup as Ubuntu.
+An RPM guest can set `tray_extension` in `vm.json` to exercise a configured
+StatusNotifier tray host.
 `--examples` runs current `editor`/`interactions` binaries in the guest.
 
 GNOME tests the commit bridge directly and through a mapped text action and the

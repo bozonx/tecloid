@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """GNOME Wayland acceptance in a disposable VM; stop at the first failed step.
 
-Usage: run-gnome.py --vm <prepared Ubuntu GNOME directory> --package <tar.gz> [--keep]
+Usage: run-gnome.py --vm <prepared GNOME directory> --package <deb|rpm|tar.gz> [--keep]
 """
 
 import argparse
@@ -37,15 +37,14 @@ UUID = "tecloid@bozonx.dev"
 BRIDGE = "gdbus call --session --dest org.gnome.Shell --object-path /dev/bozonx/Tecloid/Gnome --method dev.bozonx.Tecloid.Gnome."
 
 
-GNOME_MANUAL_CHECKS = tuple(
-    (name, "Удаление: ~/.local/lib/dev.bozonx.tecloid/install-gnome-extension.sh uninstall, затем ~/.local/lib/dev.bozonx.tecloid/install-linux.sh uninstall. Настройки должны сохраниться.")
-    if name == "removal" else (name, instruction)
-    for name, instruction in MANUAL_CHECKS
-)
-GNOME_MANUAL_CHECKS = GNOME_MANUAL_CHECKS[:-1] + (
-    ("gnome-bridge", "В GNOME проверь переключение раскладки/рабочего стола и возврат фокуса после Quick actions."),
-    ("gnome-clipboard", "Задай содержимое буфера обмена, вставь через Tecloid ASCII и Привет 🙂 после разрешения портала. Исходный буфер должен сохраниться."),
-) + GNOME_MANUAL_CHECKS[-1:]
+def manual_checks(extension_installer, application_remove):
+    checks = tuple((name, f"Удаление: {extension_installer} uninstall, затем {application_remove}. "
+                  "Настройки должны сохраниться.") if name == "removal" else (name, instruction)
+                 for name, instruction in MANUAL_CHECKS)
+    return checks[:-1] + (
+        ("gnome-bridge", "В GNOME проверь переключение раскладки/рабочего стола и возврат фокуса после Quick actions."),
+        ("gnome-clipboard", "Задай содержимое буфера обмена, вставь через Tecloid ASCII и Привет 🙂 после разрешения портала. Исходный буфер должен сохраниться."),
+    ) + checks[-1:]
 
 
 def main():
@@ -63,14 +62,24 @@ def main():
         parser.error("--manual needs an interactive terminal")
     environment_ok()
     package = args.package.resolve()
-    if not package.is_file() or not package.name.endswith(".tar.gz"):
-        parser.error("--package must be an existing release .tar.gz")
+    if not package.is_file() or not package.name.endswith((".deb", ".rpm", ".tar.gz")):
+        parser.error("--package must be an existing release .deb, .rpm or .tar.gz")
     if args.examples and any(not (args.examples / name).is_file() for name in ("editor", "interactions")):
         parser.error("--examples needs both editor and interactions binaries")
     vm = Vm(args.vm)
+    archive = package.name.endswith(".tar.gz")
+    rpm = package.suffix == ".rpm"
+    manager = "sudo dnf" if rpm else "sudo apt-get"
+    extension_installer = (f"{INSTALL}/install-gnome-extension.sh" if archive
+                           else "/usr/share/tecloid/install-gnome-extension.sh")
+    desktop_share = "~/.local/share" if archive else "/usr/share"
+    tray_host = vm.get("tray_extension", None if rpm else "ubuntu-appindicators@ubuntu.com")
     report = Report()
     if args.manual:
-        report.require("manual-" + name for name, _ in GNOME_MANUAL_CHECKS)
+        application_remove = (f"{INSTALL}/install-linux.sh uninstall" if archive
+                              else f"{manager} remove tecloid")
+        checks = manual_checks(extension_installer, application_remove)
+        report.require("manual-" + name for name, _ in checks)
     state = {}
 
     def step(name, function, *arguments):
@@ -97,7 +106,8 @@ def main():
         guest("wait-session --timeout 180")
         info = vm.ssh("cat /etc/os-release; gnome-shell --version; "
                       "systemctl --user show-environment | grep -E 'XDG_CURRENT_DESKTOP|XDG_SESSION_TYPE'; "
-                      "dpkg-query -W xdg-desktop-portal xdg-desktop-portal-gnome")
+                      + ("rpm -q " if rpm else "dpkg-query -W ")
+                      + "xdg-desktop-portal xdg-desktop-portal-gnome")
         (vm.logs / "environment.txt").write_text(info)
         return info.strip()
 
@@ -144,11 +154,38 @@ call("ShowLayerHint", "(su)", "null", 6)
                       f"--setenv=TECLOID_EDITOR_SNAPSHOTS={shlex.quote(snapshots)} "
                       f"{GUEST}/{name}{arguments}", timeout=180).strip()
 
-    def install():
-        vm.copy_to(package, "tecloid-e2e/")
-        vm.ssh(f"cd {GUEST} && mkdir -p bundle && tar -xzf {shlex.quote(package.name)} -C bundle && "
-               "cd bundle/* && ./install-linux.sh && ./install-gnome-extension.sh")
-        return guest("check-install")
+    def install(reinstall=False):
+        before = guest("user-data-hashes") if reinstall else None
+        if archive:
+            vm.copy_to(package, "tecloid-e2e/")
+            vm.ssh(f"cd {GUEST} && mkdir -p bundle && tar -xzf {shlex.quote(package.name)} -C bundle && "
+                   "cd bundle/* && ./install-linux.sh")
+        else:
+            if not reinstall:
+                vm.copy_to(package, "tecloid-e2e/")
+            operation = ("reinstall" if rpm else "install --reinstall") if reinstall else "install"
+            vm.ssh(f"{manager} {operation} -y {GUEST}/{shlex.quote(package.name)}", timeout=180)
+        result = guest("check-install" + ("" if archive else " --packaged"))
+        vm.ssh(extension_installer)
+        extension_source = f"{INSTALL if archive else '/usr/share/tecloid'}/gnome-extension/{UUID}"
+        extension_copy = f"~/.local/share/gnome-shell/extensions/{UUID}"
+        for filename in ("metadata.json", "extension.js"):
+            vm.ssh(f"cmp {extension_source}/{filename} {extension_copy}/{filename}")
+        if reinstall and guest("user-data-hashes") != before:
+            raise StepFailed("reinstall changed the configuration or keymaps")
+        return result
+
+    def remove():
+        before = guest("user-data-hashes")
+        vm.ssh(f"{extension_installer} uninstall && "
+               f"test ! -e ~/.local/share/gnome-shell/extensions/{UUID}")
+        if archive:
+            vm.ssh(f"{INSTALL}/install-linux.sh uninstall")
+        else:
+            vm.ssh(f"{manager} remove -y tecloid", timeout=180)
+        guest("check-removed")
+        if guest("user-data-hashes") != before:
+            raise StepFailed("removal changed the configuration or keymaps")
 
     def keyboard():
         probe = vm.ssh(f"sudo {PY} probe-keyboard --timeout 20", background=True)
@@ -163,16 +200,17 @@ call("ShowLayerHint", "(su)", "null", 6)
         guest(f"write-config --capture-mouse --device {shlex.quote(state['device'])}")
         # Startup registration is authoritative; a JSON flag alone does not enable it.
         vm.ssh(f"mkdir -p ~/.config/autostart && "
-               f"cp ~/.local/share/applications/{APP_ID}.desktop ~/.config/autostart/{APP_ID}.desktop")
+               f"cp {desktop_share}/applications/{APP_ID}.desktop ~/.config/autostart/{APP_ID}.desktop")
         return state["device"]
 
     def permissions():
-        vm.ssh(f"{INSTALL}/install-linux.sh permissions")
+        if archive:
+            vm.ssh(f"{INSTALL}/install-linux.sh permissions")
         # Preserve Ubuntu's installed extensions; enable the bridge after a fresh login.
         script = ("from gi.repository import Gio, GLib; s=Gio.Settings.new('org.gnome.shell'); "
                   "s.set_boolean('disable-user-extensions',False); "
                   "v=list(s.get_strv('enabled-extensions')); "
-                  f"s.set_strv('enabled-extensions',list(dict.fromkeys(v+['{UUID}','ubuntu-appindicators@ubuntu.com']))); "
+                  f"s.set_strv('enabled-extensions',list(dict.fromkeys(v+{[UUID, tray_host] if tray_host else [UUID]!r}))); "
                   f"s.set_strv('disabled-extensions',[x for x in s.get_strv('disabled-extensions') if x!='{UUID}']); "
                   "Gio.Settings.sync()")
         if args.manual:
@@ -217,7 +255,7 @@ call("ShowLayerHint", "(su)", "null", 6)
 
     def tray_recovery():
         def disable_host():
-            vm.ssh("gnome-extensions disable ubuntu-appindicators@ubuntu.com")
+            vm.ssh(f"gnome-extensions disable {shlex.quote(tray_host)}")
             wait_for("tray host to disappear", lambda: "false" in vm.ssh(
                 "busctl --user call org.freedesktop.DBus /org/freedesktop/DBus "
                 "org.freedesktop.DBus NameHasOwner s org.kde.StatusNotifierWatcher"))
@@ -229,7 +267,7 @@ call("ShowLayerHint", "(su)", "null", 6)
 
         def restore_host():
             pid = vm.ssh("pgrep -u $(id -u) -x tecloid").strip()
-            vm.ssh("gnome-extensions enable ubuntu-appindicators@ubuntu.com")
+            vm.ssh(f"gnome-extensions enable {shlex.quote(tray_host)}")
             guest("tray")
             if vm.ssh("pgrep -u $(id -u) -x tecloid").strip() != pid:
                 raise StepFailed("tray recovery restarted the application")
@@ -465,23 +503,33 @@ call("ShowLayerHint", "(su)", "null", 6)
         if args.manual:
             step("permissions-and-extension", permissions)
             print(f"Logs and retained disk: {vm.run_dir}")
-            manual_acceptance(report, checks=GNOME_MANUAL_CHECKS)
+            manual_acceptance(report, checks=checks)
         else:
             step("keyboard-and-config", keyboard)
-            step("no-permissions-start", guest, "start-app --popups auto")
-            step("no-permissions-no-grab", guest, "mapper --absent --timeout 5")
-            step("quit-before-permissions", guest, "quit-app")
+            if archive:
+                step("no-permissions-start", guest, "start-app --popups auto")
+                step("no-permissions-no-grab", guest, "mapper --absent --timeout 5")
+                step("quit-before-permissions", guest, "quit-app")
             step("autostart-entry", guest, "autostart")
             step("permissions-and-extension", permissions)
             # Autostart is expected to launch the app after the fresh login.
             step("autostart", guest, "wait-app --timeout 90")
-            step("autostart-disabled-cycle", disabled_cycle, vm, guest, install)
-            step("autostart-after-reinstall", upgraded_cycle, vm, guest, install)
+            step("autostart-disabled-cycle", lambda: disabled_cycle(
+                vm, guest, lambda: install(reinstall=True), tray=bool(tray_host)))
+            step("autostart-after-reinstall", lambda: upgraded_cycle(
+                vm, guest, lambda: install(reinstall=True), tray=bool(tray_host)))
+            if not archive:
+                step("package-after-reboot", guest, "check-install --packaged")
             step("mapper-start", guest, "mapper")
-            step("tray", guest, "tray")
+            if tray_host:
+                step("tray", guest, "tray")
             if not args.autostart_only:
                 step("shell-hints", shell_hints)
-                step("tray-host-lifecycle", tray_recovery)
+                if tray_host:
+                    step("tray-host-lifecycle", tray_recovery)
+                elif (bridge_snapshot().get("window") or {}).get("appId") == APP_ID:
+                    # With no tray host, startup leaves Settings above test receivers.
+                    step("hide-fallback-settings", guest, "hide-settings")
                 if args.examples:
                     step("editor-smoke", ui_example, "editor")
                     step("interactions", ui_example, "interactions")
@@ -518,6 +566,7 @@ call("ShowLayerHint", "(su)", "null", 6)
                 step("stuck-keys-on-kill", verify_held_key_crash, vm, guest, expect)
                 step("remap-after-crash", expect, "after-crash", "b", ("a",))
             step("quit", guest, "quit-app")
+            step("remove", remove)
     except (StepFailed, subprocess.SubprocessError, OSError):
         print("Stopped on the first failed step; remaining acceptance is NOT passed.")
     except (KeyboardInterrupt, EOFError):
@@ -527,6 +576,7 @@ call("ShowLayerHint", "(su)", "null", 6)
             if vm.qemu and vm.qemu.poll() is None:
                 vm.qmp.screendump(vm.logs / "final.png")
                 vm.copy_from("tecloid-e2e/app.log", vm.logs)
+                vm.copy_from("tecloid-e2e/receiver.log", vm.logs)
                 if args.examples:
                     vm.copy_from("tecloid-e2e/ui-snapshots", vm.logs)
                 (vm.logs / "journal.txt").write_text(vm.ssh("journalctl --user -b --no-pager", check=False))

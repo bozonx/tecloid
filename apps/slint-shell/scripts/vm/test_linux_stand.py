@@ -170,12 +170,14 @@ class LinuxStandTests(unittest.TestCase):
 
     def test_gnome_manual_checklist_keeps_skipped_checks_incomplete(self):
         report = Report()
+        checks = gnome.manual_checks("/usr/share/tecloid/install-gnome-extension.sh",
+                                    "sudo apt-get remove tecloid")
         with contextlib.redirect_stdout(io.StringIO()):
-            gnome.manual_acceptance(report, lambda _: "skip", checks=gnome.GNOME_MANUAL_CHECKS)
+            gnome.manual_acceptance(report, lambda _: "skip", checks=checks)
         self.assertTrue(report.unsuccessful)
         self.assertIn("manual-gnome-bridge", report.incomplete)
         self.assertIn("manual-gnome-clipboard", report.incomplete)
-        self.assertEqual(gnome.GNOME_MANUAL_CHECKS[-1][0], "removal")
+        self.assertEqual(checks[-1][0], "removal")
 
     def test_manual_acceptance_records_operator_results(self):
         report = Report()

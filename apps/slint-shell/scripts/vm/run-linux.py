@@ -41,7 +41,6 @@ from vmlib import (
 # scp paths are relative to the guest home; shell commands use ~.
 GUEST = "~/tecloid-e2e"
 GUEST_PY = f"python3 {GUEST}/linux-guest.py"
-CONFIG = "~/.config/dev.bozonx.tecloid/config.json"
 
 
 class EisTextUnavailable(Exception):
@@ -228,6 +227,7 @@ def main():
                 return False
         wait_for("new boot with session ACLs", 180, rebooted, interval=2)
         guest("wait-session")
+        check_install()
         # Logout terminates SSH sessions: create the persistent connection only
         # after the new desktop is ready, then avoid repeated handshakes.
         vm.ssh_multiplex = True
@@ -586,7 +586,7 @@ def main():
     def previous_release():
         guest(f"start-app --popups {args.popup_mode}")
         guest("quit-app")
-        state["previous_config"] = vm.ssh(f"sha256sum {CONFIG}")
+        state["previous_data"] = guest("user-data-hashes")
         return vm.ssh(f"{binary} --version").strip()
 
     def upgrade_from_previous():
@@ -595,11 +595,11 @@ def main():
         after = vm.ssh(f"{binary} --version").strip()
         if after == before:
             raise StepFailed(f"the version did not change: {after}")
-        if vm.ssh(f"sha256sum {CONFIG}") != state["previous_config"]:
-            raise StepFailed("the upgrade changed the user configuration")
+        if guest("user-data-hashes") != state["previous_data"]:
+            raise StepFailed("the upgrade changed the configuration or keymaps")
         guest(f"start-app --popups {args.popup_mode}")
         guest("quit-app")
-        return f"{before} → {after}, configuration kept"
+        return f"{before} → {after}, configuration and keymaps kept"
 
     def mapper_text():
         return expect("mapper-keys-and-text", "bXctecloid-ok", ["a", "d", "c", "t"])
@@ -611,11 +611,14 @@ def main():
 
     def remove():
         guest("quit-app", check=False)
+        before = guest("user-data-hashes")
         if archive:
             vm.ssh(f"{installer} uninstall")
         else:
             vm.ssh(vm.get("remove"))
         guest("check-removed")
+        if guest("user-data-hashes") != before:
+            raise StepFailed("removal changed the configuration or keymaps")
 
     def clipboard_preservation():
         seed = "tecloid-clipboard-before-Привет"
