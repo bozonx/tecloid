@@ -9,15 +9,15 @@ themeConfig:
     doc:
       - text: 'Начало работы'
         items:
-          - text: 'Пользовательская документация приложения Tecloid'
+          - text: 'Обзор'
             link: ''
           - text: 'О Tecloid'
             link: 'about'
           - text: 'Термины'
             link: 'glossary'
-          - text: 'Установка и поддержка операционных систем'
+          - text: 'Установка'
             link: 'installation'
-          - text: 'Поддержка дистрибутивов Linux'
+          - text: 'Поддержка ОС и ограничения'
             link: 'linux-support'
           - text: 'Начало работы'
             link: 'getting-started'

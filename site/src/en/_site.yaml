@@ -9,15 +9,15 @@ themeConfig:
     doc:
       - text: 'Getting started'
         items:
-          - text: 'Tecloid user documentation'
+          - text: 'Overview'
             link: ''
           - text: 'About Tecloid'
             link: 'about'
           - text: 'Glossary'
             link: 'glossary'
-          - text: 'Installation and OS support'
+          - text: 'Installation'
             link: 'installation'
-          - text: 'Linux distribution support'
+          - text: 'OS support and limitations'
             link: 'linux-support'
           - text: 'Getting started'
             link: 'getting-started'

@@ -1,10 +1,12 @@
 ---
-title: Linux Distribution Support
-description: Tecloid support across Linux distributions and Wayland / X11 desktop environments.
+title: OS Support and Limitations
+description: Tecloid support across Linux distributions, Wayland and X11 desktop environments, and known limitations on Linux and Windows.
 ---
-# Linux Distribution Support
+# OS Support and Limitations
 
-For Tecloid, what matters most isn't the distribution itself — it's the desktop environment and display server (Wayland or X11).
+Tecloid supports **Linux** (Wayland and X11) and **Windows**. macOS is not yet supported.
+
+On Linux, what matters most isn't the distribution itself — it's the desktop environment and display server (Wayland or X11).
 
 Because Linux distributions ship with many different desktop environments and system quirks, it's hard to test every single combination. Even if yours isn't listed as tested, Tecloid may still run fine: basic key remapping (via `evdev` and `uinput`) generally works on any Linux distro. However, typing UTF characters/emoji/text (the trickiest part), active window detection, and a few minor features may work poorly or not at all.
 
@@ -116,5 +118,12 @@ When typing text or emoji through the portal input method, the Remote Desktop po
 - When typing via `xdotool`, Tecloid adds a 100 ms interval between characters whenever the text contains at least one non-ASCII character. On long strings, the delay can be noticeable
 - XKB supports up to four keyboard layouts in an X11 session
 - Typing text (`text:`) in an X11 session requires `xdotool` (`.deb` and `.rpm` packages pull it in automatically; archive installs need it manually — see [X11 Setup](./installation#x11)). Active window conditions (including title and fullscreen state) and the "Turn off screen" action work directly through X11 with no extra tools
+
+### Windows {#windows-limitations}
+
+- Individual keyboards and mice can't be selected separately — remappings apply to all keyboards and mice at once
+- Remappings don't work on the sign-in or lock screens, the `Ctrl+Alt+Del` screen, or User Account Control (UAC) prompts on the secure desktop. When Tecloid isn't running as administrator, Windows blocks it from sending remapped keys and text to elevated apps
+- Tecloid passes through keyboard and mouse events that Windows marks as programmatically generated (including input from automation tools) without remapping them
+- You can switch to the next or previous virtual desktop, but Windows doesn't let you jump to a specific virtual desktop or move an app between virtual desktops
 
 If you run into an unlisted issue, please [open an issue](https://github.com/bozonx/tecloid/issues).
