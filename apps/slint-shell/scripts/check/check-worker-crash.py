@@ -70,7 +70,7 @@ with tempfile.TemporaryDirectory() as directory:
                 time.sleep(0.1)
             if replacement is None:
                 raise RuntimeError("Spell worker did not restart")
-            subprocess.run([binary, "show", "emoji"], env=env, check=True, timeout=5)
+            ipc.send("show emoji", env)
             if server.poll() is not None:
                 raise RuntimeError("parent exited after worker crash")
             deadline = time.monotonic() + 5

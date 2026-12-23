@@ -38,11 +38,7 @@ with tempfile.TemporaryDirectory(prefix="tecloid-slint-recovery-") as directory:
         return log_path.read_text(encoding="utf-8", errors="replace")
 
     def send(*command):
-        if command[:2] in (("show", "emoji"), ("show", "quick")):
-            subprocess.run([binary, *command], env=env, check=True,
-                           capture_output=True, timeout=5)
-        else:
-            ipc.send(" ".join(command), env)
+        ipc.send(" ".join(command), env)
 
     def wait_for(check, description):
         deadline = time.monotonic() + 25

@@ -104,6 +104,22 @@ mod tests {
 
     #[test]
     fn url_for_window_reflects_active_page_and_picker() {
+        struct Headless;
+        impl slint::platform::Platform for Headless {
+            fn create_window_adapter(
+                &self,
+            ) -> Result<
+                std::rc::Rc<dyn slint::platform::WindowAdapter>,
+                slint::platform::PlatformError,
+            > {
+                use slint::platform::software_renderer::{
+                    MinimalSoftwareWindow, RepaintBufferType,
+                };
+                Ok(MinimalSoftwareWindow::new(RepaintBufferType::ReusedBuffer))
+            }
+        }
+
+        slint::platform::set_platform(Box::new(Headless)).expect("test platform");
         let ui = SettingsWindow::new().expect("settings window");
         ui.set_page(Page::Keymaps);
         assert_eq!(

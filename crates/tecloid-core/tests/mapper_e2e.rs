@@ -1092,7 +1092,7 @@ fn mapper_e2e_live_reload_releases_held_keys_and_applies_new_mapping() {
     let mut keyboard = Keyboard::new();
     let mut mapper = Mapper::start(
         &keyboard,
-        json!({ "rules": [{ "key": "KeyA", "tapAction": "KeyB" }] }),
+        json!({ "rules": [{ "key": "KeyA", "tapAction": "KeyB", "holdAction": "KeyB" }] }),
     );
 
     keyboard.send(KeyCode::KEY_A, true);
@@ -1126,11 +1126,11 @@ fn mapper_e2e_tap_hold_distinguishes_quick_tap_and_layer_hold() {
     let mut mapper = Mapper::start(
         &keyboard,
         json!({
-            "layers": [{ "id": "nav", "keys": { "KeyH": "ArrowLeft" } }],
+            "layerKeymaps": { "nav": { "keys": { "KeyH": "ArrowLeft" } } },
             "rules": [{
                 "key": "CapsLock",
                 "tapAction": "Escape",
-                "holdLayer": "nav",
+                "layerId": "nav",
                 "holdTimeoutMs": 120
             }]
         }),
@@ -1207,7 +1207,7 @@ fn mapper_e2e_dynamic_layout_context_toggles_conditional_rule() {
             "rules": [{
                 "key": "KeyA",
                 "tapAction": "KeyB",
-                "when": { "keyboardLayouts": ["us"] }
+                "conditionKeyboardLayouts": ["us"]
             }]
         }),
     );
