@@ -146,30 +146,42 @@ blocks:
       - title: KMonad / Kanata
         text: Config-file mappers
     rows:
+      - group: Core
+        label: Layers, tap-hold, double tap, and macros
+        values: [true, true, true]
       - group: Hardware
         label: Built-in laptop keyboards and standard keyboards
         values: [true, false, true]
       - group: Hardware
         label: Mouse buttons and scroll wheel in rules & layers
         values: [true, false, Partial]
+      - group: Hardware
+        label: Works without OS software (BIOS, any computer)
+        values: [false, true, false]
       - group: Workflow & Features
         label: Native graphical editor for rules and layers
         values: [true, true, false]
       - group: Workflow & Features
         label: Arbitrary UTF-8 symbols, emoji, and text snippets
-        values: [true, false, Via external tools]
+        values: [true, Limited, Via external tools]
       - group: Workflow & Features
         label: Visual 5×3 emoji and quick-action popup menus
         values: [true, false, false]
       - group: Workflow & Features
         label: Active-window, layout, and game-mode conditions
         values: [true, false, Via external tools]
+      - group: Workflow & Features
+        label: Cross-platform system actions (windows, desktops, volume)
+        values: [true, Limited, Via external tools]
       - group: Platforms
         label: Layout-independent punctuation & symbols on Wayland
         values: [true, false, Depends on OS layout]
       - group: Platforms
         label: Shared keymap format across Linux & Windows 11
         values: [true, true, Partial]
+      - group: Platforms
+        label: macOS support
+        values: [Planned, true, true]
 
   - type: features
     id: security
