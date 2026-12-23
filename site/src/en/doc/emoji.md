@@ -10,6 +10,8 @@ Configure the emoji and symbol menu on the **Emoji** page of the keymap you have
 
 You insert emoji and symbols through a popup, which you can [bind to open](#opening-emoji-popup) on any key combination.
 
+![Tecloid 5×3 emoji popup menu](/media/feature-popups-poster.webp)
+
 ## Editing the emoji and symbols menu
 
 On the **Emoji** page of your open keymap, you can create pages of emoji or other symbols. Each page has 15 cells, each mapped to a letter key on the left side of a QWERTY keyboard.
