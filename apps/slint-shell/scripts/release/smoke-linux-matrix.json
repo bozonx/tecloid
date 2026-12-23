@@ -1,0 +1,12 @@
+{
+  "include": [
+    {"image": "debian:12", "package": "tecloid_*_amd64.deb"},
+    {"image": "debian:13", "package": "tecloid_*_amd64.deb"},
+    {"image": "ubuntu:22.04", "package": "tecloid_*_amd64.deb"},
+    {"image": "ubuntu:24.04", "package": "tecloid_*_amd64.deb"},
+    {"image": "fedora:latest", "package": "tecloid-*-1.x86_64.rpm"},
+    {"image": "opensuse/tumbleweed", "package": "tecloid-*-1.x86_64.rpm"},
+    {"image": "archlinux:latest", "package": "tecloid-*-1-x86_64.pkg.tar.zst"},
+    {"image": "archlinux:latest", "package": "tecloid-*-linux-x86_64.tar.gz"}
+  ]
+}

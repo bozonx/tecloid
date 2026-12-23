@@ -11,7 +11,11 @@ use slint::{
     platform::{Platform, WindowAdapter, software_renderer::MinimalSoftwareWindow},
 };
 use slint_shell::{Document, bind_document, ui::*};
-use std::{rc::Rc, time::Instant};
+use std::{
+    rc::Rc,
+    sync::{OnceLock, mpsc},
+    time::Instant,
+};
 use support::{Fixture, quick_action, wait_until};
 use tecloid_core::{config_document::KeyAssignment, storage::StoragePaths};
 
@@ -25,15 +29,58 @@ impl Platform for TestPlatform {
     }
 }
 
-/// One test: the Slint platform and the UI language are process-global.
+/// Run each test on one dedicated Slint UI thread (Slint's platform is thread-affine
+/// and the UI language is process-global).
+fn run_serialized(test: impl FnOnce() -> Result<(), Box<dyn std::error::Error>> + Send + 'static) {
+    type Job = Box<dyn FnOnce() -> Result<(), Box<dyn std::error::Error>> + Send>;
+    static WORKER: OnceLock<mpsc::Sender<(Job, mpsc::Sender<std::thread::Result<()>>)>> =
+        OnceLock::new();
+    let tx = WORKER.get_or_init(|| {
+        let (tx, rx) = mpsc::channel::<(Job, mpsc::Sender<std::thread::Result<()>>)>();
+        std::thread::Builder::new()
+            .name("slint-test-ui".into())
+            .spawn(move || {
+                slint::platform::set_platform(Box::new(TestPlatform(Instant::now()))).unwrap();
+                while let Ok((job, done)) = rx.recv() {
+                    let result = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+                        job().unwrap();
+                    }));
+                    let _ = done.send(result);
+                }
+            })
+            .unwrap();
+        tx
+    });
+    let (done_tx, done_rx) = mpsc::channel();
+    tx.send((Box::new(test), done_tx)).unwrap();
+    if let Err(payload) = done_rx.recv().unwrap() {
+        std::panic::resume_unwind(payload);
+    }
+}
+
 #[test]
-fn page_callbacks_without_a_desktop() {
-    slint::platform::set_platform(Box::new(TestPlatform(Instant::now()))).unwrap();
-    key_editor().unwrap();
-    conditions_dialog().unwrap();
-    check_atomic_commands().unwrap();
-    action_picker().unwrap();
-    layer_editor_regressions().unwrap();
+fn key_editor_translations_and_picker() {
+    run_serialized(key_editor);
+}
+
+#[test]
+fn conditions_dialog_callbacks() {
+    run_serialized(conditions_dialog);
+}
+
+#[test]
+fn atomic_command_edits() {
+    run_serialized(check_atomic_commands);
+}
+
+#[test]
+fn action_picker_callbacks() {
+    run_serialized(action_picker);
+}
+
+#[test]
+fn layer_editor_callbacks() {
+    run_serialized(layer_editor_regressions);
 }
 
 /// Key editor, translations of every bundled language and picker assignment.

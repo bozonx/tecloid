@@ -3862,8 +3862,8 @@ msgstr "Version {}"
 msgid "Copy version"
 msgstr "Version kopieren"
 
-msgid "Keyboard mapper with layers, rules, macros and popups."
-msgstr "Tastatur-Mapper mit Ebenen, Regeln, Makros und Popups."
+msgid "A keyboard control deck for your computer."
+msgstr "Ein Tastatur-Steuerpult für Ihren Computer."
 
 msgid "License: {}"
 msgstr "Lizenz: {}"
@@ -3871,17 +3871,23 @@ msgstr "Lizenz: {}"
 msgid "Documentation"
 msgstr "Dokumentation"
 
-msgid "About Tecloid"
-msgstr "Über Tecloid"
+msgid "Left Hand Control keymap"
+msgstr "Tastenbelegung Left Hand Control"
 
 msgid "Press F1 anywhere in this window to open documentation for the current screen."
 msgstr "Drücken Sie irgendwo in diesem Fenster F1, um die Dokumentation für die aktuelle Ansicht zu öffnen."
 
-msgid "Project"
-msgstr "Projekt"
+msgid "Links"
+msgstr "Links"
 
 msgid "Source code on GitHub"
 msgstr "Quellcode auf GitHub"
 
 msgid "Report an issue"
 msgstr "Problem melden"
+
+msgid "See what this keymap is about in the"
+msgstr "Mehr über diese Keymap erfahren Sie in der"
+
+msgid "documentation"
+msgstr "Dokumentation"

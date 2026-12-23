@@ -3789,8 +3789,8 @@ msgstr "ვერსია {}"
 msgid "Copy version"
 msgstr "ვერსიის კოპირება"
 
-msgid "Keyboard mapper with layers, rules, macros and popups."
-msgstr "კლავიატურის მაპერი ფენებით, წესებით, მაკროებითა და ამომხტარი მენიუებით."
+msgid "A keyboard control deck for your computer."
+msgstr "კლავიატურით კომპიუტერის მართვის პულტი."
 
 msgid "License: {}"
 msgstr "ლიცენზია: {}"
@@ -3798,17 +3798,23 @@ msgstr "ლიცენზია: {}"
 msgid "Documentation"
 msgstr "დოკუმენტაცია"
 
-msgid "About Tecloid"
-msgstr "Tecloid-ის შესახებ"
+msgid "Left Hand Control keymap"
+msgstr "Left Hand Control კლავიშთა რუკა"
 
 msgid "Press F1 anywhere in this window to open documentation for the current screen."
 msgstr "დააჭირეთ F1-ს ამ ფანჯრის ნებისმიერ ადგილას მიმდინარე ეკრანის დოკუმენტაციის გასახსნელად."
 
-msgid "Project"
-msgstr "პროექტი"
+msgid "Links"
+msgstr "ბმულები"
 
 msgid "Source code on GitHub"
 msgstr "საწყისი კოდი GitHub-ზე"
 
 msgid "Report an issue"
 msgstr "პრობლემის შეტყობინება"
+
+msgid "See what this keymap is about in the"
+msgstr "ამ კლავიშების რუკის შესახებ იხილეთ"
+
+msgid "documentation"
+msgstr "დოკუმენტაციაში"

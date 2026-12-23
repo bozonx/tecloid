@@ -153,24 +153,27 @@ jobs:
           dnf install -y -q rpmlint
           rpmlint artifacts/*.rpm
 
+  smoke-matrix:
+    name: Read Linux smoke matrix
+    needs: build-linux
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.matrix.outputs.value }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - id: matrix
+        run: |
+          matrix=$(python3 -c 'import json, sys; print(json.dumps(json.load(sys.stdin)))' \
+            < apps/slint-shell/scripts/release/smoke-linux-matrix.json)
+          echo "value=$matrix" >> "$GITHUB_OUTPUT"
+
   smoke-packages:
     name: Smoke / ${{ matrix.image }} (${{ matrix.package }})
-    needs: build-linux
-    if: ${{ !cancelled() && needs.build-linux.result == 'success' }}
+    needs: smoke-matrix
     runs-on: ubuntu-latest
-    container: ${{ matrix.image }}
     strategy:
       fail-fast: false
-      matrix:
-        include:
-          - { image: 'debian:12', package: '*.deb' }
-          - { image: 'debian:13', package: '*.deb' }
-          - { image: 'ubuntu:22.04', package: '*.deb' }
-          - { image: 'ubuntu:24.04', package: '*.deb' }
-          - { image: 'fedora:latest', package: '*.rpm' }
-          - { image: 'opensuse/tumbleweed', package: '*.rpm' }
-          - { image: 'archlinux:latest', package: '*.pkg.tar.zst' }
-          - { image: 'archlinux:latest', package: '*.tar.gz' }
+      matrix: ${{ fromJSON(needs.smoke-matrix.outputs.matrix) }}
     steps:
       - name: Checkout
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
@@ -181,7 +184,12 @@ jobs:
           path: artifacts
 
       - name: Install, check and remove
-        run: sh apps/slint-shell/scripts/release/smoke-linux-package.sh artifacts/${{ matrix.package }}
+        env:
+          SMOKE_IMAGE: ${{ matrix.image }}
+          SMOKE_PACKAGE: ${{ matrix.package }}
+        run: |
+          python3 apps/slint-shell/scripts/release/smoke-linux-docker.py artifacts \
+            --image "$SMOKE_IMAGE" --package "$SMOKE_PACKAGE"
 
   verify-artifacts:
     name: Verify assembled distribution
@@ -198,10 +206,12 @@ jobs:
         with:
           name: windows-x86_64
           path: artifacts
+      - name: Install package archive tools
+        run: sudo apt-get update && sudo apt-get install -y libarchive-tools
       - name: Check manifests, formats, architecture and bundled sources
         run: |
           version=$(python3 -c 'import tomllib; print(tomllib.load(open("Cargo.toml", "rb"))["workspace"]["package"]["version"])')
-          python3 apps/slint-shell/scripts/release/check-release-artifacts.py --directory artifacts --version "$version" --require-vendor --require-windows
+          python3 apps/slint-shell/scripts/release/check-release-artifacts.py --directory artifacts --version "$version" --require-vendor --require-windows --compare-linux
 
   draft-release:
     name: Draft release
@@ -226,11 +236,14 @@ jobs:
           name: windows-x86_64
           path: artifacts
 
-      - name: Verify checksums
+      - name: Verify and merge checksums
         working-directory: artifacts
         run: |
           sha256sum -c SHA256SUMS
           sha256sum -c WINDOWS-SHA256SUMS
+          cat WINDOWS-SHA256SUMS >> SHA256SUMS
+          rm WINDOWS-SHA256SUMS
+          sha256sum -c SHA256SUMS
 
       - name: Attest build provenance
         uses: actions/attest-build-provenance@e8998f949152b193b063cb0ec769d69d929409be # v2

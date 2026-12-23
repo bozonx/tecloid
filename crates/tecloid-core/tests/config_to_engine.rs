@@ -194,3 +194,139 @@ fn auto_mode_without_a_match_passes_keys_through() {
     );
     assert_eq!(pressed(&out), [KeyCode::KEY_CAPSLOCK]);
 }
+
+#[test]
+fn auto_switch_selects_keymap_by_active_window_context() {
+    let directory = tempfile::tempdir().unwrap();
+    let paths = StoragePaths::new(
+        directory.path().join("settings"),
+        directory.path().join("data"),
+    );
+    paths.save_user_keymap("Main", KEYMAP, true).unwrap();
+    paths
+        .save_user_keymap(
+            "Browser",
+            r#"{"version":1,"rules":[{"key":"CapsLock","tap":"F1"}]}"#,
+            true,
+        )
+        .unwrap();
+    paths
+        .save_config(
+            r#"{
+              "version": 1,
+              "settings": {
+                "experimental": true,
+                "keymaps": {
+                  "mode": "auto",
+                  "auto": {
+                    "fallback": "user:Main",
+                    "rules": [
+                      {
+                        "keymap": "user:Browser",
+                        "when": { "windows": ["firefox"] }
+                      }
+                    ]
+                  }
+                }
+              }
+            }"#,
+        )
+        .unwrap();
+
+    let document = ConfigDocument::load(paths).unwrap();
+    let tap_caps = [
+        (KeyCode::KEY_CAPSLOCK, true, 0),
+        (KeyCode::KEY_CAPSLOCK, false, 50),
+    ];
+
+    let default_runtime = document
+        .runtime_config(&AutoSwitchContext::default())
+        .unwrap();
+    assert_eq!(default_runtime.keymap_id.as_deref(), Some("user:Main"));
+    let mut engine = Engine::new(&default_runtime.mapper);
+    assert_eq!(pressed(&run(&mut engine, &tap_caps)), [KeyCode::KEY_ESC]);
+
+    let browser_ctx = AutoSwitchContext {
+        window: Some(tecloid_core::runtime_state::ActiveWindow {
+            app_id: "firefox".into(),
+            ..Default::default()
+        }),
+        ..Default::default()
+    };
+    let browser_runtime = document.runtime_config(&browser_ctx).unwrap();
+    assert_eq!(browser_runtime.keymap_id.as_deref(), Some("user:Browser"));
+    let mut browser_engine = Engine::new(&browser_runtime.mapper);
+    assert_eq!(
+        pressed(&run(&mut browser_engine, &tap_caps)),
+        [KeyCode::KEY_F1]
+    );
+    assert_eq!(browser_engine.top_layer(), None);
+}
+
+#[test]
+fn corrupt_config_is_not_overwritten_and_recovers_after_repair() {
+    let directory = tempfile::tempdir().unwrap();
+    let paths = StoragePaths::new(
+        directory.path().join("settings"),
+        directory.path().join("data"),
+    );
+    paths.save_user_keymap("Main", KEYMAP, true).unwrap();
+    paths.save_config("{broken").unwrap();
+
+    assert!(ConfigDocument::load(paths.clone()).is_err());
+    assert_eq!(paths.load_config().unwrap(), "{broken");
+
+    // Repairing the file on disk lets a fresh load succeed and drive the engine.
+    paths.save_config(MANUAL).unwrap();
+    let document = ConfigDocument::load(paths).unwrap();
+    let runtime = document
+        .runtime_config(&AutoSwitchContext::default())
+        .unwrap();
+    assert_eq!(runtime.keymap_id.as_deref(), Some("user:Main"));
+    let mut engine = Engine::new(&runtime.mapper);
+    let out = run(
+        &mut engine,
+        &[
+            (KeyCode::KEY_CAPSLOCK, true, 0),
+            (KeyCode::KEY_CAPSLOCK, false, 50),
+        ],
+    );
+    assert_eq!(pressed(&out), [KeyCode::KEY_ESC]);
+}
+
+#[test]
+fn corrupt_active_keymap_is_preserved_and_recovers_after_repair() {
+    let directory = tempfile::tempdir().unwrap();
+    let paths = StoragePaths::new(
+        directory.path().join("settings"),
+        directory.path().join("data"),
+    );
+    paths.save_config(MANUAL).unwrap();
+    paths.save_user_keymap("Main", "{broken", true).unwrap();
+
+    // Valid config.json with a corrupt active keymap must not overwrite the keymap file.
+    let document = ConfigDocument::load(paths.clone()).unwrap();
+    assert!(
+        document
+            .runtime_config(&AutoSwitchContext::default())
+            .is_err()
+    );
+    assert_eq!(paths.load_user_keymap("Main").unwrap(), "{broken");
+
+    // Repairing the keymap file lets a fresh load activate it and drive the engine.
+    paths.save_user_keymap("Main", KEYMAP, true).unwrap();
+    let repaired = ConfigDocument::load(paths).unwrap();
+    let runtime = repaired
+        .runtime_config(&AutoSwitchContext::default())
+        .unwrap();
+    assert_eq!(runtime.keymap_id.as_deref(), Some("user:Main"));
+    let mut engine = Engine::new(&runtime.mapper);
+    let out = run(
+        &mut engine,
+        &[
+            (KeyCode::KEY_CAPSLOCK, true, 0),
+            (KeyCode::KEY_CAPSLOCK, false, 50),
+        ],
+    );
+    assert_eq!(pressed(&out), [KeyCode::KEY_ESC]);
+}

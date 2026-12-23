@@ -89,3 +89,67 @@ fn cells(keys: &[Option<HintKey>]) -> ModelRc<LayerKeyCell> {
         .collect();
     ModelRc::new(VecModel::from(cells))
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use slint::Model;
+
+    #[test]
+    fn round_trips_cells_and_serde() {
+        let left = [
+            LayerKeyCell {
+                index: -1,
+                ..Default::default()
+            },
+            LayerKeyCell {
+                index: 1,
+                label: "A".into(),
+                kind: Assignment::Action,
+                action: "Ctrl+C".into(),
+                emoji: false,
+                ..Default::default()
+            },
+        ];
+        let right = [
+            LayerKeyCell {
+                index: 0,
+                label: "B".into(),
+                kind: Assignment::Swallow,
+                action: "".into(),
+                emoji: false,
+                ..Default::default()
+            },
+            LayerKeyCell {
+                index: 1,
+                label: "C".into(),
+                kind: Assignment::Transparent,
+                action: "😀".into(),
+                emoji: true,
+                ..Default::default()
+            },
+        ];
+
+        let hint = LayerHint::from_cells("nav".into(), &left, &right);
+        let json = serde_json::to_string(&hint).expect("serialize");
+        let decoded: LayerHint = serde_json::from_str(&json).expect("deserialize");
+        assert_eq!(decoded, hint);
+
+        let left_out = decoded.left_cells();
+        assert_eq!(left_out.row_count(), 2);
+        assert_eq!(left_out.row_data(0).unwrap().index, -1);
+        let a = left_out.row_data(1).unwrap();
+        assert_eq!(a.index, 1);
+        assert_eq!(a.label, "A");
+        assert_eq!(a.kind, Assignment::Action);
+        assert_eq!(a.action, "Ctrl+C");
+        assert!(!a.emoji);
+
+        let right_out = decoded.right_cells();
+        assert_eq!(right_out.row_count(), 2);
+        assert_eq!(right_out.row_data(0).unwrap().kind, Assignment::Swallow);
+        let c = right_out.row_data(1).unwrap();
+        assert_eq!(c.kind, Assignment::Transparent);
+        assert!(c.emoji);
+    }
+}

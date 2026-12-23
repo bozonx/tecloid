@@ -29,7 +29,7 @@ The editor bar appears below the top bar whenever a keymap is open for editing.
 
 It contains:
 
-- The name of the open keymap and the [Save] button (`Ctrl+S`) with a [⌄] menu (**Save as…** and **Reset current changes**)
+- The name of the open keymap and the [Save] button (`Ctrl+S`) with a [⌄] menu (**Save as…** (`Ctrl+Shift+S`) and **Reset current changes**)
 - Keymap section tabs: [Rules](./rules), [Layers](./layers), [Emoji](./emoji), and [Quick actions](./quick-actions) (a dot `•` next to a tab name marks unsaved changes)
 - Close button `×` on the right — closes the keymap editor
 
@@ -74,6 +74,7 @@ You can operate both the Tecloid main window and the keymap editor entirely from
 | Shortcut | What it does |
 | --- | --- |
 | `Ctrl+S` | Save the keymap currently open in the editor |
+| `Ctrl+Shift+S` | Save the open keymap as a new one (**Save as…**) |
 | `Tab` / `Shift+Tab` | Move between sections, panels, control groups, and input fields |
 | Arrow keys (`←`, `→`, `↑`, `↓`) | Move inside tabs, lists, the visual layer keyboard, and menu cell grids |
 | `Home` / `End` | Jump to the first or last item in the current group |

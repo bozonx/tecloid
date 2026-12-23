@@ -3756,8 +3756,8 @@ msgstr "バージョン {}"
 msgid "Copy version"
 msgstr "バージョンをコピー"
 
-msgid "Keyboard mapper with layers, rules, macros and popups."
-msgstr "レイヤー、ルール、マクロ、ポップアップを備えたキーボードマッパー。"
+msgid "A keyboard control deck for your computer."
+msgstr "キーボードで操作するコンピューターのコントロールデッキ。"
 
 msgid "License: {}"
 msgstr "ライセンス: {}"
@@ -3765,17 +3765,23 @@ msgstr "ライセンス: {}"
 msgid "Documentation"
 msgstr "ドキュメント"
 
-msgid "About Tecloid"
-msgstr "Tecloid について"
+msgid "Left Hand Control keymap"
+msgstr "Left Hand Control キーマップ"
 
 msgid "Press F1 anywhere in this window to open documentation for the current screen."
 msgstr "このウィンドウ内のどこでも F1 キーを押すと、現在の画面のドキュメントが開きます。"
 
-msgid "Project"
-msgstr "プロジェクト"
+msgid "Links"
+msgstr "リンク"
 
 msgid "Source code on GitHub"
 msgstr "GitHub のソースコード"
 
 msgid "Report an issue"
 msgstr "問題を報告"
+
+msgid "See what this keymap is about in the"
+msgstr "このキーマップの詳細については次をご覧ください:"
+
+msgid "documentation"
+msgstr "ドキュメント"

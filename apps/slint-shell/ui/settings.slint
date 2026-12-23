@@ -159,8 +159,12 @@ export component SettingsWindow inherits Window {
                 return accept;
             }
             if event.text == Key.Escape && (DragDrop.dragging || PaletteDrag.active) { DragDrop.cancel(); return accept; }
-            if InlineEditors.window-active && !root.modal-open && event.modifiers.control && event.text.to-lowercase() == "s" && KeymapLibrary.editor-open {
-                if KeymapLibrary.flush-drafts() && KeymapLibrary.dirty { KeymapLibrary.save-current(); }
+            if InlineEditors.window-active && !root.modal-open && event.modifiers.control && !event.modifiers.alt && !event.modifiers.meta && event.text.to-lowercase() == "s" && KeymapLibrary.editor-open {
+                if event.modifiers.shift {
+                    if KeymapLibrary.flush-drafts() { KeymapLibrary.open-save-as(""); }
+                } else if KeymapLibrary.flush-drafts() && KeymapLibrary.dirty {
+                    KeymapLibrary.save-current();
+                }
                 return accept;
             }
             return reject;

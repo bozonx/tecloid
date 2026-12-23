@@ -16,6 +16,7 @@ import json
 import os
 from pathlib import Path
 import select
+import shlex
 import shutil
 import struct
 import subprocess
@@ -359,31 +360,37 @@ def cmd_wait_session(args):
 
 
 def cmd_check_install(args):
-    path = binary()
-    result = app("--version")
+    path = "/usr/bin/tecloid" if args.packaged else binary()
+    if args.packaged and shutil.which("tecloid") != path:
+        fail("PATH does not select /usr/bin/tecloid")
+    result = subprocess.run([path, "--version"], capture_output=True, text=True, timeout=10)
     if result.returncode:
         fail(f"installed executable cannot run ({result.returncode}): {result.stderr.strip()}")
     version = result.stdout.strip()
-    prefixes = [Path("/usr/share"), HOME / ".local/share"]
-    problems = []
-    def present(relative):
-        return any((prefix / relative).exists() for prefix in prefixes)
-    for relative in (f"applications/{APP_ID}.desktop", f"metainfo/{APP_ID}.metainfo.xml",
-                     f"icons/hicolor/scalable/apps/{APP_ID}.svg",
-                     f"icons/hicolor/64x64/apps/{APP_ID}.png"):
-        if not present(relative):
-            problems.append(f"missing {relative}")
-    if shutil.which("desktop-file-validate"):
-        for prefix in prefixes:
-            entry = prefix / f"applications/{APP_ID}.desktop"
-            if entry.exists():
-                result = subprocess.run(["desktop-file-validate", str(entry)],
-                                        capture_output=True, text=True)
-                if result.returncode:
-                    problems.append(f"desktop-file-validate: {result.stdout}{result.stderr}")
+    share = Path("/usr/share") if args.packaged else HOME / ".local/share"
+    desktop = share / f"applications/{APP_ID}.desktop"
+    paths = [desktop, share / f"metainfo/{APP_ID}.metainfo.xml",
+             share / f"icons/hicolor/scalable/apps/{APP_ID}.svg"]
+    paths += [share / f"icons/hicolor/{size}x{size}/apps/{APP_ID}.png"
+              for size in (16, 22, 24, 32, 48, 64, 128, 256, 512)]
     if args.packaged:
-        if not Path("/usr/lib/udev/rules.d/60-tecloid.rules").exists():
-            problems.append("udev rule is not installed")
+        common = Path("/usr/share/tecloid")
+        extension = common / "gnome-extension/tecloid@bozonx.dev"
+        paths += [Path("/usr/lib/modules-load.d/tecloid.conf"),
+                  Path("/usr/lib/udev/rules.d/60-tecloid.rules"),
+                  common / "install-gnome-extension.sh",
+                  extension / "metadata.json", extension / "extension.js"]
+        if shutil.which("dpkg-query"):
+            paths += [share / "doc/tecloid/copyright", share / "lintian/overrides/tecloid"]
+        elif shutil.which("rpm"):
+            paths += [share / "licenses/tecloid/LICENSE"]
+    problems = [f"missing {path}" for path in paths if not path.is_file()]
+    if desktop.is_file() and shutil.which("desktop-file-validate"):
+        result = subprocess.run(["desktop-file-validate", str(desktop)],
+                                capture_output=True, text=True)
+        if result.returncode:
+            problems.append(f"desktop-file-validate: {result.stdout}{result.stderr}")
+    if args.packaged:
         if "input" in subprocess.check_output(["id", "-nG"], text=True).split():
             problems.append("VM user must not belong to input: ACL coverage would be hidden")
         # The uaccess rule gives the active session's user write access.
@@ -602,13 +609,24 @@ def cmd_tray(args):
     print(wait("the tray item", args.timeout, ours))
 
 
+def cmd_hide_settings(args):
+    result = app_ipc("toggle-settings")
+    if result.returncode:
+        fail(result.stderr)
+
+
 def cmd_autostart(args):
     entry = HOME / ".config/autostart" / f"{APP_ID}.desktop"
     wait(str(entry), 10, entry.exists)
     exec_line = next((line for line in entry.read_text().splitlines()
                       if line.startswith("Exec=")), "")
     target = os.path.realpath(binary())
-    if target not in exec_line and binary() not in exec_line:
+    try:
+        command = shlex.split(exec_line.removeprefix("Exec="))
+    except ValueError:
+        command = []
+    launcher = shutil.which(command[0]) if command else None
+    if not launcher or os.path.realpath(launcher) != target:
         fail(f"{entry}: {exec_line!r} does not start {target}")
     print(exec_line)
 
@@ -624,6 +642,8 @@ def cmd_receive(args):
                if desktop() in ("gnome", "cinnamon")
                else ["kdialog", "--title", title, "--inputbox", "Mapper output"])
     result = subprocess.run(command, capture_output=True)
+    if result.stderr:
+        print(result.stderr.decode("utf-8", errors="replace"), file=sys.stderr)
     # kdialog/zenity append one framing newline; preserve all user data before it.
     text = result.stdout.decode("utf-8").removesuffix("\n")
     value = {"status": "accepted" if result.returncode == 0 else "failed",
@@ -784,7 +804,7 @@ def cmd_popups(args):
         before = {event: metric_count(popup, event)
                   for event in ("t3_first_frame", "t4_focused", "hidden")} if not x11 else {}
         try:
-            result = app("show", popup)
+            result = app_ipc(f"show {popup}")
             if result.returncode:
                 fail(f"show {popup}: {result.stdout}{result.stderr}")
             if x11:
@@ -1097,12 +1117,13 @@ def cmd_cli(args):
     time.sleep(2)
     if processes() != before:
         fail(f"a second launch left processes {processes()} (before {before})")
-    for arguments in (("show", "quick"), ("--version",), ("--help",)):
+    for arguments in (("--minimized",), ("--version",), ("--help",)):
         result = app(*arguments)
         if result.returncode:
             fail(f"{' '.join(arguments)}: {result.stdout}{result.stderr}")
-    if app("ping").returncode == 0:
-        fail("internal IPC command accepted by the public CLI")
+    for arguments in (("ping",), ("show", "quick")):
+        if app(*arguments).returncode == 0:
+            fail(f"internal IPC command accepted by public CLI: {' '.join(arguments)}")
     app_ipc("hide")
     print(app("--version").stdout.strip())
 
@@ -1140,6 +1161,14 @@ def cmd_second_instance(args):
             subprocess.run(["systemctl", "--user", "stop", unit], capture_output=True)
     if app_ipc("ping").returncode or not mapper_running():
         fail("the first instance or its mapper stopped")
+
+
+def cmd_user_data_hashes(args):
+    config = CONFIG_DIR / "config.json"
+    keymaps = sorted((DATA_DIR / "keymaps").glob("*.json"))
+    if not config.is_file() or not keymaps:
+        fail("expected a configuration and at least one keymap")
+    subprocess.run(["sha256sum", config, *keymaps], check=True)
 
 
 def cmd_check_removed(args):
@@ -1197,6 +1226,7 @@ def main():
     p = sub.add_parser("tray")
     p.add_argument("--timeout", type=float, default=20)
     sub.add_parser("autostart")
+    sub.add_parser("hide-settings")
     p = sub.add_parser("start-receiver")
     p.add_argument("--name", default="main")
     p.add_argument("--xwayland", action="store_true")
@@ -1246,6 +1276,7 @@ def main():
     sub.add_parser("cli")
     sub.add_parser("second-instance")
     sub.add_parser("check-removed")
+    sub.add_parser("user-data-hashes")
     args = parser.parse_args()
     globals()["cmd_" + args.command.replace("-", "_")](args)
 

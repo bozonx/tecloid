@@ -1084,3 +1084,192 @@ fn selected_mice_keep_motion_and_clicks_on_their_own_clones() {
     keyboard.send(KeyCode::KEY_LEFTCTRL, false);
     assert_eq!(mapper.keys(), [up(KeyCode::KEY_LEFTCTRL)]);
 }
+
+#[test]
+#[ignore = "requires /dev/uinput and /dev/input access"]
+fn mapper_e2e_live_reload_releases_held_keys_and_applies_new_mapping() {
+    let _serial = serial();
+    let mut keyboard = Keyboard::new();
+    let mut mapper = Mapper::start(
+        &keyboard,
+        json!({ "rules": [{ "key": "KeyA", "tapAction": "KeyB", "holdAction": "KeyB" }] }),
+    );
+
+    keyboard.send(KeyCode::KEY_A, true);
+    assert_eq!(mapper.wait_keys(1), [down(KeyCode::KEY_B)]);
+
+    runtime::update_config(
+        serde_json::from_value(json!({ "rules": [{ "key": "KeyA", "tapAction": "KeyC" }] }))
+            .unwrap(),
+    )
+    .expect("live reload config");
+
+    keyboard.send(KeyCode::KEY_A, false);
+    let released = mapper.keys();
+    assert!(
+        released.contains(&up(KeyCode::KEY_B)),
+        "held key was not released on live reload: {released:?}"
+    );
+
+    keyboard.tap(KeyCode::KEY_A);
+    assert_eq!(
+        mapper.wait_keys(2),
+        [down(KeyCode::KEY_C), up(KeyCode::KEY_C)]
+    );
+}
+
+#[test]
+#[ignore = "requires /dev/uinput and /dev/input access"]
+fn mapper_e2e_tap_hold_distinguishes_quick_tap_and_layer_hold() {
+    let _serial = serial();
+    let mut keyboard = Keyboard::new();
+    let mut mapper = Mapper::start(
+        &keyboard,
+        json!({
+            "layerKeymaps": { "nav": { "keys": { "KeyH": "ArrowLeft" } } },
+            "rules": [{
+                "key": "CapsLock",
+                "tapAction": "Escape",
+                "layerId": "nav",
+                "holdTimeoutMs": 120
+            }]
+        }),
+    );
+
+    // Quick tap emits Escape.
+    keyboard.tap(KeyCode::KEY_CAPSLOCK);
+    assert_eq!(
+        mapper.wait_keys(2),
+        [down(KeyCode::KEY_ESC), up(KeyCode::KEY_ESC)]
+    );
+
+    // Holding past the timeout activates the layer and remaps KeyH -> ArrowLeft.
+    keyboard.send(KeyCode::KEY_CAPSLOCK, true);
+    thread::sleep(Duration::from_millis(160));
+    keyboard.tap(KeyCode::KEY_H);
+    keyboard.send(KeyCode::KEY_CAPSLOCK, false);
+    assert_eq!(
+        mapper.wait_keys(2),
+        [down(KeyCode::KEY_LEFT), up(KeyCode::KEY_LEFT)]
+    );
+}
+
+#[test]
+#[ignore = "requires /dev/uinput and /dev/input access"]
+fn mapper_e2e_key_repeat_on_remapped_key_releases_cleanly() {
+    let _serial = serial();
+    let mut keyboard = Keyboard::new();
+    let mut mapper = Mapper::start(
+        &keyboard,
+        json!({ "rules": [{ "key": "KeyA", "tapAction": "KeyB" }] }),
+    );
+
+    keyboard.send(KeyCode::KEY_A, true);
+    keyboard
+        .device
+        .emit(&[*KeyEvent::new(KeyCode::KEY_A, 2)])
+        .unwrap();
+    thread::sleep(Duration::from_millis(10));
+    keyboard
+        .device
+        .emit(&[*KeyEvent::new(KeyCode::KEY_A, 2)])
+        .unwrap();
+    thread::sleep(Duration::from_millis(10));
+    keyboard.send(KeyCode::KEY_A, false);
+
+    let keys = mapper.keys();
+    assert_eq!(keys.first(), Some(&down(KeyCode::KEY_B)));
+    assert_eq!(keys.last(), Some(&up(KeyCode::KEY_B)));
+    assert!(
+        keys.iter().all(|(code, _)| *code == KeyCode::KEY_B),
+        "unexpected key leaked during repeat: {keys:?}"
+    );
+}
+
+#[test]
+#[ignore = "requires /dev/uinput and /dev/input access"]
+fn mapper_e2e_dynamic_layout_context_toggles_conditional_rule() {
+    use tecloid_core::runtime_state::{self, KeyboardLayoutSelection};
+
+    struct LayoutGuard;
+    impl Drop for LayoutGuard {
+        fn drop(&mut self) {
+            runtime_state::set_keyboard_layout(None);
+        }
+    }
+
+    let _serial = serial();
+    let _guard = LayoutGuard;
+    let mut keyboard = Keyboard::new();
+    let mut mapper = Mapper::start(
+        &keyboard,
+        json!({
+            "rules": [{
+                "key": "KeyA",
+                "tapAction": "KeyB",
+                "conditionKeyboardLayouts": ["us"]
+            }]
+        }),
+    );
+
+    runtime_state::set_keyboard_layout(Some(KeyboardLayoutSelection {
+        code: "us".into(),
+        variant: String::new(),
+        index: 0,
+    }));
+    keyboard.tap(KeyCode::KEY_A);
+    assert_eq!(
+        mapper.wait_keys(2),
+        [down(KeyCode::KEY_B), up(KeyCode::KEY_B)]
+    );
+
+    runtime_state::set_keyboard_layout(Some(KeyboardLayoutSelection {
+        code: "ru".into(),
+        variant: String::new(),
+        index: 1,
+    }));
+    keyboard.tap(KeyCode::KEY_A);
+    assert_eq!(
+        mapper.wait_keys(2),
+        [down(KeyCode::KEY_A), up(KeyCode::KEY_A)]
+    );
+}
+
+#[test]
+#[ignore = "requires /dev/uinput and /dev/input access"]
+fn mapper_e2e_app_action_emits_core_event() {
+    use std::{num::NonZeroU32, sync::mpsc};
+    use tecloid_core::{
+        CoreEvent,
+        config::app_action::{AppAction, Menu},
+        events,
+    };
+
+    let _serial = serial();
+    let (tx, rx) = mpsc::channel();
+    let _subscription = events::bus()
+        .subscribe(move |event| {
+            if let CoreEvent::AppAction(action) = event {
+                let _ = tx.send(*action);
+            }
+        })
+        .expect("subscribe to core events");
+
+    let mut keyboard = Keyboard::new();
+    let _mapper = Mapper::start(
+        &keyboard,
+        json!({ "rules": [{ "key": "KeyA", "tapAction": "app:showQuickMenu1" }] }),
+    );
+
+    keyboard.tap(KeyCode::KEY_A);
+    let action = rx
+        .recv_timeout(Duration::from_secs(2))
+        .expect("timed out waiting for AppAction event");
+    assert_eq!(
+        action,
+        AppAction::ShowMenu {
+            menu: Menu::Quick,
+            page: NonZeroU32::new(1),
+        }
+    );
+}

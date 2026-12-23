@@ -1,10 +1,11 @@
 #!/bin/sh
 # Install a release package in a disposable container as root, check its files,
 # libraries and non-graphical commands, then remove it.
-# Usage: smoke-linux-package.sh <file.deb|file.rpm|file.pkg.tar.zst|file.tar.gz>
+# Usage: smoke-linux-package.sh <file.deb|file.rpm|file.pkg.tar.zst|file.tar.gz> [version]
 set -eu
 
 package=$(realpath -- "$1")
+expected_version=${2:-}
 fixtures=$(dirname "$(realpath -- "$0")")/../../../../crates/tecloid-core/fixtures
 app_id=dev.bozonx.tecloid
 if [ "$(id -u)" -ne 0 ]; then
@@ -13,11 +14,16 @@ if [ "$(id -u)" -ne 0 ]; then
 fi
 
 check_binary() {
-    if ldd "$1" | grep 'not found'; then
-        echo "Unresolved libraries in $1" >&2
+    libraries=$(ldd "$1")
+    case "$libraries" in
+        *'not found'*) printf 'Unresolved libraries in %s\n%s\n' "$1" "$libraries" >&2; exit 1 ;;
+    esac
+    version=$("$1" --version)
+    printf '%s\n' "$version"
+    if [ -n "$expected_version" ] && [ "$version" != "tecloid $expected_version" ]; then
+        echo "Expected tecloid $expected_version in $package, got $version" >&2
         exit 1
     fi
-    "$1" --version
     "$1" --help >/dev/null
 }
 
@@ -34,17 +40,17 @@ case "$package" in
     *.deb)
         export DEBIAN_FRONTEND=noninteractive
         apt-get update -qq
-        apt-get install -y -qq "$package" desktop-file-utils appstream >/dev/null
+        apt-get install -y -qq "$package" >/dev/null
         ;;
     *.rpm)
         if command -v dnf >/dev/null 2>&1; then
-            dnf install -y -q "$package" desktop-file-utils appstream
+            dnf install -y -q "$package"
         else
-            zypper --non-interactive install --allow-unsigned-rpm "$package" desktop-file-utils AppStream
+            zypper --non-interactive install --allow-unsigned-rpm "$package"
         fi
         ;;
     *.pkg.tar.zst)
-        pacman -Sy --noconfirm --needed desktop-file-utils appstream >/dev/null
+        pacman -Sy --noconfirm >/dev/null
         pacman -U --noconfirm "$package"
         ;;
     *.tar.gz)
@@ -69,18 +75,6 @@ case "$package" in
 esac
 
 check_binary /usr/bin/tecloid
-for path in \
-    /usr/share/applications/$app_id.desktop \
-    /usr/share/metainfo/$app_id.metainfo.xml \
-    /usr/share/icons/hicolor/scalable/apps/$app_id.svg \
-    /usr/share/icons/hicolor/512x512/apps/$app_id.png \
-    /usr/lib/udev/rules.d/60-tecloid.rules \
-    /usr/lib/modules-load.d/tecloid.conf; do
-    test -f "$path" || { echo "Missing $path" >&2; exit 1; }
-done
-desktop-file-validate /usr/share/applications/$app_id.desktop
-validate_metainfo /usr/share/metainfo/$app_id.metainfo.xml
-
 work=$(mktemp -d)
 trap 'rm -rf -- "$work"' EXIT
 case "$package" in
@@ -95,6 +89,61 @@ while IFS= read -r path; do
     fi
 done < "$work/manifest" > "$work/files"
 
+require_file() {
+    if ! grep -Fxq -- "$1" "$work/files" || [ ! -f "$1" ] || [ -L "$1" ]; then
+        echo "Missing package file: $1" >&2
+        exit 1
+    fi
+    mode=$(stat -c '%a' -- "$1")
+    if [ "$mode" != "$2" ]; then
+        echo "Wrong mode for $1: expected $2, got $mode" >&2
+        exit 1
+    fi
+}
+
+# The expected payload is independent of what the packager actually included.
+extension_uuid=tecloid@bozonx.dev
+extension_source=/usr/share/tecloid/gnome-extension/$extension_uuid
+extension_installer=/usr/share/tecloid/install-gnome-extension.sh
+require_file /usr/bin/tecloid 755
+require_file "$extension_installer" 755
+for path in \
+    "$extension_source/metadata.json" \
+    "$extension_source/extension.js" \
+    "/usr/share/applications/$app_id.desktop" \
+    "/usr/share/metainfo/$app_id.metainfo.xml" \
+    "/usr/share/icons/hicolor/scalable/apps/$app_id.svg" \
+    /usr/lib/udev/rules.d/60-tecloid.rules \
+    /usr/lib/modules-load.d/tecloid.conf; do
+    require_file "$path" 644
+done
+for size in 16 22 24 32 48 64 128 256 512; do
+    require_file "/usr/share/icons/hicolor/${size}x${size}/apps/$app_id.png" 644
+done
+case "$package" in
+    *.deb)
+        require_file /usr/share/doc/tecloid/copyright 644
+        require_file /usr/share/doc/tecloid/changelog.Debian.gz 644
+        require_file /usr/share/lintian/overrides/tecloid 644
+        apt-get install -y -qq desktop-file-utils appstream >/dev/null
+        ;;
+    *.rpm)
+        require_file /usr/share/licenses/tecloid/LICENSE 644
+        if command -v dnf >/dev/null 2>&1; then
+            # Fedora's minimal image does not ship runuser.
+            dnf install -y -q desktop-file-utils appstream util-linux
+        else
+            zypper --non-interactive install desktop-file-utils AppStream
+        fi
+        ;;
+    *.pkg.tar.zst)
+        require_file /usr/share/licenses/tecloid/LICENSE 644
+        pacman -S --noconfirm --needed desktop-file-utils appstream >/dev/null
+        ;;
+esac
+desktop-file-validate "/usr/share/applications/$app_id.desktop"
+validate_metainfo "/usr/share/metainfo/$app_id.metainfo.xml"
+
 test_user=tecloid-smoke
 useradd -m "$test_user"
 trap 'userdel -r "$test_user"; rm -rf -- "$work"' EXIT
@@ -107,7 +156,22 @@ cp "$fixtures/keymap.v1.json" "$keymap"
 chown -R "$test_user" "$test_home"
 sha256sum "$config" "$keymap" > "$work/user-data.sha256"
 
-# Reinstall over the existing installation to exercise the upgrade path.
+extension_data="$test_home/extension-data"
+extension_dir="$extension_data/gnome-shell/extensions/$extension_uuid"
+run_extension_installer() {
+    runuser -u "$test_user" -- env HOME="$test_home" XDG_DATA_HOME="$extension_data" \
+        DBUS_SESSION_BUS_ADDRESS="unix:path=$work/no-session" "$extension_installer" "$@"
+}
+run_extension_installer install
+for file in metadata.json extension.js; do
+    expected=$(sha256sum < "$extension_source/$file")
+    actual=$(sha256sum < "$extension_dir/$file")
+    test "$expected" = "$actual" || { echo "GNOME installer changed $file" >&2; exit 1; }
+done
+run_extension_installer uninstall
+test ! -e "$extension_dir"
+
+# Reinstall the same version over the existing installation.
 case "$package" in
     *.deb) apt-get install -y -qq --reinstall "$package" >/dev/null ;;
     *.rpm)

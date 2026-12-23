@@ -141,3 +141,104 @@ impl ConfigDocument {
         }
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::config::model::{AutoRule, KeyRule, KeymapConditionSet, KeymapMode};
+    use crate::config_document::ConfigDocument;
+    use crate::storage::StoragePaths;
+    use std::path::PathBuf;
+    use std::sync::atomic::{AtomicU64, Ordering};
+
+    fn temp_doc() -> (ConfigDocument, PathBuf) {
+        static COUNTER: AtomicU64 = AtomicU64::new(0);
+        let dir = std::env::temp_dir().join(format!(
+            "tecloid-activation-test-{}-{}",
+            std::process::id(),
+            COUNTER.fetch_add(1, Ordering::Relaxed)
+        ));
+        let paths = StoragePaths::new(dir.join("config"), dir.join("data"));
+        let doc = ConfigDocument::load(paths).unwrap();
+        (doc, dir)
+    }
+
+    #[test]
+    fn keymap_for_activation_uses_working_copy_for_edited_keymap_only() {
+        let (mut doc, dir) = temp_doc();
+        doc.save_current_keymap_as("Saved").unwrap();
+        let saved_id = doc.settings.editing_keymap_id.clone().unwrap();
+        doc.save_current_keymap_as("Other").unwrap();
+        let other_id = doc.settings.editing_keymap_id.clone().unwrap();
+
+        // Editing `other_id`: unsaved edits apply live for `other_id`, not `saved_id`.
+        doc.keymap
+            .rules
+            .push(KeyRule::new("unsaved".into(), "KeyA"));
+        let active_other = doc.keymap_for_activation(Some(&other_id)).unwrap();
+        assert_eq!(active_other.rules.len(), 1);
+        assert_eq!(active_other.rules[0].id, "unsaved");
+
+        let active_saved = doc.keymap_for_activation(Some(&saved_id)).unwrap();
+        assert!(active_saved.rules.is_empty());
+
+        let _ = std::fs::remove_dir_all(dir);
+    }
+
+    #[test]
+    fn keymap_for_activation_none_depends_on_auto_mode() {
+        let (mut doc, dir) = temp_doc();
+        doc.settings.editing_keymap_id = None;
+        doc.keymap.rules.push(KeyRule::new("draft".into(), "KeyB"));
+
+        // In manual mode, unnamed working copy is the active keymap.
+        doc.settings.in_development = true;
+        doc.settings.keymap_mode = KeymapMode::Manual;
+        assert_eq!(doc.keymap_for_activation(None).unwrap().rules.len(), 1);
+
+        // In auto mode (with in_development), None means native passthrough.
+        doc.settings.keymap_mode = KeymapMode::Auto;
+        assert!(doc.keymap_for_activation(None).unwrap().rules.is_empty());
+
+        // When in_development is false, mode is effectively Manual.
+        doc.settings.in_development = false;
+        assert_eq!(doc.keymap_for_activation(None).unwrap().rules.len(), 1);
+
+        let _ = std::fs::remove_dir_all(dir);
+    }
+
+    #[test]
+    fn runtime_config_computes_uses_titles_from_rules_and_auto_switch() {
+        let (mut doc, dir) = temp_doc();
+        let ctx = AutoSwitchContext::default();
+
+        // Plain class pattern does not need window titles.
+        let mut rule = KeyRule::new("r1".into(), "KeyA");
+        rule.tap_action = Some("KeyB".into());
+        rule.condition_window_patterns = Some(vec!["firefox".into()]);
+        doc.keymap.rules.push(rule);
+        assert!(!doc.runtime_config(&ctx).unwrap().uses_titles);
+
+        // Title pattern in auto-switch enables uses_titles when Auto mode is active.
+        doc.settings.in_development = true;
+        doc.settings.keymap_mode = KeymapMode::Auto;
+        doc.settings.auto_rules.push(AutoRule {
+            id: "a1".into(),
+            enabled: true,
+            keymap_id: None,
+            conditions: KeymapConditionSet {
+                window_patterns: vec!["title:Settings".into()],
+                ..KeymapConditionSet::default()
+            },
+        });
+        assert!(doc.runtime_config(&ctx).unwrap().uses_titles);
+
+        // Title pattern in a rule also enables uses_titles.
+        doc.settings.auto_rules.clear();
+        doc.settings.keymap_mode = KeymapMode::Manual;
+        doc.keymap.rules[0].condition_excluded_window_patterns = Some(vec!["title:Private".into()]);
+        assert!(doc.runtime_config(&ctx).unwrap().uses_titles);
+
+        let _ = std::fs::remove_dir_all(dir);
+    }
+}

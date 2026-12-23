@@ -10,13 +10,17 @@ results of a run apply to the sources it recorded, not automatically to HEAD.
 | L0    | Unit / component / integration tests: core, config → engine, IPC, i18n, Slint pages on a test platform                                           | CI (`ci.yml`), Linux/Windows              | Every push/PR                                                               |     |
 | L0+   | UI scenarios (`examples/`) under headless Weston: real pointer/key events, geometry, navigation, themes. Does not cover KDE, tray, Spell, portal | CI                                        | Every push/PR                                                               |     |
 | L1    | Mapper e2e: evdev → engine → uinput without a desktop                                                                                            | Host; CI (missing `uinput` fails the job) | Every PR                                                                    |     |
-| L2    | Package smoke: install/remove in containers                                                                                                      | CI (`release.yml`), Docker                | Release rehearsal, release tag                                              |     |
+| L2    | Package smoke: install/reinstall/remove in the shared Docker matrix                                                                              | Local Docker, CI (`release.yml`)          | Packaging changes, release rehearsal, release tag                          |     |
 | L3    | Desktop scenarios in a real KDE Wayland session + L1                                                                                             | Developer machine                         | Before a release, after UI changes                                          |     |
 | L4    | Disposable KVM/QEMU VMs: package install, permissions, relogin, autostart, tray, mapper, portal, upgrade, removal                                | Local VMs                                 | Before a release, after packaging/permissions/autostart/tray/portal changes |     |
 | L5    | Manual acceptance on physical hardware                                                                                                           | Real machines                             | Before a release                                                            |     |
 
 Desktop e2e (L3–L5) never run on GitHub: cloud runners have no Plasma session,
 tray or portal, and a self-hosted runner would let fork PRs execute code locally.
+
+Run L2 locally against existing artifacts with the same Docker runner used by
+GitHub Actions. The [release instructions](release.md#building-locally) show
+how to run the full matrix or reproduce one case.
 
 ## Everyday checks
 
@@ -54,7 +58,7 @@ Pick the smallest boundary that reproduces the bug:
 | Type | Boundary | Examples |
 | --- | --- | --- |
 | Unit | One algorithm; inputs and time controlled | action parsers, validation, engine with synthetic events in `crates/tecloid-core/src/` |
-| Integration | Contract between components with real serialization/files/IPC/Slint bindings, temp resources | `tecloid-core/tests/{storage_override,config_to_engine,game_mode_lifecycle}.rs`; `slint-shell/tests/{frontend,page_callbacks,ipc}.rs`; document tests in `src/pages/*/tests.rs` |
+| Integration | Contract between components with real serialization/files/IPC/Slint bindings, temp resources | `tecloid-core/tests/{storage_override,config_to_engine,game_mode_lifecycle}.rs`; `slint-shell/tests/{frontend,page_callbacks,cli_ipc}.rs`; document tests in `src/pages/*/tests.rs` |
 | Component | Real Slint widget, stubbed save | `slint-shell/tests/inline_editors.rs` |
 | System / e2e | End-to-end through real backends; state start and end of the path | `tecloid-core/tests/mapper_e2e.rs`, VM runs |
 
@@ -342,7 +346,7 @@ python3 apps/slint-shell/scripts/vm/run-gnome.py --manual --vm <vm-dir> --packag
 ### GNOME
 
 ```sh
-python3 apps/slint-shell/scripts/vm/run-gnome.py --vm <vm-dir> --package <tecloid-…-linux-x86_64.tar.gz> [--examples <dir>]
+python3 apps/slint-shell/scripts/vm/run-gnome.py --vm <vm-dir> --package <release.deb|release.rpm|release.tar.gz> [--examples <dir>]
 ```
 
 Ubuntu 26.04 cloud image with `ubuntu-desktop-minimal linux-generic zenity
@@ -352,6 +356,17 @@ fonts-noto-color-emoji gnome-shell-extension-appindicator`, then
 removes the local password). A smaller smoke than KDE: installation, permissions,
 bridge, autostart, tray recovery, mapper basics, portal ASCII/Unicode with MIME
 restoration, Quick popup focus, macro. Stops at the first failure.
+`--package` also accepts a native `.deb` on Ubuntu or `.rpm` on a prepared
+Fedora GNOME guest. These runs use the packaged GNOME installer from
+`/usr/share/tecloid`, check system paths and session access to uinput, then
+remove the extension and package and compare config and keymap hashes.
+Run without `--autostart-only` to cover GNOME bridge actions and text input.
+For the RPM case, start with Fedora Workstation with GNOME Wayland and install
+`zenity python3-gobject gtk4 openssh-server desktop-file-utils wl-clipboard`
+and the utilities required by the guest runner. Prepare the disposable guest
+with `prepare-gnome-guest.sh tester` and the same VM/SSH setup as Ubuntu.
+An RPM guest can set `tray_extension` in `vm.json` to exercise a configured
+StatusNotifier tray host.
 `--examples` runs current `editor`/`interactions` binaries in the guest.
 
 GNOME tests the commit bridge directly and through a mapped text action and the

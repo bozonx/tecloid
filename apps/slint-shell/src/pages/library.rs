@@ -589,6 +589,18 @@ pub(super) fn bind(ui: &SettingsWindow, document: &Rc<Document>) {
     library.set_bundled_names(super::strings(
         BUNDLED.iter().map(|bundled| bundled.display_name()),
     ));
+    library.set_bundled_doc_slugs(super::strings(
+        BUNDLED
+            .iter()
+            .map(|bundled| bundled.doc_slug.unwrap_or_default().to_owned()),
+    ));
+    on!(ui, library.on_open_doc, doc = document => |_ui, slug| {
+        let language = crate::i18n::Language::resolve(doc.read().settings().locale);
+        let url = crate::docs::url(language, &slug);
+        if let Err(error) = tecloid_core::platform::open_url(&url) {
+            log::warn!("open documentation {url}: {error}");
+        }
+    });
 
     let result = refresh(ui, document, &mut state.borrow_mut()).map(|()| Msg::None);
     report(ui, &state, result);
@@ -1340,5 +1352,32 @@ mod tests {
         assert!(!library.get_editor_open());
         assert_eq!(library.get_active_label(), "");
         assert_eq!(library.get_names().row_count(), 0);
+    }
+
+    #[test]
+    fn bundled_doc_slugs_match_bundled_templates_and_source_selection() {
+        let (_dir, _document, ui) = bound_document();
+        let library = ui.global::<KeymapLibrary>();
+        let slugs: Vec<String> = library
+            .get_bundled_doc_slugs()
+            .iter()
+            .map(|slug| slug.to_string())
+            .collect();
+        let expected: Vec<String> = BUNDLED
+            .iter()
+            .map(|b| b.doc_slug.unwrap_or_default().to_owned())
+            .collect();
+        assert_eq!(slugs, expected);
+
+        library.set_create_source(KeymapSource::Empty);
+        library.set_create_copy_index(0);
+        assert_eq!(library.invoke_create_doc_slug(), "");
+
+        library.set_create_source(KeymapSource::Bundled);
+        library.set_create_copy_index(0);
+        assert_eq!(library.invoke_create_doc_slug(), expected[0].as_str());
+
+        library.set_create_copy_index(expected.len() as i32);
+        assert_eq!(library.invoke_create_doc_slug(), "");
     }
 }

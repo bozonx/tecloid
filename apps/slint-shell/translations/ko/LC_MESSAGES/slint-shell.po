@@ -3745,8 +3745,8 @@ msgstr "버전 {}"
 msgid "Copy version"
 msgstr "버전 복사"
 
-msgid "Keyboard mapper with layers, rules, macros and popups."
-msgstr "레이어, 규칙, 매크로 및 팝업을 지원하는 키보드 매퍼입니다."
+msgid "A keyboard control deck for your computer."
+msgstr "키보드로 조작하는 컴퓨터 컨트롤 데크."
 
 msgid "License: {}"
 msgstr "라이선스: {}"
@@ -3754,17 +3754,23 @@ msgstr "라이선스: {}"
 msgid "Documentation"
 msgstr "문서"
 
-msgid "About Tecloid"
-msgstr "Tecloid 정보"
+msgid "Left Hand Control keymap"
+msgstr "Left Hand Control 키맵"
 
 msgid "Press F1 anywhere in this window to open documentation for the current screen."
 msgstr "이 창의 아무 곳에서나 F1 키를 누르면 현재 화면의 문서가 열립니다."
 
-msgid "Project"
-msgstr "프로젝트"
+msgid "Links"
+msgstr "링크"
 
 msgid "Source code on GitHub"
 msgstr "GitHub 소스 코드"
 
 msgid "Report an issue"
 msgstr "문제 신고"
+
+msgid "See what this keymap is about in the"
+msgstr "이 키맵에 대한 자세한 내용은 다음에서 확인하세요:"
+
+msgid "documentation"
+msgstr "문서"

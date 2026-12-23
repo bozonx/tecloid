@@ -3834,8 +3834,8 @@ msgstr "Versiunea {}"
 msgid "Copy version"
 msgstr "Copiază versiunea"
 
-msgid "Keyboard mapper with layers, rules, macros and popups."
-msgstr "Mapator de tastatură cu straturi, reguli, macrocomenzi și ferestre pop-up."
+msgid "A keyboard control deck for your computer."
+msgstr "O consolă de control de la tastatură pentru computerul tău."
 
 msgid "License: {}"
 msgstr "Licență: {}"
@@ -3843,17 +3843,23 @@ msgstr "Licență: {}"
 msgid "Documentation"
 msgstr "Documentație"
 
-msgid "About Tecloid"
-msgstr "Despre Tecloid"
+msgid "Left Hand Control keymap"
+msgstr "Harta de taste Left Hand Control"
 
 msgid "Press F1 anywhere in this window to open documentation for the current screen."
 msgstr "Apăsați F1 oriunde în această fereastră pentru a deschide documentația pentru ecranul curent."
 
-msgid "Project"
-msgstr "Proiect"
+msgid "Links"
+msgstr "Linkuri"
 
 msgid "Source code on GitHub"
 msgstr "Cod sursă pe GitHub"
 
 msgid "Report an issue"
 msgstr "Raportează o problemă"
+
+msgid "See what this keymap is about in the"
+msgstr "Aflați mai multe despre această hartă de taste în"
+
+msgid "documentation"
+msgstr "documentație"

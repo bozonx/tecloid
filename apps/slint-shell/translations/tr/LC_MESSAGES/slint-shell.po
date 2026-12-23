@@ -3792,8 +3792,8 @@ msgstr "Sürüm {}"
 msgid "Copy version"
 msgstr "Sürümü kopyala"
 
-msgid "Keyboard mapper with layers, rules, macros and popups."
-msgstr "Katmanlar, kurallar, makrolar ve açılır pencereler içeren klavye eşleyici."
+msgid "A keyboard control deck for your computer."
+msgstr "Bilgisayarınız için klavye kontrol paneli."
 
 msgid "License: {}"
 msgstr "Lisans: {}"
@@ -3801,17 +3801,23 @@ msgstr "Lisans: {}"
 msgid "Documentation"
 msgstr "Belgeler"
 
-msgid "About Tecloid"
-msgstr "Tecloid Hakkında"
+msgid "Left Hand Control keymap"
+msgstr "Left Hand Control tuş haritası"
 
 msgid "Press F1 anywhere in this window to open documentation for the current screen."
 msgstr "Geçerli ekranın belgelerini açmak için bu pencerenin herhangi bir yerinde F1 tuşuna basın."
 
-msgid "Project"
-msgstr "Proje"
+msgid "Links"
+msgstr "Bağlantılar"
 
 msgid "Source code on GitHub"
 msgstr "GitHub'da kaynak kodu"
 
 msgid "Report an issue"
 msgstr "Sorun bildir"
+
+msgid "See what this keymap is about in the"
+msgstr "Bu tuş haritasının ne yaptığını görmek için:"
+
+msgid "documentation"
+msgstr "belgeler"

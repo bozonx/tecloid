@@ -3789,8 +3789,8 @@ msgstr "Нұсқасы {}"
 msgid "Copy version"
 msgstr "Нұсқаны көшіру"
 
-msgid "Keyboard mapper with layers, rules, macros and popups."
-msgstr "Қабаттары, ережелері, макростары және қалқымалы мәзірлері бар пернетақта маппері."
+msgid "A keyboard control deck for your computer."
+msgstr "Пернетақтадан компьютерді басқару пульті."
 
 msgid "License: {}"
 msgstr "Лицензиясы: {}"
@@ -3798,17 +3798,23 @@ msgstr "Лицензиясы: {}"
 msgid "Documentation"
 msgstr "Құжаттама"
 
-msgid "About Tecloid"
-msgstr "Tecloid туралы"
+msgid "Left Hand Control keymap"
+msgstr "Left Hand Control пернелер картасы"
 
 msgid "Press F1 anywhere in this window to open documentation for the current screen."
 msgstr "Ағымдағы экранның құжаттамасын ашу үшін осы терезенің кез келген жерінде F1 пернесін басыңыз."
 
-msgid "Project"
-msgstr "Жоба"
+msgid "Links"
+msgstr "Сілтемелер"
 
 msgid "Source code on GitHub"
 msgstr "GitHub-тағы бастапқы код"
 
 msgid "Report an issue"
 msgstr "Мәселе туралы хабарлау"
+
+msgid "See what this keymap is about in the"
+msgstr "Бұл пернелер картасы туралы толығырақ қараңыз:"
+
+msgid "documentation"
+msgstr "құжаттама"

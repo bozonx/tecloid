@@ -474,3 +474,56 @@ pub(super) fn tables_of_groups(layouts: &str, groups: u32) -> Vec<KeyTable> {
         .map(|group| keymap.key_table(group, 0))
         .collect()
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn text_keysym_maps_control_chars_to_keyboard_syms() {
+        assert_eq!(text_keysym('\n'), 0xff0d);
+        assert_eq!(text_keysym('\r'), 0xff0d);
+        assert_eq!(text_keysym('\t'), 0xff09);
+        assert_eq!(text_keysym('a'), b'a' as u32);
+    }
+
+    #[test]
+    fn shortcut_key_from_names_rejects_empty_layouts() {
+        assert_eq!(shortcut_key_from_names(&[], 0, "", 'v'), None);
+        assert_eq!(paste_v_key_from_names(&[], 0, ""), None);
+    }
+
+    #[test]
+    fn missing_characters_checks_table_membership() {
+        let table = table_from_names("us", None).expect("us keymap");
+        assert!(!missing_characters(&table, ""));
+        assert!(!missing_characters(&table, "Hello\n\tWorld!"));
+        assert!(missing_characters(&table, "Привет"));
+    }
+
+    #[test]
+    fn shortcut_key_borrows_latin_letter_from_other_group_on_cyrillic() {
+        let layouts = [("us", ""), ("ru", "")];
+        let v_us = shortcut_key_from_names(&layouts, 0, "", 'v').expect("us v");
+        let v_ru = shortcut_key_from_names(&layouts, 1, "", 'v').expect("ru borrows us v");
+        assert_eq!(v_ru, v_us);
+        assert_eq!(paste_v_key_from_names(&layouts, 1, ""), Some(v_us));
+        assert_eq!(
+            shortcut_key_from_names(&[("ru", "")], 0, "", 'v'),
+            None,
+            "pure Cyrillic layout has no Latin v"
+        );
+    }
+
+    #[test]
+    fn table_from_names_with_caps_inverts_shift_for_letters() {
+        let normal = table_from_names_with_caps("us", None, false).expect("us normal");
+        let caps = table_from_names_with_caps("us", None, true).expect("us caps");
+        let lower_a = text_keysym('a');
+        let upper_a = text_keysym('A');
+        assert!(normal[&lower_a].mods.is_empty());
+        assert!(!normal[&upper_a].mods.is_empty());
+        assert!(!caps[&lower_a].mods.is_empty());
+        assert!(caps[&upper_a].mods.is_empty());
+    }
+}
