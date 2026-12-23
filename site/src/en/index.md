@@ -97,8 +97,10 @@ blocks:
           - One consistent menu of system commands across different OSes and laptops — volume, brightness, microphone, clipboard history, and more
           - The bundled Left Hand Control keymap includes a ready-made page of semantic emoji using Ivan K’s MarkEmo method for effective work with texts and task lists
         image:
-          src: /media/feature-popups.webp
-          alt: Tecloid 5×3 on-screen popup menu for picking emoji and symbols
+          video: /media/feature-popups.mp4
+          poster: /media/feature-popups-poster.webp
+          alt: Tecloid 5×3 on-screen popup menus for picking emoji and system actions
+          autoplay: true
           fit: contain
         actions:
           - text: Emoji and phrases
