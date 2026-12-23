@@ -10,13 +10,17 @@ results of a run apply to the sources it recorded, not automatically to HEAD.
 | L0    | Unit / component / integration tests: core, config → engine, IPC, i18n, Slint pages on a test platform                                           | CI (`ci.yml`), Linux/Windows              | Every push/PR                                                               |     |
 | L0+   | UI scenarios (`examples/`) under headless Weston: real pointer/key events, geometry, navigation, themes. Does not cover KDE, tray, Spell, portal | CI                                        | Every push/PR                                                               |     |
 | L1    | Mapper e2e: evdev → engine → uinput without a desktop                                                                                            | Host; CI (missing `uinput` fails the job) | Every PR                                                                    |     |
-| L2    | Package smoke: install/remove in containers                                                                                                      | CI (`release.yml`), Docker                | Release rehearsal, release tag                                              |     |
+| L2    | Package smoke: install/reinstall/remove in the shared Docker matrix                                                                              | Local Docker, CI (`release.yml`)          | Packaging changes, release rehearsal, release tag                          |     |
 | L3    | Desktop scenarios in a real KDE Wayland session + L1                                                                                             | Developer machine                         | Before a release, after UI changes                                          |     |
 | L4    | Disposable KVM/QEMU VMs: package install, permissions, relogin, autostart, tray, mapper, portal, upgrade, removal                                | Local VMs                                 | Before a release, after packaging/permissions/autostart/tray/portal changes |     |
 | L5    | Manual acceptance on physical hardware                                                                                                           | Real machines                             | Before a release                                                            |     |
 
 Desktop e2e (L3–L5) never run on GitHub: cloud runners have no Plasma session,
 tray or portal, and a self-hosted runner would let fork PRs execute code locally.
+
+Run L2 locally against existing artifacts with the same Docker runner used by
+GitHub Actions. The [release instructions](release.md#building-locally) show
+how to run the full matrix or reproduce one case.
 
 ## Everyday checks
 
