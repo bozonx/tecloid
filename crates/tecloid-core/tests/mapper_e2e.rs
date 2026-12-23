@@ -1185,3 +1185,91 @@ fn mapper_e2e_key_repeat_on_remapped_key_releases_cleanly() {
         "unexpected key leaked during repeat: {keys:?}"
     );
 }
+
+#[test]
+#[ignore = "requires /dev/uinput and /dev/input access"]
+fn mapper_e2e_dynamic_layout_context_toggles_conditional_rule() {
+    use tecloid_core::runtime_state::{self, KeyboardLayoutSelection};
+
+    struct LayoutGuard;
+    impl Drop for LayoutGuard {
+        fn drop(&mut self) {
+            runtime_state::set_keyboard_layout(None);
+        }
+    }
+
+    let _serial = serial();
+    let _guard = LayoutGuard;
+    let mut keyboard = Keyboard::new();
+    let mut mapper = Mapper::start(
+        &keyboard,
+        json!({
+            "rules": [{
+                "key": "KeyA",
+                "tapAction": "KeyB",
+                "when": { "keyboardLayouts": ["us"] }
+            }]
+        }),
+    );
+
+    runtime_state::set_keyboard_layout(Some(KeyboardLayoutSelection {
+        code: "us".into(),
+        variant: String::new(),
+        index: 0,
+    }));
+    keyboard.tap(KeyCode::KEY_A);
+    assert_eq!(
+        mapper.wait_keys(2),
+        [down(KeyCode::KEY_B), up(KeyCode::KEY_B)]
+    );
+
+    runtime_state::set_keyboard_layout(Some(KeyboardLayoutSelection {
+        code: "ru".into(),
+        variant: String::new(),
+        index: 1,
+    }));
+    keyboard.tap(KeyCode::KEY_A);
+    assert_eq!(
+        mapper.wait_keys(2),
+        [down(KeyCode::KEY_A), up(KeyCode::KEY_A)]
+    );
+}
+
+#[test]
+#[ignore = "requires /dev/uinput and /dev/input access"]
+fn mapper_e2e_app_action_emits_core_event() {
+    use std::{num::NonZeroU32, sync::mpsc};
+    use tecloid_core::{
+        CoreEvent,
+        config::app_action::{AppAction, Menu},
+        events,
+    };
+
+    let _serial = serial();
+    let (tx, rx) = mpsc::channel();
+    let _subscription = events::bus()
+        .subscribe(move |event| {
+            if let CoreEvent::AppAction(action) = event {
+                let _ = tx.send(*action);
+            }
+        })
+        .expect("subscribe to core events");
+
+    let mut keyboard = Keyboard::new();
+    let _mapper = Mapper::start(
+        &keyboard,
+        json!({ "rules": [{ "key": "KeyA", "tapAction": "app:showQuickMenu1" }] }),
+    );
+
+    keyboard.tap(KeyCode::KEY_A);
+    let action = rx
+        .recv_timeout(Duration::from_secs(2))
+        .expect("timed out waiting for AppAction event");
+    assert_eq!(
+        action,
+        AppAction::ShowMenu {
+            menu: Menu::Quick,
+            page: NonZeroU32::new(1),
+        }
+    );
+}
