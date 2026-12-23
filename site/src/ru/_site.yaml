@@ -18,7 +18,7 @@ themeConfig:
           - text: 'Установка'
             link: 'installation'
           - text: 'Поддержка ОС и ограничения'
-            link: 'linux-support'
+            link: 'os-support'
           - text: 'Начало работы'
             link: 'getting-started'
           - text: 'Интерфейс приложения'

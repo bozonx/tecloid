@@ -92,7 +92,7 @@ Quick actions are available from the tray menu even while the mapper is stopped.
 - **Administrator apps on Windows.** If the active window is running as administrator (or a UAC prompt / lock screen is open) while Tecloid runs with normal privileges, Windows blocks remapped keys and text from reaching it (UIPI protection)
 - **Missing desktop extension on Linux:**
   - on **GNOME**, the `tecloid@bozonx.dev` extension must be installed and enabled to detect the active window, current layout, and some system actions (after installing, log out and back in and enable the extension — see [Extra step for GNOME](./installation#gnome))
-- **App or desktop shortcuts.** System editing actions (`sys:copy`, `sys:paste`, etc.) adapt to the active window (for example, sending `Ctrl+Shift+C` / `Ctrl+Shift+V` to terminals), whereas an explicit combo like `ControlLeft+KeyV` is always sent the same way. Window-tiling and clipboard-history actions (`sys:showClipboardHistory`) on GNOME and Cinnamon rely on the desktop's built-in shortcuts — see [Known Linux limitations](./linux-support#known-limitations)
+- **App or desktop shortcuts.** System editing actions (`sys:copy`, `sys:paste`, etc.) adapt to the active window (for example, sending `Ctrl+Shift+C` / `Ctrl+Shift+V` to terminals), whereas an explicit combo like `ControlLeft+KeyV` is always sent the same way. Window-tiling and clipboard-history actions (`sys:showClipboardHistory`) on GNOME and Cinnamon rely on the desktop's built-in shortcuts — see [Known Linux limitations](./os-support#known-limitations)
 
 ---
 

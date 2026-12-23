@@ -6,7 +6,12 @@ description: How to download, install, update, and uninstall Tecloid on Linux an
 
 Tecloid runs on **Linux** and **Windows** (macOS is not yet supported). Download the build for your system from the [GitHub Releases page](https://github.com/bozonx/tecloid/releases).
 
-Quick jump: [Linux](#linux) · [Windows](#windows) · [Updating and uninstalling](#update-and-uninstall) · [OS support and limitations](./linux-support)
+Quick jump:
+
+- [Linux](#linux)
+- [Windows](#windows)
+- [Updating and uninstalling](#update-and-uninstall)
+- [OS support and limitations](./os-support)
 
 ## Linux {#linux}
 
@@ -25,7 +30,7 @@ The `.deb`, `.rpm`, and `.pkg.tar.zst` packages automatically configure input de
 
 - Using **GNOME**? Complete the [Extra step for GNOME](#gnome).
 - Using **X11** with `.pkg.tar.zst` or the archive? See [Extra step for X11](#x11).
-- For the full list of tested distributions and desktop environments, see [OS Support and Limitations](./linux-support).
+- For the full list of tested distributions and desktop environments, see [OS Support and Limitations](./os-support).
 :::
 
 ### Installing from the archive (.tar.gz) {#install-from-archive}
@@ -85,7 +90,7 @@ What to keep in mind on first launch:
 - **Visual C++ Redistributable:** requires [Microsoft Visual C++ Redistributable v14](https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist) (x64). Most computers already have it; if you see a missing `VCRUNTIME140.dll` error, install it.
 - **Windows SmartScreen:** the executable is unsigned, so SmartScreen may show a warning. Click **[More info]** → **[Run anyway]** after confirming you downloaded the archive from the official Tecloid releases page.
 
-For platform details and limitations on Windows, see [OS Support and Limitations](./linux-support#windows-limitations).
+For platform details and limitations on Windows, see [OS Support and Limitations](./os-support#windows-limitations).
 
 ## Updating and uninstalling {#update-and-uninstall}
 

@@ -6,7 +6,12 @@ description: Как скачать, установить, обновить и у
 
 Tecloid работает в **Linux** и **Windows** (macOS пока не поддерживается). Все файлы для установки доступны на [странице релизов GitHub](https://github.com/bozonx/tecloid/releases).
 
-Быстрый переход: [Linux](#linux) · [Windows](#windows) · [Обновление и удаление](#update-and-uninstall) · [Поддержка ОС и ограничения](./linux-support)
+Быстрый переход:
+
+- [Linux](#linux)
+- [Windows](#windows)
+- [Обновление и удаление](#update-and-uninstall)
+- [Поддержка ОС и ограничения](./os-support)
 
 ## Linux {#linux}
 
@@ -25,7 +30,7 @@ Tecloid работает в **Linux** и **Windows** (macOS пока не под
 
 - Используете **GNOME**? Выполните шаг [Дополнительно для GNOME](#gnome).
 - Используете **X11** с пакетом `.pkg.tar.zst` или архивом? См. [Дополнительно для X11](#x11).
-- Список проверенных дистрибутивов и окружений — на странице [Поддержка ОС и ограничения](./linux-support).
+- Список проверенных дистрибутивов и окружений — на странице [Поддержка ОС и ограничения](./os-support).
 :::
 
 ### Установка из архива (.tar.gz) {#install-from-archive}
@@ -85,7 +90,7 @@ Tecloid работает в **Linux** и **Windows** (macOS пока не под
 - **Visual C++ Redistributable:** требуется [Microsoft Visual C++ Redistributable v14](https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist) (x64). Обычно он уже установлен; если при запуске появляется ошибка об отсутствии `VCRUNTIME140.dll`, установите его.
 - **Windows SmartScreen:** исполняемый файл не подписан, поэтому SmartScreen может показать предупреждение. Нажмите **[Подробнее]** → **[Выполнить в любом случае]**, предварительно убедившись, что файл скачан с официальной страницы релизов Tecloid.
 
-Особенности и ограничения работы в Windows описаны на странице [Поддержка ОС и ограничения](./linux-support#windows-limitations).
+Особенности и ограничения работы в Windows описаны на странице [Поддержка ОС и ограничения](./os-support#windows-limitations).
 
 ## Обновление и удаление {#update-and-uninstall}
 
