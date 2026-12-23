@@ -1,7 +1,7 @@
 ---
 title: Tecloid
 layout: landing
-description: A native desktop keyboard mapper with layers, macros, 5×3 popup menus, and portable keymaps for Linux (Wayland & X11) and Windows 11.
+description: A keyboard mapper with layers, macros, popup action and emoji menus, a convenient user interface, and cross-platform keymaps.
 
 blocks:
   - type: hero
@@ -9,13 +9,13 @@ blocks:
     variant: split
     padding: lg
     glow: true
-    eyebrow: Desktop Keyboard Mapper · Linux & Windows 11
-    title: 'Tecloid — your keyboard <span class="ln-accent">control deck</span>'
-    text: Remap keys and mouse buttons, build layers and macros, and insert any Unicode symbol, emoji, or snippet regardless of your active layout. Configured in a fast native Rust & Slint UI — no hand-written config files required.
-    note: GPL-3.0 · KDE Wayland, GNOME Wayland, Cinnamon X11 & Windows 11 · zero network requests
+    eyebrow: Keyboard Mapper · Linux & Windows
+    title: 'Tecloid — a keyboard <span class="ln-accent">control deck</span> for your computer'
+    text: Remap keys on keyboards, mice, and other input devices, build layers and macros, and type UTF symbols, emoji, and snippets regardless of your keyboard layout. Remap your application shortcuts and create powerful cross-platform keymaps in a convenient user interface.
+    note: GPL-3.0 · KDE Wayland, GNOME Wayland, Cinnamon X11 & Windows 11 · Written in Rust and Slint.
     image:
       src: /media/mascot.webp
-      alt: Tecloid mascot — a mechanical keycap hand with dual trackballs
+      alt: Tecloid mascot — a keyboard hand with keycaps and trackballs
       fit: contain
       width: 563
       height: 642
@@ -37,68 +37,73 @@ blocks:
     bg: soft
     align: center
     eyebrow: Capabilities
-    title: Everything you need in one native app
-    text: System-level input remapping, an approachable visual editor, and built-in daily productivity tools for coding, writing, and desktop control.
+    title: More than just a mapper
+    text: Powerful capabilities to boost your computer productivity and plenty of room to experiment
     cols: 3
     items:
       - icon: fa6-solid:layer-group
-        title: Layers & expressive triggers
-        text: Tap, double tap, hold, long hold, chords, retro tap, and per-rule tap/hold timing decisions tailored to your typing rhythm.
+        title: Layers and triggers
+        text: Single and double tap handling, layer activation by holding a key or chord, any key combinations, and fine-grained tuning for individual rules
       - icon: fa6-solid:language
-        title: Layout-independent symbols
-        text: Brackets, punctuation, <code>#</code>, <code>|</code>, and any UTF-8 symbol stay on the exact same keys across every language layout — including on Wayland.
+        title: Insert any symbols and text
+        text: Bind shortcuts to insert symbols that are not even on your language layout. Insert emoji and text snippets from a visual popup menu
       - icon: fa6-solid:pen-nib
-        title: IDE-grade editing everywhere
-        text: Built-in macros to copy, cut, or replace lines and words in any browser or chat field, plus unified <code>Ctrl+C</code> and <code>Ctrl+V</code> in Linux terminals.
+        title: Advanced text editor in any text field
+        text: Built-in text-editing macros turn even the simplest text editor or an ordinary browser text field into an advanced editor, and unified <code>Ctrl+C</code> and <code>Ctrl+V</code> work the same way in Linux terminals too.
       - icon: fa6-solid:sliders
-        title: App, layout & game awareness
-        text: Switch keymaps automatically by active application or window title, scope rules to a specific language layout, and step aside in game mode.
+        title: Separate rules for different languages
+        text: Scope rules so they only trigger when a specific language layout is active. For example, replace the straight apostrophe in English QWERTY with a typographic <code>’</code>
       - icon: fa6-solid:desktop
-        title: Direct desktop & OS actions
-        text: Jump straight to virtual desktop 1–4 or switch directly to your 1st, 2nd, or 3rd input language instead of cycling, alongside window tiling and media controls.
+        title: Cross-platform system actions
+        text: Many system functions are wrapped into cross-platform actions — switching virtual desktops, controlling volume, screen brightness, and more. No need to maintain a separate keymap for each OS
       - icon: fa6-solid:keyboard
-        title: Any keyboard or mouse
-        text: Works with built-in laptop keyboards, standard full-size boards, split keyboards, and extra mouse buttons or scroll-wheel layer triggers.
+        title: Any keyboards and mouse buttons
+        text: Tecloid works with built-in laptop keyboards, traditional and split keyboards, macropads, and extra mouse buttons
 
   - type: feature-split
     id: spotlight
     align: center
-    eyebrow: Closer Look
+    eyebrow: In Detail
     title: Three ideas that set Tecloid apart
-    text: No compromise between low-level remapping power and everyday visual comfort.
+    text: Tecloid is a complete rethinking of what a keyboard mapper is for, with extra capabilities that take working at a computer to the next level.
     mediaRatio: '16/10'
     items:
-      - badge: Native GUI & Clean JSON
-        title: A visual editor instead of fragile config files
-        text: Manage your keymap library, rules, layers, and timings in a lightweight Rust and Slint window. Edits to your active keymap apply live to the running mapper, so you can test every key immediately before saving to disk.
+      - badge: Native UI
+        title: A visual editor instead of hand-editing configs
+        text: The ideal balance between configuration power and user interface. Manage your keymap library, rules, layers, emoji menus, and quick actions in a convenient editor.
         bullets:
-          - Real-time rule validation in the UI backed by published, versioned JSON Schemas
-          - One portable JSON file delivers the same layer workflow across Linux and Windows 11 — ideal for Git and sharing
-          - 21 interface languages, 5 themes (including E-ink and high-contrast), and full keyboard navigation
+          - Edits apply on the fly
+          - Wide room for experimentation
+          - Cross-platform keymaps that work identically on Linux and Windows
+          - Standardized keymaps you can share online and import from other users
         image:
-          src: /media/feature-editor.svg
-          alt: Tap and hold rule cards in the Tecloid editor paired with a clean versioned JSON keymap
+          src: /media/feature-editor.webp
+          alt: Tecloid visual layer editor showing the Symbols layer of the Left Hand Control keymap
           fit: contain
         actions:
-          - text: Explore the interface
+          - text: Interface overview
             link: /en/doc/interface
             variant: alt
-          - text: Custom keymap guide
+          - text: Creating your own keymaps
             link: /en/doc/custom-keymap
             variant: ghost
-      - badge: 5×3 On-Screen Grids
-        title: Emoji, AI prompts, and system actions without memorization
-        text: Floating popup grids appear over your current window and insert the chosen symbol, snippet, or command right back where your cursor was. Pick any of the 15 cells with a single left-hand key (<code>Q…B</code>) or a mouse click.
+      - badge: 5×3 On-Screen Menus
+        title: Fast visual selection of emoji, UTF symbols, snippets, and system actions
+        text: Popup panels open via a shortcut over any application — pick a system action or insert an emoji, symbol, or any text. Insertion happens right where the text cursor is in your app window.
         bullets:
-          - Insert frequent replies, boilerplate, and AI agent prompts in two keystrokes
-          - Includes a ready-made MarkEmo page — 15 semantic emoji for reviewing Markdown drafts and triaging task lists
-          - Keep one consistent system menu (volume, brightness, mic mute, screenshot, clipboard) across OSes and machines
+          - Insert your favorite emoji
+          - Any UTF symbols — mathematical, scientific, financial, typographic
+          - Insert snippets in two keystrokes — frequent phrases, customer reply templates, prompts for AI agents
+          - One consistent menu of system commands across different OSes and laptops — volume, brightness, microphone, clipboard history, and more
+          - The bundled Left Hand Control keymap includes a ready-made page of semantic emoji using Ivan K’s MarkEmo method for effective work with texts and task lists
         image:
-          src: /media/feature-popups.svg
-          alt: Tecloid 5×3 Quick actions snippet grid and MarkEmo semantic emoji popup
-          fit: contain
+          video: /media/feature-popups.mp4
+          poster: /media/feature-popups-poster.webp
+          alt: Tecloid 5×3 on-screen popup menus for picking emoji and system actions
+          autoplay: true
+          fit: cover
         actions:
-          - text: Emoji & phrases
+          - text: Emoji and phrases
             link: /en/doc/emoji
             variant: alt
           - text: Quick actions
@@ -107,23 +112,26 @@ blocks:
           - text: MarkEmo method
             link: /en/doc/markemo
             variant: ghost
-      - badge: Bundled Ergonomic Keymap
-        title: Left Hand Control — full control under your left hand
-        text: The bundled Left Hand Control (LHC) keymap places shortcuts, cursor navigation, symbol layers, and 4 virtual desktops under your left hand — so your right hand rests naturally on the mouse until you start typing text.
+      - badge: Bundled Ergonomic Method
+        title: Left-hand computer control and text editing with Left Hand Control
+        text: Ivan K’s built-in Left Hand Control (LHC) keymap turns your keyboard into a computer control deck and turns even the simplest text editor into a professional one. It is a complete rethink of how you work with a computer and text — packed with improvements that boost both productivity and comfort, reduce fatigue, and help you stay in flow.
         bullets:
-          - At most two keys per shortcut — no multi-modifier finger gymnastics or leaving the home row
-          - 'Leaves letter positions untouched: works seamlessly with touch typing, QWERTY, Dvorak, Colemak, and non-Latin layouts'
-          - Completely optional — adopt LHC one layer at a time, or build your own minimal keymap from scratch
+          - Your left hand controls the computer and edits text, while your right hand stays on the mouse and moves to the keyboard only to type
+          - Unified symbol layers independent of language layouts
+          - Fully compatible with ten-finger touch typing, as well as Dvorak and Colemak layouts
+          - Effortless workflow across 4 virtual desktops
+          - Works even on minimalist 42-key keyboards
+          - Gentle learning curve — keep your existing habits and add new features step by step
         image:
-          src: /media/feature-lhc.svg
-          alt: Left Hand Control layout diagram showing left-hand control zone and right-hand mouse workflow
+          src: /media/feature-lhc.webp
+          alt: Comparison between standard workflow with constant right-hand travel between mouse and keyboard vs Left Hand Control with left-hand control zone and right hand on mouse
           fit: contain
         actions:
-          - text: Discover Left Hand Control
+          - text: About Left Hand Control
             link: /en/doc/lhc
             variant: brand
           - text: Gradual learning plan
-            link: /en/doc/lhc-recommendations
+            link: /en/doc/lhc-recommendations#learning-plan
             variant: alt
 
   - type: compare
@@ -131,11 +139,11 @@ blocks:
     bg: soft
     align: center
     eyebrow: Comparison
-    title: How Tecloid compares to other mappers
-    text: All essential capabilities in one cohesive app — without custom keyboard firmware or external Wayland typing scripts.
+    title: How Tecloid differs from other solutions
+    text: All tools in one application — without programmable hardware lock-in and without external workarounds for text input.
     stickyHead: false
     rowsLabel: Capability
-    note: Comparison reflects built-in out-of-the-box features without third-party daemons or helper scripts.
+    note: Comparison reflects built-in out-of-the-box capabilities without third-party scripts or add-ons.
     columns:
       - title: Tecloid
         text: Desktop mapper with GUI
@@ -144,51 +152,63 @@ blocks:
       - title: Vial / QMK
         text: Keyboard firmware
       - title: KMonad / Kanata
-        text: Config-file mappers
+        text: Console mappers
     rows:
+      - group: Core capabilities
+        label: Layers, tap-hold, double taps, and macros
+        values: [true, true, true]
       - group: Hardware
-        label: Built-in laptop keyboards and standard keyboards
+        label: Built-in laptop keyboards and any standard keyboards
         values: [true, false, true]
       - group: Hardware
-        label: Mouse buttons and scroll wheel in rules & layers
+        label: Mouse buttons in rules and layers
         values: [true, false, Partial]
-      - group: Workflow & Features
+      - group: Hardware
+        label: Programs the keyboard hardware itself
+        values: [false, true, false]
+      - group: Usability & features
         label: Native graphical editor for rules and layers
         values: [true, true, false]
-      - group: Workflow & Features
-        label: Arbitrary UTF-8 symbols, emoji, and text snippets
-        values: [true, false, Via external tools]
-      - group: Workflow & Features
-        label: Visual 5×3 emoji and quick-action popup menus
+      - group: Usability & features
+        label: Arbitrary UTF-8 symbols, emoji, and snippets
+        values: [true, Limited, Via external tools]
+      - group: Usability & features
+        label: On-screen popup menus for emoji and quick actions
         values: [true, false, false]
-      - group: Workflow & Features
-        label: Active-window, layout, and game-mode conditions
+      - group: Usability & features
+        label: Rule conditions by active window and language layout
         values: [true, false, Via external tools]
+      - group: Usability & features
+        label: Cross-platform system actions (windows, desktops, volume)
+        values: [true, Limited, Via external tools]
       - group: Platforms
-        label: Layout-independent punctuation & symbols on Wayland
-        values: [true, false, Depends on OS layout]
+        label: Layout-independent punctuation and symbols
+        values: [true, false, Difficult]
       - group: Platforms
-        label: Shared keymap format across Linux & Windows 11
+        label: Shared keymap format for Linux and Windows
         values: [true, true, Partial]
+      - group: Platforms
+        label: macOS support
+        values: [Planned, true, true]
 
   - type: features
     id: security
     variant: bordered
     cols: 3
     align: start
-    eyebrow: Security & Architecture
-    title: Private and minimal by design
-    text: Because a keyboard mapper sits at the input layer, auditability, least privilege, and data safety are core engineering rules in Tecloid.
+    eyebrow: Security
+    title: Privacy by architecture
+    text: Because a keyboard mapper works with low-level input, transparency, privacy, and least privilege are strict engineering rules in Tecloid.
     items:
+      - icon: fa6-solid:code
+        title: Open source
+        text: Open source under GPL-3.0. Anyone can inspect the code, and you can also run a security audit with your AI agent
       - icon: fa6-solid:shield-halved
-        title: Zero network, zero keystroke logs
-        text: Fully open source under GPL-3.0. Tecloid makes no network requests, ships no telemetry or plugin loader, and writes no log files — only your settings and keymaps.
-      - icon: fa6-solid:microchip
-        title: Clean Linux session model
-        text: Uses <code>evdev</code>/<code>uinput</code> with <code>logind uaccess</code> permissions scoped to the active local session (no <code>input</code> group required) and native Wayland UTF-8 text delivery (EIS / CommitText).
-      - icon: fa6-solid:box-archive
-        title: Frozen, versioned config contract
-        text: Strict versioned JSON files with automatic backups on migration. Upgrading or uninstalling Tecloid never deletes or overwrites your user keymaps.
+        title: Security architecture
+        text: The application makes no internet requests, collects no telemetry, and does not log keystrokes. There are no plugins, so its behavior cannot be secretly altered
+      - icon: fa6-solid:file-shield
+        title: Safe keymaps
+        text: You can safely download keymaps from other users — they cannot execute shell commands
 
   - type: code
     id: install
@@ -196,8 +216,8 @@ blocks:
     variant: split
     width: default
     eyebrow: Installation
-    title: Ready right after install — no reboot needed
-    text: The Linux .deb, .rpm, and .pkg.tar.zst packages configure input device permissions automatically. On Windows 11, Tecloid runs as a clean portable executable from a ZIP archive.
+    title: Ready to use right after install
+    text: The .deb, .rpm, and .pkg.tar.zst packages for Linux automatically configure input device access rules — no reboot or extra setup required. For Windows, a portable build is available with no installation needed.
     items:
       - label: Debian / Ubuntu / Mint
         lang: bash
@@ -206,31 +226,32 @@ blocks:
       - label: Fedora
         lang: bash
         code: sudo dnf install ./tecloid-*.rpm
-        caption: Automatically configures /dev/uinput access for your active local session.
+        caption: Automatically configures /dev/uinput access for the current local session.
       - label: openSUSE
         lang: bash
         code: sudo zypper install ./tecloid-*.rpm
-        caption: Tested with openSUSE Tumbleweed and Leap 16 (KDE Plasma 6 and GNOME).
+        caption: Supports openSUSE Tumbleweed and Leap 16 (KDE Plasma 6 and GNOME).
       - label: Arch / Manjaro
         lang: bash
         code: sudo pacman -U ./tecloid-*.pkg.tar.zst
-        caption: Arch Linux, EndeavourOS, CachyOS, Manjaro. Automatically configures /dev/uinput access for your active local session.
+        caption: Arch Linux, EndeavourOS, CachyOS, Manjaro. Automatically configures /dev/uinput access for the current local session.
       - label: Other / .tar.gz
         lang: bash
         code: |
+          Extract the archive and run
           ./install-linux.sh
           ./install-linux.sh permissions
-        caption: "For Bazzite, immutable systems, and other distros: installs into ~/.local without sudo; permissions sets up the udev rule once."
-      - label: Windows 11
+        caption: "For Bazzite, atomic systems, and other distros: installs the binary into ~/.local without sudo; the permissions command adds the udev rule once."
+      - label: Windows
         lang: text
         code: Extract the ZIP archive from GitHub Releases and run tecloid.exe
-        caption: Portable Windows 11 x64 build (uses Microsoft Visual C++ Redistributable v14).
+        caption: Portable build for Windows 11 x64 (uses system Microsoft Visual C++ Redistributable v14).
     actions:
-      - text: Download on GitHub Releases
+      - text: Download from GitHub Releases
         link: https://github.com/bozonx/tecloid/releases
         variant: brand
         icon: fa6-brands:github
-      - text: Full installation guide
+      - text: Installation guide
         link: /en/doc/installation
         variant: alt
 
@@ -238,20 +259,22 @@ blocks:
     id: faq
     align: center
     eyebrow: FAQ
-    title: Common questions
+    title: Key questions answered
     exclusive: true
     items:
-      - question: Is it safe? Why do antivirus tools sometimes inspect keyboard mappers closely?
-        answer: Any keyboard mapper intercepts low-level key events, which naturally attracts extra scrutiny from antivirus tools and Windows SmartScreen. Tecloid is 100% open source under GPL-3.0, makes zero network calls, records no keystroke logs, and has no plugin system — you can audit the repository directly or ask your AI coding agent to verify it.
+      - question: Do I have to learn the Left Hand Control keymap to use Tecloid?
+        answer: Not at all. Tecloid is a general-purpose keyboard mapper. You can create your own keymap or download any other one from the internet.
         open: true
-      - question: Do I have to use the Left Hand Control keymap?
-        answer: Not at all. Tecloid is a general-purpose keyboard mapper. You can create a blank keymap in seconds, remap just two or three keys, or borrow individual ideas from LHC (such as a dedicated symbol layer or snippet popup).
+      - question: Is it safe to use a mapper? Why can antivirus tools flag mappers as unsafe?
+        answer: Any keyboard mapper intercepts keyboard events, so antivirus tools and SmartScreen treat such utilities more strictly than usual. Safety is ensured by Tecloid’s principles — the source code is fully open under GPL-3.0, the app makes no network requests, does not log keystrokes to disk, and does not load third-party plugins.
       - question: Which Linux desktop environments are supported?
-        answer: <strong>KDE Plasma 6 on Wayland</strong> (primary target, with direct EIS UTF-8 input on KWin 6.8+), <strong>GNOME 46+ on Wayland</strong> (via the bundled Shell extension), and <strong>Cinnamon on X11</strong> (Linux Mint) are officially tested and supported. Core key remapping via <code>evdev</code>/<code>uinput</code> works across most Linux systems — see the <a href="/en/doc/linux-support">Linux distribution &amp; desktop matrix</a> for details.
-      - question: How does Windows 11 support compare, and what about macOS?
-        answer: On Windows 11, layers, triggers, macros, Unicode text output, active-window/language rules, and popups all work; remapping applies session-wide across connected keyboards (rather than per-USB device) and does not inject into elevated administrator windows unless Tecloid itself runs elevated. macOS is outside the current release scope and planned for future work.
+        answer: Officially tested and supported are <strong>KDE Plasma 6 on Wayland</strong> (direct UTF-8 input via EIS starts with KWin 6.8), <strong>GNOME 46+ on Wayland</strong> (with the bundled Tecloid extension), and <strong>Cinnamon on X11</strong> (Linux Mint). On many other distributions not yet officially supported, much will still work — issues usually arise with text insertion and some minor features. See the <a href="/en/doc/os-support">OS and desktop environment matrix</a> for details.
+      - question: What are the specifics of the Windows 11 version?
+        answer: All features work on Windows 11, but due to Windows limitations you cannot select individual devices for remapping — all devices are selected together. Also, the mapper does not work in elevated administrator windows unless run as administrator.
+      - question: Is macOS supported?
+        answer: macOS is not supported at the moment, but is planned for the future.
     actions:
-      - text: Getting started guide
+      - text: Quick start after install
         link: /en/doc/getting-started
         variant: alt
       - text: Troubleshooting
@@ -263,13 +286,13 @@ blocks:
     bg: brand
     surface: soft
     id: cta
-    title: Configure your keyboard once — enjoy it everywhere
-    text: Download Tecloid, try a symbol layer or popup menu, and shape your own keyboard control deck in minutes.
+    title: Take your productivity and comfort at the computer to the next level
+    text: Download now and start boosting your productivity right away
     note: Free and open source · GPL-3.0-or-later
     actions:
-      - text: Get latest release
+      - text: Download for free
         link: https://github.com/bozonx/tecloid/releases
-      - text: Read the docs
+      - text: Open documentation
         link: /en/doc
         variant: alt
 ---

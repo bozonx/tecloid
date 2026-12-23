@@ -74,7 +74,7 @@ Prefix: `app:`. Here `N` is a menu page number or a [keymap position in the libr
 
 Prefix: `sys:`. Cross-platform system actions. Tecloid runs these through system commands or keyboard shortcuts. Because of OS-specific differences, some actions may be unavailable; when that happens, a warning appears under the action's name in the picker.
 
-The table lists limitations for Windows, KDE Plasma, GNOME, Cinnamon, and other environments using the generic X11 backend. Support in other Wayland environments may vary. You can also read about OS limitations on [Installation and operating system support](./installation) and [Linux distribution support](./linux-support).
+The table lists limitations for Windows, KDE Plasma, GNOME, Cinnamon, and other environments using the generic X11 backend. Support in other Wayland environments may vary. You can also read about OS limitations on [OS Support and Limitations](./os-support).
 
 
 | Action                                               | Name                         | Limitations                                                                                         |

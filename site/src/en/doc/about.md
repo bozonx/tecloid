@@ -14,6 +14,8 @@ Key highlights:
 - Tecloid works with any keyboard, mouse, or other device with buttons
 - It includes advanced features such as an emoji menu for visually picking emoji and symbols, and a quick actions menu for browsing and triggering actions or inserting text snippets
 
+![Tecloid visual layer editor](/media/feature-editor.webp)
+
 ## Why Tecloid
 
 Tecloid started because its author couldn't find a feature-rich keyboard mapper with a good user interface that also supported cross-platform keymaps.
