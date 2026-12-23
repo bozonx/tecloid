@@ -24,7 +24,7 @@ ASSETS_DIR = ROOT / "assets"
 OUT_DIR = ROOT / "out"
 
 WIDTH = 1280
-HEIGHT = 720
+HEIGHT = 800
 FPS = 60
 DURATION = 7.5
 TOTAL_FRAMES = int(FPS * DURATION)
@@ -403,7 +403,7 @@ def main() -> None:
             if 2.10 <= t <= 2.30:
                 p = (t - 2.10) / 0.20
                 sc = 1.0 + 0.035 * math.sin(p * math.pi)
-            composite_centered(canvas, pill, WIDTH // 2, 58, opacity=op, scale=sc)
+            composite_centered(canvas, pill, WIDTH // 2, 72, opacity=op, scale=sc)
 
         # --- Phase 1: Emoji Popup (0.45s .. 2.30s) ---
         if 0.45 <= t <= 2.30:
@@ -416,7 +416,7 @@ def main() -> None:
             else:
                 op, sc, dy = 1.0, 1.0, 0
             pop = emoji_press if t >= 1.55 else emoji_idle
-            composite_centered(canvas, pop, WIDTH // 2, 360 + dy, opacity=op, scale=sc)
+            composite_centered(canvas, pop, WIDTH // 2, 400 + dy, opacity=op, scale=sc)
 
         # --- Phase 2: System Quick Actions Popup (3.45s .. 5.75s) ---
         if 3.45 <= t <= 5.75:
@@ -429,7 +429,7 @@ def main() -> None:
             else:
                 op, sc, dy = 1.0, 1.0, 0
             pop = sys_press if t >= 5.00 else sys_idle
-            composite_centered(canvas, pop, WIDTH // 2, 335 + dy, opacity=op, scale=sc)
+            composite_centered(canvas, pop, WIDTH // 2, 375 + dy, opacity=op, scale=sc)
 
         # --- System OSD confirmation ("Audio Muted", 5.65s .. 7.15s) ---
         if 5.65 <= t <= 7.15:
@@ -441,7 +441,7 @@ def main() -> None:
                 op, sc, dy = 1.0 - k, 1.0 - 0.03 * k, 0
             else:
                 op, sc, dy = 1.0, 1.0, 0
-            composite_centered(canvas, osd_muted, WIDTH // 2, 350 + dy, opacity=op, scale=sc)
+            composite_centered(canvas, osd_muted, WIDTH // 2, 390 + dy, opacity=op, scale=sc)
 
         # --- Bottom keycap HUD ---
         def draw_kc(kc_img: Image.Image, t0: float, t1: float) -> None:
@@ -452,7 +452,7 @@ def main() -> None:
                     op = 1.0 - ease_in_out_cubic((t - (t1 - 0.14)) / 0.14)
                 else:
                     op = 1.0
-                composite_centered(canvas, kc_img, WIDTH // 2, 662, opacity=op)
+                composite_centered(canvas, kc_img, WIDTH // 2, 728, opacity=op)
 
         draw_kc(kc_emoji_open, 0.20, 0.95)
         draw_kc(kc_q, 1.50, 2.25)

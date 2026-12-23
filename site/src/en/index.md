@@ -101,7 +101,7 @@ blocks:
           poster: /media/feature-popups-poster.webp
           alt: Tecloid 5×3 on-screen popup menus for picking emoji and system actions
           autoplay: true
-          fit: contain
+          fit: cover
         actions:
           - text: Emoji and phrases
             link: /en/doc/emoji

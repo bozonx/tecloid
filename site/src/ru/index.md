@@ -101,7 +101,7 @@ blocks:
           poster: /media/feature-popups-poster.webp
           alt: Всплывающие экранные меню 5×3 Tecloid для выбора эмодзи и системных действий
           autoplay: true
-          fit: contain
+          fit: cover
         actions:
           - text: Эмодзи и фразы
             link: /ru/doc/emoji
