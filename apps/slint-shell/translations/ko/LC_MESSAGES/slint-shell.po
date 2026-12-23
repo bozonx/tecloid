@@ -3768,3 +3768,9 @@ msgstr "GitHub 소스 코드"
 
 msgid "Report an issue"
 msgstr "문제 신고"
+
+msgid "See what this keymap is about in the"
+msgstr "이 키맵에 대한 자세한 내용은 다음에서 확인하세요:"
+
+msgid "documentation"
+msgstr "문서"

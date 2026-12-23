@@ -3834,3 +3834,9 @@ msgstr "Zdrojový kód na GitHubu"
 
 msgid "Report an issue"
 msgstr "Nahlásit problém"
+
+msgid "See what this keymap is about in the"
+msgstr "Více o této mapě kláves najdete v"
+
+msgid "documentation"
+msgstr "dokumentaci"

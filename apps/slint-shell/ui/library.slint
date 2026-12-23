@@ -762,8 +762,14 @@ export component LibraryDialogOverlay inherits Rectangle {
             TextEdit { text <=> KeymapLibrary.create-description; accessible-label: @tr("Description"); height: 120px; }
             if KeymapLibrary.create-doc-slug() != "": HorizontalLayout {
                 alignment: start;
+                spacing: 0px;
+                Text {
+                    text: @tr("See what this keymap is about in the");
+                    color: Theme.muted;
+                    vertical-alignment: center;
+                }
                 LinkButton {
-                    text: @tr("Documentation");
+                    text: @tr("documentation");
                     clicked => { KeymapLibrary.open-doc(KeymapLibrary.create-doc-slug()); }
                 }
             }

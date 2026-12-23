@@ -3817,3 +3817,9 @@ msgstr "Forráskód a GitHubon"
 
 msgid "Report an issue"
 msgstr "Probléma jelentése"
+
+msgid "See what this keymap is about in the"
+msgstr "Erről a billentyűkiosztásról bővebben itt olvashat:"
+
+msgid "documentation"
+msgstr "dokumentáció"

@@ -3839,3 +3839,9 @@ msgstr "Πηγαίος κώδικας στο GitHub"
 
 msgid "Report an issue"
 msgstr "Αναφορά προβλήματος"
+
+msgid "See what this keymap is about in the"
+msgstr "Δείτε τι κάνει αυτή η αντιστοίχιση πλήκτρων στην"
+
+msgid "documentation"
+msgstr "τεκμηρίωση"

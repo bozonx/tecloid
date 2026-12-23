@@ -3768,3 +3768,9 @@ msgstr "GitHub 上的原始碼"
 
 msgid "Report an issue"
 msgstr "回報問題"
+
+msgid "See what this keymap is about in the"
+msgstr "了解此鍵位映射的詳情，請查看"
+
+msgid "documentation"
+msgstr "文件"

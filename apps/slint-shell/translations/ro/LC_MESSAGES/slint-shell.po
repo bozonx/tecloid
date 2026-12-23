@@ -3857,3 +3857,9 @@ msgstr "Cod sursă pe GitHub"
 
 msgid "Report an issue"
 msgstr "Raportează o problemă"
+
+msgid "See what this keymap is about in the"
+msgstr "Aflați mai multe despre această hartă de taste în"
+
+msgid "documentation"
+msgstr "documentație"

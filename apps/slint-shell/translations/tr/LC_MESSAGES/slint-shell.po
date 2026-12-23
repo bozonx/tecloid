@@ -3815,3 +3815,9 @@ msgstr "GitHub'da kaynak kodu"
 
 msgid "Report an issue"
 msgstr "Sorun bildir"
+
+msgid "See what this keymap is about in the"
+msgstr "Bu tuş haritasının ne yaptığını görmek için:"
+
+msgid "documentation"
+msgstr "belgeler"

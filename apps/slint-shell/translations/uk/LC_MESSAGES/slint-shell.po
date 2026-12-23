@@ -3850,3 +3850,9 @@ msgstr "Вихідний код на GitHub"
 
 msgid "Report an issue"
 msgstr "Повідомити про проблему"
+
+msgid "See what this keymap is about in the"
+msgstr "Що це за карта клавіш дивіться в"
+
+msgid "documentation"
+msgstr "документації"

@@ -3840,3 +3840,9 @@ msgstr "Izvorni kod na GitHubu"
 
 msgid "Report an issue"
 msgstr "Prijavi problem"
+
+msgid "See what this keymap is about in the"
+msgstr "Saznajte više o ovoj mapi tipki u"
+
+msgid "documentation"
+msgstr "dokumentaciji"

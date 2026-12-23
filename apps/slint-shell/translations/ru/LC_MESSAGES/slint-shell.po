@@ -3542,3 +3542,9 @@ msgstr "Исходный код на GitHub"
 
 msgid "Report an issue"
 msgstr "Сообщить о проблеме"
+
+msgid "See what this keymap is about in the"
+msgstr "Что это за карта клавиш смотрите в"
+
+msgid "documentation"
+msgstr "документации"

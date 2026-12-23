@@ -3779,3 +3779,9 @@ msgstr "GitHub のソースコード"
 
 msgid "Report an issue"
 msgstr "問題を報告"
+
+msgid "See what this keymap is about in the"
+msgstr "このキーマップの詳細については次をご覧ください:"
+
+msgid "documentation"
+msgstr "ドキュメント"

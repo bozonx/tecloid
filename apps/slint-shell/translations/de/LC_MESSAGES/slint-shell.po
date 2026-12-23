@@ -3885,3 +3885,9 @@ msgstr "Quellcode auf GitHub"
 
 msgid "Report an issue"
 msgstr "Problem melden"
+
+msgid "See what this keymap is about in the"
+msgstr "Mehr über diese Keymap erfahren Sie in der"
+
+msgid "documentation"
+msgstr "Dokumentation"

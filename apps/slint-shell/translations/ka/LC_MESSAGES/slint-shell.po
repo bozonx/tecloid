@@ -3812,3 +3812,9 @@ msgstr "საწყისი კოდი GitHub-ზე"
 
 msgid "Report an issue"
 msgstr "პრობლემის შეტყობინება"
+
+msgid "See what this keymap is about in the"
+msgstr "ამ კლავიშების რუკის შესახებ იხილეთ"
+
+msgid "documentation"
+msgstr "დოკუმენტაციაში"

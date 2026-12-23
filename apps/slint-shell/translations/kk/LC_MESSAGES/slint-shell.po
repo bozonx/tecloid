@@ -3812,3 +3812,9 @@ msgstr "GitHub-тағы бастапқы код"
 
 msgid "Report an issue"
 msgstr "Мәселе туралы хабарлау"
+
+msgid "See what this keymap is about in the"
+msgstr "Бұл пернелер картасы туралы толығырақ қараңыз:"
+
+msgid "documentation"
+msgstr "құжаттама"
