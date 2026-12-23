@@ -214,13 +214,15 @@ blocks:
   - type: code
     id: install
     bg: soft
-    variant: split
+    variant: stacked
+    align: center
     width: default
+    chrome: false
     eyebrow: Installation
     title: Ready to use right after install
     text: The .deb, .rpm, and .pkg.tar.zst packages for Linux automatically configure input device access rules — no reboot or extra setup required. For Windows, a portable build is available with no installation needed.
     items:
-      - label: Debian / Ubuntu / Mint
+      - label: Debian / Ubuntu
         lang: bash
         code: sudo apt install ./tecloid_*.deb
         caption: Debian 13+, Ubuntu 24.04+, Kubuntu 25.04+, Linux Mint (Cinnamon X11), KDE neon, TUXEDO OS.
@@ -232,11 +234,11 @@ blocks:
         lang: bash
         code: sudo zypper install ./tecloid-*.rpm
         caption: Supports openSUSE Tumbleweed and Leap 16 (KDE Plasma 6 and GNOME).
-      - label: Arch / Manjaro
+      - label: Arch
         lang: bash
         code: sudo pacman -U ./tecloid-*.pkg.tar.zst
         caption: Arch Linux, EndeavourOS, CachyOS, Manjaro. Automatically configures /dev/uinput access for the current local session.
-      - label: Other / .tar.gz
+      - label: .tar.gz
         lang: bash
         code: |
           Extract the archive and run
