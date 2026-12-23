@@ -3816,8 +3816,8 @@ msgstr "Έκδοση {}"
 msgid "Copy version"
 msgstr "Αντιγραφή έκδοσης"
 
-msgid "Keyboard mapper with layers, rules, macros and popups."
-msgstr "Εφαρμογή αντιστοίχισης πληκτρολογίου με επίπεδα, κανόνες, μακροεντολές και αναδυόμενα μενού."
+msgid "A keyboard control deck for your computer."
+msgstr "Ένα πληκτρολόγιο-κονσόλα ελέγχου για τον υπολογιστή σας."
 
 msgid "License: {}"
 msgstr "Άδεια χρήσης: {}"
@@ -3825,14 +3825,14 @@ msgstr "Άδεια χρήσης: {}"
 msgid "Documentation"
 msgstr "Τεκμηρίωση"
 
-msgid "About Tecloid"
-msgstr "Σχετικά με το Tecloid"
+msgid "Left Hand Control keymap"
+msgstr "Χάρτης πλήκτρων Left Hand Control"
 
 msgid "Press F1 anywhere in this window to open documentation for the current screen."
 msgstr "Πατήστε F1 οπουδήποτε σε αυτό το παράθυρο για να ανοίξετε την τεκμηρίωση της τρέχουσας οθόνης."
 
-msgid "Project"
-msgstr "Έργο"
+msgid "Links"
+msgstr "Σύνδεσμοι"
 
 msgid "Source code on GitHub"
 msgstr "Πηγαίος κώδικας στο GitHub"

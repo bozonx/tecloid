@@ -3811,8 +3811,8 @@ msgstr "Verze {}"
 msgid "Copy version"
 msgstr "Kopírovat verzi"
 
-msgid "Keyboard mapper with layers, rules, macros and popups."
-msgstr "Mapovač klávesnice s vrstvami, pravidly, makry a vyskakovacími okny."
+msgid "A keyboard control deck for your computer."
+msgstr "Ovládací panel počítače z klávesnice."
 
 msgid "License: {}"
 msgstr "Licence: {}"
@@ -3820,14 +3820,14 @@ msgstr "Licence: {}"
 msgid "Documentation"
 msgstr "Dokumentace"
 
-msgid "About Tecloid"
-msgstr "O aplikaci Tecloid"
+msgid "Left Hand Control keymap"
+msgstr "Mapa kláves Left Hand Control"
 
 msgid "Press F1 anywhere in this window to open documentation for the current screen."
 msgstr "Stisknutím F1 kdekoli v tomto okně otevřete dokumentaci pro aktuální obrazovku."
 
-msgid "Project"
-msgstr "Projekt"
+msgid "Links"
+msgstr "Odkazy"
 
 msgid "Source code on GitHub"
 msgstr "Zdrojový kód na GitHubu"

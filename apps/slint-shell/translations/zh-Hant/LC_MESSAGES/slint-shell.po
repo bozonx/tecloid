@@ -3745,8 +3745,8 @@ msgstr "版本 {}"
 msgid "Copy version"
 msgstr "複製版本號"
 
-msgid "Keyboard mapper with layers, rules, macros and popups."
-msgstr "支援層、規則、巨集與彈出式選單的鍵盤對應工具。"
+msgid "A keyboard control deck for your computer."
+msgstr "用鍵盤掌控電腦的控制面板。"
 
 msgid "License: {}"
 msgstr "授權條款：{}"
@@ -3754,14 +3754,14 @@ msgstr "授權條款：{}"
 msgid "Documentation"
 msgstr "說明文件"
 
-msgid "About Tecloid"
-msgstr "關於 Tecloid"
+msgid "Left Hand Control keymap"
+msgstr "Left Hand Control 鍵位圖"
 
 msgid "Press F1 anywhere in this window to open documentation for the current screen."
 msgstr "在此視窗任意位置按 F1 即可開啟目前畫面的說明文件。"
 
-msgid "Project"
-msgstr "專案"
+msgid "Links"
+msgstr "連結"
 
 msgid "Source code on GitHub"
 msgstr "GitHub 上的原始碼"

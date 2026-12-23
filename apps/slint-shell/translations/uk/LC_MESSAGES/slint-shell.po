@@ -3827,8 +3827,8 @@ msgstr "Версія {}"
 msgid "Copy version"
 msgstr "Копіювати версію"
 
-msgid "Keyboard mapper with layers, rules, macros and popups."
-msgstr "Мапер клавіатури із шарами, правилами, макросами та спливними меню."
+msgid "A keyboard control deck for your computer."
+msgstr "Пульт керування комп’ютером із клавіатури."
 
 msgid "License: {}"
 msgstr "Ліцензія: {}"
@@ -3836,14 +3836,14 @@ msgstr "Ліцензія: {}"
 msgid "Documentation"
 msgstr "Документація"
 
-msgid "About Tecloid"
-msgstr "Про Tecloid"
+msgid "Left Hand Control keymap"
+msgstr "Карта клавіш Left Hand Control"
 
 msgid "Press F1 anywhere in this window to open documentation for the current screen."
 msgstr "Натисніть F1 будь-де в цьому вікні, щоб відкрити документацію для поточного екрана."
 
-msgid "Project"
-msgstr "Проєкт"
+msgid "Links"
+msgstr "Посилання"
 
 msgid "Source code on GitHub"
 msgstr "Вихідний код на GitHub"

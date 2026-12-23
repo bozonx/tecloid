@@ -6,6 +6,7 @@ New entries go under `[Unreleased]`; `cargo release` turns it into a dated versi
 
 ## [Unreleased]
 - Added a documentation link to the new keymap dialog when creating a bundled keymap with documentation (such as Left Hand Control).
+- Simplified the About tab in Settings into a single Links card with the tagline and links to documentation, Left Hand Control, source code, and issue tracker.
 
 ## [0.5.0] - 2026-12-21
 - Added a native Arch Linux `.pkg.tar.zst` release package (`sudo pacman -U ./tecloid-*.pkg.tar.zst`) with automatic udev and `uinput` setup alongside `.deb`, `.rpm`, and `.tar.gz`.

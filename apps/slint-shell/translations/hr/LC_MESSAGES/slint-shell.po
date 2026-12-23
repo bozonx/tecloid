@@ -3817,8 +3817,8 @@ msgstr "Verzija {}"
 msgid "Copy version"
 msgstr "Kopiraj verziju"
 
-msgid "Keyboard mapper with layers, rules, macros and popups."
-msgstr "Maper tipkovnice sa slojevima, pravilima, makroima i skočnim izbornicima."
+msgid "A keyboard control deck for your computer."
+msgstr "Upravljačka ploča računala s tipkovnice."
 
 msgid "License: {}"
 msgstr "Licenca: {}"
@@ -3826,14 +3826,14 @@ msgstr "Licenca: {}"
 msgid "Documentation"
 msgstr "Dokumentacija"
 
-msgid "About Tecloid"
-msgstr "O aplikaciji Tecloid"
+msgid "Left Hand Control keymap"
+msgstr "Mapa tipki Left Hand Control"
 
 msgid "Press F1 anywhere in this window to open documentation for the current screen."
 msgstr "Pritisnite F1 bilo gdje u ovom prozoru za otvaranje dokumentacije za trenutni zaslon."
 
-msgid "Project"
-msgstr "Projekt"
+msgid "Links"
+msgstr "Poveznice"
 
 msgid "Source code on GitHub"
 msgstr "Izvorni kod na GitHubu"

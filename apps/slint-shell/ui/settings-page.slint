@@ -1075,34 +1075,22 @@ export component SettingsPage inherits PageLayout {
                                 }
                             }
                         }
-                        Text { text: @tr("Keyboard mapper with layers, rules, macros and popups."); color: Theme.text; wrap: word-wrap; max-width: Theme.text-column; }
+                        Text { text: @tr("A keyboard control deck for your computer."); color: Theme.text; wrap: word-wrap; max-width: Theme.text-column; }
                         Text { text: @tr("License: {}", "GPL-3.0-or-later"); color: Theme.muted; font-size: Theme.font-body; wrap: word-wrap; }
                     }
                     TitledCard {
-                        title: @tr("Documentation");
+                        title: @tr("Links");
                         VerticalLayout {
                             spacing: Theme.space-s;
                             alignment: start;
                             vertical-stretch: 0;
-                            HorizontalLayout { alignment: start; LinkButton { text: @tr("About Tecloid"); clicked => { SettingsEditor.open-doc("about"); } } }
-                            HorizontalLayout { alignment: start; LinkButton { text: @tr("Keymaps"); clicked => { SettingsEditor.open-doc("keymaps"); } } }
-                            HorizontalLayout { alignment: start; LinkButton { text: @tr("Rules"); clicked => { SettingsEditor.open-doc("rules"); } } }
-                            HorizontalLayout { alignment: start; LinkButton { text: @tr("Layers"); clicked => { SettingsEditor.open-doc("layers"); } } }
-                            HorizontalLayout { alignment: start; LinkButton { text: @tr("Actions"); clicked => { SettingsEditor.open-doc("actions"); } } }
-                            HorizontalLayout { alignment: start; LinkButton { text: @tr("Settings"); clicked => { SettingsEditor.open-doc("settings"); } } }
-                        }
-                        Divider {}
-                        Text { text: @tr("Press F1 anywhere in this window to open documentation for the current screen."); color: Theme.muted; font-size: Theme.font-body; wrap: word-wrap; max-width: Theme.text-column; }
-                    }
-                    TitledCard {
-                        title: @tr("Project");
-                        VerticalLayout {
-                            spacing: Theme.space-s;
-                            alignment: start;
-                            vertical-stretch: 0;
+                            HorizontalLayout { alignment: start; LinkButton { text: @tr("Documentation"); clicked => { SettingsEditor.open-doc(""); } } }
+                            HorizontalLayout { alignment: start; LinkButton { text: @tr("Left Hand Control keymap"); clicked => { SettingsEditor.open-doc("lhc"); } } }
                             HorizontalLayout { alignment: start; LinkButton { text: @tr("Source code on GitHub"); clicked => { SettingsEditor.open-repo(); } } }
                             HorizontalLayout { alignment: start; LinkButton { text: @tr("Report an issue"); clicked => { SettingsEditor.open-issues(); } } }
                         }
+                        Divider {}
+                        Text { text: @tr("Press F1 anywhere in this window to open documentation for the current screen."); color: Theme.muted; font-size: Theme.font-body; wrap: word-wrap; max-width: Theme.text-column; }
                     }
                 }
             }

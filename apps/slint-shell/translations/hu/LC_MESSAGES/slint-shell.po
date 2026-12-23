@@ -3794,8 +3794,8 @@ msgstr "Verzió: {}"
 msgid "Copy version"
 msgstr "Verzió másolása"
 
-msgid "Keyboard mapper with layers, rules, macros and popups."
-msgstr "Billentyűzetleképező rétegekkel, szabályokkal, makrókkal és felugró ablakokkal."
+msgid "A keyboard control deck for your computer."
+msgstr "Billentyűzetes vezérlőpult a számítógépéhez."
 
 msgid "License: {}"
 msgstr "Licenc: {}"
@@ -3803,14 +3803,14 @@ msgstr "Licenc: {}"
 msgid "Documentation"
 msgstr "Dokumentáció"
 
-msgid "About Tecloid"
-msgstr "A Tecloid névjegye"
+msgid "Left Hand Control keymap"
+msgstr "Left Hand Control billentyűkiosztás"
 
 msgid "Press F1 anywhere in this window to open documentation for the current screen."
 msgstr "Nyomja meg az F1 billentyűt bárhol ebben az ablakban az aktuális képernyő dokumentációjának megnyitásához."
 
-msgid "Project"
-msgstr "Projekt"
+msgid "Links"
+msgstr "Hivatkozások"
 
 msgid "Source code on GitHub"
 msgstr "Forráskód a GitHubon"
