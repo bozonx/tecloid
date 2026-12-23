@@ -589,6 +589,18 @@ pub(super) fn bind(ui: &SettingsWindow, document: &Rc<Document>) {
     library.set_bundled_names(super::strings(
         BUNDLED.iter().map(|bundled| bundled.display_name()),
     ));
+    library.set_bundled_doc_slugs(super::strings(
+        BUNDLED
+            .iter()
+            .map(|bundled| bundled.doc_slug.unwrap_or_default().to_owned()),
+    ));
+    on!(ui, library.on_open_doc, doc = document => |_ui, slug| {
+        let language = crate::i18n::Language::resolve(doc.read().settings().locale);
+        let url = crate::docs::url(language, &slug);
+        if let Err(error) = tecloid_core::platform::open_url(&url) {
+            log::warn!("open documentation {url}: {error}");
+        }
+    });
 
     let result = refresh(ui, document, &mut state.borrow_mut()).map(|()| Msg::None);
     report(ui, &state, result);

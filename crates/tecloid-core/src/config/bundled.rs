@@ -9,20 +9,24 @@ use super::{keymap_file, model::KeymapPreset};
 #[derive(Debug, PartialEq, Eq)]
 pub struct BundledKeymap {
     pub name: &'static str,
+    pub doc_slug: Option<&'static str>,
     text: &'static str,
 }
 
 macro_rules! bundled {
-    ($($name:literal),* $(,)?) => {
+    ($($name:literal $(=> $doc_slug:literal)?),* $(,)?) => {
         &[$(BundledKeymap {
             name: $name,
+            doc_slug: bundled!(@opt $($doc_slug)?),
             text: include_str!(concat!("../../assets/", $name, ".json")),
         }),*]
     };
+    (@opt $slug:literal) => { Some($slug) };
+    (@opt) => { None };
 }
 
 /// Bundled keymaps in the order the library offers them.
-pub const BUNDLED: &[BundledKeymap] = bundled!["lhc1"];
+pub const BUNDLED: &[BundledKeymap] = bundled!["lhc1" => "lhc"];
 
 impl BundledKeymap {
     /// Author's display name, or the asset filename when it is absent or blank.
@@ -60,11 +64,13 @@ mod tests {
         ] {
             let bundled = BundledKeymap {
                 name: "asset_name",
+                doc_slug: None,
                 text,
             };
             assert_eq!(bundled.display_name(), expected);
         }
         assert_eq!(BUNDLED[0].display_name(), "Left Hand Control");
+        assert_eq!(BUNDLED[0].doc_slug, Some("lhc"));
     }
 
     #[test]

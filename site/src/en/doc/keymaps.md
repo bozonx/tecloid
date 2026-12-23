@@ -74,7 +74,7 @@ If something isn't working, check the common causes in [Keymap changes aren't ta
 
 - **Remember to save your work** using the save button or `Ctrl+S`. Unlike application settings, which save automatically, keymaps intentionally use manual saving so you can roll back experiments. You won't lose your work by accident — if you switch to another keymap or quit the app with unsaved changes, a dialog asks whether to save or discard them
 - **Control saving while you experiment.** The right side of the save button [⌄] opens a dropdown menu:
-  - **Save as…** — saves the current version including your edits as a new keymap and switches the editor to it
+  - **Save as…** (`Ctrl+Shift+S`) — saves the current version including your edits as a new keymap and switches the editor to it
   - **Reset current changes** — reverts all unsaved edits back to the last saved version
 - **Duplicate keymaps through the UI, not by copying files.** If you want to build a new keymap based on an existing one, don't manually copy the JSON file in your file manager — choose **Duplicate…** in the card's `…` menu and give the new keymap a name
 

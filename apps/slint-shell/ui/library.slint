@@ -2,7 +2,7 @@ import { ActionFocus } from "focus.slint";
 import { KeyboardFocus } from "focus.slint";
 import { DragGroups, DragHandle, DropMarker } from "reorder.slint";
 import { PageContent, ScrollView } from "scroll.slint";
-import { FocusRing, ButtonGroup, FormField, InfoTip, InlineTextField, InlineTextArea, IconButton, ConfirmDialog, Divider, MenuSurface, MenuItem, DialogFrame, PageLayout, TooltipText, Card, CardTitle } from "controls.slint";
+import { FocusRing, ButtonGroup, FormField, InfoTip, InlineTextField, InlineTextArea, IconButton, LinkButton, ConfirmDialog, Divider, MenuSurface, MenuItem, DialogFrame, PageLayout, TooltipText, Card, CardTitle } from "controls.slint";
 import { ConditionChoices, ConditionsForm } from "conditions.slint";
 import { AppState } from "app-state.slint";
 import { Theme } from "theme.slint";
@@ -54,6 +54,8 @@ export global KeymapLibrary {
     in-out property <string> create-description;
     /// Keymaps shipped with the application, offered as templates.
     in property <[string]> bundled-names;
+    /// Documentation page slugs for `bundled-names` (empty when none).
+    in property <[string]> bundled-doc-slugs;
     in-out property <KeymapSource> create-source: KeymapSource.empty;
     /// Index of the source in `names` (copy) or `bundled-names` (bundled).
     in-out property <int> create-copy-index: 0;
@@ -124,6 +126,14 @@ export global KeymapLibrary {
     callback set-rule-enabled(int, bool);
     /// Add the ready-made rule "no keymap while game mode is on".
     callback add-game-rule();
+    callback open-doc(string);
+
+    public pure function create-doc-slug() -> string {
+        if self.create-source == KeymapSource.bundled && self.create-copy-index >= 0 && self.create-copy-index < self.bundled-doc-slugs.length {
+            return self.bundled-doc-slugs[self.create-copy-index];
+        }
+        return "";
+    }
 
     pure function create-base(source: KeymapSource) -> string {
         if source == KeymapSource.bundled && self.create-copy-index < self.bundled-names.length {
@@ -750,6 +760,13 @@ export component LibraryDialogOverlay inherits Rectangle {
             }
             Text { text: @tr("Description (optional)"); color: Theme.text; }
             TextEdit { text <=> KeymapLibrary.create-description; accessible-label: @tr("Description"); height: 120px; }
+            if KeymapLibrary.create-doc-slug() != "": HorizontalLayout {
+                alignment: start;
+                LinkButton {
+                    text: @tr("Documentation");
+                    clicked => { KeymapLibrary.open-doc(KeymapLibrary.create-doc-slug()); }
+                }
+            }
         }
         if KeymapLibrary.dialog == LibraryDialog.rule: ScrollView {
             viewport-width: self.visible-width;
