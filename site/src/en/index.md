@@ -1,5 +1,6 @@
 ---
-title: Tecloid
+title: Tecloid — GUI Keyboard & Mouse Remapper for Linux & Windows
+titleTemplate: false
 layout: landing
 description: A keyboard mapper with layers, macros, popup action and emoji menus, a convenient user interface, and cross-platform keymaps.
 
