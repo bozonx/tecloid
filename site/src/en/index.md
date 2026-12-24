@@ -12,8 +12,8 @@ blocks:
     glow: true
     eyebrow: Keyboard Mapper · Linux & Windows
     title: 'Tecloid — a keyboard <span class="ln-accent">control deck</span> for your computer'
-    text: Remap keys on keyboards, mice, and other input devices, build layers and macros, and type UTF symbols, emoji, and snippets regardless of your keyboard layout. Remap your application shortcuts and create powerful cross-platform keymaps in a convenient user interface.
-    note: GPL-3.0 · KDE Wayland, GNOME Wayland, Cinnamon X11 & Windows 11 · Written in Rust and Slint.
+    text: Remap keys on keyboards, mice, and other devices; build layers with convenient OS and app shortcuts; type UTF symbols regardless of your language layout; insert emoji and snippets; create powerful cross-platform keymaps in a convenient user interface.
+    note: GPL-3.0 · KDE, GNOME, Cinnamon, Windows · Written in Rust and Slint.
     image:
       src: /media/mascot.webp
       alt: Tecloid mascot — a keyboard hand with keycaps and trackballs
@@ -46,17 +46,17 @@ blocks:
         title: Layers and triggers
         text: Single and double tap handling, layer activation by holding a key or chord, any key combinations, and fine-grained tuning for individual rules
       - icon: fa6-solid:language
-        title: Insert any symbols and text
-        text: Bind shortcuts to insert symbols that are not even on your language layout. Insert emoji and text snippets from a visual popup menu
-      - icon: fa6-solid:pen-nib
-        title: Advanced text editor in any text field
-        text: Built-in text-editing macros turn even the simplest text editor or an ordinary browser text field into an advanced editor, and unified <code>Ctrl+C</code> and <code>Ctrl+V</code> work the same way in Linux terminals too.
+        title: Insert any symbols, emoji, and text
+        text: Any symbols — even those not on your keyboard — UTF symbols, emoji, and text snippets can be entered either by pressing an assigned key or shortcut, or via a popup menu where you can pick them visually
       - icon: fa6-solid:sliders
         title: Separate rules for different languages
-        text: Scope rules so they only trigger when a specific language layout is active. For example, replace the straight apostrophe in English QWERTY with a typographic <code>’</code>
+        text: Scope rules so they only trigger when a specific language layout is active. For example, replace the straight apostrophe in the English QWERTY layout with the officially recommended `’`
+      - icon: fa6-solid:pen-nib
+        title: Powerful macros
+        text: Built-in text-editing macros turn even the simplest text editor — or even an ordinary browser text field — into an advanced text editor.
       - icon: fa6-solid:desktop
         title: Cross-platform system actions
-        text: Many system functions are wrapped into cross-platform actions — switching virtual desktops, controlling volume, screen brightness, and more. No need to maintain a separate keymap for each OS
+        text: Many system functions are wrapped into cross-platform actions — switching virtual desktops, controlling volume, screen brightness, and more. No need to maintain a separate keymap for each OS. Also solves the long-standing copy-and-paste issue in Linux terminals
       - icon: fa6-solid:keyboard
         title: Any keyboards and mouse buttons
         text: Tecloid works with built-in laptop keyboards, traditional and split keyboards, macropads, and extra mouse buttons
@@ -74,7 +74,7 @@ blocks:
         text: The ideal balance between configuration power and user interface. Manage your keymap library, rules, layers, emoji menus, and quick actions in a convenient editor.
         bullets:
           - Edits apply on the fly
-          - Wide room for experimentation
+          - Unlimited room for experimentation
           - Cross-platform keymaps that work identically on Linux and Windows
           - Standardized keymaps you can share online and import from other users
         image:
@@ -95,8 +95,7 @@ blocks:
           - Insert your favorite emoji
           - Any UTF symbols — mathematical, scientific, financial, typographic
           - Insert snippets in two keystrokes — frequent phrases, customer reply templates, prompts for AI agents
-          - One consistent menu of system commands across different OSes and laptops — volume, brightness, microphone, clipboard history, and more
-          - The bundled Left Hand Control keymap includes a ready-made page of semantic emoji using Ivan K’s MarkEmo method for effective work with texts and task lists
+          - One consistent menu of system commands across different OSes — volume, brightness, microphone, clipboard history, and anything else you assign to it
         image:
           video: /media/feature-popups.mp4
           poster: /media/feature-popups-poster.webp
@@ -110,11 +109,8 @@ blocks:
           - text: Quick actions
             link: /en/doc/quick-actions
             variant: alt
-          - text: MarkEmo method
-            link: /en/doc/markemo
-            variant: ghost
       - badge: Bundled Ergonomic Method
-        title: Left-hand computer control and text editing with Left Hand Control
+        title: Left Hand Control — left-hand computer control and text editing
         text: Ivan K’s built-in Left Hand Control (LHC) keymap turns your keyboard into a computer control deck and turns even the simplest text editor into a professional one. It is a complete rethink of how you work with a computer and text — packed with improvements that boost both productivity and comfort, reduce fatigue, and help you stay in flow.
         bullets:
           - Your left hand controls the computer and edits text, while your right hand stays on the mouse and moves to the keyboard only to type
@@ -128,7 +124,7 @@ blocks:
           alt: Comparison between standard workflow with constant right-hand travel between mouse and keyboard vs Left Hand Control with left-hand control zone and right hand on mouse
           fit: contain
         actions:
-          - text: About Left Hand Control
+          - text: Learn more
             link: /en/doc/lhc
             variant: brand
           - text: Gradual learning plan
@@ -144,12 +140,11 @@ blocks:
     text: All tools in one application — without programmable hardware lock-in and without external workarounds for text input.
     stickyHead: false
     rowsLabel: Capability
-    note: Comparison reflects built-in out-of-the-box capabilities without third-party scripts or add-ons.
+    note: Comparison reflects built-in out-of-the-box capabilities without third-party scripts or add-ons. See the [detailed comparison](/en/doc/comparison).
     columns:
       - title: Tecloid
         text: Desktop mapper with GUI
         featured: true
-        badge: All-in-one
       - title: Vial / QMK
         text: Keyboard firmware
       - title: KMonad / Kanata
@@ -162,10 +157,10 @@ blocks:
         label: Built-in laptop keyboards and any standard keyboards
         values: [true, false, true]
       - group: Hardware
-        label: Mouse buttons in rules and layers
+        label: Mouse buttons
         values: [true, false, Partial]
       - group: Hardware
-        label: Programs the keyboard hardware itself
+        label: Keyboard programming
         values: [false, true, false]
       - group: Usability & features
         label: Native graphical editor for rules and layers
@@ -177,14 +172,14 @@ blocks:
         label: On-screen popup menus for emoji and quick actions
         values: [true, false, false]
       - group: Usability & features
-        label: Rule conditions by active window and language layout
+        label: Rule conditions by language layout
         values: [true, false, Via external tools]
       - group: Usability & features
         label: Cross-platform system actions (windows, desktops, volume)
         values: [true, Limited, Via external tools]
       - group: Platforms
         label: Layout-independent punctuation and symbols
-        values: [true, false, Difficult]
+        values: [true, false, With limitations]
       - group: Platforms
         label: Shared keymap format for Linux and Windows
         values: [true, true, Partial]
@@ -268,10 +263,10 @@ blocks:
       - question: Do I have to learn the Left Hand Control keymap to use Tecloid?
         answer: Not at all. Tecloid is a general-purpose keyboard mapper. You can create your own keymap or download any other one from the internet.
         open: true
-      - question: Is it safe to use a mapper? Why can antivirus tools flag mappers as unsafe?
+      - question: Why can antivirus tools flag mappers as unsafe?
         answer: Any keyboard mapper intercepts keyboard events, so antivirus tools and SmartScreen treat such utilities more strictly than usual. Safety is ensured by Tecloid’s principles — the source code is fully open under GPL-3.0, the app makes no network requests, does not log keystrokes to disk, and does not load third-party plugins.
       - question: Which Linux desktop environments are supported?
-        answer: Officially tested and supported are <strong>KDE Plasma 6 on Wayland</strong> (direct UTF-8 input via EIS starts with KWin 6.8), <strong>GNOME 46+ on Wayland</strong> (with the bundled Tecloid extension), and <strong>Cinnamon on X11</strong> (Linux Mint). On many other distributions not yet officially supported, much will still work — issues usually arise with text insertion and some minor features. See the <a href="/en/doc/os-support">OS and desktop environment matrix</a> for details.
+        answer: Officially tested and supported are **KDE Plasma 6 on Wayland** (direct UTF-8 input via EIS starts with KWin 6.8), **GNOME 46+ on Wayland** (with the bundled Tecloid extension), and **Cinnamon on X11** (Linux Mint). On many other distributions not yet officially supported, much will still work — issues usually arise with text insertion and some minor features. See the [OS and desktop environment matrix](/en/doc/os-support) for details.
       - question: What are the specifics of the Windows 11 version?
         answer: All features work on Windows 11, but due to Windows limitations you cannot select individual devices for remapping — all devices are selected together. Also, the mapper does not work in elevated administrator windows unless run as administrator.
       - question: Is macOS supported?
