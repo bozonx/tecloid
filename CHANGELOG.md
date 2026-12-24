@@ -5,6 +5,8 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 New entries go under `[Unreleased]`; `cargo release` turns it into a dated version section.
 
 ## [Unreleased]
+- `Control` is now accepted as a case-insensitive alias for `Ctrl` in triggers and action chords and normalized to `Ctrl` when saved.
+- Fixed pressing Enter in the ActionPicker trigger/action input field not applying the value and closing the dialog.
 
 ## [0.6.0] - 2026-12-24
 - Linux Bluetooth and other input devices without udev `by-id`/`by-path` symlinks are now stored by stable hardware identity (`evdev:` id) instead of raw `/dev/input/eventN` paths, so they stay selected and reconnect automatically after sleeping or power-cycling.
