@@ -51,12 +51,12 @@ blocks:
       - icon: fa6-solid:sliders
         title: Separate rules for different languages
         text: Scope rules so they only trigger when a specific language layout is active. For example, replace the straight apostrophe in the English QWERTY layout with the officially recommended `’`
-      - icon: fa6-solid:pen-nib
-        title: Powerful macros
-        text: Built-in text-editing macros turn even the simplest text editor — or even an ordinary browser text field — into an advanced text editor.
       - icon: fa6-solid:desktop
         title: Cross-platform system actions
         text: Many system functions are wrapped into cross-platform actions — switching virtual desktops, controlling volume, screen brightness, and more. No need to maintain a separate keymap for each OS. Also solves the long-standing copy-and-paste issue in Linux terminals
+      - icon: fa6-solid:pen-nib
+        title: Powerful macros
+        text: Built-in text-editing macros turn even the simplest text editor — or even an ordinary browser text field — into an advanced text editor.
       - icon: fa6-solid:keyboard
         title: Any keyboards and mouse buttons
         text: Tecloid works with built-in laptop keyboards, traditional and split keyboards, macropads, and extra mouse buttons
