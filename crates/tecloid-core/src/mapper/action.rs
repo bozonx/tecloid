@@ -167,6 +167,7 @@ mod tests {
     fn parse_modifier_aliases() {
         assert_eq!(parse_modifier("Ctrl"), Some(KeyCode::KEY_LEFTCTRL));
         assert_eq!(parse_modifier("ControlLeft"), Some(KeyCode::KEY_LEFTCTRL));
+        assert_eq!(parse_modifier("Control"), Some(KeyCode::KEY_LEFTCTRL));
         assert_eq!(parse_modifier("ControlRight"), Some(KeyCode::KEY_RIGHTCTRL));
         assert_eq!(parse_modifier("Shift"), Some(KeyCode::KEY_LEFTSHIFT));
         assert_eq!(parse_modifier("ShiftLeft"), Some(KeyCode::KEY_LEFTSHIFT));
@@ -181,7 +182,7 @@ mod tests {
 
     #[test]
     fn parse_unknown_modifier_returns_none() {
-        for token in ["Cmd", "AltGr", "Control", "Super", "Win"] {
+        for token in ["Cmd", "AltGr", "Super", "Win"] {
             assert!(parse_modifier(token).is_none());
         }
     }

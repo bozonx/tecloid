@@ -323,6 +323,9 @@ pub const CATEGORIES: &[&[&str]] = &[
 
 /// Canonical spelling of a physical key or side-neutral modifier.
 pub fn canonical_key(value: &str) -> Option<&'static str> {
+    if value.eq_ignore_ascii_case("Control") {
+        return Some("Ctrl");
+    }
     CATEGORIES
         .iter()
         .flat_map(|keys| keys.iter())
@@ -556,6 +559,7 @@ mod tests {
         assert!(valid_trigger("ControlLeft+KeyA"));
         assert!(valid_trigger("ShiftLeft+ControlRight"));
         assert!(valid_trigger("Ctrl+KeyA"));
+        assert!(valid_trigger("Control+KeyA"));
         assert!(!valid_trigger("Ctrl+ControlLeft"));
         assert!(valid_trigger("ControlLeft + KeyA"));
         assert!(!valid_trigger("KeyA+"));
@@ -565,7 +569,6 @@ mod tests {
             "MouseLeft",
             "MouseRight",
             "MouseMiddle",
-            "Control+KeyA",
             "Super+KeyA",
             "Win+KeyA",
             "AltGr+KeyA",
@@ -595,10 +598,19 @@ mod tests {
     #[test]
     fn modifier_names() {
         assert_eq!(modifier_key("Ctrl"), Some("ControlLeft"));
+        assert_eq!(modifier_key("Control"), Some("ControlLeft"));
         assert_eq!(modifier_key("MetaRight"), Some("MetaRight"));
-        for token in [
-            "Control", "Super", "Win", "Cmd", "AltGr", "CapsLock", "KeyA",
-        ] {
+        assert_eq!(
+            normalize_trigger("Control+KeyQ").as_deref(),
+            Some("Ctrl+KeyQ")
+        );
+        assert_eq!(
+            normalize_chord("Control+KeyC").as_deref(),
+            Some("Ctrl+KeyC")
+        );
+        assert!(!valid_trigger("Control+ControlLeft"));
+        assert!(!valid_trigger("Control+Ctrl"));
+        for token in ["Super", "Win", "Cmd", "AltGr", "CapsLock", "KeyA"] {
             assert_eq!(modifier_key(token), None);
         }
     }
