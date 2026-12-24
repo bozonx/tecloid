@@ -13,6 +13,8 @@ themeConfig:
             link: ''
           - text: 'About Tecloid'
             link: 'about'
+          - text: 'Comparison with alternatives'
+            link: 'comparison'
           - text: 'Glossary'
             link: 'glossary'
           - text: 'Installation'

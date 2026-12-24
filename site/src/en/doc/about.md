@@ -43,6 +43,8 @@ Popular features include:
 
 ## How Tecloid compares to other mappers
 
+For a full side-by-side feature table and guidance on when to pick each tool, see [Tecloid vs Kanata, KMonad, Input Remapper, and QMK / Vial](./comparison).
+
 Let's look at a few well-known alternatives.
 
 ### Vial
