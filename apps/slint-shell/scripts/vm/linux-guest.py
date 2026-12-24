@@ -641,7 +641,9 @@ def cmd_receive(args):
     command = (["zenity", "--entry", f"--title={title}", "--text=Mapper output"]
                if desktop() in ("gnome", "cinnamon")
                else ["kdialog", "--title", title, "--inputbox", "Mapper output"])
-    result = subprocess.run(command, capture_output=True)
+    # QEMU's virtual GPU may trigger slow Vulkan/EGL probing in GTK 4.
+    env = {**os.environ, "GSK_RENDERER": "cairo"} if command[0] == "zenity" else None
+    result = subprocess.run(command, capture_output=True, env=env)
     if result.stderr:
         print(result.stderr.decode("utf-8", errors="replace"), file=sys.stderr)
     # kdialog/zenity append one framing newline; preserve all user data before it.
