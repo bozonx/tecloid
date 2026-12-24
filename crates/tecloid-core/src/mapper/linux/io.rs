@@ -17,7 +17,7 @@ use evdev::uinput::VirtualDevice;
 use evdev::{AttributeSet, Device, EventType, InputEvent, KeyCode, KeyEvent, RelativeAxisCode};
 use std::collections::{HashMap, HashSet};
 use std::os::unix::io::{AsRawFd, BorrowedFd};
-use std::path::{Path, PathBuf};
+use std::path::PathBuf;
 use std::sync::atomic::{AtomicU64, Ordering};
 use std::sync::mpsc;
 use std::sync::{Arc, Mutex, OnceLock};
@@ -681,7 +681,8 @@ impl MultiDeviceLoopDriver {
         let Some(path) = self.mouse_path.clone() else {
             return;
         };
-        let node = super::capabilities::sysfs_device(Path::new(&path))
+        let node = super::devices::resolve_device_path(&path)
+            .and_then(|resolved| super::capabilities::sysfs_device(&resolved))
             .and_then(|device| std::fs::canonicalize(device).ok());
         if node.is_some() && node == self.mouse_refused {
             return;
@@ -699,13 +700,16 @@ impl MultiDeviceLoopDriver {
     /// Open, check and grab the mouse at `path`.
     fn attach_mouse(&mut self, path: &str) -> super::super::mouse::MouseStatus {
         use super::super::mouse::MouseStatus;
+        let Some(resolved) = super::devices::resolve_device_path(path) else {
+            return MouseStatus::Missing;
+        };
         // Known from sysfs not to fit: not opened at all.
-        if super::capabilities::of_path(Path::new(path))
+        if super::capabilities::of_path(&resolved)
             .is_ok_and(|capabilities| capabilities.mouse().is_err())
         {
             return MouseStatus::Unsupported;
         }
-        let mut mouse = match Device::open(path) {
+        let mut mouse = match Device::open(&resolved) {
             Ok(mouse) => mouse,
             Err(error) => return MouseStatus::from_error(&error),
         };
@@ -778,7 +782,10 @@ impl SelectedNode {
     ) -> Result<(Device, Option<VirtualDevice>, u64), super::super::mouse::MouseStatus> {
         use super::super::mouse::MouseStatus;
         use crate::config::model::DeviceRole;
-        let path = Path::new(&self.path);
+        let Some(resolved) = super::devices::resolve_device_path(&self.path) else {
+            return Err(MouseStatus::Missing);
+        };
+        let path = resolved.as_path();
         if super::is_own_pointer(path) {
             return Err(MouseStatus::Unsupported);
         }
@@ -1491,6 +1498,7 @@ fn dispatch_dbus_call(conn: &zbus::blocking::Connection, call: &DbusCall) -> zbu
 #[cfg(test)]
 mod tests {
     use super::*;
+    use std::path::Path;
 
     /// Records calls; the first one blocks until released, like a hung
     /// D-Bus service.

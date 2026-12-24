@@ -5,6 +5,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 New entries go under `[Unreleased]`; `cargo release` turns it into a dated version section.
 
 ## [Unreleased]
+- Linux Bluetooth and other input devices without udev `by-id`/`by-path` symlinks are now stored by stable hardware identity (`evdev:` id) instead of raw `/dev/input/eventN` paths, so they stay selected and reconnect automatically after sleeping or power-cycling.
 - Linux packages (`.deb`, `.rpm`, `.pkg.tar.zst`) now install the GNOME Shell extension system-wide into `/usr/share/gnome-shell/extensions/tecloid@bozonx.dev/` automatically, removing the manual `install-gnome-extension.sh` step.
 - Fixed text insertion on GNOME 46 when the clipboard already contains data.
 - Added a documentation link to the new keymap dialog when creating a bundled keymap with documentation (such as Left Hand Control).

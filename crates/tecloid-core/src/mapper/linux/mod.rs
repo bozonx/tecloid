@@ -2,7 +2,7 @@
 //! emits through uinput.
 
 pub(crate) mod capabilities;
-mod devices;
+pub(super) mod devices;
 mod io;
 
 /// The application that had focus when a popup was opened.
@@ -611,7 +611,7 @@ fn run(
     reconnect_loop(
         &stop,
         &device_path,
-        || Device::open(&device_path),
+        || open_device_id(&device_path),
         |device| DeviceIdentity::at(device, &device_path),
         |device| {
             run_device(
@@ -735,8 +735,15 @@ fn set_waiting(waiting: &AtomicBool, value: bool) {
     }
 }
 
+fn open_device_id(id: &str) -> std::io::Result<Device> {
+    let path = devices::resolve_device_path(id)
+        .ok_or_else(|| std::io::Error::from(std::io::ErrorKind::NotFound))?;
+    Device::open(path)
+}
+
 fn stable_device_path(path: &str) -> bool {
     std::path::Path::new(path).parent() == Some(std::path::Path::new(devices::BY_ID_DIR))
+        || crate::mapper::devices::is_evdev_id(path)
 }
 
 impl DeviceIdentity {

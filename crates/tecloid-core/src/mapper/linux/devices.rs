@@ -4,7 +4,9 @@
 use super::capabilities::Capabilities;
 use super::{VIRTUAL_DEVICE_NAME, VIRTUAL_POINTER_NAME};
 use crate::mapper::InputDevice;
-use crate::mapper::devices::{AccessHint, DeviceDiscovery, PhysicalGroup, UnavailableDevice};
+use crate::mapper::devices::{
+    AccessHint, DeviceDiscovery, EvdevId, PhysicalGroup, UnavailableDevice,
+};
 use crate::platform::INPUT_DIR;
 use evdev::Device;
 use std::collections::HashMap;
@@ -40,14 +42,64 @@ fn stable_paths_in<'a>(dirs: impl IntoIterator<Item = &'a Path>) -> HashMap<Path
     out
 }
 
-/// Path to store for `event`: its stable symlink when udev provides one.
-fn stable_path(event: &Path, stable: &HashMap<PathBuf, PathBuf>) -> String {
+/// Stable udev symlink for `event` when one exists.
+fn stable_symlink(event: &Path, stable: &HashMap<PathBuf, PathBuf>) -> Option<String> {
     std::fs::canonicalize(event)
         .ok()
         .and_then(|target| stable.get(&target))
-        .map_or(event, PathBuf::as_path)
-        .to_string_lossy()
-        .into_owned()
+        .map(|link| link.to_string_lossy().into_owned())
+}
+
+/// Path to store for `event`: its stable symlink when udev provides one.
+fn stable_path(event: &Path, stable: &HashMap<PathBuf, PathBuf>) -> String {
+    stable_symlink(event, stable).unwrap_or_else(|| event.to_string_lossy().into_owned())
+}
+
+fn evdev_id_from_sysfs(device: &Path) -> Option<EvdevId> {
+    let text = |name: &str| {
+        std::fs::read_to_string(device.join(name))
+            .map(|text| text.trim().to_owned())
+            .unwrap_or_default()
+    };
+    let bustype = u16::from_str_radix(&text("id/bustype"), 16).ok()?;
+    if bustype == evdev::BusType::BUS_VIRTUAL.0 {
+        return None;
+    }
+    let vendor = u16::from_str_radix(&text("id/vendor"), 16).ok()?;
+    let product = u16::from_str_radix(&text("id/product"), 16).ok()?;
+    let uniq = text("uniq");
+    let name = text("name");
+    if uniq.is_empty() && name.is_empty() {
+        return None;
+    }
+    Some(EvdevId {
+        bustype,
+        vendor,
+        product,
+        uniq,
+        name,
+    })
+}
+
+/// Whether `path` (an `/dev/input/eventN` node or symlink to one) currently
+/// exposes sysfs hardware attributes matching `id`.
+pub(crate) fn path_matches_evdev_id(path: &Path, id: &EvdevId) -> bool {
+    super::capabilities::sysfs_device(path)
+        .and_then(|device| evdev_id_from_sysfs(&device))
+        .is_some_and(|found| found == *id)
+}
+
+/// Resolve a stored Linux device id to an openable filesystem path.
+/// Absolute paths are returned as-is; `evdev:` ids are matched against
+/// `/dev/input/event*` via sysfs without opening any device node.
+pub(crate) fn resolve_device_path(id: &str) -> Option<PathBuf> {
+    let Some(evdev_id) = EvdevId::parse(id) else {
+        return Some(PathBuf::from(id));
+    };
+    event_paths(Path::new(INPUT_DIR))
+        .ok()?
+        .into_iter()
+        .find(|path| path_matches_evdev_id(path, &evdev_id))
 }
 
 /// Group direct USB devices by their nearest USB device ancestor, retaining
@@ -103,6 +155,7 @@ struct ProbedDevice {
     access_denied: bool,
     access_hint: Option<AccessHint>,
     hid_keyboard: bool,
+    hardware_id: Option<EvdevId>,
 }
 
 /// Describe the node at `path` from sysfs, without opening it: opening runs
@@ -149,21 +202,39 @@ fn probe_sysfs(path: &Path) -> std::io::Result<ProbedDevice> {
         access_denied,
         access_hint,
         hid_keyboard,
+        hardware_id: evdev_id_from_sysfs(&device),
     })
 }
 
 fn probe_open(path: &Path) -> std::io::Result<ProbedDevice> {
     let dev = Device::open(path)?;
-    let name = dev.name().unwrap_or("(unknown)").to_string();
+    let raw_name = dev.name().unwrap_or("").trim().to_owned();
+    let name = if raw_name.is_empty() {
+        "(unknown)".to_string()
+    } else {
+        raw_name.clone()
+    };
+    let id = dev.input_id();
+    let bus_virtual = id.bus_type() == evdev::BusType::BUS_VIRTUAL;
+    let uniq = dev.unique_name().unwrap_or("").trim().to_owned();
+    let hardware_id =
+        (!bus_virtual && (!uniq.is_empty() || !raw_name.is_empty())).then_some(EvdevId {
+            bustype: id.bus_type().0,
+            vendor: id.vendor(),
+            product: id.product(),
+            uniq,
+            name: raw_name,
+        });
     Ok(ProbedDevice {
         mapper_output: is_mapper_output(path, &name),
         name,
         capabilities: Capabilities::of(&dev),
-        bus_virtual: dev.input_id().bus_type() == evdev::BusType::BUS_VIRTUAL,
+        bus_virtual,
         has_physical_path: dev.physical_path().is_some_and(|path| !path.is_empty()),
         access_denied: false,
         access_hint: None,
         hid_keyboard: false,
+        hardware_id,
     })
 }
 
@@ -302,6 +373,7 @@ fn discover_in(
         paths.len()
     );
     let mut out = DeviceDiscovery::default();
+    let mut probed = Vec::new();
     for path in paths {
         let dev = match open(&path) {
             Ok(dev) => dev,
@@ -344,7 +416,31 @@ fn discover_in(
         if dev.access_denied && !show_denied {
             continue;
         }
-        let path_to_store = stable_path(&path, stable);
+        let symlink = stable_symlink(&path, stable);
+        probed.push((path, dev, symlink, keyboard_issue, mouse_issue));
+    }
+    // Count hardware ids among nodes without udev symlinks so colliding
+    // identical devices stay distinct via their eventN fallback.
+    let mut id_counts: HashMap<EvdevId, usize> = HashMap::new();
+    for (_, dev, symlink, _, _) in &probed {
+        if symlink.is_none()
+            && let Some(id) = dev.hardware_id.as_ref()
+        {
+            *id_counts.entry(id.clone()).or_default() += 1;
+        }
+    }
+    for (path, dev, symlink, keyboard_issue, mouse_issue) in probed {
+        let path_to_store = if let Some(link) = symlink {
+            link
+        } else if let Some(id) = dev
+            .hardware_id
+            .as_ref()
+            .filter(|id| id_counts.get(id) == Some(&1))
+        {
+            id.to_string()
+        } else {
+            path.to_string_lossy().into_owned()
+        };
         // uinput devices get no udev links and usually no physical location.
         let is_virtual =
             dev.bus_virtual || (path_to_store == path.to_string_lossy() && !dev.has_physical_path);
@@ -436,6 +532,7 @@ mod tests {
             access_denied: false,
             access_hint: None,
             hid_keyboard: false,
+            hardware_id: None,
         }
     }
 
@@ -664,5 +761,109 @@ mod tests {
         );
         // Missing directories are skipped.
         assert!(stable_paths_in([root.join("absent").as_path()]).is_empty());
+    }
+
+    #[test]
+    fn devices_without_udev_links_use_evdev_id_unless_ambiguous_or_virtual() {
+        use crate::mapper::devices::EvdevId;
+
+        let bt_kbd = EvdevId {
+            bustype: 0x0005,
+            vendor: 0x05ac,
+            product: 0x022c,
+            uniq: "aa:bb:cc:dd:ee:ff".into(),
+            name: "Bluetooth 3.0 Keyboard".into(),
+        };
+        let bt_media = EvdevId {
+            name: "Bluetooth 3.0 Keyboard Consumer Control".into(),
+            ..bt_kbd.clone()
+        };
+        let dup_id = EvdevId {
+            bustype: 0x0005,
+            vendor: 0x1234,
+            product: 0x5678,
+            uniq: String::new(),
+            name: "Generic BT".into(),
+        };
+        let paths = ["event10", "event11", "event12", "event13", "event14"]
+            .map(|name| PathBuf::from("/x").join(name))
+            .to_vec();
+        let discovery = discover_in(paths, &HashMap::new(), |path| {
+            let name = path.file_name().unwrap().to_str().unwrap();
+            Ok(match name {
+                "event10" => ProbedDevice {
+                    hardware_id: Some(bt_kbd.clone()),
+                    ..device("Bluetooth 3.0 Keyboard", true)
+                },
+                "event11" => ProbedDevice {
+                    hardware_id: Some(bt_media.clone()),
+                    ..device("Bluetooth 3.0 Keyboard Consumer Control", true)
+                },
+                // Two nodes with identical hardware_id fall back to eventN.
+                "event12" | "event13" => ProbedDevice {
+                    hardware_id: Some(dup_id.clone()),
+                    ..device("Generic BT", true)
+                },
+                // Virtual devices never get an evdev: id.
+                _ => ProbedDevice {
+                    bus_virtual: true,
+                    has_physical_path: false,
+                    hardware_id: None,
+                    ..device("Virtual Kbd", true)
+                },
+            })
+        })
+        .unwrap();
+
+        let stored: Vec<&str> = discovery.devices.iter().map(|d| d.path.as_str()).collect();
+        assert_eq!(
+            stored,
+            [
+                bt_kbd.to_string().as_str(),
+                bt_media.to_string().as_str(),
+                "/x/event12",
+                "/x/event13",
+                "/x/event14",
+            ]
+        );
+        assert!(!discovery.devices[0].is_virtual);
+        assert!(discovery.devices[4].is_virtual);
+    }
+
+    #[test]
+    fn evdev_id_from_sysfs_reads_hardware_and_skips_virtual() {
+        let tmp = tempfile::tempdir().unwrap();
+        let write_dev = |dir: &std::path::Path,
+                         bus: &str,
+                         vendor: &str,
+                         product: &str,
+                         uniq: &str,
+                         name: &str| {
+            std::fs::create_dir_all(dir.join("id")).unwrap();
+            std::fs::write(dir.join("id/bustype"), format!("{bus}\n")).unwrap();
+            std::fs::write(dir.join("id/vendor"), format!("{vendor}\n")).unwrap();
+            std::fs::write(dir.join("id/product"), format!("{product}\n")).unwrap();
+            std::fs::write(dir.join("uniq"), format!("{uniq}\n")).unwrap();
+            std::fs::write(dir.join("name"), format!("{name}\n")).unwrap();
+        };
+
+        let bt = tmp.path().join("bt");
+        write_dev(
+            &bt,
+            "0005",
+            "05ac",
+            "022c",
+            "aa:bb:cc:dd:ee:ff",
+            "Bluetooth 3.0 Keyboard",
+        );
+        let id = super::evdev_id_from_sysfs(&bt).unwrap();
+        assert_eq!(
+            id.to_string(),
+            "evdev:0005:05ac:022c/aa:bb:cc:dd:ee:ff/Bluetooth 3.0 Keyboard"
+        );
+
+        let virt = tmp.path().join("virt");
+        write_dev(&virt, "0006", "0000", "0000", "", "Virtual Keyboard");
+        assert_eq!(super::evdev_id_from_sysfs(&virt), None);
     }
 }
