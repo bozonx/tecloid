@@ -82,7 +82,6 @@ def main():
         if args.upgrade_kde:
             vm.ssh("sudo dnf upgrade -y kwin libei kglobalacceld kdecoration 'plasma*' xdg-desktop-portal-kde")
         if "gnomeCommitText" in args.mode:
-            vm.ssh("/usr/share/tecloid/install-gnome-extension.sh")
             enable = (
                 "from gi.repository import Gio; "
                 "s = Gio.Settings.new('org.gnome.shell'); "

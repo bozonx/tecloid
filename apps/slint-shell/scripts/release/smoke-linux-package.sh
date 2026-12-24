@@ -103,13 +103,11 @@ require_file() {
 
 # The expected payload is independent of what the packager actually included.
 extension_uuid=tecloid@bozonx.dev
-extension_source=/usr/share/tecloid/gnome-extension/$extension_uuid
-extension_installer=/usr/share/tecloid/install-gnome-extension.sh
+extension_dir=/usr/share/gnome-shell/extensions/$extension_uuid
 require_file /usr/bin/tecloid 755
-require_file "$extension_installer" 755
 for path in \
-    "$extension_source/metadata.json" \
-    "$extension_source/extension.js" \
+    "$extension_dir/metadata.json" \
+    "$extension_dir/extension.js" \
     "/usr/share/applications/$app_id.desktop" \
     "/usr/share/metainfo/$app_id.metainfo.xml" \
     "/usr/share/icons/hicolor/scalable/apps/$app_id.svg" \
@@ -155,21 +153,6 @@ cp "$fixtures/config.v1.defaults.linux.json" "$config"
 cp "$fixtures/keymap.v1.json" "$keymap"
 chown -R "$test_user" "$test_home"
 sha256sum "$config" "$keymap" > "$work/user-data.sha256"
-
-extension_data="$test_home/extension-data"
-extension_dir="$extension_data/gnome-shell/extensions/$extension_uuid"
-run_extension_installer() {
-    runuser -u "$test_user" -- env HOME="$test_home" XDG_DATA_HOME="$extension_data" \
-        DBUS_SESSION_BUS_ADDRESS="unix:path=$work/no-session" "$extension_installer" "$@"
-}
-run_extension_installer install
-for file in metadata.json extension.js; do
-    expected=$(sha256sum < "$extension_source/$file")
-    actual=$(sha256sum < "$extension_dir/$file")
-    test "$expected" = "$actual" || { echo "GNOME installer changed $file" >&2; exit 1; }
-done
-run_extension_installer uninstall
-test ! -e "$extension_dir"
 
 # Reinstall the same version over the existing installation.
 case "$package" in

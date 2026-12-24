@@ -44,7 +44,10 @@ pub fn probe(path: Option<&str>) -> MouseStatus {
     };
     #[cfg(target_os = "linux")]
     {
-        let node = std::path::Path::new(path);
+        let Some(resolved) = super::linux::devices::resolve_device_path(path) else {
+            return MouseStatus::Missing;
+        };
+        let node = resolved.as_path();
         if !node.exists() {
             return MouseStatus::Missing;
         }

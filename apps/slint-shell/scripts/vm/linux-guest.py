@@ -374,11 +374,9 @@ def cmd_check_install(args):
     paths += [share / f"icons/hicolor/{size}x{size}/apps/{APP_ID}.png"
               for size in (16, 22, 24, 32, 48, 64, 128, 256, 512)]
     if args.packaged:
-        common = Path("/usr/share/tecloid")
-        extension = common / "gnome-extension/tecloid@bozonx.dev"
+        extension = share / "gnome-shell/extensions/tecloid@bozonx.dev"
         paths += [Path("/usr/lib/modules-load.d/tecloid.conf"),
                   Path("/usr/lib/udev/rules.d/60-tecloid.rules"),
-                  common / "install-gnome-extension.sh",
                   extension / "metadata.json", extension / "extension.js"]
         if shutil.which("dpkg-query"):
             paths += [share / "doc/tecloid/copyright", share / "lintian/overrides/tecloid"]
@@ -513,6 +511,8 @@ def cmd_set_text_backend(args):
     config = json.loads(path.read_text(encoding="utf-8"))
     linux = config["settings"]["linux"]
     linux["textMode"] = args.mode
+    if getattr(args, "paste_shortcut", None):
+        linux["pasteShortcut"] = args.paste_shortcut
     if getattr(args, "ydotool_path", None):
         linux["ydotoolPath"] = args.ydotool_path
     path.write_text(json.dumps(config, ensure_ascii=False), encoding="utf-8")
@@ -641,7 +641,9 @@ def cmd_receive(args):
     command = (["zenity", "--entry", f"--title={title}", "--text=Mapper output"]
                if desktop() in ("gnome", "cinnamon")
                else ["kdialog", "--title", title, "--inputbox", "Mapper output"])
-    result = subprocess.run(command, capture_output=True)
+    # QEMU's virtual GPU may trigger slow Vulkan/EGL probing in GTK 4.
+    env = {**os.environ, "GSK_RENDERER": "cairo"} if command[0] == "zenity" else None
+    result = subprocess.run(command, capture_output=True, env=env)
     if result.stderr:
         print(result.stderr.decode("utf-8", errors="replace"), file=sys.stderr)
     # kdialog/zenity append one framing newline; preserve all user data before it.
@@ -1218,6 +1220,7 @@ def main():
     p.add_argument("--timeout", type=float, default=20)
     p = sub.add_parser("set-text-backend")
     p.add_argument("--ydotool-path")
+    p.add_argument("--paste-shortcut", choices=("Shift+Insert",))
     p.add_argument("mode", choices=("libeiOnly", "libeiText", "portalKeycode", "clipboardPaste",
                                     "gnomeCommitText", "ydotool", "xdotool"))
     sub.add_parser("toggle-mapper")

@@ -171,7 +171,7 @@ try {
             if (Test-Path $env:TECLOID_METRICS) {
                 $before = @(Import-Csv $env:TECLOID_METRICS | Where-Object { $_.event -eq 'hidden' -and $_.window -eq $popup }).Count
             }
-            Invoke-Checked $exe @('show', $popup)
+            Send-TestIpc "show $popup"
             # queued alone is insufficient: wait until the UI processed the trigger.
             Wait-Until "$popup shown" {
                 $rows = @(Import-Csv $env:TECLOID_METRICS)

@@ -54,9 +54,10 @@ pub enum DeviceRole {
     Mouse,
 }
 
-/// Whether this build can use the stored device `id` in `role`: an absolute
-/// path, or on Windows the session-wide id of that role. Other valid ids
-/// (another system's devices, unknown schemes) load and name no device.
+/// Whether this build can use the stored device `id` in `role`: on Linux an
+/// absolute path or a parsed `evdev:` id, or on Windows the session-wide id of
+/// that role. Other valid ids (another system's devices, unknown schemes) load
+/// and name no device.
 pub fn local_device_id(id: &str, role: DeviceRole) -> bool {
     if cfg!(target_os = "windows") {
         id == match role {
@@ -64,7 +65,7 @@ pub fn local_device_id(id: &str, role: DeviceRole) -> bool {
             DeviceRole::Mouse => WINDOWS_MOUSE_DEVICE,
         }
     } else {
-        id.len() > 1 && id.starts_with('/')
+        (id.len() > 1 && id.starts_with('/')) || crate::mapper::devices::is_evdev_id(id)
     }
 }
 

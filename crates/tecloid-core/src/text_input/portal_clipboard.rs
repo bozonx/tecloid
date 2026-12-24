@@ -306,7 +306,15 @@ fn event(
                 .ok_or("clipboard owner signal missing identity")?;
             let types = options
                 .get("mime_types")
-                .map(|v| v.try_clone().and_then(Vec::<String>::try_from))
+                .map(|v| {
+                    let value = v.try_clone()?;
+                    // GNOME 46 wraps the MIME array in a one-field tuple.
+                    if matches!(&*value, Value::Structure(_)) {
+                        <(Vec<String>,)>::try_from(value).map(|(types,)| types)
+                    } else {
+                        Vec::<String>::try_from(value)
+                    }
+                })
                 .transpose()
                 .map_err(|e| e.to_string())?
                 .unwrap_or_default();
@@ -622,7 +630,16 @@ mod tests {
         let clipboard = Clipboard::request(&client, &handle).unwrap();
         clipboard.enabled(true);
         let owner = |own| {
-            let options = HashMap::from([("session_is_owner", Value::from(own))]);
+            let types = vec![String::from("text/plain")];
+            let mime_types = if own {
+                Value::from((types,))
+            } else {
+                Value::from(types)
+            };
+            let options = HashMap::from([
+                ("session_is_owner", Value::from(own)),
+                ("mime_types", mime_types),
+            ]);
             server
                 .emit_signal(
                     None::<&str>,
