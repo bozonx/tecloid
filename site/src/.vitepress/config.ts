@@ -30,6 +30,12 @@ export default async () => {
       repo: 'https://github.com/bozonx/tecloid',
       search: { provider: 'local' },
     },
+
+    transformPageData(pageData) {
+      if (!pageData.lastUpdated) {
+        pageData.lastUpdated = Date.now()
+      }
+    },
   }
 
   return defineLandingConfig(config)

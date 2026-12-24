@@ -43,23 +43,9 @@ Popular features include:
 
 ## How Tecloid compares to other mappers
 
-For a full side-by-side feature table and guidance on when to pick each tool, see [Tecloid vs Kanata, KMonad, Input Remapper, and QMK / Vial](./comparison).
+Existing tools typically cover only part of the workflow: programmable keyboard firmware (**QMK / Vial / ZMK**) requires custom hardware and cannot natively type arbitrary UTF-8 symbols or emoji; headless daemons (**Kanata**, **keyd**, **KMonad**, **xremap**) rely on hand-written text configs and run into layout-dependent punctuation issues (especially `.` and `,`) on modern Linux Wayland desktops; and single-OS tools like **Input Remapper** or **AutoHotkey** lock your setup to one platform.
 
-Let's look at a few well-known alternatives.
-
-### Vial
-
-Vial is an excellent, very flexible mapper that supports a lot of great ideas. However, it's designed exclusively for programmable open-source keyboards, so it won't work with standard keyboards or laptop keyboards. It also can't type arbitrary UTF characters or emoji.
-
-### KMonad
-
-A great mapper — in fact, it's where the author of Tecloid and Left Hand Control started, and the bulk of LHC was originally built on it. KMonad operates at the OS level, so it works with any keyboard. It can also run external commands, which lets you type characters and emoji using tools like `xdotool` or `ydotool` on Linux.
-
-The downsides are the lack of a graphical UI (everything is configured in text files) and missing features like conditional rules tied to the active keyboard layout. Most importantly, as Linux distributions moved from X11 to Wayland, typing certain characters stopped working reliably — the biggest pain point being `.` and `,`, which neither `xdotool` nor `ydotool` can type consistently across different keyboard layouts.
-
-### Other mappers
-
-Other mappers, such as Kanata, run into the same limitations. No other single tool combines everything Tecloid offers or lets you fully implement the ideas behind LHC.
+For a full side-by-side feature table, an honest look at where each alternative shines, and guidance on choosing the right tool, see [Tecloid vs Kanata, keyd, Input Remapper, AutoHotkey, and QMK / Vial](./comparison).
 
 ## Tecloid's philosophy and goal
 
@@ -76,7 +62,7 @@ Tecloid's author, Ivan K, encourages rethinking shortcuts across desktop OSes an
 
 And that's where you come in: build keymaps, discuss ideas online, find better solutions, and share your keymaps with others.
 
-## Security and privacy
+## Security and privacy {#security}
 
 Because keyboard mappers intercept and remap keystrokes, some antivirus tools may mistakenly flag them as keyloggers. Here are the security and privacy principles Tecloid follows:
 
