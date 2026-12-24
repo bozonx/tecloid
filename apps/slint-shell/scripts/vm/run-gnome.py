@@ -38,8 +38,9 @@ BRIDGE = "gdbus call --session --dest org.gnome.Shell --object-path /dev/bozonx/
 
 
 def manual_checks(extension_installer, application_remove):
-    checks = tuple((name, f"Удаление: {extension_installer} uninstall, затем {application_remove}. "
-                  "Настройки должны сохраниться.") if name == "removal" else (name, instruction)
+    removal = (f"Удаление: {extension_installer} uninstall, затем {application_remove}. "
+               if extension_installer else f"Удаление: {application_remove}. ") + "Настройки должны сохраниться."
+    checks = tuple((name, removal) if name == "removal" else (name, instruction)
                  for name, instruction in MANUAL_CHECKS)
     return checks[:-1] + (
         ("gnome-bridge", "В GNOME проверь переключение раскладки/рабочего стола и возврат фокуса после Quick actions."),
@@ -70,8 +71,7 @@ def main():
     archive = package.name.endswith(".tar.gz")
     rpm = package.suffix == ".rpm"
     manager = "sudo dnf" if rpm else "sudo apt-get"
-    extension_installer = (f"{INSTALL}/install-gnome-extension.sh" if archive
-                           else "/usr/share/tecloid/install-gnome-extension.sh")
+    extension_installer = f"{INSTALL}/install-gnome-extension.sh" if archive else None
     desktop_share = "~/.local/share" if archive else "/usr/share"
     tray_host = vm.get("tray_extension", None if rpm else "ubuntu-appindicators@ubuntu.com")
     report = Report()
@@ -166,20 +166,21 @@ call("ShowLayerHint", "(su)", "null", 6)
             operation = ("reinstall" if rpm else "install --reinstall") if reinstall else "install"
             vm.ssh(f"{manager} {operation} -y {GUEST}/{shlex.quote(package.name)}", timeout=180)
         result = guest("check-install" + ("" if archive else " --packaged"))
-        vm.ssh(extension_installer)
-        extension_source = f"{INSTALL if archive else '/usr/share/tecloid'}/gnome-extension/{UUID}"
-        extension_copy = f"~/.local/share/gnome-shell/extensions/{UUID}"
-        for filename in ("metadata.json", "extension.js"):
-            vm.ssh(f"cmp {extension_source}/{filename} {extension_copy}/{filename}")
+        if archive:
+            vm.ssh(extension_installer)
+            extension_source = f"{INSTALL}/gnome-extension/{UUID}"
+            extension_copy = f"~/.local/share/gnome-shell/extensions/{UUID}"
+            for filename in ("metadata.json", "extension.js"):
+                vm.ssh(f"cmp {extension_source}/{filename} {extension_copy}/{filename}")
         if reinstall and guest("user-data-hashes") != before:
             raise StepFailed("reinstall changed the configuration or keymaps")
         return result
 
     def remove():
         before = guest("user-data-hashes")
-        vm.ssh(f"{extension_installer} uninstall && "
-               f"test ! -e ~/.local/share/gnome-shell/extensions/{UUID}")
         if archive:
+            vm.ssh(f"{extension_installer} uninstall && "
+                   f"test ! -e ~/.local/share/gnome-shell/extensions/{UUID}")
             vm.ssh(f"{INSTALL}/install-linux.sh uninstall")
         else:
             vm.ssh(f"{manager} remove -y tecloid", timeout=180)

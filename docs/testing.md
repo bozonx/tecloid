@@ -357,9 +357,10 @@ removes the local password). A smaller smoke than KDE: installation, permissions
 bridge, autostart, tray recovery, mapper basics, portal ASCII/Unicode with MIME
 restoration, Quick popup focus, macro. Stops at the first failure.
 `--package` also accepts a native `.deb` on Ubuntu or `.rpm` on a prepared
-Fedora GNOME guest. These runs use the packaged GNOME installer from
-`/usr/share/tecloid`, check system paths and session access to uinput, then
-remove the extension and package and compare config and keymap hashes.
+Fedora GNOME guest. These runs verify the system-wide GNOME extension in
+`/usr/share/gnome-shell/extensions/tecloid@bozonx.dev`, check system paths and
+session access to uinput, then remove the package and compare config and keymap
+hashes.
 Run without `--autostart-only` to cover GNOME bridge actions and text input.
 For the RPM case, start with Fedora Workstation with GNOME Wayland and install
 `zenity python3-gobject gtk4 openssh-server desktop-file-utils wl-clipboard`

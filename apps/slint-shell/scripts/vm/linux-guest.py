@@ -374,11 +374,9 @@ def cmd_check_install(args):
     paths += [share / f"icons/hicolor/{size}x{size}/apps/{APP_ID}.png"
               for size in (16, 22, 24, 32, 48, 64, 128, 256, 512)]
     if args.packaged:
-        common = Path("/usr/share/tecloid")
-        extension = common / "gnome-extension/tecloid@bozonx.dev"
+        extension = share / "gnome-shell/extensions/tecloid@bozonx.dev"
         paths += [Path("/usr/lib/modules-load.d/tecloid.conf"),
                   Path("/usr/lib/udev/rules.d/60-tecloid.rules"),
-                  common / "install-gnome-extension.sh",
                   extension / "metadata.json", extension / "extension.js"]
         if shutil.which("dpkg-query"):
             paths += [share / "doc/tecloid/copyright", share / "lintian/overrides/tecloid"]

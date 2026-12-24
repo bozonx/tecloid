@@ -24,10 +24,7 @@ description: |-
 
 contents:
   - src: crates/tecloid-core/assets/gnome-extension/tecloid@bozonx.dev/
-    dst: /usr/share/tecloid/gnome-extension/tecloid@bozonx.dev/
-  - src: apps/slint-shell/scripts/install-gnome-extension.sh
-    dst: /usr/share/tecloid/install-gnome-extension.sh
-    file_info: { mode: 0755 }
+    dst: /usr/share/gnome-shell/extensions/tecloid@bozonx.dev/
   - src: "@BINARY@"
     dst: /usr/bin/tecloid
     file_info: { mode: 0755 }

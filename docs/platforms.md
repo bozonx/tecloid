@@ -135,8 +135,9 @@ GNOME no longer ships an X11 session.
 
 Requires the bundled Shell extension `tecloid@bozonx.dev`
 (`crates/tecloid-core/assets/gnome-extension/`, targets GNOME Shell 46–51),
-installed with `install-gnome-extension.sh` (bundle, `~/.local/lib/dev.bozonx.tecloid/`
-or `/usr/share/tecloid/`), enabled after a new login. The tray needs an
+installed system-wide to `/usr/share/gnome-shell/extensions/tecloid@bozonx.dev/`
+by `.deb`/`.rpm`/`.pkg.tar.zst` packages or with `install-gnome-extension.sh`
+(bundle, `~/.local/lib/dev.bozonx.tecloid/`), enabled after a new login. The tray needs an
 AppIndicator host; the app keeps its tray service alive across host restarts and
 opens settings while no host exists. Popups use winit. Extension version 3
 renders the held-layer grid in GNOME Shell and uses the native OSD for keymap
