@@ -5,6 +5,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 New entries go under `[Unreleased]`; `cargo release` turns it into a dated version section.
 
 ## [Unreleased]
+- Fixed text insertion on GNOME 46 when the clipboard already contains data.
 - Added a documentation link to the new keymap dialog when creating a bundled keymap with documentation (such as Left Hand Control).
 - Simplified the About tab in Settings into a single Links card with the tagline and links to documentation, Left Hand Control, source code, and issue tracker.
 
