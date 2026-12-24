@@ -315,7 +315,9 @@ call("ShowLayerHint", "(su)", "null", 6)
 
     def clipboard_only():
         guest("quit-app")
-        guest("set-text-backend clipboardPaste")
+        # Older Mutter cannot report the effective keymap for automatic Ctrl+V.
+        shortcut = " --paste-shortcut Shift+Insert" if not bridge_snapshot().get("textKeymap") else ""
+        guest("set-text-backend clipboardPaste" + shortcut)
         guest("start-app --popups auto")
         guest("mapper")
         clipboard_seed()

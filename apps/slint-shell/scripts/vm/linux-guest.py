@@ -513,6 +513,8 @@ def cmd_set_text_backend(args):
     config = json.loads(path.read_text(encoding="utf-8"))
     linux = config["settings"]["linux"]
     linux["textMode"] = args.mode
+    if getattr(args, "paste_shortcut", None):
+        linux["pasteShortcut"] = args.paste_shortcut
     if getattr(args, "ydotool_path", None):
         linux["ydotoolPath"] = args.ydotool_path
     path.write_text(json.dumps(config, ensure_ascii=False), encoding="utf-8")
@@ -1218,6 +1220,7 @@ def main():
     p.add_argument("--timeout", type=float, default=20)
     p = sub.add_parser("set-text-backend")
     p.add_argument("--ydotool-path")
+    p.add_argument("--paste-shortcut", choices=("Shift+Insert",))
     p.add_argument("mode", choices=("libeiOnly", "libeiText", "portalKeycode", "clipboardPaste",
                                     "gnomeCommitText", "ydotool", "xdotool"))
     sub.add_parser("toggle-mapper")
