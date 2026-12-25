@@ -3845,3 +3845,39 @@ msgstr "Δείτε τι κάνει αυτή η αντιστοίχιση πλήκ
 
 msgid "documentation"
 msgstr "τεκμηρίωση"
+
+msgid "Import"
+msgstr "Εισαγωγή"
+
+msgid "Import options"
+msgstr "Επιλογές εισαγωγής"
+
+msgid "From file…"
+msgstr "Από αρχείο…"
+
+msgid "Paste JSON…"
+msgstr "Επικόλληση JSON…"
+
+msgid "Export…"
+msgstr "Εξαγωγή…"
+
+msgid "Keymap JSON"
+msgstr "JSON αντιστοίχισης πλήκτρων"
+
+msgid "Imported keymap"
+msgstr "Εισηγμένη αντιστοίχιση πλήκτρων"
+
+msgid "Keymap “{}” exported"
+msgstr "Η αντιστοίχιση πλήκτρων «{}» εξήχθη"
+
+msgid "Could not import keymap"
+msgstr "Αδυναμία εισαγωγής αντιστοίχισης πλήκτρων"
+
+msgid "Could not export keymap"
+msgstr "Αδυναμία εξαγωγής αντιστοίχισης πλήκτρων"
+
+msgid "Import keymap"
+msgstr "Εισαγωγή αντιστοίχισης πλήκτρων"
+
+msgid "Export keymap"
+msgstr "Εξαγωγή αντιστοίχισης πλήκτρων"

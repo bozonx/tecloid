@@ -3774,3 +3774,39 @@ msgstr "了解此鍵位映射的詳情，請查看"
 
 msgid "documentation"
 msgstr "文件"
+
+msgid "Import"
+msgstr "匯入"
+
+msgid "Import options"
+msgstr "匯入選項"
+
+msgid "From file…"
+msgstr "從檔案…"
+
+msgid "Paste JSON…"
+msgstr "貼上 JSON…"
+
+msgid "Export…"
+msgstr "匯出…"
+
+msgid "Keymap JSON"
+msgstr "按鍵對應 JSON"
+
+msgid "Imported keymap"
+msgstr "匯入的按鍵對應"
+
+msgid "Keymap “{}” exported"
+msgstr "已匯出按鍵對應「{}」"
+
+msgid "Could not import keymap"
+msgstr "無法匯入按鍵對應"
+
+msgid "Could not export keymap"
+msgstr "無法匯出按鍵對應"
+
+msgid "Import keymap"
+msgstr "匯入按鍵對應"
+
+msgid "Export keymap"
+msgstr "匯出按鍵對應"

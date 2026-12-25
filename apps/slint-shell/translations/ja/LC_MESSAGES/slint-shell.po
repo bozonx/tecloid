@@ -3785,3 +3785,39 @@ msgstr "このキーマップの詳細については次をご覧ください:"
 
 msgid "documentation"
 msgstr "ドキュメント"
+
+msgid "Import"
+msgstr "インポート"
+
+msgid "Import options"
+msgstr "インポートオプション"
+
+msgid "From file…"
+msgstr "ファイルから…"
+
+msgid "Paste JSON…"
+msgstr "JSON を貼り付け…"
+
+msgid "Export…"
+msgstr "エクスポート…"
+
+msgid "Keymap JSON"
+msgstr "キーマップ JSON"
+
+msgid "Imported keymap"
+msgstr "インポートしたキーマップ"
+
+msgid "Keymap “{}” exported"
+msgstr "キーマップ「{}」をエクスポートしました"
+
+msgid "Could not import keymap"
+msgstr "キーマップをインポートできませんでした"
+
+msgid "Could not export keymap"
+msgstr "キーマップをエクスポートできませんでした"
+
+msgid "Import keymap"
+msgstr "キーマップをインポート"
+
+msgid "Export keymap"
+msgstr "キーマップをエクスポート"

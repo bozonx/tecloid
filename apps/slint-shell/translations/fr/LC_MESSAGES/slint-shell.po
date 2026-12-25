@@ -3876,3 +3876,39 @@ msgstr "Découvrez cette keymap dans la"
 
 msgid "documentation"
 msgstr "documentation"
+
+msgid "Import"
+msgstr "Importer"
+
+msgid "Import options"
+msgstr "Options d’importation"
+
+msgid "From file…"
+msgstr "Depuis un fichier…"
+
+msgid "Paste JSON…"
+msgstr "Coller du JSON…"
+
+msgid "Export…"
+msgstr "Exporter…"
+
+msgid "Keymap JSON"
+msgstr "JSON de la carte de touches"
+
+msgid "Imported keymap"
+msgstr "Carte de touches importée"
+
+msgid "Keymap “{}” exported"
+msgstr "Carte de touches « {} » exportée"
+
+msgid "Could not import keymap"
+msgstr "Impossible d’importer la carte de touches"
+
+msgid "Could not export keymap"
+msgstr "Impossible d’exporter la carte de touches"
+
+msgid "Import keymap"
+msgstr "Importer une carte de touches"
+
+msgid "Export keymap"
+msgstr "Exporter la carte de touches"

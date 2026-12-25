@@ -3856,3 +3856,39 @@ msgstr "Що це за карта клавіш дивіться в"
 
 msgid "documentation"
 msgstr "документації"
+
+msgid "Import"
+msgstr "Імпорт"
+
+msgid "Import options"
+msgstr "Параметри імпорту"
+
+msgid "From file…"
+msgstr "З файлу…"
+
+msgid "Paste JSON…"
+msgstr "Вставити JSON…"
+
+msgid "Export…"
+msgstr "Експортувати…"
+
+msgid "Keymap JSON"
+msgstr "JSON розкладки клавіш"
+
+msgid "Imported keymap"
+msgstr "Імпортована розкладка клавіш"
+
+msgid "Keymap “{}” exported"
+msgstr "Розкладку клавіш «{}» експортовано"
+
+msgid "Could not import keymap"
+msgstr "Не вдалося імпортувати розкладку клавіш"
+
+msgid "Could not export keymap"
+msgstr "Не вдалося експортувати розкладку клавіш"
+
+msgid "Import keymap"
+msgstr "Імпортувати розкладку клавіш"
+
+msgid "Export keymap"
+msgstr "Експортувати розкладку клавіш"

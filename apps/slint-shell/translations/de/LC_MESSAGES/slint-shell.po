@@ -3891,3 +3891,39 @@ msgstr "Mehr über diese Keymap erfahren Sie in der"
 
 msgid "documentation"
 msgstr "Dokumentation"
+
+msgid "Import"
+msgstr "Importieren"
+
+msgid "Import options"
+msgstr "Importoptionen"
+
+msgid "From file…"
+msgstr "Aus Datei…"
+
+msgid "Paste JSON…"
+msgstr "JSON einfügen…"
+
+msgid "Export…"
+msgstr "Exportieren…"
+
+msgid "Keymap JSON"
+msgstr "Keymap-JSON"
+
+msgid "Imported keymap"
+msgstr "Importierte Keymap"
+
+msgid "Keymap “{}” exported"
+msgstr "Keymap „{}“ exportiert"
+
+msgid "Could not import keymap"
+msgstr "Keymap konnte nicht importiert werden"
+
+msgid "Could not export keymap"
+msgstr "Keymap konnte nicht exportiert werden"
+
+msgid "Import keymap"
+msgstr "Keymap importieren"
+
+msgid "Export keymap"
+msgstr "Keymap exportieren"

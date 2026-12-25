@@ -48,6 +48,34 @@ pub fn load_library_entries(
         .collect()
 }
 
+/// Maximum size of an imported keymap file or pasted JSON payload (4 MiB).
+pub const MAX_IMPORT_BYTES: usize = 4 * 1024 * 1024;
+
+/// Parse and validate a keymap JSON string for import.
+pub fn parse_imported_keymap(json: &str) -> Result<KeymapPreset, ConfigError> {
+    if json.len() > MAX_IMPORT_BYTES {
+        return Err(ConfigError::Parse(format!(
+            "keymap exceeds maximum import size ({MAX_IMPORT_BYTES} bytes)"
+        )));
+    }
+    let preset = crate::config_document::parse_keymap(json)?;
+    keymap_file::serialize_checked(&preset).map_err(ConfigError::Invalid)?;
+    Ok(preset)
+}
+
+/// Read, parse and validate a keymap JSON file from disk for import.
+pub fn read_imported_keymap(path: &Path) -> Result<(String, KeymapPreset), ConfigError> {
+    let meta = std::fs::metadata(path).map_err(|e| ConfigError::Io(e.to_string()))?;
+    if meta.len() > MAX_IMPORT_BYTES as u64 {
+        return Err(ConfigError::Parse(format!(
+            "keymap file exceeds maximum import size ({MAX_IMPORT_BYTES} bytes)"
+        )));
+    }
+    let text = std::fs::read_to_string(path).map_err(|e| ConfigError::Io(e.to_string()))?;
+    let preset = parse_imported_keymap(&text)?;
+    Ok((text, preset))
+}
+
 /// What a new library keymap starts from.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum LibrarySource<'a> {
@@ -56,6 +84,8 @@ pub enum LibrarySource<'a> {
     Bundled(&'static BundledKeymap),
     /// An existing library keymap, by name.
     Copy(&'a str),
+    /// Imported keymap JSON text.
+    Json(&'a str),
 }
 
 /// Next step when saving the working copy back to its library entry.
@@ -273,6 +303,18 @@ impl ConfigDocument {
                     .map_err(ConfigError::Parse)?
                     .unwrap_or_default()
             }
+            LibrarySource::Json(text) => {
+                let mut preset = parse_imported_keymap(text)?;
+                preset.description = (!description.is_empty()).then(|| description.to_owned());
+                return self
+                    .paths()
+                    .save_user_keymap(
+                        name,
+                        &keymap_file::serialize_checked(&preset).map_err(ConfigError::Invalid)?,
+                        false,
+                    )
+                    .map_err(ConfigError::Io);
+            }
         };
         if !description.is_empty() {
             preset.description = Some(description.to_owned());
@@ -284,6 +326,15 @@ impl ConfigDocument {
                 false,
             )
             .map_err(ConfigError::Io)
+    }
+
+    /// Export a library keymap to an arbitrary file path on disk.
+    pub fn export_library_keymap(&self, name: &str, dest: &Path) -> Result<(), ConfigError> {
+        let text = self
+            .paths()
+            .load_user_keymap(name)
+            .map_err(ConfigError::Io)?;
+        std::fs::write(dest, text).map_err(|e| ConfigError::Io(e.to_string()))
     }
 
     /// Create a library entry and optionally select it; failed activation
@@ -1440,5 +1491,61 @@ mod tests {
                 .as_deref(),
             Some("disk")
         );
+    }
+
+    #[test]
+    fn import_json_creates_valid_keymap_and_rejects_invalid() {
+        let dir = tempfile::tempdir().unwrap();
+        let paths = StoragePaths::new(dir.path().join("config"), dir.path().join("data"));
+        let mut document = ConfigDocument::load(paths).unwrap();
+        let json = r#"{"version":1,"meta":{"description":"from json"}}"#;
+        let created = document
+            .create_and_select_library_keymap(
+                "Imported",
+                "custom desc",
+                LibrarySource::Json(json),
+                true,
+            )
+            .unwrap();
+        assert_eq!(created, "Imported");
+        let loaded = document.paths().load_user_keymap("Imported").unwrap();
+        let preset = parse_imported_keymap(&loaded).unwrap();
+        assert_eq!(preset.description.as_deref(), Some("custom desc"));
+
+        assert!(
+            document
+                .create_library_keymap("Bad", "", LibrarySource::Json("not json"))
+                .is_err()
+        );
+        assert!(
+            document
+                .create_library_keymap("Wrong", "", LibrarySource::Json(r#"{"version":999}"#))
+                .is_err()
+        );
+    }
+
+    #[test]
+    fn read_imported_keymap_and_export_roundtrip() {
+        let dir = tempfile::tempdir().unwrap();
+        let paths = StoragePaths::new(dir.path().join("config"), dir.path().join("data"));
+        let document = ConfigDocument::load(paths).unwrap();
+        let json = r#"{"version":1,"meta":{"description":"exported"}}"#;
+        document
+            .create_library_keymap("Source", "exported", LibrarySource::Json(json))
+            .unwrap();
+        let export_path = dir.path().join("out.json");
+        document
+            .export_library_keymap("Source", &export_path)
+            .unwrap();
+
+        let (read_text, preset) = read_imported_keymap(&export_path).unwrap();
+        assert_eq!(preset.description.as_deref(), Some("exported"));
+        assert!(read_text.contains("\"exported\""));
+    }
+
+    #[test]
+    fn import_rejects_oversized_payload() {
+        let huge = " ".repeat(MAX_IMPORT_BYTES + 1);
+        assert!(parse_imported_keymap(&huge).is_err());
     }
 }

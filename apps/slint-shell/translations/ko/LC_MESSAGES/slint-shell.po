@@ -3774,3 +3774,39 @@ msgstr "이 키맵에 대한 자세한 내용은 다음에서 확인하세요:"
 
 msgid "documentation"
 msgstr "문서"
+
+msgid "Import"
+msgstr "가져오기"
+
+msgid "Import options"
+msgstr "가져오기 옵션"
+
+msgid "From file…"
+msgstr "파일에서…"
+
+msgid "Paste JSON…"
+msgstr "JSON 붙여넣기…"
+
+msgid "Export…"
+msgstr "내보내기…"
+
+msgid "Keymap JSON"
+msgstr "키맵 JSON"
+
+msgid "Imported keymap"
+msgstr "가져온 키맵"
+
+msgid "Keymap “{}” exported"
+msgstr "“{}” 키맵을 내보냈습니다"
+
+msgid "Could not import keymap"
+msgstr "키맵을 가져올 수 없습니다"
+
+msgid "Could not export keymap"
+msgstr "키맵을 내보낼 수 없습니다"
+
+msgid "Import keymap"
+msgstr "키맵 가져오기"
+
+msgid "Export keymap"
+msgstr "키맵 내보내기"
