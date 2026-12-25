@@ -126,6 +126,14 @@ impl MacroRunner {
                                         break;
                                     } else {
                                         virt.tap_unless_held(ks.key, out);
+                                        if crate::mapper::action::is_copy_stroke(ks) {
+                                            crate::events::emit(
+                                                crate::events::CoreEvent::CopyCommandSent,
+                                            );
+                                            out.push(EngineOutput::ClipboardWriteSent);
+                                        } else if crate::mapper::action::is_cut_stroke(ks) {
+                                            out.push(EngineOutput::ClipboardWriteSent);
+                                        }
                                         am.steps_emitted += 1;
                                         am.current_step += 1;
                                         if am.current_step < am.steps.len() {
@@ -190,12 +198,15 @@ impl MacroRunner {
                             break;
                         }
                         MacroPhase::StrokeModDelayRelease(ref ks) => {
-                            if matches!(
-                                &am.steps[am.current_step].item,
-                                crate::mapper::action::MacroStepItem::Stroke(original)
-                                    if crate::mapper::action::is_copy_stroke(original)
-                            ) {
-                                crate::events::emit(crate::events::CoreEvent::CopyCommandSent);
+                            if let crate::mapper::action::MacroStepItem::Stroke(original) =
+                                &am.steps[am.current_step].item
+                            {
+                                if crate::mapper::action::is_copy_stroke(original) {
+                                    crate::events::emit(crate::events::CoreEvent::CopyCommandSent);
+                                    out.push(EngineOutput::ClipboardWriteSent);
+                                } else if crate::mapper::action::is_cut_stroke(original) {
+                                    out.push(EngineOutput::ClipboardWriteSent);
+                                }
                             }
                             for m in virt.take_releasable_mods(&ks.mods).iter().rev() {
                                 out.push(EngineOutput::KeyRaw {

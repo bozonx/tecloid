@@ -122,6 +122,7 @@ impl DbusCall {
                     | "show-on-mouse-pos"
                     | "Lock Session"
             ) || shortcut.starts_with("Switch to Desktop ")
+                || shortcut.starts_with("Window to Desktop ")
                 || shortcut.starts_with("activate task manager entry ");
         }
         if self.destination == gnome::SERVICE
@@ -138,7 +139,8 @@ impl DbusCall {
                     | "showOverview"
                     | "showAppLauncher"
                     | "lockSession"
-            ) || name.starts_with("switchToDesktop");
+            ) || name.starts_with("switchToDesktop")
+                || name.starts_with("moveWindowToDesktop");
         }
         if self.destination == "org.Cinnamon" && self.method == "ShowExpo" {
             return true;
@@ -204,6 +206,7 @@ impl SystemAction {
                 action,
                 crate::platform::x11::X11Action::SwitchToDesktop(_)
                     | crate::platform::x11::X11Action::SwitchDesktopBy(_)
+                    | crate::platform::x11::X11Action::MoveWindowToDesktop(_)
                     | crate::platform::x11::X11Action::CloseWindow
                     | crate::platform::x11::X11Action::MinimizeWindow
                     | crate::platform::x11::X11Action::ToggleShowDesktop
@@ -546,6 +549,7 @@ mod tests {
             for id in [
                 "switchToDesktop1",
                 "switchToNextDesktop",
+                "moveWindowToDesktop2",
                 "activateTaskManagerEntry2",
                 "showOverview",
                 "showAppLauncher",

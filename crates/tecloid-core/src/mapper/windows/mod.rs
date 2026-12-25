@@ -350,11 +350,12 @@ fn run_loop(
                     MapperControl::PopupFocused => hold.release(),
                 }
             }
-            hold.gate(
+            hold.gate_with_mods(
                 &mut out_buf,
                 Instant::now(),
                 crate::text_input::job::pending(),
                 clipboard.generation(),
+                &engine.held_modifiers(),
             );
             flush_out_with(&mut sink, &mut effects, &mut out_buf)?;
             process_iteration_with(

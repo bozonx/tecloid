@@ -209,4 +209,7 @@ pub enum EngineOutput {
     Literal(String),
     /// A text step owned by one macro run; cancellation revokes queued delivery.
     RunMacroText(String, crate::text_input::MacroText),
+    /// Marker emitted by a macro right after a Copy/Cut step so the output
+    /// gate waits for the clipboard update before subsequent paste/focus actions.
+    ClipboardWriteSent,
 }

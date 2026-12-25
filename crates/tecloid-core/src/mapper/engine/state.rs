@@ -166,6 +166,21 @@ impl VirtualKeys {
         mods.iter().copied().filter(|m| !self.is_held(*m)).collect()
     }
 
+    /// Modifiers currently held down on the virtual device.
+    pub(super) fn held_modifiers(&self) -> Vec<KeyCode> {
+        const MODS: [KeyCode; 8] = [
+            KeyCode::KEY_LEFTCTRL,
+            KeyCode::KEY_RIGHTCTRL,
+            KeyCode::KEY_LEFTSHIFT,
+            KeyCode::KEY_RIGHTSHIFT,
+            KeyCode::KEY_LEFTALT,
+            KeyCode::KEY_RIGHTALT,
+            KeyCode::KEY_LEFTMETA,
+            KeyCode::KEY_RIGHTMETA,
+        ];
+        MODS.into_iter().filter(|m| self.is_held(*m)).collect()
+    }
+
     /// Output for a system action. Standard shortcuts (`sys:copy`) are
     /// resolved only when sent, so they carry the modifiers held now, which
     /// they must neither press nor release, like a stroke.

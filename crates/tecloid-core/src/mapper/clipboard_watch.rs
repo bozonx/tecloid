@@ -1,12 +1,14 @@
 //! Lightweight clipboard owner-change observer used to release focus-switching
-//! actions held behind Copy/Cut as soon as the focused application finishes
-//! writing to the clipboard.
+//! and clipboard-reading actions held behind Copy/Cut as soon as the focused
+//! application finishes writing to the clipboard.
 //!
 //! Never reads clipboard contents: it only counts selection-owner transitions.
-//! When the current session does not expose a selection-change signal (for
-//! example, X11 without XFixes or GNOME Wayland without data-control),
-//! [`ClipboardWatcher::generation`] returns `None` so [`super::output::OutputHold`]
-//! uses its shorter fallback settle window.
+//! Uses Wayland `ext-data-control-v1` / `zwlr-data-control-v1` when available,
+//! falls back to X11 `XFixesSelectSelectionInput` on X11 sessions, and uses
+//! `GetClipboardSequenceNumber` on Windows. When the current session does not
+//! expose a selection-change signal (for example, GNOME Wayland without
+//! data-control), [`ClipboardWatcher::generation`] returns `None` so
+//! [`super::output::OutputHold`] uses its shorter fallback settle window.
 
 #[cfg(target_os = "linux")]
 mod platform {
@@ -79,7 +81,7 @@ mod platform {
             // pre-existing clipboard contents or transient clears do not
             // falsely signal a completed copy.
             if self.ready && has_offer {
-                self.generation.fetch_add(1, Ordering::Relaxed);
+                self.generation.fetch_add(1, Ordering::Release);
             }
         }
     }
@@ -164,27 +166,32 @@ mod platform {
 
     impl ClipboardWatcher {
         pub(crate) fn start() -> Self {
+            if let Some(watcher) = Self::start_wayland() {
+                return watcher;
+            }
+            if matches!(
+                crate::platform::linux::detect().session_type,
+                crate::platform::linux::SessionType::X11
+            ) && let Some(watcher) = Self::start_x11()
+            {
+                return watcher;
+            }
+            Self::inactive(Arc::new(AtomicU64::new(0)), Arc::new(AtomicBool::new(false)))
+        }
+
+        fn start_wayland() -> Option<Self> {
             let generation = Arc::new(AtomicU64::new(0));
             let active = Arc::new(AtomicBool::new(false));
-            let Some(conn) = Connection::connect_to_env().ok() else {
-                return Self::inactive(generation, active);
-            };
-            let Ok((globals, mut queue)) = registry_queue_init::<State>(&conn) else {
-                return Self::inactive(generation, active);
-            };
+            let conn = Connection::connect_to_env().ok()?;
+            let (globals, mut queue) = registry_queue_init::<State>(&conn).ok()?;
             let qh = queue.handle();
-            let Some(manager) = Manager::bind(&globals, &qh) else {
-                return Self::inactive(generation, active);
-            };
-            let Ok(seat) = globals.bind::<WlSeat, _, _>(&qh, 1..=9, ()) else {
-                return Self::inactive(generation, active);
-            };
-            let Ok(stop_fd) = EventFd::from_value_and_flags(
+            let manager = Manager::bind(&globals, &qh)?;
+            let seat = globals.bind::<WlSeat, _, _>(&qh, 1..=9, ()).ok()?;
+            let stop_fd = EventFd::from_value_and_flags(
                 0,
                 EfdFlags::EFD_NONBLOCK | EfdFlags::EFD_CLOEXEC,
-            ) else {
-                return Self::inactive(generation, active);
-            };
+            )
+            .ok()?;
 
             let device = manager.get_data_device(&seat, &qh);
             let mut state = State {
@@ -193,10 +200,10 @@ mod platform {
                 finished: false,
             };
             if queue.roundtrip(&mut state).is_err() || state.finished {
-                return Self::inactive(generation, active);
+                return None;
             }
             state.ready = true;
-            active.store(true, Ordering::Relaxed);
+            active.store(true, Ordering::Release);
 
             let stop_fd = Arc::new(stop_fd);
             let stop_fd_thread = Arc::clone(&stop_fd);
@@ -205,21 +212,80 @@ mod platform {
                 .name("tecloid-clip-watch".into())
                 .spawn(move || {
                     let _keep_alive = (manager, seat, device);
-                    run_loop(conn, queue, &mut state, &stop_fd_thread);
-                    active_thread.store(false, Ordering::Relaxed);
+                    run_wayland_loop(conn, queue, &mut state, &stop_fd_thread);
+                    active_thread.store(false, Ordering::Release);
                 });
 
             match thread {
-                Ok(handle) => Self {
+                Ok(handle) => Some(Self {
                     generation,
                     active,
                     stop_fd: Some(stop_fd),
                     thread: Some(handle),
-                },
+                }),
                 Err(error) => {
-                    log::debug!("[clipboard-watch] failed to spawn watcher thread: {error}");
-                    active.store(false, Ordering::Relaxed);
-                    Self::inactive(generation, active)
+                    log::debug!("[clipboard-watch] failed to spawn wayland watcher thread: {error}");
+                    active.store(false, Ordering::Release);
+                    None
+                }
+            }
+        }
+
+        fn start_x11() -> Option<Self> {
+            use x11rb::connection::Connection as _;
+            use x11rb::protocol::xfixes::{self, ConnectionExt as _};
+            use x11rb::protocol::xproto::ConnectionExt as _;
+
+            let (conn, screen_num) = x11rb::connect(None).ok()?;
+            let root = conn.setup().roots.get(screen_num)?.root;
+            let version = conn.xfixes_query_version(5, 0).ok()?.reply().ok()?;
+            if version.major_version < 1 {
+                return None;
+            }
+            let clipboard_atom = conn
+                .intern_atom(false, b"CLIPBOARD")
+                .ok()?
+                .reply()
+                .ok()?
+                .atom;
+            conn.xfixes_select_selection_input(
+                root,
+                clipboard_atom,
+                xfixes::SelectionEventMask::SET_SELECTION_OWNER,
+            )
+            .ok()?
+            .check()
+            .ok()?;
+            let stop_fd = EventFd::from_value_and_flags(
+                0,
+                EfdFlags::EFD_NONBLOCK | EfdFlags::EFD_CLOEXEC,
+            )
+            .ok()?;
+
+            let generation = Arc::new(AtomicU64::new(0));
+            let active = Arc::new(AtomicBool::new(true));
+            let stop_fd = Arc::new(stop_fd);
+            let stop_fd_thread = Arc::clone(&stop_fd);
+            let gen_thread = Arc::clone(&generation);
+            let active_thread = Arc::clone(&active);
+            let thread = thread::Builder::new()
+                .name("tecloid-clip-x11".into())
+                .spawn(move || {
+                    run_x11_loop(conn, clipboard_atom, &gen_thread, &stop_fd_thread);
+                    active_thread.store(false, Ordering::Release);
+                });
+
+            match thread {
+                Ok(handle) => Some(Self {
+                    generation,
+                    active,
+                    stop_fd: Some(stop_fd),
+                    thread: Some(handle),
+                }),
+                Err(error) => {
+                    log::debug!("[clipboard-watch] failed to spawn x11 watcher thread: {error}");
+                    active.store(false, Ordering::Release);
+                    None
                 }
             }
         }
@@ -235,8 +301,8 @@ mod platform {
 
         pub(crate) fn generation(&self) -> Option<u64> {
             self.active
-                .load(Ordering::Relaxed)
-                .then(|| self.generation.load(Ordering::Relaxed))
+                .load(Ordering::Acquire)
+                .then(|| self.generation.load(Ordering::Acquire))
         }
     }
 
@@ -251,7 +317,7 @@ mod platform {
         }
     }
 
-    fn run_loop(
+    fn run_wayland_loop(
         conn: Connection,
         mut queue: wayland_client::EventQueue<State>,
         state: &mut State,
@@ -292,6 +358,67 @@ mod platform {
                     }
                 }
                 Err(nix::errno::Errno::EINTR) => drop(guard),
+                Err(_) => break,
+            }
+        }
+    }
+
+    fn run_x11_loop(
+        conn: x11rb::rust_connection::RustConnection,
+        clipboard_atom: u32,
+        generation: &AtomicU64,
+        stop_fd: &EventFd,
+    ) {
+        use x11rb::connection::Connection as _;
+        use x11rb::protocol::Event;
+        use x11rb::protocol::xfixes::SelectionEvent;
+
+        loop {
+            while let Ok(Some(event)) = conn.poll_for_event() {
+                if let Event::XfixesSelectionNotify(ev) = event
+                    && ev.selection == clipboard_atom
+                    && ev.subtype == SelectionEvent::SET_SELECTION_OWNER
+                    && ev.owner != 0
+                {
+                    generation.fetch_add(1, Ordering::Release);
+                }
+            }
+            let mut fds = [
+                PollFd::new(conn.stream().as_fd(), PollFlags::POLLIN),
+                PollFd::new(stop_fd.as_fd(), PollFlags::POLLIN),
+            ];
+            match poll(&mut fds, PollTimeout::NONE) {
+                Ok(_) => {
+                    if fds[1]
+                        .revents()
+                        .is_some_and(|r| r.contains(PollFlags::POLLIN))
+                    {
+                        break;
+                    }
+                    if fds[0]
+                        .revents()
+                        .is_some_and(|r| r.intersects(PollFlags::POLLHUP | PollFlags::POLLERR))
+                    {
+                        break;
+                    }
+                    if fds[0]
+                        .revents()
+                        .is_some_and(|r| r.contains(PollFlags::POLLIN))
+                    {
+                        match conn.wait_for_event() {
+                            Ok(Event::XfixesSelectionNotify(ev))
+                                if ev.selection == clipboard_atom
+                                    && ev.subtype == SelectionEvent::SET_SELECTION_OWNER
+                                    && ev.owner != 0 =>
+                            {
+                                generation.fetch_add(1, Ordering::Release);
+                            }
+                            Ok(_) => {}
+                            Err(_) => break,
+                        }
+                    }
+                }
+                Err(nix::errno::Errno::EINTR) => continue,
                 Err(_) => break,
             }
         }

@@ -190,54 +190,112 @@ mod tests {
 
 /// Whether a synthetic stroke requests copying (including terminal Ctrl+Shift+C).
 pub(super) fn is_copy_stroke(stroke: &Keystroke) -> bool {
+    is_copy_stroke_with_held(stroke, &[])
+}
+
+/// Whether `stroke` (plus any modifiers already held virtually) requests copying.
+pub(super) fn is_copy_stroke_with_held(stroke: &Keystroke, held: &[KeyCode]) -> bool {
     use super::key_code::KeyCode;
     let control = |key: &KeyCode| matches!(*key, KeyCode::KEY_LEFTCTRL | KeyCode::KEY_RIGHTCTRL);
+    let shift = |key: &KeyCode| matches!(*key, KeyCode::KEY_LEFTSHIFT | KeyCode::KEY_RIGHTSHIFT);
+    let mut mods = stroke.mods.iter().chain(held.iter());
     if stroke.key == KeyCode::KEY_COPY {
-        return stroke.mods.is_empty();
+        return mods.next().is_none();
     }
-    stroke.mods.iter().any(control)
+    let has_ctrl = stroke.mods.iter().chain(held.iter()).any(control);
+    has_ctrl
         && match stroke.key {
-            KeyCode::KEY_INSERT => stroke.mods.iter().all(control),
-            KeyCode::KEY_C => stroke.mods.iter().all(|key| {
-                control(key) || matches!(*key, KeyCode::KEY_LEFTSHIFT | KeyCode::KEY_RIGHTSHIFT)
-            }),
+            KeyCode::KEY_INSERT => stroke.mods.iter().chain(held.iter()).all(control),
+            KeyCode::KEY_C => stroke
+                .mods
+                .iter()
+                .chain(held.iter())
+                .all(|key| control(key) || shift(key)),
             _ => false,
         }
 }
 
 pub(super) fn is_cut_stroke(stroke: &Keystroke) -> bool {
+    is_cut_stroke_with_held(stroke, &[])
+}
+
+/// Whether `stroke` (plus any modifiers already held virtually) requests cutting.
+pub(super) fn is_cut_stroke_with_held(stroke: &Keystroke, held: &[KeyCode]) -> bool {
     use super::key_code::KeyCode;
     let control = |key: &KeyCode| matches!(*key, KeyCode::KEY_LEFTCTRL | KeyCode::KEY_RIGHTCTRL);
     let shift = |key: &KeyCode| matches!(*key, KeyCode::KEY_LEFTSHIFT | KeyCode::KEY_RIGHTSHIFT);
     if stroke.key == KeyCode::KEY_CUT {
-        return stroke.mods.is_empty();
+        return stroke.mods.is_empty() && held.is_empty();
     }
     match stroke.key {
         KeyCode::KEY_X => {
-            stroke.mods.iter().any(control)
-                && stroke.mods.iter().all(|key| control(key) || shift(key))
+            stroke.mods.iter().chain(held.iter()).any(control)
+                && stroke
+                    .mods
+                    .iter()
+                    .chain(held.iter())
+                    .all(|key| control(key) || shift(key))
         }
         KeyCode::KEY_DELETE => {
-            stroke.mods.iter().any(shift) && stroke.mods.iter().all(shift)
+            stroke.mods.iter().chain(held.iter()).any(shift)
+                && stroke.mods.iter().chain(held.iter()).all(shift)
+        }
+        _ => false,
+    }
+}
+
+/// Whether `stroke` (plus any modifiers already held virtually) requests pasting.
+pub(super) fn is_paste_stroke_with_held(stroke: &Keystroke, held: &[KeyCode]) -> bool {
+    use super::key_code::KeyCode;
+    let control = |key: &KeyCode| matches!(*key, KeyCode::KEY_LEFTCTRL | KeyCode::KEY_RIGHTCTRL);
+    let shift = |key: &KeyCode| matches!(*key, KeyCode::KEY_LEFTSHIFT | KeyCode::KEY_RIGHTSHIFT);
+    if stroke.key == KeyCode::KEY_PASTE {
+        return stroke.mods.is_empty() && held.is_empty();
+    }
+    match stroke.key {
+        KeyCode::KEY_V => {
+            stroke.mods.iter().chain(held.iter()).any(control)
+                && stroke
+                    .mods
+                    .iter()
+                    .chain(held.iter())
+                    .all(|key| control(key) || shift(key))
+        }
+        KeyCode::KEY_INSERT => {
+            stroke.mods.iter().chain(held.iter()).any(shift)
+                && stroke.mods.iter().chain(held.iter()).all(shift)
         }
         _ => false,
     }
 }
 
 /// Keystroke that commonly moves keyboard focus away from the current window
-/// (window switchers, taskbar shortcuts, app launchers, window close).
+/// (window switchers, taskbar shortcuts, app launchers, window close, desktop switches).
 pub(super) fn is_focus_switch_stroke(stroke: &Keystroke) -> bool {
+    is_focus_switch_stroke_with_held(stroke, &[])
+}
+
+pub(super) fn is_focus_switch_stroke_with_held(stroke: &Keystroke, held: &[KeyCode]) -> bool {
     use super::key_code::KeyCode;
     let alt = |key: &KeyCode| matches!(*key, KeyCode::KEY_LEFTALT | KeyCode::KEY_RIGHTALT);
+    let ctrl = |key: &KeyCode| matches!(*key, KeyCode::KEY_LEFTCTRL | KeyCode::KEY_RIGHTCTRL);
     let meta = |key: &KeyCode| matches!(*key, KeyCode::KEY_LEFTMETA | KeyCode::KEY_RIGHTMETA);
     let shift = |key: &KeyCode| matches!(*key, KeyCode::KEY_LEFTSHIFT | KeyCode::KEY_RIGHTSHIFT);
+    let any_mod = |pred: &dyn Fn(&KeyCode) -> bool| stroke.mods.iter().chain(held.iter()).any(pred);
+    let all_mods = |pred: &dyn Fn(&KeyCode) -> bool| stroke.mods.iter().chain(held.iter()).all(pred);
+    let no_mods = stroke.mods.is_empty() && held.is_empty();
     match stroke.key {
         KeyCode::KEY_TAB => {
-            (stroke.mods.iter().any(alt) && stroke.mods.iter().all(|k| alt(k) || shift(k)))
-                || (stroke.mods.iter().any(meta)
-                    && stroke.mods.iter().all(|k| meta(k) || shift(k)))
+            (any_mod(&alt) && all_mods(&|k| alt(k) || shift(k)))
+                || (any_mod(&meta) && all_mods(&|k| meta(k) || shift(k)))
         }
-        KeyCode::KEY_F4 => stroke.mods.iter().any(alt) && stroke.mods.iter().all(alt),
+        KeyCode::KEY_F4 => any_mod(&alt) && all_mods(&alt),
+        KeyCode::KEY_ESC => any_mod(&ctrl) && all_mods(&ctrl),
+        KeyCode::KEY_LEFT | KeyCode::KEY_RIGHT | KeyCode::KEY_UP | KeyCode::KEY_DOWN => {
+            any_mod(&ctrl)
+                && ((any_mod(&alt) && all_mods(&|k| ctrl(k) || alt(k)))
+                    || (any_mod(&meta) && all_mods(&|k| ctrl(k) || meta(k))))
+        }
         KeyCode::KEY_0
         | KeyCode::KEY_1
         | KeyCode::KEY_2
@@ -248,8 +306,13 @@ pub(super) fn is_focus_switch_stroke(stroke: &Keystroke) -> bool {
         | KeyCode::KEY_7
         | KeyCode::KEY_8
         | KeyCode::KEY_9
-        | KeyCode::KEY_V => stroke.mods.iter().any(meta) && stroke.mods.iter().all(meta),
-        KeyCode::KEY_LEFTMETA | KeyCode::KEY_RIGHTMETA => stroke.mods.is_empty(),
+        | KeyCode::KEY_V => any_mod(&meta) && all_mods(&meta),
+        KeyCode::KEY_LEFTMETA
+        | KeyCode::KEY_RIGHTMETA
+        | KeyCode::KEY_SCALE
+        | KeyCode::KEY_APPSELECT
+        | KeyCode::KEY_CYCLEWINDOWS => no_mods,
+        key if key == KeyCode::new(0x0cc) => no_mods, // KEY_ALL_APPLICATIONS
         _ => false,
     }
 }
@@ -264,6 +327,24 @@ mod copy_tests {
         }
         for action in ["Ctrl+KeyV", "Alt+Ctrl+KeyC", "KeyC", "Meta+KeyC", "Ctrl+Shift+Insert"] {
             assert!(!is_copy_stroke(&parse_action(action).unwrap()));
+        }
+    }
+
+    #[test]
+    fn paste_and_held_modifier_strokes_are_detected() {
+        let bare_c = parse_action("KeyC").unwrap();
+        let bare_v = parse_action("KeyV").unwrap();
+        let bare_ins = parse_action("Insert").unwrap();
+        assert!(is_copy_stroke_with_held(&bare_c, &[KeyCode::KEY_LEFTCTRL]));
+        assert!(is_paste_stroke_with_held(&bare_v, &[KeyCode::KEY_LEFTCTRL]));
+        assert!(is_paste_stroke_with_held(&bare_v, &[KeyCode::KEY_LEFTCTRL, KeyCode::KEY_LEFTSHIFT]));
+        assert!(is_paste_stroke_with_held(&bare_ins, &[KeyCode::KEY_LEFTSHIFT]));
+        assert!(!is_paste_stroke_with_held(&bare_v, &[]));
+        for action in ["Ctrl+KeyV", "Ctrl+Shift+KeyV", "Shift+Insert", "Paste"] {
+            assert!(is_paste_stroke_with_held(&parse_action(action).unwrap(), &[]));
+        }
+        for action in ["Ctrl+Alt+ArrowRight", "Ctrl+Meta+ArrowLeft", "Ctrl+Escape"] {
+            assert!(is_focus_switch_stroke(&parse_action(action).unwrap()));
         }
     }
 }

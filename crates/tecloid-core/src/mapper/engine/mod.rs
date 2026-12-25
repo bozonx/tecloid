@@ -218,6 +218,11 @@ impl Engine {
             .min()
     }
 
+    /// Modifiers currently held down on the virtual device.
+    pub(super) fn held_modifiers(&self) -> Vec<KeyCode> {
+        self.virt.held_modifiers()
+    }
+
     /// True while a macro plays or runs wait behind it.
     pub fn macro_running(&self) -> bool {
         self.runner.active.is_some() || !self.runner.queue.is_empty()
@@ -743,6 +748,10 @@ impl Engine {
             mods: self.virt.mods_not_held(&ks.mods),
             key: ks.key,
         };
+        let stripped_lost_copy_cut = (crate::mapper::action::is_copy_stroke(&ks)
+            || crate::mapper::action::is_cut_stroke(&ks))
+            && !crate::mapper::action::is_copy_stroke(&press)
+            && !crate::mapper::action::is_cut_stroke(&press);
         for m in &ks.mods {
             *self.virt.mod_refs.entry(*m).or_insert(0) += 1;
         }
@@ -750,6 +759,11 @@ impl Engine {
             ks: press,
             mod_delay: self.keymap.default_mod_delay,
         });
+        if stripped_lost_copy_cut {
+            // `mods_not_held` stripped an already-held Ctrl/Shift from `press`;
+            // mark the clipboard write explicitly so OutputHold still sees it.
+            out.push(EngineOutput::ClipboardWriteSent);
+        }
         self.virt.emitted.insert(physical, ks);
     }
 
@@ -1001,11 +1015,22 @@ impl Engine {
                 // Don't press — and above all don't release — modifiers that
                 // are already virtually held (hold rules, active chords):
                 // the stroke's trailing mod-release would break the hold.
-                let ks = Keystroke {
+                let is_copy_or_cut = crate::mapper::action::is_copy_stroke(ks)
+                    || crate::mapper::action::is_cut_stroke(ks);
+                let ks_stripped = Keystroke {
                     mods: self.virt.mods_not_held(&ks.mods),
                     key: ks.key,
                 };
-                out.push(EngineOutput::Stroke { ks, mod_delay });
+                let stripped_lost_copy_cut = is_copy_or_cut
+                    && !crate::mapper::action::is_copy_stroke(&ks_stripped)
+                    && !crate::mapper::action::is_cut_stroke(&ks_stripped);
+                out.push(EngineOutput::Stroke {
+                    ks: ks_stripped,
+                    mod_delay,
+                });
+                if stripped_lost_copy_cut {
+                    out.push(EngineOutput::ClipboardWriteSent);
+                }
             }
             Some(CompiledAction::Literal(text)) => out.push(EngineOutput::Literal(text.clone())),
             Some(CompiledAction::Macro(md)) => self.runner.run(md.clone(), now),

@@ -1075,11 +1075,12 @@ fn run_loop<D: LoopDriver>(
                 engine.resume_after_permission(started.elapsed());
                 suspended = None;
             }
-            hold.gate(
+            hold.gate_with_mods(
                 &mut out_buf,
                 std::time::Instant::now(),
                 crate::text_input::job::pending(),
                 clipboard.generation(),
+                &engine.held_modifiers(),
             );
             flush_out(&mut virt, &mut out_buf)?;
             process_iteration(

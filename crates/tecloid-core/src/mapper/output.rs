@@ -36,17 +36,17 @@ const MACRO_TYPING_HOLD_MAX: Duration = Duration::from_millis(2000);
 /// How often the mapper loop checks whether held text has been typed.
 const TEXT_HOLD_POLL: Duration = Duration::from_millis(5);
 
-/// Longest time a focus-switching action waits after Copy/Cut when a live
-/// clipboard-owner watcher can release it early as soon as the app writes to
-/// the clipboard.
-const COPY_HOLD_MAX: Duration = Duration::from_millis(300);
+/// Longest time a focus-switching or clipboard-reading action waits after
+/// Copy/Cut when a live clipboard-owner watcher can release it early as soon as
+/// the app writes to the clipboard.
+const COPY_HOLD_MAX: Duration = Duration::from_millis(180);
 
 /// Fallback settle time after Copy/Cut when no live clipboard-owner watcher
 /// is available on the current desktop/session.
-const COPY_HOLD_FALLBACK: Duration = Duration::from_millis(120);
+const COPY_HOLD_FALLBACK: Duration = Duration::from_millis(90);
 
 /// How often the mapper loop checks whether the clipboard owner changed while
-/// a focus-switching action is held behind Copy/Cut.
+/// an action is held behind Copy/Cut.
 const COPY_HOLD_POLL: Duration = Duration::from_millis(5);
 
 /// Output that follows a popup-opening action, held until the popup has the
@@ -56,9 +56,10 @@ const COPY_HOLD_POLL: Duration = Duration::from_millis(5);
 /// Output that follows text is held until the text worker has typed it, so
 /// keys typed meanwhile land after the text instead of before it.
 ///
-/// Focus-switching actions that immediately follow Copy/Cut are held briefly
-/// until the clipboard owner changes (or the settle deadline passes), so the
-/// focused window can finish writing to the clipboard before losing focus.
+/// Focus-switching and clipboard-reading actions (Paste, clipboard-backed text
+/// insertion, commands) that immediately follow Copy/Cut are held briefly until
+/// the clipboard owner changes (or the settle deadline passes), so the focused
+/// window finishes writing to the clipboard before losing focus or being read.
 ///
 /// Output of keys typed while a macro plays is held until the macro ends,
 /// so typing does not land between its steps.
@@ -205,6 +206,7 @@ impl OutputHold {
     /// Leave in `buf` only what may be emitted now. `text_pending` tells
     /// whether text sent to the text worker is still being typed;
     /// `clipboard_gen` is the live clipboard owner generation when available.
+    #[cfg(test)]
     pub(super) fn gate(
         &mut self,
         buf: &mut Vec<EngineOutput>,
@@ -212,7 +214,18 @@ impl OutputHold {
         text_pending: bool,
         clipboard_gen: Option<u64>,
     ) {
-        self.gate_copy(buf, now, clipboard_gen);
+        self.gate_with_mods(buf, now, text_pending, clipboard_gen, &[]);
+    }
+
+    pub(super) fn gate_with_mods(
+        &mut self,
+        buf: &mut Vec<EngineOutput>,
+        now: Instant,
+        text_pending: bool,
+        clipboard_gen: Option<u64>,
+        held_mods: &[KeyCode],
+    ) {
+        self.gate_copy(buf, now, clipboard_gen, held_mods);
         self.gate_popup(buf, now);
         self.gate_text(buf, now, text_pending);
     }
@@ -259,7 +272,13 @@ impl OutputHold {
         buf.splice(insert_at..insert_at, modifiers.into_iter().rev());
     }
 
-    fn gate_copy(&mut self, buf: &mut Vec<EngineOutput>, now: Instant, clipboard_gen: Option<u64>) {
+    fn gate_copy(
+        &mut self,
+        buf: &mut Vec<EngineOutput>,
+        now: Instant,
+        clipboard_gen: Option<u64>,
+        held_mods: &[KeyCode],
+    ) {
         let copy_done = self.copy_until.is_some_and(|until| {
             now >= until
                 || self
@@ -282,18 +301,29 @@ impl OutputHold {
             return;
         }
         if self.copy_until.is_some()
-            && let Some(index) = buf.iter().position(switches_focus)
+            && let Some(index) = buf
+                .iter()
+                .position(|out| waits_for_copy(out, held_mods))
         {
-            if buf[..index].iter().any(is_copy_or_cut_output) {
+            if buf[..index]
+                .iter()
+                .any(|out| is_copy_or_cut_output(out, held_mods))
+            {
                 self.arm_copy(now, clipboard_gen);
             }
             let rest = buf.split_off(index);
             self.hold_after_copy(buf, rest);
             return;
         }
-        if let Some(copy_index) = buf.iter().position(is_copy_or_cut_output) {
+        if let Some(copy_index) = buf
+            .iter()
+            .position(|out| is_copy_or_cut_output(out, held_mods))
+        {
             self.arm_copy(now, clipboard_gen);
-            if let Some(offset) = buf[copy_index + 1..].iter().position(switches_focus) {
+            if let Some(offset) = buf[copy_index + 1..]
+                .iter()
+                .position(|out| waits_for_copy(out, held_mods))
+            {
                 let rest = buf.split_off(copy_index + 1 + offset);
                 self.hold_after_copy(buf, rest);
             }
@@ -427,25 +457,63 @@ fn preserve_released_modifiers(held: &mut Vec<EngineOutput>, release: &EngineOut
     }
 }
 
-fn is_copy_or_cut_output(out: &EngineOutput) -> bool {
+fn is_copy_or_cut_output(out: &EngineOutput, held_mods: &[KeyCode]) -> bool {
     match out {
+        EngineOutput::ClipboardWriteSent => true,
         EngineOutput::EditShortcut { command, .. } => matches!(
             command,
             super::shortcuts::EditCommand::Copy | super::shortcuts::EditCommand::Cut
         ),
         EngineOutput::Stroke { ks, .. } | EngineOutput::ChordPress { ks, .. } => {
-            super::action::is_copy_stroke(ks) || super::action::is_cut_stroke(ks)
+            super::action::is_copy_stroke_with_held(ks, held_mods)
+                || super::action::is_cut_stroke_with_held(ks, held_mods)
+        }
+        EngineOutput::KeyRaw { key, down: true } => {
+            super::action::is_copy_stroke_with_held(
+                &Keystroke {
+                    mods: Vec::new(),
+                    key: *key,
+                },
+                held_mods,
+            ) || super::action::is_cut_stroke_with_held(
+                &Keystroke {
+                    mods: Vec::new(),
+                    key: *key,
+                },
+                held_mods,
+            )
         }
         _ => false,
     }
 }
 
-fn switches_focus(out: &EngineOutput) -> bool {
+/// Output that must wait for a preceding Copy/Cut to update the clipboard:
+/// focus-switching actions (so the source app does not lose focus mid-copy),
+/// Paste shortcuts (so the newly copied data is pasted instead of stale
+/// contents), shell commands (which may read the clipboard or switch focus),
+/// and clipboard-backed text insertion (which snapshots and restores the
+/// clipboard).
+fn waits_for_copy(out: &EngineOutput, held_mods: &[KeyCode]) -> bool {
     match out {
         EngineOutput::RunSystem(action) => action.switches_focus(),
-        EngineOutput::RunCommand(_) => true,
+        EngineOutput::RunCommand(_) | EngineOutput::RunMacroCommand(_, _) => true,
+        EngineOutput::EditShortcut { command, .. } => {
+            *command == super::shortcuts::EditCommand::Paste
+        }
+        EngineOutput::Literal(text) | EngineOutput::RunMacroText(text, _) => {
+            crate::text_input::prefer_clipboard_paste(text)
+        }
         EngineOutput::Stroke { ks, .. } | EngineOutput::ChordPress { ks, .. } => {
-            super::action::is_focus_switch_stroke(ks)
+            super::action::is_focus_switch_stroke_with_held(ks, held_mods)
+                || super::action::is_paste_stroke_with_held(ks, held_mods)
+        }
+        EngineOutput::KeyRaw { key, down: true } => {
+            let ks = Keystroke {
+                mods: Vec::new(),
+                key: *key,
+            };
+            super::action::is_focus_switch_stroke_with_held(&ks, held_mods)
+                || super::action::is_paste_stroke_with_held(&ks, held_mods)
         }
         _ => false,
     }
@@ -642,6 +710,7 @@ fn trace_output(out: &EngineOutput) -> String {
         EngineOutput::Literal(text) | EngineOutput::RunMacroText(text, _) => {
             format!("text ({} chars)", text.chars().count())
         }
+        EngineOutput::ClipboardWriteSent => "clipboard write".into(),
     }
 }
 
@@ -718,7 +787,13 @@ pub(super) fn process_iteration_with<D: LoopDriver, S: EventSink, E: SideEffects
                 #[cfg(target_os = "windows")]
                 DriverInput::Scroll { delta, horizontal, at } => {
                     engine.handle_scroll(at, out_buf);
-                    hold.gate(out_buf, arrived, effects.text_pending(), effects.clipboard_generation());
+                    hold.gate_with_mods(
+                        out_buf,
+                        arrived,
+                        effects.text_pending(),
+                        effects.clipboard_generation(),
+                        &engine.held_modifiers(),
+                    );
                     hold.flush_pointer_modifiers(out_buf);
                     flush_out_with(sink, effects, out_buf)?;
                     sink.scroll(delta, horizontal)?;
@@ -729,7 +804,13 @@ pub(super) fn process_iteration_with<D: LoopDriver, S: EventSink, E: SideEffects
                     if down {
                         engine.note_activity(at);
                     }
-                    hold.gate(out_buf, arrived, effects.text_pending(), effects.clipboard_generation());
+                    hold.gate_with_mods(
+                        out_buf,
+                        arrived,
+                        effects.text_pending(),
+                        effects.clipboard_generation(),
+                        &engine.held_modifiers(),
+                    );
                     hold.flush_pointer_modifiers(out_buf);
                     flush_out_with(sink, effects, out_buf)?;
                     sink.overlapping_button(source, key, down)?;
@@ -767,7 +848,13 @@ pub(super) fn process_iteration_with<D: LoopDriver, S: EventSink, E: SideEffects
                         engine.note_activity(at);
                     }
                     // Deliver earlier modifiers/buttons before pointer movement.
-                    hold.gate(out_buf, arrived, effects.text_pending(), effects.clipboard_generation());
+                    hold.gate_with_mods(
+                        out_buf,
+                        arrived,
+                        effects.text_pending(),
+                        effects.clipboard_generation(),
+                        &engine.held_modifiers(),
+                    );
                     if scroll {
                         hold.flush_pointer_modifiers(out_buf);
                     }
@@ -784,11 +871,23 @@ pub(super) fn process_iteration_with<D: LoopDriver, S: EventSink, E: SideEffects
             if !click && out_buf[start..].iter().any(|event|
                 matches!(event, EngineOutput::RunSystem(action) if action.switches_layout()))
             {
-                hold.gate(out_buf, arrived, effects.text_pending(), effects.clipboard_generation());
+                hold.gate_with_mods(
+                    out_buf,
+                    arrived,
+                    effects.text_pending(),
+                    effects.clipboard_generation(),
+                    &engine.held_modifiers(),
+                );
                 flush_out_with(sink, effects, out_buf)?;
             }
             if click {
-                hold.gate(out_buf, arrived, effects.text_pending(), effects.clipboard_generation());
+                hold.gate_with_mods(
+                    out_buf,
+                    arrived,
+                    effects.text_pending(),
+                    effects.clipboard_generation(),
+                    &engine.held_modifiers(),
+                );
                 hold.flush_pointer_modifiers(out_buf);
                 flush_out_with(sink, effects, out_buf)?;
                 #[cfg(target_os = "linux")]
@@ -802,7 +901,13 @@ pub(super) fn process_iteration_with<D: LoopDriver, S: EventSink, E: SideEffects
     engine.tick(tick_now, out_buf);
     hold.release_typed(out_buf, now, engine.macro_running());
     effects.held_layer_changed(engine.held_layer_state());
-    hold.gate(out_buf, now, effects.text_pending(), effects.clipboard_generation());
+    hold.gate_with_mods(
+        out_buf,
+        now,
+        effects.text_pending(),
+        effects.clipboard_generation(),
+        &engine.held_modifiers(),
+    );
     flush_out_with(sink, effects, out_buf)?;
     Ok(())
 }
@@ -1026,6 +1131,7 @@ pub(super) fn flush_out_with<S: EventSink, E: SideEffects>(
                 flush_events(sink, &mut events)?;
                 effects.type_text(&text);
             }
+            EngineOutput::ClipboardWriteSent => {}
         }
     }
     flush_events(sink, &mut events)?;
@@ -2764,6 +2870,105 @@ mod tests {
                 }
             ]
         ));
+    }
+
+    #[test]
+    fn copy_gate_holds_paste_macro_command_and_clipboard_text_without_focus_switch() {
+        let now = Instant::now();
+        let copy = || EngineOutput::EditShortcut {
+            command: super::super::shortcuts::EditCommand::Copy,
+            held: Vec::new(),
+            mod_delay: Duration::ZERO,
+        };
+
+        // Direct Paste after Copy waits until clipboard generation advances.
+        let mut hold = OutputHold::default();
+        let paste = EngineOutput::EditShortcut {
+            command: super::super::shortcuts::EditCommand::Paste,
+            held: Vec::new(),
+            mod_delay: Duration::ZERO,
+        };
+        let mut buf = vec![copy(), paste];
+        hold.gate(&mut buf, now, false, Some(10));
+        assert_eq!(buf.len(), 1);
+        buf.clear();
+        hold.gate(&mut buf, now + Duration::from_millis(15), false, Some(11));
+        assert!(matches!(
+            buf.as_slice(),
+            [EngineOutput::EditShortcut {
+                command: super::super::shortcuts::EditCommand::Paste,
+                ..
+            }]
+        ));
+
+        // Raw Ctrl+V after Copy waits too (including when Ctrl is already held).
+        let mut hold = OutputHold::default();
+        let mut buf = vec![
+            EngineOutput::KeyRaw {
+                key: KeyCode::KEY_C,
+                down: true,
+            },
+            EngineOutput::KeyRaw {
+                key: KeyCode::KEY_V,
+                down: true,
+            },
+        ];
+        hold.gate_with_mods(&mut buf, now, false, Some(20), &[KeyCode::KEY_LEFTCTRL]);
+        assert!(matches!(
+            buf.as_slice(),
+            [EngineOutput::KeyRaw {
+                key: KeyCode::KEY_C,
+                down: true
+            }]
+        ));
+        buf.clear();
+        hold.gate_with_mods(
+            &mut buf,
+            now + Duration::from_millis(10),
+            false,
+            Some(21),
+            &[KeyCode::KEY_LEFTCTRL],
+        );
+        assert!(matches!(
+            buf.as_slice(),
+            [EngineOutput::KeyRaw {
+                key: KeyCode::KEY_V,
+                down: true
+            }]
+        ));
+
+        // Macro command and clipboard-backed text wait; short plain text passes.
+        let mut hold = OutputHold::default();
+        let short_text = EngineOutput::Literal("hi".into());
+        let long_text = EngineOutput::Literal("line1\nline2".into());
+        let mut buf = vec![copy(), short_text, long_text];
+        hold.gate(&mut buf, now, false, Some(30));
+        assert!(matches!(
+            buf.as_slice(),
+            [EngineOutput::EditShortcut { .. }, EngineOutput::Literal(t)] if t == "hi"
+        ));
+        buf.clear();
+        hold.gate(&mut buf, now + Duration::from_millis(10), false, Some(31));
+        assert!(matches!(
+            buf.as_slice(),
+            [EngineOutput::Literal(t)] if t == "line1\nline2"
+        ));
+
+        let mut hold = OutputHold::default();
+        let macro_cmd = EngineOutput::RunMacroCommand(
+            ProcessInvocation {
+                program: "sh".into(),
+                args: vec!["-c".into(), "wl-paste".into()],
+                working_directory: None,
+            },
+            crate::mapper::commands::MacroCommand::default(),
+        );
+        let mut buf = vec![EngineOutput::ClipboardWriteSent, macro_cmd];
+        hold.gate(&mut buf, now, false, Some(40));
+        assert!(matches!(buf.as_slice(), [EngineOutput::ClipboardWriteSent]));
+        buf.clear();
+        hold.gate(&mut buf, now + Duration::from_millis(10), false, Some(41));
+        assert!(matches!(buf.as_slice(), [EngineOutput::RunMacroCommand(_, _)]));
     }
 
 }
