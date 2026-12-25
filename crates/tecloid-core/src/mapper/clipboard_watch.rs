@@ -571,11 +571,10 @@ mod platform {
 
 pub(crate) use platform::ClipboardWatcher;
 
-#[cfg(test)]
+#[cfg(all(test, target_os = "linux"))]
 mod tests {
     use super::*;
 
-    #[cfg(target_os = "linux")]
     #[test]
     fn own_clipboard_write_nesting_tracks_active_depth() {
         assert!(!own_write::active());
@@ -591,7 +590,6 @@ mod tests {
         assert!(!own_write::active());
     }
 
-    #[cfg(target_os = "linux")]
     #[test]
     fn dbus_signal_watcher_increments_generation_skips_own_writes_and_stops_on_drop() {
         use std::io::{BufRead, BufReader};
