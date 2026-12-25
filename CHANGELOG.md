@@ -12,6 +12,8 @@ New entries go under `[Unreleased]`; `cargo release` turns it into a dated versi
 - Native passthrough rules (without a tap/hold action or layer) placed above another rule for the same trigger now act as conditional exceptions instead of being dropped during compilation.
 - Rule overlap and shadowing diagnostics now expand side-neutral modifier triggers (`Ctrl`, `Shift`, `Alt`, `Meta`) using the mapper's priority order and compare keyboard layout conditions case-insensitively.
 - Fixed the Keymap Library toolbar and Automatic switching rules panel remaining visible in Auto mode when no keymaps exist.
+- Deleting the active keymap in single mode or switching the keymaps folder now clears the active keymap instead of automatically activating another one.
+- Fixed the "Press Start at the top to apply it" step in the empty Keymap Library getting-started card not being marked done when the mapper is already running.
 
 ## [0.6.0] - 2026-12-24
 - Linux Bluetooth and other input devices without udev `by-id`/`by-path` symlinks are now stored by stable hardware identity (`evdev:` id) instead of raw `/dev/input/eventN` paths, so they stay selected and reconnect automatically after sleeping or power-cycling.

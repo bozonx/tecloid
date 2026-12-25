@@ -705,7 +705,7 @@ export component LibraryPage inherits PageLayout {
                                         VerticalLayout { alignment: center; ImportMenuButton {} }
                                     }
                                 }
-                                SetupStep { number: 3; title: @tr("Press Start at the top to apply it"); }
+                                SetupStep { number: 3; done: AppState.mapper-running; title: @tr("Press Start at the top to apply it"); }
                             }
                         }
                     }

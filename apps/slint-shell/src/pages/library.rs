@@ -1374,7 +1374,7 @@ mod tests {
     }
 
     #[test]
-    fn changing_keymaps_folder_reloads_library_closes_editor_and_activates_first() {
+    fn changing_keymaps_folder_reloads_library_closes_editor_and_clears_active() {
         let (dir, document, ui) = bound_document();
         let library = ui.global::<KeymapLibrary>();
         let settings = ui.global::<crate::ui::SettingsEditor>();
@@ -1399,7 +1399,7 @@ mod tests {
         settings.invoke_apply_keymaps_dir(next.display().to_string().into());
         assert!(!library.get_editor_open());
         assert_eq!(library.get_current_label(), "");
-        assert_eq!(library.get_active_label(), "First");
+        assert_eq!(library.get_active_label(), "");
         let names: Vec<String> = library
             .get_names()
             .iter()

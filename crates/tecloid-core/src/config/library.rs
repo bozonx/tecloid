@@ -149,21 +149,12 @@ impl ConfigDocument {
         paths
             .check_keymaps_dir(stored.is_none())
             .map_err(ConfigError::Io)?;
-        let next_ids: Vec<String> = paths
-            .list_user_keymaps()
-            .map_err(ConfigError::Io)?
-            .into_iter()
-            .map(|name| user_keymap_id(&name))
-            .collect();
-        let next_manual = auto_switch::order_keymap_ids(&next_ids, &self.settings().keymap_order)
-            .into_iter()
-            .next();
 
         self.transaction(|draft| {
             draft.update_settings(|settings| {
                 settings.keymaps_dir = stored;
                 settings.editing_keymap_id = None;
-                settings.manual_keymap_id = next_manual;
+                settings.manual_keymap_id = None;
                 settings.auto_default_keymap_id = None;
                 settings.commands_keymap_ids.clear();
                 for rule in &mut settings.auto_rules {
@@ -533,26 +524,24 @@ impl ConfigDocument {
             .map_err(ConfigError::Io)?;
         let id = user_keymap_id(name);
         let was_editing = self.settings().editing_keymap_id.as_ref() == Some(&id);
-        // Deleting the single-mode keymap hands activation to the first
-        // remaining one; auto mode re-chooses when the mapper is updated.
-        // The confirmation names the automatic rules deleted with it.
-        let result = self.ordered_keymap_ids().and_then(|remaining| {
-            self.update_settings(|settings| {
-                settings.keymap_order.retain(|item| item != &id);
-                settings.commands_keymap_ids.retain(|item| item != &id);
-                settings
-                    .auto_rules
-                    .retain(|rule| rule.keymap_id.as_ref() != Some(&id));
-                if settings.auto_default_keymap_id.as_ref() == Some(&id) {
-                    settings.auto_default_keymap_id = None;
-                }
-                if settings.editing_keymap_id.as_ref() == Some(&id) {
-                    settings.editing_keymap_id = None;
-                }
-                if settings.manual_keymap_id.as_ref() == Some(&id) {
-                    settings.manual_keymap_id = remaining.first().cloned();
-                }
-            })
+        // Deleting the single-mode keymap clears activation so another keymap
+        // is not enabled unexpectedly; auto mode re-chooses when the mapper is
+        // updated. The confirmation names the automatic rules deleted with it.
+        let result = self.update_settings(|settings| {
+            settings.keymap_order.retain(|item| item != &id);
+            settings.commands_keymap_ids.retain(|item| item != &id);
+            settings
+                .auto_rules
+                .retain(|rule| rule.keymap_id.as_ref() != Some(&id));
+            if settings.auto_default_keymap_id.as_ref() == Some(&id) {
+                settings.auto_default_keymap_id = None;
+            }
+            if settings.editing_keymap_id.as_ref() == Some(&id) {
+                settings.editing_keymap_id = None;
+            }
+            if settings.manual_keymap_id.as_ref() == Some(&id) {
+                settings.manual_keymap_id = None;
+            }
         });
         if result.is_err() {
             self.paths()
@@ -663,7 +652,7 @@ mod tests {
         assert_eq!(doc.paths().keymaps_dir(), next);
         assert!(!settings.commands_allowed(&id));
         assert!(settings.editing_keymap_id.is_none());
-        assert_eq!(settings.manual_keymap_id.as_ref(), Some(&id));
+        assert!(settings.manual_keymap_id.is_none());
         assert!(settings.auto_default_keymap_id.is_none());
         assert!(!settings.auto_rules[0].enabled);
         assert_eq!(settings.auto_rules[0].keymap_id.as_ref(), Some(&id));
@@ -675,9 +664,8 @@ mod tests {
         assert_eq!(
             doc.runtime_config(&auto_switch::AutoSwitchContext::default())
                 .unwrap()
-                .keymap_id
-                .as_ref(),
-            Some(&id)
+                .keymap_id,
+            None
         );
 
         let empty = dir.path().join("empty");
@@ -695,11 +683,11 @@ mod tests {
         let reloaded = ConfigDocument::load(paths.clone()).unwrap();
         assert_eq!(reloaded.paths().keymaps_dir(), next);
         assert!(!reloaded.settings().commands_allowed(&id));
-        assert_eq!(reloaded.settings().manual_keymap_id.as_ref(), Some(&id));
+        assert!(reloaded.settings().manual_keymap_id.is_none());
         doc.change_keymaps_dir(None).unwrap();
         assert_eq!(doc.paths().keymaps_dir(), paths.default_keymaps_dir());
         assert_eq!(doc.keymap_ids().unwrap(), vec![id.clone()]);
-        assert_eq!(doc.settings().manual_keymap_id.as_ref(), Some(&id));
+        assert!(doc.settings().manual_keymap_id.is_none());
     }
 
     #[test]
@@ -1329,7 +1317,7 @@ mod tests {
     }
 
     #[test]
-    fn deleting_single_mode_keymap_activates_first_remaining() {
+    fn deleting_single_mode_keymap_clears_active_keymap() {
         let dir = tempfile::tempdir().unwrap();
         let paths = StoragePaths::new(dir.path().join("config"), dir.path().join("data"));
         let mut document = ConfigDocument::load(paths.clone()).unwrap();
@@ -1354,10 +1342,7 @@ mod tests {
         document
             .remove_library_keymap("B", paths.load_user_keymap("B").unwrap())
             .unwrap();
-        assert_eq!(
-            document.settings().manual_keymap_id.as_deref(),
-            Some("user:C")
-        );
+        assert!(document.settings().manual_keymap_id.is_none());
         document
             .remove_library_keymap("C", paths.load_user_keymap("C").unwrap())
             .unwrap();
