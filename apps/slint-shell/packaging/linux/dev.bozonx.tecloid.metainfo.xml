@@ -52,6 +52,9 @@
   </keywords>
   <content_rating type="oars-1.1"/>
   <releases>
+    <release version="0.7.0" date="2026-12-25">
+      <url type="details">https://github.com/bozonx/tecloid/releases/tag/v0.7.0</url>
+    </release>
     <release version="0.6.0" date="2026-12-24">
       <url type="details">https://github.com/bozonx/tecloid/releases/tag/v0.6.0</url>
     </release>
