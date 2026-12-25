@@ -205,6 +205,55 @@ pub(super) fn is_copy_stroke(stroke: &Keystroke) -> bool {
         }
 }
 
+pub(super) fn is_cut_stroke(stroke: &Keystroke) -> bool {
+    use super::key_code::KeyCode;
+    let control = |key: &KeyCode| matches!(*key, KeyCode::KEY_LEFTCTRL | KeyCode::KEY_RIGHTCTRL);
+    let shift = |key: &KeyCode| matches!(*key, KeyCode::KEY_LEFTSHIFT | KeyCode::KEY_RIGHTSHIFT);
+    if stroke.key == KeyCode::KEY_CUT {
+        return stroke.mods.is_empty();
+    }
+    match stroke.key {
+        KeyCode::KEY_X => {
+            stroke.mods.iter().any(control)
+                && stroke.mods.iter().all(|key| control(key) || shift(key))
+        }
+        KeyCode::KEY_DELETE => {
+            stroke.mods.iter().any(shift) && stroke.mods.iter().all(shift)
+        }
+        _ => false,
+    }
+}
+
+/// Keystroke that commonly moves keyboard focus away from the current window
+/// (window switchers, taskbar shortcuts, app launchers, window close).
+pub(super) fn is_focus_switch_stroke(stroke: &Keystroke) -> bool {
+    use super::key_code::KeyCode;
+    let alt = |key: &KeyCode| matches!(*key, KeyCode::KEY_LEFTALT | KeyCode::KEY_RIGHTALT);
+    let meta = |key: &KeyCode| matches!(*key, KeyCode::KEY_LEFTMETA | KeyCode::KEY_RIGHTMETA);
+    let shift = |key: &KeyCode| matches!(*key, KeyCode::KEY_LEFTSHIFT | KeyCode::KEY_RIGHTSHIFT);
+    match stroke.key {
+        KeyCode::KEY_TAB => {
+            (stroke.mods.iter().any(alt) && stroke.mods.iter().all(|k| alt(k) || shift(k)))
+                || (stroke.mods.iter().any(meta)
+                    && stroke.mods.iter().all(|k| meta(k) || shift(k)))
+        }
+        KeyCode::KEY_F4 => stroke.mods.iter().any(alt) && stroke.mods.iter().all(alt),
+        KeyCode::KEY_0
+        | KeyCode::KEY_1
+        | KeyCode::KEY_2
+        | KeyCode::KEY_3
+        | KeyCode::KEY_4
+        | KeyCode::KEY_5
+        | KeyCode::KEY_6
+        | KeyCode::KEY_7
+        | KeyCode::KEY_8
+        | KeyCode::KEY_9
+        | KeyCode::KEY_V => stroke.mods.iter().any(meta) && stroke.mods.iter().all(meta),
+        KeyCode::KEY_LEFTMETA | KeyCode::KEY_RIGHTMETA => stroke.mods.is_empty(),
+        _ => false,
+    }
+}
+
 #[cfg(test)]
 mod copy_tests {
     use super::*;

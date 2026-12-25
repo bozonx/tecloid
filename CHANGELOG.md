@@ -5,6 +5,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 New entries go under `[Unreleased]`; `cargo release` turns it into a dated version section.
 
 ## [Unreleased]
+- Focus-switching actions triggered right after Copy or Cut now wait briefly (up to 300 ms with live clipboard-owner detection on Wayland data-control and Windows, releasing early as soon as the clipboard updates, or 120 ms fallback elsewhere) so the focused app can finish writing to the clipboard before losing focus.
 - `Control` is now accepted as a case-insensitive alias for `Ctrl` in triggers and action chords and normalized to `Ctrl` when saved.
 - Fixed pressing Enter in the ActionPicker trigger/action input field not applying the value and closing the dialog.
 - Native passthrough rules (without a tap/hold action or layer) placed above another rule for the same trigger now act as conditional exceptions instead of being dropped during compilation.

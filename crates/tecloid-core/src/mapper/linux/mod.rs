@@ -1002,6 +1002,7 @@ fn run_loop<D: LoopDriver>(
     let mut engine = Engine::new(cfg);
     let mut out_buf: Vec<EngineOutput> = Vec::with_capacity(16);
     let mut hold = OutputHold::default();
+    let clipboard = super::clipboard_watch::ClipboardWatcher::start();
     text_session.register_capture();
     let mut suspended = None;
     let result = (|| {
@@ -1078,9 +1079,17 @@ fn run_loop<D: LoopDriver>(
                 &mut out_buf,
                 std::time::Instant::now(),
                 crate::text_input::job::pending(),
+                clipboard.generation(),
             );
             flush_out(&mut virt, &mut out_buf)?;
-            process_iteration(&mut driver, &mut engine, &mut hold, &mut virt, &mut out_buf)?;
+            process_iteration(
+                &mut driver,
+                &mut engine,
+                &mut hold,
+                &mut virt,
+                &mut out_buf,
+                &clipboard,
+            )?;
             set_waiting(waiting, driver.waiting_for_inputs());
         }
         Ok(())

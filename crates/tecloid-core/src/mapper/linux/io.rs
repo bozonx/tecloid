@@ -329,9 +329,11 @@ pub(super) fn virtual_pointer(
     Ok(pointer)
 }
 
-pub(super) struct RuntimeSideEffects;
+pub(super) struct RuntimeSideEffects<'a> {
+    clipboard: Option<&'a super::super::clipboard_watch::ClipboardWatcher>,
+}
 
-impl SideEffects for RuntimeSideEffects {
+impl SideEffects for RuntimeSideEffects<'_> {
     fn held_layer_changed(&mut self, state: super::super::layer_state::HeldLayerState) {
         super::super::layer_state::publish(state);
     }
@@ -354,6 +356,10 @@ impl SideEffects for RuntimeSideEffects {
 
     fn text_pending(&self) -> bool {
         crate::text_input::job::pending()
+    }
+
+    fn clipboard_generation(&self) -> Option<u64> {
+        self.clipboard.and_then(|watcher| watcher.generation())
     }
 
     fn run_system(&mut self, action: &SystemAction) {
@@ -1200,9 +1206,12 @@ pub(super) fn process_iteration<D: LoopDriver>(
     hold: &mut OutputHold,
     virt: &mut OutputDevices,
     out_buf: &mut Vec<EngineOutput>,
+    clipboard: &super::super::clipboard_watch::ClipboardWatcher,
 ) -> Result<(), String> {
     let mut sink = VirtualEventSink { virt, input: None };
-    let mut effects = RuntimeSideEffects;
+    let mut effects = RuntimeSideEffects {
+        clipboard: Some(clipboard),
+    };
     process_iteration_with(driver, engine, hold, &mut sink, &mut effects, out_buf)
 }
 
@@ -1211,7 +1220,7 @@ pub(super) fn flush_out(
     buf: &mut Vec<EngineOutput>,
 ) -> Result<(), String> {
     let mut sink = VirtualEventSink { virt, input: None };
-    let mut effects = RuntimeSideEffects;
+    let mut effects = RuntimeSideEffects { clipboard: None };
     flush_out_with(&mut sink, &mut effects, buf)
 }
 
@@ -2083,7 +2092,7 @@ mod tests {
                 sent.send(()).unwrap();
             }
         }).unwrap();
-        RuntimeSideEffects.run_system(&SystemAction::AppEvent(
+        RuntimeSideEffects { clipboard: None }.run_system(&SystemAction::AppEvent(
             crate::config::app_action::AppAction::parse("activateKeymap5").unwrap(),
         ));
         received.recv_timeout(Duration::from_secs(1)).unwrap();
