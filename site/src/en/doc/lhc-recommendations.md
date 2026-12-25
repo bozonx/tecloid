@@ -94,7 +94,7 @@ These can also be remapped if you find you don't use them:
 - `C` — copy is already on a single press of `Desktop`, but it uses `sys:copy`, which only copies and doesn't cancel a running command in a Linux terminal. If you prefer one key that both copies and interrupts terminal commands, rebind the single-press action on `Desktop` from `sys:copy` to `ControlLeft+KeyC` — then `Ctrl + C` is free for whatever you like.
 
 ::: tip 💡
-To remap these keys, you can either add individual rules on the **Rules** page, or create your own layer, assign it to the `App` key, and populate it with both your new actions and standard shortcuts like `Control+KeyF`, `Control+KeyR`, and so on.
+To remap these keys, you can either add individual rules on the **Rules** page, or create your own layer, assign it to the `App` key, and populate it with both your new actions and standard shortcuts like `Ctrl+KeyF`, `Ctrl+KeyR`, and so on.
 :::
 
 ## Recommendations for the English Layout {#english-layout}

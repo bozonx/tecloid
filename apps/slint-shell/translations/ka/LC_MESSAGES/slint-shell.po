@@ -3818,3 +3818,39 @@ msgstr "ამ კლავიშების რუკის შესახე
 
 msgid "documentation"
 msgstr "დოკუმენტაციაში"
+
+msgid "Import"
+msgstr "იმპორტი"
+
+msgid "Import options"
+msgstr "იმპორტის პარამეტრები"
+
+msgid "From file…"
+msgstr "ფაილიდან…"
+
+msgid "Paste JSON…"
+msgstr "JSON-ის ჩასმა…"
+
+msgid "Export…"
+msgstr "ექსპორტი…"
+
+msgid "Keymap JSON"
+msgstr "კლავიშების რუკის JSON"
+
+msgid "Imported keymap"
+msgstr "იმპორტირებული კლავიშების რუკა"
+
+msgid "Keymap “{}” exported"
+msgstr "კლავიშების რუკა „{}“ ექსპორტირებულია"
+
+msgid "Could not import keymap"
+msgstr "კლავიშების რუკის იმპორტი ვერ მოხერხდა"
+
+msgid "Could not export keymap"
+msgstr "კლავიშების რუკის ექსპორტი ვერ მოხერხდა"
+
+msgid "Import keymap"
+msgstr "კლავიშების რუკის იმპორტი"
+
+msgid "Export keymap"
+msgstr "კლავიშების რუკის ექსპორტი"

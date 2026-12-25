@@ -323,6 +323,9 @@ pub const CATEGORIES: &[&[&str]] = &[
 
 /// Canonical spelling of a physical key or side-neutral modifier.
 pub fn canonical_key(value: &str) -> Option<&'static str> {
+    if value.eq_ignore_ascii_case("Control") {
+        return Some("Ctrl");
+    }
     CATEGORIES
         .iter()
         .flat_map(|keys| keys.iter())
@@ -430,6 +433,16 @@ pub fn valid_trigger(value: &str) -> bool {
 /// Side-neutral modifier names accepted in rule triggers.
 pub const TRIGGER_MODIFIERS: &[&str] = &["Shift", "Ctrl", "Alt", "Meta"];
 
+/// Number of side-neutral modifiers (`Shift`, `Ctrl`, `Alt`, `Meta`) in a trigger.
+/// Rules with fewer side-neutral modifiers take priority over more generic ones.
+pub fn trigger_generic_modifier_count(value: &str) -> usize {
+    value
+        .split('+')
+        .map(str::trim)
+        .filter(|key| TRIGGER_MODIFIERS.contains(key))
+        .count()
+}
+
 /// Physical alternatives for a side-neutral trigger modifier.
 pub fn trigger_alternatives(key: &str) -> Vec<&str> {
     match key {
@@ -439,6 +452,26 @@ pub fn trigger_alternatives(key: &str) -> Vec<&str> {
         "Meta" => vec!["MetaLeft", "MetaRight"],
         _ => vec![key],
     }
+}
+
+/// Expand a trigger into all concrete physical key combinations by replacing
+/// side-neutral modifiers with their left/right alternatives.
+pub fn expand_trigger(value: &str) -> Option<Vec<Vec<&str>>> {
+    let parts = trigger_keys(value)?;
+    let mut variants = vec![Vec::new()];
+    for part in parts {
+        variants = variants
+            .into_iter()
+            .flat_map(|prefix| {
+                trigger_alternatives(part).into_iter().map(move |key| {
+                    let mut keys = prefix.clone();
+                    keys.push(key);
+                    keys
+                })
+            })
+            .collect();
+    }
+    Some(variants)
 }
 
 /// Trigger components, preserving side-neutral modifier names.
@@ -556,6 +589,7 @@ mod tests {
         assert!(valid_trigger("ControlLeft+KeyA"));
         assert!(valid_trigger("ShiftLeft+ControlRight"));
         assert!(valid_trigger("Ctrl+KeyA"));
+        assert!(valid_trigger("Control+KeyA"));
         assert!(!valid_trigger("Ctrl+ControlLeft"));
         assert!(valid_trigger("ControlLeft + KeyA"));
         assert!(!valid_trigger("KeyA+"));
@@ -565,7 +599,6 @@ mod tests {
             "MouseLeft",
             "MouseRight",
             "MouseMiddle",
-            "Control+KeyA",
             "Super+KeyA",
             "Win+KeyA",
             "AltGr+KeyA",
@@ -595,10 +628,19 @@ mod tests {
     #[test]
     fn modifier_names() {
         assert_eq!(modifier_key("Ctrl"), Some("ControlLeft"));
+        assert_eq!(modifier_key("Control"), Some("ControlLeft"));
         assert_eq!(modifier_key("MetaRight"), Some("MetaRight"));
-        for token in [
-            "Control", "Super", "Win", "Cmd", "AltGr", "CapsLock", "KeyA",
-        ] {
+        assert_eq!(
+            normalize_trigger("Control+KeyQ").as_deref(),
+            Some("Ctrl+KeyQ")
+        );
+        assert_eq!(
+            normalize_chord("Control+KeyC").as_deref(),
+            Some("Ctrl+KeyC")
+        );
+        assert!(!valid_trigger("Control+ControlLeft"));
+        assert!(!valid_trigger("Control+Ctrl"));
+        for token in ["Super", "Win", "Cmd", "AltGr", "CapsLock", "KeyA"] {
             assert_eq!(modifier_key(token), None);
         }
     }

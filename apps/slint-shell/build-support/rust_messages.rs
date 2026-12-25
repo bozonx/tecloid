@@ -19,4 +19,6 @@ pub const MESSAGES: &[(&str, &str)] = &[
         "QuickPageMissing",
         "There is no Quick Action Menu page number {}",
     ),
+    ("ImportKeymap", "Import keymap"),
+    ("ExportKeymap", "Export keymap"),
 ];

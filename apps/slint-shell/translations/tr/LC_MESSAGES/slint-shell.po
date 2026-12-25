@@ -3821,3 +3821,39 @@ msgstr "Bu tuş haritasının ne yaptığını görmek için:"
 
 msgid "documentation"
 msgstr "belgeler"
+
+msgid "Import"
+msgstr "İçe aktar"
+
+msgid "Import options"
+msgstr "İçe aktarma seçenekleri"
+
+msgid "From file…"
+msgstr "Dosyadan…"
+
+msgid "Paste JSON…"
+msgstr "JSON yapıştır…"
+
+msgid "Export…"
+msgstr "Dışa aktar…"
+
+msgid "Keymap JSON"
+msgstr "Tuş haritası JSON"
+
+msgid "Imported keymap"
+msgstr "İçe aktarılan tuş haritası"
+
+msgid "Keymap “{}” exported"
+msgstr "“{}” tuş haritası dışa aktarıldı"
+
+msgid "Could not import keymap"
+msgstr "Tuş haritası içe aktarılamadı"
+
+msgid "Could not export keymap"
+msgstr "Tuş haritası dışa aktarılamadı"
+
+msgid "Import keymap"
+msgstr "Tuş haritasını içe aktar"
+
+msgid "Export keymap"
+msgstr "Tuş haritasını dışa aktar"

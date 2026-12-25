@@ -100,6 +100,62 @@ impl DbusCall {
     pub fn switches_layout(&self) -> bool {
         self.layout_switch_index().is_some()
     }
+
+    /// Whether the call can take keyboard focus away from the current window
+    /// (switching desktops/windows/overview/launcher/taskbar, closing or
+    /// minimizing the window, locking, or activating another application).
+    pub fn switches_focus(&self) -> bool {
+        use crate::platform::{dbus, gnome};
+        if self.destination == dbus::KGLOBALACCEL_SERVICE
+            && self.method == "invokeShortcut"
+            && let [DbusArg::Str(shortcut)] = self.args.as_slice()
+        {
+            // Most kglobalaccel shortcuts switch windows, desktops, activities,
+            // launchers, overlays or launch apps; only known in-place window
+            // geometry/power actions are guaranteed not to move focus away.
+            return !matches!(
+                shortcut.as_str(),
+                "Window Maximize"
+                    | "Window Maximize Vertical"
+                    | "Window Maximize Horizontal"
+                    | "Window Above Other Windows"
+                    | "Window Quick Tile Left"
+                    | "Window Quick Tile Right"
+                    | "Window Quick Tile Top"
+                    | "Window Quick Tile Bottom"
+                    | "Window to Next Screen"
+                    | "Window to Previous Screen"
+                    | "Turn Off Screen"
+            );
+        }
+        if self.destination == gnome::SERVICE
+            && self.path == gnome::PATH
+            && self.method == "Action"
+            && let [DbusArg::Str(name)] = self.args.as_slice()
+        {
+            return matches!(
+                name.as_str(),
+                "switchToNextDesktop"
+                    | "switchToPreviousDesktop"
+                    | "moveWindowToNextDesktop"
+                    | "moveWindowToPreviousDesktop"
+                    | "closeWindow"
+                    | "minimizeWindow"
+                    | "showOverview"
+                    | "showAppLauncher"
+                    | "lockSession"
+            ) || name.starts_with("switchToDesktop")
+                || name.starts_with("moveWindowToDesktop");
+        }
+        if self.destination == "org.Cinnamon" && self.method == "ShowExpo" {
+            return true;
+        }
+        if self.destination == "org.freedesktop.ScreenSaver" && self.method == "Lock" {
+            return true;
+        }
+        self.interface.as_deref() == Some("org.freedesktop.Application")
+            && self.method == "ActivateAction"
+    }
 }
 
 /// Resolved system-function.
@@ -136,6 +192,45 @@ impl SystemAction {
     /// the keyboard focus.
     pub fn opens_popup(&self) -> bool {
         matches!(self, Self::AppEvent(crate::config::app_action::AppAction::ShowMenu { .. }))
+    }
+
+    /// Whether the action can take keyboard focus away from the current window.
+    pub(super) fn switches_focus(&self) -> bool {
+        match self {
+            Self::AppEvent(
+                crate::config::app_action::AppAction::ShowMenu { .. }
+                | crate::config::app_action::AppAction::ShowAppWindow,
+            ) => true,
+            Self::Keys(ks) => super::action::is_focus_switch_stroke(ks),
+            #[cfg(target_os = "linux")]
+            Self::Dbus(call) => call.switches_focus(),
+            #[cfg(target_os = "linux")]
+            Self::Process(_) => true,
+            #[cfg(target_os = "linux")]
+            Self::X11(action) => matches!(
+                action,
+                crate::platform::x11::X11Action::SwitchToDesktop(_)
+                    | crate::platform::x11::X11Action::SwitchDesktopBy(_)
+                    | crate::platform::x11::X11Action::MoveWindowToDesktop(_)
+                    | crate::platform::x11::X11Action::MoveWindowBy(_)
+                    | crate::platform::x11::X11Action::CloseWindow
+                    | crate::platform::x11::X11Action::MinimizeWindow
+                    | crate::platform::x11::X11Action::ToggleShowDesktop
+            ),
+            #[cfg(target_os = "windows")]
+            Self::Windows(action) => matches!(
+                action,
+                super::windows::system::WindowsAction::WindowClose
+                    | super::windows::system::WindowsAction::WindowMinimize
+                    | super::windows::system::WindowsAction::NextDesktop
+                    | super::windows::system::WindowsAction::PreviousDesktop
+                    | super::windows::system::WindowsAction::ShowDesktop
+                    | super::windows::system::WindowsAction::Overview
+                    | super::windows::system::WindowsAction::AppLauncher
+                    | super::windows::system::WindowsAction::Lock
+            ),
+            _ => false,
+        }
     }
 }
 
@@ -452,6 +547,39 @@ mod tests {
         assert!(resolve_app("showEmojiMenu").is_none());
     }
 
+    #[cfg(target_os = "linux")]
+    #[test]
+    fn switches_focus_classifies_desktop_and_window_actions() {
+        use crate::platform::linux::Desktop;
+        for desktop in [Desktop::Kde, Desktop::Gnome] {
+            for id in [
+                "switchToDesktop1",
+                "switchToNextDesktop",
+                "moveWindowToDesktop2",
+                "activateTaskManagerEntry2",
+                "showOverview",
+                "showAppLauncher",
+                "closeWindow",
+                "minimizeWindow",
+            ] {
+                let action = super::resolve_for_desktop(id, &desktop)
+                    .unwrap_or_else(|| panic!("{id} did not resolve on {desktop:?}"));
+                assert!(
+                    action.switches_focus(),
+                    "{id} on {desktop:?} should switch focus"
+                );
+            }
+            for id in ["maximizeWindow", "switchToKeyboardLayout1", "tileWindowLeft"] {
+                let action = super::resolve_for_desktop(id, &desktop)
+                    .unwrap_or_else(|| panic!("{id} did not resolve on {desktop:?}"));
+                assert!(
+                    !action.switches_focus(),
+                    "{id} on {desktop:?} should not switch focus"
+                );
+            }
+        }
+    }
+
     #[test]
     fn app_ids_are_not_system_ids() {
         for id in [
@@ -713,6 +841,80 @@ mod linux_tests {
         };
         assert_eq!(tile.mods, [crate::mapper::key_code::KeyCode::KEY_LEFTMETA]);
         assert!(matches!(cinnamon::resolve("showAppLauncher"), Some(SystemAction::Keys(_))));
+    }
+
+    #[test]
+    fn focus_switching_classification_covers_window_moves_and_custom_kde_shortcuts() {
+        use super::{gnome, x11_generic};
+        for name in [
+            "switchToDesktop1",
+            "switchToNextDesktop",
+            "switchToPreviousDesktop",
+            "moveWindowToDesktop2",
+            "moveWindowToNextDesktop",
+            "moveWindowToPreviousDesktop",
+            "closeWindow",
+            "minimizeWindow",
+            "showOverview",
+            "showDesktop",
+            "showAppLauncher",
+            "showClipboardHistory",
+            "lockSession",
+            "activateTaskManagerEntry1",
+        ] {
+            let action = resolve_for_desktop(name, &Desktop::Kde)
+                .unwrap_or_else(|| panic!("{name} should resolve on KDE"));
+            assert!(action.switches_focus(), "KDE {name} should switch focus");
+        }
+
+        for name in [
+            "maximizeWindow",
+            "maximizeWindowVertically",
+            "maximizeWindowHorizontally",
+            "keepWindowAbove",
+            "tileWindowLeft",
+            "tileWindowRight",
+            "tileWindowTop",
+            "tileWindowBottom",
+            "moveWindowToNextScreen",
+            "moveWindowToPreviousScreen",
+            "turnOffScreen",
+            "switchToKeyboardLayout1",
+        ] {
+            let action = resolve_for_desktop(name, &Desktop::Kde)
+                .unwrap_or_else(|| panic!("{name} should resolve on KDE"));
+            assert!(!action.switches_focus(), "KDE {name} should not switch focus");
+        }
+
+        // Custom kde: shortcuts (launchers, drop-down terminals, window switchers)
+        // default to focus-switching; known in-place power/tiling actions do not.
+        for custom in [
+            "krunner/_launch",
+            "yakuake/toggle-window-state",
+            "org_kde_konsole_desktop/_launch",
+        ] {
+            let action = kde_shortcut(custom).expect("valid custom kde shortcut");
+            assert!(action.switches_focus(), "kde:{custom} should switch focus");
+        }
+        assert!(
+            !kde_shortcut("org_kde_powerdevil/Turn Off Screen")
+                .unwrap()
+                .switches_focus()
+        );
+
+        // GNOME and X11 window-to-desktop moves also wait for Copy.
+        for name in ["moveWindowToNextDesktop", "moveWindowToPreviousDesktop"] {
+            assert!(
+                gnome::resolve(name).unwrap().switches_focus(),
+                "GNOME {name} should switch focus"
+            );
+            assert!(
+                x11_generic::resolve(name).unwrap().switches_focus(),
+                "X11 {name} should switch focus"
+            );
+        }
+        assert!(!gnome::resolve("maximizeWindow").unwrap().switches_focus());
+        assert!(!x11_generic::resolve("maximizeWindow").unwrap().switches_focus());
     }
 }
 

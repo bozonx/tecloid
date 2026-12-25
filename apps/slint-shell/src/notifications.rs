@@ -32,6 +32,7 @@ const POLICY: &[(&[&str], ToastKind, Duration)] = &[
     (
         &[
             "keymap-created",
+            "keymap-exported",
             "keymap-saved",
             "keymap-deleted",
             "keymap-trashed",

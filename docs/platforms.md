@@ -143,7 +143,11 @@ opens settings while no host exists. Popups use winit. Extension version 3
 renders the held-layer grid in GNOME Shell and uses the native OSD for keymap
 changes and copy commands. Version 4 uses the app’s resolved theme for the grid.
 Version 5 centers Emoji and Quick actions popups on the active monitor when
-activating them. Update the extension and log in again to enable these features.
+activating them. Version 6 emits a `ClipboardChanged` signal (via
+`Meta.Selection::owner-changed`, without reading clipboard contents) so Tecloid
+releases focus-switching and paste actions held behind Copy/Cut as soon as the
+focused app updates the clipboard. Update the extension and log in again to
+enable these features.
 
 Bridge: object `/dev/bozonx/Tecloid/Gnome`, interface `dev.bozonx.Tecloid.Gnome`
 on the `org.gnome.Shell` bus name. Every method verifies the caller's uid; no
@@ -151,7 +155,7 @@ eval, shell commands or arbitrary dispatch.
 
 - `Snapshot(b titles) -> s` (JSON v1: focused and previous window, workspace,
   input sources), `Windows() -> s`, `Activate(s)` (only windows of the caller
-  PID), `Action(s)` (fixed allowlist), signal `Changed`.
+  PID), `Action(s)` (fixed allowlist), signals `Changed` and `ClipboardChanged`.
 - Window ids combine a random extension-instance UUID and Mutter's window
   sequence; text delivery rechecks the live identity.
 - Actions: `switchToDesktop1..20`, `moveWindowToDesktop1..20`,

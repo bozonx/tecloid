@@ -269,6 +269,7 @@ fn report(ui: &SettingsWindow, state: &Shared, result: Result<Msg, Msg>) {
     if matches!(
         message,
         Msg::KeymapCreated(_)
+            | Msg::KeymapExported(_)
             | Msg::KeymapSaved(_)
             | Msg::KeymapDeleted(_)
             | Msg::KeymapTrashed(_)
@@ -451,6 +452,7 @@ fn create(
 ) -> Result<Msg, Msg> {
     let library = ui.global::<KeymapLibrary>();
     let copy_from = name_at(ui, copy_index).ok();
+    let imported_json = library.get_create_json().to_string();
     let source = match source {
         KeymapSource::Bundled => LibrarySource::Bundled(
             usize::try_from(copy_index)
@@ -460,6 +462,7 @@ fn create(
         ),
         KeymapSource::Copy => LibrarySource::Copy(copy_from.as_deref().ok_or(Msg::LibrarySelect)?),
         KeymapSource::Empty => LibrarySource::Empty,
+        KeymapSource::ImportFile | KeymapSource::ImportJson => LibrarySource::Json(&imported_json),
     };
     let created = edit(ui, document, state, |config| {
         // The very first keymap becomes active in single mode.
@@ -481,6 +484,56 @@ fn create(
         state.warning = state.warning.take().or(Some(error));
     }
     Ok(Msg::KeymapCreated(created))
+}
+
+fn import_from_path(ui: &SettingsWindow, path: &std::path::Path) -> Result<Msg, Msg> {
+    let (text, preset) =
+        tecloid_core::config::library::read_imported_keymap(path).map_err(|e| {
+            log::warn!("keymap import from {} failed: {e}", path.display());
+            Msg::KeymapImportFailed
+        })?;
+    let library = ui.global::<KeymapLibrary>();
+    let base = path
+        .file_stem()
+        .and_then(|s| s.to_str())
+        .filter(|s| !s.trim().is_empty())
+        .unwrap_or("Imported keymap");
+    let suggested = library.invoke_suggest_name_value(base.into(), library.get_names());
+    library.set_create_name(suggested);
+    library.set_create_description(preset.description.unwrap_or_default().into());
+    library.set_create_json(text.into());
+    library.invoke_open_create(KeymapSource::ImportFile, 0);
+    Ok(Msg::None)
+}
+
+fn import_file(ui: &SettingsWindow, document: &Document) -> Result<Msg, Msg> {
+    let language = crate::i18n::Language::resolve(document.read().settings().locale);
+    let title = crate::i18n::import_keymap_title(language);
+    let Some(path) = crate::platform::pick_import_keymap(title) else {
+        return Ok(Msg::None);
+    };
+    import_from_path(ui, &path)
+}
+
+fn export_to_path(document: &Document, name: &str, dest: &std::path::Path) -> Result<Msg, Msg> {
+    document
+        .read()
+        .export_library_keymap(name, dest)
+        .map_err(|e| {
+            log::warn!("keymap export of {name} to {} failed: {e}", dest.display());
+            Msg::KeymapExportFailed
+        })?;
+    Ok(Msg::KeymapExported(name.to_owned()))
+}
+
+fn export_keymap(ui: &SettingsWindow, document: &Document, index: i32) -> Result<Msg, Msg> {
+    let name = name_at(ui, index)?;
+    let language = crate::i18n::Language::resolve(document.read().settings().locale);
+    let title = crate::i18n::export_keymap_title(language);
+    let Some(dest) = crate::platform::pick_export_keymap(title, &name) else {
+        return Ok(Msg::None);
+    };
+    export_to_path(document, &name, &dest)
 }
 
 fn delete(
@@ -674,6 +727,14 @@ pub(super) fn bind(ui: &SettingsWindow, document: &Rc<Document>) {
     });
     on!(ui, library.on_create, doc = document, state = state => |ui, name, description, source, copy_index| {
         let result = create(&ui, &doc, &state, &name, &description, source, copy_index);
+        report(&ui, &state, result);
+    });
+    on!(ui, library.on_import_file, doc = document, state = state => |ui| {
+        let result = import_file(&ui, &doc);
+        report(&ui, &state, result);
+    });
+    on!(ui, library.on_export_keymap, doc = document, state = state => |ui, index| {
+        let result = export_keymap(&ui, &doc, index);
         report(&ui, &state, result);
     });
     on!(ui, library.on_set_description, doc = document, state = state => |ui, index, description| {
@@ -1313,7 +1374,7 @@ mod tests {
     }
 
     #[test]
-    fn changing_keymaps_folder_reloads_library_closes_editor_and_activates_first() {
+    fn changing_keymaps_folder_reloads_library_closes_editor_and_clears_active() {
         let (dir, document, ui) = bound_document();
         let library = ui.global::<KeymapLibrary>();
         let settings = ui.global::<crate::ui::SettingsEditor>();
@@ -1338,7 +1399,7 @@ mod tests {
         settings.invoke_apply_keymaps_dir(next.display().to_string().into());
         assert!(!library.get_editor_open());
         assert_eq!(library.get_current_label(), "");
-        assert_eq!(library.get_active_label(), "First");
+        assert_eq!(library.get_active_label(), "");
         let names: Vec<String> = library
             .get_names()
             .iter()
@@ -1379,5 +1440,55 @@ mod tests {
 
         library.set_create_copy_index(expected.len() as i32);
         assert_eq!(library.invoke_create_doc_slug(), "");
+    }
+
+    #[test]
+    fn import_from_json_creates_keymap_in_library() {
+        let (_dir, document, ui) = bound_document();
+        let library = ui.global::<KeymapLibrary>();
+        library.invoke_open_create(KeymapSource::ImportJson, 0);
+        assert_eq!(library.get_dialog(), LibraryDialog::Create);
+        library.set_create_name("Pasted".into());
+        library.set_create_description("My pasted keymap".into());
+        library.set_create_json(r#"{"version":1,"meta":{"description":"old"}}"#.into());
+        library.invoke_submit_create();
+        assert_eq!(library.get_dialog(), LibraryDialog::None);
+        assert!(
+            library
+                .get_names()
+                .iter()
+                .any(|name| name.as_str() == "Pasted")
+        );
+        let text = document.read().paths().load_user_keymap("Pasted").unwrap();
+        assert!(text.contains("My pasted keymap"));
+    }
+
+    #[test]
+    fn import_from_file_prefills_create_dialog_and_export_roundtrips() {
+        let (dir, document, ui) = bound_document();
+        let library = ui.global::<KeymapLibrary>();
+        let file = dir.path().join("Shared Map.json");
+        std::fs::write(&file, r#"{"version":1,"meta":{"description":"From file"}}"#).unwrap();
+
+        assert!(import_from_path(&ui, &file).is_ok());
+        assert_eq!(library.get_dialog(), LibraryDialog::Create);
+        assert_eq!(library.get_create_source(), KeymapSource::ImportFile);
+        assert_eq!(library.get_create_name(), "Shared Map");
+        assert_eq!(library.get_create_description(), "From file");
+        library.invoke_submit_create();
+        assert_eq!(library.get_dialog(), LibraryDialog::None);
+
+        let exported = dir.path().join("Exported.json");
+        let msg = export_to_path(&document, "Shared Map", &exported).unwrap();
+        assert_eq!(msg, Msg::KeymapExported("Shared Map".into()));
+        let (_, preset) = tecloid_core::config::library::read_imported_keymap(&exported).unwrap();
+        assert_eq!(preset.description.as_deref(), Some("From file"));
+
+        let bad_file = dir.path().join("bad.json");
+        std::fs::write(&bad_file, "not valid json").unwrap();
+        assert_eq!(
+            import_from_path(&ui, &bad_file),
+            Err(Msg::KeymapImportFailed)
+        );
     }
 }

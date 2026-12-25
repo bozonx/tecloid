@@ -57,6 +57,7 @@ fn apps_no_lists_always_passes() {
 fn undetected_game_mode_counts_as_off() {
     let ctx = AutoSwitchContext::default();
     let mut rule = RuleEntry {
+        passthrough: false,
         tap_decision: TapDecision::PermissiveHold,
         tap: TapMode::Native,
         layer_id: None,
@@ -92,6 +93,7 @@ fn game_mode_condition_passes_when_cached_state_matches() {
         ..Default::default()
     };
     let rule = RuleEntry {
+        passthrough: false,
         tap_decision: TapDecision::PermissiveHold,
         tap: TapMode::Native,
         layer_id: None,
@@ -169,4 +171,174 @@ fn duplicate_key_rules_use_first_matching_condition() {
         out.as_slice(),
         [EngineOutput::Stroke { ks, .. }] if ks.mods.is_empty() && ks.key == KeyCode::KEY_B
     ));
+}
+
+#[test]
+fn conditional_passthrough_rule_overrides_later_fallback_for_single_key() {
+    let mut cfg = empty_cfg();
+    // Native exception rule for Russian layout above an Always remap rule.
+    cfg.rules.push(Rule {
+        enabled: true,
+        condition_game_mode: None,
+        condition_keyboard_layouts: Some(vec!["ru".into()]),
+        condition_window_patterns: None,
+        condition_excluded_window_patterns: None,
+        key: "KeyQ".into(),
+        layer_id: String::new(),
+        tap_action: ActionSpec::Native,
+        hold_behavior: None,
+        long_hold_action: String::new(),
+        long_hold_timeout_ms: None,
+        hold_action: ActionSpec::Native,
+        hold_timeout_ms: None,
+        retro_tap: false,
+        tap_decision: None,
+        double_tap_action: String::new(),
+        double_tap_timeout_ms: None,
+    });
+    cfg.rules.push(Rule {
+        enabled: true,
+        condition_game_mode: None,
+        condition_keyboard_layouts: None,
+        condition_window_patterns: None,
+        condition_excluded_window_patterns: None,
+        key: "KeyQ".into(),
+        layer_id: String::new(),
+        tap_action: ActionSpec::Action("KeyA".into()),
+        hold_behavior: None,
+        long_hold_action: String::new(),
+        long_hold_timeout_ms: None,
+        hold_action: ActionSpec::Native,
+        hold_timeout_ms: None,
+        retro_tap: false,
+        tap_decision: None,
+        double_tap_action: String::new(),
+        double_tap_timeout_ms: None,
+    });
+
+    let mut engine = Engine::new(&cfg);
+    let now = Instant::now();
+
+    // In Russian layout, KeyQ passes through natively immediately on press.
+    engine.set_context_source(Box::new(|| AutoSwitchContext {
+        system_layout: Some("ru".into()),
+        ..Default::default()
+    }));
+    let mut out = Vec::new();
+    engine.handle_key_event(KeyCode::KEY_Q, true, now, &mut out);
+    assert_eq!(raw_keys(&out), [(KeyCode::KEY_Q, true)]);
+    engine.handle_key_event(KeyCode::KEY_Q, false, now + Duration::from_millis(10), &mut out);
+    assert_eq!(
+        raw_keys(&out),
+        [(KeyCode::KEY_Q, true), (KeyCode::KEY_Q, false)]
+    );
+
+    // In English layout, the fallback rule remaps KeyQ -> KeyA.
+    engine.set_context_source(Box::new(|| AutoSwitchContext {
+        system_layout: Some("en".into()),
+        ..Default::default()
+    }));
+    let mut out = Vec::new();
+    engine.handle_key_event(KeyCode::KEY_Q, true, now + Duration::from_millis(20), &mut out);
+    engine.handle_key_event(KeyCode::KEY_Q, false, now + Duration::from_millis(30), &mut out);
+    assert!(matches!(
+        out.as_slice(),
+        [EngineOutput::Stroke { ks, .. }] if ks.mods.is_empty() && ks.key == KeyCode::KEY_A
+    ));
+}
+
+#[test]
+fn conditional_passthrough_rule_overrides_later_fallback_for_chord() {
+    let mut cfg = empty_cfg();
+    cfg.rules.push(Rule {
+        enabled: true,
+        condition_game_mode: None,
+        condition_keyboard_layouts: Some(vec!["ru".into()]),
+        condition_window_patterns: None,
+        condition_excluded_window_patterns: None,
+        key: "ControlLeft+KeyQ".into(),
+        layer_id: String::new(),
+        tap_action: ActionSpec::Native,
+        hold_behavior: None,
+        long_hold_action: String::new(),
+        long_hold_timeout_ms: None,
+        hold_action: ActionSpec::Native,
+        hold_timeout_ms: None,
+        retro_tap: false,
+        tap_decision: None,
+        double_tap_action: String::new(),
+        double_tap_timeout_ms: None,
+    });
+    cfg.rules.push(Rule {
+        enabled: true,
+        condition_game_mode: None,
+        condition_keyboard_layouts: None,
+        condition_window_patterns: None,
+        condition_excluded_window_patterns: None,
+        key: "ControlLeft+KeyQ".into(),
+        layer_id: String::new(),
+        tap_action: ActionSpec::Action("KeyB".into()),
+        hold_behavior: None,
+        long_hold_action: String::new(),
+        long_hold_timeout_ms: None,
+        hold_action: ActionSpec::Native,
+        hold_timeout_ms: None,
+        retro_tap: false,
+        tap_decision: None,
+        double_tap_action: String::new(),
+        double_tap_timeout_ms: None,
+    });
+
+    let mut engine = Engine::new(&cfg);
+    let now = Instant::now();
+
+    // In Russian layout, ControlLeft+KeyQ passes through natively.
+    engine.set_context_source(Box::new(|| AutoSwitchContext {
+        system_layout: Some("ru".into()),
+        ..Default::default()
+    }));
+    let mut out = Vec::new();
+    engine.handle_key_event(KeyCode::KEY_LEFTCTRL, true, now, &mut out);
+    engine.handle_key_event(KeyCode::KEY_Q, true, now + Duration::from_millis(5), &mut out);
+    engine.handle_key_event(KeyCode::KEY_Q, false, now + Duration::from_millis(15), &mut out);
+    engine.handle_key_event(
+        KeyCode::KEY_LEFTCTRL,
+        false,
+        now + Duration::from_millis(20),
+        &mut out,
+    );
+    assert_eq!(
+        raw_keys(&out),
+        [
+            (KeyCode::KEY_LEFTCTRL, true),
+            (KeyCode::KEY_Q, true),
+            (KeyCode::KEY_Q, false),
+            (KeyCode::KEY_LEFTCTRL, false),
+        ]
+    );
+
+    // In English layout, the fallback chord remaps ControlLeft+KeyQ -> KeyB.
+    engine.set_context_source(Box::new(|| AutoSwitchContext {
+        system_layout: Some("en".into()),
+        ..Default::default()
+    }));
+    let mut out = Vec::new();
+    engine.handle_key_event(
+        KeyCode::KEY_LEFTCTRL,
+        true,
+        now + Duration::from_millis(30),
+        &mut out,
+    );
+    engine.handle_key_event(KeyCode::KEY_Q, true, now + Duration::from_millis(35), &mut out);
+    engine.handle_key_event(KeyCode::KEY_Q, false, now + Duration::from_millis(45), &mut out);
+    engine.handle_key_event(
+        KeyCode::KEY_LEFTCTRL,
+        false,
+        now + Duration::from_millis(50),
+        &mut out,
+    );
+    assert!(out.iter().any(|ev| matches!(
+        ev,
+        EngineOutput::Stroke { ks, .. } if ks.mods.is_empty() && ks.key == KeyCode::KEY_B
+    )));
 }

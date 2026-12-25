@@ -20,23 +20,16 @@ def downloads_section(tag: str, version: str, repo: str) -> str:
         return f"[{filename}]({base}/{filename})"
 
     return "\n".join([
-        "## Downloads",
-        "",
-        "### Linux",
+        "## Downloads for Linux",
         "",
         f"- **Debian / Ubuntu** (`.deb`): {link(f'tecloid_{version}_amd64.deb')}",
         f"- **Fedora / openSUSE** (`.rpm`): {link(f'tecloid-{version}-1.x86_64.rpm')}",
         f"- **Arch Linux** (`.pkg.tar.zst`): {link(f'tecloid-{version}-1-x86_64.pkg.tar.zst')}",
         f"- **Generic Linux** (`.tar.gz`): {link(f'tecloid-{version}-linux-x86_64.tar.gz')}",
         "",
-        "### Windows",
+        "## Downloads for Windows",
         "",
         f"- **Windows x86_64** (portable `.zip`): {link(f'tecloid-{version}-windows-x86_64.zip')}",
-        "",
-        "### Checksums & Offline Build",
-        "",
-        f"- **Checksums**: {link('SHA256SUMS')}",
-        f"- **Vendored sources** (for offline/distro builds): {link(f'tecloid-{version}-vendor.tar.xz')}",
     ])
 
 
@@ -79,6 +72,8 @@ def main() -> int:
         return 1
     if args.notes:
         print(downloads_section(args.tag, version, args.repo))
+        print()
+        print("## Changelog")
         print()
         print(notes)
     return 0

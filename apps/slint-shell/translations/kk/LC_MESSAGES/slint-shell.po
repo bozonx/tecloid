@@ -3818,3 +3818,39 @@ msgstr "Бұл пернелер картасы туралы толығырақ �
 
 msgid "documentation"
 msgstr "құжаттама"
+
+msgid "Import"
+msgstr "Импорттау"
+
+msgid "Import options"
+msgstr "Импорт параметрлері"
+
+msgid "From file…"
+msgstr "Файлдан…"
+
+msgid "Paste JSON…"
+msgstr "JSON қою…"
+
+msgid "Export…"
+msgstr "Экспорттау…"
+
+msgid "Keymap JSON"
+msgstr "Пернелер картасының JSON"
+
+msgid "Imported keymap"
+msgstr "Импортталған пернелер картасы"
+
+msgid "Keymap “{}” exported"
+msgstr "«{}» пернелер картасы экспортталды"
+
+msgid "Could not import keymap"
+msgstr "Пернелер картасын импорттау мүмкін болмады"
+
+msgid "Could not export keymap"
+msgstr "Пернелер картасын экспорттау мүмкін болмады"
+
+msgid "Import keymap"
+msgstr "Пернелер картасын импорттау"
+
+msgid "Export keymap"
+msgstr "Пернелер картасын экспорттау"

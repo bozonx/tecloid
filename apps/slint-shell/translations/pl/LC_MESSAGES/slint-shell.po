@@ -3850,3 +3850,39 @@ msgstr "Dowiedz się więcej o tej mapie klawiszy w"
 
 msgid "documentation"
 msgstr "dokumentacji"
+
+msgid "Import"
+msgstr "Importuj"
+
+msgid "Import options"
+msgstr "Opcje importu"
+
+msgid "From file…"
+msgstr "Z pliku…"
+
+msgid "Paste JSON…"
+msgstr "Wklej JSON…"
+
+msgid "Export…"
+msgstr "Eksportuj…"
+
+msgid "Keymap JSON"
+msgstr "JSON mapy klawiszy"
+
+msgid "Imported keymap"
+msgstr "Zaimportowana mapa klawiszy"
+
+msgid "Keymap “{}” exported"
+msgstr "Wyeksportowano mapę klawiszy „{}”"
+
+msgid "Could not import keymap"
+msgstr "Nie udało się zaimportować mapy klawiszy"
+
+msgid "Could not export keymap"
+msgstr "Nie udało się wyeksportować mapy klawiszy"
+
+msgid "Import keymap"
+msgstr "Importuj mapę klawiszy"
+
+msgid "Export keymap"
+msgstr "Eksportuj mapę klawiszy"

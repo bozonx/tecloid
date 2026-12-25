@@ -103,6 +103,7 @@ fn transitions(out: &[EngineOutput]) -> Vec<(KeyCode, bool)> {
 
 fn rule_with_apps(whitelist: Option<Vec<String>>, blacklist: Option<Vec<String>>) -> RuleEntry {
     RuleEntry {
+        passthrough: false,
         tap_decision: TapDecision::PermissiveHold,
         tap: TapMode::Native,
         layer_id: None,
@@ -251,6 +252,7 @@ fn timeline(
     engine.tick(start + Duration::from_secs(5), &mut out);
     assert!(engine.pending.is_empty() && engine.virt.emitted.is_empty());
     out.into_iter()
+        .filter(|event| !matches!(event, EngineOutput::ClipboardWriteSent { .. }))
         .map(|event| match event {
             EngineOutput::KeyRaw { key, down } => TraceEvent::Raw(key, down),
             EngineOutput::Stroke { ks, .. } => TraceEvent::Tap(ks.key, ks.mods),
@@ -264,6 +266,7 @@ fn timeline(
             EngineOutput::RunCommand(_) | EngineOutput::RunMacroCommand(_, _) => {
                 panic!("unexpected command")
             }
+            EngineOutput::ClipboardWriteSent { .. } => unreachable!(),
         })
         .collect()
 }

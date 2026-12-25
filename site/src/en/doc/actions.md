@@ -95,7 +95,7 @@ Prefix: `sys:`
 
 Cross-platform wrappers for OS and desktop actions: copy, paste, undo, close or minimize a window, snap a window to an edge, switch workspaces, switch keyboard layout, and more. See the full list in the [Action reference](./action-reference#system-actions).
 
-Some wrappers include extra smarts — for example, `sys:paste` sends `Ctrl+V` in regular Linux apps, but `Ctrl+Shift+V` in terminals. For text editing, it's usually better to assign `sys:paste` and `sys:copy` instead of hard-coding the shortcuts directly.
+Some wrappers include extra smarts: for example, `sys:copy` and `sys:paste` adapt the shortcut to your keyboard layout and active window (sending safe terminal shortcuts instead of `Ctrl+C`/`Ctrl+V` in Linux terminals), and after copying, Tecloid waits for the clipboard to update before switching windows or pasting. For text editing, it's better to assign `sys:copy`, `sys:cut`, and `sys:paste` instead of raw key combinations (see [How Copy, Cut, and Paste work](./action-reference#clipboard-actions)).
 
 ::: info ℹ️ Is it really cross-platform?
 Operating systems and Linux desktop environments vary quite a bit, so not every `sys:` action works everywhere, but most of them are available on all or nearly all supported platforms.

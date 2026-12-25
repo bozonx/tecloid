@@ -269,6 +269,9 @@ pub enum Msg {
     ScrollHorizontal,
     ScrollVertical,
     KeymapCreated(String),
+    KeymapExported(String),
+    KeymapImportFailed,
+    KeymapExportFailed,
     KeymapSaved(String),
     KeymapDeleted(String),
     KeymapTrashed(String),
@@ -443,6 +446,9 @@ impl Msg {
             Self::ScrollHorizontal => ("scroll-horizontal", empty(), 0),
             Self::ScrollVertical => ("scroll-vertical", empty(), 0),
             Self::KeymapCreated(name) => ("keymap-created", name.clone(), 0),
+            Self::KeymapExported(name) => ("keymap-exported", name.clone(), 0),
+            Self::KeymapImportFailed => ("keymap-import-failed", String::new(), 0),
+            Self::KeymapExportFailed => ("keymap-export-failed", String::new(), 0),
             Self::KeymapSaved(name) => ("keymap-saved", name.clone(), 0),
             Self::AutoRuleDeleted => ("auto-rule-deleted", String::new(), 0),
             Self::KeymapDeleted(name) => ("keymap-deleted", name.clone(), 0),
@@ -894,6 +900,14 @@ pub fn missing_popup_page_osd(
     };
     let page = page.to_string();
     template.replace(if template.contains("{}") { "{}" } else { "{0}" }, &page)
+}
+
+pub fn import_keymap_title(language: Language) -> &'static str {
+    RustText::ImportKeymap.text(language)
+}
+
+pub fn export_keymap_title(language: Language) -> &'static str {
+    RustText::ExportKeymap.text(language)
 }
 
 #[cfg(test)]

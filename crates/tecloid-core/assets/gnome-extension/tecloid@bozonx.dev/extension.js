@@ -21,6 +21,7 @@ const XML = `<node><interface name="${IFACE}">
 <method name="ShowOsd"><arg type="s" direction="in"/></method>
 <method name="ShowLayerHint"><arg type="s" direction="in"/><arg type="u" direction="in"/></method>
 <signal name="Changed"/>
+<signal name="ClipboardChanged"/>
 </interface></node>`;
 
 export default class Bridge extends Extension {
@@ -39,6 +40,11 @@ export default class Bridge extends Extension {
         this._sourceId = this._sources.connect('current-source-changed', () => this._changed());
         this._listId = this._sources.connect('sources-changed', () => this._changed());
         this._keymapId = this._sources.keyboardManager?.connect?.('keymap-changed', () => this._changed());
+        this._selection = global.display.get_selection?.() ?? null;
+        this._selectionId = this._selection?.connect?.('owner-changed', (_selection, type, source) => {
+            if (type === Meta.SelectionType.SELECTION_CLIPBOARD && source)
+                this._object?.emit_signal('ClipboardChanged', null);
+        }) ?? 0;
         this._windowSignals = [];
         this._watchWindow();
     }
@@ -47,6 +53,10 @@ export default class Bridge extends Extension {
         this._hideLayerHint();
         this._changed();
         this._disconnectWindow();
+        if (this._selectionId)
+            this._selection?.disconnect(this._selectionId);
+        this._selectionId = 0;
+        this._selection = null;
         global.display.disconnect(this._focusId);
         global.window_manager.disconnect(this._mapId);
         this._sources.disconnect(this._sourceId);

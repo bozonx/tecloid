@@ -28,7 +28,7 @@ For general-purpose keymaps used for writing text, it's better not to use Space 
 
 To launch Bash or PowerShell scripts from Tecloid, it's best to decouple them using unused key codes. This keeps your keymap cross-platform and gives you a clean, safe way to run custom scripts.
 
-In your OS settings, register global shortcuts using keys like `F13`**–**`F24` or other unused key codes, and assign them to run your scripts. To avoid potential conflicts, add a modifier — for example, bind a script to `ControlLeft+F13`.
+In your OS settings, register global shortcuts using keys like `F13`–`F24` or other unused key codes, and assign them to run your scripts. To avoid potential conflicts, add a modifier — for example, bind a script to `ControlLeft+F13`.
 
 ## Keymaps for work applications {#app-keymaps}
 

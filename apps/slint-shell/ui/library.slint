@@ -52,6 +52,7 @@ export global KeymapLibrary {
     in-out property <LibraryDialog> dialog: LibraryDialog.none;
     in-out property <string> create-name;
     in-out property <string> create-description;
+    in-out property <string> create-json;
     /// Keymaps shipped with the application, offered as templates.
     in property <[string]> bundled-names;
     /// Documentation page slugs for `bundled-names` (empty when none).
@@ -96,6 +97,8 @@ export global KeymapLibrary {
     pure callback name-error-value(name: string, except: string, names: [string]) -> Message;
     public pure function name-error(name: string, except: string) -> Message { return self.name-error-value(name, except, self.names); }
     callback create(string, string, KeymapSource, int);
+    callback import-file();
+    callback export-keymap(int);
     pure callback copy-index-value(string, [string]) -> int;
     callback set-description(int, string) -> bool;
     callback rename(int, string) -> bool;
@@ -142,6 +145,9 @@ export global KeymapLibrary {
         if source == KeymapSource.copy && self.create-copy-name != "" {
             return @tr("{} (copy)", self.create-copy-name);
         }
+        if source == KeymapSource.import-json {
+            return @tr("Imported keymap");
+        }
         return @tr("New keymap");
     }
     public function clear-status() {
@@ -151,8 +157,11 @@ export global KeymapLibrary {
         self.clear-status();
         self.create-source = source;
         self.create-copy-index = max(0, copy-index);
-        self.create-description = "";
-        self.create-name = self.suggest-name(self.create-base(source));
+        if source != KeymapSource.import-file {
+            self.create-description = "";
+            self.create-json = "";
+            self.create-name = self.suggest-name(self.create-base(source));
+        }
         self.dialog = LibraryDialog.create;
     }
     public function open-create(source: KeymapSource, copy-index: int) {
@@ -333,6 +342,67 @@ export component SaveSplitButton inherits Rectangle {
         MenuSurface {
             MenuItem { text: @tr("Save as…"); clicked => { save-menu.close(); root.save-as(); } }
             MenuItem { text: @tr("Reset current changes"); enabled: root.enabled; clicked => { save-menu.close(); root.discard(); } }
+        }
+    }
+}
+
+/// Menu button for importing a keymap from a file or pasted JSON.
+component ImportMenuButton inherits Rectangle {
+    height: Theme.control-height-l;
+    width: import-label.preferred-width;
+    horizontal-stretch: 0;
+
+    Rectangle {
+        width: parent.width;
+        height: parent.height;
+        border-radius: Theme.radius;
+        background: touch-import.has-hover || Theme.focus-ring(focus-import.has-focus) ? Theme.hover : Theme.card;
+        border-width: Theme.focus-ring(focus-import.has-focus) ? 2px : 1px;
+        border-color: Theme.focus-ring(focus-import.has-focus) ? Theme.focus : Theme.border;
+        clip: true;
+        accessible-role: button;
+        accessible-label: @tr("Import");
+        accessible-action-default => { focus-import.focus(); import-menu.show(); KeyboardFocus.focus-checked(); }
+
+        import-label := HorizontalLayout {
+            padding-left: Theme.space-l;
+            padding-right: Theme.space-l;
+            spacing: Theme.space-s;
+            alignment: center;
+            Image {
+                width: 16px;
+                height: 16px;
+                y: (parent.height - self.height) / 2;
+                source: @image-url("icons/folder.svg");
+                colorize: Theme.text;
+            }
+            Text {
+                text: @tr("Import");
+                color: Theme.text;
+                vertical-alignment: center;
+            }
+            Image {
+                width: 12px;
+                height: 12px;
+                y: (parent.height - self.height) / 2;
+                source: @image-url("icons/chevron-down.svg");
+                colorize: Theme.text;
+            }
+        }
+        focus-import := ActionFocus { opens-menu: true; activated => { import-menu.show(); KeyboardFocus.focus-checked(); } }
+        touch-import := TouchArea {
+            mouse-cursor: pointer;
+            clicked => { focus-import.focus(); import-menu.show(); KeyboardFocus.focus-checked(); }
+        }
+    }
+
+    import-menu := PopupWindow {
+        x: parent.width - self.width;
+        y: parent.height + Theme.menu-offset;
+        width: 220px;
+        MenuSurface {
+            MenuItem { text: @tr("From file…"); has-icon: true; icon: @image-url("icons/folder.svg"); clicked => { import-menu.close(); KeymapLibrary.import-file(); } }
+            MenuItem { text: @tr("Paste JSON…"); has-icon: true; icon: @image-url("icons/text-cursor-input.svg"); clicked => { import-menu.close(); KeymapLibrary.open-create(KeymapSource.import-json, 0); } }
         }
     }
 }
@@ -559,7 +629,7 @@ export component LibraryPage inherits PageLayout {
             VerticalLayout { alignment: center; Button { text: @tr("Choose a keyboard"); clicked => { AppState.open-keyboard-settings(); } } }
         }
     }
-    if KeymapLibrary.names.length > 0 || KeymapLibrary.automatic: library-toolbar := Rectangle {
+    if KeymapLibrary.names.length > 0: library-toolbar := Rectangle {
         vertical-stretch: 0;
         height: toolbar-content.preferred-height;
         toolbar-content := GridLayout {
@@ -593,15 +663,22 @@ export component LibraryPage inherits PageLayout {
                     }
                 }
             }
+            if root.compact: Text {
+                row: 1; col: 0;
+                text: @tr("Add keymap: ");
+                color: Theme.text;
+                vertical-alignment: center;
+            }
             HorizontalLayout {
-                row: root.compact ? 1 : 0;
+                row: root.compact ? 2 : 0;
                 col: root.compact ? 0 : 1;
                 horizontal-stretch: 0;
                 alignment: start;
                 spacing: Theme.space-m;
-                Text { text: @tr("Add keymap: "); color: Theme.text; vertical-alignment: center; }
+                if !root.compact: Text { text: @tr("Add keymap: "); color: Theme.text; vertical-alignment: center; }
                 Button { text: @tr("Blank"); primary: false; icon: @image-url("icons/plus.svg"); colorize-icon: true; clicked => { KeymapLibrary.open-create(KeymapSource.empty, 0); } }
                 for name[index] in KeymapLibrary.bundled-names: Button { text: name; icon: @image-url("icons/plus.svg"); colorize-icon: true; clicked => { KeymapLibrary.open-create(KeymapSource.bundled, index); } }
+                ImportMenuButton {}
             }
         }
     }
@@ -631,9 +708,10 @@ export component LibraryPage inherits PageLayout {
                                     HorizontalLayout { spacing: Theme.space-m; alignment: end;
                                         for name[index] in KeymapLibrary.bundled-names: VerticalLayout { alignment: center; Button { text: name; primary: AppState.keyboard-selected; icon: @image-url("icons/plus.svg"); colorize-icon: true; clicked => { KeymapLibrary.open-create(KeymapSource.bundled, index); } } }
                                         VerticalLayout { alignment: center; Button { text: @tr("Blank"); icon: @image-url("icons/plus.svg"); colorize-icon: true; clicked => { KeymapLibrary.open-create(KeymapSource.empty, 0); } } }
+                                        VerticalLayout { alignment: center; ImportMenuButton {} }
                                     }
                                 }
-                                SetupStep { number: 3; title: @tr("Press Start at the top to apply it"); }
+                                SetupStep { number: 3; done: AppState.mapper-running; title: @tr("Press Start at the top to apply it"); }
                             }
                         }
                     }
@@ -704,6 +782,7 @@ export component LibraryPage inherits PageLayout {
                                             width: 240px;
                                             MenuSurface {
                                                 MenuItem { text: @tr("Duplicate…"); has-icon: true; icon: @image-url("icons/copy.svg"); clicked => { more-menu.close(); KeymapLibrary.open-create(KeymapSource.copy, index); } }
+                                                MenuItem { text: @tr("Export…"); has-icon: true; icon: @image-url("icons/save.svg"); clicked => { more-menu.close(); KeymapLibrary.export-keymap(index); } }
                                                 Divider {}
                                                 MenuItem { text: @tr("Delete…"); has-icon: true; icon: @image-url("icons/trash-2.svg"); clicked => { more-menu.close(); KeymapLibrary.open-delete(index); } }
                                             }
@@ -732,7 +811,7 @@ export component LibraryPage inherits PageLayout {
                 }
             }
         }
-        if KeymapLibrary.automatic: Rectangle {
+        if KeymapLibrary.names.length > 0 && KeymapLibrary.automatic: Rectangle {
             width: 340px;
             auto-rules-panel := AutoRulesPanel {
                 width: parent.width;
@@ -749,7 +828,7 @@ export component LibraryDialogOverlay inherits Rectangle {
             : KeymapLibrary.dialog == LibraryDialog.rule ? (KeymapLibrary.rule-index < 0 ? @tr("New rule") : @tr("Rule {}", KeymapLibrary.rule-index + 1))
             : @tr("Unsaved changes");
         card-width: 620px;
-        card-height: KeymapLibrary.dialog == LibraryDialog.create ? 420px : 0px;
+        card-height: KeymapLibrary.dialog == LibraryDialog.create ? (KeymapLibrary.create-source == KeymapSource.import-json ? 560px : 420px) : 0px;
         close => { KeymapLibrary.cancel-dialog(); }
         if KeymapLibrary.dialog == LibraryDialog.create: VerticalLayout { padding: 0px; spacing: Theme.space-m-plus;
             FormField {
@@ -760,6 +839,8 @@ export component LibraryDialogOverlay inherits Rectangle {
             }
             Text { text: @tr("Description (optional)"); color: Theme.text; }
             TextEdit { text <=> KeymapLibrary.create-description; accessible-label: @tr("Description"); height: 120px; }
+            if KeymapLibrary.create-source == KeymapSource.import-json: Text { text: @tr("Keymap JSON"); color: Theme.text; }
+            if KeymapLibrary.create-source == KeymapSource.import-json: TextEdit { text <=> KeymapLibrary.create-json; accessible-label: @tr("Keymap JSON"); height: 140px; }
             if KeymapLibrary.create-doc-slug() != "": HorizontalLayout {
                 alignment: start;
                 spacing: 0px;
@@ -809,7 +890,7 @@ export component LibraryDialogOverlay inherits Rectangle {
             }
             Rectangle { horizontal-stretch: 1; }
             Button { text: @tr("Cancel"); clicked => { KeymapLibrary.cancel-dialog(); } }
-            if KeymapLibrary.dialog == LibraryDialog.create: Button { text: @tr("Create"); primary: true; enabled: KeymapLibrary.name-error(KeymapLibrary.create-name, "").id == ""; clicked => { KeymapLibrary.submit-create(); } }
+            if KeymapLibrary.dialog == LibraryDialog.create: Button { text: @tr("Create"); primary: true; enabled: KeymapLibrary.name-error(KeymapLibrary.create-name, "").id == "" && (KeymapLibrary.create-source != KeymapSource.import-json || KeymapLibrary.create-json != ""); clicked => { KeymapLibrary.submit-create(); } }
             if KeymapLibrary.dialog == LibraryDialog.rule: Button { text: @tr("Save"); primary: true; clicked => { KeymapLibrary.save-rule(); } }
             if KeymapLibrary.dialog == LibraryDialog.unsaved: Button { text: @tr("Discard changes"); clicked => { KeymapLibrary.continue-pending(); } }
             // Without a library file the save asks for a name first.

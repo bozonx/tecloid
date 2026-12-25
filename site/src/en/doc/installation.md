@@ -25,13 +25,11 @@ Download the package for your distribution from the [releases page](https://gith
 | Arch Linux, EndeavourOS, CachyOS, Manjaro | `tecloid-*.pkg.tar.zst` | `sudo pacman -U ./tecloid-*.pkg.tar.zst` |
 | Bazzite, Fedora Silverblue / Kinoite, and others | `tecloid-*-linux-x86_64.tar.gz` | See [Installing from the archive](#install-from-archive) |
 
-::: info ℹ️ Ready to use right after package installation
 The `.deb`, `.rpm`, and `.pkg.tar.zst` packages automatically configure input device permissions — no reboot is required.
 
-- Using **GNOME**? Complete the [Extra step for GNOME](#gnome).
-- Using **X11** with `.pkg.tar.zst` or the archive? See [Extra step for X11](#x11).
-- For the full list of tested distributions and desktop environments, see [OS Support and Limitations](./os-support).
-:::
+For [GNOME](#gnome), as well as for [X11](#x11) when installing from the archive or `.pkg.tar.zst`, an extra setup step is needed — see below.
+
+For the list of tested distributions and desktop environments, see [OS Support and Limitations](./os-support).
 
 ### Installing from the archive (.tar.gz) {#install-from-archive}
 

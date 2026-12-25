@@ -1273,3 +1273,79 @@ fn mapper_e2e_app_action_emits_core_event() {
         }
     );
 }
+
+#[test]
+#[ignore = "requires /dev/uinput and /dev/input access"]
+fn mapper_e2e_copy_delays_subsequent_paste_and_emits_copy_event() {
+    use std::sync::mpsc;
+    use tecloid_core::{CoreEvent, events};
+
+    let _serial = serial();
+    let (tx, rx) = mpsc::channel();
+    let _subscription = events::bus()
+        .subscribe(move |event| {
+            if matches!(event, CoreEvent::CopyCommandSent) {
+                let _ = tx.send(());
+            }
+        })
+        .expect("subscribe to core events");
+
+    let mut keyboard = Keyboard::new();
+    let mut mapper = Mapper::start(
+        &keyboard,
+        json!({
+            "settings": { "defaultMacroModifierDelayMs": 0 },
+            "rules": [
+                { "key": "KeyA", "tapAction": "Ctrl+KeyC" },
+                { "key": "KeyB", "tapAction": "Ctrl+KeyV" }
+            ]
+        }),
+    );
+
+    // Send Copy followed immediately by Paste. With no focused app writing to
+    // the clipboard, Paste must still wait behind Copy instead of overtaking it.
+    keyboard.tap(KeyCode::KEY_A);
+    keyboard.tap(KeyCode::KEY_B);
+
+    rx.recv_timeout(Duration::from_secs(2))
+        .expect("timed out waiting for CopyCommandSent");
+
+    let mut events = Vec::new();
+    let deadline = Instant::now() + Duration::from_secs(2);
+    while events.len() < 8 {
+        assert!(
+            Instant::now() < deadline,
+            "timed out waiting for Copy and Paste events: {events:?}"
+        );
+        match mapper.output.as_mut().unwrap().fetch_events() {
+            Ok(iter) => events.extend(iter.filter_map(|ev| {
+                (ev.event_type() == EventType::KEY && ev.value() != 2).then_some(Key {
+                    code: KeyCode::new(ev.code()),
+                    down: ev.value() == 1,
+                    time: ev.timestamp(),
+                })
+            })),
+            Err(err) if err.kind() == std::io::ErrorKind::WouldBlock => {
+                thread::sleep(Duration::from_millis(5));
+            }
+            Err(err) => panic!("read virtual keyboard: {err}"),
+        }
+    }
+
+    let c_up = events
+        .iter()
+        .find(|k| k.code == KeyCode::KEY_C && !k.down)
+        .expect("Copy C release");
+    let v_down = events
+        .iter()
+        .find(|k| k.code == KeyCode::KEY_V && k.down)
+        .expect("Paste V press");
+    let gap = v_down
+        .time
+        .duration_since(c_up.time)
+        .unwrap_or(Duration::ZERO);
+    assert!(
+        gap >= Duration::from_millis(80),
+        "expected Copy gate to hold Paste behind Copy, got gap {gap:?} (events: {events:?})"
+    );
+}

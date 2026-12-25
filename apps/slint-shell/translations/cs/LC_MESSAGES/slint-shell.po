@@ -3840,3 +3840,39 @@ msgstr "Více o této mapě kláves najdete v"
 
 msgid "documentation"
 msgstr "dokumentaci"
+
+msgid "Import"
+msgstr "Importovat"
+
+msgid "Import options"
+msgstr "Možnosti importu"
+
+msgid "From file…"
+msgstr "Ze souboru…"
+
+msgid "Paste JSON…"
+msgstr "Vložit JSON…"
+
+msgid "Export…"
+msgstr "Exportovat…"
+
+msgid "Keymap JSON"
+msgstr "JSON mapy kláves"
+
+msgid "Imported keymap"
+msgstr "Importovaná mapa kláves"
+
+msgid "Keymap “{}” exported"
+msgstr "Mapa kláves „{}“ byla exportována"
+
+msgid "Could not import keymap"
+msgstr "Mapu kláves se nepodařilo importovat"
+
+msgid "Could not export keymap"
+msgstr "Mapu kláves se nepodařilo exportovat"
+
+msgid "Import keymap"
+msgstr "Importovat mapu kláves"
+
+msgid "Export keymap"
+msgstr "Exportovat mapu kláves"

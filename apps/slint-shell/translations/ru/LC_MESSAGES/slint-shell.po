@@ -3548,3 +3548,39 @@ msgstr "Что это за карта клавиш смотрите в"
 
 msgid "documentation"
 msgstr "документации"
+
+msgid "Import"
+msgstr "Импорт"
+
+msgid "Import options"
+msgstr "Варианты импорта"
+
+msgid "From file…"
+msgstr "Из файла…"
+
+msgid "Paste JSON…"
+msgstr "Вставить JSON…"
+
+msgid "Export…"
+msgstr "Экспортировать…"
+
+msgid "Keymap JSON"
+msgstr "JSON карты клавиш"
+
+msgid "Imported keymap"
+msgstr "Импортированная карта клавиш"
+
+msgid "Keymap “{}” exported"
+msgstr "Карта клавиш «{}» экспортирована"
+
+msgid "Could not import keymap"
+msgstr "Не удалось импортировать карту клавиш"
+
+msgid "Could not export keymap"
+msgstr "Не удалось экспортировать карту клавиш"
+
+msgid "Import keymap"
+msgstr "Импорт карты клавиш"
+
+msgid "Export keymap"
+msgstr "Экспорт карты клавиш"

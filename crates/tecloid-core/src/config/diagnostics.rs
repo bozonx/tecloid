@@ -118,7 +118,7 @@ pub fn analyze_rules(config: &ResolvedAppConfig) -> Vec<RuleIssue> {
         .iter()
         .map(|layer| layer.id.as_str())
         .collect();
-    let mut by_trigger: BTreeMap<Vec<&str>, Vec<&KeyRule>> = BTreeMap::new();
+    let mut expanded_rules: Vec<(&KeyRule, Vec<Vec<&str>>)> = Vec::new();
     let mut issues = Vec::new();
     let issue = |code, rule: &KeyRule, trigger: Option<&str>| RuleIssue {
         code,
@@ -139,9 +139,11 @@ pub fn analyze_rules(config: &ResolvedAppConfig) -> Vec<RuleIssue> {
             };
             issues.push(issue(code, rule, Some(trigger)));
         }
-        if let Some(mut keys) = super::key_catalog::trigger_keys(trigger) {
-            keys.sort_unstable();
-            by_trigger.entry(keys).or_default().push(rule);
+        if let Some(mut variants) = super::key_catalog::expand_trigger(trigger) {
+            for keys in &mut variants {
+                keys.sort_unstable();
+            }
+            expanded_rules.push((rule, variants));
         }
         if !rule.layer_id.is_empty() && !layer_ids.contains(rule.layer_id.as_str()) {
             issues.push(issue(RuleIssueCode::UnknownLayer, rule, Some(trigger)));
@@ -213,24 +215,62 @@ pub fn analyze_rules(config: &ResolvedAppConfig) -> Vec<RuleIssue> {
             issues.push(problem);
         }
     }
-    for (trigger, rules) in by_trigger.into_iter().filter(|(_, rules)| rules.len() > 1) {
-        for (index, rule) in rules.iter().enumerate().skip(1) {
-            let earlier = &rules[..index];
-            let code = if earlier
-                .iter()
-                .any(|previous| conditions_cover(previous, rule))
-            {
-                RuleIssueCode::ShadowedTrigger
-            } else if earlier
-                .iter()
-                .any(|previous| conditions_overlap(previous, rule))
-            {
-                RuleIssueCode::DuplicateTrigger
-            } else {
+    // Match the engine's priority order: specific physical triggers take
+    // priority over side-neutral alternatives, keeping user order within each tier.
+    let mut prioritized: Vec<(usize, &KeyRule, &[Vec<&str>])> = expanded_rules
+        .iter()
+        .enumerate()
+        .map(|(order, (rule, variants))| (order, *rule, variants.as_slice()))
+        .collect();
+    prioritized
+        .sort_by_key(|(_, rule, _)| super::key_catalog::trigger_generic_modifier_count(&rule.key));
+
+    let mut by_physical: BTreeMap<&[&str], Vec<(usize, &KeyRule)>> = BTreeMap::new();
+    for &(order, rule, variants) in &prioritized {
+        for keys in variants {
+            by_physical
+                .entry(keys.as_slice())
+                .or_default()
+                .push((order, rule));
+        }
+    }
+
+    for (order, (rule, variants)) in expanded_rules.iter().enumerate() {
+        let mut all_covered = !variants.is_empty();
+        let mut any_overlap = false;
+        for keys in variants {
+            let Some(group) = by_physical.get(keys.as_slice()) else {
+                all_covered = false;
                 continue;
             };
-            issues.push(issue(code, rule, Some(&trigger.join("+"))));
+            let Some(pos) = group
+                .iter()
+                .position(|&(item_order, _)| item_order == order)
+            else {
+                all_covered = false;
+                continue;
+            };
+            let earlier = &group[..pos];
+            if earlier.iter().any(|(_, prev)| conditions_cover(prev, rule)) {
+                any_overlap = true;
+            } else {
+                all_covered = false;
+                if earlier
+                    .iter()
+                    .any(|(_, prev)| conditions_overlap(prev, rule))
+                {
+                    any_overlap = true;
+                }
+            }
         }
+        let code = if all_covered {
+            RuleIssueCode::ShadowedTrigger
+        } else if any_overlap {
+            RuleIssueCode::DuplicateTrigger
+        } else {
+            continue;
+        };
+        issues.push(issue(code, rule, Some(rule.key.trim())));
     }
 
     issues
@@ -359,6 +399,10 @@ fn apps_exclude(whitelist: &[String], blacklist: &[String]) -> bool {
         })
 }
 
+fn layout_matches(a: &str, b: &str) -> bool {
+    a.trim().eq_ignore_ascii_case(b.trim())
+}
+
 fn conditions_overlap(a: &KeyRule, b: &KeyRule) -> bool {
     if game(a).is_some() && game(b).is_some() && game(a) != game(b) {
         return false;
@@ -369,7 +413,11 @@ fn conditions_overlap(a: &KeyRule, b: &KeyRule) -> bool {
     );
     if !a_keymaps.is_empty()
         && !b_keymaps.is_empty()
-        && !a_keymaps.iter().any(|keymap| b_keymaps.contains(keymap))
+        && !a_keymaps.iter().any(|a_layout| {
+            b_keymaps
+                .iter()
+                .any(|b_layout| layout_matches(a_layout, b_layout))
+        })
     {
         return false;
     }
@@ -393,7 +441,11 @@ fn conditions_cover(earlier: &KeyRule, later: &KeyRule) -> bool {
         && (game(earlier).is_none() || game(earlier) == game(later))
         && (keymaps.is_empty()
             || (!later_keymaps.is_empty()
-                && later_keymaps.iter().all(|keymap| keymaps.contains(keymap))))
+                && later_keymaps.iter().all(|later_layout| {
+                    keymaps
+                        .iter()
+                        .any(|earlier_layout| layout_matches(earlier_layout, later_layout))
+                })))
         && (window_patterns.is_empty()
             || (!later_apps.is_empty()
                 && later_apps.iter().all(|pattern| {
@@ -612,7 +664,7 @@ mod tests {
     fn generic_modifiers_are_valid_triggers() {
         let issues = analyze_rules(&config(vec![
             rule("a", "Ctrl+KeyA"),
-            rule("b", "ControlLeft+KeyA"),
+            rule("b", "ControlLeft+KeyB"),
             rule("c", "NoSuchKey"),
         ]));
         let codes: Vec<_> = issues
@@ -620,6 +672,52 @@ mod tests {
             .map(|i| (i.rule_id.as_str(), i.code))
             .collect();
         assert_eq!(codes, [("c", RuleIssueCode::InvalidTrigger)]);
+    }
+
+    #[test]
+    fn generic_modifier_overlaps_and_shadowing_match_engine_priority() {
+        // Specific physical trigger overrides the matching side of a generic modifier
+        // regardless of list order, while the other side still fires.
+        let issues = analyze_rules(&config(vec![
+            rule("generic", "Ctrl+KeyA"),
+            rule("left", "ControlLeft+KeyA"),
+        ]));
+        let codes: Vec<_> = issues
+            .iter()
+            .map(|i| (i.rule_id.as_str(), i.code))
+            .collect();
+        assert_eq!(codes, [("generic", RuleIssueCode::DuplicateTrigger)]);
+
+        // When both sides are covered by specific rules, the generic rule is shadowed.
+        let issues = analyze_rules(&config(vec![
+            rule("left", "ControlLeft"),
+            rule("right", "ControlRight"),
+            rule("generic", "Ctrl"),
+        ]));
+        let codes: Vec<_> = issues
+            .iter()
+            .map(|i| (i.rule_id.as_str(), i.code))
+            .collect();
+        assert_eq!(codes, [("generic", RuleIssueCode::ShadowedTrigger)]);
+
+        // Disjoint conditions on specific and generic rules do not conflict.
+        let mut left = rule("left", "ControlLeft+KeyA");
+        left.condition_keyboard_layouts = Some(vec!["ru".into()]);
+        let mut generic = rule("generic", "Ctrl+KeyA");
+        generic.condition_keyboard_layouts = Some(vec!["en".into()]);
+        assert!(analyze_rules(&config(vec![left, generic])).is_empty());
+    }
+
+    #[test]
+    fn keyboard_layout_conditions_compare_case_insensitively() {
+        let mut a = rule("a", "KeyQ");
+        let mut b = rule("b", "KeyQ");
+        a.condition_keyboard_layouts = Some(vec!["ru".into()]);
+        b.condition_keyboard_layouts = Some(vec!["RU".into()]);
+        let issues = analyze_rules(&config(vec![a, b]));
+        assert_eq!(issues.len(), 1);
+        assert_eq!(issues[0].rule_id, "b");
+        assert_eq!(issues[0].code, RuleIssueCode::ShadowedTrigger);
     }
 
     #[test]

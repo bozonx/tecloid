@@ -47,9 +47,9 @@ In the key or action picker, choose the first key of your shortcut from a catego
 
 A few things to keep in mind:
 
-- A trigger can be either a single key or a key combination. The same goes for actions that simulate key presses. Separate keys in a combination with `+`, for example `Control+Shift+KeyA`
+- A trigger can be either a single key or a key combination. The same goes for actions that simulate key presses. Separate keys in a combination with `+`, for example `Ctrl+Shift+KeyA`
 - When pressing a shortcut on the keyboard, hold the modifiers before pressing the main key
-- Modifier order doesn't matter: `Control+Shift+KeyA` and `Shift+Control+KeyA` work the same way. The main key always comes last
+- Modifier order doesn't matter: `Ctrl+Shift+KeyA` and `Shift+Ctrl+KeyA` work the same way. The main key always comes last
 
 ::: info ℹ️ Chords
 In the current version, chords such as `KeyJ+KeyK` are not yet fully supported.
@@ -59,7 +59,7 @@ In the current version, chords such as `KeyJ+KeyK` are not yet fully supported.
 
 Key points about modifiers:
 
-- In triggers, you can use generic modifier names — `Control`, `Shift`, `Alt`, `Meta` — when it doesn't matter which side of the keyboard is held
+- In triggers, you can use generic modifier names — `Ctrl`, `Shift`, `Alt`, `Meta` — when it doesn't matter which side of the keyboard is held. You can also type `Control` instead of `Ctrl` — Tecloid automatically normalizes it to `Ctrl`
 - If you want to match a specific side, use the exact key name: `ControlLeft`, `ControlRight`, `ShiftLeft`, `ShiftRight`, `AltLeft`, `AltRight`, `MetaLeft`, `MetaRight`
 - In actions, always use the exact key name, since Tecloid simulates pressing a specific physical key
 - A [layer trigger](./layers) doesn't have to be Ctrl, Alt, Shift, or Meta — it can be any key, including a mouse button, a macropad key, or a key on another device
@@ -71,7 +71,7 @@ Because a code describes where a key is located physically rather than what's pr
 
 | Tecloid code                              | Linux                               | Windows | macOS          |
 | ----------------------------------------- | ----------------------------------- | ------- | -------------- |
-| `Control` (`ControlLeft`, `ControlRight`) | Ctrl                                | Ctrl    | ⌃ Control      |
+| `Ctrl` (`ControlLeft`, `ControlRight`)    | Ctrl                                | Ctrl    | ⌃ Control      |
 | `Shift` (`ShiftLeft`, `ShiftRight`)       | Shift                               | Shift   | ⇧ Shift        |
 | `Alt` (`AltLeft`, `AltRight`)             | Alt                                 | Alt     | ⌥ Option       |
 | `AltRight`                                | AltGr                               | AltGr   | ⌥ right Option |
@@ -80,11 +80,15 @@ Because a code describes where a key is located physically rather than what's pr
 
 
 - `Meta` is the key with the Windows logo on most keyboards. On Linux it's called Meta or Super; on Mac it corresponds to ⌘ Command
-- On Mac, system shortcuts like copy (⌘C) use `Meta` instead of `Control`
+- On Mac, system shortcuts like copy (⌘C) use `Meta` instead of `Ctrl`
 - On many European layouts, right `Alt` acts as `AltGr` to type extra characters. Keep this in mind if you bind a custom action to `AltRight`
 
 ## Non-standard keys and other devices {#custom-keys}
 
 Triggers aren't limited to keyboards — they can be buttons on a mouse, macropad, or any other input device.
 
-If a device (such as a gaming mouse) sends non-standard key codes, you won't find them listed in the trigger picker. To use one, capture it: when creating a trigger, click [Capture] and press the button on the device — a code like `Evdev0x290` will be written into the input field, and you can use that button as a trigger.
+If a device (such as a gaming mouse) sends non-standard key codes, you won't find them listed in the trigger picker.
+
+On **Linux**, you can capture such a key directly: when creating a trigger, click [Capture] and press the button on the device — a code like `Evdev0x290` will be written into the input field, and you can use that button as a trigger.
+
+On **Windows**, capturing arbitrary non-standard codes (`Evdev0x…`) is not supported.

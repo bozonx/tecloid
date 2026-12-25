@@ -3823,3 +3823,39 @@ msgstr "Erről a billentyűkiosztásról bővebben itt olvashat:"
 
 msgid "documentation"
 msgstr "dokumentáció"
+
+msgid "Import"
+msgstr "Importálás"
+
+msgid "Import options"
+msgstr "Importálási beállítások"
+
+msgid "From file…"
+msgstr "Fájlból…"
+
+msgid "Paste JSON…"
+msgstr "JSON beillesztése…"
+
+msgid "Export…"
+msgstr "Exportálás…"
+
+msgid "Keymap JSON"
+msgstr "Billentyűkiosztás JSON"
+
+msgid "Imported keymap"
+msgstr "Importált billentyűkiosztás"
+
+msgid "Keymap “{}” exported"
+msgstr "„{}” billentyűkiosztás exportálva"
+
+msgid "Could not import keymap"
+msgstr "Nem sikerült importálni a billentyűkiosztást"
+
+msgid "Could not export keymap"
+msgstr "Nem sikerült exportálni a billentyűkiosztást"
+
+msgid "Import keymap"
+msgstr "Billentyűkiosztás importálása"
+
+msgid "Export keymap"
+msgstr "Billentyűkiosztás exportálása"

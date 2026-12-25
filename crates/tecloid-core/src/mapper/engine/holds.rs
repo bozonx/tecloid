@@ -239,7 +239,13 @@ impl Engine {
                 .keymap
                 .chord_rules
                 .iter()
-                .any(|(keys, rule)| keys.contains(&key) && self.rule_allowed(rule))
+                .enumerate()
+                .any(|(index, (keys, rule))| {
+                    !rule.passthrough
+                        && keys.contains(&key)
+                        && self.rule_allowed(rule)
+                        && !self.chord_shadowed(index, keys)
+                })
     }
 
     /// True when the hold timeout of the deciding layer key should resolve as

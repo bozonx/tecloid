@@ -51,6 +51,10 @@ pub(super) enum HoldOutputMode {
 
 #[derive(Clone)]
 pub(super) struct RuleEntry {
+    /// True when the rule performs no remapping (native tap and hold, no layer,
+    /// double-tap or long-hold). Kept only when a later rule shares the trigger,
+    /// so an earlier conditional rule can act as a native passthrough exception.
+    pub(super) passthrough: bool,
     pub(super) tap_decision: crate::mapper::config::TapDecision,
     pub(super) tap: TapMode,
     pub(super) layer_id: Option<String>,
@@ -205,4 +209,8 @@ pub enum EngineOutput {
     Literal(String),
     /// A text step owned by one macro run; cancellation revokes queued delivery.
     RunMacroText(String, crate::text_input::MacroText),
+    /// Marker emitted by a macro right after a Copy/Cut step so the output
+    /// gate waits for the clipboard update before subsequent paste/focus actions
+    /// and emits the Copy OSD only when injection succeeds.
+    ClipboardWriteSent { copy: bool },
 }

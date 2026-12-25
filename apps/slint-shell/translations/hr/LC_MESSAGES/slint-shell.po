@@ -3846,3 +3846,39 @@ msgstr "Saznajte više o ovoj mapi tipki u"
 
 msgid "documentation"
 msgstr "dokumentaciji"
+
+msgid "Import"
+msgstr "Uvezi"
+
+msgid "Import options"
+msgstr "Opcije uvoza"
+
+msgid "From file…"
+msgstr "Iz datoteke…"
+
+msgid "Paste JSON…"
+msgstr "Zalijepi JSON…"
+
+msgid "Export…"
+msgstr "Izvezi…"
+
+msgid "Keymap JSON"
+msgstr "JSON rasporeda tipki"
+
+msgid "Imported keymap"
+msgstr "Uvezeni raspored tipki"
+
+msgid "Keymap “{}” exported"
+msgstr "Raspored tipki „{}” je izvezen"
+
+msgid "Could not import keymap"
+msgstr "Nije moguće uvesti raspored tipki"
+
+msgid "Could not export keymap"
+msgstr "Nije moguće izvesti raspored tipki"
+
+msgid "Import keymap"
+msgstr "Uvezi raspored tipki"
+
+msgid "Export keymap"
+msgstr "Izvezi raspored tipki"

@@ -7,22 +7,23 @@ description: How to diagnose and fix issues with starting the mapper, keymaps, l
 
 ## Mapper and devices
 
-### The tray icon isn't visible (GNOME) or keys stay remapped after closing the window {#tray-icon}
+### Keys stay remapped after closing the window {#tray-icon}
 
-- **Closing the main window doesn't quit Tecloid.** Clicking the window's close button (`×`) only hides it to the [system tray](./interface#tray), while Tecloid and the running mapper keep working in the background. To temporarily restore normal keyboard behavior, click [Stop] in the top bar (or **Mapper on / off** in the tray menu). To exit completely, choose **Quit** from the tray icon menu
-- **No tray icon in the GNOME top bar.** On GNOME, system tray icons are displayed by a separate **AppIndicator and KStatusNotifierItem Support** extension — see [Tecloid icon in the GNOME top bar](./installation#gnome-tray-icon) for how to install and enable it. Without a tray icon, launch Tecloid again from your application menu or run `tecloid` [from a terminal](./advanced#cli) to open the running instance's window
+- **Closing the main window doesn't quit Tecloid.** Clicking the window's close button (`×`) only hides it to the [system tray](./interface#tray), while Tecloid and the running mapper keep working in the background
+- To temporarily **restore normal keyboard behavior**, click [Stop] in the top bar (or **Mapper on / off** in the tray menu)
+- To **exit the application completely**, choose **Quit** from the tray icon menu
 
-::: info ℹ️ If the app itself won't start on Windows
-If you see a missing `VCRUNTIME140.dll` error or a **SmartScreen** warning on first launch, see [Installing on Windows](./installation#windows).
-:::
+### No tray icon in GNOME
 
-### Remappings don't work after logging in or launching the app {#autostart}
+- On GNOME, system tray icons are displayed by a separate **AppIndicator and KStatusNotifierItem Support** extension — see [Tecloid icon in the GNOME top bar](./installation#gnome-tray-icon) for how to install and enable it
+- To open the window of an already running instance, launch Tecloid again from your application menu or run `tecloid` [from a terminal](./advanced#cli)
 
-1. Open the Tecloid window and check the button in the top-right corner: if it says [Start], the mapper is stopped — click it
-2. To have everything start automatically at login, check two separate settings (see [Configuring autostart](./interface#autostart)):
-   - **Settings → Main → Launch at login** — starts the app itself in the background
-   - **Settings → Mapper → Start the mapper when the application launches** — turns on key interception as soon as Tecloid starts
-3. Check the top bar of the window to make sure the intended keymap is active
+### The mapper doesn't start automatically at login or app launch {#autostart}
+
+To have Tecloid and key interception start on their own, check two separate settings (see [Configuring autostart](./interface#autostart)):
+
+- **Settings → Main → Launch at login** — starts the app itself in the background in the system tray
+- **Settings → Mapper → Start the mapper when the application launches** — turns on key interception as soon as Tecloid starts
 
 ### A keyboard or mouse is missing from the device list, or says “No access” {#device-list}
 
@@ -30,10 +31,10 @@ On Windows, individual devices aren't selected — use the **Intercept all keybo
 
 On Linux, open **Settings → Mapper → Devices → Select devices…**:
 
-- If the device isn't listed on the **Keyboards** or **Mice** tab, switch to **All devices** and expand **Other devices** at the bottom. Touchscreens, drawing tablets, and gamepads aren't intercepted by the mapper
+- If the device isn't in the main list, expand **Other devices** at the bottom of the **All devices** tab (opened by default — if you're on **Keyboards** or **Mice**, switch to **All devices** first). Touchscreens, drawing tablets, and gamepads aren't intercepted by the mapper
 - **No access · Install rules** — udev permissions aren't configured. If you installed from the archive, run `./install-linux.sh permissions`; if you installed from `.deb`, `.rpm`, or `.pkg.tar.zst`, reinstall the package
 - **No access · Check session** — the udev rule is installed, but access is only granted to an active local graphical session (via `uaccess`), not a remote connection or another user's session
-- **No access · Outside Tecloid rules** — udev hasn't tagged the device as a keyboard, mouse, touchpad, or HID keyboard, so it needs a custom udev rule
+- **No access · Outside Tecloid rules** — Linux didn't identify this device as a keyboard, mouse, or touchpad (often a utility interface, remote control, or non-standard macropad), so Tecloid's default permissions don't apply to it. If you don't need it, simply leave it unchecked; if you do, add your own udev rule for it (with `TAG+="uaccess"`)
 
 ### A device is selected, but the mapper won't start or keeps stopping {#mapper-start}
 
@@ -49,7 +50,7 @@ Open **Settings → Mapper** and check the status card at the top of the page as
 ### Media keys, scroll wheel, or modifier + wheel don't work {#media-and-mouse}
 
 - **Media keys and extra keyboard buttons (Linux).** A single physical device often exposes multiple interfaces (`Consumer Control`, `System Control`, `Mouse`, etc.). In **Settings → Mapper → Devices → Select devices…**, check the entire group for your device — extra interfaces don't hurt
-- **Hold modifier + mouse click or wheel.** If a key combines a short press and a hold (for example, `Ctrl` or a layer when held), the mapper only detects a click or wheel scroll before the hold threshold expires when that mouse or touchpad is also selected under **Devices** (on Windows, with **Intercept buttons of all mice** enabled; see [Why the mapper uses a mouse and touchpad](./advanced#why-the-mapper-uses-a-mouse-and-touchpad))
+- **Hold modifier + mouse click or wheel.** If a key combines a short press and a hold (for example, `Ctrl` or a layer when held), combos like `Ctrl`+wheel or `Ctrl`+click will trigger **without a pause** only if your mouse or touchpad is also selected in **Settings → Mapper → Devices** (on Windows, with **Intercept buttons of all mice** enabled). Otherwise the mapper doesn't see mouse input and activates the hold only after the hold threshold expires (see [Why the mapper wants your mouse and touchpad](./advanced#why-mouse-and-touchpad))
 - **Capturing a non-standard button in the editor (Linux).** If key capture doesn't respond to an extra mouse or macropad button, first select the device in mapper settings, **start the mapper**, and try capturing again. If a warning appears about an unknown system code (`KEY_UNKNOWN`), map that scan code to a key via `udev hwdb` first. DPI or profile-switch buttons handled internally by the device without reporting to the OS can't be intercepted
 
 ---
@@ -70,12 +71,17 @@ Check the most common causes:
 1. **You're editing one keymap while another is active (or none is active).** Opening a keymap in the editor doesn't activate it. If a banner under the tab bar says *“You are editing “…” , but “…” is active.”* (or *“…no keymap is active.”*), click [Make active] on it or pick the keymap in the top bar ([details](./keymaps#activate))
 2. **The mapper is stopped or you're pressing a key on another device.** When the mapper is running, the top-right button says [Stop]. On Linux, make sure you're pressing the key on the physical device selected in **Settings → Mapper → Devices**
 3. **Unsaved edits were discarded.** While the active keymap is open in the editor, edits apply live even before saving. When closing the editor or quitting Tecloid, you're prompted to save unsaved changes, but if you choose **Discard** (or if the process terminates abnormally), the keymap reverts to the version on disk — press **Save** (`Ctrl+S`) whenever a dot `•` appears on an editor tab
-4. **The rule is disabled, incomplete, or shadowed by another rule.** On the **Rules** tab, check that the rule card isn't dimmed (disabled), has a trigger set, and shows no warnings. Rules sharing the same trigger are checked **top to bottom** until the first match: place a layout-conditional rule **above** a rule with the **Always** condition ([rule priority](./advanced#rule-priority))
-5. **Mistake in a chord trigger or the action field:**
-   - when pressing a modifier combo trigger, hold the modifiers **before** pressing the main key; chords of two regular keys (such as `KeyJ+KeyK`) aren't supported (see [Key codes and combinations](./key-codes))
-   - the action picker saves the **Action** field, not the search box below it; when typing codes manually, write `KeyA` and `Digit1` (not `A` and `1`), and specify the modifier side in actions (`ControlLeft`, not `Control`)
-6. **A bottom-row layer (`F-keys`) or line deletion (`Edit+D`) doesn't work in Left Hand Control.** Many laptops and compact keyboards have `Ctrl` or `Fn` instead of `ContextMenu` to the right of the spacebar — update that rule's trigger to match your keyboard, and for `Edit+D` bind `Ctrl+Shift+K` in your code editor. See [LHC recommendations](./lhc-recommendations#getting-started)
+4. **The rule is disabled, incomplete, or shadowed by another rule.** On the **Rules** tab, check that the rule card isn't dimmed (disabled), has an action or layer assigned, and shows no warnings. Rules sharing the same trigger are checked **top to bottom** until the first match: place a layout-conditional rule **above** a rule with the **Always** condition ([rule priority](./advanced#rule-priority))
+5. **Wrong key order for a combo trigger (or a chord of two regular keys).** When pressing a modifier combo trigger, hold the modifiers **before** pressing the main key. Chords of two regular keys (such as `KeyJ+KeyK`) aren't supported (see [Key codes and combinations](./key-codes))
+6. **The action was entered in the wrong field or with the wrong code.** The action picker saves the **Action** field, not the search box below it. When typing codes manually, write `KeyA` and `Digit1` (not `A` and `1`), and specify the modifier side in actions (`ControlLeft`, not `Ctrl`)
 7. **The keymap file was changed outside Tecloid.** After updating a file via a file manager or sync tool (such as Syncthing), click [Refresh] on the **Keymaps** page — see [External changes to keymap files](./keymaps#external-keymap-changes)
+
+### `F-keys` or `Edit+D` doesn't work in Left Hand Control {#lhc-issues}
+
+- **The bottom-row layer (`F-keys`) doesn't activate.** Many laptops and compact keyboards have `Ctrl` or `Fn` instead of `ContextMenu` to the right of the spacebar — update that rule's trigger to match your keyboard
+- **Line deletion (`Edit+D`) doesn't work.** Make sure `Ctrl+Shift+K` is bound to delete line in your code editor
+
+See [LHC recommendations](./lhc-recommendations#getting-started) for details.
 
 ### Reordering keymaps or menu pages opens the wrong item {#reordered-slots}
 
@@ -90,7 +96,6 @@ You can open the quick actions popup from the tray menu (and either popup from t
 
 ### A binding works in one window, but not in another {#per-window}
 
-- **Layout condition on the rule.** If different windows use different keyboard layouts, a rule with a layout condition only fires where the matching layout is active
 - **Administrator apps on Windows.** When the active window is running as administrator (or a UAC prompt / lock screen is open) while Tecloid runs with normal privileges, Windows blocks remapped keys and text from reaching it (UIPI protection — see [Windows limitations](./os-support#windows-limitations))
 - **Tecloid extension not enabled on GNOME.** Without the `tecloid@bozonx.dev` extension, GNOME doesn't report the active window or layout and some system actions are unavailable. After installation, log out and back in and enable the extension — see [Extra step for GNOME](./installation#gnome)
 - **`sys:copy` in Linux terminals and desktop-level shortcuts:**
@@ -106,8 +111,6 @@ You can open the quick actions popup from the tray menu (and either popup from t
 A layer on the **Layers** tab does nothing on its own until at least one rule activates it. On the **Rules** tab, create an enabled rule with your trigger key and choose the layer under **When held** ([details](./layers#how-to-activate-a-layer)). If you deleted and recreated the layer, select it in the rule again.
 
 ### A layer activates instead of typing a letter during fast typing {#accidental-layer}
-
-Tap and release the trigger key on its own:
 
 - If the layer activates even on a standalone tap, raise the **Hold threshold** (in **Settings → Timing** or in that rule's advanced options). If you only occasionally overhold the trigger without pressing other keys, enable **Late tap** in the rule's advanced options
 - If the layer only activates when two keys overlap during fast typing (the next key is pressed before the trigger is released), switch **Hold detection** from **Immediately on press** to **After release**. See [Hold threshold and detection modes](./advanced#hold-threshold) for a full breakdown
@@ -130,7 +133,7 @@ Check the key on the **Layers** tab (and under **Extra keys** below the visual k
 Two rule options can delay a short press:
 
 1. **A “Double-tap action” is set.** A single press waits for the **Double-tap window** (200 ms by default) unless another key is pressed first. Set it to **Not set** if you don't need a double tap, or shorten the interval in the rule's advanced options ([details](./advanced#double-tap))
-2. **Tap and hold share the same key.** When a key has both a short press and a hold action or layer, the short press fires **on release** rather than on press
+2. **Tap and hold share the same key.** When a key has both a short press and a hold action or layer, the mapper cannot tell at key-down whether you will release it right away or keep holding it. The short press therefore fires **when you release the key** rather than on key-down — the delay is only how long you physically hold the key, not the hold threshold (this applies in every hold-recognition mode; [details](./advanced#hold-threshold))
 
 ### A built-in macro skips steps or fires without its modifier {#macro-timing}
 
@@ -149,7 +152,7 @@ For how each text delivery mechanism works, see [Text input](./advanced#text-inp
   - **EIS (ei_text.utf8)** (KDE Wayland) and **GNOME CommitText** (GNOME Wayland with the Tecloid extension enabled) don't work in windows without a standard Wayland text-input context (including XWayland apps on GNOME) — switch to **libei + clipboard** or **Paste from clipboard**
   - **XTest (xdotool)** (X11 sessions such as Cinnamon) requires `xdotool` to be installed (see [Extra step for X11](./installation#x11)). For strings with non-ASCII characters, `xdotool` pauses 100 ms between characters, so long text types slowly; keys pressed on the keyboard during a slow insertion are discarded with a notification
 - **The active window changed when picking from a popup.** A popup records the window focused before it opened and waits for focus to return there (up to 0.5 s on Linux). Place the text cursor in the target field beforehand and don't click into another window
-- **Clipboard holds a password or oversized data (for clipboard paste on Linux and Windows).** To protect your clipboard, Tecloid snapshots and restores its previous contents. If it holds a password-manager secret (marked sensitive) or an oversized/slow item (over 64 MiB, more than 128 formats, or a source taking over 2 s to respond), Tecloid cancels the paste with a notification — copy some short plain text and try again
+- **Clipboard holds a password or oversized data (for clipboard paste on Linux and Windows).** To protect your clipboard, Tecloid snapshots and restores its previous contents. If it holds a password-manager secret (marked sensitive), oversized data (such as a large image), or the source app doesn't respond in time, Tecloid cancels the paste with a notification — copy some short plain text and try again
 - **Window running as administrator (Windows).** A non-elevated Tecloid process cannot send text to elevated programs
 
 ### Paste works in my editor, but not in my terminal {#terminal-paste}

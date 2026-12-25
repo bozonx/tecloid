@@ -166,6 +166,21 @@ impl VirtualKeys {
         mods.iter().copied().filter(|m| !self.is_held(*m)).collect()
     }
 
+    /// Modifiers currently held down on the virtual device.
+    pub(super) fn held_modifiers(&self) -> Vec<KeyCode> {
+        const MODS: [KeyCode; 8] = [
+            KeyCode::KEY_LEFTCTRL,
+            KeyCode::KEY_RIGHTCTRL,
+            KeyCode::KEY_LEFTSHIFT,
+            KeyCode::KEY_RIGHTSHIFT,
+            KeyCode::KEY_LEFTALT,
+            KeyCode::KEY_RIGHTALT,
+            KeyCode::KEY_LEFTMETA,
+            KeyCode::KEY_RIGHTMETA,
+        ];
+        MODS.into_iter().filter(|m| self.is_held(*m)).collect()
+    }
+
     /// Output for a system action. Standard shortcuts (`sys:copy`) are
     /// resolved only when sent, so they carry the modifiers held now, which
     /// they must neither press nor release, like a stroke.
@@ -202,6 +217,9 @@ pub(super) struct MacroRunner {
     pub(super) timeout: Duration,
     /// A text step is being injected; the next step waits for it.
     pub(super) text_pending: bool,
+    /// A preceding Copy/Cut is still settling; the next macro step waits when
+    /// it reads the clipboard or switches focus.
+    pub(super) copy_pending: bool,
 }
 
 impl MacroRunner {
@@ -211,6 +229,7 @@ impl MacroRunner {
             queue: VecDeque::new(),
             timeout,
             text_pending: false,
+            copy_pending: false,
         }
     }
 }

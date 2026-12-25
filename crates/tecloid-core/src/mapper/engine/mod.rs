@@ -163,6 +163,7 @@ impl Engine {
         self.keymap = next.keymap;
         self.runner.timeout = next.runner.timeout;
         self.runner.text_pending = false;
+        self.runner.copy_pending = false;
     }
 
     /// The topmost active layer, if any layer is held.
@@ -206,7 +207,7 @@ impl Engine {
                     .filter(|(key, (deadline, _))| !self.timer_blocked(**key, *deadline))
                     .map(|(_, (deadline, _))| deadline.saturating_duration_since(now)),
             )
-            .chain(self.runner.next_deadline(now))
+            .chain(self.runner.next_deadline(&self.virt, now))
             .chain(
                 self.trigger_chord_deadline()
                     .map(|deadline| deadline.saturating_duration_since(now)),
@@ -218,6 +219,11 @@ impl Engine {
             .min()
     }
 
+    /// Modifiers currently held down on the virtual device.
+    pub(super) fn held_modifiers(&self) -> Vec<KeyCode> {
+        self.virt.held_modifiers()
+    }
+
     /// True while a macro plays or runs wait behind it.
     pub fn macro_running(&self) -> bool {
         self.runner.active.is_some() || !self.runner.queue.is_empty()
@@ -226,6 +232,16 @@ impl Engine {
     /// Resume macro timing only after the text worker has completed injection.
     pub fn set_text_pending(&mut self, pending: bool, now: Instant) {
         self.runner.set_text_pending(pending, now);
+    }
+
+    /// Pause clipboard-reading or focus-switching macro steps while Copy/Cut settles.
+    pub fn set_copy_pending(&mut self, pending: bool) {
+        self.runner.set_copy_pending(pending);
+    }
+
+    /// True while a running macro is paused before a step that waits for Copy/Cut.
+    pub fn macro_waiting_for_copy(&self) -> bool {
+        self.runner.waiting_for_copy(&self.virt)
     }
 
     /// Tick pending state machines. Commits holds whose decision window
@@ -929,6 +945,7 @@ impl Engine {
                         rule_passes_apps(rule, ctx) && rule_passes_conditions(rule, ctx)
                     }
                 })
+                .filter(|rule| !rule.passthrough)
                 .cloned()
         })
     }

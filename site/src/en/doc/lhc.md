@@ -164,10 +164,10 @@ The main group sits under fingers 2 and 3. `W` and `E` act like compass directio
 - `KeyQ` — Undo
 - `KeyR` — `PageDown`
 - `KeyT` — `PageUp`
-- `KeyA` — sends `Control+Slash`, commonly used in IDEs to toggle code comments
-- `KeyF` — macro to cut the entire line including its newline (placed in the same spot as line deletion via `Control+Shift+KeyK` on the Edit layer; use this macro if the Edit-layer shortcut doesn't work in a particular app)
+- `KeyA` — sends `Ctrl+Slash`, commonly used in IDEs to toggle code comments
+- `KeyF` — macro to cut the entire line including its newline (placed in the same spot as line deletion via `Ctrl+Shift+KeyK` on the Edit layer; use this macro if the Edit-layer shortcut doesn't work in a particular app)
 - `KeyG` — select the entire line
-- `KeyZ` — Redo (also available via `Shift+Tab+KeyQ`). Tecloid sends `Control+KeyY` on Windows or `Control+Shift+KeyZ` on Linux
+- `KeyZ` — Redo (also available via `Shift+Tab+KeyQ`). Tecloid sends `Ctrl+KeyY` on Windows or `Ctrl+Shift+KeyZ` on Linux
 - `KeyV` — replace the entire line with the clipboard contents
 - `KeyB` — replace the current word with the clipboard contents
 
@@ -219,7 +219,7 @@ The home row mostly contains line actions:
 - `KeyA` — open the emoji popup on its first page (pressing again cycles to the next page and wraps around)
 - `KeyS` — cut the line without removing its newline (mnemonic: **S**trip)
 - `KeyD` — duplicate the line (mnemonic: **D**uplicate)
-- `KeyF` — delete the entire line by sending `Control+Shift+KeyK`. Some editors and IDEs support this out of the box; if yours doesn't, bind `Control+Shift+KeyK` to line deletion in its settings
+- `KeyF` — delete the entire line by sending `Ctrl+Shift+KeyK`. Some editors and IDEs support this out of the box; if yours doesn't, bind `Ctrl+Shift+KeyK` to line deletion in its settings
 - `KeyG` — copy the entire line to the clipboard
 
 Word operations:
@@ -284,7 +284,7 @@ Switching keyboard layouts:
 
 Other keys:
 
-- `KeyW` — sends `Control+KeyA` (select all)
+- `KeyW` — sends `Ctrl+KeyA` (select all)
 - `KeyT` — toggle always-on-top for the active window
 - `KeyG` — move the active window to the next virtual desktop
 - `KeyZ` — take a screenshot (`PrintScreen`)

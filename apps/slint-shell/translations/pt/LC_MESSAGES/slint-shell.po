@@ -3854,3 +3854,39 @@ msgstr "Veja o que este keymap faz na"
 
 msgid "documentation"
 msgstr "documentação"
+
+msgid "Import"
+msgstr "Importar"
+
+msgid "Import options"
+msgstr "Opções de importação"
+
+msgid "From file…"
+msgstr "De arquivo…"
+
+msgid "Paste JSON…"
+msgstr "Colar JSON…"
+
+msgid "Export…"
+msgstr "Exportar…"
+
+msgid "Keymap JSON"
+msgstr "JSON do mapa de teclas"
+
+msgid "Imported keymap"
+msgstr "Mapa de teclas importado"
+
+msgid "Keymap “{}” exported"
+msgstr "Mapa de teclas “{}” exportado"
+
+msgid "Could not import keymap"
+msgstr "Não foi possível importar o mapa de teclas"
+
+msgid "Could not export keymap"
+msgstr "Não foi possível exportar o mapa de teclas"
+
+msgid "Import keymap"
+msgstr "Importar mapa de teclas"
+
+msgid "Export keymap"
+msgstr "Exportar mapa de teclas"

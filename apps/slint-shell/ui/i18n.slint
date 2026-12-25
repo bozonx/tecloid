@@ -27,6 +27,9 @@ export global Locale {
         if m.id == "keymap-osd" { return @tr("Keymap: {}", m.arg); }
         if m.id == "no-keymap-osd" { return @tr("No keymap"); }
         if m.id == "keymap-created" { return @tr("Keymap “{}” created", m.arg); }
+        if m.id == "keymap-exported" { return @tr("Keymap “{}” exported", m.arg); }
+        if m.id == "keymap-import-failed" { return @tr("Could not import keymap"); }
+        if m.id == "keymap-export-failed" { return @tr("Could not export keymap"); }
         if m.id == "keymap-saved" { return @tr("Keymap “{}” saved", m.arg); }
         if m.id == "auto-rule-deleted" { return @tr("Automatic switching rule deleted"); }
         if m.id == "keymap-deleted" { return @tr("Keymap “{}” deleted", m.arg); }

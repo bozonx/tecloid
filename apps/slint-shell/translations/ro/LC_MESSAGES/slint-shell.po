@@ -3863,3 +3863,39 @@ msgstr "Aflați mai multe despre această hartă de taste în"
 
 msgid "documentation"
 msgstr "documentație"
+
+msgid "Import"
+msgstr "Importă"
+
+msgid "Import options"
+msgstr "Opțiuni de import"
+
+msgid "From file…"
+msgstr "Din fișier…"
+
+msgid "Paste JSON…"
+msgstr "Lipește JSON…"
+
+msgid "Export…"
+msgstr "Exportă…"
+
+msgid "Keymap JSON"
+msgstr "JSON hartă de taste"
+
+msgid "Imported keymap"
+msgstr "Hartă de taste importată"
+
+msgid "Keymap “{}” exported"
+msgstr "Harta de taste „{}” a fost exportată"
+
+msgid "Could not import keymap"
+msgstr "Nu s-a putut importa harta de taste"
+
+msgid "Could not export keymap"
+msgstr "Nu s-a putut exporta harta de taste"
+
+msgid "Import keymap"
+msgstr "Importă hartă de taste"
+
+msgid "Export keymap"
+msgstr "Exportă hartă de taste"

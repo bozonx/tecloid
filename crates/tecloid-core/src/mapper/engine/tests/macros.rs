@@ -132,6 +132,20 @@ fn pending_text_does_not_keep_macro_modifiers_pressed() {
     out.clear();
     engine.set_text_pending(true, now);
     engine.tick(now + Duration::from_millis(10), &mut out);
+    assert!(matches!(
+        out.as_slice(),
+        [
+            EngineOutput::KeyRaw {
+                key: KeyCode::KEY_C,
+                down: true
+            },
+            EngineOutput::KeyRaw {
+                key: KeyCode::KEY_C,
+                down: false
+            },
+            EngineOutput::ClipboardWriteSent { copy: true },
+        ]
+    ));
     out.clear();
     engine.tick(now + Duration::from_millis(20), &mut out);
     assert!(matches!(

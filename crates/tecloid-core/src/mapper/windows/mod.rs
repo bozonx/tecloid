@@ -24,7 +24,7 @@ use super::devices::RoleIssue;
 use super::engine::{Engine, EngineOutput};
 use super::key_code::KeyCode;
 use super::output::{
-    DriverInput, EventSink, LoopDriver, OutputHold, SideEffects, flush_out_with,
+    DriverInput, EventSink, LoopDriver, OutputHold, SideEffects, flush_out_tracked, flush_out_with,
     process_iteration_with,
 };
 use super::system::{ProcessInvocation, SystemAction};
@@ -322,8 +322,11 @@ fn run_loop(
     let mut engine = Engine::new(&cfg);
     let mut out_buf: Vec<EngineOutput> = Vec::with_capacity(16);
     let mut hold = OutputHold::default();
+    let clipboard = super::clipboard_watch::ClipboardWatcher::start();
     let mut sink = InjectSink::default();
-    let mut effects = RuntimeSideEffects;
+    let mut effects = RuntimeSideEffects {
+        clipboard: &clipboard,
+    };
     let result = (|| {
         while !stop.load(Ordering::SeqCst) {
             if guard::failed() {
@@ -347,12 +350,15 @@ fn run_loop(
                     MapperControl::PopupFocused => hold.release(),
                 }
             }
-            hold.gate(
+            hold.gate_with_mods(
                 &mut out_buf,
                 Instant::now(),
                 crate::text_input::job::pending(),
+                clipboard.generation(),
+                &engine.held_modifiers(),
             );
-            flush_out_with(&mut sink, &mut effects, &mut out_buf)?;
+            let ok = flush_out_tracked(&mut sink, &mut effects, &mut out_buf)?;
+            hold.finish_copy_emit(Instant::now(), ok);
             process_iteration_with(
                 &mut driver,
                 &mut engine,
@@ -489,6 +495,10 @@ impl LoopDriver for HookDriver {
         Instant::now()
     }
 
+    fn after_flush_now(&mut self, _before: Instant) -> Instant {
+        Instant::now()
+    }
+
     fn debounce_deadline(&self) -> Option<Instant> {
         self.debouncer
             .as_ref()
@@ -592,9 +602,11 @@ impl EventSink for InjectSink {
     }
 }
 
-struct RuntimeSideEffects;
+struct RuntimeSideEffects<'a> {
+    clipboard: &'a super::clipboard_watch::ClipboardWatcher,
+}
 
-impl SideEffects for RuntimeSideEffects {
+impl SideEffects for RuntimeSideEffects<'_> {
     fn held_layer_changed(&mut self, state: super::layer_state::HeldLayerState) {
         super::layer_state::publish(state);
     }
@@ -615,6 +627,10 @@ impl SideEffects for RuntimeSideEffects {
 
     fn text_pending(&self) -> bool {
         crate::text_input::job::pending()
+    }
+
+    fn clipboard_generation(&self) -> Option<u64> {
+        self.clipboard.generation()
     }
 
     fn run_system(&mut self, action: &SystemAction) {

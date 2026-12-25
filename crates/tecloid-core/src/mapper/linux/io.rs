@@ -8,7 +8,7 @@ const DBUS_CALL_TIMEOUT: Duration = Duration::from_secs(5);
 /// Jobs queued for a worker thread before senders drop new ones.
 const WORKER_QUEUE: usize = 32;
 pub(super) use super::super::output::{
-    DriverInput, EventSink, LoopDriver, OutputHold, SideEffects, flush_out_with,
+    DriverInput, EventSink, LoopDriver, OutputHold, SideEffects, flush_out_tracked,
     process_iteration_with,
 };
 use super::super::system::{DbusArg, DbusCall, ProcessInvocation, SystemAction};
@@ -329,9 +329,11 @@ pub(super) fn virtual_pointer(
     Ok(pointer)
 }
 
-pub(super) struct RuntimeSideEffects;
+pub(super) struct RuntimeSideEffects<'a> {
+    clipboard: Option<&'a super::super::clipboard_watch::ClipboardWatcher>,
+}
 
-impl SideEffects for RuntimeSideEffects {
+impl SideEffects for RuntimeSideEffects<'_> {
     fn held_layer_changed(&mut self, state: super::super::layer_state::HeldLayerState) {
         super::super::layer_state::publish(state);
     }
@@ -354,6 +356,10 @@ impl SideEffects for RuntimeSideEffects {
 
     fn text_pending(&self) -> bool {
         crate::text_input::job::pending()
+    }
+
+    fn clipboard_generation(&self) -> Option<u64> {
+        self.clipboard.and_then(|watcher| watcher.generation())
     }
 
     fn run_system(&mut self, action: &SystemAction) {
@@ -884,6 +890,10 @@ impl LoopDriver for MultiDeviceLoopDriver {
         Instant::now()
     }
 
+    fn after_flush_now(&mut self, _before: Instant) -> Instant {
+        Instant::now()
+    }
+
     fn debounce_deadline(&self) -> Option<Instant> {
         self.debouncer.next_deadline()
     }
@@ -1200,9 +1210,12 @@ pub(super) fn process_iteration<D: LoopDriver>(
     hold: &mut OutputHold,
     virt: &mut OutputDevices,
     out_buf: &mut Vec<EngineOutput>,
+    clipboard: &super::super::clipboard_watch::ClipboardWatcher,
 ) -> Result<(), String> {
     let mut sink = VirtualEventSink { virt, input: None };
-    let mut effects = RuntimeSideEffects;
+    let mut effects = RuntimeSideEffects {
+        clipboard: Some(clipboard),
+    };
     process_iteration_with(driver, engine, hold, &mut sink, &mut effects, out_buf)
 }
 
@@ -1210,9 +1223,16 @@ pub(super) fn flush_out(
     virt: &mut OutputDevices,
     buf: &mut Vec<EngineOutput>,
 ) -> Result<(), String> {
+    flush_out_tracked_virt(virt, buf).map(|_| ())
+}
+
+pub(super) fn flush_out_tracked_virt(
+    virt: &mut OutputDevices,
+    buf: &mut Vec<EngineOutput>,
+) -> Result<bool, String> {
     let mut sink = VirtualEventSink { virt, input: None };
-    let mut effects = RuntimeSideEffects;
-    flush_out_with(&mut sink, &mut effects, buf)
+    let mut effects = RuntimeSideEffects { clipboard: None };
+    flush_out_tracked(&mut sink, &mut effects, buf)
 }
 
 /// Dispatch a resolved system action on the current OS/DE.
@@ -2083,7 +2103,7 @@ mod tests {
                 sent.send(()).unwrap();
             }
         }).unwrap();
-        RuntimeSideEffects.run_system(&SystemAction::AppEvent(
+        RuntimeSideEffects { clipboard: None }.run_system(&SystemAction::AppEvent(
             crate::config::app_action::AppAction::parse("activateKeymap5").unwrap(),
         ));
         received.recv_timeout(Duration::from_secs(1)).unwrap();

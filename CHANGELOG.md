@@ -5,6 +5,15 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 New entries go under `[Unreleased]`; `cargo release` turns it into a dated version section.
 
 ## [Unreleased]
+- Added keymap import (**Import** menu button to import from a `.json` file or paste JSON) and export (in each keymap card's actions menu) in the Keymap Library.
+- Focus-switching (including tab switches/closes, moving windows across desktops, and custom `kde:` shortcuts), Paste, shell command, and clipboard-backed text actions triggered right after Copy or Cut — including steps inside macros — now wait briefly (up to 200 ms with live clipboard-owner detection on Wayland data-control, GNOME Shell extension v6+, X11 XFixes, and Windows, releasing early as soon as the clipboard updates, or 100 ms fallback elsewhere) so the focused app finishes writing to the clipboard before losing focus or being pasted.
+- `Control` is now accepted as a case-insensitive alias for `Ctrl` in triggers and action chords and normalized to `Ctrl` when saved.
+- Fixed pressing Enter in the ActionPicker trigger/action input field not applying the value and closing the dialog.
+- Native passthrough rules (without a tap/hold action or layer) placed above another rule for the same trigger now act as conditional exceptions instead of being dropped during compilation.
+- Rule overlap and shadowing diagnostics now expand side-neutral modifier triggers (`Ctrl`, `Shift`, `Alt`, `Meta`) using the mapper's priority order and compare keyboard layout conditions case-insensitively.
+- Fixed the Keymap Library toolbar and Automatic switching rules panel remaining visible in Auto mode when no keymaps exist.
+- Deleting the active keymap in single mode or switching the keymaps folder now clears the active keymap instead of automatically activating another one.
+- Fixed the "Press Start at the top to apply it" step in the empty Keymap Library getting-started card not being marked done when the mapper is already running.
 
 ## [0.6.0] - 2026-12-24
 - Linux Bluetooth and other input devices without udev `by-id`/`by-path` symlinks are now stored by stable hardware identity (`evdev:` id) instead of raw `/dev/input/eventN` paths, so they stay selected and reconnect automatically after sleeping or power-cycling.

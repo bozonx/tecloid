@@ -81,10 +81,15 @@ impl Engine {
         self.keymap
             .chord_rules
             .iter()
+            .enumerate()
+            // `max_by_key` returns the last element on ties, so reversing makes
+            // the earliest matching rule in `chord_rules` win among equal lengths.
             .rev()
-            .filter(|(keys, rule)| {
-                key.is_none_or(|key| keys.contains(&key))
+            .filter(|(index, (keys, rule))| {
+                !rule.passthrough
+                    && key.is_none_or(|key| keys.contains(&key))
                     && self.chord_eligible(keys, rule)
+                    && !self.chord_shadowed(*index, keys)
                     && keys.iter().all(|member| {
                         Some(*member) == key
                             || buffered.contains(member)
@@ -93,8 +98,20 @@ impl Engine {
                     && (!(is_shortcut_chord(keys) || self.is_layer_shortcut_chord(keys))
                         || self.only_chord_modifiers_held(keys))
             })
-            .max_by_key(|(keys, _)| keys.len())
-            .cloned()
+            .max_by_key(|(_, (keys, _))| keys.len())
+            .map(|(_, entry)| entry.clone())
+    }
+
+    /// True when an earlier rule with the exact same chord keys currently
+    /// matches (including a passthrough exception rule), shadowing `index`.
+    pub(super) fn chord_shadowed(&self, index: usize, keys: &[KeyCode]) -> bool {
+        self.keymap.chord_rules[..index]
+            .iter()
+            .any(|(earlier_keys, earlier)| {
+                earlier_keys.len() == keys.len()
+                    && earlier_keys.iter().all(|k| keys.contains(k))
+                    && self.rule_allowed(earlier)
+            })
     }
 
     /// A held key that may still join a chord completed at `at`: pressed by
@@ -184,20 +201,26 @@ impl Engine {
         }
         let buffered = self.buffered_chord_presses();
         let has_main_key = keys.iter().any(|key| !is_modifier_key(*key));
-        self.keymap.chord_rules.iter().any(|(longer, rule)| {
-            // A shortcut's modifiers come before its main key, never after.
-            !(has_main_key
-                && (is_shortcut_chord(longer) || self.is_layer_shortcut_chord(longer)))
-                && longer.len() > keys.len()
-                && keys.iter().all(|key| longer.contains(key))
-                && self.chord_eligible(longer, rule)
-                && longer.iter().all(|member| {
-                    keys.contains(member)
-                        || buffered.contains(member)
-                        || !self.physical_down.contains(member)
-                        || self.chord_member_ready(longer, *member, now)
-                })
-        })
+        self.keymap
+            .chord_rules
+            .iter()
+            .enumerate()
+            .any(|(index, (longer, rule))| {
+                // A shortcut's modifiers come before its main key, never after.
+                !rule.passthrough
+                    && !(has_main_key
+                        && (is_shortcut_chord(longer) || self.is_layer_shortcut_chord(longer)))
+                    && longer.len() > keys.len()
+                    && keys.iter().all(|key| longer.contains(key))
+                    && self.chord_eligible(longer, rule)
+                    && !self.chord_shadowed(index, longer)
+                    && longer.iter().all(|member| {
+                        keys.contains(member)
+                            || buffered.contains(member)
+                            || !self.physical_down.contains(member)
+                            || self.chord_member_ready(longer, *member, now)
+                    })
+            })
     }
 
     /// Claim the members of a completed chord and start its rule. `at` is
@@ -404,27 +427,40 @@ impl Engine {
     /// never wait: their main key either completes them at once or types.
     pub(super) fn starts_trigger_chord(&self, key: KeyCode) -> bool {
         !is_modifier_key(key)
-            && self.keymap.chord_rules.iter().any(|(keys, rule)| {
-                keys.contains(&key)
-                    && !is_shortcut_chord(keys)
-                    && !self.is_layer_shortcut_chord(keys)
-                    && self.chord_eligible(keys, rule)
-            })
+            && self
+                .keymap
+                .chord_rules
+                .iter()
+                .enumerate()
+                .any(|(index, (keys, rule))| {
+                    !rule.passthrough
+                        && keys.contains(&key)
+                        && !is_shortcut_chord(keys)
+                        && !self.is_layer_shortcut_chord(keys)
+                        && self.chord_eligible(keys, rule)
+                        && !self.chord_shadowed(index, keys)
+                })
     }
 
     /// True when `key` together with every buffered press is still part of
     /// some eligible chord.
     pub(super) fn extends_trigger_chord(&self, key: KeyCode) -> bool {
-        self.keymap.chord_rules.iter().any(|(keys, rule)| {
-            keys.contains(&key)
-                && self
-                    .chords
-                    .buffer
-                    .iter()
-                    .filter(|ev| ev.down)
-                    .all(|ev| keys.contains(&ev.key))
-                && self.chord_eligible(keys, rule)
-        })
+        self.keymap
+            .chord_rules
+            .iter()
+            .enumerate()
+            .any(|(index, (keys, rule))| {
+                !rule.passthrough
+                    && keys.contains(&key)
+                    && self
+                        .chords
+                        .buffer
+                        .iter()
+                        .filter(|ev| ev.down)
+                        .all(|ev| keys.contains(&ev.key))
+                    && self.chord_eligible(keys, rule)
+                    && !self.chord_shadowed(index, keys)
+            })
     }
 
     /// Combo interception, run after `handle_chord` found no complete chord.

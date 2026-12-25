@@ -3774,3 +3774,39 @@ msgstr "了解此键位映射的详情，请查看"
 
 msgid "documentation"
 msgstr "文档"
+
+msgid "Import"
+msgstr "导入"
+
+msgid "Import options"
+msgstr "导入选项"
+
+msgid "From file…"
+msgstr "从文件…"
+
+msgid "Paste JSON…"
+msgstr "粘贴 JSON…"
+
+msgid "Export…"
+msgstr "导出…"
+
+msgid "Keymap JSON"
+msgstr "按键映射 JSON"
+
+msgid "Imported keymap"
+msgstr "导入的按键映射"
+
+msgid "Keymap “{}” exported"
+msgstr "已导出按键映射“{}”"
+
+msgid "Could not import keymap"
+msgstr "无法导入按键映射"
+
+msgid "Could not export keymap"
+msgstr "无法导出按键映射"
+
+msgid "Import keymap"
+msgstr "导入按键映射"
+
+msgid "Export keymap"
+msgstr "导出按键映射"

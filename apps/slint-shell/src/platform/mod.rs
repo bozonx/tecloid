@@ -5,7 +5,9 @@
 //! Linux keeps the ksni/Wayland implementations; Windows and macOS use the
 //! portable `tray-icon` / native input adapters.
 
+mod file_dialog;
 mod icon;
+pub use file_dialog::{pick_export_keymap, pick_import_keymap};
 #[cfg(target_os = "linux")]
 mod linux;
 #[cfg(target_os = "linux")]

@@ -532,6 +532,7 @@ impl Session {
         if let Some(request) = &request {
             request.check().map_err(|error| format!("{error:?}"))?;
         }
+        let _own_write = crate::mapper::clipboard_watch::own_clipboard_write();
         self.state.restored = false;
         self.state.request = request;
         self.own(HashMap::from([
@@ -541,6 +542,7 @@ impl Session {
         ]));
         let result = (|| {
             self.barrier()?;
+            drop(_own_write);
             if self.state.cancelled {
                 return Err("clipboard ownership changed before paste".into());
             }
@@ -615,6 +617,7 @@ impl Session {
         let barrier = self.barrier();
         self.state.request = None;
         saved.restore(!self.state.cancelled, |saved| {
+            let _own_write = crate::mapper::clipboard_watch::own_clipboard_write();
             if saved.is_empty() {
                 self.device.set_selection(None);
                 if let Some(source) = self.state.source.take() {

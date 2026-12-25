@@ -45,7 +45,7 @@ export enum LibraryDialog { none, create, rule, delete-rule, delete, unsaved, co
 export enum LibraryAction { activate, move-up, move-down }
 
 /// Starting point of a new keymap.
-export enum KeymapSource { empty, bundled, copy }
+export enum KeymapSource { empty, bundled, copy, import-file, import-json }
 
 /// What runs once the unsaved-changes question is answered.
 export enum PendingKeymapAction { none, edit, create, quit }
