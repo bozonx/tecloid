@@ -4,11 +4,41 @@
 //!
 //! Never reads clipboard contents: it only counts selection-owner transitions.
 //! Uses Wayland `ext-data-control-v1` / `zwlr-data-control-v1` when available,
-//! falls back to X11 `XFixesSelectSelectionInput` on X11 sessions, and uses
+//! the Tecloid GNOME Shell extension (`ClipboardChanged` signal) on GNOME
+//! Wayland, X11 `XFixesSelectSelectionInput` on X11 sessions, and
 //! `GetClipboardSequenceNumber` on Windows. When the current session does not
-//! expose a selection-change signal (for example, GNOME Wayland without
-//! data-control), [`ClipboardWatcher::generation`] returns `None` so
-//! [`super::output::OutputHold`] uses its shorter fallback settle window.
+//! expose a selection-change signal, [`ClipboardWatcher::generation`] returns
+//! `None` so [`super::output::OutputHold`] uses its shorter fallback settle
+//! window.
+
+#[cfg(target_os = "linux")]
+mod own_write {
+    use std::sync::atomic::{AtomicUsize, Ordering};
+
+    static DEPTH: AtomicUsize = AtomicUsize::new(0);
+
+    /// RAII guard held while Tecloid itself writes or restores the clipboard,
+    /// so its own selection transitions are not mistaken for a user Copy/Cut.
+    pub(crate) struct OwnClipboardWrite;
+
+    impl Drop for OwnClipboardWrite {
+        fn drop(&mut self) {
+            DEPTH.fetch_sub(1, Ordering::Release);
+        }
+    }
+
+    pub(crate) fn begin() -> OwnClipboardWrite {
+        DEPTH.fetch_add(1, Ordering::Acquire);
+        OwnClipboardWrite
+    }
+
+    pub(crate) fn active() -> bool {
+        DEPTH.load(Ordering::Acquire) > 0
+    }
+}
+
+#[cfg(target_os = "linux")]
+pub(crate) use own_write::begin as own_clipboard_write;
 
 #[cfg(target_os = "linux")]
 mod platform {
@@ -77,10 +107,11 @@ mod platform {
 
     impl State {
         fn on_selection(&mut self, has_offer: bool) {
-            // Only count non-empty selections after the initial roundtrip so
-            // pre-existing clipboard contents or transient clears do not
-            // falsely signal a completed copy.
-            if self.ready && has_offer {
+            // Only count non-empty selections after the initial roundtrip and
+            // outside Tecloid's own temporary clipboard transactions, so
+            // pre-existing contents, clears or self-restores do not falsely
+            // signal a completed user copy.
+            if self.ready && has_offer && !super::own_write::active() {
                 self.generation.fetch_add(1, Ordering::Release);
             }
         }
@@ -157,10 +188,15 @@ mod platform {
         zwlr_data_control_offer_v1
     );
 
+    enum StopHandle {
+        EventFd(Arc<EventFd>),
+        Dbus(zbus::blocking::Connection),
+    }
+
     pub(crate) struct ClipboardWatcher {
         generation: Arc<AtomicU64>,
         active: Arc<AtomicBool>,
-        stop_fd: Option<Arc<EventFd>>,
+        stop: Option<StopHandle>,
         thread: Option<JoinHandle<()>>,
     }
 
@@ -169,14 +205,96 @@ mod platform {
             if let Some(watcher) = Self::start_wayland() {
                 return watcher;
             }
-            if matches!(
-                crate::platform::linux::detect().session_type,
-                crate::platform::linux::SessionType::X11
-            ) && let Some(watcher) = Self::start_x11()
+            let session = crate::platform::linux::detect();
+            if session.desktop == crate::platform::linux::Desktop::Gnome
+                && session.session_type == crate::platform::linux::SessionType::Wayland
+                && let Some(watcher) = Self::start_gnome()
+            {
+                return watcher;
+            }
+            if session.session_type == crate::platform::linux::SessionType::X11
+                && let Some(watcher) = Self::start_x11()
             {
                 return watcher;
             }
             Self::inactive(Arc::new(AtomicU64::new(0)), Arc::new(AtomicBool::new(false)))
+        }
+
+        fn start_gnome() -> Option<Self> {
+            use crate::platform::gnome;
+            if !gnome::supports_clipboard_changed() {
+                return None;
+            }
+            let conn = zbus::blocking::Connection::session().ok()?;
+            Self::start_dbus_signal(conn, gnome::SERVICE, gnome::PATH, gnome::INTERFACE)
+        }
+
+        pub(super) fn start_dbus_signal(
+            conn: zbus::blocking::Connection,
+            service: &str,
+            path: &str,
+            interface: &str,
+        ) -> Option<Self> {
+            let service = service.to_owned();
+            let path = path.to_owned();
+            let interface = interface.to_owned();
+            let generation = Arc::new(AtomicU64::new(0));
+            let active = Arc::new(AtomicBool::new(false));
+            let gen_thread = Arc::clone(&generation);
+            let active_thread = Arc::clone(&active);
+            let stop_conn = conn.clone();
+            let (ready_tx, ready_rx) = std::sync::mpsc::sync_channel::<bool>(1);
+            let thread = thread::Builder::new()
+                .name("tecloid-clip-gnome".into())
+                .spawn(move || {
+                    let proxy = match zbus::blocking::Proxy::new(
+                        &conn,
+                        service.as_str(),
+                        path.as_str(),
+                        interface.as_str(),
+                    ) {
+                        Ok(proxy) => proxy,
+                        Err(_) => {
+                            let _ = ready_tx.send(false);
+                            return;
+                        }
+                    };
+                    let signals = match proxy.receive_signal("ClipboardChanged") {
+                        Ok(signals) => signals,
+                        Err(_) => {
+                            let _ = ready_tx.send(false);
+                            return;
+                        }
+                    };
+                    active_thread.store(true, Ordering::Release);
+                    let _ = ready_tx.send(true);
+                    for _ in signals {
+                        if !super::own_write::active() {
+                            gen_thread.fetch_add(1, Ordering::Release);
+                        }
+                    }
+                    active_thread.store(false, Ordering::Release);
+                });
+            let handle = match thread {
+                Ok(handle) => handle,
+                Err(error) => {
+                    log::debug!("[clipboard-watch] failed to spawn gnome watcher thread: {error}");
+                    let _ = stop_conn.close();
+                    return None;
+                }
+            };
+            if ready_rx.recv().unwrap_or(false) {
+                Some(Self {
+                    generation,
+                    active,
+                    stop: Some(StopHandle::Dbus(stop_conn)),
+                    thread: Some(handle),
+                })
+            } else {
+                let _ = stop_conn.close();
+                let _ = handle.join();
+                None
+            }
         }
 
         fn start_wayland() -> Option<Self> {
@@ -220,7 +338,7 @@ mod platform {
                 Ok(handle) => Some(Self {
                     generation,
                     active,
-                    stop_fd: Some(stop_fd),
+                    stop: Some(StopHandle::EventFd(stop_fd)),
                     thread: Some(handle),
                 }),
                 Err(error) => {
@@ -279,7 +397,7 @@ mod platform {
                 Ok(handle) => Some(Self {
                     generation,
                     active,
-                    stop_fd: Some(stop_fd),
+                    stop: Some(StopHandle::EventFd(stop_fd)),
                     thread: Some(handle),
                 }),
                 Err(error) => {
@@ -294,7 +412,7 @@ mod platform {
             Self {
                 generation,
                 active,
-                stop_fd: None,
+                stop: None,
                 thread: None,
             }
         }
@@ -308,8 +426,14 @@ mod platform {
 
     impl Drop for ClipboardWatcher {
         fn drop(&mut self) {
-            if let Some(stop_fd) = &self.stop_fd {
-                let _ = stop_fd.write(1);
+            match self.stop.take() {
+                Some(StopHandle::EventFd(stop_fd)) => {
+                    let _ = stop_fd.write(1);
+                }
+                Some(StopHandle::Dbus(conn)) => {
+                    let _ = conn.close();
+                }
+                None => {}
             }
             if let Some(thread) = self.thread.take() {
                 let _ = thread.join();
@@ -379,6 +503,7 @@ mod platform {
                     && ev.selection == clipboard_atom
                     && ev.subtype == SelectionEvent::SET_SELECTION_OWNER
                     && ev.owner != 0
+                    && !super::own_write::active()
                 {
                     generation.fetch_add(1, Ordering::Release);
                 }
@@ -409,7 +534,8 @@ mod platform {
                             Ok(Event::XfixesSelectionNotify(ev))
                                 if ev.selection == clipboard_atom
                                     && ev.subtype == SelectionEvent::SET_SELECTION_OWNER
-                                    && ev.owner != 0 =>
+                                    && ev.owner != 0
+                                    && !super::own_write::active() =>
                             {
                                 generation.fetch_add(1, Ordering::Release);
                             }
@@ -437,9 +563,119 @@ mod platform {
         }
 
         pub(crate) fn generation(&self) -> Option<u64> {
-            Some(u64::from(unsafe { GetClipboardSequenceNumber() }))
+            let seq = unsafe { GetClipboardSequenceNumber() };
+            (seq != 0).then(|| u64::from(seq))
         }
     }
 }
 
 pub(crate) use platform::ClipboardWatcher;
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[cfg(target_os = "linux")]
+    #[test]
+    fn own_clipboard_write_nesting_tracks_active_depth() {
+        assert!(!own_write::active());
+        {
+            let _outer = own_clipboard_write();
+            assert!(own_write::active());
+            {
+                let _inner = own_clipboard_write();
+                assert!(own_write::active());
+            }
+            assert!(own_write::active());
+        }
+        assert!(!own_write::active());
+    }
+
+    #[cfg(target_os = "linux")]
+    #[test]
+    fn dbus_signal_watcher_increments_generation_skips_own_writes_and_stops_on_drop() {
+        use std::io::{BufRead, BufReader};
+        use std::process::{Command, Stdio};
+        use std::time::{Duration, Instant};
+
+        struct Bus(std::process::Child);
+        impl Drop for Bus {
+            fn drop(&mut self) {
+                let _ = self.0.kill();
+                let _ = self.0.wait();
+            }
+        }
+        struct MockBridge;
+        #[zbus::interface(name = "dev.bozonx.Tecloid.Gnome")]
+        impl MockBridge {
+            #[zbus(signal)]
+            async fn clipboard_changed(emitter: &zbus::object_server::SignalEmitter<'_>) -> zbus::Result<()>;
+        }
+
+        let mut daemon = Bus(Command::new("dbus-daemon")
+            .args(["--session", "--nofork", "--print-address=1"])
+            .stdout(Stdio::piped())
+            .spawn()
+            .expect("private test bus"));
+        let mut address = String::new();
+        BufReader::new(daemon.0.stdout.take().unwrap())
+            .read_line(&mut address)
+            .unwrap();
+        let addr = address.trim();
+
+        let service = "dev.bozonx.Tecloid.TestGnome";
+        let path = "/dev/bozonx/Tecloid/Gnome";
+        let interface = "dev.bozonx.Tecloid.Gnome";
+        let server = zbus::blocking::connection::Builder::address(addr)
+            .unwrap()
+            .name(service)
+            .unwrap()
+            .serve_at(path, MockBridge)
+            .unwrap()
+            .build()
+            .unwrap();
+        let client = zbus::blocking::connection::Builder::address(addr)
+            .unwrap()
+            .build()
+            .unwrap();
+
+        let watcher = ClipboardWatcher::start_dbus_signal(client, service, path, interface)
+            .expect("dbus clipboard watcher should start");
+        assert_eq!(watcher.generation(), Some(0));
+
+        let emit = || {
+            let iface = server
+                .object_server()
+                .interface::<_, MockBridge>(path)
+                .unwrap();
+            zbus::block_on(MockBridge::clipboard_changed(iface.signal_emitter())).unwrap();
+        };
+
+        // External clipboard change advances generation.
+        emit();
+        let deadline = Instant::now() + Duration::from_secs(2);
+        while watcher.generation() != Some(1) {
+            assert!(Instant::now() < deadline, "timed out waiting for ClipboardChanged");
+            std::thread::sleep(Duration::from_millis(5));
+        }
+
+        // Tecloid's own clipboard write is ignored.
+        {
+            let _guard = own_clipboard_write();
+            emit();
+            std::thread::sleep(Duration::from_millis(40));
+            assert_eq!(watcher.generation(), Some(1));
+        }
+
+        // Next external change advances generation to 2.
+        emit();
+        let deadline = Instant::now() + Duration::from_secs(2);
+        while watcher.generation() != Some(2) {
+            assert!(Instant::now() < deadline, "timed out waiting for second ClipboardChanged");
+            std::thread::sleep(Duration::from_millis(5));
+        }
+
+        // Dropping the watcher closes the connection and joins the thread cleanly.
+        drop(watcher);
+    }
+}

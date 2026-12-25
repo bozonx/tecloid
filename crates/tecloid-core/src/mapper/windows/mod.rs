@@ -24,7 +24,7 @@ use super::devices::RoleIssue;
 use super::engine::{Engine, EngineOutput};
 use super::key_code::KeyCode;
 use super::output::{
-    DriverInput, EventSink, LoopDriver, OutputHold, SideEffects, flush_out_with,
+    DriverInput, EventSink, LoopDriver, OutputHold, SideEffects, flush_out_tracked, flush_out_with,
     process_iteration_with,
 };
 use super::system::{ProcessInvocation, SystemAction};
@@ -357,7 +357,8 @@ fn run_loop(
                 clipboard.generation(),
                 &engine.held_modifiers(),
             );
-            flush_out_with(&mut sink, &mut effects, &mut out_buf)?;
+            let ok = flush_out_tracked(&mut sink, &mut effects, &mut out_buf)?;
+            hold.finish_copy_emit(Instant::now(), ok);
             process_iteration_with(
                 &mut driver,
                 &mut engine,
@@ -491,6 +492,10 @@ fn input_desktop_is_default() -> bool {
 
 impl LoopDriver for HookDriver {
     fn now(&mut self) -> Instant {
+        Instant::now()
+    }
+
+    fn after_flush_now(&mut self, _before: Instant) -> Instant {
         Instant::now()
     }
 

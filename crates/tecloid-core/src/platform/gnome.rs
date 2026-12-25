@@ -86,13 +86,21 @@ pub(crate) fn show_osd(text: &str) -> Result<(), String> {
 }
 
 pub(crate) fn supports_commit_text() -> bool {
+    introspect_contains("name=\"CommitText\"")
+}
+
+pub(crate) fn supports_clipboard_changed() -> bool {
+    introspect_contains("name=\"ClipboardChanged\"")
+}
+
+fn introspect_contains(needle: &str) -> bool {
     let Ok(conn) = connection() else { return false };
     let Ok(proxy) = Proxy::new(conn, SERVICE, PATH, "org.freedesktop.DBus.Introspectable") else {
         return false;
     };
     proxy
         .call::<_, _, String>("Introspect", &())
-        .is_ok_and(|xml| xml.contains("name=\"CommitText\""))
+        .is_ok_and(|xml| xml.contains(needle))
 }
 
 pub(crate) fn commit_text(text: &str, window: &str) -> Result<(), crate::events::TextInputFailure> {

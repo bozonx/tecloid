@@ -210,6 +210,11 @@ pub fn reset_permissions() {
     retry_text_backend();
 }
 
+/// Currently configured Linux text injection mode.
+pub(crate) fn current_text_mode() -> TextMode {
+    TEXT_BACKEND.lock().unwrap_or_else(|e| e.into_inner()).mode
+}
+
 /// What the focused window is, and the clipboard shortcuts the paste
 /// settings choose for it.
 pub(crate) fn focused_clipboard_keys() -> (crate::active_window::FocusKind, ClipboardKeys) {

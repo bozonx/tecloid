@@ -110,20 +110,23 @@ impl DbusCall {
             && self.method == "invokeShortcut"
             && let [DbusArg::Str(shortcut)] = self.args.as_slice()
         {
-            return matches!(
+            // Most kglobalaccel shortcuts switch windows, desktops, activities,
+            // launchers, overlays or launch apps; only known in-place window
+            // geometry/power actions are guaranteed not to move focus away.
+            return !matches!(
                 shortcut.as_str(),
-                "Switch to Next Desktop"
-                    | "Switch to Previous Desktop"
-                    | "Window Close"
-                    | "Window Minimize"
-                    | "Show Desktop"
-                    | "Overview"
-                    | "activate application launcher"
-                    | "show-on-mouse-pos"
-                    | "Lock Session"
-            ) || shortcut.starts_with("Switch to Desktop ")
-                || shortcut.starts_with("Window to Desktop ")
-                || shortcut.starts_with("activate task manager entry ");
+                "Window Maximize"
+                    | "Window Maximize Vertical"
+                    | "Window Maximize Horizontal"
+                    | "Window Above Other Windows"
+                    | "Window Quick Tile Left"
+                    | "Window Quick Tile Right"
+                    | "Window Quick Tile Top"
+                    | "Window Quick Tile Bottom"
+                    | "Window to Next Screen"
+                    | "Window to Previous Screen"
+                    | "Turn Off Screen"
+            );
         }
         if self.destination == gnome::SERVICE
             && self.path == gnome::PATH
@@ -134,6 +137,8 @@ impl DbusCall {
                 name.as_str(),
                 "switchToNextDesktop"
                     | "switchToPreviousDesktop"
+                    | "moveWindowToNextDesktop"
+                    | "moveWindowToPreviousDesktop"
                     | "closeWindow"
                     | "minimizeWindow"
                     | "showOverview"
@@ -207,6 +212,7 @@ impl SystemAction {
                 crate::platform::x11::X11Action::SwitchToDesktop(_)
                     | crate::platform::x11::X11Action::SwitchDesktopBy(_)
                     | crate::platform::x11::X11Action::MoveWindowToDesktop(_)
+                    | crate::platform::x11::X11Action::MoveWindowBy(_)
                     | crate::platform::x11::X11Action::CloseWindow
                     | crate::platform::x11::X11Action::MinimizeWindow
                     | crate::platform::x11::X11Action::ToggleShowDesktop
@@ -835,6 +841,80 @@ mod linux_tests {
         };
         assert_eq!(tile.mods, [crate::mapper::key_code::KeyCode::KEY_LEFTMETA]);
         assert!(matches!(cinnamon::resolve("showAppLauncher"), Some(SystemAction::Keys(_))));
+    }
+
+    #[test]
+    fn focus_switching_classification_covers_window_moves_and_custom_kde_shortcuts() {
+        use super::{gnome, x11_generic};
+        for name in [
+            "switchToDesktop1",
+            "switchToNextDesktop",
+            "switchToPreviousDesktop",
+            "moveWindowToDesktop2",
+            "moveWindowToNextDesktop",
+            "moveWindowToPreviousDesktop",
+            "closeWindow",
+            "minimizeWindow",
+            "showOverview",
+            "showDesktop",
+            "showAppLauncher",
+            "showClipboardHistory",
+            "lockSession",
+            "activateTaskManagerEntry1",
+        ] {
+            let action = resolve_for_desktop(name, &Desktop::Kde)
+                .unwrap_or_else(|| panic!("{name} should resolve on KDE"));
+            assert!(action.switches_focus(), "KDE {name} should switch focus");
+        }
+
+        for name in [
+            "maximizeWindow",
+            "maximizeWindowVertically",
+            "maximizeWindowHorizontally",
+            "keepWindowAbove",
+            "tileWindowLeft",
+            "tileWindowRight",
+            "tileWindowTop",
+            "tileWindowBottom",
+            "moveWindowToNextScreen",
+            "moveWindowToPreviousScreen",
+            "turnOffScreen",
+            "switchToKeyboardLayout1",
+        ] {
+            let action = resolve_for_desktop(name, &Desktop::Kde)
+                .unwrap_or_else(|| panic!("{name} should resolve on KDE"));
+            assert!(!action.switches_focus(), "KDE {name} should not switch focus");
+        }
+
+        // Custom kde: shortcuts (launchers, drop-down terminals, window switchers)
+        // default to focus-switching; known in-place power/tiling actions do not.
+        for custom in [
+            "krunner/_launch",
+            "yakuake/toggle-window-state",
+            "org_kde_konsole_desktop/_launch",
+        ] {
+            let action = kde_shortcut(custom).expect("valid custom kde shortcut");
+            assert!(action.switches_focus(), "kde:{custom} should switch focus");
+        }
+        assert!(
+            !kde_shortcut("org_kde_powerdevil/Turn Off Screen")
+                .unwrap()
+                .switches_focus()
+        );
+
+        // GNOME and X11 window-to-desktop moves also wait for Copy.
+        for name in ["moveWindowToNextDesktop", "moveWindowToPreviousDesktop"] {
+            assert!(
+                gnome::resolve(name).unwrap().switches_focus(),
+                "GNOME {name} should switch focus"
+            );
+            assert!(
+                x11_generic::resolve(name).unwrap().switches_focus(),
+                "X11 {name} should switch focus"
+            );
+        }
+        assert!(!gnome::resolve("maximizeWindow").unwrap().switches_focus());
+        assert!(!x11_generic::resolve("maximizeWindow").unwrap().switches_focus());
     }
 }
 

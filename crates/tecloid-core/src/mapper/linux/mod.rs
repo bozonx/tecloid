@@ -1082,7 +1082,8 @@ fn run_loop<D: LoopDriver>(
                 clipboard.generation(),
                 &engine.held_modifiers(),
             );
-            flush_out(&mut virt, &mut out_buf)?;
+            let ok = io::flush_out_tracked_virt(&mut virt, &mut out_buf)?;
+            hold.finish_copy_emit(std::time::Instant::now(), ok);
             process_iteration(
                 &mut driver,
                 &mut engine,

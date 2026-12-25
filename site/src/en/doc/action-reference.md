@@ -124,3 +124,15 @@ Editing actions take the active window and current keyboard layout into account.
 - **`sys:copy`** — on Linux, sends `Ctrl+Shift+C`. In Konsole, Yakuake, and Windows terminals, sends `Ctrl+Insert` to avoid accidentally interrupting a running program when nothing is selected. The same shortcut is used on Linux if the active window cannot be detected
 - **`sys:paste`** — on Linux, follows the paste shortcut setting (`Ctrl+Shift+V` by default for terminals); in Windows terminals, sends `Ctrl+V`
 - **`sys:undo`, `sys:redo`, and `sys:toggleComment`** — ignored in terminals so control signals (such as `Ctrl+Z`) aren't triggered by mistake
+
+#### Waiting for clipboard updates after Copy and Cut
+
+Applications often write copied text to the clipboard asynchronously, tens of milliseconds after receiving the shortcut. If a window, tab, or desktop switch—or a Paste—fires immediately after Copy or Cut (via `sys:copy`, `sys:cut`, raw `Ctrl+C`/`Ctrl+X`, or a macro step such as `builtin:duplicateLine`), the previous window can lose focus before writing to the clipboard, or Paste can insert the previous clipboard contents.
+
+To prevent this, Tecloid briefly holds the following actions triggered right after Copy or Cut (including subsequent steps inside a macro):
+- focus and tab switches (windows, desktops, moving a window to another desktop, overview, taskbar, closing or minimizing a window, switching or closing tabs like `Ctrl+Tab`/`Ctrl+W`/`Ctrl+F4`, custom `kde:` shortcuts, etc.);
+- Paste actions (`sys:paste`, `Ctrl+V`, `Ctrl+Shift+V`, `Shift+Insert`);
+- shell commands (`cmd:`);
+- literal text insertion (`text:`) when the active text input mode uses the clipboard.
+
+On **KDE Plasma (Wayland)**, **GNOME (Wayland, with extension v6+)**, **X11 (Cinnamon, etc.)**, and **Windows**, Tecloid watches clipboard ownership changes (without reading clipboard contents) and releases the hold as soon as the app updates the clipboard—typically within 10–40 ms, capped at 200 ms (for example, when nothing was selected and the clipboard did not change). In environments without a live signal, it uses a short 100 ms fallback pause. Ordinary typing and navigation (arrows, `Enter`, letters) are never delayed.

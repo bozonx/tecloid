@@ -442,7 +442,10 @@ fn transaction(
         (PLAIN_TEXT_MIME.into(), Arc::from(text.as_bytes())),
         (SENSITIVE_MIME.into(), Arc::from(b"secret".as_slice())),
     ]);
-    set_selection(portal, session, &temporary)?;
+    {
+        let _own_write = crate::mapper::clipboard_watch::own_clipboard_write();
+        set_selection(portal, session, &temporary)?;
+    }
     state.contents = temporary;
     state.request = Some(request.clone());
     state.own = true;
@@ -488,6 +491,7 @@ fn transaction(
     state.progress.disarm();
     state.request = None;
     SavedSelection::new(saved).restore(state.own, |saved| {
+        let _own_write = crate::mapper::clipboard_watch::own_clipboard_write();
         // Stop serving the temporary text even if SetSelection fails.
         state.contents = saved;
         set_selection(portal, session, &state.contents)

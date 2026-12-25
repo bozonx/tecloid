@@ -8,7 +8,7 @@ const DBUS_CALL_TIMEOUT: Duration = Duration::from_secs(5);
 /// Jobs queued for a worker thread before senders drop new ones.
 const WORKER_QUEUE: usize = 32;
 pub(super) use super::super::output::{
-    DriverInput, EventSink, LoopDriver, OutputHold, SideEffects, flush_out_with,
+    DriverInput, EventSink, LoopDriver, OutputHold, SideEffects, flush_out_tracked,
     process_iteration_with,
 };
 use super::super::system::{DbusArg, DbusCall, ProcessInvocation, SystemAction};
@@ -890,6 +890,10 @@ impl LoopDriver for MultiDeviceLoopDriver {
         Instant::now()
     }
 
+    fn after_flush_now(&mut self, _before: Instant) -> Instant {
+        Instant::now()
+    }
+
     fn debounce_deadline(&self) -> Option<Instant> {
         self.debouncer.next_deadline()
     }
@@ -1219,9 +1223,16 @@ pub(super) fn flush_out(
     virt: &mut OutputDevices,
     buf: &mut Vec<EngineOutput>,
 ) -> Result<(), String> {
+    flush_out_tracked_virt(virt, buf).map(|_| ())
+}
+
+pub(super) fn flush_out_tracked_virt(
+    virt: &mut OutputDevices,
+    buf: &mut Vec<EngineOutput>,
+) -> Result<bool, String> {
     let mut sink = VirtualEventSink { virt, input: None };
     let mut effects = RuntimeSideEffects { clipboard: None };
-    flush_out_with(&mut sink, &mut effects, buf)
+    flush_out_tracked(&mut sink, &mut effects, buf)
 }
 
 /// Dispatch a resolved system action on the current OS/DE.

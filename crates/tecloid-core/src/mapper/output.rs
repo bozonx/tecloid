@@ -37,13 +37,13 @@ const MACRO_TYPING_HOLD_MAX: Duration = Duration::from_millis(2000);
 const TEXT_HOLD_POLL: Duration = Duration::from_millis(5);
 
 /// Longest time a focus-switching or clipboard-reading action waits after
-/// Copy/Cut when a live clipboard-owner watcher can release it early as soon as
-/// the app writes to the clipboard.
-const COPY_HOLD_MAX: Duration = Duration::from_millis(180);
+/// Copy/Cut finishes emitting when a live clipboard-owner watcher can release
+/// it early as soon as the app writes to the clipboard.
+const COPY_HOLD_MAX: Duration = Duration::from_millis(200);
 
-/// Fallback settle time after Copy/Cut when no live clipboard-owner watcher
-/// is available on the current desktop/session.
-const COPY_HOLD_FALLBACK: Duration = Duration::from_millis(90);
+/// Fallback settle time after Copy/Cut finishes emitting when no live
+/// clipboard-owner watcher is available on the current desktop/session.
+const COPY_HOLD_FALLBACK: Duration = Duration::from_millis(100);
 
 /// How often the mapper loop checks whether the clipboard owner changed while
 /// an action is held behind Copy/Cut.
@@ -72,6 +72,13 @@ pub(super) struct OutputHold {
     /// Clipboard owner generation at the time Copy/Cut was emitted; `None`
     /// when no live clipboard watcher is available.
     copy_gen: Option<u64>,
+    /// Set when `gate_copy` armed a Copy/Cut in the current flush batch;
+    /// `finish_copy_emit` shifts `copy_until` to start after the synchronous
+    /// stroke finishes (or clears it if the OS rejected the injection).
+    copy_in_flight: bool,
+    /// Virtual modifiers currently held down as outputs leave `gate_copy`,
+    /// used to classify Copy/Cut/Paste/focus-switch chords within one batch.
+    emitted_mods: Vec<KeyCode>,
     held: Vec<EngineOutput>,
     until: Option<Instant>,
     released: bool,
@@ -108,6 +115,8 @@ impl OutputHold {
         self.after_copy.clear();
         self.copy_until = None;
         self.copy_gen = None;
+        self.copy_in_flight = false;
+        self.emitted_mods.clear();
         self.held.clear();
         self.until = None;
         self.released = false;
@@ -146,22 +155,71 @@ impl OutputHold {
         buf.retain(key_transition);
     }
 
-    fn deadline(&self, now: Instant) -> Option<Instant> {
+    fn deadline(&self, now: Instant, macro_waiting_copy: bool) -> Option<Instant> {
         // Text and clipboard completion do not wake the loop, so poll while
-        // output is actually held behind them.
-        let copy = self
+        // output or a macro step is actually waiting behind them.
+        let copy = if let Some(until) = self
             .copy_until
-            .filter(|_| !self.after_copy.is_empty())
-            .map(|until| {
-                if self.copy_gen.is_some() {
-                    until.min(now + COPY_HOLD_POLL)
-                } else {
-                    until
-                }
-            });
+            .filter(|_| !self.after_copy.is_empty() || macro_waiting_copy)
+        {
+            Some(if self.copy_gen.is_some() {
+                until.min(now + COPY_HOLD_POLL)
+            } else {
+                until
+            })
+        } else if !self.after_copy.is_empty() {
+            // Copy wait was cancelled (e.g. rejected injection); drain at once.
+            Some(now)
+        } else {
+            None
+        };
         let text = self.text_until.map(|_| now + TEXT_HOLD_POLL);
         let typed = self.typed_until.filter(|_| !self.typed.is_empty());
         [self.until, copy, text, typed].into_iter().flatten().min()
+    }
+
+    /// Clear an active Copy/Cut settle window as soon as the clipboard updates
+    /// or its deadline passes (when no queued output still needs draining).
+    pub(super) fn poll_copy(&mut self, now: Instant, clipboard_gen: Option<u64>) {
+        if self.after_copy.is_empty() && self.is_copy_done(now, clipboard_gen) {
+            self.copy_until = None;
+            self.copy_gen = None;
+        }
+    }
+
+    /// Whether a preceding Copy/Cut is still settling.
+    pub(super) fn copy_pending(&self) -> bool {
+        self.copy_until.is_some()
+    }
+
+    /// Anchor the Copy/Cut settle deadline to the moment the shortcut actually
+    /// finished emitting, or cancel the wait if the OS rejected the injection
+    /// (e.g. Windows UIPI on an elevated window).
+    pub(super) fn finish_copy_emit(&mut self, now: Instant, injection_ok: bool) {
+        if !std::mem::take(&mut self.copy_in_flight) {
+            return;
+        }
+        if !injection_ok {
+            self.copy_until = None;
+            self.copy_gen = None;
+        } else if self.copy_until.is_some() {
+            let timeout = if self.copy_gen.is_some() {
+                COPY_HOLD_MAX
+            } else {
+                COPY_HOLD_FALLBACK
+            };
+            self.copy_until = Some(now + timeout);
+        }
+    }
+
+    fn is_copy_done(&self, now: Instant, clipboard_gen: Option<u64>) -> bool {
+        self.copy_until.is_some_and(|until| {
+            now >= until
+                || self
+                    .copy_gen
+                    .zip(clipboard_gen)
+                    .is_some_and(|(start, current)| current != start)
+        })
     }
 
     /// Hold the output of a key event handled while a macro plays (everything
@@ -279,14 +337,9 @@ impl OutputHold {
         clipboard_gen: Option<u64>,
         held_mods: &[KeyCode],
     ) {
-        let copy_done = self.copy_until.is_some_and(|until| {
-            now >= until
-                || self
-                    .copy_gen
-                    .zip(clipboard_gen)
-                    .is_some_and(|(start, current)| current != start)
-        });
-        if copy_done {
+        if self.is_copy_done(now, clipboard_gen)
+            || (self.copy_until.is_none() && !self.after_copy.is_empty())
+        {
             self.copy_until = None;
             self.copy_gen = None;
             if !self.after_copy.is_empty() {
@@ -298,35 +351,34 @@ impl OutputHold {
         if !self.after_copy.is_empty() {
             let rest = std::mem::take(buf);
             self.hold_after_copy(buf, rest);
+            for out in buf.iter() {
+                apply_mod_transition(&mut self.emitted_mods, out);
+            }
             return;
         }
-        if self.copy_until.is_some()
-            && let Some(index) = buf
-                .iter()
-                .position(|out| waits_for_copy(out, held_mods))
-        {
-            if buf[..index]
-                .iter()
-                .any(|out| is_copy_or_cut_output(out, held_mods))
-            {
+        let mut mods = self.emitted_mods.clone();
+        for &m in held_mods {
+            if !mods.contains(&m) && !buf.iter().any(|out| presses_modifier(out, m)) {
+                mods.push(m);
+            }
+        }
+        let mut split_at = None;
+        for (index, out) in buf.iter().enumerate() {
+            if self.copy_until.is_some() && waits_for_copy(out, &mods) {
+                split_at = Some(index);
+                break;
+            }
+            if is_copy_or_cut_output(out, &mods) {
                 self.arm_copy(now, clipboard_gen);
             }
+            apply_mod_transition(&mut mods, out);
+        }
+        if let Some(index) = split_at {
             let rest = buf.split_off(index);
             self.hold_after_copy(buf, rest);
-            return;
         }
-        if let Some(copy_index) = buf
-            .iter()
-            .position(|out| is_copy_or_cut_output(out, held_mods))
-        {
-            self.arm_copy(now, clipboard_gen);
-            if let Some(offset) = buf[copy_index + 1..]
-                .iter()
-                .position(|out| waits_for_copy(out, held_mods))
-            {
-                let rest = buf.split_off(copy_index + 1 + offset);
-                self.hold_after_copy(buf, rest);
-            }
+        for out in buf.iter() {
+            apply_mod_transition(&mut self.emitted_mods, out);
         }
     }
 
@@ -338,6 +390,7 @@ impl OutputHold {
         };
         self.copy_until = Some(now + timeout);
         self.copy_gen = clipboard_gen;
+        self.copy_in_flight = true;
     }
 
     fn hold_after_copy(&mut self, buf: &mut Vec<EngineOutput>, rest: Vec<EngineOutput>) {
@@ -457,9 +510,51 @@ fn preserve_released_modifiers(held: &mut Vec<EngineOutput>, release: &EngineOut
     }
 }
 
+fn presses_modifier(out: &EngineOutput, key: KeyCode) -> bool {
+    match out {
+        EngineOutput::KeyRaw { key: k, down: true } => *k == key,
+        EngineOutput::ChordPress { ks, .. } => ks.key == key || ks.mods.contains(&key),
+        _ => false,
+    }
+}
+
+fn apply_mod_transition(mods: &mut Vec<KeyCode>, out: &EngineOutput) {
+    match out {
+        EngineOutput::KeyRaw { key, down: true } if is_modifier(*key) => {
+            if !mods.contains(key) {
+                mods.push(*key);
+            }
+        }
+        EngineOutput::KeyRaw { key, down: false } if is_modifier(*key) => {
+            mods.retain(|k| k != key);
+        }
+        EngineOutput::ChordPress { ks, .. } => {
+            for m in &ks.mods {
+                if !mods.contains(m) {
+                    mods.push(*m);
+                }
+            }
+            if is_modifier(ks.key) && !mods.contains(&ks.key) {
+                mods.push(ks.key);
+            }
+        }
+        EngineOutput::ChordRelease {
+            key,
+            mods: released,
+            ..
+        } => {
+            mods.retain(|k| k != key && !released.contains(k));
+        }
+        EngineOutput::ReleaseMods(released) => {
+            mods.retain(|k| !released.contains(k));
+        }
+        _ => {}
+    }
+}
+
 fn is_copy_or_cut_output(out: &EngineOutput, held_mods: &[KeyCode]) -> bool {
     match out {
-        EngineOutput::ClipboardWriteSent => true,
+        EngineOutput::ClipboardWriteSent { .. } => true,
         EngineOutput::EditShortcut { command, .. } => matches!(
             command,
             super::shortcuts::EditCommand::Copy | super::shortcuts::EditCommand::Cut
@@ -489,19 +584,25 @@ fn is_copy_or_cut_output(out: &EngineOutput, held_mods: &[KeyCode]) -> bool {
 
 /// Output that must wait for a preceding Copy/Cut to update the clipboard:
 /// focus-switching actions (so the source app does not lose focus mid-copy),
-/// Paste shortcuts (so the newly copied data is pasted instead of stale
-/// contents), shell commands (which may read the clipboard or switch focus),
-/// and clipboard-backed text insertion (which snapshots and restores the
-/// clipboard).
+/// tab close/switch shortcuts (so the source tab is not closed/unfocused
+/// mid-copy), Paste shortcuts (so the newly copied data is pasted instead of
+/// stale contents), shell commands (which may read the clipboard or switch
+/// focus), and clipboard-backed text insertion (which snapshots and restores
+/// the clipboard).
 fn waits_for_copy(out: &EngineOutput, held_mods: &[KeyCode]) -> bool {
     match out {
         EngineOutput::RunSystem(action) => action.switches_focus(),
         EngineOutput::RunCommand(_) | EngineOutput::RunMacroCommand(_, _) => true,
-        EngineOutput::EditShortcut { command, .. } => {
-            *command == super::shortcuts::EditCommand::Paste
-        }
+        EngineOutput::EditShortcut { command, .. } => matches!(
+            command,
+            super::shortcuts::EditCommand::Paste
+                | super::shortcuts::EditCommand::CloseTab
+                | super::shortcuts::EditCommand::NextTab
+                | super::shortcuts::EditCommand::PreviousTab
+                | super::shortcuts::EditCommand::NewTab
+        ),
         EngineOutput::Literal(text) | EngineOutput::RunMacroText(text, _) => {
-            crate::text_input::prefer_clipboard_paste(text)
+            crate::text_input::may_use_clipboard(text)
         }
         EngineOutput::Stroke { ks, .. } | EngineOutput::ChordPress { ks, .. } => {
             super::action::is_focus_switch_stroke_with_held(ks, held_mods)
@@ -648,6 +749,12 @@ pub(super) trait LoopDriver {
         Ok(true)
     }
     fn now(&mut self) -> Instant;
+    /// Timestamp read after a synchronous `flush_out` finishes, used to anchor
+    /// Copy/Cut settle timers after `emit_stroke_tap` sleeps complete. Real OS
+    /// drivers return `Instant::now()`; deterministic test drivers keep `before`.
+    fn after_flush_now(&mut self, before: Instant) -> Instant {
+        before
+    }
     /// Nearest instant when a hardware-debounced transition finishes settling.
     fn debounce_deadline(&self) -> Option<Instant> {
         None
@@ -710,7 +817,7 @@ fn trace_output(out: &EngineOutput) -> String {
         EngineOutput::Literal(text) | EngineOutput::RunMacroText(text, _) => {
             format!("text ({} chars)", text.chars().count())
         }
-        EngineOutput::ClipboardWriteSent => "clipboard write".into(),
+        EngineOutput::ClipboardWriteSent { .. } => "clipboard write".into(),
     }
 }
 
@@ -727,6 +834,8 @@ pub(super) fn process_iteration_with<D: LoopDriver, S: EventSink, E: SideEffects
     let now = driver.now();
     let pending = effects.text_pending();
     engine.set_text_pending(pending, now);
+    hold.poll_copy(now, effects.clipboard_generation());
+    engine.set_copy_pending(hold.copy_pending());
     let tick_now = driver.settling_since().map_or(now, |at| now.min(at));
     let debounce_wait = driver
         .debounce_deadline()
@@ -742,7 +851,7 @@ pub(super) fn process_iteration_with<D: LoopDriver, S: EventSink, E: SideEffects
         }
     });
     let mut wait = engine_wait.map(|d| d.min(MAX_WAIT)).unwrap_or(MAX_WAIT);
-    if let Some(until) = hold.deadline(now) {
+    if let Some(until) = hold.deadline(now, engine.macro_waiting_for_copy()) {
         wait = wait.min(until.saturating_duration_since(now));
     }
     if let Some(deb) = debounce_wait {
@@ -795,7 +904,8 @@ pub(super) fn process_iteration_with<D: LoopDriver, S: EventSink, E: SideEffects
                         &engine.held_modifiers(),
                     );
                     hold.flush_pointer_modifiers(out_buf);
-                    flush_out_with(sink, effects, out_buf)?;
+                    let ok = flush_out_tracked(sink, effects, out_buf)?;
+                    hold.finish_copy_emit(driver.after_flush_now(arrived), ok);
                     sink.scroll(delta, horizontal)?;
                     continue;
                 }
@@ -812,7 +922,8 @@ pub(super) fn process_iteration_with<D: LoopDriver, S: EventSink, E: SideEffects
                         &engine.held_modifiers(),
                     );
                     hold.flush_pointer_modifiers(out_buf);
-                    flush_out_with(sink, effects, out_buf)?;
+                    let ok = flush_out_tracked(sink, effects, out_buf)?;
+                    hold.finish_copy_emit(driver.after_flush_now(arrived), ok);
                     sink.overlapping_button(source, key, down)?;
                     continue;
                 }
@@ -858,7 +969,8 @@ pub(super) fn process_iteration_with<D: LoopDriver, S: EventSink, E: SideEffects
                     if scroll {
                         hold.flush_pointer_modifiers(out_buf);
                     }
-                    flush_out_with(sink, effects, out_buf)?;
+                    let ok = flush_out_tracked(sink, effects, out_buf)?;
+                    hold.finish_copy_emit(driver.after_flush_now(arrived), ok);
                     sink.pointer(source, &event)?;
                     continue;
                 }
@@ -878,7 +990,8 @@ pub(super) fn process_iteration_with<D: LoopDriver, S: EventSink, E: SideEffects
                     effects.clipboard_generation(),
                     &engine.held_modifiers(),
                 );
-                flush_out_with(sink, effects, out_buf)?;
+                let ok = flush_out_tracked(sink, effects, out_buf)?;
+                hold.finish_copy_emit(driver.after_flush_now(arrived), ok);
             }
             if click {
                 hold.gate_with_mods(
@@ -889,7 +1002,8 @@ pub(super) fn process_iteration_with<D: LoopDriver, S: EventSink, E: SideEffects
                     &engine.held_modifiers(),
                 );
                 hold.flush_pointer_modifiers(out_buf);
-                flush_out_with(sink, effects, out_buf)?;
+                let ok = flush_out_tracked(sink, effects, out_buf)?;
+                hold.finish_copy_emit(driver.after_flush_now(arrived), ok);
                 #[cfg(target_os = "linux")]
                 sink.physical_input(KeyCode::KEY_RESERVED, None);
             }
@@ -897,6 +1011,8 @@ pub(super) fn process_iteration_with<D: LoopDriver, S: EventSink, E: SideEffects
     }
 
     let now = driver.now();
+    hold.poll_copy(now, effects.clipboard_generation());
+    engine.set_copy_pending(hold.copy_pending());
     let tick_now = driver.settling_since().map_or(now, |at| now.min(at));
     engine.tick(tick_now, out_buf);
     hold.release_typed(out_buf, now, engine.macro_running());
@@ -908,7 +1024,8 @@ pub(super) fn process_iteration_with<D: LoopDriver, S: EventSink, E: SideEffects
         effects.clipboard_generation(),
         &engine.held_modifiers(),
     );
-    flush_out_with(sink, effects, out_buf)?;
+    let ok = flush_out_tracked(sink, effects, out_buf)?;
+    hold.finish_copy_emit(driver.after_flush_now(now), ok);
     Ok(())
 }
 
@@ -1000,27 +1117,41 @@ fn emit_chord_release<S: EventSink, E: SideEffects>(
     Ok(())
 }
 
+#[cfg(any(target_os = "windows", test))]
 pub(super) fn flush_out_with<S: EventSink, E: SideEffects>(
     sink: &mut S,
     effects: &mut E,
     buf: &mut Vec<EngineOutput>,
 ) -> Result<(), String> {
+    flush_out_tracked(sink, effects, buf).map(|_| ())
+}
+
+/// Emit `buf` through `sink` and `effects`, returning `false` if the OS
+/// rejected any key injection in this batch (for example, Windows UIPI).
+pub(super) fn flush_out_tracked<S: EventSink, E: SideEffects>(
+    sink: &mut S,
+    effects: &mut E,
+    buf: &mut Vec<EngineOutput>,
+) -> Result<bool, String> {
     if buf.is_empty() {
-        return Ok(());
+        return Ok(true);
     }
     // We emit in chunks: most EngineOutput variants go into a single atomic batch, while
     // chords, literals, and side effects need ordered flush boundaries.
     let mut events: Vec<(KeyCode, bool)> = Vec::with_capacity(buf.len() * 3);
+    let mut all_ok = true;
 
     fn flush_events<S: EventSink>(
         sink: &mut S,
         events: &mut Vec<(KeyCode, bool)>,
+        all_ok: &mut bool,
     ) -> Result<(), String> {
         if events.is_empty() {
             return Ok(());
         }
         sink.emit(events)?;
         events.clear();
+        *all_ok &= sink.take_injection_ok();
         Ok(())
     }
 
@@ -1040,22 +1171,26 @@ pub(super) fn flush_out_with<S: EventSink, E: SideEffects>(
                 // replayed buffer emits both at once, so give them the same
                 // gap as a synthetic tap.
                 if events.iter().any(|ev| ev.0.code() == code) {
-                    flush_events(sink, &mut events)?;
+                    flush_events(sink, &mut events, &mut all_ok)?;
                     effects.sleep(KEY_TAP_GAP);
                 }
                 events.push((key, down));
             }
             EngineOutput::Stroke { ks, mod_delay } => {
-                flush_events(sink, &mut events)?;
+                flush_events(sink, &mut events, &mut all_ok)?;
                 emit_stroke_tap(sink, effects, &ks, mod_delay)?;
-                if sink.take_injection_ok() && super::action::is_copy_stroke(&ks) {
+                let ok = sink.take_injection_ok();
+                all_ok &= ok;
+                if ok && super::action::is_copy_stroke(&ks) {
                     effects.copy_command_sent();
                 }
             }
             EngineOutput::ChordPress { ks, mod_delay } => {
-                flush_events(sink, &mut events)?;
+                flush_events(sink, &mut events, &mut all_ok)?;
                 emit_chord_press(sink, effects, &ks, mod_delay)?;
-                if sink.take_injection_ok() && super::action::is_copy_stroke(&ks) {
+                let ok = sink.take_injection_ok();
+                all_ok &= ok;
+                if ok && super::action::is_copy_stroke(&ks) {
                     effects.copy_command_sent();
                 }
             }
@@ -1064,8 +1199,9 @@ pub(super) fn flush_out_with<S: EventSink, E: SideEffects>(
                 mods,
                 mod_delay,
             } => {
-                flush_events(sink, &mut events)?;
+                flush_events(sink, &mut events, &mut all_ok)?;
                 emit_chord_release(sink, effects, key, &mods, mod_delay)?;
+                all_ok &= sink.take_injection_ok();
             }
             EngineOutput::ReleaseMods(mods) => {
                 for m in mods {
@@ -1073,16 +1209,17 @@ pub(super) fn flush_out_with<S: EventSink, E: SideEffects>(
                     // Same rule as KeyRaw: two transitions of one key must
                     // not share an `EV_SYN` frame or they may coalesce.
                     if events.iter().any(|ev| ev.0.code() == code) {
-                        flush_events(sink, &mut events)?;
+                        flush_events(sink, &mut events, &mut all_ok)?;
                         effects.sleep(KEY_TAP_GAP);
                     }
                     events.push((m, false));
                 }
             }
             EngineOutput::RunSystem(action) => {
-                flush_events(sink, &mut events)?;
+                flush_events(sink, &mut events, &mut all_ok)?;
                 if let SystemAction::Keys(ks) = &action {
                     emit_stroke_tap(sink, effects, ks, Duration::ZERO)?;
+                    all_ok &= sink.take_injection_ok();
                     continue;
                 }
                 effects.run_system(&action);
@@ -1092,7 +1229,7 @@ pub(super) fn flush_out_with<S: EventSink, E: SideEffects>(
                 held,
                 mod_delay,
             } => {
-                flush_events(sink, &mut events)?;
+                flush_events(sink, &mut events, &mut all_ok)?;
                 // `None`: no safe shortcut in the focused window.
                 let resolved = super::shortcuts::edit_keystroke(command);
                 if trace_enabled() {
@@ -1107,35 +1244,42 @@ pub(super) fn flush_out_with<S: EventSink, E: SideEffects>(
                 };
                 ks.mods.retain(|m| !held.contains(m));
                 emit_stroke_tap(sink, effects, &ks, mod_delay)?;
-                if sink.take_injection_ok() && command == super::shortcuts::EditCommand::Copy {
+                let ok = sink.take_injection_ok();
+                all_ok &= ok;
+                if ok && command == super::shortcuts::EditCommand::Copy {
                     effects.copy_command_sent();
                 }
             }
             EngineOutput::RunCommand(command) => {
-                flush_events(sink, &mut events)?;
+                flush_events(sink, &mut events, &mut all_ok)?;
                 effects.run_command(&command);
             }
             EngineOutput::RunMacroCommand(command, job) => {
-                flush_events(sink, &mut events)?;
+                flush_events(sink, &mut events, &mut all_ok)?;
                 if !job.cancelled() {
                     effects.run_macro_command(&command, &job);
                 }
             }
             EngineOutput::RunMacroText(text, job) => {
-                flush_events(sink, &mut events)?;
+                flush_events(sink, &mut events, &mut all_ok)?;
                 if !job.cancelled() {
                     effects.type_macro_text(&text, &job);
                 }
             }
             EngineOutput::Literal(text) => {
-                flush_events(sink, &mut events)?;
+                flush_events(sink, &mut events, &mut all_ok)?;
                 effects.type_text(&text);
             }
-            EngineOutput::ClipboardWriteSent => {}
+            EngineOutput::ClipboardWriteSent { copy } => {
+                flush_events(sink, &mut events, &mut all_ok)?;
+                if copy && all_ok {
+                    effects.copy_command_sent();
+                }
+            }
         }
     }
-    flush_events(sink, &mut events)?;
-    Ok(())
+    flush_events(sink, &mut events, &mut all_ok)?;
+    Ok(all_ok)
 }
 
 #[cfg(test)]
@@ -1179,11 +1323,16 @@ mod tests {
         layout_changed: std::sync::Arc<std::sync::atomic::AtomicBool>,
         copies_sent: usize,
         text_pending: bool,
+        clipboard_gen: Option<u64>,
     }
 
     impl SideEffects for FakeEffects {
         fn text_pending(&self) -> bool {
             self.text_pending
+        }
+
+        fn clipboard_generation(&self) -> Option<u64> {
+            self.clipboard_gen
         }
 
         fn held_layer_changed(&mut self, state: crate::mapper::layer_state::HeldLayerState) {
@@ -2709,7 +2858,7 @@ mod tests {
                 ..
             }]
         ));
-        assert_eq!(hold.deadline(now), Some(now + COPY_HOLD_POLL));
+        assert_eq!(hold.deadline(now, false), Some(now + COPY_HOLD_POLL));
 
         // 20 ms later the clipboard owner changes: Alt+Tab releases at once.
         buf.clear();
@@ -2719,7 +2868,7 @@ mod tests {
             [EngineOutput::ChordPress { ks, .. }]
                 if ks.key == KeyCode::KEY_TAB && ks.mods == [KeyCode::KEY_LEFTALT]
         ));
-        assert_eq!(hold.deadline(now + Duration::from_millis(20)), None);
+        assert_eq!(hold.deadline(now + Duration::from_millis(20), false), None);
     }
 
     #[test]
@@ -2739,7 +2888,7 @@ mod tests {
         let mut buf = vec![copy];
         hold.gate(&mut buf, now, false, Some(5));
         assert_eq!(buf.len(), 1);
-        assert_eq!(hold.deadline(now), None);
+        assert_eq!(hold.deadline(now, false), None);
 
         // Batch 2 (10 ms later): focus-switching action arrives and waits.
         buf = vec![focus_action];
@@ -2781,7 +2930,7 @@ mod tests {
         hold.gate(&mut buf, now, false, None);
         assert_eq!(buf.len(), 1);
         // Without a live watcher, wake once at the fallback deadline.
-        assert_eq!(hold.deadline(now), Some(now + COPY_HOLD_FALLBACK));
+        assert_eq!(hold.deadline(now, false), Some(now + COPY_HOLD_FALLBACK));
 
         buf.clear();
         hold.gate(
@@ -2827,7 +2976,7 @@ mod tests {
         ];
         hold.gate(&mut buf, now, false, Some(1));
         assert_eq!(buf.len(), 2);
-        assert_eq!(hold.deadline(now), None);
+        assert_eq!(hold.deadline(now, false), None);
     }
 
     #[cfg(target_os = "linux")]
@@ -2937,15 +3086,14 @@ mod tests {
             }]
         ));
 
-        // Macro command and clipboard-backed text wait; short plain text passes.
+        // Macro command and clipboard-backed text wait; direct text modes pass.
         let mut hold = OutputHold::default();
-        let short_text = EngineOutput::Literal("hi".into());
         let long_text = EngineOutput::Literal("line1\nline2".into());
-        let mut buf = vec![copy(), short_text, long_text];
+        let mut buf = vec![copy(), long_text];
         hold.gate(&mut buf, now, false, Some(30));
         assert!(matches!(
             buf.as_slice(),
-            [EngineOutput::EditShortcut { .. }, EngineOutput::Literal(t)] if t == "hi"
+            [EngineOutput::EditShortcut { .. }]
         ));
         buf.clear();
         hold.gate(&mut buf, now + Duration::from_millis(10), false, Some(31));
@@ -2963,12 +3111,302 @@ mod tests {
             },
             crate::mapper::commands::MacroCommand::default(),
         );
-        let mut buf = vec![EngineOutput::ClipboardWriteSent, macro_cmd];
+        let mut buf = vec![EngineOutput::ClipboardWriteSent { copy: true }, macro_cmd];
         hold.gate(&mut buf, now, false, Some(40));
-        assert!(matches!(buf.as_slice(), [EngineOutput::ClipboardWriteSent]));
+        assert!(matches!(
+            buf.as_slice(),
+            [EngineOutput::ClipboardWriteSent { copy: true }]
+        ));
         buf.clear();
         hold.gate(&mut buf, now + Duration::from_millis(10), false, Some(41));
         assert!(matches!(buf.as_slice(), [EngineOutput::RunMacroCommand(_, _)]));
+    }
+
+    #[test]
+    fn copy_gate_tracks_modifiers_step_by_step_within_single_batch() {
+        let now = Instant::now();
+        let mut hold = OutputHold::default();
+        // Raw Ctrl down, C down, C up, V down in a single batch (with no
+        // prior held modifiers): step-by-step tracking must recognise Ctrl+C
+        // as Copy and hold Ctrl+V behind it.
+        let mut buf = vec![
+            EngineOutput::KeyRaw {
+                key: KeyCode::KEY_LEFTCTRL,
+                down: true,
+            },
+            EngineOutput::KeyRaw {
+                key: KeyCode::KEY_C,
+                down: true,
+            },
+            EngineOutput::KeyRaw {
+                key: KeyCode::KEY_C,
+                down: false,
+            },
+            EngineOutput::KeyRaw {
+                key: KeyCode::KEY_V,
+                down: true,
+            },
+            EngineOutput::KeyRaw {
+                key: KeyCode::KEY_V,
+                down: false,
+            },
+            EngineOutput::KeyRaw {
+                key: KeyCode::KEY_LEFTCTRL,
+                down: false,
+            },
+        ];
+        hold.gate(&mut buf, now, false, Some(5));
+        // Ctrl up releases immediately so Ctrl does not stay stuck while Paste
+        // waits, and is re-wrapped around the held Paste in `after_copy`.
+        assert_eq!(
+            transitions_of(&buf),
+            [
+                (KeyCode::KEY_LEFTCTRL, true),
+                (KeyCode::KEY_C, true),
+                (KeyCode::KEY_C, false),
+                (KeyCode::KEY_LEFTCTRL, false),
+            ]
+        );
+        buf.clear();
+        hold.gate(&mut buf, now + Duration::from_millis(10), false, Some(6));
+        assert_eq!(
+            transitions_of(&buf),
+            [
+                (KeyCode::KEY_LEFTCTRL, true),
+                (KeyCode::KEY_V, true),
+                (KeyCode::KEY_V, false),
+                (KeyCode::KEY_LEFTCTRL, false),
+            ]
+        );
+    }
+
+    #[test]
+    fn copy_gate_anchors_deadline_after_flush_and_cancels_on_rejected_injection() {
+        let t0 = Instant::now();
+        let copy = || EngineOutput::EditShortcut {
+            command: super::super::shortcuts::EditCommand::Copy,
+            held: Vec::new(),
+            mod_delay: Duration::ZERO,
+        };
+        let paste = || EngineOutput::EditShortcut {
+            command: super::super::shortcuts::EditCommand::Paste,
+            held: Vec::new(),
+            mod_delay: Duration::ZERO,
+        };
+
+        // Flushing Copy took 35 ms (e.g. mod_delay sleeps): deadline is anchored
+        // to t0 + 35 ms, not t0, while pre-emit generation 10 is preserved.
+        let mut hold = OutputHold::default();
+        let mut buf = vec![copy(), paste()];
+        hold.gate(&mut buf, t0, false, Some(10));
+        assert_eq!(buf.len(), 1);
+        let after_emit = t0 + Duration::from_millis(35);
+        hold.finish_copy_emit(after_emit, true);
+        buf.clear();
+        // Still held at t0 + COPY_HOLD_MAX (only COPY_HOLD_MAX - 35 ms elapsed since emit).
+        hold.gate(&mut buf, t0 + COPY_HOLD_MAX, false, Some(10));
+        assert!(buf.is_empty());
+        // Releases at after_emit + COPY_HOLD_MAX.
+        hold.gate(&mut buf, after_emit + COPY_HOLD_MAX, false, Some(10));
+        assert_eq!(buf.len(), 1);
+
+        // If the OS rejected the Copy injection (e.g. Windows UIPI), cancel the
+        // wait immediately so queued actions are not stalled.
+        let mut hold = OutputHold::default();
+        let mut buf = vec![copy(), paste()];
+        hold.gate(&mut buf, t0, false, Some(10));
+        assert_eq!(buf.len(), 1);
+        hold.finish_copy_emit(t0 + Duration::from_millis(5), false);
+        assert!(!hold.copy_pending());
+        buf.clear();
+        hold.gate(&mut buf, t0 + Duration::from_millis(5), false, Some(10));
+        assert!(matches!(
+            buf.as_slice(),
+            [EngineOutput::EditShortcut {
+                command: super::super::shortcuts::EditCommand::Paste,
+                ..
+            }]
+        ));
+    }
+
+    #[test]
+    fn copy_gate_holds_tab_shortcuts_after_copy() {
+        let now = Instant::now();
+        for command in [
+            super::super::shortcuts::EditCommand::CloseTab,
+            super::super::shortcuts::EditCommand::NextTab,
+            super::super::shortcuts::EditCommand::PreviousTab,
+            super::super::shortcuts::EditCommand::NewTab,
+        ] {
+            let mut hold = OutputHold::default();
+            let mut buf = vec![
+                EngineOutput::EditShortcut {
+                    command: super::super::shortcuts::EditCommand::Copy,
+                    held: Vec::new(),
+                    mod_delay: Duration::ZERO,
+                },
+                EngineOutput::EditShortcut {
+                    command,
+                    held: Vec::new(),
+                    mod_delay: Duration::ZERO,
+                },
+            ];
+            hold.gate(&mut buf, now, false, Some(1));
+            assert_eq!(buf.len(), 1, "{command:?} should wait behind Copy");
+            buf.clear();
+            hold.gate(&mut buf, now + Duration::from_millis(10), false, Some(2));
+            assert_eq!(buf.len(), 1, "{command:?} should release once clipboard updates");
+        }
+    }
+
+    #[test]
+    fn macro_duplicate_line_waits_for_clipboard_before_paste_only() {
+        let start = Instant::now();
+        let cfg: MapperConfig = serde_json::from_value(serde_json::json!({
+            "settings": { "defaultMacroStepPauseMs": 0, "defaultMacroModifierDelayMs": 0 },
+            "rules": [
+                { "key": "KeyD", "tapAction": "builtin:duplicateLine" }
+            ]
+        }))
+        .unwrap();
+        let mut engine = Engine::new(&cfg);
+        let mut hold = OutputHold::default();
+        let mut sink = FakeSink::default();
+        let mut effects = FakeEffects {
+            clipboard_gen: Some(10),
+            ..Default::default()
+        };
+        let mut buf = Vec::new();
+
+        // Trigger builtin:duplicateLine (Home -> Shift+End -> sys:copy -> End -> Enter -> sys:paste).
+        let mut driver = FakeDriver::new(
+            vec![start; 6],
+            vec![Ok(true)],
+            vec![Ok(vec![
+                (KeyCode::KEY_D, true),
+                (KeyCode::KEY_D, false),
+            ])],
+        );
+        process_iteration_with(&mut driver, &mut engine, &mut hold, &mut sink, &mut effects, &mut buf)
+            .unwrap();
+
+        // Advance through Home, Shift+End, sys:copy, End, Enter while clipboard is still 10;
+        // Paste stays paused inside MacroRunner until clipboard advances.
+        for ms in 1..=10 {
+            let t = start + Duration::from_millis(ms);
+            let mut driver = FakeDriver::new(vec![t, t], vec![Ok(false)], vec![Ok(Vec::new())]);
+            process_iteration_with(&mut driver, &mut engine, &mut hold, &mut sink, &mut effects, &mut buf)
+                .unwrap();
+        }
+        assert_eq!(effects.copies_sent, 1);
+        assert!(hold.copy_pending());
+        assert!(engine.macro_waiting_for_copy());
+        let before_paste_batches = sink.batches.len();
+
+        // Clipboard updates: MacroRunner resumes and emits Paste on the next tick.
+        effects.clipboard_gen = Some(11);
+        let t = start + Duration::from_millis(15);
+        let mut driver = FakeDriver::new(vec![t, t], vec![Ok(false)], vec![Ok(Vec::new())]);
+        process_iteration_with(&mut driver, &mut engine, &mut hold, &mut sink, &mut effects, &mut buf)
+            .unwrap();
+        assert!(!engine.macro_waiting_for_copy());
+        assert!(!engine.macro_running());
+        assert!(sink.batches.len() > before_paste_batches);
+    }
+
+    #[test]
+    fn macro_raw_copy_then_paste_pauses_before_paste_and_handles_rejected_injection() {
+        let start = Instant::now();
+        let cfg: MapperConfig = serde_json::from_value(serde_json::json!({
+            "settings": { "defaultMacroStepPauseMs": 0, "defaultMacroModifierDelayMs": 0 },
+            "macros": [{
+                "id": "cp",
+                "steps": [
+                    { "action": "Ctrl+KeyC" },
+                    { "action": "Ctrl+KeyV" },
+                    { "action": "Enter" }
+                ]
+            }],
+            "rules": [
+                { "key": "KeyF", "tapAction": "macro:cp" }
+            ]
+        }))
+        .unwrap();
+
+        // 1. Normal path: Ctrl+C emits, MacroRunner waits for clipboard before Ctrl+V.
+        let mut engine = Engine::new(&cfg);
+        let mut hold = OutputHold::default();
+        let mut sink = FakeSink::default();
+        let mut effects = FakeEffects {
+            clipboard_gen: Some(50),
+            ..Default::default()
+        };
+        let mut buf = Vec::new();
+        let mut driver = FakeDriver::new(
+            vec![start; 6],
+            vec![Ok(true)],
+            vec![Ok(vec![
+                (KeyCode::KEY_F, true),
+                (KeyCode::KEY_F, false),
+            ])],
+        );
+        process_iteration_with(&mut driver, &mut engine, &mut hold, &mut sink, &mut effects, &mut buf)
+            .unwrap();
+        for ms in [1, 2, 3, 4] {
+            let t = start + Duration::from_millis(ms);
+            let mut driver = FakeDriver::new(vec![t, t], vec![Ok(false)], vec![Ok(Vec::new())]);
+            process_iteration_with(&mut driver, &mut engine, &mut hold, &mut sink, &mut effects, &mut buf)
+                .unwrap();
+        }
+        assert_eq!(effects.copies_sent, 1);
+        assert!(engine.macro_waiting_for_copy());
+        let events_before: Vec<_> = sink.batches.iter().flat_map(|b| key_events(b)).collect();
+        assert!(!events_before.iter().any(|&(code, _)| code == KeyCode::KEY_V.code()));
+
+        effects.clipboard_gen = Some(51);
+        for ms in [10, 11, 12, 13, 14] {
+            let t = start + Duration::from_millis(ms);
+            let mut driver = FakeDriver::new(vec![t, t], vec![Ok(false)], vec![Ok(Vec::new())]);
+            process_iteration_with(&mut driver, &mut engine, &mut hold, &mut sink, &mut effects, &mut buf)
+                .unwrap();
+        }
+        assert!(!engine.macro_running());
+        let events_after: Vec<_> = sink.batches.iter().flat_map(|b| key_events(b)).collect();
+        assert!(events_after.iter().any(|&(code, _)| code == KeyCode::KEY_V.code()));
+        assert!(events_after.iter().any(|&(code, _)| code == KeyCode::KEY_ENTER.code()));
+
+        // 2. Rejected injection (e.g. Windows UIPI): no CopyCommandSent OSD and
+        // no stall waiting for a clipboard update that will never happen.
+        let mut engine = Engine::new(&cfg);
+        let mut hold = OutputHold::default();
+        let mut sink = FakeSink {
+            reject_injection: true,
+            ..Default::default()
+        };
+        let mut effects = FakeEffects {
+            clipboard_gen: Some(50),
+            ..Default::default()
+        };
+        let mut buf = Vec::new();
+        let mut driver = FakeDriver::new(
+            vec![start; 6],
+            vec![Ok(true)],
+            vec![Ok(vec![
+                (KeyCode::KEY_F, true),
+                (KeyCode::KEY_F, false),
+            ])],
+        );
+        process_iteration_with(&mut driver, &mut engine, &mut hold, &mut sink, &mut effects, &mut buf)
+            .unwrap();
+        for ms in 1..=10 {
+            let t = start + Duration::from_millis(ms);
+            let mut driver = FakeDriver::new(vec![t, t], vec![Ok(false)], vec![Ok(Vec::new())]);
+            process_iteration_with(&mut driver, &mut engine, &mut hold, &mut sink, &mut effects, &mut buf)
+                .unwrap();
+        }
+        assert_eq!(effects.copies_sent, 0);
+        assert!(!hold.copy_pending());
+        assert!(!engine.macro_running());
     }
 
 }

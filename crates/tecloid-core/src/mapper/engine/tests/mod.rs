@@ -252,7 +252,7 @@ fn timeline(
     engine.tick(start + Duration::from_secs(5), &mut out);
     assert!(engine.pending.is_empty() && engine.virt.emitted.is_empty());
     out.into_iter()
-        .filter(|event| !matches!(event, EngineOutput::ClipboardWriteSent))
+        .filter(|event| !matches!(event, EngineOutput::ClipboardWriteSent { .. }))
         .map(|event| match event {
             EngineOutput::KeyRaw { key, down } => TraceEvent::Raw(key, down),
             EngineOutput::Stroke { ks, .. } => TraceEvent::Tap(ks.key, ks.mods),
@@ -266,7 +266,7 @@ fn timeline(
             EngineOutput::RunCommand(_) | EngineOutput::RunMacroCommand(_, _) => {
                 panic!("unexpected command")
             }
-            EngineOutput::ClipboardWriteSent => unreachable!(),
+            EngineOutput::ClipboardWriteSent { .. } => unreachable!(),
         })
         .collect()
 }

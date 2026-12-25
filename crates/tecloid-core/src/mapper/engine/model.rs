@@ -210,6 +210,7 @@ pub enum EngineOutput {
     /// A text step owned by one macro run; cancellation revokes queued delivery.
     RunMacroText(String, crate::text_input::MacroText),
     /// Marker emitted by a macro right after a Copy/Cut step so the output
-    /// gate waits for the clipboard update before subsequent paste/focus actions.
-    ClipboardWriteSent,
+    /// gate waits for the clipboard update before subsequent paste/focus actions
+    /// and emits the Copy OSD only when injection succeeds.
+    ClipboardWriteSent { copy: bool },
 }

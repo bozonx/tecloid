@@ -64,8 +64,15 @@ impl MacroRunner {
         }
         self.start_queued(now);
         if let Some(mut am) = self.active.take() {
+            let blocked_on_copy = self.copy_pending
+                && matches!(am.phase, MacroPhase::NextStep)
+                && am
+                    .steps
+                    .get(am.current_step)
+                    .is_some_and(|step| step_waits_for_copy(&step.item, &virt.held_modifiers()));
             if now >= am.next_wake
                 && (!self.text_pending || !matches!(am.phase, MacroPhase::NextStep))
+                && !blocked_on_copy
             {
                 use crate::mapper::action::MacroStepItem;
                 use crate::config::actions::MAX_MACRO_STEPS;
@@ -127,12 +134,9 @@ impl MacroRunner {
                                     } else {
                                         virt.tap_unless_held(ks.key, out);
                                         if crate::mapper::action::is_copy_stroke(ks) {
-                                            crate::events::emit(
-                                                crate::events::CoreEvent::CopyCommandSent,
-                                            );
-                                            out.push(EngineOutput::ClipboardWriteSent);
+                                            out.push(EngineOutput::ClipboardWriteSent { copy: true });
                                         } else if crate::mapper::action::is_cut_stroke(ks) {
-                                            out.push(EngineOutput::ClipboardWriteSent);
+                                            out.push(EngineOutput::ClipboardWriteSent { copy: false });
                                         }
                                         am.steps_emitted += 1;
                                         am.current_step += 1;
@@ -192,22 +196,21 @@ impl MacroRunner {
                         MacroPhase::StrokeModDelayPress(ref ks) => {
                             let ks = ks.clone();
                             virt.tap_unless_held(ks.key, out);
+                            if let crate::mapper::action::MacroStepItem::Stroke(original) =
+                                &am.steps[am.current_step].item
+                            {
+                                if crate::mapper::action::is_copy_stroke(original) {
+                                    out.push(EngineOutput::ClipboardWriteSent { copy: true });
+                                } else if crate::mapper::action::is_cut_stroke(original) {
+                                    out.push(EngineOutput::ClipboardWriteSent { copy: false });
+                                }
+                            }
                             am.phase = MacroPhase::StrokeModDelayRelease(ks.clone());
                             am.next_wake = now + am.mod_delay;
                             self.active = Some(am);
                             break;
                         }
                         MacroPhase::StrokeModDelayRelease(ref ks) => {
-                            if let crate::mapper::action::MacroStepItem::Stroke(original) =
-                                &am.steps[am.current_step].item
-                            {
-                                if crate::mapper::action::is_copy_stroke(original) {
-                                    crate::events::emit(crate::events::CoreEvent::CopyCommandSent);
-                                    out.push(EngineOutput::ClipboardWriteSent);
-                                } else if crate::mapper::action::is_cut_stroke(original) {
-                                    out.push(EngineOutput::ClipboardWriteSent);
-                                }
-                            }
                             for m in virt.take_releasable_mods(&ks.mods).iter().rev() {
                                 out.push(EngineOutput::KeyRaw {
                                     key: *m,
@@ -234,11 +237,14 @@ impl MacroRunner {
 
     /// Time until the next macro step, the macro timeout or the start of a
     /// queued run.
-    pub(super) fn next_deadline(&self, now: Instant) -> Option<Duration> {
+    pub(super) fn next_deadline(&self, virt: &VirtualKeys, now: Instant) -> Option<Duration> {
         let wake = self
             .active
             .as_ref()
-            .filter(|am| !self.text_pending || !matches!(am.phase, MacroPhase::NextStep))
+            .filter(|am| {
+                (!self.text_pending || !matches!(am.phase, MacroPhase::NextStep))
+                    && !self.waiting_for_copy(virt)
+            })
             .map(|am| {
                 if matches!(am.phase, MacroPhase::Command(_) | MacroPhase::Text(_)) {
                     Duration::from_millis(5)
@@ -255,9 +261,28 @@ impl MacroRunner {
         [wake, timeout, queued].into_iter().flatten().min()
     }
 
+    /// True while the active macro is paused before a clipboard-reading or
+    /// focus-switching step waiting for a preceding Copy/Cut to finish.
+    pub(super) fn waiting_for_copy(&self, virt: &VirtualKeys) -> bool {
+        self.copy_pending
+            && self.active.as_ref().is_some_and(|am| {
+                matches!(am.phase, MacroPhase::NextStep)
+                    && am
+                        .steps
+                        .get(am.current_step)
+                        .is_some_and(|step| step_waits_for_copy(&step.item, &virt.held_modifiers()))
+            })
+    }
+
     /// Resume macro timing only after the text worker has completed injection.
     pub(super) fn set_text_pending(&mut self, pending: bool, _now: Instant) {
         self.text_pending = pending;
+    }
+
+    /// Pause macro steps that read the clipboard or move focus while a
+    /// preceding Copy/Cut is still settling.
+    pub(super) fn set_copy_pending(&mut self, pending: bool) {
+        self.copy_pending = pending;
     }
 
     /// Abort the in-flight macro (if any). A stroke step presses its
@@ -340,5 +365,34 @@ fn next_macro_wake(now: Instant, am: &ActiveMacro) -> Instant {
             now + step.step_pause
         }
         _ => now,
+    }
+}
+
+fn step_waits_for_copy(
+    item: &crate::mapper::action::MacroStepItem,
+    held_mods: &[crate::mapper::key_code::KeyCode],
+) -> bool {
+    use crate::mapper::action::{
+        MacroStepItem, is_focus_switch_stroke_with_held, is_paste_stroke_with_held,
+    };
+    use crate::mapper::shortcuts::EditCommand;
+    use crate::mapper::system::SystemAction;
+    match item {
+        MacroStepItem::Stroke(ks) => {
+            is_focus_switch_stroke_with_held(ks, held_mods)
+                || is_paste_stroke_with_held(ks, held_mods)
+        }
+        MacroStepItem::System(SystemAction::Edit(command)) => matches!(
+            command,
+            EditCommand::Paste
+                | EditCommand::CloseTab
+                | EditCommand::NextTab
+                | EditCommand::PreviousTab
+                | EditCommand::NewTab
+        ),
+        MacroStepItem::System(action) => action.switches_focus(),
+        MacroStepItem::Command(_) => true,
+        MacroStepItem::Literal(text) => crate::text_input::may_use_clipboard(text),
+        MacroStepItem::Pause(_) | MacroStepItem::Unavailable(_) => false,
     }
 }

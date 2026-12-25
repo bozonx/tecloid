@@ -270,7 +270,8 @@ pub(super) fn is_paste_stroke_with_held(stroke: &Keystroke, held: &[KeyCode]) ->
 }
 
 /// Keystroke that commonly moves keyboard focus away from the current window
-/// (window switchers, taskbar shortcuts, app launchers, window close, desktop switches).
+/// or tab (window/tab switchers, tab/window close, taskbar shortcuts, app
+/// launchers, desktop switches, lock/launch keys).
 pub(super) fn is_focus_switch_stroke(stroke: &Keystroke) -> bool {
     is_focus_switch_stroke_with_held(stroke, &[])
 }
@@ -288,9 +289,25 @@ pub(super) fn is_focus_switch_stroke_with_held(stroke: &Keystroke, held: &[KeyCo
         KeyCode::KEY_TAB => {
             (any_mod(&alt) && all_mods(&|k| alt(k) || shift(k)))
                 || (any_mod(&meta) && all_mods(&|k| meta(k) || shift(k)))
+                || (any_mod(&ctrl) && all_mods(&|k| ctrl(k) || shift(k)))
         }
-        KeyCode::KEY_F4 => any_mod(&alt) && all_mods(&alt),
-        KeyCode::KEY_ESC => any_mod(&ctrl) && all_mods(&ctrl),
+        KeyCode::KEY_GRAVE => any_mod(&alt) && all_mods(&|k| alt(k) || shift(k)),
+        KeyCode::KEY_F2 => any_mod(&alt) && all_mods(&alt),
+        KeyCode::KEY_F4 => {
+            (any_mod(&alt) && all_mods(&alt)) || (any_mod(&ctrl) && all_mods(&ctrl))
+        }
+        KeyCode::KEY_ESC => {
+            (any_mod(&ctrl) && all_mods(&ctrl))
+                || (any_mod(&alt) && all_mods(&|k| alt(k) || shift(k)))
+        }
+        KeyCode::KEY_SPACE => {
+            (any_mod(&alt) && all_mods(&alt)) || (any_mod(&meta) && all_mods(&meta))
+        }
+        KeyCode::KEY_W => any_mod(&ctrl) && all_mods(&|k| ctrl(k) || shift(k)),
+        KeyCode::KEY_T => any_mod(&ctrl) && all_mods(&ctrl),
+        KeyCode::KEY_PAGEUP | KeyCode::KEY_PAGEDOWN => {
+            (any_mod(&ctrl) && all_mods(&ctrl)) || (any_mod(&meta) && all_mods(&meta))
+        }
         KeyCode::KEY_LEFT | KeyCode::KEY_RIGHT | KeyCode::KEY_UP | KeyCode::KEY_DOWN => {
             any_mod(&ctrl)
                 && ((any_mod(&alt) && all_mods(&|k| ctrl(k) || alt(k)))
@@ -306,12 +323,27 @@ pub(super) fn is_focus_switch_stroke_with_held(stroke: &Keystroke, held: &[KeyCo
         | KeyCode::KEY_7
         | KeyCode::KEY_8
         | KeyCode::KEY_9
+        | KeyCode::KEY_D
+        | KeyCode::KEY_E
+        | KeyCode::KEY_L
+        | KeyCode::KEY_R
         | KeyCode::KEY_V => any_mod(&meta) && all_mods(&meta),
         KeyCode::KEY_LEFTMETA
         | KeyCode::KEY_RIGHTMETA
         | KeyCode::KEY_SCALE
         | KeyCode::KEY_APPSELECT
-        | KeyCode::KEY_CYCLEWINDOWS => no_mods,
+        | KeyCode::KEY_CYCLEWINDOWS
+        | KeyCode::KEY_CLOSE
+        | KeyCode::KEY_COFFEE
+        | KeyCode::KEY_SLEEP
+        | KeyCode::KEY_SUSPEND
+        | KeyCode::KEY_HOMEPAGE
+        | KeyCode::KEY_CALC
+        | KeyCode::KEY_MAIL
+        | KeyCode::KEY_WWW
+        | KeyCode::KEY_FILE
+        | KeyCode::KEY_ASSISTANT
+        | KeyCode::KEY_CONTROLPANEL => no_mods,
         key if key == KeyCode::new(0x0cc) => no_mods, // KEY_ALL_APPLICATIONS
         _ => false,
     }
@@ -345,6 +377,58 @@ mod copy_tests {
         }
         for action in ["Ctrl+Alt+ArrowRight", "Ctrl+Meta+ArrowLeft", "Ctrl+Escape"] {
             assert!(is_focus_switch_stroke(&parse_action(action).unwrap()));
+        }
+    }
+
+    #[test]
+    fn focus_switch_and_tab_shortcuts_are_detected() {
+        for action in [
+            "Alt+Tab",
+            "Alt+Shift+Tab",
+            "Alt+F4",
+            "Alt+Escape",
+            "Alt+Shift+Escape",
+            "Alt+Backquote",
+            "Alt+Shift+Backquote",
+            "Alt+F2",
+            "Alt+Space",
+            "Meta+Tab",
+            "Meta+Space",
+            "Meta+KeyD",
+            "Meta+KeyE",
+            "Meta+KeyL",
+            "Meta+KeyR",
+            "Meta+PageUp",
+            "Meta+PageDown",
+            "Ctrl+KeyW",
+            "Ctrl+Shift+KeyW",
+            "Ctrl+F4",
+            "Ctrl+Tab",
+            "Ctrl+Shift+Tab",
+            "Ctrl+PageUp",
+            "Ctrl+PageDown",
+            "Ctrl+KeyT",
+            "Close",
+            "Sleep",
+            "LaunchApp2",
+        ] {
+            let ks = parse_action(action).unwrap_or_else(|| panic!("parse {action}"));
+            assert!(is_focus_switch_stroke(&ks), "{action} should be detected");
+        }
+
+        // Held modifier form catches raw key presses under a held Ctrl/Alt/Meta.
+        assert!(is_focus_switch_stroke_with_held(
+            &parse_action("KeyW").unwrap(),
+            &[KeyCode::KEY_LEFTCTRL]
+        ));
+        assert!(is_focus_switch_stroke_with_held(
+            &parse_action("Tab").unwrap(),
+            &[KeyCode::KEY_LEFTCTRL]
+        ));
+
+        for ordinary in ["KeyW", "Tab", "Ctrl+KeyS", "Ctrl+KeyA", "Alt+KeyF", "Shift+Tab"] {
+            let ks = parse_action(ordinary).unwrap();
+            assert!(!is_focus_switch_stroke(&ks), "{ordinary} should not trigger copy wait");
         }
     }
 }

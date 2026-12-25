@@ -163,6 +163,7 @@ impl Engine {
         self.keymap = next.keymap;
         self.runner.timeout = next.runner.timeout;
         self.runner.text_pending = false;
+        self.runner.copy_pending = false;
     }
 
     /// The topmost active layer, if any layer is held.
@@ -206,7 +207,7 @@ impl Engine {
                     .filter(|(key, (deadline, _))| !self.timer_blocked(**key, *deadline))
                     .map(|(_, (deadline, _))| deadline.saturating_duration_since(now)),
             )
-            .chain(self.runner.next_deadline(now))
+            .chain(self.runner.next_deadline(&self.virt, now))
             .chain(
                 self.trigger_chord_deadline()
                     .map(|deadline| deadline.saturating_duration_since(now)),
@@ -231,6 +232,16 @@ impl Engine {
     /// Resume macro timing only after the text worker has completed injection.
     pub fn set_text_pending(&mut self, pending: bool, now: Instant) {
         self.runner.set_text_pending(pending, now);
+    }
+
+    /// Pause clipboard-reading or focus-switching macro steps while Copy/Cut settles.
+    pub fn set_copy_pending(&mut self, pending: bool) {
+        self.runner.set_copy_pending(pending);
+    }
+
+    /// True while a running macro is paused before a step that waits for Copy/Cut.
+    pub fn macro_waiting_for_copy(&self) -> bool {
+        self.runner.waiting_for_copy(&self.virt)
     }
 
     /// Tick pending state machines. Commits holds whose decision window
@@ -748,10 +759,6 @@ impl Engine {
             mods: self.virt.mods_not_held(&ks.mods),
             key: ks.key,
         };
-        let stripped_lost_copy_cut = (crate::mapper::action::is_copy_stroke(&ks)
-            || crate::mapper::action::is_cut_stroke(&ks))
-            && !crate::mapper::action::is_copy_stroke(&press)
-            && !crate::mapper::action::is_cut_stroke(&press);
         for m in &ks.mods {
             *self.virt.mod_refs.entry(*m).or_insert(0) += 1;
         }
@@ -759,11 +766,6 @@ impl Engine {
             ks: press,
             mod_delay: self.keymap.default_mod_delay,
         });
-        if stripped_lost_copy_cut {
-            // `mods_not_held` stripped an already-held Ctrl/Shift from `press`;
-            // mark the clipboard write explicitly so OutputHold still sees it.
-            out.push(EngineOutput::ClipboardWriteSent);
-        }
         self.virt.emitted.insert(physical, ks);
     }
 
@@ -1015,22 +1017,11 @@ impl Engine {
                 // Don't press — and above all don't release — modifiers that
                 // are already virtually held (hold rules, active chords):
                 // the stroke's trailing mod-release would break the hold.
-                let is_copy_or_cut = crate::mapper::action::is_copy_stroke(ks)
-                    || crate::mapper::action::is_cut_stroke(ks);
-                let ks_stripped = Keystroke {
+                let ks = Keystroke {
                     mods: self.virt.mods_not_held(&ks.mods),
                     key: ks.key,
                 };
-                let stripped_lost_copy_cut = is_copy_or_cut
-                    && !crate::mapper::action::is_copy_stroke(&ks_stripped)
-                    && !crate::mapper::action::is_cut_stroke(&ks_stripped);
-                out.push(EngineOutput::Stroke {
-                    ks: ks_stripped,
-                    mod_delay,
-                });
-                if stripped_lost_copy_cut {
-                    out.push(EngineOutput::ClipboardWriteSent);
-                }
+                out.push(EngineOutput::Stroke { ks, mod_delay });
             }
             Some(CompiledAction::Literal(text)) => out.push(EngineOutput::Literal(text.clone())),
             Some(CompiledAction::Macro(md)) => self.runner.run(md.clone(), now),

@@ -119,7 +119,7 @@ fn watch_once() -> Result<(), String> {
         zbus::blocking::Proxy::new(&connection, gnome::SERVICE, gnome::PATH, gnome::INTERFACE)
             .map_err(|error| error.to_string())?;
     let signals = proxy
-        .receive_all_signals()
+        .receive_signal("Changed")
         .map_err(|error| error.to_string())?;
     let _ = current();
     for _ in signals {
