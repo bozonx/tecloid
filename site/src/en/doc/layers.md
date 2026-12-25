@@ -59,7 +59,7 @@ Click a key on the visual keyboard to choose what it does while the layer is ope
   - **Cut** — mark the key to be moved; pasting it onto another key moves the assignment there (replacing what was there) and clears the original key
   - **Paste** — paste the copied or cut key. Works both within the same layer and across different layers
   - **Clear** — reset the key back to **Not set**
-- The same operations work from the keyboard on the selected layer key: `Ctrl+C`, `Ctrl+X`, `Ctrl+V`, and `Delete` / `Backspace` (`Esc` cancels an active copy or cut)
+- The same operations work from the keyboard on the selected layer key: `Ctrl+C`, `Ctrl+X`, `Ctrl+V`, and `Delete` / `Backspace` (`Esc` cancels an active copy or cut) — see also [keyboard navigation](./interface#keyboard-navigation)
 
 ### “Hold modifiers” Checkbox {#hold-modifiers}
 

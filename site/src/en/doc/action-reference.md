@@ -116,14 +116,19 @@ The table lists limitations for Windows, KDE Plasma, GNOME, Cinnamon, and other 
 | `sys:switchToKeyboardLayoutN` (in the list: N = 1…9) | Switch to keyboard layout N  | On Cinnamon and with the generic X11 backend, only layouts 1–4 are available.                       |
 | `sys:activateTaskManagerEntryN` (in the list: N = 1…9) | Activate taskbar item N    | Unavailable on Cinnamon and with the generic X11 backend.                                           |
 
-### Text editing in terminals
+### How Copy, Cut, and Paste work {#clipboard-actions}
 
-Editing actions take the active window and current keyboard layout into account. In terminals, standard `Ctrl` shortcuts control running programs, so Tecloid adapts them:
+Editing actions (`sys:copy`, `sys:cut`, `sys:paste`, `sys:undo`, `sys:redo`, `sys:selectAll`, `sys:toggleComment`, etc.) pick the right shortcut on the fly — taking into account the operating system, active keyboard layout, and active window.
 
-- **`sys:cut` and `sys:selectAll`** — send `Ctrl+Shift+X` and `Ctrl+Shift+A` instead of `Ctrl+...`
-- **`sys:copy`** — on Linux, sends `Ctrl+Shift+C`. In Konsole, Yakuake, and Windows terminals, sends `Ctrl+Insert` to avoid accidentally interrupting a running program when nothing is selected. The same shortcut is used on Linux if the active window cannot be detected
-- **`sys:paste`** — on Linux, follows the paste shortcut setting (`Ctrl+Shift+V` by default for terminals); in Windows terminals, sends `Ctrl+V`
-- **`sys:undo`, `sys:redo`, and `sys:toggleComment`** — ignored in terminals so control signals (such as `Ctrl+Z`) aren't triggered by mistake
+#### Adapting to keyboard layouts and terminals
+
+- **Non-standard layouts.** The letter key (`C`, `X`, `V`, `Z`, `A`, etc.) is matched to your active keyboard layout (for example, Dvorak or QWERTZ), so `sys:copy` and `sys:paste` work outside QWERTY too. If the active layout has no Latin letters (for example, Russian or Greek), Tecloid falls back to the standard physical QWERTY keys
+- **Terminals.** In terminals, standard `Ctrl` shortcuts control running programs (for example, `Ctrl+C` interrupts a command and `Ctrl+Z` suspends it), so Tecloid substitutes safe alternatives:
+  - **`sys:copy`** — sends `Ctrl+C` in regular windows. In Linux terminals it sends `Ctrl+Shift+C`, and in Konsole, Yakuake, and Windows terminals it sends `Ctrl+Insert` to avoid interrupting a running program when nothing is selected. The same shortcut (`Ctrl+Insert`) is used on Linux if the active window cannot be detected
+  - **`sys:cut` and `sys:selectAll`** — send `Ctrl+X` and `Ctrl+A` in regular windows, and `Ctrl+Shift+X` and `Ctrl+Shift+A` in terminals
+  - **`sys:paste`** — sends `Ctrl+V` in regular windows. On Linux, it follows the **Paste shortcut** setting (**Settings → Mapper → Text input**): in **Automatic** mode, regular windows receive `Ctrl+V` and terminals receive `Ctrl+Shift+V` (you can set a separate shortcut for terminals if needed, such as `Shift+Insert`). In Windows terminals it sends `Ctrl+V`
+  - **`sys:undo`, `sys:redo`, and `sys:toggleComment`** — ignored in terminals so control signals (such as `Ctrl+Z`) aren't triggered by mistake
+- **Integrated terminals in editors and IDEs** (VS Code, JetBrains IDEs, etc.) belong to the editor's own window, so Tecloid sees them as a regular window and sends standard `Ctrl+C` / `Ctrl+V`
 
 #### Waiting for clipboard updates after Copy and Cut
 

@@ -31,7 +31,7 @@ Page tabs sit along the top of the **Emoji** screen. Below them are two columns:
 - To assign a value to a cell, select it first, then either pick an item from the sample library — it will be placed in the cell's value field — or type your own value directly into that field
 - To clear a cell, click the [Clear] button to the right of the cell value input field
 - Reorder cells by dragging them with the mouse. You can also drag a cell onto another page — the two cells will swap places
-- Right-click a cell to open the context menu: **Copy**, **Cut**, **Paste**, and **Clear**. The same actions work from the keyboard with `Ctrl+C`, `Ctrl+X`, `Ctrl+V`, and `Delete`. Copy, cut, and paste work both within a page and across pages. Paste replaces the target cell's contents, and cut also clears the source cell
+- Right-click a cell to open the context menu: **Copy**, **Cut**, **Paste**, and **Clear**. The same actions work from the keyboard with `Ctrl+C`, `Ctrl+X`, `Ctrl+V`, and `Delete` (see [keyboard navigation](./interface#keyboard-navigation)). Copy, cut, and paste work both within a page and across pages. Paste replaces the target cell's contents, and cut also clears the source cell
 
 ::: info ℹ️
 Each cell holds up to 64 KiB of UTF-8 text. A value containing only spaces is not saved — such a cell is treated as empty.

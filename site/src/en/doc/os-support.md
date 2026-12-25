@@ -6,19 +6,21 @@ description: Tecloid support across Linux distributions, Wayland and X11 desktop
 
 Tecloid supports **Linux** (Wayland and X11) and **Windows**. macOS is not yet supported.
 
+## Linux distribution and desktop environment support
+
 On Linux, what matters most isn't the distribution itself — it's the desktop environment and display server (Wayland or X11).
 
 Because Linux distributions ship with many different desktop environments and system quirks, it's hard to test every single combination. Even if yours isn't listed as tested, Tecloid may still run fine: basic key remapping (via `evdev` and `uinput`) generally works on any Linux distro. However, typing UTF characters/emoji/text (the trickiest part), active window detection, and a few minor features may work poorly or not at all.
 
-## Legend
+### Legend
 
 - ✅ **Tested.** Every feature has been verified with automated and manual tests
 - 🟢 **Should work.** Not tested directly, but uses a tested desktop environment and a similar system stack, so full functionality is expected
 - ❌ **Not supported.** Not officially supported — either the distribution/desktop environment hasn't been tested by the developers, or there are known incompatibilities (see table notes)
 
-## Distributions
+### Distributions
 
-The table below lists popular Linux distributions and the desktop environments they ship with. If you run a different desktop environment on one of these distros, check the desktop environments table further down.
+The table below lists popular Linux distributions and the desktop environments they ship with. If you run a different desktop environment on one of these distros, check the desktop environments table [below](#linux-desktop-environments).
 
 | Distribution | Desktop | Support | Notes |
 | --- | --- | --- | --- |
@@ -29,7 +31,7 @@ The table below lists popular Linux distributions and the desktop environments t
 | CachyOS | KDE Plasma 6 | 🟢 | |
 | CachyOS | GNOME | 🟢 | |
 | Debian | GNOME | 🟢 | Requires GNOME Shell 46+ (Debian 13 and newer) |
-| Debian | KDE Plasma 6 | ✅ | Debian 13 and newer (Debian 12 ships Plasma 5, not supported) |
+| Debian | KDE Plasma 6 | ✅ | Debian 13 and newer |
 | Elementary OS | Pantheon | ❌ | |
 | EndeavourOS | Cinnamon (X11) | 🟢 | X11 session only |
 | EndeavourOS | GNOME | 🟢 | |
@@ -40,7 +42,7 @@ The table below lists popular Linux distributions and the desktop environments t
 | Fedora Kinoite | KDE Plasma 6 | 🟢 | Archive install recommended |
 | Fedora Silverblue | GNOME | 🟢 | Archive install recommended |
 | KDE neon | KDE Plasma 6 | 🟢 | |
-| Kubuntu | KDE Plasma 6 | 🟢 | 25.04 and newer (24.04 ships Plasma 5, not supported) |
+| Kubuntu | KDE Plasma 6 | 🟢 | 25.04 and newer |
 | Linux Mint | Cinnamon (X11) | ✅ | |
 | Linux Mint | MATE (X11) | ❌ | |
 | Linux Mint | XFCE (X11) | ❌ | |
@@ -61,7 +63,7 @@ The table below lists popular Linux distributions and the desktop environments t
 | Ubuntu | GNOME | ✅ | Requires GNOME Shell 46+ (Ubuntu 24.04 and newer) |
 | Zorin OS | GNOME | ❌ | Heavily modified/outdated GNOME; Zorin OS Lite uses XFCE |
 
-## Desktop environments
+### Desktop environments {#linux-desktop-environments}
 
 The best-tested setups are **KDE Plasma 6** on Wayland (starting with KWin 6.8.0, which adds direct UTF‑8 input via EIS), **GNOME** on Wayland (version 46+, where text input uses `CommitText`), and **Cinnamon** on X11.
 
@@ -71,7 +73,7 @@ The best-tested setups are **KDE Plasma 6** on Wayland (starting with KWin 6.8.0
 | Budgie | X11 | ❌ | |
 | Cinnamon | Wayland | ❌ | Experimental session |
 | Cinnamon | X11 | ✅ | |
-| COSMIC | Wayland | ❌ | Default desktop on Pop!\_OS |
+| COSMIC | Wayland | ❌ | |
 | Deepin (DDE) | Wayland | ❌ | Experimental session (Treeland) |
 | Deepin (DDE) | X11 | ❌ | |
 | GNOME | Wayland | ✅ | |
@@ -80,15 +82,15 @@ The best-tested setups are **KDE Plasma 6** on Wayland (starting with KWin 6.8.0
 | KDE Plasma 5 | Wayland | 🟢 | Outdated version (e.g., Kubuntu 24.04 and Debian 12) |
 | KDE Plasma 5 | X11 | 🟢 | Outdated version (e.g., Kubuntu 24.04 and Debian 12) |
 | KDE Plasma 6 | Wayland | ✅ | Best experience with direct UTF‑8 input via EIS starting with KWin 6.8.0 |
-| KDE Plasma 6 | X11 | 🟢 | Likely works fairly well |
+| KDE Plasma 6 | X11 | 🟢 | Likely works without issues |
 | LXQt | Wayland | ❌ | Experimental session |
 | LXQt | X11 | ❌ | |
 | MATE | Wayland | ❌ | Experimental session (Wayfire) |
 | MATE | X11 | ❌ | |
 | Niri | Wayland | ❌ | |
 | Openbox / Fluxbox / IceWM | X11 | ❌ | |
-| Pantheon | Wayland | ❌ | elementary OS desktop |
-| Pantheon | X11 | ❌ | Classic elementary OS session |
+| Pantheon | Wayland | ❌ | |
+| Pantheon | X11 | ❌ | |
 | Sway | Wayland | ❌ | |
 | XFCE | Wayland | ❌ | Experimental session |
 | XFCE | X11 | ❌ | |

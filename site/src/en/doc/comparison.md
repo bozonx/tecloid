@@ -4,19 +4,19 @@ description: Honest comparison of Tecloid with Kanata, keyd, KMonad, xremap, Inp
 ---
 # Tecloid vs Kanata, keyd, Input Remapper, AutoHotkey, and QMK / Vial
 
-Choosing a keyboard remapper depends on your operating system, whether you prefer a visual editor or hand-written config files, and what problems you want to solve — such as running multi-layer keymaps and *home row mods* on a laptop, typing punctuation and snippets reliably across language layouts on Wayland, or sharing one keymap across Linux and Windows.
+Choosing a keyboard remapper depends on your operating system, whether you prefer a visual editor or hand-written config files, whether you need a cross-platform keymap, and what tasks you want to solve.
 
 Below, **Tecloid** is compared with the main alternatives — **Kanata / KMonad**, **keyd / xremap**, **Input Remapper**, **AutoHotkey / PowerToys**, and programmable keyboard firmware (**QMK / Vial / ZMK**) — with an honest look at when each tool is the best fit.
 
 ## Quick comparison
 
-| Feature | Tecloid | Kanata | keyd | Input Remapper | QMK / Vial |
+| Feature | Tecloid | Kanata / KMonad | keyd | Input Remapper | QMK / Vial |
 | --- | --- | --- | --- | --- | --- |
 | **Level & supported hardware** | OS: laptops, any keyboard, macropad, mouse, or touchpad | OS: laptops, any keyboard or mouse | OS: laptops, any keyboard or mouse | OS: keyboards, mice, gamepads | Firmware: programmable keyboards only |
-| **Platforms** | Linux (KDE 6, GNOME 46+, Cinnamon X11), Windows | Linux, Windows, macOS | Linux only | Linux only (X11 & Wayland) | Any OS, BIOS/UEFI, mobile devices |
-| **Visual editor (GUI)** | ✅ Yes (native Rust + Slint, live changes as you edit) | ❌ No (`.kbd` text config, reload via `lrld`) | ❌ No (`.conf` text config, `keyd reload`) | ✅ Yes (GTK) | ✅ Yes (Vial / VIA desktop or web app) |
+| **Platforms** | Linux (KDE 6, GNOME 46+, Cinnamon X11), Windows | Linux, Windows, macOS | Linux only | Linux only (X11 & Wayland) | Any OS, BIOS/UEFI, tablets |
+| **Visual editor (GUI)** | ✅ Yes (changes apply on the fly) | ❌ No (config file, manual reload) | ❌ No (config file, manual reload) | ✅ Yes (GTK) | ✅ Yes (Vial / VIA desktop or web app) |
 | **Privilege model & keymap safety** | User session (`uaccess`), pure JSON with no shell commands | User session / daemon (`cmd` disabled by default) | System `root` daemon | System `root` daemon (Polkit) | Inside keyboard microcontroller |
-| **Config portability** | ✅ Shared JSON keymap files across Linux & Windows | ⚠️ Portable `.kbd` (with platform sections) | ❌ Linux only | ❌ Linux only | ✅ Stored inside the keyboard itself |
+| **Config portability** | ✅ Shared JSON keymap file across Linux & Windows | ⚠️ Portable (with platform sections) | ❌ Linux only | ❌ Linux only | ✅ Stored inside the keyboard itself |
 | **Layers & dual-role keys (tap-hold)** | ✅ Yes (tap, hold, double tap, retro tap, fast-typing roll protection) | ✅ Yes (deeply customizable tap-hold, chords, `fork`, `defoverrides`) | ✅ Yes (`overload`, layers, chords, timeouts) | ⚠️ No visual layers (text `if_tap` macros only) | ✅ Yes (full firmware-level control) |
 | **Layout-independent UTF-8, punctuation & snippets** | ✅ Yes (native UTF-8 on Wayland KDE/GNOME & Windows; `xdotool` on X11) | ⚠️ Partial (`unicode` on Windows/macOS; layout-dependent on Wayland) | ❌ No built-in UTF-8 engine (external scripts / XCompose) | ❌ No (key events & key macros only) | ⚠️ Limited (fragile OS Unicode input sequences) |
 | **Per-layout rule conditions** | ✅ Yes (built-in) | ❌ No built-in OS layout tracking | ❌ No built-in OS layout tracking | ❌ No | ❌ No (firmware cannot see OS language) |
@@ -64,7 +64,7 @@ On Windows, users usually choose between **Microsoft PowerToys (Keyboard Manager
 - **Why users pick Tecloid:**
   - **The sweet spot without writing code:** PowerToys cannot do layers, tap-hold (*home row mods*), per-language rules, or popup menus, while AutoHotkey requires writing and debugging scripts. Tecloid brings multi-layer ergonomics, built-in text-editing macros, and snippets into a clean visual interface.
   - **Freedom to move between Windows and Linux:** AHK scripts lock your workflow into Windows, whereas Tecloid keymaps carry your muscle memory across both operating systems.
-  - **Security and privacy by design:** A downloaded AHK script is executable code with full access to your files and network. Tecloid makes zero network requests, logs zero keystrokes, loads no plugins, and stores keymaps as declarative JSON data ([see security principles](./about#security)).
+  - **Security and privacy by design:** A downloaded AHK script is executable code with full access to your files and network. Tecloid makes zero network requests, logs zero keystrokes, loads no plugins, and stores keymaps as declarative JSON data ([see security principles](./about#security)). At the same time, Tecloid doesn't stop you from running external commands — for that, it recommends [decoupling via unused keycodes](./custom-keymap#decouple-with-f13).
 
 ### Tecloid vs QMK / Vial / ZMK (keyboard firmware)
 
@@ -74,10 +74,6 @@ On Windows, users usually choose between **Microsoft PowerToys (Keyboard Manager
 - **Why users pick Tecloid:**
   - **Works on any hardware without buying a custom board:** Bring layers and dual-role keys to built-in laptop keyboards, standard office or wireless keyboards, macropads, and mouse buttons.
   - **Firmware is blind to the OS; Tecloid sees the context:** Keyboard firmware only sends raw USB/BLE keycodes and cannot tell which OS language is active or whether a terminal is focused. Tecloid adapts to your active keyboard layout, handles Linux terminal copy/paste safely, injects UTF-8 characters and snippets natively without fragile OS hex sequences, and renders visual 5×3 menus on screen.
-
-::: tip 💡 Tip: Combine QMK / Vial with Tecloid
-On a split or programmable keyboard, you can keep hardware fundamentals (such as Colemak letter placement or physical thumb keys) in QMK / Vial / ZMK, and run Tecloid on top for a layout-independent symbol layer, per-language rules, cross-platform OS actions, snippets, and visual popup menus.
-:::
 
 ### Related tools: Espanso (text expansion & emoji)
 

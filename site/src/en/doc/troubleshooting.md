@@ -7,14 +7,16 @@ description: How to diagnose and fix issues with starting the mapper, keymaps, l
 
 ## Mapper and devices
 
-### The tray icon isn't visible (GNOME) or keys stay remapped after closing the window {#tray-icon}
+### Keys stay remapped after closing the window {#tray-icon}
 
-- **Closing the main window doesn't quit Tecloid.** Clicking the window's close button (`×`) only hides it to the [system tray](./interface#tray), while Tecloid and the running mapper keep working in the background. To temporarily restore normal keyboard behavior, click [Stop] in the top bar (or **Mapper on / off** in the tray menu). To exit completely, choose **Quit** from the tray icon menu
-- **No tray icon in the GNOME top bar.** On GNOME, system tray icons are displayed by a separate **AppIndicator and KStatusNotifierItem Support** extension — see [Tecloid icon in the GNOME top bar](./installation#gnome-tray-icon) for how to install and enable it. Without a tray icon, launch Tecloid again from your application menu or run `tecloid` [from a terminal](./advanced#cli) to open the running instance's window
+- **Closing the main window doesn't quit Tecloid.** Clicking the window's close button (`×`) only hides it to the [system tray](./interface#tray), while Tecloid and the running mapper keep working in the background
+- To temporarily **restore normal keyboard behavior**, click [Stop] in the top bar (or **Mapper on / off** in the tray menu)
+- To **exit the application completely**, choose **Quit** from the tray icon menu
 
-::: info ℹ️ If the app itself won't start on Windows
-If you see a missing `VCRUNTIME140.dll` error or a **SmartScreen** warning on first launch, see [Installing on Windows](./installation#windows).
-:::
+### No tray icon in GNOME
+
+- On GNOME, system tray icons are displayed by a separate **AppIndicator and KStatusNotifierItem Support** extension — see [Tecloid icon in the GNOME top bar](./installation#gnome-tray-icon) for how to install and enable it
+- To open the window of an already running instance, launch Tecloid again from your application menu or run `tecloid` [from a terminal](./advanced#cli)
 
 ### The mapper doesn't start automatically at login or app launch {#autostart}
 
@@ -22,8 +24,6 @@ To have Tecloid and key interception start on their own, check two separate sett
 
 - **Settings → Main → Launch at login** — starts the app itself in the background in the system tray
 - **Settings → Mapper → Start the mapper when the application launches** — turns on key interception as soon as Tecloid starts
-
-To start the mapper manually, click [Start] in the top-right corner of the window (or **Mapper on / off** in the tray menu).
 
 ### A keyboard or mouse is missing from the device list, or says “No access” {#device-list}
 
@@ -34,7 +34,7 @@ On Linux, open **Settings → Mapper → Devices → Select devices…**:
 - If the device isn't in the main list, expand **Other devices** at the bottom of the **All devices** tab (opened by default — if you're on **Keyboards** or **Mice**, switch to **All devices** first). Touchscreens, drawing tablets, and gamepads aren't intercepted by the mapper
 - **No access · Install rules** — udev permissions aren't configured. If you installed from the archive, run `./install-linux.sh permissions`; if you installed from `.deb`, `.rpm`, or `.pkg.tar.zst`, reinstall the package
 - **No access · Check session** — the udev rule is installed, but access is only granted to an active local graphical session (via `uaccess`), not a remote connection or another user's session
-- **No access · Outside Tecloid rules** — udev hasn't tagged the device as a keyboard, mouse, touchpad, or HID keyboard, so it needs a custom udev rule
+- **No access · Outside Tecloid rules** — Linux didn't identify this device as a keyboard, mouse, or touchpad (often a utility interface, remote control, or non-standard macropad), so Tecloid's default permissions don't apply to it. If you don't need it, simply leave it unchecked; if you do, add your own udev rule for it (with `TAG+="uaccess"`)
 
 ### A device is selected, but the mapper won't start or keeps stopping {#mapper-start}
 
@@ -50,7 +50,7 @@ Open **Settings → Mapper** and check the status card at the top of the page as
 ### Media keys, scroll wheel, or modifier + wheel don't work {#media-and-mouse}
 
 - **Media keys and extra keyboard buttons (Linux).** A single physical device often exposes multiple interfaces (`Consumer Control`, `System Control`, `Mouse`, etc.). In **Settings → Mapper → Devices → Select devices…**, check the entire group for your device — extra interfaces don't hurt
-- **Hold modifier + mouse click or wheel.** If a key combines a short press and a hold (for example, `Ctrl` or a layer when held), the mapper only detects a click or wheel scroll before the hold threshold expires when that mouse or touchpad is also selected under **Devices** (on Windows, with **Intercept buttons of all mice** enabled; see [Why the mapper uses a mouse and touchpad](./advanced#why-the-mapper-uses-a-mouse-and-touchpad))
+- **Hold modifier + mouse click or wheel.** If a key combines a short press and a hold (for example, `Ctrl` or a layer when held), combos like `Ctrl`+wheel or `Ctrl`+click will trigger **without a pause** only if your mouse or touchpad is also selected in **Settings → Mapper → Devices** (on Windows, with **Intercept buttons of all mice** enabled). Otherwise the mapper doesn't see mouse input and activates the hold only after the hold threshold expires (see [Why the mapper wants your mouse and touchpad](./advanced#why-mouse-and-touchpad))
 - **Capturing a non-standard button in the editor (Linux).** If key capture doesn't respond to an extra mouse or macropad button, first select the device in mapper settings, **start the mapper**, and try capturing again. If a warning appears about an unknown system code (`KEY_UNKNOWN`), map that scan code to a key via `udev hwdb` first. DPI or profile-switch buttons handled internally by the device without reporting to the OS can't be intercepted
 
 ---
@@ -96,7 +96,6 @@ You can open the quick actions popup from the tray menu (and either popup from t
 
 ### A binding works in one window, but not in another {#per-window}
 
-- **Layout condition on the rule.** If different windows use different keyboard layouts, a rule with a layout condition only fires where the matching layout is active
 - **Administrator apps on Windows.** When the active window is running as administrator (or a UAC prompt / lock screen is open) while Tecloid runs with normal privileges, Windows blocks remapped keys and text from reaching it (UIPI protection — see [Windows limitations](./os-support#windows-limitations))
 - **Tecloid extension not enabled on GNOME.** Without the `tecloid@bozonx.dev` extension, GNOME doesn't report the active window or layout and some system actions are unavailable. After installation, log out and back in and enable the extension — see [Extra step for GNOME](./installation#gnome)
 - **`sys:copy` in Linux terminals and desktop-level shortcuts:**
@@ -112,8 +111,6 @@ You can open the quick actions popup from the tray menu (and either popup from t
 A layer on the **Layers** tab does nothing on its own until at least one rule activates it. On the **Rules** tab, create an enabled rule with your trigger key and choose the layer under **When held** ([details](./layers#how-to-activate-a-layer)). If you deleted and recreated the layer, select it in the rule again.
 
 ### A layer activates instead of typing a letter during fast typing {#accidental-layer}
-
-Tap and release the trigger key on its own:
 
 - If the layer activates even on a standalone tap, raise the **Hold threshold** (in **Settings → Timing** or in that rule's advanced options). If you only occasionally overhold the trigger without pressing other keys, enable **Late tap** in the rule's advanced options
 - If the layer only activates when two keys overlap during fast typing (the next key is pressed before the trigger is released), switch **Hold detection** from **Immediately on press** to **After release**. See [Hold threshold and detection modes](./advanced#hold-threshold) for a full breakdown

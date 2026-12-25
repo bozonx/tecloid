@@ -29,7 +29,7 @@ Keys that have no matching binding in the active keymap pass straight through to
 
 Because of this, the same physical key can type a character, move the cursor, or trigger a system command regardless of your active keyboard layout — depending on when and how you press it. For example, in the [Left Hand Control](./lhc) keymap, a short press on `CapsLock` pastes from the clipboard, while holding `CapsLock` activates the `edit` layer where physical `KeyH` sends Left Arrow; release `CapsLock`, and `KeyH` types the letter from your current layout again.
 
-### Why the mapper wants your mouse and touchpad
+### Why the mapper wants your mouse and touchpad {#why-mouse-and-touchpad}
 
 Selecting your mouse and touchpad in [device settings](./settings#linux-devices) (or enabling mouse button interception on Windows) is useful even if you don't remap their buttons:
 
@@ -148,7 +148,7 @@ A macro that runs longer than the **macro time limit** (10 s by default) is stop
 
 Unlike a raw shortcut simulation like `ControlLeft+KeyC`, a system action (`sys:`) describes an *intent*, and Tecloid picks the right way to carry it out for the current OS and desktop environment at the moment it fires:
 
-- **Editing and text navigation actions** (`sys:copy`, `sys:paste`, `sys:undo`, moving by word, etc.) are translated into the right keystrokes on the fly — accounting for OS conventions, your current keyboard layout (so the right letter fires even on non-QWERTY layouts like Dvorak or QWERTZ), and the active window class (Linux terminals automatically get terminal shortcuts)
+- **Editing and text navigation actions** (`sys:copy`, `sys:paste`, `sys:undo`, moving by word, etc.) are translated into the right keystrokes on the fly — accounting for OS conventions, your current keyboard layout (so the right letter fires even on non-QWERTY layouts like Dvorak or QWERTZ), and the active window class (Linux terminals automatically get terminal shortcuts). In addition, right after Copy or Cut, Tecloid briefly holds focus switches, Paste, and clipboard-based text insertion until the clipboard updates (see the [Action reference](./action-reference#clipboard-actions))
 - **Window, workspace, and session actions** are called through native OS and desktop environment mechanisms (or standard desktop shortcuts where no direct API exists). Actions that aren't supported in the current environment are marked in the picker; see [OS Support and Limitations](./os-support#known-limitations) for the summary of limitations
 
 **KDE** actions (`kde:`, available on KDE Plasma) invoke global actions registered in the session by Plasma, KWin, and apps directly — even if they don't have a shortcut assigned in KDE settings. **XDG** actions (`xdg:`, available on Linux) launch extra actions defined in installed applications' `.desktop` files (for example, a browser's “New Private Window”).

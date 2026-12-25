@@ -87,4 +87,8 @@ Because a code describes where a key is located physically rather than what's pr
 
 Triggers aren't limited to keyboards — they can be buttons on a mouse, macropad, or any other input device.
 
-If a device (such as a gaming mouse) sends non-standard key codes, you won't find them listed in the trigger picker. To use one, capture it: when creating a trigger, click [Capture] and press the button on the device — a code like `Evdev0x290` will be written into the input field, and you can use that button as a trigger.
+If a device (such as a gaming mouse) sends non-standard key codes, you won't find them listed in the trigger picker.
+
+On **Linux**, you can capture such a key directly: when creating a trigger, click [Capture] and press the button on the device — a code like `Evdev0x290` will be written into the input field, and you can use that button as a trigger.
+
+On **Windows**, capturing arbitrary non-standard codes (`Evdev0x…`) is not supported.

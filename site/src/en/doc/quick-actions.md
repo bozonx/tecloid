@@ -30,7 +30,7 @@ Page tabs sit along the top of the **Quick actions** screen. Below them are two 
 - The "Label" field is filled in automatically when you assign an action. It's a good idea to put a short description of what the action does here. If you clear this field, the popup shows the raw assigned action itself
 - To clear a cell, click the [Clear cell] button to the right of the selected key's name
 - Reorder cells by dragging them with the mouse. You can also drag a cell onto another page — the two cells will swap places
-- Right-click a cell to open the context menu: **Copy**, **Cut**, **Paste**, and **Clear**. The same actions work from the keyboard with `Ctrl+C`, `Ctrl+X`, `Ctrl+V`, and `Delete`. Copy, cut, and paste work both within a page and across pages, carrying both the action and its label. Paste replaces the target cell's contents, and cut also clears the source cell
+- Right-click a cell to open the context menu: **Copy**, **Cut**, **Paste**, and **Clear**. The same actions work from the keyboard with `Ctrl+C`, `Ctrl+X`, `Ctrl+V`, and `Delete` (see [keyboard navigation](./interface#keyboard-navigation)). Copy, cut, and paste work both within a page and across pages, carrying both the action and its label. Paste replaces the target cell's contents, and cut also clears the source cell
 
 ## Opening the quick actions popup {#opening-quick-actions-popup}
 

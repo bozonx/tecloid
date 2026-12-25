@@ -14,9 +14,6 @@ To learn more about the app, see [About Tecloid](./about). For key concepts and 
 2. Follow [Getting Started](./getting-started)
 3. If something doesn't work as expected, check [Troubleshooting](./troubleshooting)
 
-## Documentation sections
+---
 
-- **Getting started** — [installation](./installation), [OS support and limitations](./os-support), [getting started](./getting-started), and [app interface](./interface).
-- **Keymap** — [keymaps](./keymaps), [rules and triggers](./rules), [layers](./layers), [actions](./actions), [emoji, symbols, and short phrases](./emoji), and the [quick actions menu](./quick-actions).
-- **Reference** — [settings](./settings), [key codes and modifiers](./key-codes), [action reference](./action-reference), [how Tecloid works](./advanced), [troubleshooting](./troubleshooting), and [tips for building your own keymaps](./custom-keymap).
-- **Ivan K’s methods** — [overview of methods](./ivan-k-methods), [Left Hand Control](./lhc), [learning and customization guide](./lhc-recommendations), [MarkEmo](./markemo), and [text snippets](./snippets).
+Start of documentation: [About Tecloid](./about)
