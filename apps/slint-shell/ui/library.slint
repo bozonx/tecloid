@@ -629,7 +629,7 @@ export component LibraryPage inherits PageLayout {
             VerticalLayout { alignment: center; Button { text: @tr("Choose a keyboard"); clicked => { AppState.open-keyboard-settings(); } } }
         }
     }
-    if KeymapLibrary.names.length > 0 || KeymapLibrary.automatic: library-toolbar := Rectangle {
+    if KeymapLibrary.names.length > 0: library-toolbar := Rectangle {
         vertical-stretch: 0;
         height: toolbar-content.preferred-height;
         toolbar-content := GridLayout {
@@ -805,7 +805,7 @@ export component LibraryPage inherits PageLayout {
                 }
             }
         }
-        if KeymapLibrary.automatic: Rectangle {
+        if KeymapLibrary.names.length > 0 && KeymapLibrary.automatic: Rectangle {
             width: 340px;
             auto-rules-panel := AutoRulesPanel {
                 width: parent.width;
