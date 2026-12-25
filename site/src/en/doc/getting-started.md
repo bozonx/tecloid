@@ -22,6 +22,8 @@ A good way to start is with the [Left Hand Control](./lhc) (LHC) keymap: go to t
 
 In normal mode, the first keymap in your library is automatically marked **Active**. If you already have other keymaps, activate LHC from its card. Click [Start] in the top bar if the mapper is stopped. [How to activate and test a keymap](./keymaps#activate)
 
+If you already have a `.json` keymap file (or JSON text), you can load it right away with [Import] on the **Keymaps** page (see [Transferring Keymaps and Backups](./keymaps#transfer)).
+
 ## Create a blank keymap and add your own rules
 
 1. On the **Keymaps** page, click [Blank], enter a name, and click [Create]. [How to create and open a keymap](./keymaps#create)

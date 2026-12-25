@@ -18,7 +18,7 @@ The Tecloid interface consists of three parts:
 
 The top bar is always visible in the main window and gives you access to the main sections and mapper status:
 
-- **Keymaps** tab — opens the library of all your [keymaps](./keymaps), where you can create, activate, rename, reorder, duplicate, delete, and open them for editing
+- **Keymaps** tab — opens the library of all your [keymaps](./keymaps), where you can create, import, export, activate, rename, reorder, duplicate, delete, and open them for editing
 - **Settings** tab — opens general [application settings](./settings) (language, theme, autostart, device selection, text input, and timing)
 - **Active keymap** dropdown — shows the name of the active keymap the mapper is currently using. Click it to open a dropdown list and switch the active keymap
 - **[Start] / [Stop] button** — turns the mapper on or off. The button becomes enabled once at least one input device is selected under **Settings → Mapper → Devices**

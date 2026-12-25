@@ -29,6 +29,7 @@ At the top of the page is the bar for adding a new keymap:
 
 - **Blank** — creates an empty keymap from scratch
 - **Left Hand Control** — creates the ready-made [Left Hand Control by Ivan K](./lhc) (LHC) keymap
+- **Import** — imports a keymap from a `.json` file. The [⌄] arrow on the right opens a menu with **From file…** and **Paste JSON…** (if someone shared a keymap as text)
 
 When creating a keymap, you enter a name and an optional description, and the new keymap opens right away in the editor on the [Rules](./rules) tab. If your library was empty, the newly created keymap immediately becomes active.
 
@@ -42,7 +43,7 @@ Below is a numbered list of keymaps loaded from the `keymaps` folder. Each card 
 - **Content summary** — number of rules, layers, emoji pages, and quick action pages
 - **[Activate] button** / **Active** badge — activates the keymap so the mapper uses it
 - **Edit** (or double-click the card) — opens the keymap in the editor and displays the **Open for editing** badge on the card
-- **`…` menu** — contains **Duplicate…** and **Delete…** (deletes the keymap file from disk after confirmation)
+- **`…` menu** — contains **Duplicate…**, **Export…** (saves a copy of the keymap to a `.json` file in a chosen location), and **Delete…** (deletes the keymap file from disk after confirmation)
 
 ### Keymap Editor Bar {#editor}
 
@@ -96,11 +97,16 @@ You don't have to stop at two keymaps. Alongside your main keymap, it's handy to
 
 ## Transferring Keymaps and Backups {#transfer}
 
-To move a keymap to another computer or share it with friends, save it in the editor first (if it has unsaved changes), then copy its file into the [keymaps folder](#folder) on the other machine. If the keymap uses **Activate keymap N** actions, check the keymap order in the new library.
+To move a keymap to another computer or share it with friends:
+
+- **On the source computer** — save the keymap in the editor if it has unsaved changes, then choose **Export…** in its card's `…` menu (or copy the `.json` file directly from the [keymaps folder](#folder))
+- **On the target computer** — click **Import** on the **Keymaps** page and pick the `.json` file (or choose **Paste JSON…** from the [⌄] menu next to the button if the keymap was shared as text). You can also place the file into the [keymaps folder](#folder) manually and click [Refresh]
+
+If the keymap uses **Activate keymap N** actions, check the keymap order in the new library.
 
 When moving a keymap to another OS, check which assigned actions are supported on the target system. **KDE** actions are available only in KDE Plasma, and **XDG** actions only on Linux.
 
-If you plan to reinstall your operating system, remember to back up your keymap files somewhere safe beforehand.
+If you plan to reinstall your operating system, remember to back up your keymaps somewhere safe beforehand — via **Export…** or by copying the `keymaps` folder.
 
 ::: tip 💡
 To keep your keymaps backed up or synced easily across computers, change the keymaps folder path in Settings to a folder managed by a file-sync tool such as Syncthing or similar.
