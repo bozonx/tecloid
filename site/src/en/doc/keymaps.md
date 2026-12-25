@@ -29,7 +29,7 @@ At the top of the page is the bar for adding a new keymap:
 
 - **Blank** — creates an empty keymap from scratch
 - **Left Hand Control** — creates the ready-made [Left Hand Control by Ivan K](./lhc) (LHC) keymap
-- **Import** — imports a keymap from a `.json` file. The [⌄] arrow on the right opens a menu with **From file…** and **Paste JSON…** (if someone shared a keymap as text)
+- **Import** — opens a menu with **From file…** (imports a `.json` file) and **Paste JSON…** (if someone shared a keymap as text)
 
 When creating a keymap, you enter a name and an optional description, and the new keymap opens right away in the editor on the [Rules](./rules) tab. If your library was empty, the newly created keymap immediately becomes active.
 
@@ -100,7 +100,7 @@ You don't have to stop at two keymaps. Alongside your main keymap, it's handy to
 To move a keymap to another computer or share it with friends:
 
 - **On the source computer** — save the keymap in the editor if it has unsaved changes, then choose **Export…** in its card's `…` menu (or copy the `.json` file directly from the [keymaps folder](#folder))
-- **On the target computer** — click **Import** on the **Keymaps** page and pick the `.json` file (or choose **Paste JSON…** from the [⌄] menu next to the button if the keymap was shared as text). You can also place the file into the [keymaps folder](#folder) manually and click [Refresh]
+- **On the target computer** — click **Import** on the **Keymaps** page and choose **From file…** (or **Paste JSON…** if the keymap was shared as text). You can also place the file into the [keymaps folder](#folder) manually and click [Refresh]
 
 If the keymap uses **Activate keymap N** actions, check the keymap order in the new library.
 

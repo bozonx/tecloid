@@ -346,86 +346,53 @@ export component SaveSplitButton inherits Rectangle {
     }
 }
 
-/// Split Import button: the main face opens a file picker, the chevron
-/// offers importing from a file or pasting JSON.
-component ImportSplitButton inherits Rectangle {
+/// Menu button for importing a keymap from a file or pasted JSON.
+component ImportMenuButton inherits Rectangle {
     height: Theme.control-height-l;
-    width: import-row.preferred-width;
+    width: import-label.preferred-width + 2 * Theme.space-l;
     horizontal-stretch: 0;
 
     Rectangle {
         width: parent.width;
         height: parent.height;
         border-radius: Theme.radius;
-        background: Theme.card;
-        border-width: 1px;
-        border-color: Theme.border;
+        background: touch-import.has-hover || Theme.focus-ring(focus-import.has-focus) ? Theme.hover : Theme.card;
+        border-width: Theme.focus-ring(focus-import.has-focus) ? 2px : 1px;
+        border-color: Theme.focus-ring(focus-import.has-focus) ? Theme.focus : Theme.border;
         clip: true;
+        accessible-role: button;
+        accessible-label: @tr("Import");
+        accessible-action-default => { focus-import.focus(); import-menu.show(); KeyboardFocus.focus-checked(); }
 
-        import-row := HorizontalLayout {
-            spacing: 0px;
-            main-btn := Rectangle {
-                height: parent.height;
-                width: main-label.preferred-width + 2 * Theme.space-l;
-                background: touch-main.has-hover || Theme.focus-ring(focus-main.has-focus) ? Theme.hover : transparent;
-                border-width: Theme.focus-ring(focus-main.has-focus) ? 2px : 0px;
-                border-color: Theme.focus;
-                accessible-role: button;
-                accessible-label: @tr("Import");
-                accessible-action-default => { focus-main.focus(); KeymapLibrary.import-file(); }
-                main-label := HorizontalLayout {
-                    padding-left: Theme.space-l;
-                    padding-right: Theme.space-l;
-                    spacing: Theme.space-s;
-                    alignment: center;
-                    Image {
-                        width: 16px;
-                        height: 16px;
-                        y: (parent.height - self.height) / 2;
-                        source: @image-url("icons/folder.svg");
-                        colorize: Theme.text;
-                    }
-                    Text {
-                        text: @tr("Import");
-                        color: Theme.text;
-                        vertical-alignment: center;
-                    }
-                }
-                focus-main := ActionFocus { activated => { KeymapLibrary.import-file(); } }
-                touch-main := TouchArea {
-                    mouse-cursor: pointer;
-                    clicked => { focus-main.focus(); KeymapLibrary.import-file(); }
-                }
+        import-label := HorizontalLayout {
+            padding-left: Theme.space-l;
+            padding-right: Theme.space-l;
+            spacing: Theme.space-s;
+            alignment: center;
+            Image {
+                width: 16px;
+                height: 16px;
+                y: (parent.height - self.height) / 2;
+                source: @image-url("icons/folder.svg");
+                colorize: Theme.text;
             }
-            Rectangle {
-                width: 1px;
-                height: parent.height;
-                background: Theme.divider;
+            Text {
+                text: @tr("Import");
+                color: Theme.text;
+                vertical-alignment: center;
             }
-            chevron-btn := Rectangle {
-                width: 26px;
-                height: parent.height;
-                background: touch-chevron.has-hover || Theme.focus-ring(focus-chevron.has-focus) ? Theme.hover : transparent;
-                border-width: Theme.focus-ring(focus-chevron.has-focus) ? 2px : 0px;
-                border-color: Theme.focus;
-                accessible-role: button;
-                accessible-label: @tr("Import options");
-                accessible-action-default => { focus-chevron.focus(); import-menu.show(); KeyboardFocus.focus-checked(); }
-                Tooltip { TooltipText { text: @tr("Import options"); } }
-                Image {
-                    x: (parent.width - self.width) / 2;
-                    y: (parent.height - self.height) / 2;
-                    width: 12px;
-                    height: 12px;
-                    source: @image-url("icons/chevron-down.svg");
-                    colorize: Theme.text;
-                }
-                focus-chevron := ActionFocus { opens-menu: true; activated => { import-menu.show(); KeyboardFocus.focus-checked(); } }
-                touch-chevron := TouchArea {
-                    mouse-cursor: pointer;
-                    clicked => { focus-chevron.focus(); import-menu.show(); KeyboardFocus.focus-checked(); }
-                }
+            Image {
+                width: 12px;
+                height: 12px;
+                y: (parent.height - self.height) / 2;
+                source: @image-url("icons/chevron-down.svg");
+                colorize: Theme.text;
             }
+        }
+        focus-import := ActionFocus { opens-menu: true; activated => { import-menu.show(); KeyboardFocus.focus-checked(); } }
+        touch-import := TouchArea {
+            mouse-cursor: pointer;
+            clicked => { focus-import.focus(); import-menu.show(); KeyboardFocus.focus-checked(); }
         }
     }
 
@@ -705,7 +672,7 @@ export component LibraryPage inherits PageLayout {
                 Text { text: @tr("Add keymap: "); color: Theme.text; vertical-alignment: center; }
                 Button { text: @tr("Blank"); primary: false; icon: @image-url("icons/plus.svg"); colorize-icon: true; clicked => { KeymapLibrary.open-create(KeymapSource.empty, 0); } }
                 for name[index] in KeymapLibrary.bundled-names: Button { text: name; icon: @image-url("icons/plus.svg"); colorize-icon: true; clicked => { KeymapLibrary.open-create(KeymapSource.bundled, index); } }
-                ImportSplitButton {}
+                ImportMenuButton {}
             }
         }
     }
@@ -735,7 +702,7 @@ export component LibraryPage inherits PageLayout {
                                     HorizontalLayout { spacing: Theme.space-m; alignment: end;
                                         for name[index] in KeymapLibrary.bundled-names: VerticalLayout { alignment: center; Button { text: name; primary: AppState.keyboard-selected; icon: @image-url("icons/plus.svg"); colorize-icon: true; clicked => { KeymapLibrary.open-create(KeymapSource.bundled, index); } } }
                                         VerticalLayout { alignment: center; Button { text: @tr("Blank"); icon: @image-url("icons/plus.svg"); colorize-icon: true; clicked => { KeymapLibrary.open-create(KeymapSource.empty, 0); } } }
-                                        VerticalLayout { alignment: center; ImportSplitButton {} }
+                                        VerticalLayout { alignment: center; ImportMenuButton {} }
                                     }
                                 }
                                 SetupStep { number: 3; title: @tr("Press Start at the top to apply it"); }

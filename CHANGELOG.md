@@ -5,7 +5,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 New entries go under `[Unreleased]`; `cargo release` turns it into a dated version section.
 
 ## [Unreleased]
-- Added keymap import (split-button to import from a `.json` file or paste JSON) and export (in each keymap card's actions menu) in the Keymap Library.
+- Added keymap import (**Import** menu button to import from a `.json` file or paste JSON) and export (in each keymap card's actions menu) in the Keymap Library.
 - Focus-switching (including tab switches/closes, moving windows across desktops, and custom `kde:` shortcuts), Paste, shell command, and clipboard-backed text actions triggered right after Copy or Cut — including steps inside macros — now wait briefly (up to 200 ms with live clipboard-owner detection on Wayland data-control, GNOME Shell extension v6+, X11 XFixes, and Windows, releasing early as soon as the clipboard updates, or 100 ms fallback elsewhere) so the focused app finishes writing to the clipboard before losing focus or being pasted.
 - `Control` is now accepted as a case-insensitive alias for `Ctrl` in triggers and action chords and normalized to `Ctrl` when saved.
 - Fixed pressing Enter in the ActionPicker trigger/action input field not applying the value and closing the dialog.
