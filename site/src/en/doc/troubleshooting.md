@@ -16,13 +16,14 @@ description: How to diagnose and fix issues with starting the mapper, keymaps, l
 If you see a missing `VCRUNTIME140.dll` error or a **SmartScreen** warning on first launch, see [Installing on Windows](./installation#windows).
 :::
 
-### Remappings don't work after logging in or launching the app {#autostart}
+### The mapper doesn't start automatically at login or app launch {#autostart}
 
-1. Open the Tecloid window and check the button in the top-right corner: if it says [Start], the mapper is stopped — click it
-2. To have everything start automatically at login, check two separate settings (see [Configuring autostart](./interface#autostart)):
-   - **Settings → Main → Launch at login** — starts the app itself in the background
-   - **Settings → Mapper → Start the mapper when the application launches** — turns on key interception as soon as Tecloid starts
-3. Check the top bar of the window to make sure the intended keymap is active
+To have Tecloid and key interception start on their own, check two separate settings (see [Configuring autostart](./interface#autostart)):
+
+- **Settings → Main → Launch at login** — starts the app itself in the background in the system tray
+- **Settings → Mapper → Start the mapper when the application launches** — turns on key interception as soon as Tecloid starts
+
+To start the mapper manually, click [Start] in the top-right corner of the window (or **Mapper on / off** in the tray menu).
 
 ### A keyboard or mouse is missing from the device list, or says “No access” {#device-list}
 
@@ -30,7 +31,7 @@ On Windows, individual devices aren't selected — use the **Intercept all keybo
 
 On Linux, open **Settings → Mapper → Devices → Select devices…**:
 
-- If the device isn't listed on the **Keyboards** or **Mice** tab, switch to **All devices** and expand **Other devices** at the bottom. Touchscreens, drawing tablets, and gamepads aren't intercepted by the mapper
+- If the device isn't in the main list, expand **Other devices** at the bottom of the **All devices** tab (opened by default — if you're on **Keyboards** or **Mice**, switch to **All devices** first). Touchscreens, drawing tablets, and gamepads aren't intercepted by the mapper
 - **No access · Install rules** — udev permissions aren't configured. If you installed from the archive, run `./install-linux.sh permissions`; if you installed from `.deb`, `.rpm`, or `.pkg.tar.zst`, reinstall the package
 - **No access · Check session** — the udev rule is installed, but access is only granted to an active local graphical session (via `uaccess`), not a remote connection or another user's session
 - **No access · Outside Tecloid rules** — udev hasn't tagged the device as a keyboard, mouse, touchpad, or HID keyboard, so it needs a custom udev rule
