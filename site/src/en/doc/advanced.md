@@ -45,7 +45,7 @@ If a keymap contains multiple enabled rules with the same trigger, Tecloid check
 
 That's why a specific conditional rule (for example, one restricted to the English layout) must be placed **above** a general rule with the condition set to **Always** for the same trigger — otherwise the general rule matches first and the next one is never reached.
 
-There is one exception to list order: rules that specify a particular modifier side (such as `ControlLeft`) always take priority over rules with a generic modifier (`Control`), regardless of where they sit in the list.
+There is one exception to list order: rules that specify a particular modifier side (such as `ControlLeft`) always take priority over rules with a generic modifier (`Ctrl`), regardless of where they sit in the list.
 
 ### Conditions
 
