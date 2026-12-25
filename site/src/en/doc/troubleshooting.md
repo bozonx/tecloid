@@ -136,7 +136,7 @@ Check the key on the **Layers** tab (and under **Extra keys** below the visual k
 Two rule options can delay a short press:
 
 1. **A “Double-tap action” is set.** A single press waits for the **Double-tap window** (200 ms by default) unless another key is pressed first. Set it to **Not set** if you don't need a double tap, or shorten the interval in the rule's advanced options ([details](./advanced#double-tap))
-2. **Tap and hold share the same key.** When a key has both a short press and a hold action or layer, the short press fires **on release** rather than on press
+2. **Tap and hold share the same key.** When a key has both a short press and a hold action or layer, the mapper cannot tell at key-down whether you will release it right away or keep holding it. The short press therefore fires **when you release the key** rather than on key-down — the delay is only how long you physically hold the key, not the hold threshold (this applies in every hold-recognition mode; [details](./advanced#hold-threshold))
 
 ### A built-in macro skips steps or fires without its modifier {#macro-timing}
 
