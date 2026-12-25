@@ -195,27 +195,13 @@ impl Engine {
         let mut chord_rules = Vec::new();
         // Specific physical triggers take priority over side-neutral alternatives.
         let mut source_rules: Vec<_> = cfg.rules.iter().collect();
-        source_rules.sort_by_key(|rule| {
-            rule.key.split('+').filter(|key| {
-                crate::config::key_catalog::TRIGGER_MODIFIERS.contains(key)
-            }).count()
-        });
+        source_rules
+            .sort_by_key(|rule| crate::config::key_catalog::trigger_generic_modifier_count(&rule.key));
         let mut expanded_rules = Vec::new();
         for rule in source_rules {
-            let Some(parts) = crate::config::key_catalog::trigger_keys(&rule.key) else {
+            let Some(variants) = crate::config::key_catalog::expand_trigger(&rule.key) else {
                 continue;
             };
-            let mut variants = vec![Vec::new()];
-            for part in parts {
-                variants = variants.into_iter().flat_map(|prefix| {
-                    crate::config::key_catalog::trigger_alternatives(part)
-                        .into_iter().map(move |key| {
-                            let mut keys = prefix.clone();
-                            keys.push(key);
-                            keys
-                        })
-                }).collect();
-            }
             for keys in variants {
                 let mut expanded = rule.clone();
                 expanded.key = keys.join("+");
@@ -243,7 +229,7 @@ impl Engine {
             };
             let key = keys[0];
             use crate::config::model::HoldBehavior;
-            let behavior = r.hold_behavior.unwrap_or({
+            let raw_behavior = r.hold_behavior.unwrap_or({
                 if !r.long_hold_action.is_empty() {
                     HoldBehavior::Action
                 } else if !r.layer_id.is_empty() {
@@ -252,10 +238,11 @@ impl Engine {
                     HoldBehavior::None
                 }
             });
-            let behavior = if !in_development && behavior == HoldBehavior::Action {
+            let hidden_long_hold = !in_development && raw_behavior == HoldBehavior::Action;
+            let behavior = if hidden_long_hold {
                 HoldBehavior::None
             } else {
-                behavior
+                raw_behavior
             };
             let long_hold = if behavior == HoldBehavior::Action {
                 resolve(&r.long_hold_action, &format!("long hold for {}", r.key))
@@ -335,17 +322,24 @@ impl Engine {
                 _ => None,
             };
 
-            // Fully transparent rule — skip registration so the key passes
-            // straight through the kernel → uinput grab.
-            if layer_id.is_none()
+            let hidden_tap = matches!(&r.tap_action, ActionSpec::Action(s) if hidden(s));
+            let hidden_hold_action = matches!(&r.hold_action, ActionSpec::Action(s) if hidden(s));
+            let hidden_double_tap = keys.len() == 1
+                && !r.double_tap_action.is_empty()
+                && hidden(&r.double_tap_action);
+            let passthrough = layer_id.is_none()
                 && matches!(tap, TapMode::Native | TapMode::NativeChord(_))
                 && (matches!(hold, HoldOutputMode::Native)
                     || (keys.len() > 1 && matches!(hold_action, ActionSpec::Native)))
                 && double_tap.is_none()
-                && long_hold.is_none()
+                && long_hold.is_none();
+            // A rule that only became transparent because experimental actions
+            // were stripped in stable mode must not shadow a later rule.
+            if passthrough
+                && (hidden_tap || hidden_hold_action || hidden_double_tap || hidden_long_hold)
             {
                 log::debug!(
-                    "[mapper] rule {:?}: tap=native, hold=native, no double-tap — skipped (passthrough)",
+                    "[mapper] rule {:?}: all actions hidden in stable mode — skipped",
                     r.key
                 );
                 continue;
@@ -375,6 +369,7 @@ impl Engine {
                 && long_hold.is_none())
             .then_some(hold_timeout * 2);
             let entry = RuleEntry {
+                passthrough,
                 // A modifier that stays itself when held types capitals in
                 // rolls (Shift released just before the letter) only when
                 // any other key commits the hold; permissive hold would fire
@@ -421,6 +416,29 @@ impl Engine {
                 rules.entry(key).or_insert_with(Vec::new).push(entry);
             }
         }
+
+        // Trailing passthrough rules have no later rule to override — drop them
+        // so untouched keys stay unregistered and pass straight through.
+        rules.retain(|_, entries| {
+            while entries.last().is_some_and(|entry| entry.passthrough) {
+                entries.pop();
+            }
+            !entries.is_empty()
+        });
+        let mut has_later_chord = HashSet::new();
+        let mut keep_chord = vec![false; chord_rules.len()];
+        for (index, (keys, entry)) in chord_rules.iter().enumerate().rev() {
+            let mut canonical = keys.clone();
+            canonical.sort_unstable();
+            if entry.passthrough {
+                keep_chord[index] = has_later_chord.contains(&canonical);
+            } else {
+                has_later_chord.insert(canonical);
+                keep_chord[index] = true;
+            }
+        }
+        let mut keep_chord = keep_chord.into_iter();
+        chord_rules.retain(|_| keep_chord.next().unwrap_or(false));
 
         let mut layer_maps: HashMap<String, HashMap<KeyCode, CompiledAction>> = HashMap::new();
         let mut layer_hold_mods: HashMap<String, HashSet<KeyCode>> = HashMap::new();

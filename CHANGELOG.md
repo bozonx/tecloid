@@ -7,6 +7,8 @@ New entries go under `[Unreleased]`; `cargo release` turns it into a dated versi
 ## [Unreleased]
 - `Control` is now accepted as a case-insensitive alias for `Ctrl` in triggers and action chords and normalized to `Ctrl` when saved.
 - Fixed pressing Enter in the ActionPicker trigger/action input field not applying the value and closing the dialog.
+- Native passthrough rules (without a tap/hold action or layer) placed above another rule for the same trigger now act as conditional exceptions instead of being dropped during compilation.
+- Rule overlap and shadowing diagnostics now expand side-neutral modifier triggers (`Ctrl`, `Shift`, `Alt`, `Meta`) using the mapper's priority order and compare keyboard layout conditions case-insensitively.
 
 ## [0.6.0] - 2026-12-24
 - Linux Bluetooth and other input devices without udev `by-id`/`by-path` symlinks are now stored by stable hardware identity (`evdev:` id) instead of raw `/dev/input/eventN` paths, so they stay selected and reconnect automatically after sleeping or power-cycling.

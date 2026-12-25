@@ -51,6 +51,10 @@ pub(super) enum HoldOutputMode {
 
 #[derive(Clone)]
 pub(super) struct RuleEntry {
+    /// True when the rule performs no remapping (native tap and hold, no layer,
+    /// double-tap or long-hold). Kept only when a later rule shares the trigger,
+    /// so an earlier conditional rule can act as a native passthrough exception.
+    pub(super) passthrough: bool,
     pub(super) tap_decision: crate::mapper::config::TapDecision,
     pub(super) tap: TapMode,
     pub(super) layer_id: Option<String>,

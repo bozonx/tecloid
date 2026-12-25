@@ -103,6 +103,7 @@ fn transitions(out: &[EngineOutput]) -> Vec<(KeyCode, bool)> {
 
 fn rule_with_apps(whitelist: Option<Vec<String>>, blacklist: Option<Vec<String>>) -> RuleEntry {
     RuleEntry {
+        passthrough: false,
         tap_decision: TapDecision::PermissiveHold,
         tap: TapMode::Native,
         layer_id: None,

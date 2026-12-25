@@ -929,6 +929,7 @@ impl Engine {
                         rule_passes_apps(rule, ctx) && rule_passes_conditions(rule, ctx)
                     }
                 })
+                .filter(|rule| !rule.passthrough)
                 .cloned()
         })
     }

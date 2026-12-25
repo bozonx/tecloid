@@ -433,6 +433,16 @@ pub fn valid_trigger(value: &str) -> bool {
 /// Side-neutral modifier names accepted in rule triggers.
 pub const TRIGGER_MODIFIERS: &[&str] = &["Shift", "Ctrl", "Alt", "Meta"];
 
+/// Number of side-neutral modifiers (`Shift`, `Ctrl`, `Alt`, `Meta`) in a trigger.
+/// Rules with fewer side-neutral modifiers take priority over more generic ones.
+pub fn trigger_generic_modifier_count(value: &str) -> usize {
+    value
+        .split('+')
+        .map(str::trim)
+        .filter(|key| TRIGGER_MODIFIERS.contains(key))
+        .count()
+}
+
 /// Physical alternatives for a side-neutral trigger modifier.
 pub fn trigger_alternatives(key: &str) -> Vec<&str> {
     match key {
@@ -442,6 +452,26 @@ pub fn trigger_alternatives(key: &str) -> Vec<&str> {
         "Meta" => vec!["MetaLeft", "MetaRight"],
         _ => vec![key],
     }
+}
+
+/// Expand a trigger into all concrete physical key combinations by replacing
+/// side-neutral modifiers with their left/right alternatives.
+pub fn expand_trigger(value: &str) -> Option<Vec<Vec<&str>>> {
+    let parts = trigger_keys(value)?;
+    let mut variants = vec![Vec::new()];
+    for part in parts {
+        variants = variants
+            .into_iter()
+            .flat_map(|prefix| {
+                trigger_alternatives(part).into_iter().map(move |key| {
+                    let mut keys = prefix.clone();
+                    keys.push(key);
+                    keys
+                })
+            })
+            .collect();
+    }
+    Some(variants)
 }
 
 /// Trigger components, preserving side-neutral modifier names.
