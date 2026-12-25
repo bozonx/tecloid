@@ -349,7 +349,7 @@ export component SaveSplitButton inherits Rectangle {
 /// Menu button for importing a keymap from a file or pasted JSON.
 component ImportMenuButton inherits Rectangle {
     height: Theme.control-height-l;
-    width: import-label.preferred-width + 2 * Theme.space-l;
+    width: import-label.preferred-width;
     horizontal-stretch: 0;
 
     Rectangle {
@@ -663,13 +663,19 @@ export component LibraryPage inherits PageLayout {
                     }
                 }
             }
+            if root.compact: Text {
+                row: 1; col: 0;
+                text: @tr("Add keymap: ");
+                color: Theme.text;
+                vertical-alignment: center;
+            }
             HorizontalLayout {
-                row: root.compact ? 1 : 0;
+                row: root.compact ? 2 : 0;
                 col: root.compact ? 0 : 1;
                 horizontal-stretch: 0;
                 alignment: start;
                 spacing: Theme.space-m;
-                Text { text: @tr("Add keymap: "); color: Theme.text; vertical-alignment: center; }
+                if !root.compact: Text { text: @tr("Add keymap: "); color: Theme.text; vertical-alignment: center; }
                 Button { text: @tr("Blank"); primary: false; icon: @image-url("icons/plus.svg"); colorize-icon: true; clicked => { KeymapLibrary.open-create(KeymapSource.empty, 0); } }
                 for name[index] in KeymapLibrary.bundled-names: Button { text: name; icon: @image-url("icons/plus.svg"); colorize-icon: true; clicked => { KeymapLibrary.open-create(KeymapSource.bundled, index); } }
                 ImportMenuButton {}
