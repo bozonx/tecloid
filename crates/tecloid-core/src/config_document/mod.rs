@@ -2,7 +2,7 @@
 //!
 //! Global settings live in `config.json`; the current keyboard layout
 //! stays in memory. Saved keymaps live in the user
-//! library (`keymaps/<name>.json`, id `user:<name>`).
+//! library (`keymaps/<name>.tecloid-keymap`, id `user:<name>`).
 //!
 //! Both formats are described in [`crate::config::settings`] and
 //! [`crate::config::keymap_file`].
@@ -937,7 +937,7 @@ mod tests {
     fn settings_edit_leaves_keymap_alone() {
         let (_dir, mut document) = document(json!({}), KEYMAP);
         let keymap_before =
-            fs::read_to_string(document.paths.keymaps_dir().join("Test.json")).unwrap();
+            fs::read_to_string(document.paths.keymap_path("Test").unwrap()).unwrap();
         document
             .update_settings(|settings| {
                 settings.input_device_paths = vec!["/dev/input/by-id/other".into()]
@@ -958,7 +958,7 @@ mod tests {
         assert_eq!(saved["settings"]["interface"]["locale"], "en");
         assert!(saved.get("rules").is_none());
         assert_eq!(
-            fs::read_to_string(document.paths.keymaps_dir().join("Test.json")).unwrap(),
+            fs::read_to_string(document.paths.keymap_path("Test").unwrap()).unwrap(),
             keymap_before
         );
     }

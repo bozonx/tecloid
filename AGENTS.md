@@ -16,10 +16,10 @@ system tray.
 - Supported targets: **KDE Plasma 6 on Wayland** (primary), **GNOME on
   Wayland** (Shell extension) and **Cinnamon on X11** (Linux Mint; generic X11
   backends). Windows has a mapper backend. macOS is outside this release’s support scope. Matrix: [`docs/platforms.md`](docs/platforms.md).
-- **Formats are frozen from 0.5.0 on.** Users of 0.5.0 and later have
+- **Formats are frozen from 0.8.0 on.** Users of 0.8.0 and later have
   `config.json` files and keymaps on disk; never break them (see
-  [Compatibility contract](#compatibility-contract)). 0.4.0 had no users; its
-  format is not supported.
+  [Compatibility contract](#compatibility-contract)). Earlier pre-0.8.0 formats
+  are not supported.
 
 Stack: Rust edition 2024 (MSRV 1.95, toolchain in `rust-toolchain.toml`), Cargo
 workspace, Slint **=1.19.1** with winit 0.30, `ksni`, `evdev`/`uinput`, `zbus`,

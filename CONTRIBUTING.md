@@ -19,7 +19,7 @@ Please open an issue first to discuss the design before investing time in a larg
 change, especially if it involves:
 
 - changes to the on-disk `config.json` or keymap formats (formats are frozen
-  from `0.5.0` onward — see [docs/config-format.md](docs/config-format.md));
+  from `0.8.0` onward — see [docs/config-format.md](docs/config-format.md));
 - renaming or removing action IDs, CLI commands, IPC messages, or settings;
 - changing defaults that affect input timing or tap/hold behaviour;
 - adding new crate dependencies (keep in mind [deny.toml](deny.toml) and

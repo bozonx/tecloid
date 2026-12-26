@@ -99,7 +99,7 @@ and appearance checks.
 ## Configuration flow
 
 ```
-config.json + keymaps/*.json
+config.json + keymaps/*.tecloid-keymap
         │ readers (config/)
         ▼
 ConfigDocument ── transaction() ──► save (storage.rs, atomic, 0600)
@@ -124,7 +124,7 @@ RuntimeConfig { MapperConfig, menus, … } ──► mapper::runtime ──► e
   (`RefCell already borrowed` panic).
 - Settings auto-save (choices immediately, text after 500 ms). Keymaps are
   written to the library only on explicit save; the editor works on an in-memory
-  working copy. Library JSON files and `config.json` are watched; a fixed load
+  working copy. Library keymap files (`*.tecloid-keymap`) and `config.json` are watched; a fixed load
   error is picked up automatically.
 - The running mapper uses the menus from the `RuntimeConfig` snapshot passed with
   its rules; a failed context switch keeps the old rules and menus.

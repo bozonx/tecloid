@@ -6,7 +6,7 @@ description: How to create, edit, activate, and transfer a Tecloid keymap.
 
 ## What Is a Keymap {#overview}
 
-Each keymap is stored in its own JSON file, `<keymap name>.json`. It contains your [rules](./rules), [layers](./layers), [emoji pages](./emoji), and [quick action pages](./quick-actions) — everything you configure while editing a keymap in the application.
+Each keymap is stored in its own JSON file, `<keymap name>.tecloid-keymap`. It contains your [rules](./rules), [layers](./layers), [emoji pages](./emoji), and [quick action pages](./quick-actions) — everything you configure while editing a keymap in the application.
 
 ::: info ℹ️
 [Application settings](./settings) — such as selected input devices, key timing, language, and theme — are stored separately and are not included in keymap files.
@@ -29,7 +29,7 @@ At the top of the page is the bar for adding a new keymap:
 
 - **Blank** — creates an empty keymap from scratch
 - **Left Hand Control** — creates the ready-made [Left Hand Control by Ivan K](./lhc) (LHC) keymap
-- **Import** — opens a menu with **From file…** (imports a `.json` file) and **Paste JSON…** (if someone shared a keymap as text)
+- **Import** — opens a menu with **From file…** (imports a `.tecloid-keymap` file) and **Paste JSON…** (if someone shared a keymap as text)
 
 When creating a keymap, you enter a name and an optional description, and the new keymap opens right away in the editor on the [Rules](./rules) tab. If your library was empty, the newly created keymap immediately becomes active.
 
@@ -43,7 +43,7 @@ Below is a numbered list of keymaps loaded from the `keymaps` folder. Each card 
 - **Content summary** — number of rules, layers, emoji pages, and quick action pages
 - **[Activate] button** / **Active** badge — activates the keymap so the mapper uses it
 - **Edit** (or double-click the card) — opens the keymap in the editor and displays the **Open for editing** badge on the card
-- **`…` menu** — contains **Duplicate…**, **Export…** (saves a copy of the keymap to a `.json` file in a chosen location), and **Delete…** (deletes the keymap file from disk after confirmation)
+- **`…` menu** — contains **Duplicate…**, **Export…** (saves a copy of the keymap to a `.tecloid-keymap` file in a chosen location), and **Delete…** (deletes the keymap file from disk after confirmation)
 
 ### Keymap Editor Bar {#editor}
 
@@ -99,7 +99,7 @@ You don't have to stop at two keymaps. Alongside your main keymap, it's handy to
 
 To move a keymap to another computer or share it with friends:
 
-- **On the source computer** — save the keymap in the editor if it has unsaved changes, then choose **Export…** in its card's `…` menu (or copy the `.json` file directly from the [keymaps folder](#folder))
+- **On the source computer** — save the keymap in the editor if it has unsaved changes, then choose **Export…** in its card's `…` menu (or copy the `.tecloid-keymap` file directly from the [keymaps folder](#folder))
 - **On the target computer** — click **Import** on the **Keymaps** page and choose **From file…** (or **Paste JSON…** if the keymap was shared as text). You can also place the file into the [keymaps folder](#folder) manually and click [Refresh]
 
 If the keymap uses **Activate keymap N** actions, check the keymap order in the new library.

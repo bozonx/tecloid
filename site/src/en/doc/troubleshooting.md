@@ -61,8 +61,8 @@ Open **Settings → Mapper** and check the status card at the top of the page as
 
 Check the path in **Settings → Main → Paths → Keymaps folder**:
 
-- Changing the keymaps folder doesn't move existing files automatically — Tecloid immediately reads keymaps from the newly chosen folder. Switch back to the previous folder (see [Where keymaps are stored](./keymaps#folder) for default paths) or copy your `.json` files into the new folder manually
-- If you added keymap files manually, check their names and extension: Tecloid only loads `.json` files with valid names (no control characters and not starting with a dot). Tecloid never overwrites a corrupted JSON file, so fix its syntax before loading it
+- Changing the keymaps folder doesn't move existing files automatically — Tecloid immediately reads keymaps from the newly chosen folder. Switch back to the previous folder (see [Where keymaps are stored](./keymaps#folder) for default paths) or copy your `.tecloid-keymap` files into the new folder manually
+- If you added keymap files manually, check their names and extension: Tecloid only loads `.tecloid-keymap` files with valid names (no control characters and not starting with a dot). Tecloid never overwrites a corrupted JSON file, so fix its syntax before loading it
 
 ### Changes to a keymap aren't taking effect {#keymap-assignment}
 
