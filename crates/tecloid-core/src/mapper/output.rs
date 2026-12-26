@@ -3481,8 +3481,10 @@ mod tests {
     fn edit_shortcut_suppresses_unwanted_held_shift_and_respects_right_ctrl() {
         let mut sink = FakeSink::default();
         let mut effects = FakeEffects::default();
+        // Use a Ctrl-only command that does not depend on the focused window
+        // (terminals skip Undo, which would make the test depend on host focus).
         let mut buf = vec![EngineOutput::EditShortcut {
-            command: crate::mapper::shortcuts::EditCommand::Undo,
+            command: crate::mapper::shortcuts::EditCommand::ZoomOut,
             held: vec![KeyCode::KEY_RIGHTCTRL, KeyCode::KEY_LEFTSHIFT],
             mod_delay: Duration::ZERO,
         }];
@@ -3506,13 +3508,13 @@ mod tests {
         let mut sink = FakeSink::default();
         let mut effects = FakeEffects::default();
         let mut buf = vec![EngineOutput::EditShortcut {
-            command: crate::mapper::shortcuts::EditCommand::Undo,
+            command: crate::mapper::shortcuts::EditCommand::ZoomOut,
             held: vec![KeyCode::KEY_LEFTALT, KeyCode::KEY_LEFTMETA],
             mod_delay: Duration::ZERO,
         }];
         flush_out_with(&mut sink, &mut effects, &mut buf).unwrap();
         let events: Vec<_> = sink.batches.iter().flat_map(|b| key_events(b)).collect();
-        // Alt and Meta are masked and released before Ctrl+Z and restored afterwards.
+        // Alt and Meta are masked and released before Ctrl+- and restored afterwards.
         assert_eq!(sink.masked_releases, 1);
         assert_eq!(
             &events[..2],
