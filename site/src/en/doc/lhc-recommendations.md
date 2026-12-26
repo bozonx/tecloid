@@ -111,7 +111,11 @@ These can also be remapped if you find you don't use them:
 To remap these keys, you can either add individual rules on the **Rules** page, or create your own layer, assign it to the `App` key, and populate it with both your new actions and standard shortcuts like `Ctrl+KeyF`, `Ctrl+KeyR`, and so on.
 :::
 
-See also the author's [`Ctrl` layer recommendations](#ctrl-recommendations).
+::: warning ⚠️
+When remapping, keep in mind that the `App` key is on the physical `MetaLeft` key, so triggers will look like this: `MetaLeft+KeyQ`.
+:::
+
+See also the [`Ctrl` layer recommendations](#ctrl-recommendations) from the author of LHC.
 
 ## Recommendations for the English Layout {#english-layout}
 
