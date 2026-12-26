@@ -29,7 +29,7 @@ Below, **Tecloid** is compared with the main alternatives — **Kanata / KMonad*
 
 ### Tecloid vs Kanata and KMonad
 
-**KMonad** pioneered bringing QMK-style software layers and tap-hold to standard keyboards (Tecloid's author originally built the first version of [Left Hand Control](./lhc) on KMonad), and **Kanata** evolved those ideas into a fast, modern Rust daemon across Linux, Windows, and macOS.
+**KMonad** popularized QMK-style software layers and tap-hold for standard keyboards (Tecloid's author originally built the first version of [Left Hand Control](./lhc) on KMonad), and **Kanata** evolved those ideas into a fast, modern Rust daemon across Linux, Windows, and macOS.
 
 - **Where Kanata (and KMonad) shine:** Tiny headless daemon footprint, macOS support, simultaneous key chords (`defchords` in Kanata), low-level conditional branching (`fork`, `defoverrides`, dynamic macros), and a TCP server for external companion scripts.
 - **Why users pick Tecloid:**
