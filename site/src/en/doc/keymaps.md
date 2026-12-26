@@ -69,7 +69,7 @@ The mapper uses only one keymap at a time; for it to take effect, you must activ
 - **Remember to start the mapper.** Even with the right keymap activated, nothing will happen if the mapper is stopped — click [Start] in the top bar
 - **No need to restart the mapper** when switching the active keymap or editing it — everything updates live, and changes to the active keymap apply immediately even before you save. You can also start the mapper without an active keymap (as long as at least one input device is selected): as soon as you create or activate a keymap, it takes effect right away
 
-If something isn't working, check the common causes in [Keymap changes aren't taking effect](./troubleshooting#keymap-assignment).
+If something isn't working, check the common causes in [Keymap changes aren't taking effect](./troubleshooting#changes-not-applied).
 
 ### Saving, Experimenting, and Duplicating {#save}
 
@@ -112,7 +112,7 @@ If you plan to reinstall your operating system, remember to back up your keymaps
 To keep your keymaps backed up or synced easily across computers, change the keymaps folder path in Settings to a folder managed by a file-sync tool such as Syncthing or similar.
 :::
 
-### External Changes to Keymap Files {#external-keymap-changes}
+### External Changes to Keymap Files {#external-changes}
 
 Tecloid does not watch the `keymaps` folder automatically, but you don't need to restart the app or mapper after copying or syncing files:
 

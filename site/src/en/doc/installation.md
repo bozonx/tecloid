@@ -10,7 +10,7 @@ Quick jump:
 
 - [Linux](#linux)
 - [Windows](#windows)
-- [Updating and uninstalling](#update-and-uninstall)
+- [Updating and uninstalling](#update-uninstall)
 - [OS support and limitations](./os-support)
 
 ## Linux {#linux}
@@ -23,7 +23,7 @@ Download the package for your distribution from the [releases page](https://gith
 | Fedora | `tecloid-*.x86_64.rpm` | `sudo dnf install ./tecloid-*.rpm` |
 | openSUSE | `tecloid-*.x86_64.rpm` | `sudo zypper install ./tecloid-*.rpm` |
 | Arch Linux, EndeavourOS, CachyOS, Manjaro | `tecloid-*.pkg.tar.zst` | `sudo pacman -U ./tecloid-*.pkg.tar.zst` |
-| Bazzite, Fedora Silverblue / Kinoite, and others | `tecloid-*-linux-x86_64.tar.gz` | See [Installing from the archive](#install-from-archive) |
+| Bazzite, Fedora Silverblue / Kinoite, and others | `tecloid-*-linux-x86_64.tar.gz` | See [Installing from the archive](#archive) |
 
 The `.deb`, `.rpm`, and `.pkg.tar.zst` packages automatically configure input device permissions — no reboot is required.
 
@@ -31,7 +31,7 @@ For [GNOME](#gnome), as well as for [X11](#x11) when installing from the archive
 
 For the list of tested distributions and desktop environments, see [OS Support and Limitations](./os-support).
 
-### Installing from the archive (.tar.gz) {#install-from-archive}
+### Installing from the archive (.tar.gz) {#archive}
 
 Extract `tecloid-*-linux-x86_64.tar.gz` and run from the extracted folder:
 
@@ -97,7 +97,7 @@ What to keep in mind on first launch:
 
 For platform details and limitations on Windows, see [OS Support and Limitations](./os-support#windows-limitations).
 
-## Updating and uninstalling {#update-and-uninstall}
+## Updating and uninstalling {#update-uninstall}
 
 - **Linux (`.deb`, `.rpm`, `.pkg.tar.zst`):** update and uninstall using your regular package manager.
 - **Linux (`.tar.gz`):** to update, quit Tecloid and run `./install-linux.sh` from the new release archive. To uninstall, run:

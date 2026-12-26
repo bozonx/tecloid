@@ -1,5 +1,5 @@
 ---
-title: Сравнение Tecloid с KMonad, Kanata, keyd, Input Remapper, AutoHotkey и QMK / Vial
+title: Сравнение Tecloid с KMonad, Kanata, keyd, Input Remapper, AutoHotkey и QMK / Vial / ZMK
 description: Честное сравнение клавиатурного маппера Tecloid с Kanata, keyd, KMonad, xremap, Input Remapper, AutoHotkey, PowerToys и QMK / Vial / ZMK — GUI для Linux Wayland и Windows, слои, home row mods, ввод Unicode и сниппетов.
 ---
 # Сравнение Tecloid с KMonad, Kanata, keyd, Input Remapper, AutoHotkey и QMK / Vial / ZMK

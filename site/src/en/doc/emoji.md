@@ -8,7 +8,7 @@ The emoji menu isn't just for emoji — you can also use it to insert any other 
 
 Configure the emoji and symbol menu on the **Emoji** page of the keymap you have open for editing.
 
-You insert emoji and symbols through a popup, which you can [bind to open](#opening-emoji-popup) on any key combination.
+You insert emoji and symbols through a popup, which you can [bind to open](#open-popup) on any key combination.
 
 ![Tecloid 5×3 emoji popup menu](/media/feature-popups-poster.webp)
 
@@ -41,7 +41,7 @@ Each cell holds up to 64 KiB of UTF-8 text. A value containing only spaces is no
 The cell library mostly includes cross-platform color emoji. If you paste your own emoji, keep in mind that they may not be cross-platform and might not display on other operating systems.
 :::
 
-## Opening the emoji popup {#opening-emoji-popup}
+## Opening the emoji popup {#open-popup}
 
 To display the emoji picker popup, assign an action to open it to a rule, a layer key, or a quick action cell. These actions are under the "Tecloid" category:
 
@@ -62,7 +62,7 @@ The main area contains a 5×3 grid of buttons for picking an emoji on the curren
 
 Once you pick a cell, its contents are inserted into the window that was active before the popup opened — a text editor, browser, or any other program.
 
-How Tecloid types the chosen text is configured in [Settings → Mapper → Text input](./settings#text-input); for details, see [Text input](./advanced#text-input) on the advanced page. If a character isn't inserted, see [Troubleshooting](./troubleshooting#text-and-emoji-input).
+How Tecloid types the chosen text is configured in [Settings → Mapper → Text input](./settings#text-input); for details, see [Text input](./advanced#text-input) on the advanced page. If a character isn't inserted, see [Troubleshooting](./troubleshooting#text-input).
 
 ### Popup shortcuts
 

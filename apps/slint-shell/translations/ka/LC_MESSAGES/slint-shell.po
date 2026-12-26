@@ -17,12 +17,6 @@ msgstr "მოქმედება შენახულია"
 msgid "Cancel"
 msgstr "გაუქმება"
 
-msgid "Increase"
-msgstr "გაზრდა"
-
-msgid "Decrease"
-msgstr "შემცირება"
-
 msgid "Configuration loaded: {n} rule"
 msgid_plural "Configuration loaded: {n} rules"
 msgstr[0] "კონფიგურაცია ჩაიტვირთა: {n} წესი"
@@ -32,9 +26,6 @@ msgid "Configuration saved: {n} rule"
 msgid_plural "Configuration saved: {n} rules"
 msgstr[0] "კონფიგურაცია შენახულია: {n} წესი"
 msgstr[1] "კონფიგურაცია შენახულია: {n} წესი"
-
-msgid "Configuration unavailable: {}"
-msgstr "კონფიგურაცია მიუწვდომელია: {}"
 
 msgid "Delay: an integer from 1 to 10000 ms"
 msgstr "დაყოვნება: მთელი რიცხვი 1-დან 10000 ms-მდე"
@@ -51,17 +42,8 @@ msgstr "{}/{}"
 msgid "Enter non-empty text"
 msgstr "შეიყვანეთ არაცარიელი ტექსტი"
 
-msgid "Key {} only has conditional or layer rules; edit it in the full editor"
-msgstr "კლავიშს {} აქვს მხოლოდ პირობითი ან ფენის წესები; შეცვალეთ ის სრულ რედაქტორში"
-
 msgid "Keyboard"
 msgstr "კლავიატურა"
-
-msgid "Keyboard device"
-msgstr "კლავიატურის მოწყობილობა"
-
-msgid "Keyboard layout"
-msgstr "კლავიატურის განლაგება"
 
 msgid "Load a valid configuration before starting the mapper"
 msgstr "ჩატვირთეთ სწორი კონფიგურაცია მაპერის გაშვებამდე"
@@ -69,17 +51,11 @@ msgstr "ჩატვირთეთ სწორი კონფიგურა�
 msgid "Mapper is running"
 msgstr "მაპერი მუშაობს"
 
-msgid "Mapper is running: {}"
-msgstr "მაპერი მუშაობს: {}"
-
 msgid "Mapper is starting…"
 msgstr "მაპერი ეშვება…"
 
 msgid "Mapper is stopped"
 msgstr "მაპერი გაჩერებულია"
-
-msgid "Mapper is stopped: {}"
-msgstr "მაპერი გაჩერებულია: {}"
 
 msgid "Quick actions"
 msgstr "სწრაფი მოქმედებები"
@@ -96,41 +72,14 @@ msgstr "Tecloid-ის გახსნა"
 msgid "Mapper on / off"
 msgstr "მაპერის ჩართვა/გამორთვა"
 
-msgid "Switch to desktop {n}"
-msgstr "გადართვა სამუშაო მაგიდაზე {n}"
-
 msgid "Save"
 msgstr "შენახვა"
-
-msgid "Changes applied, but the mapper was not updated: {}"
-msgstr "ცვლილებები გამოყენებულია, მაგრამ მაპერი არ განახლდა: {}"
-
-msgid "Select a key to assign an action."
-msgstr "აირჩიეთ კლავიში მოქმედების მისანიჭებლად."
 
 msgid "Select an input device in the settings"
 msgstr "აირჩიეთ შეყვანის მოწყობილობა პარამეტრებში"
 
 msgid "Select a system action"
 msgstr "აირჩიეთ სისტემის მოქმედება"
-
-msgid "Spell popup process unavailable: {}"
-msgstr "Spell-ის ამომხტარი ფანჯრების პროცესი მიუწვდომელია: {}"
-
-msgid "Spell worker is not running"
-msgstr "Spell-ის სამუშაო პროცესი არ არის გაშვებული"
-
-msgid "Spell worker is restarting"
-msgstr "Spell-ის სამუშაო პროცესი გადაიტვირთება"
-
-msgid "Spell worker: restart limit exceeded (3 per minute)"
-msgstr "Spell-ის სამუშაო პროცესი: გადატვირთვების ლიმიტი გადაჭარბებულია (3 წუთში)"
-
-msgid "Spell worker: {}"
-msgstr "Spell-ის სამუშაო პროცესი: {}"
-
-msgid "Stop capture"
-msgstr "ჩაწერის შეწყვეტა"
 
 msgid "System"
 msgstr "სისტემა"
@@ -163,15 +112,6 @@ msgstr "მუქი"
 msgid "Light"
 msgstr "ნათელი"
 
-msgid "Refresh devices"
-msgstr "მოწყობილობების განახლება"
-
-msgid "Mouse device path"
-msgstr "მაუსის მოწყობილობის ბილიკი"
-
-msgid "General"
-msgstr "ზოგადი"
-
 msgid "Appearance"
 msgstr "გარეგნობა"
 
@@ -180,9 +120,6 @@ msgstr "ენა"
 
 msgid "Automatic"
 msgstr "ავტომატური"
-
-msgid "Key behavior"
-msgstr "კლავიშების ქცევა"
 
 msgid "Game mode"
 msgstr "თამაშის რეჟიმი"
@@ -205,9 +142,6 @@ msgstr "პარამეტრების დირექტორია: {}"
 msgid "Keymaps directory: {}"
 msgstr "Keymap დირექტორია: {}"
 
-msgid "Save settings"
-msgstr "პარამეტრების შენახვა"
-
 msgid "Settings saved"
 msgstr "პარამეტრები შენახულია"
 
@@ -220,41 +154,11 @@ msgstr "წესები"
 msgid "Remove"
 msgstr "ამოღება"
 
-msgid "Move up"
-msgstr "ზევით გადაადგილება"
-
-msgid "Move down"
-msgstr "ქვევით გადაადგილება"
-
 msgid "Enabled"
 msgstr "ჩართულია"
 
-msgid "Trigger key"
-msgstr "ტრიგერის ღილაკი"
-
 msgid "Tap action"
 msgstr "მოქმედება დაჭერისას"
-
-msgid "Layout conditions (comma separated)"
-msgstr "განლაგების პირობები (მძიმით გამოყოფილი)"
-
-msgid "App whitelist (comma separated)"
-msgstr "აპების თეთრი სია (მძიმით გამოყოფილი)"
-
-msgid "App blacklist (comma separated)"
-msgstr "აპების შავი სია (მძიმით გამოყოფილი)"
-
-msgid "Isolate"
-msgstr "იზოლირება"
-
-msgid "Hold for"
-msgstr "დაჭერის ხანგრძლივობა"
-
-msgid "Swallow tap"
-msgstr "მოკლე დაჭერის დაბლოკვა"
-
-msgid "Swallow hold"
-msgstr "ხანგრძლივი დაჭერის დაბლოკვა"
 
 msgid "New layer name"
 msgstr "ახალი ფენის სახელი"
@@ -262,34 +166,17 @@ msgstr "ახალი ფენის სახელი"
 msgid "Create layer"
 msgstr "ფენის შექმნა"
 
-msgid "Rules and triggers"
-msgstr "წესები და ტრიგერები"
-
-msgid "Define how physical keys activate layers or run actions."
-msgstr ""
-"განსაზღვრეთ, როგორ ააქტიურებენ ფიზიკური კლავიშები ფენებს ან აწარმოებენ "
-"მოქმედებებს."
-
 msgid "Add rule"
 msgstr "წესის დამატება"
 
 msgid "Not set"
 msgstr "არ არის დაყენებული"
 
-msgid "Layer (hold)"
-msgstr "ფენა (შეკავება)"
-
 msgid "Double-tap action"
 msgstr "ორმაგი დაჭერის მოქმედება"
 
-msgid "Hold button"
-msgstr "დაჭერილი ღილაკი"
-
 msgid "Default"
 msgstr "ნაგულისხმევი"
-
-msgid "Advanced"
-msgstr "გაფართოებული"
 
 msgid "Choose key"
 msgstr "აირჩიეთ კლავიში"
@@ -305,15 +192,6 @@ msgstr "გაფართოებული წესების პარა�
 
 msgid "Choose action"
 msgstr "აირჩიეთ მოქმედება"
-
-msgid "Ignore"
-msgstr "იგნორირება"
-
-msgid "On"
-msgstr "ჩართული"
-
-msgid "Off"
-msgstr "გამორთული"
 
 msgid "Clear"
 msgstr "გასუფთავება"
@@ -345,14 +223,8 @@ msgstr "დამატებითი კლავიშები"
 msgid "Edit"
 msgstr "რედაქტირება"
 
-msgid "Rename layer"
-msgstr "ფენის გადარქმევა"
-
 msgid "Duplicate layer"
 msgstr "ფენის დუბლირება"
-
-msgid "Edit layer key"
-msgstr "ფენის კლავიშის რედაქტირება"
 
 msgid "Name"
 msgstr "სახელი"
@@ -360,17 +232,11 @@ msgstr "სახელი"
 msgid "Description"
 msgstr "აღწერა"
 
-msgid "Transparent"
-msgstr "გამჭვირვალე"
-
 msgid "Swallow"
 msgstr "დაბლოკვა"
 
 msgid "Action"
 msgstr "მოქმედება"
-
-msgid "Action code"
-msgstr "მოქმედების კოდი"
 
 msgid "Enter a layer name"
 msgstr "შეიყვანეთ ფენის სახელი"
@@ -380,9 +246,6 @@ msgstr "შეიყვანეთ Keymap სახელი"
 
 msgid "Enter a key code"
 msgstr "შეიყვანეთ კლავიშის კოდი"
-
-msgid "Native"
-msgstr "სტანდარტული მოქმედება"
 
 msgid "Layer saved"
 msgstr "ფენა შენახულია"
@@ -471,19 +334,11 @@ msgstr "გაშვება"
 msgid "Custom keymap"
 msgstr "მორგებული Keymap"
 
-msgid "Base keyboard"
-msgstr "საბაზისო კლავიატურა"
-
 msgid "Copy path"
 msgstr "გზის კოპირება"
 
 msgid "In development features"
 msgstr "შემუშავების პროცესში მყოფი ფუნქციები"
-
-msgid "Create a layer to assign its keys, or edit the base keyboard."
-msgstr ""
-"შექმენით ფენა მისი კლავიშების მინიჭებისთვის, ან შეცვალეთ საბაზისო "
-"კლავიატურა."
 
 msgid "Running"
 msgstr "მუშაობს"
@@ -500,29 +355,14 @@ msgstr "აირჩიეთ Keymap"
 msgid "Keymap changed on disk; select it again"
 msgstr "Keymap შეიცვალა დისკზე; ხელახლა აირჩიეთ"
 
-msgid "Any game mode"
-msgstr "ნებისმიერი თამაშის რეჟიმი"
-
 msgid "Game mode on"
 msgstr "თამაშის რეჟიმი ჩართულია"
 
 msgid "Game mode off"
 msgstr "თამაშის რეჟიმი გამორთულია"
 
-msgid "System keyboard layouts (comma separated)"
-msgstr "სისტემის კლავიატურის განლაგებები (მძიმით გამოყოფილი)"
-
-msgid "Applications (comma separated)"
-msgstr "აპლიკაციები (მძიმით გამოყოფილი)"
-
 msgid "Active"
 msgstr "აქტიური"
-
-msgid "Editing · unsaved"
-msgstr "რედაქტირება · არ არის შენახული"
-
-msgid "Editing"
-msgstr "რედაქტირება"
 
 msgid "Activate"
 msgstr "გააქტიურება"
@@ -530,20 +370,8 @@ msgstr "გააქტიურება"
 msgid "Delete keymap?"
 msgstr "წაშალოთ Keymap?"
 
-msgid "Keymap details"
-msgstr "Keymap დეტალები"
-
-msgid "Do not use when"
-msgstr "არ გამოიყენო, როცა"
-
-msgid "The keymap file will be deleted. This cannot be undone."
-msgstr "Keymap ფაილი წაიშლება. ამის გაუქმება შეუძლებელია."
-
 msgid "Duplicate…"
 msgstr "დუბლირება…"
-
-msgid "Edit keymap"
-msgstr "Keymap რედაქტირება"
 
 msgid "New keymap"
 msgstr "ახალი Keymap"
@@ -571,12 +399,6 @@ msgstr "გააქტიურება"
 
 msgid "Single: the keymap you make active works everywhere."
 msgstr "ერთი: თქვენ მიერ გააქტიურებული Keymap ყველგან მუშაობს."
-
-msgid "Not used in automatic mode"
-msgstr "არ გამოიყენება ავტომატურ რეჟიმში"
-
-msgid "Rename…"
-msgstr "გადარქმევა…"
 
 msgid "Save and continue"
 msgstr "შენახვა და გაგრძელება"
@@ -615,26 +437,11 @@ msgstr "{} (ასლი)"
 msgid "“{}” has unsaved changes. Save them before switching?"
 msgstr "„{}“-ს აქვს შეუნახავი ცვლილებები. შეინახოთ გადართვამდე?"
 
-msgid "Keymap mode"
-msgstr "Keymap რეჟიმი"
-
-msgid "Create keymap"
-msgstr "Keymap შექმნა"
-
 msgid "Empty"
 msgstr "ცარიელი"
 
 msgid "Empty keymap"
 msgstr "ცარიელი Keymap"
-
-msgid "Previously selected: {}"
-msgstr "ადრე არჩეული: {}"
-
-msgid "Current value"
-msgstr "მიმდინარე მნიშვნელობა"
-
-msgid "Capture key"
-msgstr "კლავიშის ჩაწერა"
 
 msgid "Press and release a key (including modifiers or Escape)."
 msgstr "დააჭირეთ და გაუშვით კლავიშს (მოდიფიკატორების ან Escape-ის ჩათვლით)."
@@ -642,17 +449,11 @@ msgstr "დააჭირეთ და გაუშვით კლავიშ
 msgid "Press a key or shortcut, then release all keys to finish capture."
 msgstr "დააჭირეთ კლავიშს ან კომბინაციას, შემდეგ გაუშვით ყველა კლავიშს ჩაწერის დასასრულებლად."
 
-msgid "Choose a valid key or action."
-msgstr "აირჩიეთ სწორი კლავიში ან მოქმედება."
-
 msgid "Search keys and actions"
 msgstr "კლავიშებისა და მოქმედებების ძებნა"
 
 msgid "Search keys"
 msgstr "კლავიშების ძებნა"
-
-msgid "Hold action"
-msgstr "მოქმედება დაჭერით შეკავებისას"
 
 msgid "Macro step"
 msgstr "მაკროს ნაბიჯი"
@@ -696,14 +497,8 @@ msgstr "მართვის კლავიშები"
 msgid "Navigation and numpad"
 msgstr "ნავიგაცია და ციფრული ბლოკი"
 
-msgid "F1–F24"
-msgstr "F1–F24"
-
 msgid "Media and launch"
 msgstr "მედია და გაშვება"
-
-msgid "System and laptop"
-msgstr "სისტემა და ლეპტოპი"
 
 msgid "Mouse"
 msgstr "მაუსი"
@@ -728,9 +523,6 @@ msgstr "KDE"
 
 msgid "Pause"
 msgstr "პაუზა"
-
-msgid "Literal text (text: prefix is added automatically)"
-msgstr "ლიტერალური ტექსტი (text: პრეფიქსი ემატება ავტომატურად)"
 
 msgid "Pause in milliseconds ({}–{})"
 msgstr "პაუზა მილიწამებში ({0}-{1})"
@@ -804,9 +596,6 @@ msgstr "აღწერის დამატება"
 msgid "Type to test..."
 msgstr "ჩაწერეთ შესამოწმებლად..."
 
-msgid "Ignore key"
-msgstr "კლავიშის იგნორირება"
-
 msgid "No layers yet"
 msgstr "ჯერ არ არის ფენები"
 
@@ -829,45 +618,16 @@ msgid "No extra keys for this layer yet."
 msgstr "ამ ფენისთვის დამატებითი კლავიშები ჯერ არ არის."
 
 msgid ""
-"Mouse buttons, media keys, and other triggers outside the main keyboard "
-"grid."
-msgstr ""
-"მაუსის ღილაკები, მედია კლავიშები და სხვა ტრიგერები კლავიატურის მთავარი ბადის"
-" გარეთ."
-
-msgid ""
 "Display modes affect labels only — the key code stays the same. “QWERTY” "
 "shows standard US QWERTY letter labels for visual reference. “Tecloid codes” "
 "shows app-specific codes (e.g. KeyA, ArrowLeft)."
 msgstr "ჩვენების რეჟიმები მხოლოდ წარწერებს ცვლის — კლავიშის კოდი იგივე რჩება. „QWERTY“ აჩვენებს სტანდარტულ ასოებს ორიენტირისთვის. „Tecloid კოდები“ აჩვენებს აპლიკაციის საკუთარ კოდებს (მაგ. KeyA, ArrowLeft)."
 
-msgid "(copy)"
-msgstr "(ასლი)"
-
 msgid "Add page"
 msgstr "გვერდის დამატება"
 
-msgid "Allow commands"
-msgstr "ბრძანებების დაშვება"
-
 msgid "Animals & Nature"
 msgstr "ცხოველები და ბუნება"
-
-msgid ""
-"Build reusable sequences from key chords, text actions, commands, or system "
-"actions. Steps run in order with the configured pause between them."
-msgstr "შექმენით მრავალჯერადი გამოყენების მიმდევრობები კლავიშთა კომბინაციებიდან, ტექსტური მოქმედებებიდან, ბრძანებებიდან ან სისტემური მოქმედებებიდან. ნაბიჯები სრულდება თანმიმდევრობით, მათ შორის დაყენებული პაუზით."
-
-msgid ""
-"Built-in macros that cannot be edited. To customize, create a user macro "
-"based on one."
-msgstr "ჩაშენებული მაკროები, რომელთა რედაქტირება შეუძლებელია. მოსარგებად შექმენით მომხმარებლის მაკრო რომელიმე მათგანის საფუძველზე."
-
-msgid "Cell {}"
-msgstr "უჯრედი {}"
-
-msgid "Command name"
-msgstr "ბრძანების სახელი"
 
 msgid "Create based on"
 msgstr "საფუძველზე შექმნა"
@@ -905,23 +665,11 @@ msgstr "Emoji სიმბოლოები"
 msgid "Emoji, symbol, or any text"
 msgstr "Emoji, სიმბოლო ან ნებისმიერი ტექსტი"
 
-msgid "Empty step — pick an action or remove it."
-msgstr "ცარიელი ნაბიჯი — აირჩიეთ მოქმედება ან წაშალეთ იგი."
-
-msgid "Fix the existing macro errors first"
-msgstr "ჯერ გაასწორეთ მაკროების არსებული შეცდომები"
-
 msgid "Food & Drink"
 msgstr "საკვები და სასმელი"
 
-msgid "Human-readable macro name, shown in picker lists."
-msgstr "მაკროს გასაგები სახელი, ჩანს არჩევის სიებში."
-
 msgid "ID"
 msgstr "ID"
-
-msgid "Key {}"
-msgstr "კლავიში {}"
 
 msgid "Label"
 msgstr "წარწერა"
@@ -931,12 +679,6 @@ msgstr "მაკროს სახელი"
 
 msgid "Modifier delay"
 msgstr "მოდიფიკატორის დაყოვნება"
-
-msgid "Move page left"
-msgstr "გვერდის გადატანა მარცხნივ"
-
-msgid "Move page right"
-msgstr "გვერდის გადატანა მარჯვნივ"
 
 msgid "New macro"
 msgstr "ახალი მაკრო"
@@ -954,12 +696,6 @@ msgid ""
 "phrase (e.g. \"// TODO: \")."
 msgstr "იხსნება app:showEmojiMenuN მოქმედებებით, სადაც N არის გვერდის პოზიცია: გვერდების თანმიმდევრობის შეცვლა ცვლის, რომელ გვერდს ხსნის კლავიში. თითოეულ უჯრაში შეიძლება იყოს emoji, UTF სიმბოლო (მაგ. ≠), ნებისმიერი სხვა სიმბოლო (მაგ. №) ან მოკლე ფრაზა (მაგ. „// TODO: “)."
 
-msgid "Opened by the app:showQuickMenu1...5 actions."
-msgstr "იხსნება app:showQuickMenu1...5 მოქმედებებით."
-
-msgid "Page"
-msgstr "გვერდი"
-
 msgid "Pause (ms)"
 msgstr "პაუზა (ms)"
 
@@ -969,54 +705,17 @@ msgstr "პაუზა ნაბიჯებს შორის"
 msgid "People & Gestures"
 msgstr "ხალხი და ჟესტები"
 
-msgid "Per-macro pause between steps. Defaults to the Settings value."
-msgstr "ამ მაკროს პაუზა ნაბიჯებს შორის. ნაგულისხმევად — პარამეტრების მნიშვნელობა."
-
-msgid "Pick an action"
-msgstr "აირჩიე მოქმედება"
-
 msgid "Quick Actions"
 msgstr "სწრაფი მოქმედებები"
-
-msgid ""
-"Reusable shell commands for the current keymap. On Linux they run through sh"
-" -lc after you explicitly allow them. Shell commands run one at a time, with"
-" a 30-second limit, in your home directory."
-msgstr "მიმდინარე Keymap-ის მრავალჯერადი გამოყენების shell ბრძანებები. Linux-ზე ისინი sh -lc-ით ეშვება მას შემდეგ, რაც მათ აშკარად დაუშვებთ. Shell ბრძანებები სრულდება სათითაოდ, 30-წამიანი ლიმიტით, თქვენს საშინაო დირექტორიაში."
-
-msgid "Shell commands are allowed for this version of the current keymap."
-msgstr "Shell ბრძანებები დაშვებულია მიმდინარე Keymap-ის ამ ვერსიისთვის."
 
 msgid "Smileys & Emotion"
 msgstr "სმაილი და ემოცია"
 
-msgid ""
-"The command will be deleted. Keys or macros that reference cmd:{} will stop "
-"working."
-msgstr ""
-"ბრძანება წაიშლება. კლავიშები ან მაკროები, რომლებიც მიუთითებენ cmd:{} "
-"შეწყვეტენ მუშაობას."
-
-msgid "The macro will be deleted. References macro:{} will stop working."
-msgstr "მაკრო წაიშლება. macro:{} მიმართვები აღარ იმუშავებს."
-
 msgid "The page and all assigned cells on it will be deleted."
 msgstr "გვერდი და მასზე მინიჭებული ყველა უჯრედი წაიშლება."
 
-msgid ""
-"This keymap contains shell scripts. Read every script before allowing them, "
-"especially in keymaps from other people. Approval applies to the reviewed "
-"command definitions and resets when the command set, IDs, or Linux scripts "
-"change."
-msgstr "ეს Keymap შეიცავს shell სკრიპტებს. დაშვებამდე წაიკითხეთ ყველა სკრიპტი, განსაკუთრებით სხვა ადამიანებისგან მიღებულ Keymap-ებში. დასტური ვრცელდება შემოწმებულ ბრძანებათა განსაზღვრებებზე და უქმდება, როცა იცვლება ბრძანებების ნაკრები, ID-ები ან Linux სკრიპტები."
-
 msgid "This step will be removed from the macro."
 msgstr "ეს ნაბიჯი წაიშლება მაკროდან."
-
-msgid ""
-"Time between pressing a modifier and the main key within one step. Defaults "
-"to the Settings value."
-msgstr "დრო მოდიფიკატორისა და მთავარი კლავიშის დაჭერას შორის ერთი ნაბიჯის ფარგლებში. ნაგულისხმევად — პარამეტრების მნიშვნელობა."
 
 msgid "Travel & Places"
 msgstr "მოგზაურობა და ადგილები"
@@ -1032,30 +731,6 @@ msgstr "ტექსტები"
 
 msgid "Non-breaking space"
 msgstr "გაუწყვეტელი ჰარი"
-
-msgid "continue"
-msgstr "გააგრძელე"
-
-msgid "do all you recommended"
-msgstr "გააკეთე ყველაფერი, რაც მირჩიე"
-
-msgid "fix the errors above"
-msgstr "გაასწორე ზემოთ მოცემული შეცდომები"
-
-msgid "I'll call you back later"
-msgstr "მოგვიანებით დაგირეკავ"
-
-msgid "Thanks!"
-msgstr "მადლობა!"
-
-msgid "OK, got it 👍"
-msgstr "კარგი, გავიგე 👍"
-
-msgid ""
-"Unique identifier used in references like macro:<id>. To bind this macro to "
-"a key, choose that action on the Layers or Rules tab. Change the ID only "
-"when nothing uses this macro."
-msgstr "უნიკალური იდენტიფიკატორი, რომელიც გამოიყენება ისეთ მიმართვებში, როგორიცაა macro:<id>. ამ მაკროს კლავიშზე მისანიჭებლად აირჩიეთ ეს მოქმედება ჩანართზე „ფენები“ ან „წესები“. ID შეცვალეთ მხოლოდ მაშინ, როცა ამ მაკროს არაფერი იყენებს."
 
 msgid "Used in:"
 msgstr "გამოიყენება:"
@@ -1075,12 +750,6 @@ msgstr "ms"
 msgid "Rule saved"
 msgstr "წესი შენახულია"
 
-msgid "Search layers"
-msgstr "ფენების ძიება"
-
-msgid "Set"
-msgstr "დაყენება"
-
 msgid "Start the mapper to run actions from the menus"
 msgstr "გაუშვით მაპერი, რომ მენიუდან მოქმედებები შესრულდეს"
 
@@ -1092,25 +761,8 @@ msgstr "ტექსტი არ აიკრიფა: კლავიატ�
 msgid "The text was not typed: the active keyboard layout is unknown."
 msgstr "ტექსტი არ იყო აკრეფილი: კლავიატურის აქტიური განლაგება უცნობია."
 
-msgid ""
-"The text was not typed: the typing method is unavailable ({}). Restart the "
-"mapper to try again."
-msgstr "ტექსტი არ აიკრიფა: აკრეფის მეთოდი მიუწვდომელია ({}). ხელახლა საცდელად გადატვირთეთ მაპერი."
-
-msgid "The text was not typed: safe clipboard access failed ({})."
-msgstr "ტექსტი არ იყო აკრეფილი: ბუფერზე უსაფრთხო წვდომა ვერ მოხერხდა ({})."
-
-msgid "The text was not typed: {}"
-msgstr "ტექსტი არ იყო აკრეფილი: {}"
-
 msgid "The keymap file is empty"
 msgstr "Keymap ფაილი ცარიელია"
-
-msgid "↑"
-msgstr "↑"
-
-msgid "↓"
-msgstr "↓"
 
 msgid "Does not matter"
 msgstr "არ აქვს მნიშვნელობა"
@@ -1129,9 +781,6 @@ msgstr "სისტემის ენები"
 
 msgid "No system languages detected"
 msgstr "სისტემური ენები არ არის აღმოჩენილი"
-
-msgid "Applications"
-msgstr "აპლიკაციები"
 
 msgid "“{}” will be moved to the system trash if possible, or deleted permanently where trash is not supported (such as network drives)."
 msgstr "„{}“ გადავა სისტემურ ურნაში, თუ ეს შესაძლებელია, ან სამუდამოდ წაიშლება იქ, სადაც ურნა მხარდაჭერილი არ არის (მაგალითად, ქსელურ დისკებზე)."
@@ -1196,20 +845,11 @@ msgstr "მის გამოსაყენებლად დააჭირ�
 msgid "No active keymap"
 msgstr "აქტიური Keymap არ არის"
 
-msgid "Current active keymap (automatic)"
-msgstr "მიმდინარე აქტიური Keymap (ავტომატური)"
-
 msgid "Current active keymap — click to switch"
 msgstr "მიმდინარე აქტიური Keymap — დააწკაპუნეთ გადასართავად"
 
 msgid "Current keyboard layout in the system"
 msgstr "კლავიატურის მიმდინარე განლაგება სისტემაში"
-
-msgid "Game mode: active"
-msgstr "თამაშის რეჟიმი: აქტიური"
-
-msgid "Game mode: inactive"
-msgstr "თამაშის რეჟიმი: არააქტიური"
 
 msgid "Active: {}"
 msgstr "აქტიური: {}"
@@ -1217,43 +857,11 @@ msgstr "აქტიური: {}"
 msgid "Trigger"
 msgstr "ტრიგერი"
 
-msgid "New rule: choose a trigger"
-msgstr "ახალი წესი: აირჩიეთ ტრიგერი"
-
-msgid "Swallow key"
-msgstr "კლავიშის დაბლოკვა"
-
-msgid "Pass through"
-msgstr "გატარება"
-
 msgid "Double tap: {} ms"
 msgstr "ორმაგი დაჭერა: {} ms"
 
-msgid "Custom hold options"
-msgstr "დაჭერით შეკავების საკუთარი პარამეტრები"
-
-msgid "Leave empty to use the global timing settings."
-msgstr "დატოვეთ ცარიელი გლობალური დროის პარამეტრების გამოსაყენებლად."
-
-msgid ""
-"Temporarily releases the held key or modifier while these keys are pressed "
-"in the layer."
-msgstr ""
-"დროებით ათავისუფლებს შეკავებულ კლავიშს ან მოდიფიკატორს, სანამ ეს ღილაკები "
-"დაჭერილია ფენაში."
-
-msgid ""
-"Defers the held action until one of these keys is pressed in the layer. "
-"Requires a hold action and a layer."
-msgstr "აყოვნებს დაჭერით შეკავების მოქმედებას, სანამ ფენაში ერთ-ერთი ამ კლავიშიდან არ დაიჭერთ. საჭიროებს დაჭერით შეკავების მოქმედებას და ფენას."
-
 msgid "Delete rule"
 msgstr "წესის წაშლა"
-
-msgid ""
-"Clear restores normal key behavior. Swallow prevents the key from reaching "
-"the application."
-msgstr "„გასუფთავება“ აღადგენს კლავიშის ჩვეულ ქცევას. „დაბლოკვა“ არ უშვებს კლავიშს აპლიკაციამდე."
 
 msgctxt "Game mode control"
 msgid "Auto"
@@ -1319,9 +927,6 @@ msgstr "E-ink"
 msgid "Mode"
 msgstr "რეჟიმი"
 
-msgid "New"
-msgstr "ახალი"
-
 msgid "Auto"
 msgstr "ავტომატური"
 
@@ -1337,12 +942,6 @@ msgstr "მიუწვდომელია ამ პლატფორმა�
 msgid "This action is not supported on macOS"
 msgstr "ეს ქმედება არ არის მხარდაჭერილი macOS-ზე"
 
-msgid "Approve commands on the Commands tab before running this action"
-msgstr "დაადასტურეთ ბრძანებები ბრძანებების ჩანართზე ამ მოქმედების გაშვებამდე"
-
-msgid "Pick the physical device whose events should be intercepted."
-msgstr "აირჩიეთ ფიზიკური მოწყობილობა, რომლის მოვლენებიც უნდა გადაიჭიროს."
-
 msgid "Select the mouse so dual-role and layer keys react to its clicks and wheel, and so its extra buttons can be remapped."
 msgstr "აირჩიეთ მაუსი, რომ ორმაგი როლის კლავიშები და ფენის კლავიშები რეაგირებდნენ მის დაწკაპუნებებსა და ბორბალზე და მისი დამატებითი ღილაკების ხელახლა მინიჭება შესაძლებელი იყოს."
 
@@ -1352,23 +951,8 @@ msgstr "აირჩიეთ კლავიატურები, რომე
 msgid "This device is not a mouse or touchpad. Touchscreens, pen tablets and game controllers cannot be selected."
 msgstr "ეს მოწყობილობა არც მაუსია და არც სენსორული პანელი. სენსორული ეკრანების, გრაფიკული პლანშეტების და სათამაშო კონტროლერების არჩევა შეუძლებელია."
 
-msgid "Refresh device list"
-msgstr "განაახლეთ მოწყობილობების სია"
-
-msgid "Mouse (optional)"
-msgstr "მაუსი (სურვილისამებრ)"
-
 msgid "Not selected"
 msgstr "არ არის შერჩეული"
-
-msgid "Not selected (no mouse support)"
-msgstr "არ არის არჩეული (მაუსის მხარდაჭერა არ არის)"
-
-msgid "Virtual devices"
-msgstr "ვირტუალური მოწყობილობები"
-
-msgid "Not connected · {}"
-msgstr "არ არის დაკავშირებული · {}"
 
 msgid "Search devices"
 msgstr "მოწყობილობების ძებნა"
@@ -1409,33 +993,14 @@ msgstr[1] "{n} ბრძანება"
 msgid "Main"
 msgstr "მთავარი"
 
-msgid "Saved assignment: {}"
-msgstr "შენახული მინიჭება: {}"
-
-msgid "Behavior"
-msgstr "ქცევა"
-
-msgid "Inherit"
-msgstr "მემკვიდრეობით აღება"
-
-msgid "No separate action"
-msgstr "ცალკე მოქმედების გარეშე"
-
 msgid "Activate layer only"
 msgstr "მხოლოდ ფენის გააქტიურება"
-
-
-msgid "Suppress"
-msgstr "დაბლოკვა"
 
 msgid "Assign held key"
 msgstr "შეკავებული კლავიშის მინიჭება"
 
 msgid "Perform action"
 msgstr "მოქმედების შესრულება"
-
-msgid "The key will not reach the application."
-msgstr "კლავიში აპლიკაციამდე ვერ მივა."
 
 msgid "Use the assignment from the base layer: the key's rule, or the key itself."
 msgstr "საბაზისო ფენის მინიჭების გამოყენება: კლავიშის წესი ან თავად კლავიში."
@@ -1445,12 +1010,6 @@ msgstr "ამ ჟესტს ცალკე მოქმედება ა�
 
 msgid "Holding activates the selected layer. The original key is not sent."
 msgstr "დაჭერით შეკავება ააქტიურებს არჩეულ ფენას. თავდაპირველი კლავიში არ იგზავნება."
-
-msgid "Send the original key to the application."
-msgstr "თავდაპირველი კლავიშის გაგზავნა აპლიკაციაში."
-
-msgid "Capture shortcut"
-msgstr "კომბინაციის ჩაწერა"
 
 msgid "Choose a valid trigger key."
 msgstr "აირჩიეთ სწორი ტრიგერის კლავიში."
@@ -1470,9 +1029,6 @@ msgstr "მინიჭების რედაქტირება"
 msgid "Holding also activates the selected layer."
 msgstr "დაჭერით შეკავება ასევე ააქტიურებს არჩეულ ფენას."
 
-msgid "Block"
-msgstr "დაბლოკვა"
-
 msgid ""
 "The key press is consumed: the system and the active application will not "
 "receive it."
@@ -1485,12 +1041,6 @@ msgstr "კლავიშის დაჭერა უცვლელად გ
 msgid "Capture"
 msgstr "ჩაწერა"
 
-msgid "Unchanged"
-msgstr "უცვლელი"
-
-msgid "Leave a delay empty to use the global setting."
-msgstr "გლობალური პარამეტრის გამოსაყენებლად დაყოვნება ცარიელი დატოვეთ."
-
 msgid "Allow command execution"
 msgstr "ბრძანებების შესრულების დაშვება"
 
@@ -1500,14 +1050,8 @@ msgstr "ბრძანებები არ არის მინიჭებ
 msgid "Commands are disabled in Settings."
 msgstr "ბრძანებები გამორთულია პარამეტრებში."
 
-msgid "Working directory (optional)"
-msgstr "სამუშაო დირექტორია (არასავალდებულო)"
-
 msgid "Save keymap changes before opening another keymap."
 msgstr "სხვა Keymap-ის გახსნამდე შეინახეთ Keymap-ის ცვლილებები."
-
-msgid "No layer"
-msgstr "ფენა არ არის"
 
 msgid "Layer not found"
 msgstr "ფენა ვერ მოიძებნა"
@@ -1527,25 +1071,11 @@ msgstr "ტრიგერი შეიძლება იყოს ერთი
 msgid "When held"
 msgstr "დაჭერით შეკავებისას"
 
-msgid ""
-"Choose a layer active until release, or an action performed once after the "
-"hold duration."
-msgstr "აირჩიეთ ფენა, რომელიც აქტიურია აშვებამდე, ან მოქმედება, რომელიც ერთხელ შესრულდება დაჭერის ხანგრძლივობის შემდეგ."
-
 msgid "Nothing"
 msgstr "არაფერი"
 
-msgid "Activate layer"
-msgstr "ფენის გააქტიურება"
-
-msgid "Run action"
-msgstr "მოქმედების გაშვება"
-
 msgid "Long-hold action"
 msgstr "ხანგრძლივი შეკავების მოქმედება"
-
-msgid "Runs once after {} s"
-msgstr "სრულდება ერთხელ {} წამის შემდეგ"
 
 msgid "Hold another key / combination"
 msgstr "სხვა კლავიშის / კომბინაციის შეკავება"
@@ -1553,17 +1083,8 @@ msgstr "სხვა კლავიშის / კომბინაციი�
 msgid "Press a key or combination, then release all keys to finish capture."
 msgstr "დააჭირეთ კლავიშს ან კომბინაციას, შემდეგ გაუშვით ყველა კლავიშს ჩაწერის დასასრულებლად."
 
-msgid "Held key: {}"
-msgstr "შეკავებული კლავიში: {}"
-
 msgid "Assigned to"
 msgstr "მინიჭებულია"
-
-msgid "Languages"
-msgstr "ენები"
-
-msgid "Excluded applications"
-msgstr "გამორიცხული აპლიკაციები"
 
 msgid "Preview page"
 msgstr "გვერდის წინასწარი ნახვა"
@@ -1586,17 +1107,11 @@ msgstr "Keymap „{}“ გადატანილია ურნაში"
 msgid "Keymap “{}” activated"
 msgstr "Keymap „{}“ გააქტიურებულია"
 
-msgid "Could not complete the action"
-msgstr "მოქმედების დასრულება ვერ მოხერხდა"
-
 msgid "Dismiss notification"
 msgstr "შეტყობინების დახურვა"
 
 msgid "Changes to keymap “{}” discarded"
 msgstr "Keymap „{}“-ის ცვლილებები გაუქმდა"
-
-msgid "Popup menus are unavailable: {}"
-msgstr "ამომხტარი მენიუები მიუწვდომელია: {}"
 
 msgid "Popup menus are not running. Try opening the menu again."
 msgstr "ამომხტარი მენიუები არ არის გაშვებული. სცადეთ მენიუს ხელახლა გახსნა."
@@ -1607,17 +1122,8 @@ msgstr "ამომხტარი მენიუები გადაიტ�
 msgid "Popup menus could not recover. Restart the application."
 msgstr "ამომხტარი მენიუების აღდგენა ვერ მოხერხდა. გადატვირთეთ აპლიკაცია."
 
-msgid "Popup menu error: {}"
-msgstr "ამომხტარი მენიუს შეცდომა: {}"
-
 msgid "Choose a key or combination for the trigger"
 msgstr "აირჩიეთ კლავიში ან კომბინაცია ტრიგერისთვის"
-
-msgid ""
-"Mouse buttons, media keys, and other triggers outside the main keyboard "
-"grid. Add a trigger, then choose its action, suppress it, or inherit its "
-"assignment from the lower layer."
-msgstr "მაუსის ღილაკები, მედია კლავიშები და სხვა ტრიგერები კლავიატურის მთავარი ბადის გარეთ. დაამატეთ ტრიგერი, შემდეგ აირჩიეთ მისი მოქმედება, დაბლოკეთ ის ან მემკვიდრეობით აიღეთ მისი მინიჭება ქვედა ფენიდან."
 
 msgid ""
 "You can enter emoji, any text, or Unicode symbols here. Drag an item from "
@@ -1629,45 +1135,14 @@ msgstr ""
 msgid "High contrast"
 msgstr "მაღალი კონტრასტი"
 
-msgid ""
-"Pure black or white background, stronger text, borders and focus outlines. "
-"Works with the light and dark themes."
-msgstr "სუფთა შავი ან თეთრი ფონი, უფრო მკვეთრი ტექსტი, საზღვრები და ფოკუსის კონტურები. მუშაობს ღია და მუქ თემებთან."
-
-msgid "Reduce motion"
-msgstr "მოძრაობის შემცირება"
-
-msgid "Turn off highlight animations in the editor."
-msgstr "მონიშვნის ანიმაციების გამორთვა რედაქტორში."
-
-msgid ""
-"Every control can be reached with Tab and activated with Space or Enter. "
-"Interface size follows the desktop scale factor."
-msgstr "ყველა მართვის ელემენტამდე მისვლა შესაძლებელია Tab-ით და გააქტიურება — Space-ით ან Enter-ით. ინტერფეისის ზომა მიჰყვება სამუშაო მაგიდის მასშტაბს."
-
 msgid "Always"
 msgstr "ყოველთვის"
-
-msgid "Hold duration"
-msgstr "დაჭერის ხანგრძლივობა"
-
-msgid "{} s"
-msgstr "{} წმ"
-
-msgid "{} s (default)"
-msgstr "{} წმ (ნაგულისხმევი)"
 
 msgid "Shell command or path to a script, e.g. playerctl play-pause"
 msgstr "Shell-ის ბრძანება ან გზა სკრიპტისკენ, მაგ. playerctl play-pause"
 
-msgid "Runs with sh -lc in the background; the result is not awaited."
-msgstr "სრულდება sh -lc-ით ფონურ რეჟიმში; შედეგს არ ელოდება."
-
 msgid "Choose script…"
 msgstr "აირჩიეთ სკრიპტი…"
-
-msgid "Working directory (optional, home by default)"
-msgstr "სამუშაო დირექტორია (არასავალდებულო, ნაგულისხმევად საშინაო)"
 
 msgid "Choose folder…"
 msgstr "საქაღალდის არჩევა…"
@@ -1744,9 +1219,6 @@ msgstr "აირჩიეთ კლავიში ან კლავიშთ
 msgid "Examples"
 msgstr "მაგალითები"
 
-msgid "Add rule…"
-msgstr "წესის დამატება…"
-
 msgid ""
 "All filled conditions must match. A rule without conditions always matches."
 msgstr ""
@@ -1769,9 +1241,6 @@ msgstr "Keymap ვერ მოიძებნა"
 
 msgid "New rule"
 msgstr "ახალი წესი"
-
-msgid "Now: {} (default)"
-msgstr "ახლა: {} (ნაგულისხმევი)"
 
 msgid "No conditions"
 msgstr "პირობების გარეშე"
@@ -1809,26 +1278,11 @@ msgstr "თუ"
 msgid "If:"
 msgstr "თუ:"
 
-msgid "Trigger conditions"
-msgstr "ტრიგერის პირობები"
-
 msgid "No keymap"
 msgstr "Keymap არ არის"
 
-msgid "Now: {} (rule {}: {})"
-msgstr "ახლა: {} (წესი {}: {})"
-
 msgid "No rules"
 msgstr "წესები არ არის"
-
-msgid "For games"
-msgstr "თამაშებისთვის"
-
-msgid "For an application"
-msgstr "აპლიკაციისთვის"
-
-msgid "Custom rule"
-msgstr "მორგებული წესი"
 
 msgid "Game mode detection is off, so this rule never matches."
 msgstr ""
@@ -1869,11 +1323,6 @@ msgid "Off — never"
 msgstr "გამორთული — არასოდეს"
 
 msgid ""
-"Automatic keymap rules apply only when the keymap is chosen automatically "
-"(Keymaps page)."
-msgstr "ავტომატური Keymap-ის წესები მოქმედებს მხოლოდ მაშინ, როცა Keymap ავტომატურად ირჩევა (Keymap-ების გვერდი)."
-
-msgid ""
 "Borderless windows covering the screen count too. Browsers, video players "
 "and presentations are ignored."
 msgstr "ითვლება ასევე უჩარჩოო ფანჯრები, რომლებიც ეკრანს ფარავს. ბრაუზერები, ვიდეოპლეერები და პრეზენტაციები იგნორირდება."
@@ -1886,8 +1335,6 @@ msgstr "თამაშის რეჟიმი ჩართულია (ხ�
 
 msgid "Game mode turns on rules and automatic keymap rules that have a game-mode condition. Automatic keymap rules apply only when the keymap is chosen automatically (Keymaps page). Auto uses the detection sources and custom rules below; On and Off set the state manually. “Doesn't count as a game” takes priority over automatic detection and “Counts as a game”. You can also change the mode in the top bar, in the tray menu or with a key bound to a game mode action."
 msgstr "თამაშის რეჟიმი რთავს წესებს და ავტომატური Keymap-ის წესებს, რომლებსაც თამაშის რეჟიმის პირობა აქვთ. ავტომატური Keymap-ის წესები მოქმედებს მხოლოდ მაშინ, როცა Keymap ავტომატურად ირჩევა (Keymap-ების გვერდი). „ავტომატური“ იყენებს ქვემოთ მოცემულ ამოცნობის წყაროებს და საკუთარ წესებს; „ჩართული“ და „გამორთული“ მდგომარეობას ხელით აყენებს. „არ ითვლება თამაშად“ უპირატესია ავტომატურ ამოცნობასა და „ითვლება თამაშად“-თან შედარებით. რეჟიმის შეცვლა ასევე შეგიძლიათ ზედა პანელში, სისტემური უჯრის მენიუში ან კლავიშით, რომელსაც თამაშის რეჟიმის მოქმედება აქვს მინიჭებული."
-
-
 
 msgid "Game mode: always off"
 msgstr "თამაშის რეჟიმი: ყოველთვის გამორთულია"
@@ -1911,21 +1358,6 @@ msgid ""
 msgstr "დააინსტალირეთ {} აქტიური ფანჯრისა და სრულეკრანიანი ფანჯრების ამოსაცნობად. ის ასევე საჭიროა წესებში აპლიკაციის პირობებისთვის."
 
 msgid ""
-"Nothing uses game mode yet: no rule or automatic keymap rule has a game-mode"
-" condition, so turning it on changes nothing."
-msgstr "თამაშის რეჟიმს ჯერ არაფერი იყენებს: არცერთ წესსა და ავტომატური Keymap-ის წესს არ აქვს თამაშის რეჟიმის პირობა, ამიტომ მისი ჩართვა არაფერს ცვლის."
-
-msgid ""
-"On and Off are remembered after restart. Auto keeps detecting in the "
-"background."
-msgstr "„ჩართული“ და „გამორთული“ გადატვირთვის შემდეგაც ინახება. „ავტომატური“ ფონურ რეჟიმში აგრძელებს ამოცნობას."
-
-msgid ""
-"Rules of the current keymap with a game-mode condition: {}. Automatic keymap"
-" rules with a game-mode condition: {}."
-msgstr "მიმდინარე Keymap-ის წესები თამაშის რეჟიმის პირობით: {}. ავტომატური Keymap-ის წესები თამაშის რეჟიმის პირობით: {}."
-
-msgid ""
 "Turns on while a game runs through gamemoderun or requests GameMode itself. "
 "In Steam set the launch options to “gamemoderun %command%”."
 msgstr "ირთვება, როცა თამაში გაშვებულია gamemoderun-ით ან თავად ითხოვს GameMode-ს. Steam-ში გაშვების პარამეტრებად მიუთითეთ „gamemoderun %command%“."
@@ -1935,9 +1367,6 @@ msgstr "თამაშის რეჟიმი: ჩართულია"
 
 msgid "Game mode: off"
 msgstr "თამაშის რეჟიმი: გამორთულია"
-
-msgid "Active now: {}"
-msgstr "აქტიურია ახლა: {}"
 
 msgid ""
 "Active window detection is unavailable in this session, so application "
@@ -1964,14 +1393,6 @@ msgstr "ფანჯრის სათაური შეიცავს: {}"
 
 msgid "Timing"
 msgstr "დროის პარამეტრები"
-
-msgid "Used by macros without their own value."
-msgstr "გამოიყენება მაკროებში, რომლებსაც საკუთარი მნიშვნელობა არ აქვთ."
-
-msgid ""
-"Used by macros without their own value. How long to wait between pressing "
-"modifiers (Shift, Ctrl, …) and the main key of one step."
-msgstr "გამოიყენება მაკროებში, რომლებსაც საკუთარი მნიშვნელობა არ აქვთ. რამდენ ხანს უნდა დაელოდოს მოდიფიკატორების (Shift, Ctrl, …) დაჭერასა და ნაბიჯის მთავარ კლავიშს შორის."
 
 msgid "Rule without a trigger is saved as a draft and will be ignored."
 msgstr "წესი ტრიგერის გარეშე შენახულია მონახაზად და იგნორირებული იქნება."
@@ -2015,9 +1436,6 @@ msgstr "დამთხვევა ბლოკავს წესს, მა�
 msgid "Any match allows the rule. An empty list allows all windows."
 msgstr "ნებისმიერი დამთხვევა უშვებს წესს. ცარიელი სია ყველა ფანჯარას უშვებს."
 
-msgid "Choose applications to exclude"
-msgstr "აირჩიეთ აპლიკაციები გამოსარიცხად"
-
 msgid "Open windows"
 msgstr "ღია ფანჯრები"
 
@@ -2034,9 +1452,6 @@ msgid "{n} window"
 msgid_plural "{n} windows"
 msgstr[0] "{n} ფანჯარა"
 msgstr[1] "{n} ფანჯარა"
-
-msgid "Do not process"
-msgstr "არ დამუშავდეს"
 
 msgid "Command name (optional)"
 msgstr "ბრძანების სახელი (არასავალდებულო)"
@@ -2069,9 +1484,6 @@ msgid ""
 "Command execution by the mapper is not implemented on macOS."
 msgstr "სახელი არასავალდებულოა: ცარიელი სახელისას წარწერად თავად ბრძანება გამოიყენება. მაპერის მიერ ბრძანებების შესრულება macOS-ზე არ არის რეალიზებული."
 
-msgid "Triggers"
-msgstr "ტრიგერები"
-
 msgid "Reduce animations"
 msgstr "ანიმაციების შემცირება"
 
@@ -2090,20 +1502,8 @@ msgstr "გაუქმდეს Keymap-ის ცვლილებები?"
 msgid "Unsaved changes to this keymap will be lost."
 msgstr "ამ Keymap-ის შეუნახავი ცვლილებები დაიკარგება."
 
-msgid ""
-"Unique identifier used in references like macro:<id>. To bind this macro to "
-"a key, choose that action on the Layers or Triggers tab. Change the ID only "
-"when nothing uses this macro."
-msgstr "უნიკალური იდენტიფიკატორი, რომელიც გამოიყენება ისეთ მიმართვებში, როგორიცაა macro:<id>. ამ მაკროს კლავიშზე მისანიჭებლად აირჩიეთ ეს მოქმედება ჩანართზე „ფენები“ ან „ტრიგერები“. ID შეცვალეთ მხოლოდ მაშინ, როცა ამ მაკროს არაფერი იყენებს."
-
 msgid "Discard"
 msgstr "გაუქმება"
-
-msgid ""
-"Build reusable sequences of key chords, text, commands and system actions. Use a unique ID in macro:<id> references and a readable name in action lists. Assign macros on the Layers or Triggers tab; change an ID only when it is unused.\n"
-"\n"
-"The step pause applies between steps of this macro. Modifier delay is the time between pressing a modifier and the main key. Leave delays empty to use Settings defaults."
-msgstr "შექმენით მრავალჯერადი გამოყენების მიმდევრობები კლავიშთა კომბინაციებიდან, ტექსტიდან, ბრძანებებიდან და სისტემური მოქმედებებიდან. macro:<id> მიმართვებში გამოიყენეთ უნიკალური ID, მოქმედებების სიებში კი — გასაგები სახელი. მაკროები მიანიჭეთ ჩანართზე „ფენები“ ან „ტრიგერები“; ID შეცვალეთ მხოლოდ მაშინ, როცა ის არ გამოიყენება.\n\nნაბიჯებს შორის პაუზა მოქმედებს ამ მაკროს ნაბიჯებს შორის. მოდიფიკატორის დაყოვნება არის დრო მოდიფიკატორისა და მთავარი კლავიშის დაჭერას შორის. პარამეტრების ნაგულისხმევი მნიშვნელობების გამოსაყენებლად დაყოვნებები ცარიელი დატოვეთ."
 
 msgid "Global defaults: step pause {} ms; modifier delay {} ms."
 msgstr "გლობალური ნაგულისხმევი მნიშვნელობები: პაუზა ნაბიჯებს შორის {} ms; მოდიფიკატორის დაყოვნება {} ms."
@@ -2125,23 +1525,11 @@ msgstr "შენახვა როგორც ახალი…"
 msgid "Overwrite"
 msgstr "გადაწერა"
 
-msgid "Show Tecloid key codes used in assignments, such as KeyA and ArrowLeft."
-msgstr "დანიშნულებებში გამოყენებული Tecloid-ის კლავიშების კოდების ჩვენება, მაგალითად KeyA და ArrowLeft."
-
 msgid "Application"
 msgstr "აპლიკაცია"
 
 msgid "Window title"
 msgstr "ფანჯრის სათაური"
-
-msgid "Click to switch"
-msgstr "დააწკაპუნეთ გადასართავად"
-
-msgid "Match by app ID or process instead"
-msgstr "დამთხვევა აპლიკაციის ID-ით ან პროცესით"
-
-msgid "Match by window title instead"
-msgstr "დამთხვევა ფანჯრის სათაურით"
 
 msgid "Open now: {n} window"
 msgid_plural "Open now: {n} windows"
@@ -2151,17 +1539,11 @@ msgstr[1] "ახლა ღიაა: {n} ფანჯარა"
 msgid "Not open now"
 msgstr "ახლა არ არის გახსნილი"
 
-msgid "Running process"
-msgstr "გაშვებული პროცესი"
-
 msgid "Text the window title contains"
 msgstr "ტექსტი, რომელსაც ფანჯრის სათაური შეიცავს"
 
 msgid "Already in the list"
 msgstr "უკვე სიაშია"
-
-msgid "Choose from open windows…"
-msgstr "აირჩიეთ ღია ფანჯრებიდან…"
 
 msgid "Matches {n} open window"
 msgid_plural "Matches {n} open windows"
@@ -2253,9 +1635,6 @@ msgstr "„{}“ წაიშლება სიიდან."
 msgid "Devices"
 msgstr "მოწყობილობები"
 
-msgid "Required"
-msgstr "სავალდებულო"
-
 msgid "Optional"
 msgstr "არასავალდებულო"
 
@@ -2267,9 +1646,6 @@ msgstr "მზადაა გასაშვებად. მაპერის
 
 msgid "Select a keyboard below to start the mapper."
 msgstr "მაპერის გასაშვებად ქვემოთ აირჩიეთ კლავიატურა."
-
-msgid "Changing a device restarts the mapper."
-msgstr "მოწყობილობის შეცვლა მაპერს გადატვირთავს."
 
 msgid "Auto: known game {}"
 msgstr "ავტო: ცნობილი თამაში {}"
@@ -2336,11 +1712,6 @@ msgstr "მოქმედების მინიჭება"
 msgid "Action after {} ms of holding"
 msgstr "მოქმედება {} ms შეკავების შემდეგ"
 
-msgid ""
-"These codes are specific to Tecloid, not universal keyboard codes "
-"(e.g. KeyA, ArrowLeft)."
-msgstr "ეს კოდები Tecloid-ის საკუთარია და არა კლავიატურის უნივერსალური კოდები (მაგ. KeyA, ArrowLeft)."
-
 msgid "While its window is active"
 msgstr "სანამ მისი ფანჯარა აქტიურია"
 
@@ -2386,9 +1757,6 @@ msgstr "{} წთ"
 msgid "{} h {} min"
 msgstr "{} სთ {} წთ"
 
-msgid "Running for {}"
-msgstr "მუშაობს {}"
-
 msgid "Stopped unexpectedly"
 msgstr "მოულოდნელად გაჩერდა"
 
@@ -2398,25 +1766,14 @@ msgstr "შეჩერდა {} წინ, {} მუშაობის შე�
 msgid "Text input"
 msgstr "ტექსტის შეყვანა"
 
-msgid ""
-"How text actions in rules and macros are typed. Key remapping and the emoji "
-"popup do not use it."
-msgstr "როგორ იკრიფება ტექსტური მოქმედებები წესებსა და მაკროებში. კლავიშების გადანაწილება და emoji-ის ამომხტარი ფანჯარა ამას არ იყენებს."
-
 msgid "Typing method"
 msgstr "აკრეფის მეთოდი"
-
-msgid "libei + clipboard fallback (recommended)"
-msgstr "libei + ბუფერი სარეზერვოდ (რეკომენდებულია)"
 
 msgid "Paste from clipboard"
 msgstr "ჩასმა ბუფერიდან"
 
 msgid "ydotool"
 msgstr "ydotool"
-
-msgid "xdotool"
-msgstr "xdotool"
 
 msgid "Types with the current keyboard layout, or pastes the whole text when a character is unavailable, the text has 32 or more characters, or it spans multiple lines. Paste requires Wayland, clipboard access and a supported paste shortcut. A large or slow clipboard can prevent paste. Cancels when a detected destination changes."
 msgstr "კრეფს მიმდინარე კლავიატურის განლაგებით, ან ჩასვამს მთელ ტექსტს, როცა სიმბოლო მიუწვდომელია, ტექსტი 32 ან მეტი სიმბოლოსგან შედგება ან მრავალსტრიქონიანია. ჩასმისთვის საჭიროა Wayland, გაცვლის ბუფერზე წვდომა და მხარდაჭერილი ჩასმის მალსახმობი. დიდმა ან ნელმა ბუფერმა შეიძლება ხელი შეუშალოს ჩასმას. უქმდება დანიშნულების ფანჯრის შეცვლისას."
@@ -2432,7 +1789,6 @@ msgstr "ჩასვამს Wayland-ზე დაყენებული კ�
 
 msgid "Paste shortcut"
 msgstr "ჩასმის კომბინაცია"
-
 
 msgid "Paste shortcut in terminals"
 msgstr "ჩასმის კომბინაცია ტერმინალებში"
@@ -2528,36 +1884,11 @@ msgstr "ფანჯრის გარეშე მომუშავე პრ
 msgid "Process · while its window is active"
 msgstr "პროცესი · სანამ მისი ფანჯარა აქტიურია"
 
-msgid "While the trigger is held"
-msgstr "სანამ ტრიგერი დაჭერილია"
-
-msgid "Press key"
-msgstr "კლავიშის დაჭერა"
-
-msgid ""
-"Which key stays pressed while you hold the trigger, together with the layer."
-" “Don't press” only switches the layer."
-msgstr "რომელი კლავიში რჩება დაჭერილი, სანამ ტრიგერს იჭერთ, ფენასთან ერთად. „არ დააჭირო“ მხოლოდ ფენას ცვლის."
-
-msgid ""
-"Which key stays pressed while you hold the trigger. “Trigger itself” keeps "
-"the usual behavior of the key."
-msgstr "რომელი კლავიში რჩება დაჭერილი, სანამ ტრიგერს იჭერთ. „თავად ტრიგერი“ ინარჩუნებს კლავიშის ჩვეულ ქცევას."
-
 msgid "Trigger itself"
 msgstr "თავად ტრიგერი"
 
-msgid "Other key…"
-msgstr "სხვა კლავიში…"
-
-msgid "When to press"
-msgstr "როდის უნდა დააჭიროთ"
-
 msgid "Holds {}"
 msgstr "იკავებს {}"
-
-msgid "Holds nothing"
-msgstr "არაფერს იკავებს"
 
 msgid "Hold after {} ms"
 msgstr "შეკავება {} ms-ის შემდეგ"
@@ -2605,38 +1936,11 @@ msgid ""
 "ArrowLeft)."
 msgstr "Tecloid-ის Keymap-ებში გამოყენებული შიდა კლავიშების კოდების ჩვენება (მაგ. KeyA, ArrowLeft)."
 
-msgid "Hold detection"
-msgstr "შეკავების ამოცნობა"
-
-msgid "When a key becomes a hold"
-msgstr "როდის ითვლება კლავიში შეკავებულად"
-
-msgid ""
-"Decides when a rule key that is still down counts as a hold if you press "
-"another key meanwhile. Applies to all rules."
-msgstr "განსაზღვრავს, როდის ჩაითვლება ჯერ კიდევ დაჭერილი წესის კლავიში შეკავებად, თუ ამასობაში სხვა კლავიშს დააჭერთ. ვრცელდება ყველა წესზე."
-
 msgid ""
 "After another key is released: the key becomes a hold once another key is "
 "pressed and released while it is down, or when the hold threshold passes. "
 "Fast rolls while typing stay taps."
 msgstr "სხვა კლავიშის აშვების შემდეგ: კლავიში შეკავებულად ითვლება, როცა მისი დაჭერისას სხვა კლავიში დაიჭირება და აიშვება, ან როცა შეკავების ზღვარი გავა. აკრეფისას სწრაფი გადაფარვები დაჭერებად რჩება."
-
-msgid ""
-"As soon as another key is pressed: reacts faster, but fast typing can "
-"trigger the hold by mistake."
-msgstr "სხვა კლავიშის დაჭერისთანავე: უფრო სწრაფად რეაგირებს, მაგრამ სწრაფმა აკრეფამ შეიძლება შეცდომით გამოიწვიოს შეკავება."
-
-msgid "After another key is released (recommended)"
-msgstr "სხვა კლავიშის აშვების შემდეგ (რეკომენდებულია)"
-
-msgid "As soon as another key is pressed"
-msgstr "სხვა კლავიშის დაჭერისთანავე"
-
-msgid ""
-"Used by rules that leave the field empty. A rule can set its own value in "
-"its advanced options."
-msgstr "გამოიყენება წესებში, რომლებიც ველს ცარიელს ტოვებს. წესს შეუძლია საკუთარი მნიშვნელობის მითითება გაფართოებულ პარამეტრებში."
 
 msgid "Hold threshold, ms"
 msgstr "შეკავების ზღვარი, ms"
@@ -2653,9 +1957,6 @@ msgstr "ნაკლები: ფენები უფრო სწრაფ�
 
 msgid "Standard value: {} ms."
 msgstr "სტანდარტული მნიშვნელობა: {} ms."
-
-msgid "Long hold, ms"
-msgstr "ხანგრძლივი შეკავება, ms"
 
 msgid ""
 "How long to keep holding a rule key before its long-hold action runs once. "
@@ -2675,11 +1976,6 @@ msgid ""
 "ends, so a large value makes such keys feel slow. Keys without a double-tap "
 "action are not delayed."
 msgstr "ორმაგი დაჭერის მოქმედების მქონე კლავიშზე ერთჯერადი დაჭერა მხოლოდ ამ ინტერვალის დასრულების შემდეგ სრულდება, ამიტომ დიდი მნიშვნელობა ასეთ კლავიშებს ნელს ხდის. ორმაგი დაჭერის მოქმედების გარეშე კლავიშები არ ყოვნდება."
-
-msgid ""
-"Used by macros that leave the field empty. A macro can set its own value on "
-"the Macros page."
-msgstr "გამოიყენება მაკროებში, რომლებიც ველს ცარიელს ტოვებს. მაკროს შეუძლია საკუთარი მნიშვნელობის მითითება „მაკროები“ გვერდზე."
 
 msgid ""
 "Pause between consecutive steps of a macro. Increase it if an application "
@@ -2731,11 +2027,6 @@ msgid "Auto: {} is not counted as a game (built-in list)"
 msgstr "ავტომატური: {} არ ითვლება თამაშად (ჩაშენებული სია)"
 
 msgid ""
-"These sources can take another application for a game, so each skips a "
-"built-in list of applications."
-msgstr "ამ წყაროებმა შეიძლება სხვა აპლიკაცია თამაშად მიიჩნიონ, ამიტომ თითოეული მათგანი აპლიკაციების ჩაშენებულ სიას გამოტოვებს."
-
-msgid ""
 "Turns on while a program that Windows recognized as a game (the Game Bar "
 "list) runs. Launchers are listed there too, so they are skipped."
 msgstr "ირთვება, სანამ მუშაობს პროგრამა, რომელიც Windows-მა თამაშად ამოიცნო (Game Bar-ის სია). გამშვებებიც იქ არის ჩამოთვლილი, ამიტომ ისინი გამოტოვებულია."
@@ -2749,23 +2040,11 @@ msgid ""
 "configured separately."
 msgstr "განსაზღვრავს, როდის ჩაითვლება ორმაგი როლის კლავიში შეკავებად, თუ სხვა კლავიშს დააჭერთ. წესებს შეუძლიათ ამ ნაგულისხმევის შეცვლა გაფართოებულ პარამეტრებში. კომბინაციების ამოცნობა ცალკე რეგულირდება."
 
-msgid "After another key is released"
-msgstr "სხვა კლავიშის აშვების შემდეგ"
-
 msgid ""
 "As soon as another key is pressed: useful for dedicated layer or modifier "
 "keys. Reacts faster, but overlapping letters while typing can trigger the "
 "hold by mistake."
 msgstr "სხვა კლავიშის დაჭერისთანავე: გამოსადეგია მხოლოდ ფენებისთვის ან მოდიფიკატორებისთვის განკუთვნილი კლავიშებისთვის. უფრო სწრაფად რეაგირებს, მაგრამ აკრეფისას ასოების გადაფარვამ შეიძლება შეცდომით გამოიწვიოს შეკავება."
-
-msgid "Default from Settings: {}"
-msgstr "ნაგულისხმევი პარამეტრებიდან: {}"
-
-msgid "after another key is released"
-msgstr "სხვა კლავიშის აშვების შემდეგ"
-
-msgid "as soon as another key is pressed"
-msgstr "სხვა კლავიშის დაჭერისთანავე"
 
 msgid ""
 "Overrides the default hold detection for this rule. Use release detection "
@@ -2773,17 +2052,11 @@ msgid ""
 "This does not change chord detection."
 msgstr "ცვლის შეკავების ამოცნობის ნაგულისხმევ რეჟიმს ამ წესისთვის. საბეჭდი კლავიშებისთვის გამოიყენეთ ამოცნობა აშვებისას, მხოლოდ ფენებისთვის ან მოდიფიკატორებისთვის განკუთვნილი კლავიშებისთვის — დაჭერისას. ეს კომბინაციების ამოცნობას არ ცვლის."
 
-msgid "Cannot list input devices: {}"
-msgstr "შეყვანის მოწყობილობების სიის მიღება შეუძლებელია: {}"
-
 msgid "Keyboard interception is not implemented on this operating system."
 msgstr "კლავიატურის გადაჭერა ამ ოპერაციულ სისტემაზე არ არის რეალიზებული."
 
 msgid "Defaults"
 msgstr "ნაგულისხმევი"
-
-msgid "Shared by all rules"
-msgstr "საერთოა ყველა წესისთვის"
 
 msgid "Hold threshold"
 msgstr "შეკავების ზღვარი"
@@ -2832,23 +2105,14 @@ msgstr "ვარაუდები — შეიძლება არასწ
 msgid "Your rules"
 msgstr "თქვენი წესები"
 
-msgid "“Doesn't count as a game” wins over everything else, automatic detection included."
-msgstr "„არ ითვლება თამაშად“ ყველაფერზე უპირატესია, ავტომატური ამოცნობის ჩათვლით."
-
-
-
 msgid "Counts as a game"
 msgstr "ითვლება თამაშად"
-
 
 msgid "Doesn't count as a game"
 msgstr "არ ითვლება თამაშად"
 
-
 msgid "Built-in list. To count one of these anyway, add it to Counts as a game under Your rules."
 msgstr "ჩაშენებული სია. თუ მაინც გსურთ რომელიმე მათგანი თამაშად ჩაითვალოს, დაამატეთ ის „ითვლება თამაშად“-ში განყოფილებაში „თქვენი წესები“."
-
-
 
 msgid "Hold"
 msgstr "შეკავება"
@@ -2856,29 +2120,14 @@ msgstr "შეკავება"
 msgid "Tap"
 msgstr "დაჭერა"
 
-msgid "Don't press"
-msgstr "არ დააჭიროთ"
-
 msgid "{} — change…"
 msgstr "{} — შეცვლა…"
-
-msgid "Choose another key above to set when it is pressed."
-msgstr "ზემოთ აირჩიეთ სხვა კლავიში, რომ მიუთითოთ, როდის დაიჭიროს."
-
-msgid "Assign a double-tap action to the rule to change this window."
-msgstr "ამ ინტერვალის შესაცვლელად წესს მიანიჭეთ ორმაგი დაჭერის მოქმედება."
 
 msgid "Hold on other key release"
 msgstr "შეკავება სხვა კლავიშის აშვებისას"
 
 msgid "Hold on other key press"
 msgstr "შეკავება სხვა კლავიშის დაჭერისას"
-
-msgid "Reset"
-msgstr "განულება"
-
-msgid "Return all options in this dialog to their defaults"
-msgstr "ამ დიალოგის ყველა პარამეტრის ნაგულისხმევზე დაბრუნება"
 
 msgid "Macro time limit"
 msgstr "მაკროს დროის ლიმიტი"
@@ -2901,14 +2150,6 @@ msgid ""
 "guarantee them. Common window and desktop actions that also work on other "
 "platforms are in System actions."
 msgstr "სია იკითხება KDE-ის გლობალური კომბინაციების სერვისიდან (kglobalaccel): KWin, Plasma და აპლიკაციები იქ არეგისტრირებენ თავიანთ მოქმედებებს. არჩეული მოქმედება პირდაპირ გამოიძახება, თითქოს მისი კომბინაცია დაიჭირეს, მაშინაც კი, როცა მას კლავიშები არ აქვს მინიჭებული. რომელი მოქმედებები არსებობს და როგორ იქცევიან, დამოკიდებულია Plasma-ს ვერსიასა და დაინსტალირებულ აპლიკაციებზე, ამიტომ Tecloid მათ ვერ უზრუნველყოფს. ფანჯრებისა და სამუშაო მაგიდების ჩვეული მოქმედებები, რომლებიც სხვა პლატფორმებზეც მუშაობს, მოცემულია „სისტემურ მოქმედებებში“."
-
-msgid "Hold key or combination"
-msgstr "კლავიშის ან კომბინაციის შეკავება"
-
-msgid ""
-"The key or combination stays pressed until you release the trigger. Choose "
-"modifiers plus one main key, for example Ctrl+KeyC."
-msgstr "კლავიში ან კომბინაცია დაჭერილი რჩება, სანამ ტრიგერს არ აუშვებთ. აირჩიეთ მოდიფიკატორები და ერთი მთავარი კლავიში, მაგალითად Ctrl+KeyC."
 
 msgid "Not used when holding performs a long-hold action."
 msgstr "არ გამოიყენება, როცა შეკავება ხანგრძლივი შეკავების მოქმედებას ასრულებს."
@@ -2937,28 +2178,8 @@ msgstr "ორმაგი დაჭერის მოქმედებებ�
 msgid "Applies when a double-tap action is assigned."
 msgstr "გამოიყენება, როცა მინიჭებულია ორმაგი დაჭერის მოქმედება."
 
-msgid "Delete trigger"
-msgstr "ტრიგერის წაშლა"
-
-msgid "Delete trigger?"
-msgstr "წაშალოთ ტრიგერი?"
-
-msgid ""
-"The trigger and all its assigned actions will be removed from the current "
-"keymap."
-msgstr "ტრიგერი და მისთვის მინიჭებული ყველა მოქმედება წაიშლება მიმდინარე Keymap-იდან."
-
 msgid "Reset {} to default"
 msgstr "{}-ის ნაგულისხმევზე დაბრუნება"
-
-msgid "Holding activates layer: {}"
-msgstr "შეკავება ააქტიურებს ფენას: {}"
-
-msgid "Holding performs a long-hold action."
-msgstr "შეკავება ასრულებს ხანგრძლივი შეკავების მოქმედებას."
-
-msgid "Holding keeps a key or combination pressed."
-msgstr "შეკავება კლავიშს ან კომბინაციას დაჭერილს ინარჩუნებს."
 
 msgid "Paths"
 msgstr "გზები"
@@ -3217,15 +2438,11 @@ msgstr "ამომხტარ ფანჯარაში დააწკა�
 msgid "Waiting for input device"
 msgstr "შეყვანის მოწყობილობის მოლოდინი"
 
-
 msgid "The text was not typed: the destination window changed or could not be identified."
 msgstr "ტექსტი არ შეიყვანა: სამიზნე ფანჯარა შეიცვალა ან მისი ამოცნობა ვერ მოხერხდა."
 
 msgid "Not connected"
 msgstr "არ არის დაკავშირებული"
-
-msgid "Choose a mouse"
-msgstr "თაგვის არჩევა"
 
 msgid "Keyboards"
 msgstr "კლავიატურები"
@@ -3236,17 +2453,8 @@ msgstr "თაგვები"
 msgid "All devices"
 msgstr "ყველა მოწყობილობა"
 
-msgid "Detected automatically from what each device reports, so the list may be incomplete. If your device is missing, look under All devices."
-msgstr "ავტომატურად განისაზღვრა მოწყობილობების შესაძლებლობების მიხედვით, ამიტომ სია შეიძლება არასრული იყოს. თუ თქვენი მოწყობილობა არ ჩანს, ნახეთ ჩანართი „ყველა მოწყობილობა“."
-
 msgid "No devices found"
 msgstr "მოწყობილობები ვერ მოიძებნა"
-
-msgid "Show all devices"
-msgstr "ყველა მოწყობილობის ჩვენება"
-
-msgid "Enter path"
-msgstr "ბილიკის შეყვანა"
 
 msgid "Refresh"
 msgstr "განახლება"
@@ -3259,18 +2467,6 @@ msgstr "ყველა მაუსის ღილაკების გად
 
 msgid "Windows does not tell input devices apart, so all of them are intercepted."
 msgstr "Windows ვერ არჩევს შეყვანის მოწყობილობებს ერთმანეთისგან, ამიტომ ყველა ჩაიჭერა."
-
-msgid "Connected: {}"
-msgstr "დაკავშირებულია: {}"
-
-msgid "This path may change after reconnecting."
-msgstr "ეს გზა შეიძლება შეიცვალოს ხელახლა დაკავშირების შემდეგ."
-
-msgid "Use the stable path"
-msgstr "მუდმივი გზის გამოყენება"
-
-msgid "A path from /dev/input/by-id/ stays the same after reboots and reconnecting."
-msgstr "/dev/input/by-id/-დან აღებული გზა არ იცვლება გადატვირთვისა და ხელახლა დაკავშირების შემდეგ."
 
 msgid "Hold modifiers"
 msgstr "მოდიფიკატორების დაჭერა"
@@ -3301,12 +2497,6 @@ msgstr "გავასუფთავოთ გვერდი?"
 
 msgid "All cells on the page will be cleared."
 msgstr "გვერდის ყველა უჯრა გასუფთავდება."
-
-msgid "Not activated by any trigger."
-msgstr "არცერთი ტრიგერი არ ააქტიურებს."
-
-msgid "Configure triggers"
-msgstr "ტრიგერების გამართვა"
 
 msgid "Mouse buttons, media keys, and other triggers outside the main keyboard grid. Add a trigger and choose its action or suppress it. Delete its row to inherit the assignment from the base layer."
 msgstr "მაუსის ღილაკები, მედია კლავიშები და სხვა ტრიგერები კლავიატურის მთავარი ბადის გარეთ. დაამატეთ ტრიგერი და აირჩიეთ მისი მოქმედება ან დაბლოკეთ ის. საბაზისო ფენის მინიჭების მემკვიდრეობით ასაღებად წაშალეთ მისი მწკრივი."
@@ -3416,9 +2606,6 @@ msgstr "ჩაწერილია: {}"
 msgid "Ctrl+X, then Ctrl+V on another key: move its assignment"
 msgstr "Ctrl+X, შემდეგ Ctrl+V სხვა ღილაკზე: მისი მინიჭების გადატანა"
 
-msgid "Activated by:"
-msgstr "ააქტიურებს:"
-
 msgid "Delete layer “{}”?"
 msgstr "წაშალოთ ფენა „{}“?"
 
@@ -3484,7 +2671,6 @@ msgstr "ავტორეჟიმის წესები"
 msgctxt "Game mode rules"
 msgid "Inactive"
 msgstr "არააქტიური"
-
 
 msgid "The clipboard is too large or too slow to preserve. Copy a small item and try again. The clipboard was left unchanged."
 msgstr "გაცვლის ბუფერი ძალიან დიდი ან ნელია შესანახად. დააკოპირეთ პატარა ელემენტი და სცადეთ ხელახლა. ბუფერი უცვლელი დარჩა."
@@ -3651,12 +2837,6 @@ msgstr "არ გამოდგება"
 msgid "No access"
 msgstr "წვდომა არ არის"
 
-msgid "Not suitable · {}"
-msgstr "არ გამოდგება · {}"
-
-msgid "No access · {}"
-msgstr "წვდომა არ არის · {}"
-
 msgid "This device has no keys, so it cannot be the keyboard."
 msgstr "ამ მოწყობილობას კლავიშები არ აქვს, ამიტომ კლავიატურა ვერ იქნება."
 
@@ -3710,9 +2890,6 @@ msgstr "წვდომა არ არის · Tecloid-ის წესებ
 
 msgid "If Ctrl, Shift or Alt is already active, it works with the mouse even if you leave the mouse unselected."
 msgstr "თუ Ctrl, Shift ან Alt უკვე აქტიურია, ის მაუსთან ერთად მაშინაც მუშაობს, როცა მაუსი არჩეული არ არის."
-
-msgid "Keymaps folder"
-msgstr "Keymap საქაღალდე"
 
 msgid "Choose a keymaps folder"
 msgstr "აირჩიეთ Keymap საქაღალდე"
@@ -3821,9 +2998,6 @@ msgstr "დოკუმენტაციაში"
 
 msgid "Import"
 msgstr "იმპორტი"
-
-msgid "Import options"
-msgstr "იმპორტის პარამეტრები"
 
 msgid "From file…"
 msgstr "ფაილიდან…"

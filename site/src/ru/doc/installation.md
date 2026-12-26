@@ -10,7 +10,7 @@ Tecloid работает в **Linux** и **Windows** (macOS пока не под
 
 - [Linux](#linux)
 - [Windows](#windows)
-- [Обновление и удаление](#update-and-uninstall)
+- [Обновление и удаление](#update-uninstall)
 - [Поддержка ОС и ограничения](./os-support)
 
 ## Linux {#linux}
@@ -23,7 +23,7 @@ Tecloid работает в **Linux** и **Windows** (macOS пока не под
 | Fedora | `tecloid-*.x86_64.rpm` | `sudo dnf install ./tecloid-*.rpm` |
 | openSUSE | `tecloid-*.x86_64.rpm` | `sudo zypper install ./tecloid-*.rpm` |
 | Arch Linux, EndeavourOS, CachyOS, Manjaro | `tecloid-*.pkg.tar.zst` | `sudo pacman -U ./tecloid-*.pkg.tar.zst` |
-| Bazzite, Fedora Silverblue / Kinoite и другие | `tecloid-*-linux-x86_64.tar.gz` | См. [установку из архива](#install-from-archive) |
+| Bazzite, Fedora Silverblue / Kinoite и другие | `tecloid-*-linux-x86_64.tar.gz` | См. [установку из архива](#archive) |
 
 Пакеты `.deb`, `.rpm` и `.pkg.tar.zst` автоматически настраивают доступ к устройствам ввода — перезагрузка не требуется.
 
@@ -31,7 +31,7 @@ Tecloid работает в **Linux** и **Windows** (macOS пока не под
 
 Список проверенных дистрибутивов и окружений — на странице [Поддержка ОС и ограничения](./os-support).
 
-### Установка из архива (.tar.gz) {#install-from-archive}
+### Установка из архива (.tar.gz) {#archive}
 
 Распакуйте `tecloid-*-linux-x86_64.tar.gz` и выполните из распакованной папки:
 
@@ -97,7 +97,7 @@ Tecloid работает в **Linux** и **Windows** (macOS пока не под
 
 Особенности и ограничения работы в Windows описаны на странице [Поддержка ОС и ограничения](./os-support#windows-limitations).
 
-## Обновление и удаление {#update-and-uninstall}
+## Обновление и удаление {#update-uninstall}
 
 - **Linux (`.deb`, `.rpm`, `.pkg.tar.zst`):** обновляются и удаляются обычным менеджером пакетов
 - **Linux (`.tar.gz`):** для обновления закройте Tecloid и запустите `./install-linux.sh` из архива новой версии. Для удаления выполните

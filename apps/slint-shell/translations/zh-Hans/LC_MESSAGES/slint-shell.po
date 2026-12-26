@@ -17,12 +17,6 @@ msgstr "操作已保存"
 msgid "Cancel"
 msgstr "取消"
 
-msgid "Increase"
-msgstr "增加"
-
-msgid "Decrease"
-msgstr "减少"
-
 msgid "Configuration loaded: {n} rule"
 msgid_plural "Configuration loaded: {n} rules"
 msgstr[0] "已加载配置：{n} 条规则"
@@ -30,9 +24,6 @@ msgstr[0] "已加载配置：{n} 条规则"
 msgid "Configuration saved: {n} rule"
 msgid_plural "Configuration saved: {n} rules"
 msgstr[0] "已保存配置：{n} 条规则"
-
-msgid "Configuration unavailable: {}"
-msgstr "配置不可用：{}"
 
 msgid "Delay: an integer from 1 to 10000 ms"
 msgstr "延迟：1 到 10000 ms 之间的整数"
@@ -49,17 +40,8 @@ msgstr "{}/{}"
 msgid "Enter non-empty text"
 msgstr "输入非空文本"
 
-msgid "Key {} only has conditional or layer rules; edit it in the full editor"
-msgstr "按键 {} 只有条件规则或层规则；请在完整编辑器中编辑"
-
 msgid "Keyboard"
 msgstr "键盘"
-
-msgid "Keyboard device"
-msgstr "键盘设备"
-
-msgid "Keyboard layout"
-msgstr "键盘布局"
 
 msgid "Load a valid configuration before starting the mapper"
 msgstr "在启动映射器之前加载有效的配置"
@@ -67,17 +49,11 @@ msgstr "在启动映射器之前加载有效的配置"
 msgid "Mapper is running"
 msgstr "映射器正在运行"
 
-msgid "Mapper is running: {}"
-msgstr "映射器正在运行：{}"
-
 msgid "Mapper is starting…"
 msgstr "映射器正在启动…"
 
 msgid "Mapper is stopped"
 msgstr "映射器已停止"
-
-msgid "Mapper is stopped: {}"
-msgstr "映射器已停止：{}"
 
 msgid "Quick actions"
 msgstr "快捷操作"
@@ -94,41 +70,14 @@ msgstr "打开 Tecloid"
 msgid "Mapper on / off"
 msgstr "映射器开/关"
 
-msgid "Switch to desktop {n}"
-msgstr "切换到桌面 {n}"
-
 msgid "Save"
 msgstr "保存"
-
-msgid "Changes applied, but the mapper was not updated: {}"
-msgstr "已应用更改，但映射器未更新：{}"
-
-msgid "Select a key to assign an action."
-msgstr "选择一个键来分配操作。"
 
 msgid "Select an input device in the settings"
 msgstr "在设置中选择输入设备"
 
 msgid "Select a system action"
 msgstr "选择系统操作"
-
-msgid "Spell popup process unavailable: {}"
-msgstr "Spell 弹出窗口进程不可用：{}"
-
-msgid "Spell worker is not running"
-msgstr "Spell 工作进程未运行"
-
-msgid "Spell worker is restarting"
-msgstr "Spell 工作进程正在重启"
-
-msgid "Spell worker: restart limit exceeded (3 per minute)"
-msgstr "Spell 工作进程：超出重启次数限制（每分钟 3 次）"
-
-msgid "Spell worker: {}"
-msgstr "Spell 工作进程：{}"
-
-msgid "Stop capture"
-msgstr "停止捕获"
 
 msgid "System"
 msgstr "系统"
@@ -160,15 +109,6 @@ msgstr "深色"
 msgid "Light"
 msgstr "浅色"
 
-msgid "Refresh devices"
-msgstr "刷新设备"
-
-msgid "Mouse device path"
-msgstr "鼠标设备路径"
-
-msgid "General"
-msgstr "常规"
-
 msgid "Appearance"
 msgstr "外观"
 
@@ -177,9 +117,6 @@ msgstr "语言"
 
 msgid "Automatic"
 msgstr "自动"
-
-msgid "Key behavior"
-msgstr "按键行为"
 
 msgid "Game mode"
 msgstr "游戏模式"
@@ -202,9 +139,6 @@ msgstr "设置目录：{}"
 msgid "Keymaps directory: {}"
 msgstr "Keymap 目录：{}"
 
-msgid "Save settings"
-msgstr "保存设置"
-
 msgid "Settings saved"
 msgstr "设置已保存"
 
@@ -217,41 +151,11 @@ msgstr "规则"
 msgid "Remove"
 msgstr "移除"
 
-msgid "Move up"
-msgstr "向上移动"
-
-msgid "Move down"
-msgstr "下移"
-
 msgid "Enabled"
 msgstr "启用"
 
-msgid "Trigger key"
-msgstr "触发键"
-
 msgid "Tap action"
 msgstr "点按操作"
-
-msgid "Layout conditions (comma separated)"
-msgstr "布局条件（逗号分隔）"
-
-msgid "App whitelist (comma separated)"
-msgstr "应用白名单（逗号分隔）"
-
-msgid "App blacklist (comma separated)"
-msgstr "应用黑名单（逗号分隔）"
-
-msgid "Isolate"
-msgstr "隔离"
-
-msgid "Hold for"
-msgstr "按住时长"
-
-msgid "Swallow tap"
-msgstr "屏蔽短按"
-
-msgid "Swallow hold"
-msgstr "屏蔽长按"
 
 msgid "New layer name"
 msgstr "新层名称"
@@ -259,32 +163,17 @@ msgstr "新层名称"
 msgid "Create layer"
 msgstr "创建层"
 
-msgid "Rules and triggers"
-msgstr "规则和触发器"
-
-msgid "Define how physical keys activate layers or run actions."
-msgstr "定义物理按键如何激活层或执行操作。"
-
 msgid "Add rule"
 msgstr "添加规则"
 
 msgid "Not set"
 msgstr "未设置"
 
-msgid "Layer (hold)"
-msgstr "层（保持）"
-
 msgid "Double-tap action"
 msgstr "双击操作"
 
-msgid "Hold button"
-msgstr "按住的按钮"
-
 msgid "Default"
 msgstr "默认"
-
-msgid "Advanced"
-msgstr "高级"
 
 msgid "Choose key"
 msgstr "选择按键"
@@ -300,15 +189,6 @@ msgstr "高级规则选项"
 
 msgid "Choose action"
 msgstr "选择操作"
-
-msgid "Ignore"
-msgstr "忽略"
-
-msgid "On"
-msgstr "开启"
-
-msgid "Off"
-msgstr "关闭"
 
 msgid "Clear"
 msgstr "清除"
@@ -340,14 +220,8 @@ msgstr "其他按键"
 msgid "Edit"
 msgstr "编辑"
 
-msgid "Rename layer"
-msgstr "重命名层"
-
 msgid "Duplicate layer"
 msgstr "复制层"
-
-msgid "Edit layer key"
-msgstr "编辑层按键"
 
 msgid "Name"
 msgstr "名称"
@@ -355,17 +229,11 @@ msgstr "名称"
 msgid "Description"
 msgstr "描述"
 
-msgid "Transparent"
-msgstr "透明"
-
 msgid "Swallow"
 msgstr "屏蔽"
 
 msgid "Action"
 msgstr "操作"
-
-msgid "Action code"
-msgstr "动作代码"
 
 msgid "Enter a layer name"
 msgstr "输入层名称"
@@ -375,9 +243,6 @@ msgstr "输入 Keymap 名称"
 
 msgid "Enter a key code"
 msgstr "输入按键代码"
-
-msgid "Native"
-msgstr "原生动作"
 
 msgid "Layer saved"
 msgstr "层已保存"
@@ -466,17 +331,11 @@ msgstr "开始"
 msgid "Custom keymap"
 msgstr "自定义 Keymap"
 
-msgid "Base keyboard"
-msgstr "基础键盘"
-
 msgid "Copy path"
 msgstr "复制路径"
 
 msgid "In development features"
 msgstr "开发中的功能"
-
-msgid "Create a layer to assign its keys, or edit the base keyboard."
-msgstr "创建一个层来分配其按键，或编辑基础键盘。"
 
 msgid "Running"
 msgstr "运行中"
@@ -493,29 +352,14 @@ msgstr "选择 Keymap"
 msgid "Keymap changed on disk; select it again"
 msgstr "磁盘上的 Keymap 已更改；请重新选择"
 
-msgid "Any game mode"
-msgstr "任何游戏模式"
-
 msgid "Game mode on"
 msgstr "游戏模式开启"
 
 msgid "Game mode off"
 msgstr "游戏模式关闭"
 
-msgid "System keyboard layouts (comma separated)"
-msgstr "系统键盘布局（逗号分隔）"
-
-msgid "Applications (comma separated)"
-msgstr "应用（逗号分隔）"
-
 msgid "Active"
 msgstr "活动"
-
-msgid "Editing · unsaved"
-msgstr "编辑中 · 未保存"
-
-msgid "Editing"
-msgstr "编辑中"
 
 msgid "Activate"
 msgstr "激活"
@@ -523,20 +367,8 @@ msgstr "激活"
 msgid "Delete keymap?"
 msgstr "删除 Keymap？"
 
-msgid "Keymap details"
-msgstr "Keymap 详情"
-
-msgid "Do not use when"
-msgstr "以下情况不使用"
-
-msgid "The keymap file will be deleted. This cannot be undone."
-msgstr "Keymap 文件将被删除。此操作无法撤消。"
-
 msgid "Duplicate…"
 msgstr "复制…"
-
-msgid "Edit keymap"
-msgstr "编辑 Keymap"
 
 msgid "New keymap"
 msgstr "新建 Keymap"
@@ -564,12 +396,6 @@ msgstr "激活"
 
 msgid "Single: the keymap you make active works everywhere."
 msgstr "单一：您激活的 Keymap 在所有地方生效。"
-
-msgid "Not used in automatic mode"
-msgstr "自动模式下不使用"
-
-msgid "Rename…"
-msgstr "重命名…"
 
 msgid "Save and continue"
 msgstr "保存并继续"
@@ -606,26 +432,11 @@ msgstr "{}（副本）"
 msgid "“{}” has unsaved changes. Save them before switching?"
 msgstr "“{}”有未保存的更改。切换前保存吗？"
 
-msgid "Keymap mode"
-msgstr "Keymap 模式"
-
-msgid "Create keymap"
-msgstr "创建 Keymap"
-
 msgid "Empty"
 msgstr "空"
 
 msgid "Empty keymap"
 msgstr "空 Keymap"
-
-msgid "Previously selected: {}"
-msgstr "先前选择：{}"
-
-msgid "Current value"
-msgstr "当前值"
-
-msgid "Capture key"
-msgstr "捕获按键"
 
 msgid "Press and release a key (including modifiers or Escape)."
 msgstr "按下并松开一个按键（包括修饰键或 Escape）。"
@@ -633,17 +444,11 @@ msgstr "按下并松开一个按键（包括修饰键或 Escape）。"
 msgid "Press a key or shortcut, then release all keys to finish capture."
 msgstr "按下按键或组合键，然后松开所有按键以完成捕获。"
 
-msgid "Choose a valid key or action."
-msgstr "请选择有效的按键或操作。"
-
 msgid "Search keys and actions"
 msgstr "搜索按键和操作"
 
 msgid "Search keys"
 msgstr "搜索按键"
-
-msgid "Hold action"
-msgstr "按住操作"
 
 msgid "Macro step"
 msgstr "宏步骤"
@@ -683,14 +488,8 @@ msgstr "控制键"
 msgid "Navigation and numpad"
 msgstr "导航和数字键盘"
 
-msgid "F1–F24"
-msgstr "F1–F24"
-
 msgid "Media and launch"
 msgstr "媒体和启动"
-
-msgid "System and laptop"
-msgstr "系统和笔记本电脑"
 
 msgid "Mouse"
 msgstr "鼠标"
@@ -715,9 +514,6 @@ msgstr "KDE"
 
 msgid "Pause"
 msgstr "暂停"
-
-msgid "Literal text (text: prefix is added automatically)"
-msgstr "文本（自动添加 text: 前缀）"
 
 msgid "Pause in milliseconds ({}–{})"
 msgstr "暂停时长（毫秒，{0}–{1}）"
@@ -791,9 +587,6 @@ msgstr "添加描述"
 msgid "Type to test..."
 msgstr "输入以测试..."
 
-msgid "Ignore key"
-msgstr "忽略按键"
-
 msgid "No layers yet"
 msgstr "还没有层"
 
@@ -816,43 +609,16 @@ msgid "No extra keys for this layer yet."
 msgstr "该层还没有额外按键。"
 
 msgid ""
-"Mouse buttons, media keys, and other triggers outside the main keyboard "
-"grid."
-msgstr "主键盘网格之外的鼠标按钮、媒体键和其他触发器。"
-
-msgid ""
 "Display modes affect labels only — the key code stays the same. “QWERTY” "
 "shows standard US QWERTY letter labels for visual reference. “Tecloid codes” "
 "shows app-specific codes (e.g. KeyA, ArrowLeft)."
 msgstr "显示模式只影响标签——按键代码保持不变。“QWERTY”显示标准字母标签作为参考。“Tecloid 代码”显示应用专用代码（例如 KeyA、ArrowLeft）。"
 
-msgid "(copy)"
-msgstr "（副本）"
-
 msgid "Add page"
 msgstr "添加页面"
 
-msgid "Allow commands"
-msgstr "允许命令"
-
 msgid "Animals & Nature"
 msgstr "动物与自然"
-
-msgid ""
-"Build reusable sequences from key chords, text actions, commands, or system "
-"actions. Steps run in order with the configured pause between them."
-msgstr "用组合键、文本操作、命令或系统操作创建可重复使用的序列。各步骤按顺序执行，步骤之间有设定的暂停。"
-
-msgid ""
-"Built-in macros that cannot be edited. To customize, create a user macro "
-"based on one."
-msgstr "无法编辑的内置宏。如需自定义，请基于其中一个创建用户宏。"
-
-msgid "Cell {}"
-msgstr "单元格 {}"
-
-msgid "Command name"
-msgstr "命令名称"
 
 msgid "Create based on"
 msgstr "基于以下创建"
@@ -890,23 +656,11 @@ msgstr "表情符号字符"
 msgid "Emoji, symbol, or any text"
 msgstr "表情符号、符号或任何文本"
 
-msgid "Empty step — pick an action or remove it."
-msgstr "空步骤 — 选择一个操作或将其删除。"
-
-msgid "Fix the existing macro errors first"
-msgstr "首先修复现有的宏错误"
-
 msgid "Food & Drink"
 msgstr "食品和饮料"
 
-msgid "Human-readable macro name, shown in picker lists."
-msgstr "易读的宏名称，显示在选择列表中。"
-
 msgid "ID"
 msgstr "ID"
-
-msgid "Key {}"
-msgstr "按键{}"
 
 msgid "Label"
 msgstr "标签"
@@ -916,12 +670,6 @@ msgstr "宏名称"
 
 msgid "Modifier delay"
 msgstr "修饰键延迟"
-
-msgid "Move page left"
-msgstr "向左移动页面"
-
-msgid "Move page right"
-msgstr "向右移动页面"
 
 msgid "New macro"
 msgstr "新宏"
@@ -939,12 +687,6 @@ msgid ""
 "phrase (e.g. \"// TODO: \")."
 msgstr "由 app:showEmojiMenuN 操作打开，其中 N 是页面位置：重新排序页面会改变按键打开的页面。每个单元格可以包含表情符号、UTF 符号（例如 ≠）、任何其他字符（例如 №）或短语（例如“// TODO: ”）。"
 
-msgid "Opened by the app:showQuickMenu1...5 actions."
-msgstr "由 app:showQuickMenu1...5 操作打开。"
-
-msgid "Page"
-msgstr "页面"
-
 msgid "Pause (ms)"
 msgstr "暂停（毫秒）"
 
@@ -954,52 +696,17 @@ msgstr "步骤间暂停"
 msgid "People & Gestures"
 msgstr "人物与手势"
 
-msgid "Per-macro pause between steps. Defaults to the Settings value."
-msgstr "此宏的步骤间暂停。默认使用“设置”中的值。"
-
-msgid "Pick an action"
-msgstr "选择操作"
-
 msgid "Quick Actions"
 msgstr "快捷操作"
-
-msgid ""
-"Reusable shell commands for the current keymap. On Linux they run through sh"
-" -lc after you explicitly allow them. Shell commands run one at a time, with"
-" a 30-second limit, in your home directory."
-msgstr "当前 Keymap 的可复用 shell 命令。在 Linux 上，经您明确允许后通过 sh -lc 运行。Shell 命令在您的主目录中逐个运行，每个限时 30 秒。"
-
-msgid "Shell commands are allowed for this version of the current keymap."
-msgstr "当前 Keymap 的此版本已允许 shell 命令。"
 
 msgid "Smileys & Emotion"
 msgstr "表情与情感"
 
-msgid ""
-"The command will be deleted. Keys or macros that reference cmd:{} will stop "
-"working."
-msgstr "该命令将被删除。引用 cmd:{} 的按键或宏将停止工作。"
-
-msgid "The macro will be deleted. References macro:{} will stop working."
-msgstr "该宏将被删除。macro:{} 引用将失效。"
-
 msgid "The page and all assigned cells on it will be deleted."
 msgstr "该页面及其上所有指定的单元格都将被删除。"
 
-msgid ""
-"This keymap contains shell scripts. Read every script before allowing them, "
-"especially in keymaps from other people. Approval applies to the reviewed "
-"command definitions and resets when the command set, IDs, or Linux scripts "
-"change."
-msgstr "该 Keymap 包含 shell 脚本。允许前请阅读每个脚本，尤其是来自他人的 Keymap。批准仅针对已审核的命令定义，当命令集、ID 或 Linux 脚本更改时会重置。"
-
 msgid "This step will be removed from the macro."
 msgstr "此步骤将从宏中删除。"
-
-msgid ""
-"Time between pressing a modifier and the main key within one step. Defaults "
-"to the Settings value."
-msgstr "同一步骤中按下修饰键与主键之间的时间。默认使用“设置”中的值。"
 
 msgid "Travel & Places"
 msgstr "旅行与地点"
@@ -1015,30 +722,6 @@ msgstr "文本"
 
 msgid "Non-breaking space"
 msgstr "不间断空格"
-
-msgid "continue"
-msgstr "继续"
-
-msgid "do all you recommended"
-msgstr "照你建议的全部做"
-
-msgid "fix the errors above"
-msgstr "修复上面的错误"
-
-msgid "I'll call you back later"
-msgstr "我稍后回电话给你"
-
-msgid "Thanks!"
-msgstr "谢谢！"
-
-msgid "OK, got it 👍"
-msgstr "好的，明白了👍"
-
-msgid ""
-"Unique identifier used in references like macro:<id>. To bind this macro to "
-"a key, choose that action on the Layers or Rules tab. Change the ID only "
-"when nothing uses this macro."
-msgstr "在 macro:<id> 等引用中使用的唯一标识符。要将此宏绑定到按键，请在“层”或“规则”选项卡上选择该操作。仅当没有任何地方使用此宏时才更改 ID。"
 
 msgid "Used in:"
 msgstr "用于："
@@ -1058,12 +741,6 @@ msgstr "毫秒"
 msgid "Rule saved"
 msgstr "规则已保存"
 
-msgid "Search layers"
-msgstr "搜索层"
-
-msgid "Set"
-msgstr "设置"
-
 msgid "Start the mapper to run actions from the menus"
 msgstr "启动映射器以从菜单运行操作"
 
@@ -1075,25 +752,8 @@ msgstr "未输入文本：键盘布局缺少其中某些字符，例如表情符
 msgid "The text was not typed: the active keyboard layout is unknown."
 msgstr "未输入文本：活动键盘布局未知。"
 
-msgid ""
-"The text was not typed: the typing method is unavailable ({}). Restart the "
-"mapper to try again."
-msgstr "未输入文本：输入方式不可用（{}）。请重启映射器后重试。"
-
-msgid "The text was not typed: safe clipboard access failed ({})."
-msgstr "未输入文本：安全剪贴板访问失败 ({})。"
-
-msgid "The text was not typed: {}"
-msgstr "未输入文本：{}"
-
 msgid "The keymap file is empty"
 msgstr "Keymap 文件为空"
-
-msgid "↑"
-msgstr "↑"
-
-msgid "↓"
-msgstr "↓"
 
 msgid "Does not matter"
 msgstr "无所谓"
@@ -1112,9 +772,6 @@ msgstr "系统语言"
 
 msgid "No system languages detected"
 msgstr "未检测到系统语言"
-
-msgid "Applications"
-msgstr "应用"
 
 msgid "“{}” will be moved to the system trash if possible, or deleted permanently where trash is not supported (such as network drives)."
 msgstr "“{}”将尽可能移至系统回收站；在不支持回收站的位置（如网络驱动器）将被永久删除。"
@@ -1179,20 +836,11 @@ msgstr "点击顶部的“开始”以应用"
 msgid "No active keymap"
 msgstr "没有活动的 Keymap"
 
-msgid "Current active keymap (automatic)"
-msgstr "当前活动的 Keymap（自动）"
-
 msgid "Current active keymap — click to switch"
 msgstr "当前活动的 Keymap — 点击切换"
 
 msgid "Current keyboard layout in the system"
 msgstr "系统中当前的键盘布局"
-
-msgid "Game mode: active"
-msgstr "游戏模式：已激活"
-
-msgid "Game mode: inactive"
-msgstr "游戏模式：未激活"
 
 msgid "Active: {}"
 msgstr "活动：{}"
@@ -1200,41 +848,11 @@ msgstr "活动：{}"
 msgid "Trigger"
 msgstr "触发器"
 
-msgid "New rule: choose a trigger"
-msgstr "新规则：选择触发器"
-
-msgid "Swallow key"
-msgstr "屏蔽按键"
-
-msgid "Pass through"
-msgstr "放行"
-
 msgid "Double tap: {} ms"
 msgstr "双击：{} 毫秒"
 
-msgid "Custom hold options"
-msgstr "自定义按住选项"
-
-msgid "Leave empty to use the global timing settings."
-msgstr "留空则使用全局时间设置。"
-
-msgid ""
-"Temporarily releases the held key or modifier while these keys are pressed "
-"in the layer."
-msgstr "在层中按下这些键时，暂时释放按住的键或修饰键。"
-
-msgid ""
-"Defers the held action until one of these keys is pressed in the layer. "
-"Requires a hold action and a layer."
-msgstr "推迟按住操作，直到在层中按下这些键之一。需要按住操作和层。"
-
 msgid "Delete rule"
 msgstr "删除规则"
-
-msgid ""
-"Clear restores normal key behavior. Swallow prevents the key from reaching "
-"the application."
-msgstr "“清除”恢复正常按键行为。“屏蔽”阻止按键到达应用。"
 
 msgctxt "Game mode control"
 msgid "Auto"
@@ -1298,9 +916,6 @@ msgstr "E-ink"
 msgid "Mode"
 msgstr "模式"
 
-msgid "New"
-msgstr "新建"
-
 msgid "Auto"
 msgstr "自动"
 
@@ -1316,12 +931,6 @@ msgstr "在此平台或桌面环境中不可用"
 msgid "This action is not supported on macOS"
 msgstr "macOS 不支持此操作"
 
-msgid "Approve commands on the Commands tab before running this action"
-msgstr "运行此操作前，请在“命令”选项卡上批准命令"
-
-msgid "Pick the physical device whose events should be intercepted."
-msgstr "选择要拦截其事件的物理设备。"
-
 msgid "Select the mouse so dual-role and layer keys react to its clicks and wheel, and so its extra buttons can be remapped."
 msgstr "选择鼠标，使双功能按键和层按键能响应其点击和滚轮，并可重新分配其额外按钮。"
 
@@ -1331,23 +940,8 @@ msgstr "选择要重映射按键的键盘。也可以选择鼠标或触控板。
 msgid "This device is not a mouse or touchpad. Touchscreens, pen tablets and game controllers cannot be selected."
 msgstr "此设备不是鼠标或触摸板。不能选择触摸屏、数位板和游戏控制器。"
 
-msgid "Refresh device list"
-msgstr "刷新设备列表"
-
-msgid "Mouse (optional)"
-msgstr "鼠标（可选）"
-
 msgid "Not selected"
 msgstr "未选择"
-
-msgid "Not selected (no mouse support)"
-msgstr "未选择（不支持鼠标）"
-
-msgid "Virtual devices"
-msgstr "虚拟设备"
-
-msgid "Not connected · {}"
-msgstr "未连接 · {}"
 
 msgid "Search devices"
 msgstr "搜索设备"
@@ -1382,33 +976,14 @@ msgstr[0] "{n} 个命令"
 msgid "Main"
 msgstr "主"
 
-msgid "Saved assignment: {}"
-msgstr "已保存的分配：{}"
-
-msgid "Behavior"
-msgstr "行为"
-
-msgid "Inherit"
-msgstr "继承"
-
-msgid "No separate action"
-msgstr "无单独操作"
-
 msgid "Activate layer only"
 msgstr "仅激活层"
-
-
-msgid "Suppress"
-msgstr "屏蔽"
 
 msgid "Assign held key"
 msgstr "分配按住的键"
 
 msgid "Perform action"
 msgstr "执行操作"
-
-msgid "The key will not reach the application."
-msgstr "该按键不会到达应用。"
 
 msgid "Use the assignment from the base layer: the key's rule, or the key itself."
 msgstr "使用基础层的分配：按键的规则，或按键本身。"
@@ -1418,12 +993,6 @@ msgstr "不要为此手势分配单独的操作。"
 
 msgid "Holding activates the selected layer. The original key is not sent."
 msgstr "按住会激活所选层。不会发送原始按键。"
-
-msgid "Send the original key to the application."
-msgstr "将原始按键发送到应用。"
-
-msgid "Capture shortcut"
-msgstr "捕获快捷键"
 
 msgid "Choose a valid trigger key."
 msgstr "选择有效的触发键。"
@@ -1443,9 +1012,6 @@ msgstr "编辑分配"
 msgid "Holding also activates the selected layer."
 msgstr "按住也会激活所选层。"
 
-msgid "Block"
-msgstr "屏蔽"
-
 msgid ""
 "The key press is consumed: the system and the active application will not "
 "receive it."
@@ -1458,12 +1024,6 @@ msgstr "按键原样通过，就像没有配置分配一样。"
 msgid "Capture"
 msgstr "捕获"
 
-msgid "Unchanged"
-msgstr "不变"
-
-msgid "Leave a delay empty to use the global setting."
-msgstr "将延迟留空以使用全局设置。"
-
 msgid "Allow command execution"
 msgstr "允许命令执行"
 
@@ -1473,14 +1033,8 @@ msgstr "未分配命令。"
 msgid "Commands are disabled in Settings."
 msgstr "命令已在“设置”中禁用。"
 
-msgid "Working directory (optional)"
-msgstr "工作目录（可选）"
-
 msgid "Save keymap changes before opening another keymap."
 msgstr "打开另一个 Keymap 之前，请先保存 Keymap 的更改。"
-
-msgid "No layer"
-msgstr "无层"
 
 msgid "Layer not found"
 msgstr "未找到层"
@@ -1500,25 +1054,11 @@ msgstr "触发器可以是单个按键或组合键，例如 ShiftLeft+ControlLef
 msgid "When held"
 msgstr "按住时"
 
-msgid ""
-"Choose a layer active until release, or an action performed once after the "
-"hold duration."
-msgstr "选择在松开前保持激活的层，或在按住时长后执行一次的操作。"
-
 msgid "Nothing"
 msgstr "无"
 
-msgid "Activate layer"
-msgstr "激活层"
-
-msgid "Run action"
-msgstr "执行操作"
-
 msgid "Long-hold action"
 msgstr "长按动作"
-
-msgid "Runs once after {} s"
-msgstr "{} 秒后执行一次"
 
 msgid "Hold another key / combination"
 msgstr "按住另一个键/组合键"
@@ -1526,17 +1066,8 @@ msgstr "按住另一个键/组合键"
 msgid "Press a key or combination, then release all keys to finish capture."
 msgstr "按下按键或组合键，然后松开所有按键以完成捕获。"
 
-msgid "Held key: {}"
-msgstr "按住的键：{}"
-
 msgid "Assigned to"
 msgstr "分配给"
-
-msgid "Languages"
-msgstr "语言"
-
-msgid "Excluded applications"
-msgstr "排除的应用程序"
 
 msgid "Preview page"
 msgstr "预览页面"
@@ -1559,17 +1090,11 @@ msgstr "Keymap“{}”已移至回收站"
 msgid "Keymap “{}” activated"
 msgstr "Keymap“{}”已激活"
 
-msgid "Could not complete the action"
-msgstr "无法完成操作"
-
 msgid "Dismiss notification"
 msgstr "关闭通知"
 
 msgid "Changes to keymap “{}” discarded"
 msgstr "已放弃对 Keymap“{}”的更改"
-
-msgid "Popup menus are unavailable: {}"
-msgstr "弹出菜单不可用：{}"
 
 msgid "Popup menus are not running. Try opening the menu again."
 msgstr "弹出菜单未运行。请尝试重新打开菜单。"
@@ -1580,17 +1105,8 @@ msgstr "弹出菜单正在重启。请稍后再试。"
 msgid "Popup menus could not recover. Restart the application."
 msgstr "弹出菜单无法恢复。请重启应用。"
 
-msgid "Popup menu error: {}"
-msgstr "弹出菜单错误：{}"
-
 msgid "Choose a key or combination for the trigger"
 msgstr "选择触发器的按键或组合键"
-
-msgid ""
-"Mouse buttons, media keys, and other triggers outside the main keyboard "
-"grid. Add a trigger, then choose its action, suppress it, or inherit its "
-"assignment from the lower layer."
-msgstr "主键盘网格之外的鼠标按钮、媒体键和其他触发器。添加触发器，然后选择其操作、屏蔽它或从下层继承其分配。"
 
 msgid ""
 "You can enter emoji, any text, or Unicode symbols here. Drag an item from "
@@ -1600,45 +1116,14 @@ msgstr "您可以在此输入表情符号、任意文本或 Unicode 符号。将
 msgid "High contrast"
 msgstr "高对比度"
 
-msgid ""
-"Pure black or white background, stronger text, borders and focus outlines. "
-"Works with the light and dark themes."
-msgstr "纯黑或纯白背景，文字、边框和焦点轮廓更醒目。适用于浅色和深色主题。"
-
-msgid "Reduce motion"
-msgstr "减少动效"
-
-msgid "Turn off highlight animations in the editor."
-msgstr "关闭编辑器中的高亮动画。"
-
-msgid ""
-"Every control can be reached with Tab and activated with Space or Enter. "
-"Interface size follows the desktop scale factor."
-msgstr "所有控件都可以用 Tab 键访问，并用空格键或回车键激活。界面大小跟随桌面缩放比例。"
-
 msgid "Always"
 msgstr "总是"
-
-msgid "Hold duration"
-msgstr "按住时长"
-
-msgid "{} s"
-msgstr "{} 秒"
-
-msgid "{} s (default)"
-msgstr "{} 秒（默认）"
 
 msgid "Shell command or path to a script, e.g. playerctl play-pause"
 msgstr "Shell 命令或脚本路径，例如 playerctl play-pause"
 
-msgid "Runs with sh -lc in the background; the result is not awaited."
-msgstr "在后台通过 sh -lc 运行；不等待结果。"
-
 msgid "Choose script…"
 msgstr "选择脚本…"
-
-msgid "Working directory (optional, home by default)"
-msgstr "工作目录（可选，默认为主目录）"
 
 msgid "Choose folder…"
 msgstr "选择文件夹…"
@@ -1715,9 +1200,6 @@ msgstr "选择一个按键或组合键"
 msgid "Examples"
 msgstr "示例"
 
-msgid "Add rule…"
-msgstr "添加规则…"
-
 msgid ""
 "All filled conditions must match. A rule without conditions always matches."
 msgstr "所有填写的条件必须匹配。没有条件的规则总是匹配的。"
@@ -1738,9 +1220,6 @@ msgstr "未找到 Keymap"
 
 msgid "New rule"
 msgstr "新规则"
-
-msgid "Now: {} (default)"
-msgstr "现在：{}（默认）"
 
 msgid "No conditions"
 msgstr "无条件"
@@ -1778,26 +1257,11 @@ msgstr "如果"
 msgid "If:"
 msgstr "如果："
 
-msgid "Trigger conditions"
-msgstr "触发器条件"
-
 msgid "No keymap"
 msgstr "无 Keymap"
 
-msgid "Now: {} (rule {}: {})"
-msgstr "现在：{}（规则 {}：{}）"
-
 msgid "No rules"
 msgstr "没有规则"
-
-msgid "For games"
-msgstr "用于游戏"
-
-msgid "For an application"
-msgstr "用于应用"
-
-msgid "Custom rule"
-msgstr "自定义规则"
 
 msgid "Game mode detection is off, so this rule never matches."
 msgstr "游戏模式检测已关闭，因此该规则永远不会匹配。"
@@ -1835,11 +1299,6 @@ msgid "Off — never"
 msgstr "关闭 — 从不"
 
 msgid ""
-"Automatic keymap rules apply only when the keymap is chosen automatically "
-"(Keymaps page)."
-msgstr "仅当 Keymap 为自动选择时（Keymap 页面），自动 Keymap 规则才生效。"
-
-msgid ""
 "Borderless windows covering the screen count too. Browsers, video players "
 "and presentations are ignored."
 msgstr "覆盖整个屏幕的无边框窗口也算在内。浏览器、视频播放器和演示文稿会被忽略。"
@@ -1852,8 +1311,6 @@ msgstr "游戏模式已开启（手动设置）"
 
 msgid "Game mode turns on rules and automatic keymap rules that have a game-mode condition. Automatic keymap rules apply only when the keymap is chosen automatically (Keymaps page). Auto uses the detection sources and custom rules below; On and Off set the state manually. “Doesn't count as a game” takes priority over automatic detection and “Counts as a game”. You can also change the mode in the top bar, in the tray menu or with a key bound to a game mode action."
 msgstr "游戏模式会启用带有游戏模式条件的规则和自动 Keymap 规则。仅当 Keymap 为自动选择时（Keymap 页面），自动 Keymap 规则才生效。“自动”使用下方的检测来源和自定义规则；“开”和“关”手动设置状态。“不算游戏”优先于自动检测和“算作游戏”。您也可以在顶部栏、托盘菜单中或通过绑定了游戏模式操作的按键更改模式。"
-
-
 
 msgid "Game mode: always off"
 msgstr "游戏模式：始终关闭"
@@ -1877,21 +1334,6 @@ msgid ""
 msgstr "安装 {} 以检测活动窗口和全屏窗口。规则中的应用条件也需要它。"
 
 msgid ""
-"Nothing uses game mode yet: no rule or automatic keymap rule has a game-mode"
-" condition, so turning it on changes nothing."
-msgstr "目前还没有任何地方使用游戏模式：没有规则或自动 Keymap 规则带有游戏模式条件，因此开启它不会有任何变化。"
-
-msgid ""
-"On and Off are remembered after restart. Auto keeps detecting in the "
-"background."
-msgstr "“开”和“关”在重启后会保留。“自动”在后台持续检测。"
-
-msgid ""
-"Rules of the current keymap with a game-mode condition: {}. Automatic keymap"
-" rules with a game-mode condition: {}."
-msgstr "当前 Keymap 中带游戏模式条件的规则：{}。带游戏模式条件的自动 Keymap 规则：{}。"
-
-msgid ""
 "Turns on while a game runs through gamemoderun or requests GameMode itself. "
 "In Steam set the launch options to “gamemoderun %command%”."
 msgstr "当游戏通过 gamemoderun 运行或自行请求 GameMode 时开启。在 Steam 中将启动选项设为“gamemoderun %command%”。"
@@ -1901,9 +1343,6 @@ msgstr "游戏模式：开"
 
 msgid "Game mode: off"
 msgstr "游戏模式：关"
-
-msgid "Active now: {}"
-msgstr "当前活动：{}"
 
 msgid ""
 "Active window detection is unavailable in this session, so application "
@@ -1928,14 +1367,6 @@ msgstr "窗口标题包含：{}"
 
 msgid "Timing"
 msgstr "时间设置"
-
-msgid "Used by macros without their own value."
-msgstr "供没有自身取值的宏使用。"
-
-msgid ""
-"Used by macros without their own value. How long to wait between pressing "
-"modifiers (Shift, Ctrl, …) and the main key of one step."
-msgstr "供没有自身取值的宏使用。在一个步骤中按下修饰键（Shift、Ctrl…）与主键之间的等待时间。"
 
 msgid "Rule without a trigger is saved as a draft and will be ignored."
 msgstr "没有触发器的规则将另存为草稿并被忽略。"
@@ -1979,9 +1410,6 @@ msgstr "即使窗口位于允许列表中，匹配也会阻止规则。"
 msgid "Any match allows the rule. An empty list allows all windows."
 msgstr "任何匹配都允许该规则。空列表允许所有窗口。"
 
-msgid "Choose applications to exclude"
-msgstr "选择要排除的应用程序"
-
 msgid "Open windows"
 msgstr "打开的窗口"
 
@@ -1997,9 +1425,6 @@ msgstr "无限制：该规则适用于每个窗口。"
 msgid "{n} window"
 msgid_plural "{n} windows"
 msgstr[0] "{n} 个窗口"
-
-msgid "Do not process"
-msgstr "不处理"
 
 msgid "Command name (optional)"
 msgstr "命令名称（可选）"
@@ -2036,9 +1461,6 @@ msgid ""
 "Command execution by the mapper is not implemented on macOS."
 msgstr "名称为可选：名称为空时以命令本身作为标签。macOS 上尚未实现映射器执行命令。"
 
-msgid "Triggers"
-msgstr "触发器"
-
 msgid "Reduce animations"
 msgstr "减少动画"
 
@@ -2057,20 +1479,8 @@ msgstr "放弃 Keymap 更改？"
 msgid "Unsaved changes to this keymap will be lost."
 msgstr "此 Keymap 中未保存的更改将会丢失。"
 
-msgid ""
-"Unique identifier used in references like macro:<id>. To bind this macro to "
-"a key, choose that action on the Layers or Triggers tab. Change the ID only "
-"when nothing uses this macro."
-msgstr "在 macro:<id> 等引用中使用的唯一标识符。要将此宏绑定到按键，请在“层”或“触发器”选项卡上选择该操作。仅当没有任何地方使用此宏时才更改 ID。"
-
 msgid "Discard"
 msgstr "放弃"
-
-msgid ""
-"Build reusable sequences of key chords, text, commands and system actions. Use a unique ID in macro:<id> references and a readable name in action lists. Assign macros on the Layers or Triggers tab; change an ID only when it is unused.\n"
-"\n"
-"The step pause applies between steps of this macro. Modifier delay is the time between pressing a modifier and the main key. Leave delays empty to use Settings defaults."
-msgstr "用组合键、文本、命令和系统操作创建可重复使用的序列。在 macro:<id> 引用中使用唯一 ID，在操作列表中使用易读的名称。在“层”或“触发器”选项卡上分配宏；仅当 ID 未被使用时才更改它。\n\n步骤间暂停作用于此宏的各步骤之间。修饰键延迟是按下修饰键与主键之间的时间。延迟留空则使用“设置”中的默认值。"
 
 msgid "Global defaults: step pause {} ms; modifier delay {} ms."
 msgstr "全局默认值：步骤间暂停 {} 毫秒；修饰键延迟 {} 毫秒。"
@@ -2092,23 +1502,11 @@ msgstr "另存为新的…"
 msgid "Overwrite"
 msgstr "覆盖"
 
-msgid "Show Tecloid key codes used in assignments, such as KeyA and ArrowLeft."
-msgstr "显示分配中使用的 Tecloid 按键代码，例如 KeyA 和 ArrowLeft。"
-
 msgid "Application"
 msgstr "应用"
 
 msgid "Window title"
 msgstr "窗口标题"
-
-msgid "Click to switch"
-msgstr "点击切换"
-
-msgid "Match by app ID or process instead"
-msgstr "改为按应用 ID 或进程匹配"
-
-msgid "Match by window title instead"
-msgstr "改为按窗口标题匹配"
 
 msgid "Open now: {n} window"
 msgid_plural "Open now: {n} windows"
@@ -2117,17 +1515,11 @@ msgstr[0] "当前打开：{n} 个窗口"
 msgid "Not open now"
 msgstr "当前未打开"
 
-msgid "Running process"
-msgstr "正在运行的进程"
-
 msgid "Text the window title contains"
 msgstr "窗口标题包含的文本"
 
 msgid "Already in the list"
 msgstr "已经在列表中"
-
-msgid "Choose from open windows…"
-msgstr "从打开的窗口中选择…"
 
 msgid "Matches {n} open window"
 msgid_plural "Matches {n} open windows"
@@ -2218,9 +1610,6 @@ msgstr "“{}”将从列表中删除。"
 msgid "Devices"
 msgstr "设备"
 
-msgid "Required"
-msgstr "必需"
-
 msgid "Optional"
 msgstr "可选"
 
@@ -2232,9 +1621,6 @@ msgstr "已准备好启动。在启动映射器之前，按键将按常规方式
 
 msgid "Select a keyboard below to start the mapper."
 msgstr "在下方选择一个键盘以启动映射器。"
-
-msgid "Changing a device restarts the mapper."
-msgstr "更改设备会重新启动映射器。"
 
 msgid "Auto: known game {}"
 msgstr "自动：已知游戏 {}"
@@ -2299,11 +1685,6 @@ msgstr "分配操作"
 msgid "Action after {} ms of holding"
 msgstr "按住 {} 毫秒后的操作"
 
-msgid ""
-"These codes are specific to Tecloid, not universal keyboard codes "
-"(e.g. KeyA, ArrowLeft)."
-msgstr "这些代码是 Tecloid 专用的，而不是通用键盘代码（例如 KeyA、ArrowLeft）。"
-
 msgid "While its window is active"
 msgstr "在其窗口处于活动状态时"
 
@@ -2349,9 +1730,6 @@ msgstr "{} 分钟"
 msgid "{} h {} min"
 msgstr "{} 小时 {} 分钟"
 
-msgid "Running for {}"
-msgstr "已运行 {}"
-
 msgid "Stopped unexpectedly"
 msgstr "意外停止"
 
@@ -2361,25 +1739,14 @@ msgstr "运行 {} 后，于 {} 前停止。"
 msgid "Text input"
 msgstr "文字输入"
 
-msgid ""
-"How text actions in rules and macros are typed. Key remapping and the emoji "
-"popup do not use it."
-msgstr "规则和宏中的文本操作如何输入。按键重映射和表情符号弹窗不使用此设置。"
-
 msgid "Typing method"
 msgstr "输入方式"
-
-msgid "libei + clipboard fallback (recommended)"
-msgstr "libei + 剪贴板后备（推荐）"
 
 msgid "Paste from clipboard"
 msgstr "从剪贴板粘贴"
 
 msgid "ydotool"
 msgstr "ydotool"
-
-msgid "xdotool"
-msgstr "xdotool"
 
 msgid "Types with the current keyboard layout, or pastes the whole text when a character is unavailable, the text has 32 or more characters, or it spans multiple lines. Paste requires Wayland, clipboard access and a supported paste shortcut. A large or slow clipboard can prevent paste. Cancels when a detected destination changes."
 msgstr "使用当前键盘布局输入，或在某个字符不可用、文本达到 32 个或更多字符或包含多行时粘贴整段文本。粘贴需要 Wayland、剪贴板访问权限和受支持的粘贴快捷键。剪贴板过大或过慢可能会阻止粘贴。检测到目标窗口变化时会取消。"
@@ -2395,7 +1762,6 @@ msgstr "在 Wayland 上使用配置的快捷键粘贴：KDE 上使用 data-contr
 
 msgid "Paste shortcut"
 msgstr "粘贴快捷键"
-
 
 msgid "Paste shortcut in terminals"
 msgstr "终端中的粘贴快捷键"
@@ -2488,36 +1854,11 @@ msgstr "键入名称以查找在没有窗口的情况下运行的进程。"
 msgid "Process · while its window is active"
 msgstr "进程 · 其窗口处于活动状态时"
 
-msgid "While the trigger is held"
-msgstr "按住触发器期间"
-
-msgid "Press key"
-msgstr "按下按键"
-
-msgid ""
-"Which key stays pressed while you hold the trigger, together with the layer."
-" “Don't press” only switches the layer."
-msgstr "按住触发器时，与层一起保持按下的按键。“不按”只切换层。"
-
-msgid ""
-"Which key stays pressed while you hold the trigger. “Trigger itself” keeps "
-"the usual behavior of the key."
-msgstr "按住触发器时保持按下的按键。“触发器本身”保持该按键的常规行为。"
-
 msgid "Trigger itself"
 msgstr "触发器本身"
 
-msgid "Other key…"
-msgstr "其他按键…"
-
-msgid "When to press"
-msgstr "何时按下"
-
 msgid "Holds {}"
 msgstr "按住 {}"
-
-msgid "Holds nothing"
-msgstr "不按住任何键"
 
 msgid "Hold after {} ms"
 msgstr "{} 毫秒后按住"
@@ -2565,38 +1906,11 @@ msgid ""
 "ArrowLeft)."
 msgstr "显示 Tecloid Keymap 中使用的内部按键代码（例如 KeyA、ArrowLeft）。"
 
-msgid "Hold detection"
-msgstr "按住检测"
-
-msgid "When a key becomes a hold"
-msgstr "按键何时算作按住"
-
-msgid ""
-"Decides when a rule key that is still down counts as a hold if you press "
-"another key meanwhile. Applies to all rules."
-msgstr "决定仍处于按下状态的规则按键在您同时按下另一个键时何时算作按住。适用于所有规则。"
-
 msgid ""
 "After another key is released: the key becomes a hold once another key is "
 "pressed and released while it is down, or when the hold threshold passes. "
 "Fast rolls while typing stay taps."
 msgstr "松开另一个键后：在该键按下期间另一个键被按下并松开，或超过按住阈值时，该键算作按住。打字时的快速连按仍算作点按。"
-
-msgid ""
-"As soon as another key is pressed: reacts faster, but fast typing can "
-"trigger the hold by mistake."
-msgstr "按下另一个键时立即判定：反应更快，但快速打字可能误触发按住。"
-
-msgid "After another key is released (recommended)"
-msgstr "释放另一个键后（推荐）"
-
-msgid "As soon as another key is pressed"
-msgstr "一旦按下另一个键"
-
-msgid ""
-"Used by rules that leave the field empty. A rule can set its own value in "
-"its advanced options."
-msgstr "供将该字段留空的规则使用。规则可以在其高级选项中设置自己的值。"
 
 msgid "Hold threshold, ms"
 msgstr "按住阈值，毫秒"
@@ -2613,9 +1927,6 @@ msgstr "较低：层开启更快，但快速打字可能误触发。较高：误
 
 msgid "Standard value: {} ms."
 msgstr "标准值：{} 毫秒。"
-
-msgid "Long hold, ms"
-msgstr "长按，毫秒"
 
 msgid ""
 "How long to keep holding a rule key before its long-hold action runs once. "
@@ -2635,11 +1946,6 @@ msgid ""
 "ends, so a large value makes such keys feel slow. Keys without a double-tap "
 "action are not delayed."
 msgstr "带有双击操作的按键，单击只会在此间隔结束后执行，因此数值过大会让这类按键反应迟缓。没有双击操作的按键不受影响。"
-
-msgid ""
-"Used by macros that leave the field empty. A macro can set its own value on "
-"the Macros page."
-msgstr "供将该字段留空的宏使用。宏可以在“宏”页面设置自己的值。"
 
 msgid ""
 "Pause between consecutive steps of a macro. Increase it if an application "
@@ -2691,11 +1997,6 @@ msgid "Auto: {} is not counted as a game (built-in list)"
 msgstr "自动：{} 不算游戏（内置列表）"
 
 msgid ""
-"These sources can take another application for a game, so each skips a "
-"built-in list of applications."
-msgstr "这些来源可能会把其他应用误认为游戏，因此每个来源都会跳过一份内置应用列表。"
-
-msgid ""
 "Turns on while a program that Windows recognized as a game (the Game Bar "
 "list) runs. Launchers are listed there too, so they are skipped."
 msgstr "当 Windows 识别为游戏的程序（Game Bar 列表）运行时开启。启动器也在该列表中，因此会被跳过。"
@@ -2709,23 +2010,11 @@ msgid ""
 "configured separately."
 msgstr "决定按下另一个键时，双功能按键何时算作按住。规则可以在高级选项中覆盖此默认值。组合键检测单独配置。"
 
-msgid "After another key is released"
-msgstr "释放另一个键后"
-
 msgid ""
 "As soon as another key is pressed: useful for dedicated layer or modifier "
 "keys. Reacts faster, but overlapping letters while typing can trigger the "
 "hold by mistake."
 msgstr "按下另一个键时立即判定：适用于专用的层键或修饰键。反应更快，但打字时字母重叠可能误触发按住。"
-
-msgid "Default from Settings: {}"
-msgstr "“设置”中的默认值：{}"
-
-msgid "after another key is released"
-msgstr "释放另一个键后"
-
-msgid "as soon as another key is pressed"
-msgstr "一旦按下另一个键"
 
 msgid ""
 "Overrides the default hold detection for this rule. Use release detection "
@@ -2733,17 +2022,11 @@ msgid ""
 "This does not change chord detection."
 msgstr "覆盖此规则的默认按住检测。打字用的按键请使用松开检测，专用层键或修饰键请使用按下检测。这不会改变组合键检测。"
 
-msgid "Cannot list input devices: {}"
-msgstr "无法列出输入设备：{}"
-
 msgid "Keyboard interception is not implemented on this operating system."
 msgstr "该操作系统未实现键盘拦截。"
 
 msgid "Defaults"
 msgstr "默认值"
-
-msgid "Shared by all rules"
-msgstr "所有规则共享"
 
 msgid "Hold threshold"
 msgstr "保持阈值"
@@ -2791,23 +2074,14 @@ msgstr "推测 — 可能有误"
 msgid "Your rules"
 msgstr "您的规则"
 
-msgid "“Doesn't count as a game” wins over everything else, automatic detection included."
-msgstr "“不算游戏”优先于其他所有设置，包括自动检测。"
-
-
-
 msgid "Counts as a game"
 msgstr "算作游戏"
-
 
 msgid "Doesn't count as a game"
 msgstr "不算游戏"
 
-
 msgid "Built-in list. To count one of these anyway, add it to Counts as a game under Your rules."
 msgstr "内置列表。若仍要将其中某项算作游戏，请在“您的规则”下将其添加到“算作游戏”。"
-
-
 
 msgid "Hold"
 msgstr "按住"
@@ -2815,29 +2089,14 @@ msgstr "按住"
 msgid "Tap"
 msgstr "点按"
 
-msgid "Don't press"
-msgstr "不按"
-
 msgid "{} — change…"
 msgstr "{} — 更改…"
-
-msgid "Choose another key above to set when it is pressed."
-msgstr "在上方选择另一个按键以设置其按下时机。"
-
-msgid "Assign a double-tap action to the rule to change this window."
-msgstr "为规则分配双击操作后才能更改此间隔。"
 
 msgid "Hold on other key release"
 msgstr "在其他键松开时判定按住"
 
 msgid "Hold on other key press"
 msgstr "在其他键按下时判定按住"
-
-msgid "Reset"
-msgstr "重置"
-
-msgid "Return all options in this dialog to their defaults"
-msgstr "将此对话框中的所有选项恢复为默认值"
 
 msgid "Macro time limit"
 msgstr "宏时间限制"
@@ -2860,14 +2119,6 @@ msgid ""
 "guarantee them. Common window and desktop actions that also work on other "
 "platforms are in System actions."
 msgstr "该列表读取自 KDE 全局快捷键服务（kglobalaccel）：KWin、Plasma 和应用会在其中注册各自的操作。所选操作会被直接调用，就像按下了它的快捷键一样，即使它没有分配任何按键。有哪些操作以及它们的行为取决于 Plasma 版本和已安装的应用，因此 Tecloid 无法保证。也适用于其他平台的常见窗口和桌面操作位于“系统操作”中。"
-
-msgid "Hold key or combination"
-msgstr "按住按键或组合键"
-
-msgid ""
-"The key or combination stays pressed until you release the trigger. Choose "
-"modifiers plus one main key, for example Ctrl+KeyC."
-msgstr "在松开触发器之前，该按键或组合键保持按下。请选择修饰键加一个主键，例如 Ctrl+KeyC。"
 
 msgid "Not used when holding performs a long-hold action."
 msgstr "当按住执行长按操作时不使用。"
@@ -2896,28 +2147,8 @@ msgstr "双击操作仅适用于单键触发器。"
 msgid "Applies when a double-tap action is assigned."
 msgstr "已分配双击操作时生效。"
 
-msgid "Delete trigger"
-msgstr "删除触发器"
-
-msgid "Delete trigger?"
-msgstr "删除触发器？"
-
-msgid ""
-"The trigger and all its assigned actions will be removed from the current "
-"keymap."
-msgstr "触发器及其所有分配的操作将从当前Keymap中删除。"
-
 msgid "Reset {} to default"
 msgstr "将 {} 重置为默认值"
-
-msgid "Holding activates layer: {}"
-msgstr "按住激活层：{}"
-
-msgid "Holding performs a long-hold action."
-msgstr "按住会执行长按操作。"
-
-msgid "Holding keeps a key or combination pressed."
-msgstr "按住会让某个按键或组合键保持按下。"
 
 msgid "Paths"
 msgstr "路径"
@@ -3173,15 +2404,11 @@ msgstr "在弹出窗口中，点击单元格或按下其对应按键：单元格
 msgid "Waiting for input device"
 msgstr "等待输入设备"
 
-
 msgid "The text was not typed: the destination window changed or could not be identified."
 msgstr "未输入文本：目标窗口已更改或无法识别。"
 
 msgid "Not connected"
 msgstr "未连接"
-
-msgid "Choose a mouse"
-msgstr "选择鼠标"
 
 msgid "Keyboards"
 msgstr "键盘"
@@ -3192,17 +2419,8 @@ msgstr "鼠标"
 msgid "All devices"
 msgstr "所有设备"
 
-msgid "Detected automatically from what each device reports, so the list may be incomplete. If your device is missing, look under All devices."
-msgstr "根据各设备报告的信息自动识别，因此列表可能不完整。如果找不到您的设备，请查看“所有设备”。"
-
 msgid "No devices found"
 msgstr "未找到设备"
-
-msgid "Show all devices"
-msgstr "显示所有设备"
-
-msgid "Enter path"
-msgstr "输入路径"
 
 msgid "Refresh"
 msgstr "刷新"
@@ -3215,18 +2433,6 @@ msgstr "拦截所有鼠标的按键"
 
 msgid "Windows does not tell input devices apart, so all of them are intercepted."
 msgstr "Windows 不区分各个输入设备，因此会拦截全部设备。"
-
-msgid "Connected: {}"
-msgstr "已连接：{}"
-
-msgid "This path may change after reconnecting."
-msgstr "重新连接后此路径可能会变化。"
-
-msgid "Use the stable path"
-msgstr "使用固定路径"
-
-msgid "A path from /dev/input/by-id/ stays the same after reboots and reconnecting."
-msgstr "/dev/input/by-id/ 中的路径在重启和重新连接后保持不变。"
 
 msgid "Hold modifiers"
 msgstr "保持修饰键"
@@ -3257,12 +2463,6 @@ msgstr "清空页面？"
 
 msgid "All cells on the page will be cleared."
 msgstr "页面上的所有单元格都将被清空。"
-
-msgid "Not activated by any trigger."
-msgstr "没有触发器激活此层。"
-
-msgid "Configure triggers"
-msgstr "配置触发器"
 
 msgid "Mouse buttons, media keys, and other triggers outside the main keyboard grid. Add a trigger and choose its action or suppress it. Delete its row to inherit the assignment from the base layer."
 msgstr "主键盘网格之外的鼠标按钮、媒体键和其他触发器。添加触发器并选择其操作或屏蔽它。删除其所在行即可继承基础层的分配。"
@@ -3372,9 +2572,6 @@ msgstr "已捕获：{}"
 msgid "Ctrl+X, then Ctrl+V on another key: move its assignment"
 msgstr "Ctrl+X 后在另一个按键上按 Ctrl+V：移动其分配"
 
-msgid "Activated by:"
-msgstr "激活此层的触发器："
-
 msgid "Delete layer “{}”?"
 msgstr "删除层“{}”？"
 
@@ -3440,7 +2637,6 @@ msgstr "自动模式规则"
 msgctxt "Game mode rules"
 msgid "Inactive"
 msgstr "未生效"
-
 
 msgid "The clipboard is too large or too slow to preserve. Copy a small item and try again. The clipboard was left unchanged."
 msgstr "剪贴板太大或太慢而无法保存。复制一个小项目并重试。剪贴板保持不变。"
@@ -3607,12 +2803,6 @@ msgstr "不适用"
 msgid "No access"
 msgstr "无访问权限"
 
-msgid "Not suitable · {}"
-msgstr "不适用 · {}"
-
-msgid "No access · {}"
-msgstr "无访问权限 · {}"
-
 msgid "This device has no keys, so it cannot be the keyboard."
 msgstr "此设备没有按键，因此不能作为键盘。"
 
@@ -3666,9 +2856,6 @@ msgstr "无法访问 · 不在 Tecloid 规则范围内"
 
 msgid "If Ctrl, Shift or Alt is already active, it works with the mouse even if you leave the mouse unselected."
 msgstr "如果 Ctrl、Shift 或 Alt 已生效，即使未选择鼠标，也可以配合鼠标使用。"
-
-msgid "Keymaps folder"
-msgstr "键位映射文件夹"
 
 msgid "Choose a keymaps folder"
 msgstr "选择键位映射文件夹"
@@ -3777,9 +2964,6 @@ msgstr "文档"
 
 msgid "Import"
 msgstr "导入"
-
-msgid "Import options"
-msgstr "导入选项"
 
 msgid "From file…"
 msgstr "从文件…"

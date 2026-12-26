@@ -20,7 +20,7 @@ Because Linux distributions ship with many different desktop environments and sy
 
 ### Distributions
 
-The table below lists popular Linux distributions and the desktop environments they ship with. If you run a different desktop environment on one of these distros, check the desktop environments table [below](#linux-desktop-environments).
+The table below lists popular Linux distributions and the desktop environments they ship with. If you run a different desktop environment on one of these distros, check the desktop environments table [below](#desktop-environments).
 
 | Distribution | Desktop | Support | Notes |
 | --- | --- | --- | --- |
@@ -63,7 +63,7 @@ The table below lists popular Linux distributions and the desktop environments t
 | Ubuntu | GNOME | ✅ | Requires GNOME Shell 46+ (Ubuntu 24.04 and newer) |
 | Zorin OS | GNOME | ❌ | Heavily modified/outdated GNOME; Zorin OS Lite uses XFCE |
 
-### Desktop environments {#linux-desktop-environments}
+### Desktop environments {#desktop-environments}
 
 The best-tested setups are **KDE Plasma 6** on Wayland (starting with KWin 6.8.0, which adds direct UTF‑8 input via EIS), **GNOME** on Wayland (version 46+, where text input uses `CommitText`), and **Cinnamon** on X11.
 

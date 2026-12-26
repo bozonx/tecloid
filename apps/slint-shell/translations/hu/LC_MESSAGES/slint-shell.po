@@ -17,12 +17,6 @@ msgstr "Művelet mentve"
 msgid "Cancel"
 msgstr "Mégse"
 
-msgid "Increase"
-msgstr "Növelés"
-
-msgid "Decrease"
-msgstr "Csökkentés"
-
 msgid "Configuration loaded: {n} rule"
 msgid_plural "Configuration loaded: {n} rules"
 msgstr[0] "Konfiguráció betöltve: {n} szabály"
@@ -32,9 +26,6 @@ msgid "Configuration saved: {n} rule"
 msgid_plural "Configuration saved: {n} rules"
 msgstr[0] "Konfiguráció mentve: {n} szabály"
 msgstr[1] "Konfiguráció mentve: {n} szabály"
-
-msgid "Configuration unavailable: {}"
-msgstr "A konfiguráció nem érhető el: {}"
 
 msgid "Delay: an integer from 1 to 10000 ms"
 msgstr "Késleltetés: 1 és 10000 ms közötti egész szám"
@@ -51,17 +42,8 @@ msgstr "{}/{}"
 msgid "Enter non-empty text"
 msgstr "Írjon be egy nem üres szöveget"
 
-msgid "Key {} only has conditional or layer rules; edit it in the full editor"
-msgstr "A(z) {} billentyűnek csak feltételes vagy rétegszabályai vannak; szerkessze a teljes szerkesztőben"
-
 msgid "Keyboard"
 msgstr "Billentyűzet"
-
-msgid "Keyboard device"
-msgstr "Billentyűzeteszköz"
-
-msgid "Keyboard layout"
-msgstr "Billentyűzetkiosztás"
 
 msgid "Load a valid configuration before starting the mapper"
 msgstr "A leképező elindítása előtt töltsön be egy érvényes konfigurációt"
@@ -69,17 +51,11 @@ msgstr "A leképező elindítása előtt töltsön be egy érvényes konfigurác
 msgid "Mapper is running"
 msgstr "A leképező fut"
 
-msgid "Mapper is running: {}"
-msgstr "A leképező fut: {}"
-
 msgid "Mapper is starting…"
 msgstr "A leképező indul…"
 
 msgid "Mapper is stopped"
 msgstr "A leképező leállt"
-
-msgid "Mapper is stopped: {}"
-msgstr "A leképező leállt: {}"
 
 msgid "Quick actions"
 msgstr "Gyorsműveletek"
@@ -96,41 +72,14 @@ msgstr "Tecloid megnyitása"
 msgid "Mapper on / off"
 msgstr "Leképező be/ki"
 
-msgid "Switch to desktop {n}"
-msgstr "Váltás a(z) {n}. asztalra"
-
 msgid "Save"
 msgstr "Mentés"
-
-msgid "Changes applied, but the mapper was not updated: {}"
-msgstr "A módosítások érvénybe léptek, de a leképező nem frissült: {}"
-
-msgid "Select a key to assign an action."
-msgstr "Válasszon ki egy billentyűt a művelet hozzárendeléséhez."
 
 msgid "Select an input device in the settings"
 msgstr "Válasszon beviteli eszközt a beállításokban"
 
 msgid "Select a system action"
 msgstr "Válasszon ki egy rendszerműveletet"
-
-msgid "Spell popup process unavailable: {}"
-msgstr "A Spell felugró folyamat nem érhető el: {}"
-
-msgid "Spell worker is not running"
-msgstr "A Spell munkafolyamat nem fut"
-
-msgid "Spell worker is restarting"
-msgstr "A Spell munkafolyamat újraindul"
-
-msgid "Spell worker: restart limit exceeded (3 per minute)"
-msgstr "Spell munkafolyamat: túllépte az újraindítási korlátot (percenként 3)"
-
-msgid "Spell worker: {}"
-msgstr "Spell munkafolyamat: {}"
-
-msgid "Stop capture"
-msgstr "Rögzítés leállítása"
 
 msgid "System"
 msgstr "Rendszer"
@@ -164,15 +113,6 @@ msgstr "Sötét"
 msgid "Light"
 msgstr "Világos"
 
-msgid "Refresh devices"
-msgstr "Eszközök frissítése"
-
-msgid "Mouse device path"
-msgstr "Egér eszköz elérési útja"
-
-msgid "General"
-msgstr "Általános"
-
 msgid "Appearance"
 msgstr "Megjelenés"
 
@@ -181,9 +121,6 @@ msgstr "Nyelv"
 
 msgid "Automatic"
 msgstr "Automatikus"
-
-msgid "Key behavior"
-msgstr "Billentyűviselkedés"
 
 msgid "Game mode"
 msgstr "Játékmód"
@@ -206,9 +143,6 @@ msgstr "Beállítások könyvtár: {}"
 msgid "Keymaps directory: {}"
 msgstr "Keymapek könyvtára: {}"
 
-msgid "Save settings"
-msgstr "Beállítások mentése"
-
 msgid "Settings saved"
 msgstr "A beállítások mentve"
 
@@ -221,41 +155,11 @@ msgstr "Szabályok"
 msgid "Remove"
 msgstr "Eltávolítás"
 
-msgid "Move up"
-msgstr "Feljebb"
-
-msgid "Move down"
-msgstr "Lejjebb"
-
 msgid "Enabled"
 msgstr "Engedélyezve"
 
-msgid "Trigger key"
-msgstr "Kiváltó billentyű"
-
 msgid "Tap action"
 msgstr "Koppintási művelet"
-
-msgid "Layout conditions (comma separated)"
-msgstr "Elrendezési feltételek (vesszővel elválasztva)"
-
-msgid "App whitelist (comma separated)"
-msgstr "Alkalmazások engedélyezési listája (vesszővel elválasztva)"
-
-msgid "App blacklist (comma separated)"
-msgstr "Alkalmazások tiltólistája (vesszővel elválasztva)"
-
-msgid "Isolate"
-msgstr "Elszigetelni"
-
-msgid "Hold for"
-msgstr "Nyomva tartás ideje"
-
-msgid "Swallow tap"
-msgstr "Rövid lenyomás elnyomása"
-
-msgid "Swallow hold"
-msgstr "Nyomva tartás elnyomása"
 
 msgid "New layer name"
 msgstr "Új rétegnév"
@@ -263,32 +167,17 @@ msgstr "Új rétegnév"
 msgid "Create layer"
 msgstr "Réteg létrehozása"
 
-msgid "Rules and triggers"
-msgstr "Szabályok és kiváltók"
-
-msgid "Define how physical keys activate layers or run actions."
-msgstr "Határozza meg, hogyan aktiválják a fizikai billentyűk a rétegeket vagy futtatnak műveleteket."
-
 msgid "Add rule"
 msgstr "Szabály hozzáadása"
 
 msgid "Not set"
 msgstr "Nincs beállítva"
 
-msgid "Layer (hold)"
-msgstr "Réteg (tartás)"
-
 msgid "Double-tap action"
 msgstr "Dupla koppintás művelete"
 
-msgid "Hold button"
-msgstr "Nyomva tartott gomb"
-
 msgid "Default"
 msgstr "Alapértelmezett"
-
-msgid "Advanced"
-msgstr "Speciális"
 
 msgid "Choose key"
 msgstr "Válasszon billentyűt"
@@ -304,15 +193,6 @@ msgstr "Speciális szabálybeállítások"
 
 msgid "Choose action"
 msgstr "Válasszon műveletet"
-
-msgid "Ignore"
-msgstr "Figyelmen kívül hagyás"
-
-msgid "On"
-msgstr "Be"
-
-msgid "Off"
-msgstr "Ki"
 
 msgid "Clear"
 msgstr "Törlés"
@@ -344,14 +224,8 @@ msgstr "További billentyűk"
 msgid "Edit"
 msgstr "Szerkesztés"
 
-msgid "Rename layer"
-msgstr "Réteg átnevezése"
-
 msgid "Duplicate layer"
 msgstr "Réteg másolása"
-
-msgid "Edit layer key"
-msgstr "Réteg billentyűjének szerkesztése"
 
 msgid "Name"
 msgstr "Név"
@@ -359,17 +233,11 @@ msgstr "Név"
 msgid "Description"
 msgstr "Leírás"
 
-msgid "Transparent"
-msgstr "Átlátszó"
-
 msgid "Swallow"
 msgstr "Elnyomás"
 
 msgid "Action"
 msgstr "Művelet"
-
-msgid "Action code"
-msgstr "Művelet kódja"
 
 msgid "Enter a layer name"
 msgstr "Adja meg a réteg nevét"
@@ -379,9 +247,6 @@ msgstr "Adja meg a Keymap nevét"
 
 msgid "Enter a key code"
 msgstr "Adjon meg egy billentyűkódot"
-
-msgid "Native"
-msgstr "Natív"
 
 msgid "Layer saved"
 msgstr "Réteg mentve"
@@ -472,19 +337,11 @@ msgstr "Indítás"
 msgid "Custom keymap"
 msgstr "Egyedi Keymap"
 
-msgid "Base keyboard"
-msgstr "Alap billentyűzet"
-
 msgid "Copy path"
 msgstr "Útvonal másolása"
 
 msgid "In development features"
 msgstr "Fejlesztés alatt álló funkciók"
-
-msgid "Create a layer to assign its keys, or edit the base keyboard."
-msgstr ""
-"Hozzon létre egy réteget a billentyűk hozzárendeléséhez, vagy szerkessze az "
-"alapbillentyűzetet."
 
 msgid "Running"
 msgstr "Fut"
@@ -501,29 +358,14 @@ msgstr "Válasszon egy Keymapet"
 msgid "Keymap changed on disk; select it again"
 msgstr "A Keymap megváltozott a lemezen; válassza ki újra"
 
-msgid "Any game mode"
-msgstr "Bármely játékmód"
-
 msgid "Game mode on"
 msgstr "Játékmód bekapcsolva"
 
 msgid "Game mode off"
 msgstr "Játékmód kikapcsolva"
 
-msgid "System keyboard layouts (comma separated)"
-msgstr "Rendszer-billentyűzetkiosztások (vesszővel elválasztva)"
-
-msgid "Applications (comma separated)"
-msgstr "Alkalmazások (vesszővel elválasztva)"
-
 msgid "Active"
 msgstr "Aktív"
-
-msgid "Editing · unsaved"
-msgstr "Szerkesztés · nincs mentve"
-
-msgid "Editing"
-msgstr "Szerkesztés"
 
 msgid "Activate"
 msgstr "Aktiválás"
@@ -531,20 +373,8 @@ msgstr "Aktiválás"
 msgid "Delete keymap?"
 msgstr "Törli a Keymapet?"
 
-msgid "Keymap details"
-msgstr "Keymap részletei"
-
-msgid "Do not use when"
-msgstr "Ne használja, amikor"
-
-msgid "The keymap file will be deleted. This cannot be undone."
-msgstr "A Keymap-fájl törlődik. Ez nem vonható vissza."
-
 msgid "Duplicate…"
 msgstr "Kettőzés…"
-
-msgid "Edit keymap"
-msgstr "Keymap szerkesztése"
 
 msgid "New keymap"
 msgstr "Új Keymap"
@@ -572,12 +402,6 @@ msgstr "Aktiválás"
 
 msgid "Single: the keymap you make active works everywhere."
 msgstr "Egyetlen: az aktivált Keymap mindenhol érvényes."
-
-msgid "Not used in automatic mode"
-msgstr "Automatikus módban nem használatos"
-
-msgid "Rename…"
-msgstr "Átnevezés…"
 
 msgid "Save and continue"
 msgstr "Mentés és folytatás"
@@ -615,26 +439,11 @@ msgstr "{} (másolat)"
 msgid "“{}” has unsaved changes. Save them before switching?"
 msgstr "A „{}” nem mentett módosításokat tartalmaz. Menti őket váltás előtt?"
 
-msgid "Keymap mode"
-msgstr "Keymap mód"
-
-msgid "Create keymap"
-msgstr "Keymap létrehozása"
-
 msgid "Empty"
 msgstr "Üres"
 
 msgid "Empty keymap"
 msgstr "Üres Keymap"
-
-msgid "Previously selected: {}"
-msgstr "Korábban kiválasztott: {}"
-
-msgid "Current value"
-msgstr "Jelenlegi érték"
-
-msgid "Capture key"
-msgstr "Billentyű rögzítése"
 
 msgid "Press and release a key (including modifiers or Escape)."
 msgstr "Nyomjon meg és engedjen fel egy billentyűt (módosítóbillentyű vagy Escape is lehet)."
@@ -642,17 +451,11 @@ msgstr "Nyomjon meg és engedjen fel egy billentyűt (módosítóbillentyű vagy
 msgid "Press a key or shortcut, then release all keys to finish capture."
 msgstr "Nyomjon meg egy billentyűt vagy kombinációt, majd engedje fel az összes billentyűt a rögzítés befejezéséhez."
 
-msgid "Choose a valid key or action."
-msgstr "Válasszon érvényes billentyűt vagy műveletet."
-
 msgid "Search keys and actions"
 msgstr "Billentyűk és műveletek keresése"
 
 msgid "Search keys"
 msgstr "Billentyűk keresése"
-
-msgid "Hold action"
-msgstr "Nyomva tartási művelet"
 
 msgid "Macro step"
 msgstr "Makrólépés"
@@ -693,14 +496,8 @@ msgstr "Vezérlőbillentyűk"
 msgid "Navigation and numpad"
 msgstr "Navigáció és számbillentyűzet"
 
-msgid "F1–F24"
-msgstr "F1–F24"
-
 msgid "Media and launch"
 msgstr "Média és indítás"
-
-msgid "System and laptop"
-msgstr "Rendszer és laptop"
 
 msgid "Mouse"
 msgstr "Egér"
@@ -725,9 +522,6 @@ msgstr "KDE"
 
 msgid "Pause"
 msgstr "Szünet"
-
-msgid "Literal text (text: prefix is added automatically)"
-msgstr "Szó szerinti szöveg (a text: előtag automatikusan hozzáadódik)"
 
 msgid "Pause in milliseconds ({}–{})"
 msgstr "Szünet ezredmásodpercben ({0}–{1})"
@@ -801,9 +595,6 @@ msgstr "Leírás hozzáadása"
 msgid "Type to test..."
 msgstr "Gépeljen a teszteléshez..."
 
-msgid "Ignore key"
-msgstr "Billentyű figyelmen kívül hagyása"
-
 msgid "No layers yet"
 msgstr "Még nincsenek rétegek"
 
@@ -826,43 +617,16 @@ msgid "No extra keys for this layer yet."
 msgstr "Ehhez a réteghez még nincsenek további billentyűk."
 
 msgid ""
-"Mouse buttons, media keys, and other triggers outside the main keyboard "
-"grid."
-msgstr "Egérgombok, médiabillentyűk és egyéb kiváltók a fő billentyűzetrácson kívül."
-
-msgid ""
 "Display modes affect labels only — the key code stays the same. “QWERTY” "
 "shows standard US QWERTY letter labels for visual reference. “Tecloid codes” "
 "shows app-specific codes (e.g. KeyA, ArrowLeft)."
 msgstr "A megjelenítési módok csak a feliratokat befolyásolják – a billentyűkód ugyanaz marad. Az „QWERTY” a szokásos betűfeliratokat mutatja tájékozódásul. A „Tecloid kódok” az alkalmazás saját kódjait mutatja (pl. KeyA, ArrowLeft)."
 
-msgid "(copy)"
-msgstr "(másolat)"
-
 msgid "Add page"
 msgstr "Oldal hozzáadása"
 
-msgid "Allow commands"
-msgstr "Parancsok engedélyezése"
-
 msgid "Animals & Nature"
 msgstr "Állatok és természet"
-
-msgid ""
-"Build reusable sequences from key chords, text actions, commands, or system "
-"actions. Steps run in order with the configured pause between them."
-msgstr "Hozzon létre újrafelhasználható sorozatokat billentyűkombinációkból, szöveges műveletekből, parancsokból vagy rendszerműveletekből. A lépések sorban futnak le, köztük a beállított szünettel."
-
-msgid ""
-"Built-in macros that cannot be edited. To customize, create a user macro "
-"based on one."
-msgstr "Nem szerkeszthető beépített makrók. A testreszabáshoz hozzon létre ezek alapján egy felhasználói makrót."
-
-msgid "Cell {}"
-msgstr "{}. cella"
-
-msgid "Command name"
-msgstr "A parancs neve"
 
 msgid "Create based on"
 msgstr "Létrehozás ez alapján"
@@ -900,23 +664,11 @@ msgstr "Emoji szimbólumok"
 msgid "Emoji, symbol, or any text"
 msgstr "Emoji, szimbólum vagy bármilyen szöveg"
 
-msgid "Empty step — pick an action or remove it."
-msgstr "Üres lépés – válasszon ki egy műveletet, vagy távolítsa el."
-
-msgid "Fix the existing macro errors first"
-msgstr "Először javítsa ki a meglévő makróhibákat"
-
 msgid "Food & Drink"
 msgstr "Étel és ital"
 
-msgid "Human-readable macro name, shown in picker lists."
-msgstr "Olvasható makrónév, a választólistákban jelenik meg."
-
 msgid "ID"
 msgstr "ID"
-
-msgid "Key {}"
-msgstr "Billentyű {}"
 
 msgid "Label"
 msgstr "Címke"
@@ -926,12 +678,6 @@ msgstr "Makró neve"
 
 msgid "Modifier delay"
 msgstr "Módosító késleltetés"
-
-msgid "Move page left"
-msgstr "Oldal mozgatása balra"
-
-msgid "Move page right"
-msgstr "Oldal mozgatása jobbra"
 
 msgid "New macro"
 msgstr "Új makró"
@@ -951,12 +697,6 @@ msgid ""
 "phrase (e.g. \"// TODO: \")."
 msgstr "Az app:showEmojiMenuN műveletek nyitják meg, ahol N az oldal helye: az oldalak átrendezése megváltoztatja, melyik oldalt nyitja meg egy billentyű. Minden cella tartalmazhat egy emojit, egy UTF-szimbólumot (pl. ≠), bármilyen más karaktert (pl. №) vagy egy rövid kifejezést (pl. „// TODO: ”)."
 
-msgid "Opened by the app:showQuickMenu1...5 actions."
-msgstr "Az app:showQuickMenu1...5 műveletek nyitják meg."
-
-msgid "Page"
-msgstr "Oldal"
-
 msgid "Pause (ms)"
 msgstr "Szünet (ms)"
 
@@ -966,52 +706,17 @@ msgstr "Szünet a lépések között"
 msgid "People & Gestures"
 msgstr "Emberek és gesztusok"
 
-msgid "Per-macro pause between steps. Defaults to the Settings value."
-msgstr "A makróra vonatkozó szünet a lépések között. Alapértelmezés szerint a Beállítások értéke."
-
-msgid "Pick an action"
-msgstr "Válasszon egy műveletet"
-
 msgid "Quick Actions"
 msgstr "Gyors műveletek"
-
-msgid ""
-"Reusable shell commands for the current keymap. On Linux they run through sh"
-" -lc after you explicitly allow them. Shell commands run one at a time, with"
-" a 30-second limit, in your home directory."
-msgstr "Újrafelhasználható shell-parancsok az aktuális Keymaphez. Linuxon az sh -lc segítségével futnak, miután kifejezetten engedélyezte őket. A shell-parancsok egyenként, 30 másodperces korláttal futnak a saját könyvtárában."
-
-msgid "Shell commands are allowed for this version of the current keymap."
-msgstr "A shell-parancsok engedélyezve vannak az aktuális Keymap ezen verziójához."
 
 msgid "Smileys & Emotion"
 msgstr "Smiley-k és érzelmek"
 
-msgid ""
-"The command will be deleted. Keys or macros that reference cmd:{} will stop "
-"working."
-msgstr "A parancs törlődik. A cmd:{} parancsra hivatkozó billentyűk és makrók nem fognak működni."
-
-msgid "The macro will be deleted. References macro:{} will stop working."
-msgstr "A makró törlődik. A macro:{} hivatkozások nem fognak működni."
-
 msgid "The page and all assigned cells on it will be deleted."
 msgstr "Az oldal és az összes hozzárendelt cella törlődik."
 
-msgid ""
-"This keymap contains shell scripts. Read every script before allowing them, "
-"especially in keymaps from other people. Approval applies to the reviewed "
-"command definitions and resets when the command set, IDs, or Linux scripts "
-"change."
-msgstr "Ez a Keymap shell-szkripteket tartalmaz. Engedélyezés előtt olvasson el minden szkriptet, különösen a másoktól kapott Keymapekben. A jóváhagyás az ellenőrzött parancsdefiníciókra vonatkozik, és a parancskészlet, az azonosítók vagy a Linux-szkriptek változásakor visszaáll."
-
 msgid "This step will be removed from the macro."
 msgstr "Ez a lépés el lesz távolítva a makróból."
-
-msgid ""
-"Time between pressing a modifier and the main key within one step. Defaults "
-"to the Settings value."
-msgstr "A módosító és a fő billentyű lenyomása közötti idő egy lépésen belül. Alapértelmezés szerint a Beállítások értéke."
 
 msgid "Travel & Places"
 msgstr "Utazás és helyek"
@@ -1027,30 +732,6 @@ msgstr "Szövegek"
 
 msgid "Non-breaking space"
 msgstr "Nem törhető szóköz"
-
-msgid "continue"
-msgstr "folytasd"
-
-msgid "do all you recommended"
-msgstr "csináld meg mindazt, amit javasoltál"
-
-msgid "fix the errors above"
-msgstr "javítsd ki a fenti hibákat"
-
-msgid "I'll call you back later"
-msgstr "Később visszahívlak"
-
-msgid "Thanks!"
-msgstr "Köszönöm!"
-
-msgid "OK, got it 👍"
-msgstr "Rendben, értem 👍"
-
-msgid ""
-"Unique identifier used in references like macro:<id>. To bind this macro to "
-"a key, choose that action on the Layers or Rules tab. Change the ID only "
-"when nothing uses this macro."
-msgstr "Egyedi azonosító, amely például a macro:<id> hivatkozásokban szerepel. A makró billentyűhöz rendeléséhez válassza ki ezt a műveletet a Rétegek vagy a Szabályok lapon. Az azonosítót csak akkor módosítsa, ha semmi sem használja a makrót."
 
 msgid "Used in:"
 msgstr "Felhasználva:"
@@ -1070,12 +751,6 @@ msgstr "ms"
 msgid "Rule saved"
 msgstr "Szabály mentve"
 
-msgid "Search layers"
-msgstr "Keresés a rétegek között"
-
-msgid "Set"
-msgstr "Beállítás"
-
 msgid "Start the mapper to run actions from the menus"
 msgstr "Indítsa el a leképezőt a menükből indított műveletekhez"
 
@@ -1087,26 +762,8 @@ msgstr "A szöveg nem lett begépelve: a billentyűzetkiosztásból hiányzik n�
 msgid "The text was not typed: the active keyboard layout is unknown."
 msgstr "A szöveg nem lett begépelve: az aktív billentyűzetkiosztás ismeretlen."
 
-msgid ""
-"The text was not typed: the typing method is unavailable ({}). Restart the "
-"mapper to try again."
-msgstr "A szöveg nem lett begépelve: a beviteli mód nem érhető el ({}). Az újrapróbáláshoz indítsa újra a leképezőt."
-
-msgid "The text was not typed: safe clipboard access failed ({})."
-msgstr ""
-"A szöveg nem lett begépelve: a biztonságos vágólap elérése sikertelen ({})."
-
-msgid "The text was not typed: {}"
-msgstr "A szöveg nem lett begépelve: {}"
-
 msgid "The keymap file is empty"
 msgstr "A Keymap-fájl üres"
-
-msgid "↑"
-msgstr "↑"
-
-msgid "↓"
-msgstr "↓"
 
 msgid "Does not matter"
 msgstr "Nem számít"
@@ -1125,9 +782,6 @@ msgstr "Rendszernyelvek"
 
 msgid "No system languages detected"
 msgstr "Nem észlelhető rendszernyelv"
-
-msgid "Applications"
-msgstr "Alkalmazások"
 
 msgid "“{}” will be moved to the system trash if possible, or deleted permanently where trash is not supported (such as network drives)."
 msgstr "A „{}” lehetőség szerint a rendszer kukájába kerül, vagy véglegesen törlődik ott, ahol a kuka nem támogatott (például hálózati meghajtókon)."
@@ -1192,20 +846,11 @@ msgstr "Az alkalmazáshoz nyomja meg felül az Indítás gombot"
 msgid "No active keymap"
 msgstr "Nincs aktív Keymap"
 
-msgid "Current active keymap (automatic)"
-msgstr "Jelenlegi aktív Keymap (automatikus)"
-
 msgid "Current active keymap — click to switch"
 msgstr "Jelenlegi aktív Keymap – kattintson a váltáshoz"
 
 msgid "Current keyboard layout in the system"
 msgstr "Jelenlegi billentyűzetkiosztás a rendszerben"
-
-msgid "Game mode: active"
-msgstr "Játékmód: aktív"
-
-msgid "Game mode: inactive"
-msgstr "Játékmód: inaktív"
 
 msgid "Active: {}"
 msgstr "Aktív: {}"
@@ -1213,43 +858,11 @@ msgstr "Aktív: {}"
 msgid "Trigger"
 msgstr "Kiváltó"
 
-msgid "New rule: choose a trigger"
-msgstr "Új szabály: válasszon kiváltót"
-
-msgid "Swallow key"
-msgstr "Billentyű elnyomása"
-
-msgid "Pass through"
-msgstr "Továbbengedés"
-
 msgid "Double tap: {} ms"
 msgstr "Dupla koppintás: {} ms"
 
-msgid "Custom hold options"
-msgstr "Egyéni nyomva tartási beállítások"
-
-msgid "Leave empty to use the global timing settings."
-msgstr "Hagyja üresen a globális időzítési beállítások használatához."
-
-msgid ""
-"Temporarily releases the held key or modifier while these keys are pressed "
-"in the layer."
-msgstr ""
-"Ideiglenesen elengedi a tartott billentyűt vagy módosítót, amíg ezek a "
-"billentyűk le vannak nyomva a rétegben."
-
-msgid ""
-"Defers the held action until one of these keys is pressed in the layer. "
-"Requires a hold action and a layer."
-msgstr "Elhalasztja a nyomva tartási műveletet, amíg a rétegben meg nem nyomják ezen billentyűk egyikét. Nyomva tartási műveletet és réteget igényel."
-
 msgid "Delete rule"
 msgstr "Szabály törlése"
-
-msgid ""
-"Clear restores normal key behavior. Swallow prevents the key from reaching "
-"the application."
-msgstr "A „Törlés” visszaállítja a billentyű normál működését. Az „Elnyomás” megakadályozza, hogy a billentyű eljusson az alkalmazáshoz."
 
 msgctxt "Game mode control"
 msgid "Auto"
@@ -1315,9 +928,6 @@ msgstr "E-ink"
 msgid "Mode"
 msgstr "Mód"
 
-msgid "New"
-msgstr "Új"
-
 msgid "Auto"
 msgstr "Automatikus"
 
@@ -1333,13 +943,6 @@ msgstr "Nem érhető el ezen a platformon vagy asztali környezetben"
 msgid "This action is not supported on macOS"
 msgstr "Ezt a műveletet a macOS nem támogatja"
 
-msgid "Approve commands on the Commands tab before running this action"
-msgstr ""
-"A művelet végrehajtása előtt hagyja jóvá a parancsokat a Parancsok lapon"
-
-msgid "Pick the physical device whose events should be intercepted."
-msgstr "Válassza ki azt a fizikai eszközt, amelynek eseményeit el kell fogni."
-
 msgid "Select the mouse so dual-role and layer keys react to its clicks and wheel, and so its extra buttons can be remapped."
 msgstr "Válassza ki az egeret, hogy a kettős szerepű billentyűk és a rétegbillentyűk reagáljanak a kattintásaira és a görgőjére, és hogy az extra gombjai átkiosztathatók legyenek."
 
@@ -1349,23 +952,8 @@ msgstr "Válaszd ki azokat a billentyűzeteket, amelyeknek a billentyűit át sz
 msgid "This device is not a mouse or touchpad. Touchscreens, pen tablets and game controllers cannot be selected."
 msgstr "Ez az eszköz nem egér és nem érintőpad. Érintőképernyő, rajztábla és játékvezérlő nem választható."
 
-msgid "Refresh device list"
-msgstr "Eszközlista frissítése"
-
-msgid "Mouse (optional)"
-msgstr "Egér (opcionális)"
-
 msgid "Not selected"
 msgstr "Nincs kiválasztva"
-
-msgid "Not selected (no mouse support)"
-msgstr "Nincs kiválasztva (nincs egértámogatás)"
-
-msgid "Virtual devices"
-msgstr "Virtuális eszközök"
-
-msgid "Not connected · {}"
-msgstr "Nincs csatlakoztatva · {}"
 
 msgid "Search devices"
 msgstr "Eszközök keresése"
@@ -1406,33 +994,14 @@ msgstr[1] "{n} parancs"
 msgid "Main"
 msgstr "Fő"
 
-msgid "Saved assignment: {}"
-msgstr "Mentett hozzárendelés: {}"
-
-msgid "Behavior"
-msgstr "Viselkedés"
-
-msgid "Inherit"
-msgstr "Öröklés"
-
-msgid "No separate action"
-msgstr "Nincs külön művelet"
-
 msgid "Activate layer only"
 msgstr "Csak a réteg aktiválása"
-
-
-msgid "Suppress"
-msgstr "Elnyomás"
 
 msgid "Assign held key"
 msgstr "Nyomva tartott billentyű hozzárendelése"
 
 msgid "Perform action"
 msgstr "Művelet végrehajtása"
-
-msgid "The key will not reach the application."
-msgstr "A billentyű nem jut el az alkalmazáshoz."
 
 msgid "Use the assignment from the base layer: the key's rule, or the key itself."
 msgstr "Az alapréteg hozzárendelésének használata: a billentyű szabálya vagy maga a billentyű."
@@ -1442,12 +1011,6 @@ msgstr "Ne legyen külön művelet ehhez a mozdulathoz."
 
 msgid "Holding activates the selected layer. The original key is not sent."
 msgstr "A nyomva tartás aktiválja a kiválasztott réteget. Az eredeti billentyű nem lesz elküldve."
-
-msgid "Send the original key to the application."
-msgstr "Az eredeti billentyű elküldése az alkalmazásnak."
-
-msgid "Capture shortcut"
-msgstr "Billentyűparancs rögzítése"
 
 msgid "Choose a valid trigger key."
 msgstr "Válasszon érvényes kiváltó billentyűt."
@@ -1467,9 +1030,6 @@ msgstr "Hozzárendelés szerkesztése"
 msgid "Holding also activates the selected layer."
 msgstr "A nyomva tartás a kiválasztott réteget is aktiválja."
 
-msgid "Block"
-msgstr "Blokkolás"
-
 msgid ""
 "The key press is consumed: the system and the active application will not "
 "receive it."
@@ -1482,12 +1042,6 @@ msgstr "A billentyűlenyomás változatlanul áthalad, mintha nem lenne hozzáre
 msgid "Capture"
 msgstr "Rögzítés"
 
-msgid "Unchanged"
-msgstr "Változatlan"
-
-msgid "Leave a delay empty to use the global setting."
-msgstr "Hagyja üresen a késleltetést a globális beállítás használatához."
-
 msgid "Allow command execution"
 msgstr "Parancsvégrehajtás engedélyezése"
 
@@ -1497,14 +1051,8 @@ msgstr "Nincsenek parancsok hozzárendelve."
 msgid "Commands are disabled in Settings."
 msgstr "A parancsok le vannak tiltva a Beállításokban."
 
-msgid "Working directory (optional)"
-msgstr "Munkakönyvtár (opcionális)"
-
 msgid "Save keymap changes before opening another keymap."
 msgstr "Mentse a Keymap módosításait, mielőtt másik Keymapet nyit meg."
-
-msgid "No layer"
-msgstr "Nincs réteg"
 
 msgid "Layer not found"
 msgstr "A réteg nem található"
@@ -1524,25 +1072,11 @@ msgstr "A kiváltó lehet egyetlen billentyű vagy kombináció, például Shift
 msgid "When held"
 msgstr "Nyomva tartáskor"
 
-msgid ""
-"Choose a layer active until release, or an action performed once after the "
-"hold duration."
-msgstr "Válasszon egy réteget, amely felengedésig aktív, vagy egy műveletet, amely a nyomva tartási idő után egyszer lefut."
-
 msgid "Nothing"
 msgstr "Semmi"
 
-msgid "Activate layer"
-msgstr "Réteg aktiválása"
-
-msgid "Run action"
-msgstr "Művelet futtatása"
-
 msgid "Long-hold action"
 msgstr "Hosszú nyomva tartás művelete"
-
-msgid "Runs once after {} s"
-msgstr "{} mp után egyszer lefut"
 
 msgid "Hold another key / combination"
 msgstr "Másik billentyű vagy kombináció nyomva tartása"
@@ -1550,17 +1084,8 @@ msgstr "Másik billentyű vagy kombináció nyomva tartása"
 msgid "Press a key or combination, then release all keys to finish capture."
 msgstr "Nyomjon meg egy billentyűt vagy kombinációt, majd engedje fel az összes billentyűt a rögzítés befejezéséhez."
 
-msgid "Held key: {}"
-msgstr "Nyomva tartott billentyű: {}"
-
 msgid "Assigned to"
 msgstr "Hozzárendelve"
-
-msgid "Languages"
-msgstr "Nyelvek"
-
-msgid "Excluded applications"
-msgstr "Kizárt alkalmazások"
 
 msgid "Preview page"
 msgstr "Oldal előnézete"
@@ -1583,17 +1108,11 @@ msgstr "A „{}” Keymap a kukába helyezve"
 msgid "Keymap “{}” activated"
 msgstr "A „{}” Keymap aktiválva"
 
-msgid "Could not complete the action"
-msgstr "Nem sikerült befejezni a műveletet"
-
 msgid "Dismiss notification"
 msgstr "Értesítés elvetése"
 
 msgid "Changes to keymap “{}” discarded"
 msgstr "A(z) „{}” Keymap módosításai elvetve"
-
-msgid "Popup menus are unavailable: {}"
-msgstr "A felugró menük nem érhetők el: {}"
 
 msgid "Popup menus are not running. Try opening the menu again."
 msgstr "A felugró menük nem futnak. Próbálja meg újra megnyitni a menüt."
@@ -1605,17 +1124,8 @@ msgid "Popup menus could not recover. Restart the application."
 msgstr ""
 "A felugró menüket nem sikerült helyreállítani. Indítsa újra az alkalmazást."
 
-msgid "Popup menu error: {}"
-msgstr "Előugró menü hiba: {}"
-
 msgid "Choose a key or combination for the trigger"
 msgstr "Válasszon billentyűt vagy kombinációt a kiváltóhoz"
-
-msgid ""
-"Mouse buttons, media keys, and other triggers outside the main keyboard "
-"grid. Add a trigger, then choose its action, suppress it, or inherit its "
-"assignment from the lower layer."
-msgstr "Egérgombok, médiabillentyűk és egyéb kiváltók a fő billentyűzetrácson kívül. Adjon hozzá egy kiváltót, majd válassza ki a műveletét, nyomja el, vagy örökölje a hozzárendelését az alsó rétegből."
 
 msgid ""
 "You can enter emoji, any text, or Unicode symbols here. Drag an item from "
@@ -1625,45 +1135,14 @@ msgstr "Ide írhat be emojit, bármilyen szöveget vagy Unicode-szimbólumot. H�
 msgid "High contrast"
 msgstr "Magas kontraszt"
 
-msgid ""
-"Pure black or white background, stronger text, borders and focus outlines. "
-"Works with the light and dark themes."
-msgstr "Tiszta fekete vagy fehér háttér, erősebb szöveg, szegélyek és fókuszkeretek. Világos és sötét témával is működik."
-
-msgid "Reduce motion"
-msgstr "Mozgás csökkentése"
-
-msgid "Turn off highlight animations in the editor."
-msgstr "Kiemelési animációk kikapcsolása a szerkesztőben."
-
-msgid ""
-"Every control can be reached with Tab and activated with Space or Enter. "
-"Interface size follows the desktop scale factor."
-msgstr "Minden vezérlő elérhető a Tab billentyűvel, és a Szóközzel vagy Enterrel aktiválható. A felület mérete az asztali méretezési tényezőt követi."
-
 msgid "Always"
 msgstr "Mindig"
-
-msgid "Hold duration"
-msgstr "Nyomva tartás ideje"
-
-msgid "{} s"
-msgstr "{} mp"
-
-msgid "{} s (default)"
-msgstr "{} mp (alapértelmezett)"
 
 msgid "Shell command or path to a script, e.g. playerctl play-pause"
 msgstr "Shell-parancs vagy szkript elérési útja, pl. playerctl play-pause"
 
-msgid "Runs with sh -lc in the background; the result is not awaited."
-msgstr "A háttérben fut sh -lc segítségével; az eredményre nem vár."
-
 msgid "Choose script…"
 msgstr "Válassz szkriptet…"
-
-msgid "Working directory (optional, home by default)"
-msgstr "Munkakönyvtár (opcionális, alapértelmezés szerint a saját mappa)"
 
 msgid "Choose folder…"
 msgstr "Válasszon mappát…"
@@ -1742,9 +1221,6 @@ msgstr "Válasszon egy billentyűt vagy billentyűkombinációt"
 msgid "Examples"
 msgstr "Példák"
 
-msgid "Add rule…"
-msgstr "Szabály hozzáadása…"
-
 msgid ""
 "All filled conditions must match. A rule without conditions always matches."
 msgstr "Minden kitöltött feltételnek teljesülnie kell. A feltétel nélküli szabály mindig teljesül."
@@ -1765,9 +1241,6 @@ msgstr "A Keymap nem található"
 
 msgid "New rule"
 msgstr "Új szabály"
-
-msgid "Now: {} (default)"
-msgstr "Most: {} (alapértelmezett)"
 
 msgid "No conditions"
 msgstr "Feltétel nélkül"
@@ -1805,26 +1278,11 @@ msgstr "Ha"
 msgid "If:"
 msgstr "Ha:"
 
-msgid "Trigger conditions"
-msgstr "Kiváltó feltételei"
-
 msgid "No keymap"
 msgstr "Nincs Keymap"
 
-msgid "Now: {} (rule {}: {})"
-msgstr "Most: {} ({}. szabály: {})"
-
 msgid "No rules"
 msgstr "Nincsenek szabályok"
-
-msgid "For games"
-msgstr "Játékokhoz"
-
-msgid "For an application"
-msgstr "Egy alkalmazáshoz"
-
-msgid "Custom rule"
-msgstr "Egyéni szabály"
 
 msgid "Game mode detection is off, so this rule never matches."
 msgstr "A játékmód észlelése ki van kapcsolva, ezért ez a szabály soha nem teljesül."
@@ -1864,11 +1322,6 @@ msgid "Off — never"
 msgstr "Ki — soha"
 
 msgid ""
-"Automatic keymap rules apply only when the keymap is chosen automatically "
-"(Keymaps page)."
-msgstr "Az automatikus Keymap-szabályok csak akkor érvényesek, ha a Keymap kiválasztása automatikus (Keymapek oldal)."
-
-msgid ""
 "Borderless windows covering the screen count too. Browsers, video players "
 "and presentations are ignored."
 msgstr ""
@@ -1883,8 +1336,6 @@ msgstr "A játékmód be van kapcsolva (kézi beállítás)"
 
 msgid "Game mode turns on rules and automatic keymap rules that have a game-mode condition. Automatic keymap rules apply only when the keymap is chosen automatically (Keymaps page). Auto uses the detection sources and custom rules below; On and Off set the state manually. “Doesn't count as a game” takes priority over automatic detection and “Counts as a game”. You can also change the mode in the top bar, in the tray menu or with a key bound to a game mode action."
 msgstr "A játékmód bekapcsolja azokat a szabályokat és automatikus Keymap-szabályokat, amelyeknek játékmód-feltételük van. Az automatikus Keymap-szabályok csak akkor érvényesek, ha a Keymap kiválasztása automatikus (Keymapek oldal). Az Auto az alábbi észlelési forrásokat és egyéni szabályokat használja; a Be és a Ki kézzel állítja be az állapotot. A „Nem számít játéknak” elsőbbséget élvez az automatikus észleléssel és a „Játéknak számít” beállítással szemben. A módot a felső sávban, a tálcamenüben vagy egy játékmód-művelethez rendelt billentyűvel is módosíthatja."
-
-
 
 msgid "Game mode: always off"
 msgstr "Játékmód: mindig ki"
@@ -1908,21 +1359,6 @@ msgid ""
 msgstr "Telepítse a(z) {} csomagot az aktív ablak és a teljes képernyős ablakok észleléséhez. A szabályok alkalmazásfeltételeihez is szükséges."
 
 msgid ""
-"Nothing uses game mode yet: no rule or automatic keymap rule has a game-mode"
-" condition, so turning it on changes nothing."
-msgstr "A játékmódot még semmi sem használja: egyetlen szabálynak vagy automatikus Keymap-szabálynak sincs játékmód-feltétele, így bekapcsolása semmin sem változtat."
-
-msgid ""
-"On and Off are remembered after restart. Auto keeps detecting in the "
-"background."
-msgstr "A Be és a Ki újraindítás után is megmarad. Az Auto a háttérben tovább észlel."
-
-msgid ""
-"Rules of the current keymap with a game-mode condition: {}. Automatic keymap"
-" rules with a game-mode condition: {}."
-msgstr "Az aktuális Keymap játékmód-feltételes szabályai: {}. Játékmód-feltételes automatikus Keymap-szabályok: {}."
-
-msgid ""
 "Turns on while a game runs through gamemoderun or requests GameMode itself. "
 "In Steam set the launch options to “gamemoderun %command%”."
 msgstr "Bekapcsol, amíg egy játék gamemoderun-nal fut, vagy maga kéri a GameMode-ot. A Steamben állítsa az indítási beállításokat erre: „gamemoderun %command%”."
@@ -1932,9 +1368,6 @@ msgstr "Játékmód: be"
 
 msgid "Game mode: off"
 msgstr "Játékmód: ki"
-
-msgid "Active now: {}"
-msgstr "Jelenleg aktív: {}"
 
 msgid ""
 "Active window detection is unavailable in this session, so application "
@@ -1959,16 +1392,6 @@ msgstr "Az ablak címe a következőt tartalmazza: {}"
 
 msgid "Timing"
 msgstr "Időzítés"
-
-msgid "Used by macros without their own value."
-msgstr "Saját érték nélküli makrók használják."
-
-msgid ""
-"Used by macros without their own value. How long to wait between pressing "
-"modifiers (Shift, Ctrl, …) and the main key of one step."
-msgstr ""
-"Saját érték nélküli makrók használják. Mennyi ideig kell várni a módosítók "
-"(Shift, Ctrl, …) és egy lépés főbillentyűjének lenyomása között."
 
 msgid "Rule without a trigger is saved as a draft and will be ignored."
 msgstr "A kiváltó nélküli szabály piszkozatként mentődik, és figyelmen kívül marad."
@@ -2014,9 +1437,6 @@ msgstr ""
 msgid "Any match allows the rule. An empty list allows all windows."
 msgstr "Bármely egyezés engedélyezi a szabályt. Az üres lista minden ablakot engedélyez."
 
-msgid "Choose applications to exclude"
-msgstr "Válassza ki a kizárni kívánt alkalmazásokat"
-
 msgid "Open windows"
 msgstr "Nyitott ablakok"
 
@@ -2033,9 +1453,6 @@ msgid "{n} window"
 msgid_plural "{n} windows"
 msgstr[0] "{n} ablak"
 msgstr[1] "{n} ablak"
-
-msgid "Do not process"
-msgstr "Nincs feldolgozás"
 
 msgid "Command name (optional)"
 msgstr "Parancsnév (nem kötelező)"
@@ -2068,9 +1485,6 @@ msgid ""
 "Command execution by the mapper is not implemented on macOS."
 msgstr "A név nem kötelező: üres név esetén maga a parancs lesz a felirat. A leképező parancsfuttatása macOS rendszeren nincs megvalósítva."
 
-msgid "Triggers"
-msgstr "Kiváltók"
-
 msgid "Reduce animations"
 msgstr "Animációk csökkentése"
 
@@ -2089,20 +1503,8 @@ msgstr "Elveti a Keymap módosításait?"
 msgid "Unsaved changes to this keymap will be lost."
 msgstr "A Keymap nem mentett módosításai elvesznek."
 
-msgid ""
-"Unique identifier used in references like macro:<id>. To bind this macro to "
-"a key, choose that action on the Layers or Triggers tab. Change the ID only "
-"when nothing uses this macro."
-msgstr "Egyedi azonosító, amely például a macro:<id> hivatkozásokban szerepel. A makró billentyűhöz rendeléséhez válassza ki ezt a műveletet a Rétegek vagy a Kiváltók lapon. Az azonosítót csak akkor módosítsa, ha semmi sem használja a makrót."
-
 msgid "Discard"
 msgstr "Elvetés"
-
-msgid ""
-"Build reusable sequences of key chords, text, commands and system actions. Use a unique ID in macro:<id> references and a readable name in action lists. Assign macros on the Layers or Triggers tab; change an ID only when it is unused.\n"
-"\n"
-"The step pause applies between steps of this macro. Modifier delay is the time between pressing a modifier and the main key. Leave delays empty to use Settings defaults."
-msgstr "Hozzon létre újrafelhasználható sorozatokat billentyűkombinációkból, szövegből, parancsokból és rendszerműveletekből. A macro:<id> hivatkozásokban egyedi azonosítót, a műveletlistákban olvasható nevet használjon. A makrókat a Rétegek vagy a Kiváltók lapon rendelheti hozzá; az azonosítót csak akkor módosítsa, ha nincs használatban.\n\nA lépések közötti szünet e makró lépései között érvényes. A módosító késleltetése a módosító és a fő billentyű lenyomása közötti idő. Hagyja üresen a késleltetéseket a Beállítások alapértékeinek használatához."
 
 msgid "Global defaults: step pause {} ms; modifier delay {} ms."
 msgstr "Globális alapértékek: lépésszünet {} ms; módosító késleltetés {} ms."
@@ -2126,23 +1528,11 @@ msgstr "Mentés újként…"
 msgid "Overwrite"
 msgstr "Felülírás"
 
-msgid "Show Tecloid key codes used in assignments, such as KeyA and ArrowLeft."
-msgstr "A hozzárendelésekben használt Tecloid billentyűkódok megjelenítése, például KeyA és ArrowLeft."
-
 msgid "Application"
 msgstr "Alkalmazás"
 
 msgid "Window title"
 msgstr "Ablak címe"
-
-msgid "Click to switch"
-msgstr "Kattintson a váltáshoz"
-
-msgid "Match by app ID or process instead"
-msgstr "Inkább alkalmazásazonosító vagy folyamat alapján"
-
-msgid "Match by window title instead"
-msgstr "Inkább ablakcím alapján"
 
 msgid "Open now: {n} window"
 msgid_plural "Open now: {n} windows"
@@ -2152,17 +1542,11 @@ msgstr[1] "Most nyitva: {n} ablak"
 msgid "Not open now"
 msgstr "Most nincs nyitva"
 
-msgid "Running process"
-msgstr "Futó folyamat"
-
 msgid "Text the window title contains"
 msgstr "Szöveg az ablak címében"
 
 msgid "Already in the list"
 msgstr "Már a listán"
-
-msgid "Choose from open windows…"
-msgstr "Válasszon a nyitott ablakok közül…"
 
 msgid "Matches {n} open window"
 msgid_plural "Matches {n} open windows"
@@ -2255,9 +1639,6 @@ msgstr "A(z) „{}” eltávolításra kerül a listáról."
 msgid "Devices"
 msgstr "Eszközök"
 
-msgid "Required"
-msgstr "Kötelező"
-
 msgid "Optional"
 msgstr "Nem kötelező"
 
@@ -2269,9 +1650,6 @@ msgstr "Indításra kész. A billentyűk a megszokott módon működnek, amíg e
 
 msgid "Select a keyboard below to start the mapper."
 msgstr "A leképező indításához válasszon alább egy billentyűzetet."
-
-msgid "Changing a device restarts the mapper."
-msgstr "Az eszköz módosítása újraindítja a leképezőt."
 
 msgid "Auto: known game {}"
 msgstr "Auto: ismert játék {}"
@@ -2336,11 +1714,6 @@ msgstr "Művelet hozzárendelése"
 msgid "Action after {} ms of holding"
 msgstr "Művelet {} ms nyomva tartás után"
 
-msgid ""
-"These codes are specific to Tecloid, not universal keyboard codes "
-"(e.g. KeyA, ArrowLeft)."
-msgstr "Ezek a kódok a Tecloid saját kódjai, nem univerzális billentyűzetkódok (pl. KeyA, ArrowLeft)."
-
 msgid "While its window is active"
 msgstr "Amíg az ablaka aktív"
 
@@ -2386,9 +1759,6 @@ msgstr "{} perc"
 msgid "{} h {} min"
 msgstr "{} óra {} perc"
 
-msgid "Running for {}"
-msgstr "Fut: {}"
-
 msgid "Stopped unexpectedly"
 msgstr "Váratlanul megállt"
 
@@ -2398,25 +1768,14 @@ msgstr "{} ezelőtt leállt, {} futás után."
 msgid "Text input"
 msgstr "Szövegbevitel"
 
-msgid ""
-"How text actions in rules and macros are typed. Key remapping and the emoji "
-"popup do not use it."
-msgstr "Hogyan gépeli be a szabályok és makrók szöveges műveleteit. A billentyűk átképezése és az emoji felugró ablak nem használja."
-
 msgid "Typing method"
 msgstr "Gépelési módszer"
-
-msgid "libei + clipboard fallback (recommended)"
-msgstr "libei + vágólap tartalékként (ajánlott)"
 
 msgid "Paste from clipboard"
 msgstr "Beillesztés a vágólapról"
 
 msgid "ydotool"
 msgstr "ydotool"
-
-msgid "xdotool"
-msgstr "xdotool"
 
 msgid "Types with the current keyboard layout, or pastes the whole text when a character is unavailable, the text has 32 or more characters, or it spans multiple lines. Paste requires Wayland, clipboard access and a supported paste shortcut. A large or slow clipboard can prevent paste. Cancels when a detected destination changes."
 msgstr "Az aktuális billentyűzetkiosztással gépel, vagy beilleszti a teljes szöveget, ha egy karakter nem elérhető, a szöveg legalább 32 karakterből áll vagy több soros. A beillesztéshez Wayland, vágólap-hozzáférés és támogatott beillesztési gyorsbillentyű szükséges. A nagy vagy lassú vágólap megakadályozhatja a beillesztést. Megszakad, ha az észlelt cél megváltozik."
@@ -2432,7 +1791,6 @@ msgstr "Beillesztés a beállított billentyűparanccsal Waylanden: KDE-n data-c
 
 msgid "Paste shortcut"
 msgstr "Beillesztési billentyűparancs"
-
 
 msgid "Paste shortcut in terminals"
 msgstr "Beillesztési billentyűparancs terminálokban"
@@ -2526,36 +1884,11 @@ msgstr "Írjon be egy nevet az ablak nélkül futó folyamatok kereséséhez."
 msgid "Process · while its window is active"
 msgstr "Folyamat · amíg az ablaka aktív"
 
-msgid "While the trigger is held"
-msgstr "Amíg a kiváltó nyomva van"
-
-msgid "Press key"
-msgstr "Billentyű lenyomása"
-
-msgid ""
-"Which key stays pressed while you hold the trigger, together with the layer."
-" “Don't press” only switches the layer."
-msgstr "Melyik billentyű marad lenyomva a kiváltó nyomva tartása alatt, a réteggel együtt. A „Ne nyomja le” csak a réteget váltja."
-
-msgid ""
-"Which key stays pressed while you hold the trigger. “Trigger itself” keeps "
-"the usual behavior of the key."
-msgstr "Melyik billentyű marad lenyomva a kiváltó nyomva tartása alatt. „Maga a kiváltó” megtartja a billentyű szokásos működését."
-
 msgid "Trigger itself"
 msgstr "Maga a kiváltó"
 
-msgid "Other key…"
-msgstr "Másik billentyű…"
-
-msgid "When to press"
-msgstr "Mikor nyomja le"
-
 msgid "Holds {}"
 msgstr "Nyomva tartja: {}"
-
-msgid "Holds nothing"
-msgstr "Semmit nem tart nyomva"
 
 msgid "Hold after {} ms"
 msgstr "Nyomva tartás {} ms után"
@@ -2604,38 +1937,11 @@ msgid ""
 "ArrowLeft)."
 msgstr "A Tecloid Keymapekben használt belső billentyűkódok megjelenítése (pl. KeyA, ArrowLeft)."
 
-msgid "Hold detection"
-msgstr "Nyomva tartás észlelése"
-
-msgid "When a key becomes a hold"
-msgstr "Mikor számít egy billentyű nyomva tartottnak"
-
-msgid ""
-"Decides when a rule key that is still down counts as a hold if you press "
-"another key meanwhile. Applies to all rules."
-msgstr "Meghatározza, mikor számít egy még lenyomott szabálybillentyű nyomva tartásnak, ha közben egy másik billentyűt is lenyom. Minden szabályra érvényes."
-
 msgid ""
 "After another key is released: the key becomes a hold once another key is "
 "pressed and released while it is down, or when the hold threshold passes. "
 "Fast rolls while typing stay taps."
 msgstr "Másik billentyű felengedése után: a billentyű nyomva tartásnak számít, ha amíg lent van, egy másik billentyűt lenyomnak és felengednek, vagy ha letelik a nyomva tartási küszöb. A gépelés közbeni gyors átfedések koppintások maradnak."
-
-msgid ""
-"As soon as another key is pressed: reacts faster, but fast typing can "
-"trigger the hold by mistake."
-msgstr "Amint egy másik billentyűt lenyomnak: gyorsabban reagál, de gyors gépeléskor véletlenül kiválthatja a nyomva tartást."
-
-msgid "After another key is released (recommended)"
-msgstr "Másik billentyű felengedése után (ajánlott)"
-
-msgid "As soon as another key is pressed"
-msgstr "Amint egy másik billentyűt lenyomnak"
-
-msgid ""
-"Used by rules that leave the field empty. A rule can set its own value in "
-"its advanced options."
-msgstr "Azok a szabályok használják, amelyek üresen hagyják a mezőt. Egy szabály a speciális beállításaiban saját értéket adhat meg."
 
 msgid "Hold threshold, ms"
 msgstr "Nyomva tartási küszöb, ms"
@@ -2652,9 +1958,6 @@ msgstr "Kisebb: a rétegek hamarabb bekapcsolnak, de gyors gépeléskor véletle
 
 msgid "Standard value: {} ms."
 msgstr "Normál érték: {} ms."
-
-msgid "Long hold, ms"
-msgstr "Hosszú nyomva tartás, ms"
 
 msgid ""
 "How long to keep holding a rule key before its long-hold action runs once. "
@@ -2674,11 +1977,6 @@ msgid ""
 "ends, so a large value makes such keys feel slow. Keys without a double-tap "
 "action are not delayed."
 msgstr "A dupla koppintási művelettel rendelkező billentyű egyszeri koppintása csak ennek az időnek a leteltével fut le, ezért nagy érték esetén az ilyen billentyűk lassúnak tűnnek. A dupla koppintási művelet nélküli billentyűk nem késnek."
-
-msgid ""
-"Used by macros that leave the field empty. A macro can set its own value on "
-"the Macros page."
-msgstr "Azok a makrók használják, amelyek üresen hagyják a mezőt. Egy makró a Makrók oldalon saját értéket adhat meg."
 
 msgid ""
 "Pause between consecutive steps of a macro. Increase it if an application "
@@ -2732,11 +2030,6 @@ msgid "Auto: {} is not counted as a game (built-in list)"
 msgstr "Auto: a(z) {} nem számít játéknak (beépített lista)"
 
 msgid ""
-"These sources can take another application for a game, so each skips a "
-"built-in list of applications."
-msgstr "Ezek a források más alkalmazást is játéknak nézhetnek, ezért mindegyik kihagy egy beépített alkalmazáslistát."
-
-msgid ""
 "Turns on while a program that Windows recognized as a game (the Game Bar "
 "list) runs. Launchers are listed there too, so they are skipped."
 msgstr ""
@@ -2752,23 +2045,11 @@ msgid ""
 "configured separately."
 msgstr "Meghatározza, mikor számít egy kettős szerepű billentyű nyomva tartásnak, ha egy másik billentyűt is lenyomnak. A szabályok a speciális beállításokban felülírhatják ezt az alapértéket. A kombinációk észlelése külön állítható be."
 
-msgid "After another key is released"
-msgstr "Másik billentyű felengedése után"
-
 msgid ""
 "As soon as another key is pressed: useful for dedicated layer or modifier "
 "keys. Reacts faster, but overlapping letters while typing can trigger the "
 "hold by mistake."
 msgstr "Amint egy másik billentyűt lenyomnak: hasznos a csak rétegre vagy módosítóként használt billentyűkhöz. Gyorsabban reagál, de a gépelés közben átfedő betűk véletlenül kiválthatják a nyomva tartást."
-
-msgid "Default from Settings: {}"
-msgstr "Alapérték a Beállításokból: {}"
-
-msgid "after another key is released"
-msgstr "másik billentyű felengedése után"
-
-msgid "as soon as another key is pressed"
-msgstr "amint egy másik billentyűt lenyomnak"
 
 msgid ""
 "Overrides the default hold detection for this rule. Use release detection "
@@ -2776,17 +2057,11 @@ msgid ""
 "This does not change chord detection."
 msgstr "Felülírja e szabály alapértelmezett nyomva tartás-észlelését. Gépelésre használt billentyűkhöz a felengedéskori, csak rétegre vagy módosítóként használt billentyűkhöz a lenyomáskori észlelést használja. Ez nem változtat a kombinációk észlelésén."
 
-msgid "Cannot list input devices: {}"
-msgstr "A beviteli eszközök nem listázhatók: {}"
-
 msgid "Keyboard interception is not implemented on this operating system."
 msgstr "A billentyűzet elfogása ezen az operációs rendszeren nincs megvalósítva."
 
 msgid "Defaults"
 msgstr "Alapértékek"
-
-msgid "Shared by all rules"
-msgstr "Minden szabályra közös"
 
 msgid "Hold threshold"
 msgstr "Nyomva tartási küszöb"
@@ -2832,24 +2107,14 @@ msgstr "Becslések — tévedhetnek"
 msgid "Your rules"
 msgstr "Saját szabályok"
 
-msgid "“Doesn't count as a game” wins over everything else, automatic detection included."
-msgstr "A „Nem számít játéknak” mindent felülír, az automatikus észlelést is."
-
-
-
-
 msgid "Counts as a game"
 msgstr "Játéknak számít"
-
 
 msgid "Doesn't count as a game"
 msgstr "Nem számít játéknak"
 
-
 msgid "Built-in list. To count one of these anyway, add it to Counts as a game under Your rules."
 msgstr "Beépített lista. Ha mégis számítani szeretné valamelyiket, adja hozzá a „Játéknak számít” listához a „Saját szabályok” részben."
-
-
 
 msgid "Hold"
 msgstr "Nyomva tartás"
@@ -2857,29 +2122,14 @@ msgstr "Nyomva tartás"
 msgid "Tap"
 msgstr "Koppintás"
 
-msgid "Don't press"
-msgstr "Ne nyomja le"
-
 msgid "{} — change…"
 msgstr "{} — módosítás…"
-
-msgid "Choose another key above to set when it is pressed."
-msgstr "Válasszon fent egy másik billentyűt annak beállításához, mikor legyen lenyomva."
-
-msgid "Assign a double-tap action to the rule to change this window."
-msgstr "Az idő módosításához rendeljen a szabályhoz dupla koppintási műveletet."
 
 msgid "Hold on other key release"
 msgstr "Nyomva tartás másik billentyű felengedésekor"
 
 msgid "Hold on other key press"
 msgstr "Nyomva tartás másik billentyű lenyomásakor"
-
-msgid "Reset"
-msgstr "Visszaállítás"
-
-msgid "Return all options in this dialog to their defaults"
-msgstr "A párbeszédablak összes beállításának visszaállítása alapértékre"
 
 msgid "Macro time limit"
 msgstr "Makró időkorlát"
@@ -2902,14 +2152,6 @@ msgid ""
 "guarantee them. Common window and desktop actions that also work on other "
 "platforms are in System actions."
 msgstr "A lista a KDE globális billentyűparancs-szolgáltatásából (kglobalaccel) származik: a KWin, a Plasma és az alkalmazások itt regisztrálják a műveleteiket. A kiválasztott művelet közvetlenül hívódik meg, mintha a billentyűparancsát lenyomták volna, akkor is, ha nincs hozzá billentyű rendelve. Hogy milyen műveletek vannak és hogyan működnek, a Plasma verziójától és a telepített alkalmazásoktól függ, ezért a Tecloid nem garantálja őket. A más platformokon is működő általános ablak- és asztalműveletek a Rendszerműveletek között találhatók."
-
-msgid "Hold key or combination"
-msgstr "Billentyű vagy kombináció nyomva tartása"
-
-msgid ""
-"The key or combination stays pressed until you release the trigger. Choose "
-"modifiers plus one main key, for example Ctrl+KeyC."
-msgstr "A billentyű vagy kombináció lenyomva marad, amíg fel nem engedi a kiváltót. Válasszon módosítókat és egy fő billentyűt, például Ctrl+KeyC."
 
 msgid "Not used when holding performs a long-hold action."
 msgstr "Nem használatos, ha a nyomva tartás hosszú nyomva tartási műveletet hajt végre."
@@ -2938,28 +2180,8 @@ msgstr "Dupla koppintási művelet csak egybillentyűs kiváltóhoz érhető el.
 msgid "Applies when a double-tap action is assigned."
 msgstr "Akkor érvényes, ha dupla koppintási művelet van hozzárendelve."
 
-msgid "Delete trigger"
-msgstr "Kiváltó törlése"
-
-msgid "Delete trigger?"
-msgstr "Törli a kiváltót?"
-
-msgid ""
-"The trigger and all its assigned actions will be removed from the current "
-"keymap."
-msgstr "A kiváltó és az összes hozzárendelt művelete törlődik az aktuális Keymapből."
-
 msgid "Reset {} to default"
 msgstr "{} visszaállítása alapértékre"
-
-msgid "Holding activates layer: {}"
-msgstr "A nyomva tartás aktiválja a réteget: {}"
-
-msgid "Holding performs a long-hold action."
-msgstr "A nyomva tartás hosszú nyomva tartási műveletet hajt végre."
-
-msgid "Holding keeps a key or combination pressed."
-msgstr "A nyomva tartás egy billentyűt vagy kombinációt lenyomva tart."
 
 msgid "Paths"
 msgstr "Elérési utak"
@@ -3222,15 +2444,11 @@ msgstr "A felugró ablakban kattintson egy cellára, vagy nyomja meg a gombját:
 msgid "Waiting for input device"
 msgstr "Várakozás beviteli eszközre"
 
-
 msgid "The text was not typed: the destination window changed or could not be identified."
 msgstr "A szöveg nem lett beírva: a célablak megváltozott vagy nem volt azonosítható."
 
 msgid "Not connected"
 msgstr "Nincs csatlakoztatva"
-
-msgid "Choose a mouse"
-msgstr "Egér kiválasztása"
 
 msgid "Keyboards"
 msgstr "Billentyűzetek"
@@ -3241,17 +2459,8 @@ msgstr "Egerek"
 msgid "All devices"
 msgstr "Minden eszköz"
 
-msgid "Detected automatically from what each device reports, so the list may be incomplete. If your device is missing, look under All devices."
-msgstr "Automatikusan, az egyes eszközök által jelzett adatok alapján észlelve, ezért a lista hiányos lehet. Ha az eszköze hiányzik, nézze meg a „Minden eszköz” lapon."
-
 msgid "No devices found"
 msgstr "Nem található eszköz"
-
-msgid "Show all devices"
-msgstr "Minden eszköz megjelenítése"
-
-msgid "Enter path"
-msgstr "Elérési út megadása"
 
 msgid "Refresh"
 msgstr "Frissítés"
@@ -3264,18 +2473,6 @@ msgstr "Minden egér gombjainak elfogása"
 
 msgid "Windows does not tell input devices apart, so all of them are intercepted."
 msgstr "A Windows nem különbözteti meg a beviteli eszközöket, ezért mindegyik elfogásra kerül."
-
-msgid "Connected: {}"
-msgstr "Csatlakoztatva: {}"
-
-msgid "This path may change after reconnecting."
-msgstr "Ez az útvonal újracsatlakoztatás után megváltozhat."
-
-msgid "Use the stable path"
-msgstr "Állandó útvonal használata"
-
-msgid "A path from /dev/input/by-id/ stays the same after reboots and reconnecting."
-msgstr "A /dev/input/by-id/ alatti útvonal újraindítás és újracsatlakoztatás után is ugyanaz marad."
 
 msgid "Hold modifiers"
 msgstr "Módosítók nyomva tartása"
@@ -3306,12 +2503,6 @@ msgstr "Üríti az oldalt?"
 
 msgid "All cells on the page will be cleared."
 msgstr "Az oldal összes cellája ki lesz ürítve."
-
-msgid "Not activated by any trigger."
-msgstr "Egyetlen kiváltó sem aktiválja."
-
-msgid "Configure triggers"
-msgstr "Kiváltók beállítása"
 
 msgid "Mouse buttons, media keys, and other triggers outside the main keyboard grid. Add a trigger and choose its action or suppress it. Delete its row to inherit the assignment from the base layer."
 msgstr "Egérgombok, médiabillentyűk és egyéb kiváltók a fő billentyűzetrácson kívül. Adjon hozzá egy kiváltót, és válassza ki a műveletét, vagy nyomja el. A sor törlésével a hozzárendelés az alaprétegből öröklődik."
@@ -3421,9 +2612,6 @@ msgstr "Rögzítve: {}"
 msgid "Ctrl+X, then Ctrl+V on another key: move its assignment"
 msgstr "Ctrl+X, majd Ctrl+V egy másik billentyűn: hozzárendelés áthelyezése"
 
-msgid "Activated by:"
-msgstr "Aktiválja:"
-
 msgid "Delete layer “{}”?"
 msgstr "Törli a(z) „{}” réteget?"
 
@@ -3489,7 +2677,6 @@ msgstr "Automatikus mód szabályai"
 msgctxt "Game mode rules"
 msgid "Inactive"
 msgstr "Inaktív"
-
 
 msgid "The clipboard is too large or too slow to preserve. Copy a small item and try again. The clipboard was left unchanged."
 msgstr "A vágólap túl nagy vagy túl lassú a megőrzéshez. Másoljon egy kis elemet, és próbálja újra. A vágólap változatlan maradt."
@@ -3656,12 +2843,6 @@ msgstr "Nem megfelelő"
 msgid "No access"
 msgstr "Nincs hozzáférés"
 
-msgid "Not suitable · {}"
-msgstr "Nem megfelelő · {}"
-
-msgid "No access · {}"
-msgstr "Nincs hozzáférés · {}"
-
 msgid "This device has no keys, so it cannot be the keyboard."
 msgstr "Ennek az eszköznek nincsenek billentyűi, ezért nem lehet a billentyűzet."
 
@@ -3715,9 +2896,6 @@ msgstr "Nincs hozzáférés · A Tecloid szabályai nem vonatkoznak rá"
 
 msgid "If Ctrl, Shift or Alt is already active, it works with the mouse even if you leave the mouse unselected."
 msgstr "Ha a Ctrl, a Shift vagy az Alt már aktív, akkor is működik az egérrel, ha az nincs kiválasztva."
-
-msgid "Keymaps folder"
-msgstr "Keymap mappa"
 
 msgid "Choose a keymaps folder"
 msgstr "Válasszon keymap mappát"
@@ -3826,9 +3004,6 @@ msgstr "dokumentáció"
 
 msgid "Import"
 msgstr "Importálás"
-
-msgid "Import options"
-msgstr "Importálási beállítások"
 
 msgid "From file…"
 msgstr "Fájlból…"

@@ -22,14 +22,14 @@ The mapper intercepts key presses and releases at the level of **physical key co
 
 Keys that have no matching binding in the active keymap pass straight through to the system unchanged. When a binding does exist, the outcome of each keypress is decided in four steps:
 
-1. If a [layer](#how-layers-work) is currently held, Tecloid checks the key's binding on that layer first
+1. If a [layer](#layers) is currently held, Tecloid checks the key's binding on that layer first
 2. If no layer is active (or the key is set to **Not set** on the layer), Tecloid looks for a matching [rule](#rule-selection) for the key and checks its conditions
-3. Based on how the key is pressed, Tecloid determines whether it was a [short press, hold, or double press](#tap-hold-double-tap)
-4. The selected [action runs](#how-actions-run): simulating keystrokes, running a built-in macro, a system action, a Tecloid command, or typing text
+3. Based on how the key is pressed, Tecloid determines whether it was a [short press, hold, or double press](#tap-hold)
+4. The selected [action runs](#actions): simulating keystrokes, running a built-in macro, a system action, a Tecloid command, or typing text
 
 Because of this, the same physical key can type a character, move the cursor, or trigger a system command regardless of your active keyboard layout — depending on when and how you press it. For example, in the [Left Hand Control](./lhc) keymap, a short press on `CapsLock` pastes from the clipboard, while holding `CapsLock` activates the `edit` layer where physical `KeyH` sends Left Arrow; release `CapsLock`, and `KeyH` types the letter from your current layout again.
 
-### Why the mapper wants your mouse and touchpad {#why-mouse-and-touchpad}
+### Why the mapper wants your mouse and touchpad {#mouse-and-touchpad}
 
 Selecting your mouse and touchpad in [device settings](./settings#linux-devices) (or enabling mouse button interception on Windows) is useful even if you don't remap their buttons:
 
@@ -51,7 +51,7 @@ There is one exception to list order: rules that specify a particular modifier s
 
 A rule's condition checks the system's current keyboard layout at the moment the trigger is pressed. If the layout doesn't match, the rule is skipped and Tecloid checks the next matching rule (or passes the physical key through if no other rule matches). See [Rules → Condition](./rules#condition) for how to configure this.
 
-## Short press, hold, and double press {#tap-hold-double-tap}
+## Short press, hold, and double press {#tap-hold}
 
 When a rule only defines a **short press** (holding doesn't activate a layer or hold a key, and no double press is assigned), the mapper has nothing to wait for — the action fires **immediately on key down**. A delay or wait only happens when a single key serves more than one role.
 
@@ -62,7 +62,7 @@ When a key has both a short press and a hold action or layer, Tecloid can't tell
 - if you press only that key and release it before the **hold threshold** (200 ms by default), the short press fires on release
 - if you keep holding it until the threshold expires, the hold activates
 
-During fast typing, fingers often overlap: the next key is pressed a fraction of a second before the previous one is released. What the mapper does when **another key** is pressed before the threshold expires depends on the hold detection mode (set globally in [Settings → Timing](./settings#timing) or per rule in [advanced rule options](./rules#hold-detection-and-timing)):
+During fast typing, fingers often overlap: the next key is pressed a fraction of a second before the previous one is released. What the mapper does when **another key** is pressed before the threshold expires depends on the hold detection mode (set globally in [Settings → Timing](./settings#timing) or per rule in [advanced rule options](./rules#hold-timing)):
 
 - **After another key is released** (default). While the first key is still undecided, Tecloid briefly **buffers** subsequent keypresses to preserve character order and watches which key is released first. Imagine holding Space opens a navigation layer where `KeyH` is Left Arrow:
   - hold Space → press `KeyH` → release Space → release `KeyH` (a normal typing roll): Tecloid recognizes a short Space press and immediately replays `KeyH` after it
@@ -81,17 +81,17 @@ Even so, the mapper doesn't hold up neighboring keys: if you press *another* key
 
 ### Late tap {#late-tap}
 
-The [Late tap](./rules#hold-detection-and-timing) checkbox acts as a safety net for typing keys (like Space or punctuation) that open a layer on hold. If you slightly overhold the trigger and the layer has already activated, but you release the key **within twice the hold threshold** (for example, under 400 ms with a 200 ms threshold) without having [used the layer](#layer-used), Tecloid still runs the short press.
+The [Late tap](./rules#hold-timing) checkbox acts as a safety net for typing keys (like Space or punctuation) that open a layer on hold. If you slightly overhold the trigger and the layer has already activated, but you release the key **within twice the hold threshold** (for example, under 400 ms with a 200 ms threshold) without having [used the layer](#layer-used), Tecloid still runs the short press.
 
 This option is only available for a single-key layer trigger when no extra key is held alongside the layer and the short press isn't swallowed. If the rule also has a double press configured and the hold started on the second press within the double-tap window, late tap won't fire again on release (the first press was already sent before entering the layer).
 
-### Layer trigger right after typing letters {#layer-trigger-after-typing}
+### Layer trigger right after typing letters {#after-typing}
 
 When a layer trigger is a key you also type with (such as `Space`), pressing it immediately after a letter almost always means you're continuing to type, not trying to open a layer.
 
 So in **After another key is released** mode (for a plain layer trigger with no extra key held alongside it, no double press, and no modifiers held), if you press the trigger within **135 ms** of an ordinary letter `A–Z`, Tecloid fires it immediately as a short press without interrupting your typing flow. To open that layer right after typing a word, pause briefly before holding the trigger.
 
-## How layers work {#how-layers-work}
+## How layers work {#layers}
 
 For how to create a layer, bind it to a rule, and assign keys, see [Layers](./layers). Here's how the mapper resolves keypresses while a layer is held.
 
@@ -125,7 +125,7 @@ Example: holding `Space` opens layer `nav` (`KeyJ` → Left Arrow, `KeyK` → Do
 
 A layer is marked as used if, while its trigger is held, you press any other key or (when a pointing device is selected in mapper settings) click a mouse button, scroll the wheel, or touch the touchpad. Once a layer has been used, [late tap](#late-tap) won't fire when you release its trigger.
 
-## How actions run {#how-actions-run}
+## How actions run {#actions}
 
 For an overview of action types and the picker dialog, see [Actions](./actions). Here's how the mapper executes them in practice.
 

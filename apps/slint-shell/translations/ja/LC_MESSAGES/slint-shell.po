@@ -17,12 +17,6 @@ msgstr "アクションが保存されました"
 msgid "Cancel"
 msgstr "キャンセル"
 
-msgid "Increase"
-msgstr "増やす"
-
-msgid "Decrease"
-msgstr "減らす"
-
 msgid "Configuration loaded: {n} rule"
 msgid_plural "Configuration loaded: {n} rules"
 msgstr[0] "構成を読み込みました: {n} 件のルール"
@@ -30,9 +24,6 @@ msgstr[0] "構成を読み込みました: {n} 件のルール"
 msgid "Configuration saved: {n} rule"
 msgid_plural "Configuration saved: {n} rules"
 msgstr[0] "構成を保存しました: {n} 件のルール"
-
-msgid "Configuration unavailable: {}"
-msgstr "構成を利用できません: {}"
 
 msgid "Delay: an integer from 1 to 10000 ms"
 msgstr "遅延: 1 ～ 10000 ミリ秒の整数"
@@ -49,17 +40,8 @@ msgstr "{}/{}"
 msgid "Enter non-empty text"
 msgstr "空ではないテキストを入力してください"
 
-msgid "Key {} only has conditional or layer rules; edit it in the full editor"
-msgstr "キー {} には条件ルールまたはレイヤー ルールのみがあります。フルエディタで編集してください"
-
 msgid "Keyboard"
 msgstr "キーボード"
-
-msgid "Keyboard device"
-msgstr "キーボードデバイス"
-
-msgid "Keyboard layout"
-msgstr "キーボードのレイアウト"
 
 msgid "Load a valid configuration before starting the mapper"
 msgstr "マッパーを開始する前に有効な構成を読み込んでください"
@@ -67,17 +49,11 @@ msgstr "マッパーを開始する前に有効な構成を読み込んでくだ
 msgid "Mapper is running"
 msgstr "マッパーが実行中です"
 
-msgid "Mapper is running: {}"
-msgstr "マッパーが実行中: {}"
-
 msgid "Mapper is starting…"
 msgstr "マッパーが起動中です…"
 
 msgid "Mapper is stopped"
 msgstr "マッパーが停止しています"
-
-msgid "Mapper is stopped: {}"
-msgstr "マッパーが停止しています: {}"
 
 msgid "Quick actions"
 msgstr "クイックアクション"
@@ -94,41 +70,14 @@ msgstr "Tecloid を開く"
 msgid "Mapper on / off"
 msgstr "マッパーのオン/オフ"
 
-msgid "Switch to desktop {n}"
-msgstr "デスクトップ {n} に切り替え"
-
 msgid "Save"
 msgstr "保存"
-
-msgid "Changes applied, but the mapper was not updated: {}"
-msgstr "変更は適用されましたが、マッパーは更新されませんでした: {}"
-
-msgid "Select a key to assign an action."
-msgstr "アクションを割り当てるキーを選択します。"
 
 msgid "Select an input device in the settings"
 msgstr "設定で入力デバイスを選択してください"
 
 msgid "Select a system action"
 msgstr "システムアクションを選択してください"
-
-msgid "Spell popup process unavailable: {}"
-msgstr "Spell ポップアッププロセスを利用できません: {}"
-
-msgid "Spell worker is not running"
-msgstr "Spell ワーカーが実行されていません"
-
-msgid "Spell worker is restarting"
-msgstr "Spell ワーカーを再起動しています"
-
-msgid "Spell worker: restart limit exceeded (3 per minute)"
-msgstr "Spell ワーカー: 再起動回数の上限を超えました (1 分あたり 3 回)"
-
-msgid "Spell worker: {}"
-msgstr "Spell ワーカー: {}"
-
-msgid "Stop capture"
-msgstr "キャプチャを停止"
 
 msgid "System"
 msgstr "システム"
@@ -160,15 +109,6 @@ msgstr "ダーク"
 msgid "Light"
 msgstr "ライト"
 
-msgid "Refresh devices"
-msgstr "デバイスを再読み込み"
-
-msgid "Mouse device path"
-msgstr "マウスデバイスのパス"
-
-msgid "General"
-msgstr "一般"
-
 msgid "Appearance"
 msgstr "外観"
 
@@ -177,9 +117,6 @@ msgstr "言語"
 
 msgid "Automatic"
 msgstr "自動"
-
-msgid "Key behavior"
-msgstr "キーの動作"
 
 msgid "Game mode"
 msgstr "ゲームモード"
@@ -202,9 +139,6 @@ msgstr "設定ディレクトリ: {}"
 msgid "Keymaps directory: {}"
 msgstr "Keymapディレクトリ: {}"
 
-msgid "Save settings"
-msgstr "設定を保存"
-
 msgid "Settings saved"
 msgstr "設定が保存されました"
 
@@ -217,41 +151,11 @@ msgstr "ルール"
 msgid "Remove"
 msgstr "削除"
 
-msgid "Move up"
-msgstr "上に移動"
-
-msgid "Move down"
-msgstr "下に移動"
-
 msgid "Enabled"
 msgstr "有効"
 
-msgid "Trigger key"
-msgstr "トリガーキー"
-
 msgid "Tap action"
 msgstr "タップ時のアクション"
-
-msgid "Layout conditions (comma separated)"
-msgstr "レイアウト条件（カンマ区切り）"
-
-msgid "App whitelist (comma separated)"
-msgstr "アプリのホワイトリスト (カンマ区切り)"
-
-msgid "App blacklist (comma separated)"
-msgstr "アプリのブラックリスト (カンマ区切り)"
-
-msgid "Isolate"
-msgstr "分離"
-
-msgid "Hold for"
-msgstr "長押し時間"
-
-msgid "Swallow tap"
-msgstr "短押しを抑制"
-
-msgid "Swallow hold"
-msgstr "長押しを抑制"
 
 msgid "New layer name"
 msgstr "新しいレイヤー名"
@@ -259,32 +163,17 @@ msgstr "新しいレイヤー名"
 msgid "Create layer"
 msgstr "レイヤーを作成"
 
-msgid "Rules and triggers"
-msgstr "ルールとトリガー"
-
-msgid "Define how physical keys activate layers or run actions."
-msgstr "物理キーでレイヤーを有効にしたりアクションを実行したりする方法を定義します。"
-
 msgid "Add rule"
 msgstr "ルールの追加"
 
 msgid "Not set"
 msgstr "未設定"
 
-msgid "Layer (hold)"
-msgstr "レイヤー (長押し)"
-
 msgid "Double-tap action"
 msgstr "ダブルタップ時のアクション"
 
-msgid "Hold button"
-msgstr "長押しボタン"
-
 msgid "Default"
 msgstr "デフォルト"
-
-msgid "Advanced"
-msgstr "詳細"
 
 msgid "Choose key"
 msgstr "キーを選択"
@@ -300,15 +189,6 @@ msgstr "高度なルールのオプション"
 
 msgid "Choose action"
 msgstr "アクションを選択"
-
-msgid "Ignore"
-msgstr "無視"
-
-msgid "On"
-msgstr "オン"
-
-msgid "Off"
-msgstr "オフ"
 
 msgid "Clear"
 msgstr "クリア"
@@ -340,14 +220,8 @@ msgstr "追加のキー"
 msgid "Edit"
 msgstr "編集"
 
-msgid "Rename layer"
-msgstr "レイヤー名を変更"
-
 msgid "Duplicate layer"
 msgstr "レイヤーを複製"
-
-msgid "Edit layer key"
-msgstr "レイヤーキーを編集"
 
 msgid "Name"
 msgstr "名前"
@@ -355,17 +229,11 @@ msgstr "名前"
 msgid "Description"
 msgstr "説明"
 
-msgid "Transparent"
-msgstr "透明"
-
 msgid "Swallow"
 msgstr "抑制"
 
 msgid "Action"
 msgstr "アクション"
-
-msgid "Action code"
-msgstr "アクションコード"
 
 msgid "Enter a layer name"
 msgstr "レイヤー名を入力してください"
@@ -375,9 +243,6 @@ msgstr "Keymap 名を入力してください"
 
 msgid "Enter a key code"
 msgstr "キーコードを入力してください"
-
-msgid "Native"
-msgstr "ネイティブ"
 
 msgid "Layer saved"
 msgstr "レイヤーが保存されました"
@@ -466,17 +331,11 @@ msgstr "開始"
 msgid "Custom keymap"
 msgstr "カスタム Keymap"
 
-msgid "Base keyboard"
-msgstr "ベースキーボード"
-
 msgid "Copy path"
 msgstr "パスをコピー"
 
 msgid "In development features"
 msgstr "開発中の機能"
-
-msgid "Create a layer to assign its keys, or edit the base keyboard."
-msgstr "レイヤーを作成してキーを割り当てるか、ベースキーボードを編集します。"
 
 msgid "Running"
 msgstr "実行中"
@@ -493,29 +352,14 @@ msgstr "Keymap を選択してください"
 msgid "Keymap changed on disk; select it again"
 msgstr "ディスク上の Keymap が変更されました。もう一度選択してください"
 
-msgid "Any game mode"
-msgstr "ゲームモードを問わない"
-
 msgid "Game mode on"
 msgstr "ゲームモードオン"
 
 msgid "Game mode off"
 msgstr "ゲームモードオフ"
 
-msgid "System keyboard layouts (comma separated)"
-msgstr "システムのキーボードレイアウト (カンマ区切り)"
-
-msgid "Applications (comma separated)"
-msgstr "アプリケーション (カンマ区切り)"
-
 msgid "Active"
 msgstr "アクティブ"
-
-msgid "Editing · unsaved"
-msgstr "編集中・未保存"
-
-msgid "Editing"
-msgstr "編集"
 
 msgid "Activate"
 msgstr "有効にする"
@@ -523,20 +367,8 @@ msgstr "有効にする"
 msgid "Delete keymap?"
 msgstr "Keymap を削除しますか?"
 
-msgid "Keymap details"
-msgstr "Keymap の詳細"
-
-msgid "Do not use when"
-msgstr "次の場合は使用しない"
-
-msgid "The keymap file will be deleted. This cannot be undone."
-msgstr "Keymap ファイルが削除されます。元に戻すことはできません。"
-
 msgid "Duplicate…"
 msgstr "複製…"
-
-msgid "Edit keymap"
-msgstr "Keymap を編集"
 
 msgid "New keymap"
 msgstr "新しい Keymap"
@@ -564,12 +396,6 @@ msgstr "アクティブにする"
 
 msgid "Single: the keymap you make active works everywhere."
 msgstr "単一: 有効にした Keymap がどこでも使われます。"
-
-msgid "Not used in automatic mode"
-msgstr "自動モードでは使用されません"
-
-msgid "Rename…"
-msgstr "名前を変更…"
 
 msgid "Save and continue"
 msgstr "保存して続行"
@@ -606,26 +432,11 @@ msgstr "{} (コピー)"
 msgid "“{}” has unsaved changes. Save them before switching?"
 msgstr "「{}」には未保存の変更があります。切り替える前に保存しますか?"
 
-msgid "Keymap mode"
-msgstr "Keymap モード"
-
-msgid "Create keymap"
-msgstr "Keymap を作成"
-
 msgid "Empty"
 msgstr "空"
 
 msgid "Empty keymap"
 msgstr "空の Keymap"
-
-msgid "Previously selected: {}"
-msgstr "前回の選択: {}"
-
-msgid "Current value"
-msgstr "現在値"
-
-msgid "Capture key"
-msgstr "キーをキャプチャ"
 
 msgid "Press and release a key (including modifiers or Escape)."
 msgstr "キーを押して離してください（修飾キーや Escape キーも含みます）。"
@@ -633,17 +444,11 @@ msgstr "キーを押して離してください（修飾キーや Escape キー�
 msgid "Press a key or shortcut, then release all keys to finish capture."
 msgstr "キーまたはキーの組み合わせを押し、すべてのキーを離すと記録が完了します。"
 
-msgid "Choose a valid key or action."
-msgstr "有効なキーまたはアクションを選択してください。"
-
 msgid "Search keys and actions"
 msgstr "キーとアクションを検索"
 
 msgid "Search keys"
 msgstr "キーを検索"
-
-msgid "Hold action"
-msgstr "長押し時のアクション"
 
 msgid "Macro step"
 msgstr "マクロステップ"
@@ -685,14 +490,8 @@ msgstr "コントロールキー"
 msgid "Navigation and numpad"
 msgstr "ナビゲーションとテンキー"
 
-msgid "F1–F24"
-msgstr "F1–F24"
-
 msgid "Media and launch"
 msgstr "メディアと起動"
-
-msgid "System and laptop"
-msgstr "システムとラップトップ"
 
 msgid "Mouse"
 msgstr "マウス"
@@ -717,9 +516,6 @@ msgstr "KDE"
 
 msgid "Pause"
 msgstr "一時停止"
-
-msgid "Literal text (text: prefix is added automatically)"
-msgstr "テキスト (text: プレフィックスは自動的に付加されます)"
 
 msgid "Pause in milliseconds ({}–{})"
 msgstr "一時停止 (ミリ秒、{0}～{1})"
@@ -793,9 +589,6 @@ msgstr "説明を追加"
 msgid "Type to test..."
 msgstr "入力してテスト..."
 
-msgid "Ignore key"
-msgstr "キーを無視"
-
 msgid "No layers yet"
 msgstr "まだレイヤーがありません"
 
@@ -818,43 +611,16 @@ msgid "No extra keys for this layer yet."
 msgstr "このレイヤーにはまだ追加のキーがありません。"
 
 msgid ""
-"Mouse buttons, media keys, and other triggers outside the main keyboard "
-"grid."
-msgstr "マウス ボタン、メディア キー、およびメイン キーボード グリッドの外側にあるその他のトリガー。"
-
-msgid ""
 "Display modes affect labels only — the key code stays the same. “QWERTY” "
 "shows standard US QWERTY letter labels for visual reference. “Tecloid codes” "
 "shows app-specific codes (e.g. KeyA, ArrowLeft)."
 msgstr "表示モードはラベルだけを変更します。キーコードは変わりません。「QWERTY」は目安として標準の文字ラベルを表示します。「Tecloid コード」はアプリ固有のコード (KeyA、ArrowLeft など) を表示します。"
 
-msgid "(copy)"
-msgstr "（コピー）"
-
 msgid "Add page"
 msgstr "ページを追加"
 
-msgid "Allow commands"
-msgstr "コマンドを許可する"
-
 msgid "Animals & Nature"
 msgstr "動物と自然"
-
-msgid ""
-"Build reusable sequences from key chords, text actions, commands, or system "
-"actions. Steps run in order with the configured pause between them."
-msgstr "キーの組み合わせ、テキストアクション、コマンド、システムアクションから再利用可能なシーケンスを作成します。ステップは設定した一時停止を挟んで順に実行されます。"
-
-msgid ""
-"Built-in macros that cannot be edited. To customize, create a user macro "
-"based on one."
-msgstr "編集できない組み込みマクロです。カスタマイズするには、いずれかを基にユーザーマクロを作成してください。"
-
-msgid "Cell {}"
-msgstr "セル {}"
-
-msgid "Command name"
-msgstr "コマンド名"
 
 msgid "Create based on"
 msgstr "これを基に作成"
@@ -892,23 +658,11 @@ msgstr "絵文字・記号"
 msgid "Emoji, symbol, or any text"
 msgstr "絵文字、記号、または任意のテキスト"
 
-msgid "Empty step — pick an action or remove it."
-msgstr "空のステップ — アクションを選択するか、削除します。"
-
-msgid "Fix the existing macro errors first"
-msgstr "まず既存のマクロエラーを修正してください"
-
 msgid "Food & Drink"
 msgstr "食べ物と飲み物"
 
-msgid "Human-readable macro name, shown in picker lists."
-msgstr "選択リストに表示される、わかりやすいマクロ名。"
-
 msgid "ID"
 msgstr "ID"
-
-msgid "Key {}"
-msgstr "キー {}"
 
 msgid "Label"
 msgstr "ラベル"
@@ -918,12 +672,6 @@ msgstr "マクロ名"
 
 msgid "Modifier delay"
 msgstr "修飾子の遅延"
-
-msgid "Move page left"
-msgstr "ページを左に移動"
-
-msgid "Move page right"
-msgstr "ページを右に移動"
 
 msgid "New macro"
 msgstr "新しいマクロ"
@@ -944,12 +692,6 @@ msgstr ""
 "はページの位置です。ページの順序を変更すると、キーが開くページが変わります。各セルには、絵文字、UTF 記号 (例: ≠)、その他の文字 (例: "
 "№)、または短いフレーズ (例: \"// TODO: \") を含めることができます。"
 
-msgid "Opened by the app:showQuickMenu1...5 actions."
-msgstr "app:showQuickMenu1...5 アクションで開きます。"
-
-msgid "Page"
-msgstr "ページ"
-
 msgid "Pause (ms)"
 msgstr "一時停止 (ミリ秒)"
 
@@ -959,52 +701,17 @@ msgstr "ステップ間の一時停止"
 msgid "People & Gestures"
 msgstr "人物とジェスチャー"
 
-msgid "Per-macro pause between steps. Defaults to the Settings value."
-msgstr "このマクロのステップ間の一時停止。既定値は設定の値です。"
-
-msgid "Pick an action"
-msgstr "アクションを選択してください"
-
 msgid "Quick Actions"
 msgstr "クイックアクション"
-
-msgid ""
-"Reusable shell commands for the current keymap. On Linux they run through sh"
-" -lc after you explicitly allow them. Shell commands run one at a time, with"
-" a 30-second limit, in your home directory."
-msgstr "現在の Keymap で再利用できるシェルコマンド。Linux では、明示的に許可した後に sh -lc で実行されます。シェルコマンドはホームディレクトリで 1 つずつ、30 秒の制限付きで実行されます。"
-
-msgid "Shell commands are allowed for this version of the current keymap."
-msgstr "現在の Keymap のこのバージョンでは、シェルコマンドが許可されています。"
 
 msgid "Smileys & Emotion"
 msgstr "スマイリーと感情"
 
-msgid ""
-"The command will be deleted. Keys or macros that reference cmd:{} will stop "
-"working."
-msgstr "コマンドは削除されます。 cmd:{} を参照するキーまたはマクロは機能しなくなります。"
-
-msgid "The macro will be deleted. References macro:{} will stop working."
-msgstr "マクロが削除されます。macro:{} への参照は機能しなくなります。"
-
 msgid "The page and all assigned cells on it will be deleted."
 msgstr "ページとそのページに割り当てられているすべてのセルが削除されます。"
 
-msgid ""
-"This keymap contains shell scripts. Read every script before allowing them, "
-"especially in keymaps from other people. Approval applies to the reviewed "
-"command definitions and resets when the command set, IDs, or Linux scripts "
-"change."
-msgstr "この Keymap にはシェルスクリプトが含まれています。許可する前にすべてのスクリプトを読んでください。他の人から受け取った Keymap では特に注意してください。承認は確認済みのコマンド定義に適用され、コマンドセット、ID、Linux スクリプトが変更されるとリセットされます。"
-
 msgid "This step will be removed from the macro."
 msgstr "このステップはマクロから削除されます。"
-
-msgid ""
-"Time between pressing a modifier and the main key within one step. Defaults "
-"to the Settings value."
-msgstr "1 つのステップ内で修飾キーを押してからメインキーを押すまでの時間。既定値は設定の値です。"
 
 msgid "Travel & Places"
 msgstr "旅行と場所"
@@ -1020,30 +727,6 @@ msgstr "テキスト"
 
 msgid "Non-breaking space"
 msgstr "ノーブレークスペース"
-
-msgid "continue"
-msgstr "続けて"
-
-msgid "do all you recommended"
-msgstr "勧めてくれたことを全部やって"
-
-msgid "fix the errors above"
-msgstr "上記のエラーを修正してください"
-
-msgid "I'll call you back later"
-msgstr "後でまた電話します"
-
-msgid "Thanks!"
-msgstr "ありがとう！"
-
-msgid "OK, got it 👍"
-msgstr "わかりました👍"
-
-msgid ""
-"Unique identifier used in references like macro:<id>. To bind this macro to "
-"a key, choose that action on the Layers or Rules tab. Change the ID only "
-"when nothing uses this macro."
-msgstr "macro:<id> などの参照で使われる一意の識別子。このマクロをキーに割り当てるには、[レイヤー] タブまたは [ルール] タブでそのアクションを選択します。ID は、このマクロがどこにも使われていない場合にだけ変更してください。"
 
 msgid "Used in:"
 msgstr "使用場所:"
@@ -1063,12 +746,6 @@ msgstr "ミリ秒"
 msgid "Rule saved"
 msgstr "ルールが保存されました"
 
-msgid "Search layers"
-msgstr "レイヤーを検索"
-
-msgid "Set"
-msgstr "設定"
-
 msgid "Start the mapper to run actions from the menus"
 msgstr "マッパーを起動してメニューからアクションを実行します"
 
@@ -1080,25 +757,8 @@ msgstr "テキストは入力されませんでした: キーボードレイア�
 msgid "The text was not typed: the active keyboard layout is unknown."
 msgstr "テキストは入力されませんでした。アクティブなキーボード レイアウトが不明です。"
 
-msgid ""
-"The text was not typed: the typing method is unavailable ({}). Restart the "
-"mapper to try again."
-msgstr "テキストは入力されませんでした: 入力方法を利用できません ({})。マッパーを再起動してやり直してください。"
-
-msgid "The text was not typed: safe clipboard access failed ({})."
-msgstr "テキストが入力されませんでした: 安全なクリップボード アクセスに失敗しました ({})。"
-
-msgid "The text was not typed: {}"
-msgstr "テキストは入力されませんでした: {}"
-
 msgid "The keymap file is empty"
 msgstr "Keymap ファイルが空です"
-
-msgid "↑"
-msgstr "↑"
-
-msgid "↓"
-msgstr "↓"
 
 msgid "Does not matter"
 msgstr "問わない"
@@ -1117,9 +777,6 @@ msgstr "システム言語"
 
 msgid "No system languages detected"
 msgstr "システム言語が検出されませんでした"
-
-msgid "Applications"
-msgstr "アプリケーション"
 
 msgid "“{}” will be moved to the system trash if possible, or deleted permanently where trash is not supported (such as network drives)."
 msgstr "「{}」は可能であればシステムのゴミ箱に移動されます。ネットワークドライブなどゴミ箱がサポートされていない場所では完全に削除されます。"
@@ -1184,20 +841,11 @@ msgstr "上部の「開始」を押すと適用されます"
 msgid "No active keymap"
 msgstr "有効な Keymap はありません"
 
-msgid "Current active keymap (automatic)"
-msgstr "現在有効な Keymap (自動)"
-
 msgid "Current active keymap — click to switch"
 msgstr "現在有効な Keymap — クリックして切り替え"
 
 msgid "Current keyboard layout in the system"
 msgstr "システムの現在のキーボード レイアウト"
-
-msgid "Game mode: active"
-msgstr "ゲームモード: アクティブ"
-
-msgid "Game mode: inactive"
-msgstr "ゲームモード: 非アクティブ"
 
 msgid "Active: {}"
 msgstr "アクティブ: {}"
@@ -1205,41 +853,11 @@ msgstr "アクティブ: {}"
 msgid "Trigger"
 msgstr "トリガー"
 
-msgid "New rule: choose a trigger"
-msgstr "新しいルール: トリガーを選択してください"
-
-msgid "Swallow key"
-msgstr "キーを抑制"
-
-msgid "Pass through"
-msgstr "そのまま通す"
-
 msgid "Double tap: {} ms"
 msgstr "ダブルタップ: {} ミリ秒"
 
-msgid "Custom hold options"
-msgstr "長押しのカスタムオプション"
-
-msgid "Leave empty to use the global timing settings."
-msgstr "空欄にすると、全体のタイミング設定が使われます。"
-
-msgid ""
-"Temporarily releases the held key or modifier while these keys are pressed "
-"in the layer."
-msgstr "レイヤー内でこれらのキーが押されている間、押し続けているキーまたは修飾キーを一時的に離します。"
-
-msgid ""
-"Defers the held action until one of these keys is pressed in the layer. "
-"Requires a hold action and a layer."
-msgstr "レイヤー内でこれらのキーのいずれかが押されるまで、長押しアクションを保留します。長押しアクションとレイヤーが必要です。"
-
 msgid "Delete rule"
 msgstr "ルールの削除"
-
-msgid ""
-"Clear restores normal key behavior. Swallow prevents the key from reaching "
-"the application."
-msgstr "「クリア」はキーの通常の動作に戻します。「抑制」はキーがアプリに届かないようにします。"
 
 msgctxt "Game mode control"
 msgid "Auto"
@@ -1303,9 +921,6 @@ msgstr "E-ink"
 msgid "Mode"
 msgstr "モード"
 
-msgid "New"
-msgstr "新規"
-
 msgid "Auto"
 msgstr "自動"
 
@@ -1321,12 +936,6 @@ msgstr "このプラットフォームまたはデスクトップ環境では利
 msgid "This action is not supported on macOS"
 msgstr "このアクションは macOS ではサポートされていません"
 
-msgid "Approve commands on the Commands tab before running this action"
-msgstr "このアクションを実行する前に、「コマンド」タブでコマンドを承認してください。"
-
-msgid "Pick the physical device whose events should be intercepted."
-msgstr "イベントをインターセプトする物理デバイスを選択してください。"
-
 msgid "Select the mouse so dual-role and layer keys react to its clicks and wheel, and so its extra buttons can be remapped."
 msgstr "デュアルロールキーとレイヤーキーがマウスのクリックとホイールに反応し、マウスの追加ボタンを割り当て直せるように、マウスを選択してください。"
 
@@ -1336,23 +945,8 @@ msgstr "キーを再割り当てするキーボードを選択します。マウ
 msgid "This device is not a mouse or touchpad. Touchscreens, pen tablets and game controllers cannot be selected."
 msgstr "このデバイスはマウスでもタッチパッドでもありません。タッチスクリーン、ペンタブレット、ゲームコントローラーは選択できません。"
 
-msgid "Refresh device list"
-msgstr "デバイスリストを更新する"
-
-msgid "Mouse (optional)"
-msgstr "マウス (オプション)"
-
 msgid "Not selected"
 msgstr "未選択"
-
-msgid "Not selected (no mouse support)"
-msgstr "選択されていません (マウスはサポートされていません)"
-
-msgid "Virtual devices"
-msgstr "仮想デバイス"
-
-msgid "Not connected · {}"
-msgstr "未接続 · {}"
 
 msgid "Search devices"
 msgstr "デバイスの検索"
@@ -1387,33 +981,14 @@ msgstr[0] "{n} 個のコマンド"
 msgid "Main"
 msgstr "メイン"
 
-msgid "Saved assignment: {}"
-msgstr "保存された割り当て: {}"
-
-msgid "Behavior"
-msgstr "動作"
-
-msgid "Inherit"
-msgstr "継承"
-
-msgid "No separate action"
-msgstr "個別のアクションはありません"
-
 msgid "Activate layer only"
 msgstr "レイヤーのみ有効にする"
-
-
-msgid "Suppress"
-msgstr "抑制"
 
 msgid "Assign held key"
 msgstr "押し続けるキーを割り当て"
 
 msgid "Perform action"
 msgstr "アクションを実行"
-
-msgid "The key will not reach the application."
-msgstr "キーはアプリケーションに届きません。"
 
 msgid "Use the assignment from the base layer: the key's rule, or the key itself."
 msgstr "ベースレイヤーの割り当てを使用します（キーのルール、またはキーそのもの）。"
@@ -1423,12 +998,6 @@ msgstr "このジェスチャーには個別のアクションを割り当てま
 
 msgid "Holding activates the selected layer. The original key is not sent."
 msgstr "長押しで選択したレイヤーが有効になります。元のキーは送信されません。"
-
-msgid "Send the original key to the application."
-msgstr "元のキーをアプリに送信します。"
-
-msgid "Capture shortcut"
-msgstr "ショートカットをキャプチャ"
 
 msgid "Choose a valid trigger key."
 msgstr "有効なトリガーキーを選択してください。"
@@ -1448,9 +1017,6 @@ msgstr "割り当ての編集"
 msgid "Holding also activates the selected layer."
 msgstr "長押しすると、選択したレイヤーも有効になります。"
 
-msgid "Block"
-msgstr "ブロック"
-
 msgid ""
 "The key press is consumed: the system and the active application will not "
 "receive it."
@@ -1463,12 +1029,6 @@ msgstr "キー入力は、割り当てがないかのようにそのまま通過
 msgid "Capture"
 msgstr "キャプチャ"
 
-msgid "Unchanged"
-msgstr "変更なし"
-
-msgid "Leave a delay empty to use the global setting."
-msgstr "グローバル設定を使用するには、遅延を空のままにしておきます。"
-
 msgid "Allow command execution"
 msgstr "コマンドの実行を許可する"
 
@@ -1478,14 +1038,8 @@ msgstr "コマンドは割り当てられていません。"
 msgid "Commands are disabled in Settings."
 msgstr "コマンドは設定で無効になっています。"
 
-msgid "Working directory (optional)"
-msgstr "作業ディレクトリ (オプション)"
-
 msgid "Save keymap changes before opening another keymap."
 msgstr "別の Keymap を開く前に Keymap の変更を保存してください。"
-
-msgid "No layer"
-msgstr "レイヤーなし"
 
 msgid "Layer not found"
 msgstr "レイヤーが見つかりません"
@@ -1507,25 +1061,11 @@ msgstr ""
 msgid "When held"
 msgstr "長押し時"
 
-msgid ""
-"Choose a layer active until release, or an action performed once after the "
-"hold duration."
-msgstr "離すまで有効なレイヤー、または長押し時間の後に 1 回実行されるアクションを選択します。"
-
 msgid "Nothing"
 msgstr "なし"
 
-msgid "Activate layer"
-msgstr "レイヤーを有効にする"
-
-msgid "Run action"
-msgstr "アクションの実行"
-
 msgid "Long-hold action"
 msgstr "さらに長押しした時のアクション"
-
-msgid "Runs once after {} s"
-msgstr "{} 秒後に 1 回実行"
 
 msgid "Hold another key / combination"
 msgstr "別のキー / 組み合わせを押し続ける"
@@ -1533,17 +1073,8 @@ msgstr "別のキー / 組み合わせを押し続ける"
 msgid "Press a key or combination, then release all keys to finish capture."
 msgstr "キーまたはキーの組み合わせを押し、すべてのキーを離すと記録が完了します。"
 
-msgid "Held key: {}"
-msgstr "押し続けるキー: {}"
-
 msgid "Assigned to"
 msgstr "割り当て先"
-
-msgid "Languages"
-msgstr "言語"
-
-msgid "Excluded applications"
-msgstr "除外されるアプリケーション"
 
 msgid "Preview page"
 msgstr "ページのプレビュー"
@@ -1566,17 +1097,11 @@ msgstr "Keymap「{}」をゴミ箱に移動しました"
 msgid "Keymap “{}” activated"
 msgstr "Keymap「{}」を有効にしました"
 
-msgid "Could not complete the action"
-msgstr "アクションを完了できませんでした"
-
 msgid "Dismiss notification"
 msgstr "通知を閉じる"
 
 msgid "Changes to keymap “{}” discarded"
 msgstr "Keymap「{}」の変更を破棄しました"
-
-msgid "Popup menus are unavailable: {}"
-msgstr "ポップアップ メニューは使用できません: {}"
 
 msgid "Popup menus are not running. Try opening the menu again."
 msgstr "ポップアップ メニューが実行されていません。もう一度メニューを開いてみてください。"
@@ -1587,17 +1112,8 @@ msgstr "ポップアップメニューを再起動しています。しばらく
 msgid "Popup menus could not recover. Restart the application."
 msgstr "ポップアップメニューを復旧できませんでした。アプリを再起動してください。"
 
-msgid "Popup menu error: {}"
-msgstr "ポップアップ メニュー エラー: {}"
-
 msgid "Choose a key or combination for the trigger"
 msgstr "トリガーのキーまたは組み合わせを選択します"
-
-msgid ""
-"Mouse buttons, media keys, and other triggers outside the main keyboard "
-"grid. Add a trigger, then choose its action, suppress it, or inherit its "
-"assignment from the lower layer."
-msgstr "マウスボタン、メディアキー、メインキーボードのグリッド外にあるその他のトリガー。トリガーを追加し、そのアクションを選ぶか、抑制するか、下位レイヤーから割り当てを継承します。"
 
 msgid ""
 "You can enter emoji, any text, or Unicode symbols here. Drag an item from "
@@ -1607,45 +1123,14 @@ msgstr "ここには絵文字、任意のテキスト、Unicode 記号を入力�
 msgid "High contrast"
 msgstr "ハイコントラスト"
 
-msgid ""
-"Pure black or white background, stronger text, borders and focus outlines. "
-"Works with the light and dark themes."
-msgstr "純粋な黒または白の背景で、テキスト、境界線、フォーカス枠をより強調します。ライトテーマとダークテーマの両方で使えます。"
-
-msgid "Reduce motion"
-msgstr "動きを減らす"
-
-msgid "Turn off highlight animations in the editor."
-msgstr "エディターのハイライトアニメーションをオフにします。"
-
-msgid ""
-"Every control can be reached with Tab and activated with Space or Enter. "
-"Interface size follows the desktop scale factor."
-msgstr "すべてのコントロールは Tab キーで移動し、Space または Enter キーで操作できます。インターフェイスのサイズはデスクトップのスケール係数に従います。"
-
 msgid "Always"
 msgstr "常に"
-
-msgid "Hold duration"
-msgstr "長押しの時間"
-
-msgid "{} s"
-msgstr "{} 秒"
-
-msgid "{} s (default)"
-msgstr "{} 秒 (既定)"
 
 msgid "Shell command or path to a script, e.g. playerctl play-pause"
 msgstr "シェルコマンドまたはスクリプトのパス (例: playerctl play-pause)"
 
-msgid "Runs with sh -lc in the background; the result is not awaited."
-msgstr "sh -lc でバックグラウンド実行します。結果は待ちません。"
-
 msgid "Choose script…"
 msgstr "スクリプトを選択…"
-
-msgid "Working directory (optional, home by default)"
-msgstr "作業ディレクトリ (任意、既定はホーム)"
 
 msgid "Choose folder…"
 msgstr "フォルダーを選択…"
@@ -1722,9 +1207,6 @@ msgstr "キーまたはキーの組み合わせを選択"
 msgid "Examples"
 msgstr "例"
 
-msgid "Add rule…"
-msgstr "ルールを追加…"
-
 msgid ""
 "All filled conditions must match. A rule without conditions always matches."
 msgstr "入力されたすべての条件が一致する必要があります。条件のないルールは常に一致します。"
@@ -1745,9 +1227,6 @@ msgstr "Keymap が見つかりません"
 
 msgid "New rule"
 msgstr "新しいルール"
-
-msgid "Now: {} (default)"
-msgstr "現在: {} (デフォルト)"
 
 msgid "No conditions"
 msgstr "条件なし"
@@ -1785,26 +1264,11 @@ msgstr "条件"
 msgid "If:"
 msgstr "条件:"
 
-msgid "Trigger conditions"
-msgstr "トリガー条件"
-
 msgid "No keymap"
 msgstr "Keymap なし"
 
-msgid "Now: {} (rule {}: {})"
-msgstr "現在: {} (ルール {}: {})"
-
 msgid "No rules"
 msgstr "ルールなし"
-
-msgid "For games"
-msgstr "ゲーム用"
-
-msgid "For an application"
-msgstr "アプリ用"
-
-msgid "Custom rule"
-msgstr "カスタムルール"
 
 msgid "Game mode detection is off, so this rule never matches."
 msgstr "ゲームモードの検出がオフのため、このルールは一致しません。"
@@ -1842,11 +1306,6 @@ msgid "Off — never"
 msgstr "オフ — 常にしない"
 
 msgid ""
-"Automatic keymap rules apply only when the keymap is chosen automatically "
-"(Keymaps page)."
-msgstr "自動 Keymap ルールは、Keymap が自動で選択される場合 ([Keymaps] ページ) にのみ適用されます。"
-
-msgid ""
 "Borderless windows covering the screen count too. Browsers, video players "
 "and presentations are ignored."
 msgstr "画面を覆うボーダーレスウィンドウもカウントされます。ブラウザ、ビデオ プレーヤー、プレゼンテーションは無視されます。"
@@ -1859,8 +1318,6 @@ msgstr "ゲームモードがオンになっています（手動で設定）"
 
 msgid "Game mode turns on rules and automatic keymap rules that have a game-mode condition. Automatic keymap rules apply only when the keymap is chosen automatically (Keymaps page). Auto uses the detection sources and custom rules below; On and Off set the state manually. “Doesn't count as a game” takes priority over automatic detection and “Counts as a game”. You can also change the mode in the top bar, in the tray menu or with a key bound to a game mode action."
 msgstr "ゲームモードは、ゲームモード条件のあるルールと自動 Keymap ルールを有効にします。自動 Keymap ルールは、Keymap が自動で選択される場合 ([Keymaps] ページ) にのみ適用されます。「自動」は下の検出ソースとカスタムルールを使い、「オン」と「オフ」は状態を手動で設定します。「ゲームとして扱わない」は、自動検出や「ゲームとして扱う」より優先されます。モードは上部バー、トレイメニュー、またはゲームモードのアクションを割り当てたキーでも変更できます。"
-
-
 
 msgid "Game mode: always off"
 msgstr "ゲームモード: 常にオフ"
@@ -1884,21 +1341,6 @@ msgid ""
 msgstr "アクティブなウィンドウと全画面ウィンドウを検出するには {} をインストールしてください。ルールのアプリ条件にも必要です。"
 
 msgid ""
-"Nothing uses game mode yet: no rule or automatic keymap rule has a game-mode"
-" condition, so turning it on changes nothing."
-msgstr "ゲームモードはまだ何にも使われていません: ゲームモード条件を持つルールや自動 Keymap ルールがないため、オンにしても何も変わりません。"
-
-msgid ""
-"On and Off are remembered after restart. Auto keeps detecting in the "
-"background."
-msgstr "オンとオフは再起動後も記憶されます。自動はバックグラウンドで検出を続けます。"
-
-msgid ""
-"Rules of the current keymap with a game-mode condition: {}. Automatic keymap"
-" rules with a game-mode condition: {}."
-msgstr "ゲームモード条件を持つ現在の Keymap のルール: {}。ゲームモード条件を持つ自動 Keymap ルール: {}。"
-
-msgid ""
 "Turns on while a game runs through gamemoderun or requests GameMode itself. "
 "In Steam set the launch options to “gamemoderun %command%”."
 msgstr "ゲームが gamemoderun 経由で実行されているか、ゲーム自体が GameMode を要求している間オンになります。Steam では起動オプションを「gamemoderun %command%」に設定してください。"
@@ -1908,9 +1350,6 @@ msgstr "ゲームモード: オン"
 
 msgid "Game mode: off"
 msgstr "ゲームモード: オフ"
-
-msgid "Active now: {}"
-msgstr "現在アクティブ: {}"
 
 msgid ""
 "Active window detection is unavailable in this session, so application "
@@ -1935,14 +1374,6 @@ msgstr "ウィンドウのタイトルには次が含まれます: {}"
 
 msgid "Timing"
 msgstr "タイミング"
-
-msgid "Used by macros without their own value."
-msgstr "独自の値を持たないマクロで使われます。"
-
-msgid ""
-"Used by macros without their own value. How long to wait between pressing "
-"modifiers (Shift, Ctrl, …) and the main key of one step."
-msgstr "独自の値を持たないマクロで使われます。1 つのステップで修飾キー (Shift、Ctrl など) を押してからメインキーを押すまでの待ち時間。"
 
 msgid "Rule without a trigger is saved as a draft and will be ignored."
 msgstr "トリガーのないルールは下書きとして保存され、無視されます。"
@@ -1986,9 +1417,6 @@ msgstr "ウィンドウが許可リストに含まれている場合でも、一
 msgid "Any match allows the rule. An empty list allows all windows."
 msgstr "どの一致でもルールが許可されます。空のリストでは、すべてのウィンドウが許可されます。"
 
-msgid "Choose applications to exclude"
-msgstr "除外するアプリケーションを選択してください"
-
 msgid "Open windows"
 msgstr "開いているウィンドウ"
 
@@ -2004,9 +1432,6 @@ msgstr "制限なし: ルールはすべてのウィンドウで機能します�
 msgid "{n} window"
 msgid_plural "{n} windows"
 msgstr[0] "{n}つのウィンドウ"
-
-msgid "Do not process"
-msgstr "処理しない"
 
 msgid "Command name (optional)"
 msgstr "コマンド名(オプション)"
@@ -2040,9 +1465,6 @@ msgid ""
 msgstr ""
 "名前はオプションです。名前が空の場合は、コマンド自体がラベルとして使用されます。マッパーによるコマンド実行は macOS では実装されていません。"
 
-msgid "Triggers"
-msgstr "トリガー"
-
 msgid "Reduce animations"
 msgstr "アニメーションを減らす"
 
@@ -2061,20 +1483,8 @@ msgstr "Keymap の変更を破棄しますか?"
 msgid "Unsaved changes to this keymap will be lost."
 msgstr "この Keymap の未保存の変更は失われます。"
 
-msgid ""
-"Unique identifier used in references like macro:<id>. To bind this macro to "
-"a key, choose that action on the Layers or Triggers tab. Change the ID only "
-"when nothing uses this macro."
-msgstr "macro:<id> などの参照で使われる一意の識別子。このマクロをキーに割り当てるには、[レイヤー] タブまたは [トリガー] タブでそのアクションを選択します。ID は、このマクロがどこにも使われていない場合にだけ変更してください。"
-
 msgid "Discard"
 msgstr "破棄"
-
-msgid ""
-"Build reusable sequences of key chords, text, commands and system actions. Use a unique ID in macro:<id> references and a readable name in action lists. Assign macros on the Layers or Triggers tab; change an ID only when it is unused.\n"
-"\n"
-"The step pause applies between steps of this macro. Modifier delay is the time between pressing a modifier and the main key. Leave delays empty to use Settings defaults."
-msgstr "キーの組み合わせ、テキスト、コマンド、システムアクションから再利用可能なシーケンスを作成します。macro:<id> の参照には一意の ID を、アクションリストには読みやすい名前を使います。マクロは [レイヤー] タブまたは [トリガー] タブで割り当てます。ID は使われていない場合にだけ変更してください。\n\nステップ間の一時停止は、このマクロのステップの間に適用されます。修飾キーの遅延は、修飾キーを押してからメインキーを押すまでの時間です。遅延を空欄にすると設定の既定値が使われます。"
 
 msgid "Global defaults: step pause {} ms; modifier delay {} ms."
 msgstr "全体の既定値: ステップ間の一時停止 {} ミリ秒、修飾キーの遅延 {} ミリ秒。"
@@ -2096,23 +1506,11 @@ msgstr "新規として保存…"
 msgid "Overwrite"
 msgstr "上書き"
 
-msgid "Show Tecloid key codes used in assignments, such as KeyA and ArrowLeft."
-msgstr "割り当てで使われる Tecloid のキーコード (KeyA、ArrowLeft など) を表示します。"
-
 msgid "Application"
 msgstr "アプリ"
 
 msgid "Window title"
 msgstr "ウィンドウのタイトル"
-
-msgid "Click to switch"
-msgstr "クリックして切り替え"
-
-msgid "Match by app ID or process instead"
-msgstr "代わりにアプリ ID またはプロセスで照合"
-
-msgid "Match by window title instead"
-msgstr "代わりにウィンドウタイトルで照合"
 
 msgid "Open now: {n} window"
 msgid_plural "Open now: {n} windows"
@@ -2121,17 +1519,11 @@ msgstr[0] "現在開いているウィンドウ: {n}"
 msgid "Not open now"
 msgstr "現在は開いていません"
 
-msgid "Running process"
-msgstr "実行中のプロセス"
-
 msgid "Text the window title contains"
 msgstr "ウィンドウタイトルに含まれるテキスト"
 
 msgid "Already in the list"
 msgstr "すでにリストにあります"
-
-msgid "Choose from open windows…"
-msgstr "開いているウィンドウから選択してください…"
 
 msgid "Matches {n} open window"
 msgid_plural "Matches {n} open windows"
@@ -2222,9 +1614,6 @@ msgstr "「{}」はリストから削除されます。"
 msgid "Devices"
 msgstr "デバイス"
 
-msgid "Required"
-msgstr "必須"
-
 msgid "Optional"
 msgstr "任意"
 
@@ -2236,9 +1625,6 @@ msgstr "開始する準備ができています。マッパーを開始するま
 
 msgid "Select a keyboard below to start the mapper."
 msgstr "マッパーを起動するには、下からキーボードを選択してください。"
-
-msgid "Changing a device restarts the mapper."
-msgstr "デバイスを変更するとマッパーが再起動されます。"
 
 msgid "Auto: known game {}"
 msgstr "自動: 既知のゲーム {}"
@@ -2305,11 +1691,6 @@ msgstr "アクションの割り当て"
 msgid "Action after {} ms of holding"
 msgstr "{} ミリ秒長押し後のアクション"
 
-msgid ""
-"These codes are specific to Tecloid, not universal keyboard codes "
-"(e.g. KeyA, ArrowLeft)."
-msgstr "これらのコードは Tecloid 固有のもので、汎用のキーボードコードではありません (KeyA、ArrowLeft など)。"
-
 msgid "While its window is active"
 msgstr "ウィンドウがアクティブな間"
 
@@ -2355,9 +1736,6 @@ msgstr "{} 分"
 msgid "{} h {} min"
 msgstr "{} 時間 {} 分"
 
-msgid "Running for {}"
-msgstr "{} 実行中"
-
 msgid "Stopped unexpectedly"
 msgstr "予期せず停止しました"
 
@@ -2367,25 +1745,14 @@ msgstr "{} 実行した後、{} 前に停止しました。"
 msgid "Text input"
 msgstr "テキスト入力"
 
-msgid ""
-"How text actions in rules and macros are typed. Key remapping and the emoji "
-"popup do not use it."
-msgstr "ルールとマクロのテキストアクションを入力する方法。キーのリマップと絵文字ポップアップでは使われません。"
-
 msgid "Typing method"
 msgstr "入力方法"
-
-msgid "libei + clipboard fallback (recommended)"
-msgstr "libei + クリップボードへのフォールバック (推奨)"
 
 msgid "Paste from clipboard"
 msgstr "クリップボードから貼り付け"
 
 msgid "ydotool"
 msgstr "ydotool"
-
-msgid "xdotool"
-msgstr "xdotool"
 
 msgid "Types with the current keyboard layout, or pastes the whole text when a character is unavailable, the text has 32 or more characters, or it spans multiple lines. Paste requires Wayland, clipboard access and a supported paste shortcut. A large or slow clipboard can prevent paste. Cancels when a detected destination changes."
 msgstr "現在のキーボードレイアウトで入力し、入力できない文字がある場合、32文字以上の場合、または複数行にわたる場合はテキスト全体を貼り付けます。貼り付けには Wayland、クリップボードへのアクセス、対応する貼り付けショートカットが必要です。クリップボードが大きいか遅いと貼り付けられない場合があります。検出した入力先が変わるとキャンセルされます。"
@@ -2401,7 +1768,6 @@ msgstr "Wayland 上で設定したショートカットで貼り付けます (KD
 
 msgid "Paste shortcut"
 msgstr "貼り付けショートカット"
-
 
 msgid "Paste shortcut in terminals"
 msgstr "ターミナルでの貼り付けショートカット"
@@ -2494,36 +1860,11 @@ msgstr "名前を入力して、ウィンドウなしで実行されているプ
 msgid "Process · while its window is active"
 msgstr "プロセス · ウィンドウがアクティブな間"
 
-msgid "While the trigger is held"
-msgstr "トリガーを押している間"
-
-msgid "Press key"
-msgstr "キーを押す"
-
-msgid ""
-"Which key stays pressed while you hold the trigger, together with the layer."
-" “Don't press” only switches the layer."
-msgstr "トリガーを押している間、レイヤーとともに押されたままになるキー。「押さない」はレイヤーを切り替えるだけです。"
-
-msgid ""
-"Which key stays pressed while you hold the trigger. “Trigger itself” keeps "
-"the usual behavior of the key."
-msgstr "トリガーを押している間、押されたままになるキー。「トリガー自体」はキーの通常の動作を保ちます。"
-
 msgid "Trigger itself"
 msgstr "トリガー自体"
 
-msgid "Other key…"
-msgstr "その他のキー…"
-
-msgid "When to press"
-msgstr "いつ押すか"
-
 msgid "Holds {}"
 msgstr "{} を押し続ける"
-
-msgid "Holds nothing"
-msgstr "何も押し続けない"
 
 msgid "Hold after {} ms"
 msgstr "{} ミリ秒後に押し続ける"
@@ -2571,38 +1912,11 @@ msgid ""
 "ArrowLeft)."
 msgstr "Tecloid の Keymap で使われる内部キーコードを表示します (KeyA、ArrowLeft など)。"
 
-msgid "Hold detection"
-msgstr "長押しの検出"
-
-msgid "When a key becomes a hold"
-msgstr "キーが長押しと判定されるタイミング"
-
-msgid ""
-"Decides when a rule key that is still down counts as a hold if you press "
-"another key meanwhile. Applies to all rules."
-msgstr "まだ押されているルールキーが、その間に別のキーを押した場合にいつ長押しと判定されるかを決めます。すべてのルールに適用されます。"
-
 msgid ""
 "After another key is released: the key becomes a hold once another key is "
 "pressed and released while it is down, or when the hold threshold passes. "
 "Fast rolls while typing stay taps."
 msgstr "別のキーを離した後: キーを押している間に別のキーが押されて離されるか、長押しのしきい値を超えると長押しになります。入力中の素早い連打はタップのままです。"
-
-msgid ""
-"As soon as another key is pressed: reacts faster, but fast typing can "
-"trigger the hold by mistake."
-msgstr "別のキーを押した直後: 反応は速くなりますが、速く入力すると誤って長押しになることがあります。"
-
-msgid "After another key is released (recommended)"
-msgstr "別のキーを放した後 (推奨)"
-
-msgid "As soon as another key is pressed"
-msgstr "別のキーが押されるとすぐに"
-
-msgid ""
-"Used by rules that leave the field empty. A rule can set its own value in "
-"its advanced options."
-msgstr "このフィールドを空欄にしたルールで使われます。ルールは詳細オプションで独自の値を設定できます。"
 
 msgid "Hold threshold, ms"
 msgstr "長押しのしきい値 (ミリ秒)"
@@ -2619,9 +1933,6 @@ msgstr "低くする: レイヤーが早くオンになりますが、速く入�
 
 msgid "Standard value: {} ms."
 msgstr "標準値：{}ミリ秒。"
-
-msgid "Long hold, ms"
-msgstr "さらに長押し (ミリ秒)"
 
 msgid ""
 "How long to keep holding a rule key before its long-hold action runs once. "
@@ -2641,11 +1952,6 @@ msgid ""
 "ends, so a large value makes such keys feel slow. Keys without a double-tap "
 "action are not delayed."
 msgstr "ダブルタップアクションのあるキーのシングルタップは、この時間が過ぎてから実行されます。値を大きくすると、そうしたキーの反応が遅く感じられます。ダブルタップアクションのないキーは遅延しません。"
-
-msgid ""
-"Used by macros that leave the field empty. A macro can set its own value on "
-"the Macros page."
-msgstr "このフィールドを空欄にしたマクロで使われます。マクロは [マクロ] ページで独自の値を設定できます。"
 
 msgid ""
 "Pause between consecutive steps of a macro. Increase it if an application "
@@ -2697,11 +2003,6 @@ msgid "Auto: {} is not counted as a game (built-in list)"
 msgstr "自動: {} はゲームとして扱われません (組み込みリスト)"
 
 msgid ""
-"These sources can take another application for a game, so each skips a "
-"built-in list of applications."
-msgstr "これらのソースは別のアプリをゲームと誤認することがあるため、それぞれ組み込みのアプリリストを除外します。"
-
-msgid ""
 "Turns on while a program that Windows recognized as a game (the Game Bar "
 "list) runs. Launchers are listed there too, so they are skipped."
 msgstr "Windows がゲームとして認識したプログラム (Game Bar リスト) の実行中にオンになります。ランチャーもそこに含まれるため、スキップされます。"
@@ -2715,23 +2016,11 @@ msgid ""
 "configured separately."
 msgstr "別のキーが押されたときに、デュアルロールキーをいつ長押しと判定するかを決めます。ルールは詳細オプションでこの既定値を上書きできます。組み合わせの検出は別に設定します。"
 
-msgid "After another key is released"
-msgstr "別のキーを放した後"
-
 msgid ""
 "As soon as another key is pressed: useful for dedicated layer or modifier "
 "keys. Reacts faster, but overlapping letters while typing can trigger the "
 "hold by mistake."
 msgstr "別のキーを押した直後: レイヤー専用キーや修飾キーに便利です。反応は速くなりますが、入力中に文字が重なると誤って長押しになることがあります。"
-
-msgid "Default from Settings: {}"
-msgstr "設定の既定値: {}"
-
-msgid "after another key is released"
-msgstr "別のキーを放した後"
-
-msgid "as soon as another key is pressed"
-msgstr "別のキーを押した直後"
 
 msgid ""
 "Overrides the default hold detection for this rule. Use release detection "
@@ -2739,17 +2028,11 @@ msgid ""
 "This does not change chord detection."
 msgstr "このルールの長押し検出の既定値を上書きします。文字入力用のキーには離した時の検出を、レイヤー専用キーや修飾キーには押した時の検出を使ってください。組み合わせの検出は変わりません。"
 
-msgid "Cannot list input devices: {}"
-msgstr "入力デバイスをリストできません: {}"
-
 msgid "Keyboard interception is not implemented on this operating system."
 msgstr "このオペレーティングシステムではキーボードのインターセプトは実装されていません。"
 
 msgid "Defaults"
 msgstr "既定値"
-
-msgid "Shared by all rules"
-msgstr "すべてのルールで共有"
 
 msgid "Hold threshold"
 msgstr "長押しのしきい値"
@@ -2797,23 +2080,14 @@ msgstr "推測 — 間違っている可能性があります"
 msgid "Your rules"
 msgstr "自分のルール"
 
-msgid "“Doesn't count as a game” wins over everything else, automatic detection included."
-msgstr "「ゲームとして扱わない」は、自動検出を含む他のすべてより優先されます。"
-
-
-
 msgid "Counts as a game"
 msgstr "ゲームとして扱う"
-
 
 msgid "Doesn't count as a game"
 msgstr "ゲームとして扱わない"
 
-
 msgid "Built-in list. To count one of these anyway, add it to Counts as a game under Your rules."
 msgstr "組み込みリストです。これらのいずれかをゲームとして扱うには、「自分のルール」の「ゲームとして扱う」に追加してください。"
-
-
 
 msgid "Hold"
 msgstr "長押し"
@@ -2821,29 +2095,14 @@ msgstr "長押し"
 msgid "Tap"
 msgstr "タップ"
 
-msgid "Don't press"
-msgstr "押さない"
-
 msgid "{} — change…"
 msgstr "{} — 変更…"
-
-msgid "Choose another key above to set when it is pressed."
-msgstr "上で別のキーを選択すると、押すタイミングを設定できます。"
-
-msgid "Assign a double-tap action to the rule to change this window."
-msgstr "この時間を変更するには、ルールにダブルタップアクションを割り当ててください。"
 
 msgid "Hold on other key release"
 msgstr "他のキーを離した時に長押し判定"
 
 msgid "Hold on other key press"
 msgstr "他のキーを押した時に長押し判定"
-
-msgid "Reset"
-msgstr "リセット"
-
-msgid "Return all options in this dialog to their defaults"
-msgstr "このダイアログのすべてのオプションをデフォルトに戻します"
 
 msgid "Macro time limit"
 msgstr "マクロの制限時間"
@@ -2868,14 +2127,6 @@ msgid ""
 "guarantee them. Common window and desktop actions that also work on other "
 "platforms are in System actions."
 msgstr "このリストは KDE のグローバルショートカットサービス (kglobalaccel) から読み込まれます。KWin、Plasma、各アプリがここにアクションを登録しています。選択したアクションは、キーが割り当てられていなくても、ショートカットが押されたかのように直接呼び出されます。どのアクションがあり、どう動作するかは Plasma のバージョンとインストール済みのアプリによるため、Tecloid は動作を保証しません。他のプラットフォームでも使える一般的なウィンドウとデスクトップのアクションは「システムアクション」にあります。"
-
-msgid "Hold key or combination"
-msgstr "キーまたは組み合わせを押し続ける"
-
-msgid ""
-"The key or combination stays pressed until you release the trigger. Choose "
-"modifiers plus one main key, for example Ctrl+KeyC."
-msgstr "キーまたは組み合わせは、トリガーを離すまで押されたままになります。修飾キーとメインキー 1 つを選んでください (例: Ctrl+KeyC)。"
 
 msgid "Not used when holding performs a long-hold action."
 msgstr "長押しで「さらに長押し」のアクションを実行する場合は使われません。"
@@ -2904,28 +2155,8 @@ msgstr "ダブルタップアクションは単一キーのトリガーでのみ
 msgid "Applies when a double-tap action is assigned."
 msgstr "ダブルタップアクションが割り当てられている場合に適用されます。"
 
-msgid "Delete trigger"
-msgstr "トリガーの削除"
-
-msgid "Delete trigger?"
-msgstr "トリガーを削除しますか?"
-
-msgid ""
-"The trigger and all its assigned actions will be removed from the current "
-"keymap."
-msgstr "トリガーとそれに割り当てられたすべてのアクションが現在の Keymap から削除されます。"
-
 msgid "Reset {} to default"
 msgstr "{} を既定値に戻す"
-
-msgid "Holding activates layer: {}"
-msgstr "長押しでレイヤーを有効化: {}"
-
-msgid "Holding performs a long-hold action."
-msgstr "長押しで「さらに長押し」のアクションを実行します。"
-
-msgid "Holding keeps a key or combination pressed."
-msgstr "押し続けると、キーまたは組み合わせが押されたままになります。"
 
 msgid "Paths"
 msgstr "パス"
@@ -3184,15 +2415,11 @@ msgstr "ポップアップでセルをクリックするか、対応するキー
 msgid "Waiting for input device"
 msgstr "入力デバイスを待機中"
 
-
 msgid "The text was not typed: the destination window changed or could not be identified."
 msgstr "テキストは入力されませんでした。入力先のウィンドウが変わったか、特定できませんでした。"
 
 msgid "Not connected"
 msgstr "未接続"
-
-msgid "Choose a mouse"
-msgstr "マウスを選択"
 
 msgid "Keyboards"
 msgstr "キーボード"
@@ -3203,17 +2430,8 @@ msgstr "マウス"
 msgid "All devices"
 msgstr "すべてのデバイス"
 
-msgid "Detected automatically from what each device reports, so the list may be incomplete. If your device is missing, look under All devices."
-msgstr "デバイスが報告する機能から自動的に判定しているため、一覧が不完全な場合があります。目的のデバイスがない場合は「すべてのデバイス」を確認してください。"
-
 msgid "No devices found"
 msgstr "デバイスが見つかりません"
-
-msgid "Show all devices"
-msgstr "すべてのデバイスを表示"
-
-msgid "Enter path"
-msgstr "パスを入力"
 
 msgid "Refresh"
 msgstr "更新"
@@ -3226,18 +2444,6 @@ msgstr "すべてのマウスのボタンを横取りする"
 
 msgid "Windows does not tell input devices apart, so all of them are intercepted."
 msgstr "Windows は入力デバイスを区別しないため、すべてが横取りされます。"
-
-msgid "Connected: {}"
-msgstr "接続済み: {}"
-
-msgid "This path may change after reconnecting."
-msgstr "このパスは再接続後に変わる場合があります。"
-
-msgid "Use the stable path"
-msgstr "固定パスを使用"
-
-msgid "A path from /dev/input/by-id/ stays the same after reboots and reconnecting."
-msgstr "/dev/input/by-id/ のパスは再起動や再接続後も変わりません。"
 
 msgid "Hold modifiers"
 msgstr "修飾キーを保持"
@@ -3268,12 +2474,6 @@ msgstr "ページをクリアしますか？"
 
 msgid "All cells on the page will be cleared."
 msgstr "ページのすべてのセルがクリアされます。"
-
-msgid "Not activated by any trigger."
-msgstr "このレイヤーを有効にするトリガーがありません。"
-
-msgid "Configure triggers"
-msgstr "トリガーを設定"
 
 msgid "Mouse buttons, media keys, and other triggers outside the main keyboard grid. Add a trigger and choose its action or suppress it. Delete its row to inherit the assignment from the base layer."
 msgstr "マウスボタン、メディアキー、メインキーボードのグリッド外にあるその他のトリガー。トリガーを追加して、そのアクションを選ぶか抑制します。行を削除すると、ベースレイヤーの割り当てを継承します。"
@@ -3383,9 +2583,6 @@ msgstr "キャプチャ済み: {}"
 msgid "Ctrl+X, then Ctrl+V on another key: move its assignment"
 msgstr "Ctrl+X のあと別のキーで Ctrl+V：割り当てを移動"
 
-msgid "Activated by:"
-msgstr "有効にするトリガー:"
-
 msgid "Delete layer “{}”?"
 msgstr "レイヤー「{}」を削除しますか?"
 
@@ -3451,7 +2648,6 @@ msgstr "自動モードのルール"
 msgctxt "Game mode rules"
 msgid "Inactive"
 msgstr "無効"
-
 
 msgid "The clipboard is too large or too slow to preserve. Copy a small item and try again. The clipboard was left unchanged."
 msgstr "クリップボードが大きすぎるか、保存するには遅すぎます。小さな項目をコピーして再試行してください。クリップボードは変更されずに残されました。"
@@ -3618,12 +2814,6 @@ msgstr "使用不可"
 msgid "No access"
 msgstr "アクセス権なし"
 
-msgid "Not suitable · {}"
-msgstr "使用不可 · {}"
-
-msgid "No access · {}"
-msgstr "アクセス権なし · {}"
-
 msgid "This device has no keys, so it cannot be the keyboard."
 msgstr "このデバイスにはキーがないため、キーボードにできません。"
 
@@ -3677,9 +2867,6 @@ msgstr "アクセス不可 · Tecloid ルール対象外"
 
 msgid "If Ctrl, Shift or Alt is already active, it works with the mouse even if you leave the mouse unselected."
 msgstr "Ctrl、Shift、Alt がすでに有効なら、マウスを選択しなくても組み合わせて使えます。"
-
-msgid "Keymaps folder"
-msgstr "キーマップフォルダー"
 
 msgid "Choose a keymaps folder"
 msgstr "キーマップフォルダーを選択"
@@ -3788,9 +2975,6 @@ msgstr "ドキュメント"
 
 msgid "Import"
 msgstr "インポート"
-
-msgid "Import options"
-msgstr "インポートオプション"
 
 msgid "From file…"
 msgstr "ファイルから…"

@@ -464,7 +464,7 @@ def cmd_write_config(args):
         settings["devices"]["mice"] = [test_mouse()]
         # A modified click becomes a letter in the desktop receiver.
         parsed["layers"][0]["keys"]["MouseLeft"] = "KeyV"
-    (DATA_DIR / "keymaps/E2E.json").write_text(json.dumps(parsed, ensure_ascii=False), encoding="utf-8")
+    (DATA_DIR / "keymaps/E2E.tecloid-keymap").write_text(json.dumps(parsed, ensure_ascii=False), encoding="utf-8")
     (CONFIG_DIR / "config.json").write_text(
         json.dumps({"version": 1, "settings": settings}, indent=2),
         encoding="utf-8")
@@ -1167,7 +1167,7 @@ def cmd_second_instance(args):
 
 def cmd_user_data_hashes(args):
     config = CONFIG_DIR / "config.json"
-    keymaps = sorted((DATA_DIR / "keymaps").glob("*.json"))
+    keymaps = sorted((DATA_DIR / "keymaps").glob("*.tecloid-keymap"))
     if not config.is_file() or not keymaps:
         fail("expected a configuration and at least one keymap")
     subprocess.run(["sha256sum", config, *keymaps], check=True)

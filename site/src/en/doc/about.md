@@ -1,6 +1,6 @@
 ---
 title: About Tecloid
-description: Features of the Tecloid keyboard mapper and the principles behind the Left Hand Control keymap.
+description: Features, philosophy, goals, and security principles of the Tecloid keyboard mapper.
 ---
 # About Tecloid
 

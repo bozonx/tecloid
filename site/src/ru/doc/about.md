@@ -1,6 +1,6 @@
 ---
 title: О Tecloid
-description: Возможности клавиатурного маппера Tecloid и принципы авторской карты Left Hand Control.
+description: Возможности, философия, цели и принципы безопасности клавиатурного маппера Tecloid.
 ---
 # О Tecloid
 

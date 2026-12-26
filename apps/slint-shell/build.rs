@@ -219,6 +219,15 @@ fn validate_translations(catalog: &rspolib::POFile, code: &str) {
         code == "ru",
     )
     .unwrap_or_else(|error| panic!("i18n parity: {error}"));
+    i18n_checks::validate_no_orphans(
+        &entries,
+        &borrowed,
+        rust_messages::MESSAGES,
+        ids,
+        &rust,
+        &locale,
+    )
+    .unwrap_or_else(|error| panic!("i18n orphans: {error}"));
     let builtins =
         std::fs::read_to_string("../../crates/tecloid-core/src/mapper/builtin_macros.rs").unwrap();
     i18n_checks::validate_builtin_macros(&builtins, &locale, &entries)

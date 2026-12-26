@@ -30,7 +30,7 @@ With the mapper enabled and LHC active, test whether `Edit+D` deletes the entire
 `Ctrl + Shift + K` is the default line-deletion shortcut in some editors, but unfortunately not all of them, so you may need to assign it manually. That is the shortcut Tecloid sends when you press `Edit+D` with LHC active.
 :::
 
-## Keyboard Recommendations {#keyboard-recommendations}
+## Keyboard Recommendations {#keyboards}
 
 LHC works on any keyboard, but a few hardware choices will give you the best experience.
 
@@ -179,7 +179,7 @@ Rather than using `AltLeft` directly, [create a separate keymap for your main wo
 
 Several European keyboard layouts have an `AltGr` layer on the right `Alt` key full of extra symbols. Most people only ever use a handful of them.
 
-LHC doesn't use `AltGr`. Instead, take only the symbols you actually need and [put them on the F-keys layer](#f-keys-customization) in place of emoji — or add a page to the [emoji and symbols menu](./emoji) so you can pick rarely used symbols visually without having to memorize where they live.
+LHC doesn't use `AltGr`. Instead, take only the symbols you actually need and [put them on the F-keys layer](#f-keys) in place of emoji — or add a page to the [emoji and symbols menu](./emoji) so you can pick rarely used symbols visually without having to memorize where they live.
 
 ## Tips on Complex System Shortcuts
 
@@ -201,7 +201,7 @@ Because LHC moves `Enter` to `ShiftLeft`, you can safely disable the regular `En
 
 Create a rule triggered by `Enter` and set **Tap action** to **Swallow**.
 
-## Customizing the F-keys Layer {#f-keys-customization}
+## Customizing the F-keys Layer {#f-keys}
 
 Besides function keys and symbols, the [F-keys](./lhc#layer-f-keys) layer includes emoji — all of which are also available from the emoji and symbols popup.
 

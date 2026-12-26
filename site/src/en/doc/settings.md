@@ -73,7 +73,7 @@ These apply to the entire active keymap and cannot be overridden in individual r
 
 ### Default values
 
-These set global defaults for rules and built-in macros. For a specific rule, you can override tap and hold timings in its [advanced settings](./rules#advanced-settings):
+These set global defaults for rules and built-in macros. For a specific rule, you can override tap and hold timings in its [advanced settings](./rules#advanced):
 
 | Setting | Default | What it does |
 | --- | --- | --- |

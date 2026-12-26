@@ -17,12 +17,6 @@ msgstr "Дію збережено"
 msgid "Cancel"
 msgstr "Скасувати"
 
-msgid "Increase"
-msgstr "Збільшити"
-
-msgid "Decrease"
-msgstr "Зменшити"
-
 msgid "Configuration loaded: {n} rule"
 msgid_plural "Configuration loaded: {n} rules"
 msgstr[0] "Завантажено конфігурацію: {n} правило"
@@ -34,9 +28,6 @@ msgid_plural "Configuration saved: {n} rules"
 msgstr[0] "Конфігурацію збережено: {n} правило"
 msgstr[1] "Конфігурацію збережено: {n} правила"
 msgstr[2] "Конфігурацію збережено: {n} правил"
-
-msgid "Configuration unavailable: {}"
-msgstr "Конфігурація недоступна: {}"
 
 msgid "Delay: an integer from 1 to 10000 ms"
 msgstr "Затримка: ціле число від 1 до 10000 мс"
@@ -53,17 +44,8 @@ msgstr "{}/{}"
 msgid "Enter non-empty text"
 msgstr "Введіть непорожній текст"
 
-msgid "Key {} only has conditional or layer rules; edit it in the full editor"
-msgstr "Клавіша {} має лише умовні правила або правила шару; відредагуйте її в повному редакторі"
-
 msgid "Keyboard"
 msgstr "Клавіатура"
-
-msgid "Keyboard device"
-msgstr "Клавіатурний пристрій"
-
-msgid "Keyboard layout"
-msgstr "Розкладка клавіатури"
 
 msgid "Load a valid configuration before starting the mapper"
 msgstr "Завантажте коректну конфігурацію перед запуском мапера"
@@ -71,17 +53,11 @@ msgstr "Завантажте коректну конфігурацію пере�
 msgid "Mapper is running"
 msgstr "Мапер працює"
 
-msgid "Mapper is running: {}"
-msgstr "Мапер працює: {}"
-
 msgid "Mapper is starting…"
 msgstr "Мапер запускається…"
 
 msgid "Mapper is stopped"
 msgstr "Мапер зупинено"
-
-msgid "Mapper is stopped: {}"
-msgstr "Мапер зупинено: {}"
 
 msgid "Quick actions"
 msgstr "Швидкі дії"
@@ -98,41 +74,14 @@ msgstr "Відкрити Tecloid"
 msgid "Mapper on / off"
 msgstr "Мапер увімк./вимк."
 
-msgid "Switch to desktop {n}"
-msgstr "Перейти на робочий стіл {n}"
-
 msgid "Save"
 msgstr "Зберегти"
-
-msgid "Changes applied, but the mapper was not updated: {}"
-msgstr "Зміни застосовано, але мапер не оновлено: {}"
-
-msgid "Select a key to assign an action."
-msgstr "Виберіть клавішу, щоб призначити дію."
 
 msgid "Select an input device in the settings"
 msgstr "Виберіть пристрій введення в налаштуваннях"
 
 msgid "Select a system action"
 msgstr "Виберіть системну дію"
-
-msgid "Spell popup process unavailable: {}"
-msgstr "Процес спливних вікон Spell недоступний: {}"
-
-msgid "Spell worker is not running"
-msgstr "Робочий процес Spell не запущено"
-
-msgid "Spell worker is restarting"
-msgstr "Робочий процес Spell перезапускається"
-
-msgid "Spell worker: restart limit exceeded (3 per minute)"
-msgstr "Робочий процес Spell: перевищено ліміт перезапусків (3 за хвилину)"
-
-msgid "Spell worker: {}"
-msgstr "Робочий процес Spell: {}"
-
-msgid "Stop capture"
-msgstr "Зупинити захоплення"
 
 msgid "System"
 msgstr "Система"
@@ -164,15 +113,6 @@ msgstr "Темна"
 msgid "Light"
 msgstr "Світла"
 
-msgid "Refresh devices"
-msgstr "Оновити пристрої"
-
-msgid "Mouse device path"
-msgstr "Шлях пристрою миші"
-
-msgid "General"
-msgstr "Загальне"
-
 msgid "Appearance"
 msgstr "Зовнішній вигляд"
 
@@ -181,9 +121,6 @@ msgstr "Мова"
 
 msgid "Automatic"
 msgstr "Автоматично"
-
-msgid "Key behavior"
-msgstr "Поведінка клавіш"
 
 msgid "Game mode"
 msgstr "Ігровий режим"
@@ -206,9 +143,6 @@ msgstr "Каталог налаштувань: {}"
 msgid "Keymaps directory: {}"
 msgstr "Каталог Keymap: {}"
 
-msgid "Save settings"
-msgstr "Зберегти налаштування"
-
 msgid "Settings saved"
 msgstr "Налаштування збережено"
 
@@ -221,41 +155,11 @@ msgstr "Правила"
 msgid "Remove"
 msgstr "Вилучити"
 
-msgid "Move up"
-msgstr "Перемістити вгору"
-
-msgid "Move down"
-msgstr "Перемістити вниз"
-
 msgid "Enabled"
 msgstr "Увімкнено"
 
-msgid "Trigger key"
-msgstr "Клавіша тригера"
-
 msgid "Tap action"
 msgstr "Дія при натисканні"
-
-msgid "Layout conditions (comma separated)"
-msgstr "Умови розкладки (через кому)"
-
-msgid "App whitelist (comma separated)"
-msgstr "Білий список програм (через кому)"
-
-msgid "App blacklist (comma separated)"
-msgstr "Чорний список програм (через кому)"
-
-msgid "Isolate"
-msgstr "Ізолювати"
-
-msgid "Hold for"
-msgstr "Утримувати"
-
-msgid "Swallow tap"
-msgstr "Подавити натискання"
-
-msgid "Swallow hold"
-msgstr "Подавити утримання"
 
 msgid "New layer name"
 msgstr "Нова назва шару"
@@ -263,32 +167,17 @@ msgstr "Нова назва шару"
 msgid "Create layer"
 msgstr "Створити шар"
 
-msgid "Rules and triggers"
-msgstr "Правила та тригери"
-
-msgid "Define how physical keys activate layers or run actions."
-msgstr "Визначте, як фізичні клавіші активують шари або запускають дії."
-
 msgid "Add rule"
 msgstr "Додати правило"
 
 msgid "Not set"
 msgstr "Не встановлено"
 
-msgid "Layer (hold)"
-msgstr "Шар (утримання)"
-
 msgid "Double-tap action"
 msgstr "Дія при подвійному натисканні"
 
-msgid "Hold button"
-msgstr "Утримувана кнопка"
-
 msgid "Default"
 msgstr "За замовчуванням"
-
-msgid "Advanced"
-msgstr "Розширені"
 
 msgid "Choose key"
 msgstr "Виберіть клавішу"
@@ -304,15 +193,6 @@ msgstr "Розширені параметри правила"
 
 msgid "Choose action"
 msgstr "Виберіть дію"
-
-msgid "Ignore"
-msgstr "Ігнорувати"
-
-msgid "On"
-msgstr "Увімкнено"
-
-msgid "Off"
-msgstr "Вимкнено"
 
 msgid "Clear"
 msgstr "Очистити"
@@ -344,14 +224,8 @@ msgstr "Додаткові клавіші"
 msgid "Edit"
 msgstr "Редагувати"
 
-msgid "Rename layer"
-msgstr "Перейменувати шар"
-
 msgid "Duplicate layer"
 msgstr "Дублювати шар"
-
-msgid "Edit layer key"
-msgstr "Редагувати клавішу шару"
 
 msgid "Name"
 msgstr "Ім'я"
@@ -359,17 +233,11 @@ msgstr "Ім'я"
 msgid "Description"
 msgstr "Опис"
 
-msgid "Transparent"
-msgstr "Прозорий"
-
 msgid "Swallow"
 msgstr "Поглинати"
 
 msgid "Action"
 msgstr "Дія"
-
-msgid "Action code"
-msgstr "Код дії"
 
 msgid "Enter a layer name"
 msgstr "Введіть назву шару"
@@ -379,9 +247,6 @@ msgstr "Введіть назву Keymap"
 
 msgid "Enter a key code"
 msgstr "Введіть код клавіші"
-
-msgid "Native"
-msgstr "Нативна дія"
 
 msgid "Layer saved"
 msgstr "Шар збережено"
@@ -470,19 +335,11 @@ msgstr "Запустити"
 msgid "Custom keymap"
 msgstr "Власний Keymap"
 
-msgid "Base keyboard"
-msgstr "Базова клавіатура"
-
 msgid "Copy path"
 msgstr "Копіювати шлях"
 
 msgid "In development features"
 msgstr "Функції в розробці"
-
-msgid "Create a layer to assign its keys, or edit the base keyboard."
-msgstr ""
-"Створіть шар, щоб призначити його клавіші, або відредагуйте базову "
-"клавіатуру."
 
 msgid "Running"
 msgstr "Працює"
@@ -499,29 +356,14 @@ msgstr "Виберіть Keymap"
 msgid "Keymap changed on disk; select it again"
 msgstr "Keymap змінено на диску; виберіть його знову"
 
-msgid "Any game mode"
-msgstr "Будь-який ігровий режим"
-
 msgid "Game mode on"
 msgstr "Ігровий режим увімкнено"
 
 msgid "Game mode off"
 msgstr "Ігровий режим вимкнено"
 
-msgid "System keyboard layouts (comma separated)"
-msgstr "Розкладки клавіатури системи (через кому)"
-
-msgid "Applications (comma separated)"
-msgstr "Програми (через кому)"
-
 msgid "Active"
 msgstr "Активний"
-
-msgid "Editing · unsaved"
-msgstr "Редагування · не збережено"
-
-msgid "Editing"
-msgstr "Редагування"
 
 msgid "Activate"
 msgstr "Активувати"
@@ -529,20 +371,8 @@ msgstr "Активувати"
 msgid "Delete keymap?"
 msgstr "Видалити Keymap?"
 
-msgid "Keymap details"
-msgstr "Властивості Keymap"
-
-msgid "Do not use when"
-msgstr "Не використовуйте, коли"
-
-msgid "The keymap file will be deleted. This cannot be undone."
-msgstr "Файл Keymap буде видалено. Це неможливо скасувати."
-
 msgid "Duplicate…"
 msgstr "Дублювати…"
-
-msgid "Edit keymap"
-msgstr "Редагувати Keymap"
 
 msgid "New keymap"
 msgstr "Новий Keymap"
@@ -570,12 +400,6 @@ msgstr "Зробити активним"
 
 msgid "Single: the keymap you make active works everywhere."
 msgstr "Один: Keymap, який ви зробили активним, працює всюди."
-
-msgid "Not used in automatic mode"
-msgstr "В автоматичному режимі не використовується"
-
-msgid "Rename…"
-msgstr "Перейменувати…"
 
 msgid "Save and continue"
 msgstr "Зберегти та продовжити"
@@ -612,26 +436,11 @@ msgstr "{} (копія)"
 msgid "“{}” has unsaved changes. Save them before switching?"
 msgstr "«{}» має незбережені зміни. Зберегти їх перед перемиканням?"
 
-msgid "Keymap mode"
-msgstr "Режим Keymap"
-
-msgid "Create keymap"
-msgstr "Створити Keymap"
-
 msgid "Empty"
 msgstr "Порожній"
 
 msgid "Empty keymap"
 msgstr "Порожній Keymap"
-
-msgid "Previously selected: {}"
-msgstr "Раніше вибрано: {}"
-
-msgid "Current value"
-msgstr "Поточне значення"
-
-msgid "Capture key"
-msgstr "Захопити клавішу"
 
 msgid "Press and release a key (including modifiers or Escape)."
 msgstr "Натисніть і відпустіть клавішу (зокрема модифікатор або Escape)."
@@ -639,17 +448,11 @@ msgstr "Натисніть і відпустіть клавішу (зокрем�
 msgid "Press a key or shortcut, then release all keys to finish capture."
 msgstr "Натисніть клавішу або комбінацію, потім відпустіть усі клавіші для завершення захоплення."
 
-msgid "Choose a valid key or action."
-msgstr "Виберіть коректну клавішу або дію."
-
 msgid "Search keys and actions"
 msgstr "Пошук клавіш і дій"
 
 msgid "Search keys"
 msgstr "Пошук клавіш"
-
-msgid "Hold action"
-msgstr "Дія при утриманні"
 
 msgid "Macro step"
 msgstr "Крок макросу"
@@ -695,14 +498,8 @@ msgstr "Клавіші керування"
 msgid "Navigation and numpad"
 msgstr "Навігація та цифрова клавіатура"
 
-msgid "F1–F24"
-msgstr "F1–F24"
-
 msgid "Media and launch"
 msgstr "Медіа та запуск"
-
-msgid "System and laptop"
-msgstr "Система і ноутбук"
 
 msgid "Mouse"
 msgstr "Миша"
@@ -727,9 +524,6 @@ msgstr "KDE"
 
 msgid "Pause"
 msgstr "Пауза"
-
-msgid "Literal text (text: prefix is added automatically)"
-msgstr "Дослівний текст (префікс text: додається автоматично)"
 
 msgid "Pause in milliseconds ({}–{})"
 msgstr "Пауза в мілісекундах ({0}–{1})"
@@ -803,9 +597,6 @@ msgstr "Додати опис"
 msgid "Type to test..."
 msgstr "Друкуйте для перевірки..."
 
-msgid "Ignore key"
-msgstr "Ігнорувати клавішу"
-
 msgid "No layers yet"
 msgstr "Ще немає шарів"
 
@@ -828,45 +619,16 @@ msgid "No extra keys for this layer yet."
 msgstr "Для цього шару ще немає додаткових клавіш."
 
 msgid ""
-"Mouse buttons, media keys, and other triggers outside the main keyboard "
-"grid."
-msgstr ""
-"Кнопки миші, мультимедійні клавіші та інші тригери поза основною сіткою "
-"клавіатури."
-
-msgid ""
 "Display modes affect labels only — the key code stays the same. “QWERTY” "
 "shows standard US QWERTY letter labels for visual reference. “Tecloid codes” "
 "shows app-specific codes (e.g. KeyA, ArrowLeft)."
 msgstr "Режими відображення змінюють лише підписи — код клавіші залишається тим самим. «QWERTY» показує стандартні літери для орієнтування. «Коди Tecloid» показує коди, специфічні для застосунку (наприклад, KeyA, ArrowLeft)."
 
-msgid "(copy)"
-msgstr "(копія)"
-
 msgid "Add page"
 msgstr "Додати сторінку"
 
-msgid "Allow commands"
-msgstr "Дозволити команди"
-
 msgid "Animals & Nature"
 msgstr "Тварини та природа"
-
-msgid ""
-"Build reusable sequences from key chords, text actions, commands, or system "
-"actions. Steps run in order with the configured pause between them."
-msgstr "Створюйте послідовності для повторного використання з комбінацій клавіш, текстових дій, команд або системних дій. Кроки виконуються по черзі з налаштованою паузою між ними."
-
-msgid ""
-"Built-in macros that cannot be edited. To customize, create a user macro "
-"based on one."
-msgstr "Вбудовані макроси, які не можна редагувати. Щоб змінити, створіть власний макрос на основі одного з них."
-
-msgid "Cell {}"
-msgstr "Клітинка {}"
-
-msgid "Command name"
-msgstr "Назва команди"
 
 msgid "Create based on"
 msgstr "Створити на основі"
@@ -904,23 +666,11 @@ msgstr "Символи емодзі"
 msgid "Emoji, symbol, or any text"
 msgstr "Емодзі, символ або будь-який текст"
 
-msgid "Empty step — pick an action or remove it."
-msgstr "Порожній крок — виберіть дію або видаліть її."
-
-msgid "Fix the existing macro errors first"
-msgstr "Спочатку виправте наявні помилки макросів"
-
 msgid "Food & Drink"
 msgstr "Їжа та напої"
 
-msgid "Human-readable macro name, shown in picker lists."
-msgstr "Зрозуміла назва макросу, що показується у списках вибору."
-
 msgid "ID"
 msgstr "ID"
-
-msgid "Key {}"
-msgstr "Клавіша {}"
 
 msgid "Label"
 msgstr "Мітка"
@@ -930,12 +680,6 @@ msgstr "Назва макросу"
 
 msgid "Modifier delay"
 msgstr "Затримка модифікатора"
-
-msgid "Move page left"
-msgstr "Перемістити сторінку вліво"
-
-msgid "Move page right"
-msgstr "Перемістити сторінку вправо"
 
 msgid "New macro"
 msgstr "Новий макрос"
@@ -953,12 +697,6 @@ msgid ""
 "phrase (e.g. \"// TODO: \")."
 msgstr "Відкривається діями app:showEmojiMenuN, де N — позиція сторінки: зміна порядку сторінок змінює, яку сторінку відкриває клавіша. Кожна клітинка може містити емодзі, символ UTF (наприклад, ≠), будь-який інший символ (наприклад, №) або коротку фразу (наприклад, «// TODO: »)."
 
-msgid "Opened by the app:showQuickMenu1...5 actions."
-msgstr "Відкривається діями app:showQuickMenu1...5."
-
-msgid "Page"
-msgstr "Сторінка"
-
 msgid "Pause (ms)"
 msgstr "Пауза (мс)"
 
@@ -968,52 +706,17 @@ msgstr "Пауза між кроками"
 msgid "People & Gestures"
 msgstr "Люди та жести"
 
-msgid "Per-macro pause between steps. Defaults to the Settings value."
-msgstr "Пауза між кроками для цього макросу. За замовчуванням — значення з налаштувань."
-
-msgid "Pick an action"
-msgstr "Виберіть дію"
-
 msgid "Quick Actions"
 msgstr "Швидкі дії"
-
-msgid ""
-"Reusable shell commands for the current keymap. On Linux they run through sh"
-" -lc after you explicitly allow them. Shell commands run one at a time, with"
-" a 30-second limit, in your home directory."
-msgstr "Команди оболонки для повторного використання в поточному Keymap. У Linux вони запускаються через sh -lc після того, як ви явно їх дозволите. Команди оболонки виконуються по одній, з обмеженням 30 секунд, у вашому домашньому каталозі."
-
-msgid "Shell commands are allowed for this version of the current keymap."
-msgstr "Команди оболонки дозволені для цієї версії поточного Keymap."
 
 msgid "Smileys & Emotion"
 msgstr "Смайлики та емоції"
 
-msgid ""
-"The command will be deleted. Keys or macros that reference cmd:{} will stop "
-"working."
-msgstr "Команду буде видалено. Клавіші або макроси, що посилаються на cmd:{}, перестануть працювати."
-
-msgid "The macro will be deleted. References macro:{} will stop working."
-msgstr "Макрос буде видалено. Посилання macro:{} перестануть працювати."
-
 msgid "The page and all assigned cells on it will be deleted."
 msgstr "Сторінка та всі призначені клітинки на ній будуть видалені."
 
-msgid ""
-"This keymap contains shell scripts. Read every script before allowing them, "
-"especially in keymaps from other people. Approval applies to the reviewed "
-"command definitions and resets when the command set, IDs, or Linux scripts "
-"change."
-msgstr "Цей Keymap містить скрипти оболонки. Прочитайте кожен скрипт перед дозволом, особливо в Keymap від інших людей. Дозвіл стосується перевірених визначень команд і скидається, коли змінюється набір команд, ID або Linux-скрипти."
-
 msgid "This step will be removed from the macro."
 msgstr "Цей крок буде видалено з макросу."
-
-msgid ""
-"Time between pressing a modifier and the main key within one step. Defaults "
-"to the Settings value."
-msgstr "Час між натисканням модифікатора й основної клавіші в межах одного кроку. За замовчуванням — значення з налаштувань."
 
 msgid "Travel & Places"
 msgstr "Подорожі та місця"
@@ -1029,30 +732,6 @@ msgstr "Тексти"
 
 msgid "Non-breaking space"
 msgstr "Нерозривний пробіл"
-
-msgid "continue"
-msgstr "продовжуй"
-
-msgid "do all you recommended"
-msgstr "зроби все, що ти порадив"
-
-msgid "fix the errors above"
-msgstr "виправ помилки вище"
-
-msgid "I'll call you back later"
-msgstr "Я передзвоню пізніше"
-
-msgid "Thanks!"
-msgstr "Дякую!"
-
-msgid "OK, got it 👍"
-msgstr "Добре, зрозуміло 👍"
-
-msgid ""
-"Unique identifier used in references like macro:<id>. To bind this macro to "
-"a key, choose that action on the Layers or Rules tab. Change the ID only "
-"when nothing uses this macro."
-msgstr "Унікальний ідентифікатор, що використовується в посиланнях на кшталт macro:<id>. Щоб призначити цей макрос клавіші, виберіть цю дію на вкладці «Шари» або «Правила». Змінюйте ID лише тоді, коли цей макрос ніде не використовується."
 
 msgid "Used in:"
 msgstr "Використовується в:"
@@ -1072,12 +751,6 @@ msgstr "мс"
 msgid "Rule saved"
 msgstr "Правило збережено"
 
-msgid "Search layers"
-msgstr "Пошук шарів"
-
-msgid "Set"
-msgstr "Встановити"
-
 msgid "Start the mapper to run actions from the menus"
 msgstr "Запустіть мапер, щоб виконувати дії з меню"
 
@@ -1089,25 +762,8 @@ msgstr "Текст не введено: у розкладці клавіатур
 msgid "The text was not typed: the active keyboard layout is unknown."
 msgstr "Текст не введено: активна розкладка клавіатури невідома."
 
-msgid ""
-"The text was not typed: the typing method is unavailable ({}). Restart the "
-"mapper to try again."
-msgstr "Текст не введено: метод введення недоступний ({}). Перезапустіть мапер, щоб спробувати знову."
-
-msgid "The text was not typed: safe clipboard access failed ({})."
-msgstr "Текст не введено: не вдалося безпечно отримати доступ до буфера обміну ({})."
-
-msgid "The text was not typed: {}"
-msgstr "Текст не введено: {}"
-
 msgid "The keymap file is empty"
 msgstr "Файл Keymap порожній"
-
-msgid "↑"
-msgstr "↑"
-
-msgid "↓"
-msgstr "↓"
 
 msgid "Does not matter"
 msgstr "Не має значення"
@@ -1126,9 +782,6 @@ msgstr "Системні мови"
 
 msgid "No system languages detected"
 msgstr "Системні мови не виявлено"
-
-msgid "Applications"
-msgstr "Програми"
 
 msgid "“{}” will be moved to the system trash if possible, or deleted permanently where trash is not supported (such as network drives)."
 msgstr "«{}» буде переміщено до системного кошика, якщо це можливо, або видалено назавжди там, де кошик не підтримується (наприклад, на мережевих дисках)."
@@ -1193,20 +846,11 @@ msgstr "Натисніть «Запустити» вгорі, щоб засто�
 msgid "No active keymap"
 msgstr "Немає активного Keymap"
 
-msgid "Current active keymap (automatic)"
-msgstr "Поточний активний Keymap (автоматично)"
-
 msgid "Current active keymap — click to switch"
 msgstr "Поточний активний Keymap — натисніть, щоб переключитися"
 
 msgid "Current keyboard layout in the system"
 msgstr "Поточна розкладка клавіатури в системі"
-
-msgid "Game mode: active"
-msgstr "Ігровий режим: активний"
-
-msgid "Game mode: inactive"
-msgstr "Ігровий режим: неактивний"
 
 msgid "Active: {}"
 msgstr "Активний: {}"
@@ -1214,44 +858,11 @@ msgstr "Активний: {}"
 msgid "Trigger"
 msgstr "Тригер"
 
-msgid "New rule: choose a trigger"
-msgstr "Нове правило: виберіть тригер"
-
-msgid "Swallow key"
-msgstr "Подавити клавішу"
-
-msgid "Pass through"
-msgstr "Пропустити"
-
 msgid "Double tap: {} ms"
 msgstr "Подвійне натискання: {} мс"
 
-msgid "Custom hold options"
-msgstr "Власні параметри утримання"
-
-msgid "Leave empty to use the global timing settings."
-msgstr ""
-"Залиште поле порожнім, щоб використовувати глобальні налаштування часу."
-
-msgid ""
-"Temporarily releases the held key or modifier while these keys are pressed "
-"in the layer."
-msgstr ""
-"Тимчасово відпускає утримувану клавішу або модифікатор, поки ці клавіші "
-"натиснуті в шарі."
-
-msgid ""
-"Defers the held action until one of these keys is pressed in the layer. "
-"Requires a hold action and a layer."
-msgstr "Відкладає дію утримання, доки в шарі не буде натиснуто одну з цих клавіш. Потрібні дія утримання та шар."
-
 msgid "Delete rule"
 msgstr "Видалити правило"
-
-msgid ""
-"Clear restores normal key behavior. Swallow prevents the key from reaching "
-"the application."
-msgstr "«Очистити» повертає звичайну поведінку клавіші. «Подавити» не дає клавіші дійти до програми."
 
 msgctxt "Game mode control"
 msgid "Auto"
@@ -1315,9 +926,6 @@ msgstr "E-ink"
 msgid "Mode"
 msgstr "Режим"
 
-msgid "New"
-msgstr "Новий"
-
 msgid "Auto"
 msgstr "Автоматично"
 
@@ -1333,12 +941,6 @@ msgstr "Недоступно на цій платформі або в цьому
 msgid "This action is not supported on macOS"
 msgstr "Ця дія не підтримується в macOS"
 
-msgid "Approve commands on the Commands tab before running this action"
-msgstr "Підтвердьте команди на вкладці «Команди», перш ніж виконувати цю дію"
-
-msgid "Pick the physical device whose events should be intercepted."
-msgstr "Виберіть фізичний пристрій, події якого потрібно перехопити."
-
 msgid "Select the mouse so dual-role and layer keys react to its clicks and wheel, and so its extra buttons can be remapped."
 msgstr "Виберіть мишу, щоб клавіші з подвійною роллю та клавіші шарів реагували на її клацання й коліщатко, а її додаткові кнопки можна було перепризначити."
 
@@ -1348,23 +950,8 @@ msgstr "Виберіть клавіатури, на яких хочете пер
 msgid "This device is not a mouse or touchpad. Touchscreens, pen tablets and game controllers cannot be selected."
 msgstr "Цей пристрій не є мишею чи сенсорною панеллю. Сенсорні екрани, графічні планшети й ігрові контролери вибрати не можна."
 
-msgid "Refresh device list"
-msgstr "Оновити список пристроїв"
-
-msgid "Mouse (optional)"
-msgstr "Миша (необов'язково)"
-
 msgid "Not selected"
 msgstr "Не вибрано"
-
-msgid "Not selected (no mouse support)"
-msgstr "Не вибрано (без підтримки миші)"
-
-msgid "Virtual devices"
-msgstr "Віртуальні пристрої"
-
-msgid "Not connected · {}"
-msgstr "Не підключено · {}"
 
 msgid "Search devices"
 msgstr "Пошук пристроїв"
@@ -1411,33 +998,14 @@ msgstr[2] "{n} команд"
 msgid "Main"
 msgstr "Головна"
 
-msgid "Saved assignment: {}"
-msgstr "Збережене призначення: {}"
-
-msgid "Behavior"
-msgstr "Поведінка"
-
-msgid "Inherit"
-msgstr "Успадкувати"
-
-msgid "No separate action"
-msgstr "Немає окремої дії"
-
 msgid "Activate layer only"
 msgstr "Активувати лише шар"
-
-
-msgid "Suppress"
-msgstr "Подавити"
 
 msgid "Assign held key"
 msgstr "Призначити утримувану клавішу"
 
 msgid "Perform action"
 msgstr "Виконати дію"
-
-msgid "The key will not reach the application."
-msgstr "Клавіша не потрапить до програми."
 
 msgid "Use the assignment from the base layer: the key's rule, or the key itself."
 msgstr "Використовувати призначення базового шару: правило клавіші або саму клавішу."
@@ -1447,12 +1015,6 @@ msgstr "Не призначати цьому жесту окрему дію."
 
 msgid "Holding activates the selected layer. The original key is not sent."
 msgstr "Утримання активує вибраний шар. Оригінальна клавіша не надсилається."
-
-msgid "Send the original key to the application."
-msgstr "Надіслати оригінальну клавішу програмі."
-
-msgid "Capture shortcut"
-msgstr "Захопити комбінацію"
 
 msgid "Choose a valid trigger key."
 msgstr "Виберіть коректну клавішу тригера."
@@ -1472,9 +1034,6 @@ msgstr "Редагувати призначення"
 msgid "Holding also activates the selected layer."
 msgstr "Утримання також активує вибраний шар."
 
-msgid "Block"
-msgstr "Блокувати"
-
 msgid ""
 "The key press is consumed: the system and the active application will not "
 "receive it."
@@ -1488,13 +1047,6 @@ msgstr ""
 msgid "Capture"
 msgstr "Захопити"
 
-msgid "Unchanged"
-msgstr "Без змін"
-
-msgid "Leave a delay empty to use the global setting."
-msgstr ""
-"Залиште затримку порожньою, щоб використовувати глобальні налаштування."
-
 msgid "Allow command execution"
 msgstr "Дозволити виконання команд"
 
@@ -1504,14 +1056,8 @@ msgstr "Команди не призначено."
 msgid "Commands are disabled in Settings."
 msgstr "Команди вимкнено в налаштуваннях."
 
-msgid "Working directory (optional)"
-msgstr "Робочий каталог (необов'язково)"
-
 msgid "Save keymap changes before opening another keymap."
 msgstr "Збережіть зміни Keymap, перш ніж відкривати інший Keymap."
-
-msgid "No layer"
-msgstr "Без шару"
 
 msgid "Layer not found"
 msgstr "Шар не знайдено"
@@ -1534,25 +1080,11 @@ msgstr ""
 msgid "When held"
 msgstr "При утриманні"
 
-msgid ""
-"Choose a layer active until release, or an action performed once after the "
-"hold duration."
-msgstr "Виберіть шар, активний до відпускання, або дію, що виконується один раз після тривалості утримання."
-
 msgid "Nothing"
 msgstr "Нічого"
 
-msgid "Activate layer"
-msgstr "Активувати шар"
-
-msgid "Run action"
-msgstr "Запустити дію"
-
 msgid "Long-hold action"
 msgstr "Дія при довгому утриманні"
-
-msgid "Runs once after {} s"
-msgstr "Виконується один раз через {} с"
 
 msgid "Hold another key / combination"
 msgstr "Утримувати іншу клавішу / комбінацію"
@@ -1560,17 +1092,8 @@ msgstr "Утримувати іншу клавішу / комбінацію"
 msgid "Press a key or combination, then release all keys to finish capture."
 msgstr "Натисніть клавішу або комбінацію, потім відпустіть усі клавіші для завершення захоплення."
 
-msgid "Held key: {}"
-msgstr "Утримувана клавіша: {}"
-
 msgid "Assigned to"
 msgstr "Призначено для"
-
-msgid "Languages"
-msgstr "Мови"
-
-msgid "Excluded applications"
-msgstr "Виключені програми"
 
 msgid "Preview page"
 msgstr "Попередній перегляд сторінки"
@@ -1593,17 +1116,11 @@ msgstr "Keymap «{}» переміщено до кошика"
 msgid "Keymap “{}” activated"
 msgstr "Keymap «{}» активовано"
 
-msgid "Could not complete the action"
-msgstr "Не вдалося завершити дію"
-
 msgid "Dismiss notification"
 msgstr "Закрити сповіщення"
 
 msgid "Changes to keymap “{}” discarded"
 msgstr "Зміни в Keymap «{}» скасовано"
-
-msgid "Popup menus are unavailable: {}"
-msgstr "Спливаючі меню недоступні: {}"
 
 msgid "Popup menus are not running. Try opening the menu again."
 msgstr "Спливні меню не запущено. Спробуйте відкрити меню ще раз."
@@ -1614,17 +1131,8 @@ msgstr "Спливаючі меню перезапускаються. Повто
 msgid "Popup menus could not recover. Restart the application."
 msgstr "Не вдалося відновити спливаючі меню. Перезапустіть програму."
 
-msgid "Popup menu error: {}"
-msgstr "Помилка спливаючого меню: {}"
-
 msgid "Choose a key or combination for the trigger"
 msgstr "Виберіть клавішу або комбінацію для тригера"
-
-msgid ""
-"Mouse buttons, media keys, and other triggers outside the main keyboard "
-"grid. Add a trigger, then choose its action, suppress it, or inherit its "
-"assignment from the lower layer."
-msgstr "Кнопки миші, мультимедійні клавіші та інші тригери поза основною сіткою клавіатури. Додайте тригер, потім виберіть його дію, подавіть його або успадкуйте його призначення з нижнього шару."
 
 msgid ""
 "You can enter emoji, any text, or Unicode symbols here. Drag an item from "
@@ -1636,45 +1144,14 @@ msgstr ""
 msgid "High contrast"
 msgstr "Високий контраст"
 
-msgid ""
-"Pure black or white background, stronger text, borders and focus outlines. "
-"Works with the light and dark themes."
-msgstr "Чисто чорне або біле тло, контрастніший текст, рамки та контури фокуса. Працює зі світлою і темною темами."
-
-msgid "Reduce motion"
-msgstr "Зменшити рух"
-
-msgid "Turn off highlight animations in the editor."
-msgstr "Вимкнути анімацію підсвічування в редакторі."
-
-msgid ""
-"Every control can be reached with Tab and activated with Space or Enter. "
-"Interface size follows the desktop scale factor."
-msgstr "До кожного елемента керування можна перейти клавішею Tab і активувати його пробілом або Enter. Розмір інтерфейсу відповідає масштабу робочого столу."
-
 msgid "Always"
 msgstr "Завжди"
-
-msgid "Hold duration"
-msgstr "Тривалість утримання"
-
-msgid "{} s"
-msgstr "{} с"
-
-msgid "{} s (default)"
-msgstr "{} с (за замовчуванням)"
 
 msgid "Shell command or path to a script, e.g. playerctl play-pause"
 msgstr "Команда оболонки або шлях до скрипту, наприклад playerctl play-pause"
 
-msgid "Runs with sh -lc in the background; the result is not awaited."
-msgstr "Виконується через sh -lc у фоні; результат не очікується."
-
 msgid "Choose script…"
 msgstr "Вибрати скрипт…"
-
-msgid "Working directory (optional, home by default)"
-msgstr "Робочий каталог (необов'язково, за замовчуванням домашній)"
 
 msgid "Choose folder…"
 msgstr "Вибрати теку…"
@@ -1751,9 +1228,6 @@ msgstr "Виберіть клавішу або комбінацію клавіш
 msgid "Examples"
 msgstr "Приклади"
 
-msgid "Add rule…"
-msgstr "Додати правило…"
-
 msgid ""
 "All filled conditions must match. A rule without conditions always matches."
 msgstr "Усі заповнені умови мають виконуватися. Правило без умов виконується завжди."
@@ -1774,9 +1248,6 @@ msgstr "Keymap не знайдено"
 
 msgid "New rule"
 msgstr "Нове правило"
-
-msgid "Now: {} (default)"
-msgstr "Зараз: {} (за замовчуванням)"
 
 msgid "No conditions"
 msgstr "Без умов"
@@ -1814,26 +1285,11 @@ msgstr "Якщо"
 msgid "If:"
 msgstr "Якщо:"
 
-msgid "Trigger conditions"
-msgstr "Умови тригера"
-
 msgid "No keymap"
 msgstr "Без Keymap"
 
-msgid "Now: {} (rule {}: {})"
-msgstr "Зараз: {} (правило {}: {})"
-
 msgid "No rules"
 msgstr "Без правил"
-
-msgid "For games"
-msgstr "Для ігор"
-
-msgid "For an application"
-msgstr "Для програми"
-
-msgid "Custom rule"
-msgstr "Спеціальне правило"
 
 msgid "Game mode detection is off, so this rule never matches."
 msgstr "Визначення ігрового режиму вимкнено, тому це правило ніколи не спрацює."
@@ -1875,11 +1331,6 @@ msgid "Off — never"
 msgstr "Вимкнено — ніколи"
 
 msgid ""
-"Automatic keymap rules apply only when the keymap is chosen automatically "
-"(Keymaps page)."
-msgstr "Правила автоматичного Keymap діють лише тоді, коли Keymap вибирається автоматично (сторінка Keymap)."
-
-msgid ""
 "Borderless windows covering the screen count too. Browsers, video players "
 "and presentations are ignored."
 msgstr ""
@@ -1894,8 +1345,6 @@ msgstr "Ігровий режим увімкнено (встановлено в�
 
 msgid "Game mode turns on rules and automatic keymap rules that have a game-mode condition. Automatic keymap rules apply only when the keymap is chosen automatically (Keymaps page). Auto uses the detection sources and custom rules below; On and Off set the state manually. “Doesn't count as a game” takes priority over automatic detection and “Counts as a game”. You can also change the mode in the top bar, in the tray menu or with a key bound to a game mode action."
 msgstr "Ігровий режим вмикає правила та правила автоматичного Keymap, що мають умову ігрового режиму. Правила автоматичного Keymap діють лише тоді, коли Keymap вибирається автоматично (сторінка Keymap). Авто використовує наведені нижче джерела визначення та власні правила; Увімк. і Вимк. задають стан вручну. «Не вважається грою» має пріоритет над автоматичним визначенням і «Вважається грою». Режим також можна змінити у верхній панелі, у меню трею або клавішею з призначеною дією ігрового режиму."
-
-
 
 msgid "Game mode: always off"
 msgstr "Ігровий режим: завжди вимкнено"
@@ -1919,21 +1368,6 @@ msgid ""
 msgstr "Установіть {}, щоб визначати активне вікно та повноекранні вікна. Це також потрібно для умов програм у правилах."
 
 msgid ""
-"Nothing uses game mode yet: no rule or automatic keymap rule has a game-mode"
-" condition, so turning it on changes nothing."
-msgstr "Ніщо ще не використовує ігровий режим: жодне правило чи правило автоматичного Keymap не має умови ігрового режиму, тому його ввімкнення нічого не змінює."
-
-msgid ""
-"On and Off are remembered after restart. Auto keeps detecting in the "
-"background."
-msgstr "Увімк. і Вимк. запам'ятовуються після перезапуску. Авто продовжує визначення у фоні."
-
-msgid ""
-"Rules of the current keymap with a game-mode condition: {}. Automatic keymap"
-" rules with a game-mode condition: {}."
-msgstr "Правила поточного Keymap з умовою ігрового режиму: {}. Правила автоматичного Keymap з умовою ігрового режиму: {}."
-
-msgid ""
 "Turns on while a game runs through gamemoderun or requests GameMode itself. "
 "In Steam set the launch options to “gamemoderun %command%”."
 msgstr "Вмикається, коли гру запущено через gamemoderun або вона сама запитує GameMode. У Steam задайте параметри запуску «gamemoderun %command%»."
@@ -1943,9 +1377,6 @@ msgstr "Ігровий режим: увімк."
 
 msgid "Game mode: off"
 msgstr "Ігровий режим: вимк."
-
-msgid "Active now: {}"
-msgstr "Зараз активний: {}"
 
 msgid ""
 "Active window detection is unavailable in this session, so application "
@@ -1970,16 +1401,6 @@ msgstr "Заголовок вікна містить: {}"
 
 msgid "Timing"
 msgstr "Таймінги"
-
-msgid "Used by macros without their own value."
-msgstr "Використовується макросами без власного значення."
-
-msgid ""
-"Used by macros without their own value. How long to wait between pressing "
-"modifiers (Shift, Ctrl, …) and the main key of one step."
-msgstr ""
-"Використовується макросами без власного значення. Як довго чекати між "
-"натисканням модифікаторів (Shift, Ctrl, …) і основною клавішею одного кроку."
 
 msgid "Rule without a trigger is saved as a draft and will be ignored."
 msgstr "Правило без тригера зберігається як чернетка та ігноруватиметься."
@@ -2025,9 +1446,6 @@ msgstr ""
 "Будь-який збіг допускає правило. Порожній список дозволяє використовувати "
 "всі вікна."
 
-msgid "Choose applications to exclude"
-msgstr "Виберіть програми, які потрібно виключити"
-
 msgid "Open windows"
 msgstr "Відкриті вікна"
 
@@ -2045,9 +1463,6 @@ msgid_plural "{n} windows"
 msgstr[0] "{n} вікно"
 msgstr[1] "{n} вікна"
 msgstr[2] "{n} вікон"
-
-msgid "Do not process"
-msgstr "Не обробляти"
 
 msgid "Command name (optional)"
 msgstr "Ім'я команди (необов'язково)"
@@ -2080,9 +1495,6 @@ msgid ""
 "Command execution by the mapper is not implemented on macOS."
 msgstr "Назва необов'язкова: якщо вона порожня, підписом слугує сама команда. Виконання команд мапером не реалізовано в macOS."
 
-msgid "Triggers"
-msgstr "Тригери"
-
 msgid "Reduce animations"
 msgstr "Без анімацій"
 
@@ -2101,20 +1513,8 @@ msgstr "Скасувати зміни Keymap?"
 msgid "Unsaved changes to this keymap will be lost."
 msgstr "Незбережені зміни в цьому Keymap буде втрачено."
 
-msgid ""
-"Unique identifier used in references like macro:<id>. To bind this macro to "
-"a key, choose that action on the Layers or Triggers tab. Change the ID only "
-"when nothing uses this macro."
-msgstr "Унікальний ідентифікатор, що використовується в посиланнях на кшталт macro:<id>. Щоб призначити цей макрос клавіші, виберіть цю дію на вкладці «Шари» або «Тригери». Змінюйте ID лише тоді, коли цей макрос ніде не використовується."
-
 msgid "Discard"
 msgstr "Відкинути"
-
-msgid ""
-"Build reusable sequences of key chords, text, commands and system actions. Use a unique ID in macro:<id> references and a readable name in action lists. Assign macros on the Layers or Triggers tab; change an ID only when it is unused.\n"
-"\n"
-"The step pause applies between steps of this macro. Modifier delay is the time between pressing a modifier and the main key. Leave delays empty to use Settings defaults."
-msgstr "Створюйте послідовності для повторного використання з комбінацій клавіш, тексту, команд і системних дій. Використовуйте унікальний ID у посиланнях macro:<id> і зрозумілу назву в списках дій. Призначайте макроси на вкладці «Шари» або «Тригери»; змінюйте ID лише тоді, коли він не використовується.\n\nПауза між кроками діє між кроками цього макросу. Затримка модифікатора — це час між натисканням модифікатора й основної клавіші. Залиште затримки порожніми, щоб використати значення за замовчуванням із налаштувань."
 
 msgid "Global defaults: step pause {} ms; modifier delay {} ms."
 msgstr "Глобальні значення за замовчуванням: пауза між кроками {} мс; затримка модифікатора {} мс."
@@ -2136,25 +1536,11 @@ msgstr "Зберегти як новий…"
 msgid "Overwrite"
 msgstr "Перезаписати"
 
-msgid "Show Tecloid key codes used in assignments, such as KeyA and ArrowLeft."
-msgstr ""
-"Показати коди клавіш Tecloid, які використовуються у призначеннях, наприклад "
-"KeyA та ArrowLeft."
-
 msgid "Application"
 msgstr "Програма"
 
 msgid "Window title"
 msgstr "Заголовок вікна"
-
-msgid "Click to switch"
-msgstr "Натисніть, щоб перемкнути"
-
-msgid "Match by app ID or process instead"
-msgstr "Зіставляти за ID програми або процесом"
-
-msgid "Match by window title instead"
-msgstr "Зіставляти за заголовком вікна"
 
 msgid "Open now: {n} window"
 msgid_plural "Open now: {n} windows"
@@ -2165,17 +1551,11 @@ msgstr[2] "Зараз відкрито: {n} вікон"
 msgid "Not open now"
 msgstr "Зараз не відкрито"
 
-msgid "Running process"
-msgstr "Запущений процес"
-
 msgid "Text the window title contains"
 msgstr "Текст, який містить заголовок вікна"
 
 msgid "Already in the list"
 msgstr "Вже в списку"
-
-msgid "Choose from open windows…"
-msgstr "Виберіть із відкритих вікон…"
 
 msgid "Matches {n} open window"
 msgid_plural "Matches {n} open windows"
@@ -2271,9 +1651,6 @@ msgstr "«{}» буде видалено зі списку."
 msgid "Devices"
 msgstr "Пристрої"
 
-msgid "Required"
-msgstr "Обов'язково"
-
 msgid "Optional"
 msgstr "Необов'язково"
 
@@ -2285,9 +1662,6 @@ msgstr "Готовий до запуску. Поки мапер зупинено
 
 msgid "Select a keyboard below to start the mapper."
 msgstr "Виберіть клавіатуру нижче, щоб запустити мапер."
-
-msgid "Changing a device restarts the mapper."
-msgstr "Зміна пристрою перезапускає мапер."
 
 msgid "Auto: known game {}"
 msgstr "Авто: відома гра {}"
@@ -2352,11 +1726,6 @@ msgstr "Призначити дію"
 msgid "Action after {} ms of holding"
 msgstr "Дія після {} мс утримання"
 
-msgid ""
-"These codes are specific to Tecloid, not universal keyboard codes "
-"(e.g. KeyA, ArrowLeft)."
-msgstr "Ці коди є специфічними для Tecloid, а не універсальними кодами клавіатури (наприклад, KeyA, ArrowLeft)."
-
 msgid "While its window is active"
 msgstr "Поки її вікно активне"
 
@@ -2402,9 +1771,6 @@ msgstr "{} хв"
 msgid "{} h {} min"
 msgstr "{} год {} хв"
 
-msgid "Running for {}"
-msgstr "Працює вже {}"
-
 msgid "Stopped unexpectedly"
 msgstr "Зупинився несподівано"
 
@@ -2414,25 +1780,14 @@ msgstr "Зупинено {} тому після {} роботи."
 msgid "Text input"
 msgstr "Введення тексту"
 
-msgid ""
-"How text actions in rules and macros are typed. Key remapping and the emoji "
-"popup do not use it."
-msgstr "Як вводяться текстові дії в правилах і макросах. Перепризначення клавіш і спливне вікно емодзі цього не використовують."
-
 msgid "Typing method"
 msgstr "Метод введення"
-
-msgid "libei + clipboard fallback (recommended)"
-msgstr "libei + буфер обміну як запасний варіант (рекомендовано)"
 
 msgid "Paste from clipboard"
 msgstr "Вставити з буфера обміну"
 
 msgid "ydotool"
 msgstr "ydotool"
-
-msgid "xdotool"
-msgstr "xdotool"
 
 msgid "Types with the current keyboard layout, or pastes the whole text when a character is unavailable, the text has 32 or more characters, or it spans multiple lines. Paste requires Wayland, clipboard access and a supported paste shortcut. A large or slow clipboard can prevent paste. Cancels when a detected destination changes."
 msgstr "Друкує з поточною розкладкою клавіатури або вставляє весь текст, якщо символ недоступний, у тексті від 32 символів або кілька рядків. Для вставлення потрібні Wayland, доступ до буфера обміну та підтримувана комбінація вставлення. Великий або повільний буфер обміну може завадити вставленню. Скасовується, якщо змінюється визначене місце призначення."
@@ -2448,7 +1803,6 @@ msgstr "Вставляє налаштованою комбінацією у Wayl
 
 msgid "Paste shortcut"
 msgstr "Комбінація вставлення"
-
 
 msgid "Paste shortcut in terminals"
 msgstr "Комбінація вставлення в терміналах"
@@ -2549,36 +1903,11 @@ msgstr "Введіть назву, щоб знайти процеси, що пр
 msgid "Process · while its window is active"
 msgstr "Процес · поки його вікно активне"
 
-msgid "While the trigger is held"
-msgstr "Поки тригер утримується"
-
-msgid "Press key"
-msgstr "Натисніть клавішу"
-
-msgid ""
-"Which key stays pressed while you hold the trigger, together with the layer."
-" “Don't press” only switches the layer."
-msgstr "Яка клавіша залишається натиснутою, поки ви утримуєте тригер, разом із шаром. «Не натискати» лише перемикає шар."
-
-msgid ""
-"Which key stays pressed while you hold the trigger. “Trigger itself” keeps "
-"the usual behavior of the key."
-msgstr "Яка клавіша залишається натиснутою, поки ви утримуєте тригер. «Сам тригер» зберігає звичайну поведінку клавіші."
-
 msgid "Trigger itself"
 msgstr "Сам тригер"
 
-msgid "Other key…"
-msgstr "Інша клавіша…"
-
-msgid "When to press"
-msgstr "Коли натискати"
-
 msgid "Holds {}"
 msgstr "Тримає {}"
-
-msgid "Holds nothing"
-msgstr "Нічого не тримає"
 
 msgid "Hold after {} ms"
 msgstr "Утримувати через {} мс"
@@ -2627,42 +1956,11 @@ msgid ""
 "ArrowLeft)."
 msgstr "Показувати внутрішні коди клавіш, що використовуються в Keymap Tecloid (наприклад, KeyA, ArrowLeft)."
 
-msgid "Hold detection"
-msgstr "Виявлення утримання"
-
-msgid "When a key becomes a hold"
-msgstr "Коли клавіша вважається утримуваною"
-
-msgid ""
-"Decides when a rule key that is still down counts as a hold if you press "
-"another key meanwhile. Applies to all rules."
-msgstr "Визначає, коли ще натиснута клавіша правила вважається утриманням, якщо тим часом ви натиснете іншу клавішу. Діє для всіх правил."
-
 msgid ""
 "After another key is released: the key becomes a hold once another key is "
 "pressed and released while it is down, or when the hold threshold passes. "
 "Fast rolls while typing stay taps."
 msgstr "Після відпускання іншої клавіші: клавіша вважається утримуваною, щойно іншу клавішу натиснуто й відпущено, поки вона натиснута, або коли минув поріг утримання. Швидкі накладання під час друку залишаються натисканнями."
-
-msgid ""
-"As soon as another key is pressed: reacts faster, but fast typing can "
-"trigger the hold by mistake."
-msgstr ""
-"Щойно натиснуто іншу клавішу: реагує швидше, але швидке введення може "
-"помилково викликати утримання."
-
-msgid "After another key is released (recommended)"
-msgstr "Після відпускання іншої клавіші (рекомендовано)"
-
-msgid "As soon as another key is pressed"
-msgstr "Щойно натиснуто іншу клавішу"
-
-msgid ""
-"Used by rules that leave the field empty. A rule can set its own value in "
-"its advanced options."
-msgstr ""
-"Використовується правилами, які залишають поле порожнім. Правило може "
-"встановити власне значення в розширених параметрах."
 
 msgid "Hold threshold, ms"
 msgstr "Поріг утримання, мс"
@@ -2683,9 +1981,6 @@ msgstr ""
 msgid "Standard value: {} ms."
 msgstr "Стандартне значення: {} мс."
 
-msgid "Long hold, ms"
-msgstr "Тривале утримання, мс"
-
 msgid ""
 "How long to keep holding a rule key before its long-hold action runs once. "
 "Applies to rules whose hold runs an action instead of a layer."
@@ -2704,11 +1999,6 @@ msgid ""
 "ends, so a large value makes such keys feel slow. Keys without a double-tap "
 "action are not delayed."
 msgstr "Одиночне натискання клавіші з дією подвійного натискання виконується лише після завершення цього інтервалу, тому велике значення робить такі клавіші повільними. Клавіші без дії подвійного натискання не затримуються."
-
-msgid ""
-"Used by macros that leave the field empty. A macro can set its own value on "
-"the Macros page."
-msgstr "Використовується макросами, що залишають поле порожнім. Макрос може задати власне значення на сторінці «Макроси»."
 
 msgid ""
 "Pause between consecutive steps of a macro. Increase it if an application "
@@ -2760,11 +2050,6 @@ msgid "Auto: {} is not counted as a game (built-in list)"
 msgstr "Авто: {} не вважається грою (вбудований список)"
 
 msgid ""
-"These sources can take another application for a game, so each skips a "
-"built-in list of applications."
-msgstr "Ці джерела можуть сприйняти іншу програму за гру, тому кожне з них пропускає вбудований список програм."
-
-msgid ""
 "Turns on while a program that Windows recognized as a game (the Game Bar "
 "list) runs. Launchers are listed there too, so they are skipped."
 msgstr "Вмикається, поки працює програма, яку Windows розпізнала як гру (список Game Bar). Лаунчери теж там перелічені, тому їх пропускають."
@@ -2778,23 +2063,11 @@ msgid ""
 "configured separately."
 msgstr "Визначає, коли клавіша з подвійною роллю вважається утримуваною, якщо натиснуто іншу клавішу. Правила можуть змінити це значення в розширених параметрах. Визначення комбінацій налаштовується окремо."
 
-msgid "After another key is released"
-msgstr "Після відпускання іншої клавіші"
-
 msgid ""
 "As soon as another key is pressed: useful for dedicated layer or modifier "
 "keys. Reacts faster, but overlapping letters while typing can trigger the "
 "hold by mistake."
 msgstr "Щойно натиснуто іншу клавішу: корисно для клавіш, призначених лише для шарів або модифікаторів. Реагує швидше, але накладання літер під час друку може помилково спричинити утримання."
-
-msgid "Default from Settings: {}"
-msgstr "За замовчуванням із налаштувань: {}"
-
-msgid "after another key is released"
-msgstr "після відпускання іншої клавіші"
-
-msgid "as soon as another key is pressed"
-msgstr "щойно натиснуто іншу клавішу"
 
 msgid ""
 "Overrides the default hold detection for this rule. Use release detection "
@@ -2802,17 +2075,11 @@ msgid ""
 "This does not change chord detection."
 msgstr "Перевизначає типове визначення утримання для цього правила. Використовуйте визначення під час відпускання для клавіш друку і під час натискання — для клавіш, призначених лише для шарів або модифікаторів. Визначення комбінацій це не змінює."
 
-msgid "Cannot list input devices: {}"
-msgstr "Неможливо перерахувати пристрої введення: {}"
-
 msgid "Keyboard interception is not implemented on this operating system."
 msgstr "Перехоплення клавіатури не реалізовано в цій операційній системі."
 
 msgid "Defaults"
 msgstr "За замовчуванням"
-
-msgid "Shared by all rules"
-msgstr "Спільне для всіх правил"
 
 msgid "Hold threshold"
 msgstr "Поріг утримання"
@@ -2864,23 +2131,14 @@ msgstr "Здогадки — можуть помилятися"
 msgid "Your rules"
 msgstr "Ваші правила"
 
-msgid "“Doesn't count as a game” wins over everything else, automatic detection included."
-msgstr "«Не вважається грою» має пріоритет над усім іншим, зокрема над автоматичним визначенням."
-
-
-
 msgid "Counts as a game"
 msgstr "Вважається грою"
-
 
 msgid "Doesn't count as a game"
 msgstr "Не вважається грою"
 
-
 msgid "Built-in list. To count one of these anyway, add it to Counts as a game under Your rules."
 msgstr "Вбудований список. Щоб усе одно зарахувати одну з них, додайте її до «Вважається грою» у розділі «Ваші правила»."
-
-
 
 msgid "Hold"
 msgstr "Утримання"
@@ -2888,30 +2146,14 @@ msgstr "Утримання"
 msgid "Tap"
 msgstr "Натискання"
 
-msgid "Don't press"
-msgstr "Не натискати"
-
 msgid "{} — change…"
 msgstr "{} — змінити…"
-
-msgid "Choose another key above to set when it is pressed."
-msgstr "Виберіть іншу клавішу вище, щоб задати, коли її натискати."
-
-msgid "Assign a double-tap action to the rule to change this window."
-msgstr "Призначте правилу дію подвійного натискання, щоб змінити цей інтервал."
 
 msgid "Hold on other key release"
 msgstr "Утримання після відпускання іншої клавіші"
 
 msgid "Hold on other key press"
 msgstr "Утримання після натискання іншої клавіші"
-
-msgid "Reset"
-msgstr "Скинути"
-
-msgid "Return all options in this dialog to their defaults"
-msgstr ""
-"Повернути всі параметри в цьому діалоговому вікні до стандартних значень"
 
 msgid "Macro time limit"
 msgstr "Обмеження часу макросу"
@@ -2934,14 +2176,6 @@ msgid ""
 "guarantee them. Common window and desktop actions that also work on other "
 "platforms are in System actions."
 msgstr "Список читається зі служби глобальних комбінацій KDE (kglobalaccel): KWin, Plasma та програми реєструють там свої дії. Вибрана дія викликається напряму, ніби натиснуто її комбінацію, навіть якщо їй не призначено клавіш. Які дії існують і як вони поводяться, залежить від версії Plasma та встановлених програм, тому Tecloid їх не гарантує. Звичайні дії з вікнами й робочими столами, що працюють і на інших платформах, є в розділі «Системні дії»."
-
-msgid "Hold key or combination"
-msgstr "Утримувати клавішу або комбінацію"
-
-msgid ""
-"The key or combination stays pressed until you release the trigger. Choose "
-"modifiers plus one main key, for example Ctrl+KeyC."
-msgstr "Клавіша або комбінація залишається натиснутою, доки ви не відпустите тригер. Виберіть модифікатори й одну основну клавішу, наприклад Ctrl+KeyC."
 
 msgid "Not used when holding performs a long-hold action."
 msgstr "Не використовується, коли утримання виконує дію тривалого утримання."
@@ -2971,28 +2205,8 @@ msgstr "Дії подвійного натискання доступні лиш
 msgid "Applies when a double-tap action is assigned."
 msgstr "Застосовується, коли призначено дію подвійного натискання."
 
-msgid "Delete trigger"
-msgstr "Видалити тригер"
-
-msgid "Delete trigger?"
-msgstr "Видалити тригер?"
-
-msgid ""
-"The trigger and all its assigned actions will be removed from the current "
-"keymap."
-msgstr "Тригер і всі призначені йому дії буде видалено з поточного Keymap."
-
 msgid "Reset {} to default"
 msgstr "Скинути {} до значення за замовчуванням"
-
-msgid "Holding activates layer: {}"
-msgstr "Утримання активує шар: {}"
-
-msgid "Holding performs a long-hold action."
-msgstr "Утримання виконує дію тривалого утримання."
-
-msgid "Holding keeps a key or combination pressed."
-msgstr "Утримання тримає клавішу або комбінацію натиснутою."
 
 msgid "Paths"
 msgstr "Шляхи"
@@ -3255,15 +2469,11 @@ msgstr "У спливному вікні клацніть клітинку аб�
 msgid "Waiting for input device"
 msgstr "Очікування пристрою введення"
 
-
 msgid "The text was not typed: the destination window changed or could not be identified."
 msgstr "Текст не введено: вікно призначення змінилося або його не вдалося визначити."
 
 msgid "Not connected"
 msgstr "Не підключено"
-
-msgid "Choose a mouse"
-msgstr "Вибрати мишу"
 
 msgid "Keyboards"
 msgstr "Клавіатури"
@@ -3274,17 +2484,8 @@ msgstr "Миші"
 msgid "All devices"
 msgstr "Усі пристрої"
 
-msgid "Detected automatically from what each device reports, so the list may be incomplete. If your device is missing, look under All devices."
-msgstr "Список визначено автоматично за можливостями пристроїв, тому він може бути неповним. Якщо потрібного пристрою немає, перегляньте вкладку «Усі пристрої»."
-
 msgid "No devices found"
 msgstr "Пристрої не знайдено"
-
-msgid "Show all devices"
-msgstr "Показати всі пристрої"
-
-msgid "Enter path"
-msgstr "Указати шлях"
 
 msgid "Refresh"
 msgstr "Оновити"
@@ -3297,18 +2498,6 @@ msgstr "Перехоплювати кнопки всіх мишей"
 
 msgid "Windows does not tell input devices apart, so all of them are intercepted."
 msgstr "Windows не розрізняє окремі пристрої введення, тому перехоплюються всі."
-
-msgid "Connected: {}"
-msgstr "Підключено: {}"
-
-msgid "This path may change after reconnecting."
-msgstr "Цей шлях може змінитися після повторного підключення."
-
-msgid "Use the stable path"
-msgstr "Використати постійний шлях"
-
-msgid "A path from /dev/input/by-id/ stays the same after reboots and reconnecting."
-msgstr "Шлях із /dev/input/by-id/ не змінюється після перезавантаження та повторного підключення."
 
 msgid "Hold modifiers"
 msgstr "Утримувати модифікатори"
@@ -3339,12 +2528,6 @@ msgstr "Очистити сторінку?"
 
 msgid "All cells on the page will be cleared."
 msgstr "Усі комірки сторінки буде очищено."
-
-msgid "Not activated by any trigger."
-msgstr "Не активується жодним тригером."
-
-msgid "Configure triggers"
-msgstr "Налаштувати тригери"
 
 msgid "Mouse buttons, media keys, and other triggers outside the main keyboard grid. Add a trigger and choose its action or suppress it. Delete its row to inherit the assignment from the base layer."
 msgstr "Кнопки миші, мультимедійні клавіші та інші тригери поза основною сіткою клавіатури. Додайте тригер і виберіть його дію або подавіть його. Видаліть його рядок, щоб успадкувати призначення з базового шару."
@@ -3454,9 +2637,6 @@ msgstr "Захоплено: {}"
 msgid "Ctrl+X, then Ctrl+V on another key: move its assignment"
 msgstr "Ctrl+X, потім Ctrl+V на іншій клавіші: перенести її призначення"
 
-msgid "Activated by:"
-msgstr "Активується:"
-
 msgid "Delete layer “{}”?"
 msgstr "Видалити шар «{}»?"
 
@@ -3522,7 +2702,6 @@ msgstr "Правила авторежиму"
 msgctxt "Game mode rules"
 msgid "Inactive"
 msgstr "Неактивні"
-
 
 msgid "The clipboard is too large or too slow to preserve. Copy a small item and try again. The clipboard was left unchanged."
 msgstr "Буфер обміну завеликий або занадто повільний для збереження. Скопіюйте невеликий елемент і повторіть спробу. Буфер обміну залишився без змін."
@@ -3689,12 +2868,6 @@ msgstr "Не підходить"
 msgid "No access"
 msgstr "Немає доступу"
 
-msgid "Not suitable · {}"
-msgstr "Не підходить · {}"
-
-msgid "No access · {}"
-msgstr "Немає доступу · {}"
-
 msgid "This device has no keys, so it cannot be the keyboard."
 msgstr "Цей пристрій не має клавіш, тому не може бути клавіатурою."
 
@@ -3748,9 +2921,6 @@ msgstr "Немає доступу · Поза правилами Tecloid"
 
 msgid "If Ctrl, Shift or Alt is already active, it works with the mouse even if you leave the mouse unselected."
 msgstr "Якщо Ctrl, Shift або Alt уже спрацював, він діє і з мишею, яку ви не вибрали."
-
-msgid "Keymaps folder"
-msgstr "Тека Keymap"
 
 msgid "Choose a keymaps folder"
 msgstr "Виберіть теку Keymap"
@@ -3859,9 +3029,6 @@ msgstr "документації"
 
 msgid "Import"
 msgstr "Імпорт"
-
-msgid "Import options"
-msgstr "Параметри імпорту"
 
 msgid "From file…"
 msgstr "З файлу…"

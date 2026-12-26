@@ -20,7 +20,7 @@ You can assign actions to:
 
 Let's walk through the controls in the action picker:
 
-### “Behavior” Section {#behavior-block}
+### “Behavior” Section {#behavior}
 
 Depending on where you are assigning the action, the **Behavior** section shows up to three options:
 
@@ -133,6 +133,6 @@ You can insert fairly long snippets — up to **64 KiB UTF-8**. Depending on the
 
 - Don't confuse the **Action** field with the search box — they are separate fields. Only what's in the **Action** field gets saved
 - A common mistake when trying to type a letter key is entering `A` instead of `KeyA`
-- Modifiers you are physically holding are added to the action: if you hold a layer key that sends the left arrow while holding `Shift`, the result is `Shift+ArrowLeft`. See [How actions run](./advanced#how-actions-run) for details
+- Modifiers you are physically holding are added to the action: if you hold a layer key that sends the left arrow while holding `Shift`, the result is `Shift+ArrowLeft`. See [How actions run](./advanced#actions) for details
 - After changing actions, remember to save the keymap (`Ctrl+S`), as edits are not saved automatically
 - If an action you want appears in more than one category, see our recommendation on [action priority](./custom-keymap#action-priority)

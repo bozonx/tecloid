@@ -17,12 +17,6 @@ msgstr "Akce uložena"
 msgid "Cancel"
 msgstr "Zrušit"
 
-msgid "Increase"
-msgstr "Zvýšit"
-
-msgid "Decrease"
-msgstr "Snížit"
-
 msgid "Configuration loaded: {n} rule"
 msgid_plural "Configuration loaded: {n} rules"
 msgstr[0] "Konfigurace načtena: {n} pravidlo"
@@ -34,9 +28,6 @@ msgid_plural "Configuration saved: {n} rules"
 msgstr[0] "Konfigurace uložena: {n} pravidlo"
 msgstr[1] "Konfigurace uložena: {n} pravidla"
 msgstr[2] "Konfigurace uložena: {n} pravidel"
-
-msgid "Configuration unavailable: {}"
-msgstr "Konfigurace není k dispozici: {}"
 
 msgid "Delay: an integer from 1 to 10000 ms"
 msgstr "Zpoždění: celé číslo od 1 do 10 000 ms"
@@ -53,17 +44,8 @@ msgstr "{}/{}"
 msgid "Enter non-empty text"
 msgstr "Zadejte neprázdný text"
 
-msgid "Key {} only has conditional or layer rules; edit it in the full editor"
-msgstr "Klávesa {} má pouze podmíněná pravidla nebo pravidla vrstvy; upravte ji v úplném editoru"
-
 msgid "Keyboard"
 msgstr "Klávesnice"
-
-msgid "Keyboard device"
-msgstr "Klávesnicové zařízení"
-
-msgid "Keyboard layout"
-msgstr "Rozložení klávesnice"
 
 msgid "Load a valid configuration before starting the mapper"
 msgstr "Před spuštěním mapovače načtěte platnou konfiguraci"
@@ -71,17 +53,11 @@ msgstr "Před spuštěním mapovače načtěte platnou konfiguraci"
 msgid "Mapper is running"
 msgstr "Mapovač běží"
 
-msgid "Mapper is running: {}"
-msgstr "Mapovač běží: {}"
-
 msgid "Mapper is starting…"
 msgstr "Mapovač se spouští…"
 
 msgid "Mapper is stopped"
 msgstr "Mapovač je zastaven"
-
-msgid "Mapper is stopped: {}"
-msgstr "Mapovač je zastaven: {}"
 
 msgid "Quick actions"
 msgstr "Rychlé akce"
@@ -98,41 +74,14 @@ msgstr "Otevřít Tecloid"
 msgid "Mapper on / off"
 msgstr "Zapnutí/vypnutí mapovače"
 
-msgid "Switch to desktop {n}"
-msgstr "Přepnout na plochu {n}"
-
 msgid "Save"
 msgstr "Uložit"
-
-msgid "Changes applied, but the mapper was not updated: {}"
-msgstr "Byly použity změny, ale mapovač nebyl aktualizován: {}"
-
-msgid "Select a key to assign an action."
-msgstr "Vyberte klávesu pro přiřazení akce."
 
 msgid "Select an input device in the settings"
 msgstr "V nastavení vyberte vstupní zařízení"
 
 msgid "Select a system action"
 msgstr "Vyberte akci systému"
-
-msgid "Spell popup process unavailable: {}"
-msgstr "Proces vyskakovacích oken Spell není k dispozici: {}"
-
-msgid "Spell worker is not running"
-msgstr "Pracovní proces Spell neběží"
-
-msgid "Spell worker is restarting"
-msgstr "Pracovní proces Spell se restartuje"
-
-msgid "Spell worker: restart limit exceeded (3 per minute)"
-msgstr "Pracovní proces Spell: překročen limit restartů (3 za minutu)"
-
-msgid "Spell worker: {}"
-msgstr "Pracovní proces Spell: {}"
-
-msgid "Stop capture"
-msgstr "Zastavit zachycení"
 
 msgid "System"
 msgstr "Systém"
@@ -164,15 +113,6 @@ msgstr "Tmavý"
 msgid "Light"
 msgstr "Světlý"
 
-msgid "Refresh devices"
-msgstr "Obnovit zařízení"
-
-msgid "Mouse device path"
-msgstr "Cesta k zařízení myši"
-
-msgid "General"
-msgstr "Obecné"
-
 msgid "Appearance"
 msgstr "Vzhled"
 
@@ -181,9 +121,6 @@ msgstr "Jazyk"
 
 msgid "Automatic"
 msgstr "Automaticky"
-
-msgid "Key behavior"
-msgstr "Chování kláves"
 
 msgid "Game mode"
 msgstr "Herní režim"
@@ -206,9 +143,6 @@ msgstr "Adresář nastavení: {}"
 msgid "Keymaps directory: {}"
 msgstr "Adresář Keymap: {}"
 
-msgid "Save settings"
-msgstr "Uložit nastavení"
-
 msgid "Settings saved"
 msgstr "Nastavení uloženo"
 
@@ -221,41 +155,11 @@ msgstr "Pravidla"
 msgid "Remove"
 msgstr "Odebrat"
 
-msgid "Move up"
-msgstr "Posunout nahoru"
-
-msgid "Move down"
-msgstr "Posunout dolů"
-
 msgid "Enabled"
 msgstr "Povoleno"
 
-msgid "Trigger key"
-msgstr "Spouštěcí klávesa"
-
 msgid "Tap action"
 msgstr "Akce při stisku"
-
-msgid "Layout conditions (comma separated)"
-msgstr "Podmínky rozvržení (oddělené čárkou)"
-
-msgid "App whitelist (comma separated)"
-msgstr "Seznam povolených aplikací (oddělené čárkami)"
-
-msgid "App blacklist (comma separated)"
-msgstr "Černá listina aplikací (oddělená čárkou)"
-
-msgid "Isolate"
-msgstr "Izolovat"
-
-msgid "Hold for"
-msgstr "Podržet po dobu"
-
-msgid "Swallow tap"
-msgstr "Potlačit stisk"
-
-msgid "Swallow hold"
-msgstr "Potlačit podržení"
 
 msgid "New layer name"
 msgstr "Nový název vrstvy"
@@ -263,32 +167,17 @@ msgstr "Nový název vrstvy"
 msgid "Create layer"
 msgstr "Vytvořit vrstvu"
 
-msgid "Rules and triggers"
-msgstr "Pravidla a spouštěče"
-
-msgid "Define how physical keys activate layers or run actions."
-msgstr "Určete, jak fyzické klávesy aktivují vrstvy nebo spouštějí akce."
-
 msgid "Add rule"
 msgstr "Přidat pravidlo"
 
 msgid "Not set"
 msgstr "Nenastaveno"
 
-msgid "Layer (hold)"
-msgstr "Vrstva (držení)"
-
 msgid "Double-tap action"
 msgstr "Akce při dvojitém stisku"
 
-msgid "Hold button"
-msgstr "Držené tlačítko"
-
 msgid "Default"
 msgstr "Výchozí"
-
-msgid "Advanced"
-msgstr "Pokročilé"
 
 msgid "Choose key"
 msgstr "Vyberte klávesu"
@@ -304,15 +193,6 @@ msgstr "Pokročilé možnosti pravidel"
 
 msgid "Choose action"
 msgstr "Vyberte akci"
-
-msgid "Ignore"
-msgstr "Ignorovat"
-
-msgid "On"
-msgstr "Zapnuto"
-
-msgid "Off"
-msgstr "Vypnuto"
 
 msgid "Clear"
 msgstr "Vymazat"
@@ -344,14 +224,8 @@ msgstr "Další klávesy"
 msgid "Edit"
 msgstr "Upravit"
 
-msgid "Rename layer"
-msgstr "Přejmenovat vrstvu"
-
 msgid "Duplicate layer"
 msgstr "Duplikovat vrstvu"
-
-msgid "Edit layer key"
-msgstr "Upravit klávesu vrstvy"
 
 msgid "Name"
 msgstr "Název"
@@ -359,17 +233,11 @@ msgstr "Název"
 msgid "Description"
 msgstr "Popis"
 
-msgid "Transparent"
-msgstr "Průhledný"
-
 msgid "Swallow"
 msgstr "Potlačit"
 
 msgid "Action"
 msgstr "Akce"
-
-msgid "Action code"
-msgstr "Kód akce"
 
 msgid "Enter a layer name"
 msgstr "Zadejte název vrstvy"
@@ -379,9 +247,6 @@ msgstr "Zadejte název Keymap"
 
 msgid "Enter a key code"
 msgstr "Zadejte kód klávesy"
-
-msgid "Native"
-msgstr "Nativní"
 
 msgid "Layer saved"
 msgstr "Vrstva uložena"
@@ -470,17 +335,11 @@ msgstr "Spustit"
 msgid "Custom keymap"
 msgstr "Vlastní Keymap"
 
-msgid "Base keyboard"
-msgstr "Základní klávesnice"
-
 msgid "Copy path"
 msgstr "Kopírovat cestu"
 
 msgid "In development features"
 msgstr "Funkce ve vývoji"
-
-msgid "Create a layer to assign its keys, or edit the base keyboard."
-msgstr "Vytvořte vrstvu k přiřazení kláves nebo upravte základní klávesnici."
 
 msgid "Running"
 msgstr "Běží"
@@ -497,29 +356,14 @@ msgstr "Vyberte Keymap"
 msgid "Keymap changed on disk; select it again"
 msgstr "Keymap se na disku změnil; vyberte jej znovu"
 
-msgid "Any game mode"
-msgstr "Jakýkoli herní režim"
-
 msgid "Game mode on"
 msgstr "Herní režim zapnutý"
 
 msgid "Game mode off"
 msgstr "Herní režim je vypnutý"
 
-msgid "System keyboard layouts (comma separated)"
-msgstr "Rozložení klávesnice systému (oddělená čárkami)"
-
-msgid "Applications (comma separated)"
-msgstr "Aplikace (oddělené čárkou)"
-
 msgid "Active"
 msgstr "Aktivní"
-
-msgid "Editing · unsaved"
-msgstr "Úpravy · neuloženo"
-
-msgid "Editing"
-msgstr "Úpravy"
 
 msgid "Activate"
 msgstr "Aktivovat"
@@ -527,20 +371,8 @@ msgstr "Aktivovat"
 msgid "Delete keymap?"
 msgstr "Smazat Keymap?"
 
-msgid "Keymap details"
-msgstr "Podrobnosti Keymap"
-
-msgid "Do not use when"
-msgstr "Nepoužívejte, když"
-
-msgid "The keymap file will be deleted. This cannot be undone."
-msgstr "Soubor Keymap bude smazán. Toto nelze vrátit zpět."
-
 msgid "Duplicate…"
 msgstr "Duplikovat…"
-
-msgid "Edit keymap"
-msgstr "Upravit Keymap"
 
 msgid "New keymap"
 msgstr "Nový Keymap"
@@ -568,12 +400,6 @@ msgstr "Aktivovat"
 
 msgid "Single: the keymap you make active works everywhere."
 msgstr "Jeden: Keymap, který aktivujete, platí všude."
-
-msgid "Not used in automatic mode"
-msgstr "Nepoužívá se v automatickém režimu"
-
-msgid "Rename…"
-msgstr "Přejmenovat…"
 
 msgid "Save and continue"
 msgstr "Uložit a pokračovat"
@@ -610,26 +436,11 @@ msgstr "{} (kopie)"
 msgid "“{}” has unsaved changes. Save them before switching?"
 msgstr "„{}“ obsahuje neuložené změny. Uložit je před přepnutím?"
 
-msgid "Keymap mode"
-msgstr "Režim Keymap"
-
-msgid "Create keymap"
-msgstr "Vytvořit Keymap"
-
 msgid "Empty"
 msgstr "Prázdný"
 
 msgid "Empty keymap"
 msgstr "Prázdný Keymap"
-
-msgid "Previously selected: {}"
-msgstr "Dříve vybrané: {}"
-
-msgid "Current value"
-msgstr "Aktuální hodnota"
-
-msgid "Capture key"
-msgstr "Zachytit klávesu"
 
 msgid "Press and release a key (including modifiers or Escape)."
 msgstr "Stiskněte a uvolněte klávesu (včetně modifikátorů nebo Escape)."
@@ -637,17 +448,11 @@ msgstr "Stiskněte a uvolněte klávesu (včetně modifikátorů nebo Escape)."
 msgid "Press a key or shortcut, then release all keys to finish capture."
 msgstr "Stiskněte klávesu nebo kombinaci a poté uvolněte všechny klávesy pro dokončení záznamu."
 
-msgid "Choose a valid key or action."
-msgstr "Vyberte platnou klávesu nebo akci."
-
 msgid "Search keys and actions"
 msgstr "Hledat klávesy a akce"
 
 msgid "Search keys"
 msgstr "Hledat klávesy"
-
-msgid "Hold action"
-msgstr "Akce při podržení"
 
 msgid "Macro step"
 msgstr "Krok makra"
@@ -693,14 +498,8 @@ msgstr "Ovládací klávesy"
 msgid "Navigation and numpad"
 msgstr "Navigace a numerická klávesnice"
 
-msgid "F1–F24"
-msgstr "F1–F24"
-
 msgid "Media and launch"
 msgstr "Média a spuštění"
-
-msgid "System and laptop"
-msgstr "Systém a notebook"
 
 msgid "Mouse"
 msgstr "Myš"
@@ -725,9 +524,6 @@ msgstr "KDE"
 
 msgid "Pause"
 msgstr "Pauza"
-
-msgid "Literal text (text: prefix is added automatically)"
-msgstr "Doslovný text (předpona text: se přidá automaticky)"
 
 msgid "Pause in milliseconds ({}–{})"
 msgstr "Pauza v milisekundách ({0}–{1})"
@@ -801,9 +597,6 @@ msgstr "Přidat popis"
 msgid "Type to test..."
 msgstr "Pište pro vyzkoušení..."
 
-msgid "Ignore key"
-msgstr "Ignorovat klávesu"
-
 msgid "No layers yet"
 msgstr "Zatím žádné vrstvy"
 
@@ -826,45 +619,16 @@ msgid "No extra keys for this layer yet."
 msgstr "Pro tuto vrstvu zatím nejsou žádné další klávesy."
 
 msgid ""
-"Mouse buttons, media keys, and other triggers outside the main keyboard "
-"grid."
-msgstr ""
-"Tlačítka myši, mediální klávesy a další spouštěče mimo hlavní mřížku "
-"klávesnice."
-
-msgid ""
 "Display modes affect labels only — the key code stays the same. “QWERTY” "
 "shows standard US QWERTY letter labels for visual reference. “Tecloid codes” "
 "shows app-specific codes (e.g. KeyA, ArrowLeft)."
 msgstr "Režimy zobrazení mění jen popisky — kód klávesy zůstává stejný. „QWERTY“ zobrazuje standardní písmena pro orientaci. „Kódy Tecloid“ zobrazují kódy specifické pro aplikaci (např. KeyA, ArrowLeft)."
 
-msgid "(copy)"
-msgstr "(kopie)"
-
 msgid "Add page"
 msgstr "Přidat stránku"
 
-msgid "Allow commands"
-msgstr "Povolit příkazy"
-
 msgid "Animals & Nature"
 msgstr "Zvířata a příroda"
-
-msgid ""
-"Build reusable sequences from key chords, text actions, commands, or system "
-"actions. Steps run in order with the configured pause between them."
-msgstr "Vytvářejte opakovaně použitelné sekvence z klávesových zkratek, textových akcí, příkazů nebo systémových akcí. Kroky se provádějí postupně s nastavenou pauzou mezi nimi."
-
-msgid ""
-"Built-in macros that cannot be edited. To customize, create a user macro "
-"based on one."
-msgstr "Vestavěná makra, která nelze upravovat. Chcete-li je přizpůsobit, vytvořte na jejich základě uživatelské makro."
-
-msgid "Cell {}"
-msgstr "Buňka {}"
-
-msgid "Command name"
-msgstr "Název příkazu"
 
 msgid "Create based on"
 msgstr "Vytvořit na základě"
@@ -902,23 +666,11 @@ msgstr "Symboly emoji"
 msgid "Emoji, symbol, or any text"
 msgstr "Emoji, symbol nebo jakýkoli text"
 
-msgid "Empty step — pick an action or remove it."
-msgstr "Prázdný krok – vyberte akci nebo ji odstraňte."
-
-msgid "Fix the existing macro errors first"
-msgstr "Nejprve opravte stávající chyby maker"
-
 msgid "Food & Drink"
 msgstr "Jídlo a pití"
 
-msgid "Human-readable macro name, shown in picker lists."
-msgstr "Čitelný název makra zobrazený v seznamech pro výběr."
-
 msgid "ID"
 msgstr "ID"
-
-msgid "Key {}"
-msgstr "Klávesa {}"
 
 msgid "Label"
 msgstr "Označení"
@@ -928,12 +680,6 @@ msgstr "Název makra"
 
 msgid "Modifier delay"
 msgstr "Zpoždění modifikátoru"
-
-msgid "Move page left"
-msgstr "Přesunout stránku doleva"
-
-msgid "Move page right"
-msgstr "Přesunout stránku doprava"
 
 msgid "New macro"
 msgstr "Nové makro"
@@ -951,12 +697,6 @@ msgid ""
 "phrase (e.g. \"// TODO: \")."
 msgstr "Otevírá se akcemi app:showEmojiMenuN, kde N je pozice stránky: změna pořadí stránek změní, kterou stránku klávesa otevře. Každá buňka může obsahovat emoji, symbol UTF (např. ≠), jakýkoli jiný znak (např. №) nebo krátkou frázi (např. „// TODO: “)."
 
-msgid "Opened by the app:showQuickMenu1...5 actions."
-msgstr "Otevírá se akcemi app:showQuickMenu1...5."
-
-msgid "Page"
-msgstr "Stránka"
-
 msgid "Pause (ms)"
 msgstr "Pauza (ms)"
 
@@ -966,54 +706,17 @@ msgstr "Pauza mezi kroky"
 msgid "People & Gestures"
 msgstr "Lidé a gesta"
 
-msgid "Per-macro pause between steps. Defaults to the Settings value."
-msgstr "Pauza mezi kroky pro toto makro. Výchozí je hodnota z Nastavení."
-
-msgid "Pick an action"
-msgstr "Vyberte akci"
-
 msgid "Quick Actions"
 msgstr "Rychlé akce"
-
-msgid ""
-"Reusable shell commands for the current keymap. On Linux they run through sh"
-" -lc after you explicitly allow them. Shell commands run one at a time, with"
-" a 30-second limit, in your home directory."
-msgstr "Opakovaně použitelné příkazy shellu pro aktuální Keymap. V Linuxu se spouštějí přes sh -lc poté, co je výslovně povolíte. Příkazy shellu se spouštějí po jednom, s limitem 30 sekund, ve vašem domovském adresáři."
-
-msgid "Shell commands are allowed for this version of the current keymap."
-msgstr "Pro tuto verzi aktuálního Keymap jsou povoleny příkazy shellu."
 
 msgid "Smileys & Emotion"
 msgstr "Smajlíky a emoce"
 
-msgid ""
-"The command will be deleted. Keys or macros that reference cmd:{} will stop "
-"working."
-msgstr ""
-"Příkaz bude smazán. Klávesy nebo makra odkazující na cmd:{} přestanou "
-"fungovat."
-
-msgid "The macro will be deleted. References macro:{} will stop working."
-msgstr "Makro bude smazáno. Odkazy macro:{} přestanou fungovat."
-
 msgid "The page and all assigned cells on it will be deleted."
 msgstr "Stránka a všechny přiřazené buňky na ní budou smazány."
 
-msgid ""
-"This keymap contains shell scripts. Read every script before allowing them, "
-"especially in keymaps from other people. Approval applies to the reviewed "
-"command definitions and resets when the command set, IDs, or Linux scripts "
-"change."
-msgstr "Tento Keymap obsahuje skripty shellu. Než je povolíte, přečtěte si každý skript, zejména v Keymapech od jiných lidí. Schválení platí pro zkontrolované definice příkazů a resetuje se, když se změní sada příkazů, ID nebo linuxové skripty."
-
 msgid "This step will be removed from the macro."
 msgstr "Tento krok bude z makra odstraněn."
-
-msgid ""
-"Time between pressing a modifier and the main key within one step. Defaults "
-"to the Settings value."
-msgstr "Doba mezi stiskem modifikátoru a hlavní klávesy v rámci jednoho kroku. Výchozí je hodnota z Nastavení."
 
 msgid "Travel & Places"
 msgstr "Cestování a místa"
@@ -1029,30 +732,6 @@ msgstr "Texty"
 
 msgid "Non-breaking space"
 msgstr "Nezlomitelná mezera"
-
-msgid "continue"
-msgstr "pokračovat"
-
-msgid "do all you recommended"
-msgstr "udělej všechno, co jsi doporučil"
-
-msgid "fix the errors above"
-msgstr "oprav chyby výše"
-
-msgid "I'll call you back later"
-msgstr "Zavolám vám později"
-
-msgid "Thanks!"
-msgstr "Díky!"
-
-msgid "OK, got it 👍"
-msgstr "Dobře, rozumím 👍"
-
-msgid ""
-"Unique identifier used in references like macro:<id>. To bind this macro to "
-"a key, choose that action on the Layers or Rules tab. Change the ID only "
-"when nothing uses this macro."
-msgstr "Jedinečný identifikátor používaný v odkazech jako macro:<id>. Chcete-li makro přiřadit klávese, vyberte tuto akci na kartě Vrstvy nebo Pravidla. ID měňte, jen když makro nic nepoužívá."
 
 msgid "Used in:"
 msgstr "Používá se v:"
@@ -1072,12 +751,6 @@ msgstr "ms"
 msgid "Rule saved"
 msgstr "Pravidlo uloženo"
 
-msgid "Search layers"
-msgstr "Hledat vrstvy"
-
-msgid "Set"
-msgstr "Nastavit"
-
 msgid "Start the mapper to run actions from the menus"
 msgstr "Spusťte mapovač, aby bylo možné spouštět akce z nabídek"
 
@@ -1089,27 +762,8 @@ msgstr "Text nebyl napsán: v rozložení klávesnice chybí některé jeho znak
 msgid "The text was not typed: the active keyboard layout is unknown."
 msgstr "Text nebyl napsán: aktivní rozložení klávesnice není známo."
 
-msgid ""
-"The text was not typed: the typing method is unavailable ({}). Restart the "
-"mapper to try again."
-msgstr ""
-"Text nebyl napsán: metoda psaní není k dispozici ({}). Restartujte mapovač a"
-" zkuste to znovu."
-
-msgid "The text was not typed: safe clipboard access failed ({})."
-msgstr "Text nebyl napsán: bezpečný přístup do schránky selhal ({})."
-
-msgid "The text was not typed: {}"
-msgstr "Text nebyl napsán: {}"
-
 msgid "The keymap file is empty"
 msgstr "Soubor Keymap je prázdný"
-
-msgid "↑"
-msgstr "↑"
-
-msgid "↓"
-msgstr "↓"
 
 msgid "Does not matter"
 msgstr "Na tom nezáleží"
@@ -1128,9 +782,6 @@ msgstr "Systémové jazyky"
 
 msgid "No system languages detected"
 msgstr "Nebyly zjištěny žádné systémové jazyky"
-
-msgid "Applications"
-msgstr "Aplikace"
 
 msgid "“{}” will be moved to the system trash if possible, or deleted permanently where trash is not supported (such as network drives)."
 msgstr "„{}“ bude přesunut do systémového koše, pokud je to možné, nebo trvale smazán tam, kde koš není podporován (například na síťových discích)."
@@ -1195,20 +846,11 @@ msgstr "Chcete-li jej použít, stiskněte nahoře Spustit"
 msgid "No active keymap"
 msgstr "Žádný aktivní Keymap"
 
-msgid "Current active keymap (automatic)"
-msgstr "Aktuální aktivní Keymap (automaticky)"
-
 msgid "Current active keymap — click to switch"
 msgstr "Aktuální aktivní Keymap – kliknutím přepnete"
 
 msgid "Current keyboard layout in the system"
 msgstr "Aktuální rozložení klávesnice v systému"
-
-msgid "Game mode: active"
-msgstr "Herní režim: aktivní"
-
-msgid "Game mode: inactive"
-msgstr "Herní režim: neaktivní"
 
 msgid "Active: {}"
 msgstr "Aktivní: {}"
@@ -1216,43 +858,11 @@ msgstr "Aktivní: {}"
 msgid "Trigger"
 msgstr "Spouštěč"
 
-msgid "New rule: choose a trigger"
-msgstr "Nové pravidlo: vyberte spouštěč"
-
-msgid "Swallow key"
-msgstr "Potlačit klávesu"
-
-msgid "Pass through"
-msgstr "Propustit"
-
 msgid "Double tap: {} ms"
 msgstr "Dvojitý stisk: {} ms"
 
-msgid "Custom hold options"
-msgstr "Vlastní možnosti podržení"
-
-msgid "Leave empty to use the global timing settings."
-msgstr "Chcete-li použít globální nastavení časování, ponechte prázdné."
-
-msgid ""
-"Temporarily releases the held key or modifier while these keys are pressed "
-"in the layer."
-msgstr ""
-"Dočasně uvolní přidrženou klávesu nebo modifikátor, když jsou tyto klávesy "
-"stisknuty ve vrstvě."
-
-msgid ""
-"Defers the held action until one of these keys is pressed in the layer. "
-"Requires a hold action and a layer."
-msgstr "Odloží akci podržení, dokud ve vrstvě nestisknete jednu z těchto kláves. Vyžaduje akci podržení a vrstvu."
-
 msgid "Delete rule"
 msgstr "Smazat pravidlo"
-
-msgid ""
-"Clear restores normal key behavior. Swallow prevents the key from reaching "
-"the application."
-msgstr "„Vymazat“ obnoví normální chování klávesy. „Potlačit“ zabrání, aby se klávesa dostala do aplikace."
 
 msgctxt "Game mode control"
 msgid "Auto"
@@ -1316,9 +926,6 @@ msgstr "E-ink"
 msgid "Mode"
 msgstr "Režim"
 
-msgid "New"
-msgstr "Nový"
-
 msgid "Auto"
 msgstr "Automaticky"
 
@@ -1334,12 +941,6 @@ msgstr "Nedostupné na této platformě nebo v tomto pracovním prostředí"
 msgid "This action is not supported on macOS"
 msgstr "Tato akce není podporována v systému macOS"
 
-msgid "Approve commands on the Commands tab before running this action"
-msgstr "Před spuštěním této akce schvalte příkazy na kartě Příkazy"
-
-msgid "Pick the physical device whose events should be intercepted."
-msgstr "Vyberte fyzické zařízení, jehož události mají být zachyceny."
-
 msgid "Select the mouse so dual-role and layer keys react to its clicks and wheel, and so its extra buttons can be remapped."
 msgstr "Vyberte myš, aby klávesy s dvojí funkcí a klávesy vrstev reagovaly na její kliknutí a kolečko a aby bylo možné přemapovat její další tlačítka."
 
@@ -1349,23 +950,8 @@ msgstr "Vyberte klávesnice, jejichž klávesy chcete přemapovat. Můžete vybr
 msgid "This device is not a mouse or touchpad. Touchscreens, pen tablets and game controllers cannot be selected."
 msgstr "Toto zařízení není myš ani touchpad. Dotykové obrazovky, grafické tablety a herní ovladače nelze vybrat."
 
-msgid "Refresh device list"
-msgstr "Obnovit seznam zařízení"
-
-msgid "Mouse (optional)"
-msgstr "Myš (volitelné)"
-
 msgid "Not selected"
 msgstr "Nevybráno"
-
-msgid "Not selected (no mouse support)"
-msgstr "Nevybráno (žádná podpora myši)"
-
-msgid "Virtual devices"
-msgstr "Virtuální zařízení"
-
-msgid "Not connected · {}"
-msgstr "Nepřipojeno · {}"
 
 msgid "Search devices"
 msgstr "Hledat zařízení"
@@ -1412,33 +998,14 @@ msgstr[2] "{n} příkazů"
 msgid "Main"
 msgstr "Hlavní"
 
-msgid "Saved assignment: {}"
-msgstr "Uložené přiřazení: {}"
-
-msgid "Behavior"
-msgstr "Chování"
-
-msgid "Inherit"
-msgstr "Zdědit"
-
-msgid "No separate action"
-msgstr "Žádná samostatná akce"
-
 msgid "Activate layer only"
 msgstr "Aktivovat pouze vrstvu"
-
-
-msgid "Suppress"
-msgstr "Potlačit"
 
 msgid "Assign held key"
 msgstr "Přiřadit drženou klávesu"
 
 msgid "Perform action"
 msgstr "Provést akci"
-
-msgid "The key will not reach the application."
-msgstr "Klávesa se do aplikace nedostane."
 
 msgid "Use the assignment from the base layer: the key's rule, or the key itself."
 msgstr "Použít přiřazení ze základní vrstvy: pravidlo klávesy, nebo samotnou klávesu."
@@ -1448,12 +1015,6 @@ msgstr "Nepřiřazovat tomuto gestu samostatnou akci."
 
 msgid "Holding activates the selected layer. The original key is not sent."
 msgstr "Podržení aktivuje vybranou vrstvu. Původní klávesa se neodešle."
-
-msgid "Send the original key to the application."
-msgstr "Odeslat původní klávesu do aplikace."
-
-msgid "Capture shortcut"
-msgstr "Zachytit zkratku"
 
 msgid "Choose a valid trigger key."
 msgstr "Vyberte platnou spouštěcí klávesu."
@@ -1473,9 +1034,6 @@ msgstr "Upravit přiřazení"
 msgid "Holding also activates the selected layer."
 msgstr "Podržení také aktivuje vybranou vrstvu."
 
-msgid "Block"
-msgstr "Blokovat"
-
 msgid ""
 "The key press is consumed: the system and the active application will not "
 "receive it."
@@ -1488,12 +1046,6 @@ msgstr "Stisk klávesy projde beze změny, jako by nebylo nastaveno žádné př
 msgid "Capture"
 msgstr "Zachytit"
 
-msgid "Unchanged"
-msgstr "Beze změny"
-
-msgid "Leave a delay empty to use the global setting."
-msgstr "Chcete-li použít globální nastavení, ponechte prodlevu prázdnou."
-
 msgid "Allow command execution"
 msgstr "Povolit spouštění příkazů"
 
@@ -1503,14 +1055,8 @@ msgstr "Nejsou přiřazeny žádné příkazy."
 msgid "Commands are disabled in Settings."
 msgstr "Příkazy jsou zakázány v Nastavení."
 
-msgid "Working directory (optional)"
-msgstr "Pracovní adresář (volitelné)"
-
 msgid "Save keymap changes before opening another keymap."
 msgstr "Před otevřením jiného Keymapu uložte změny v Keymapu."
-
-msgid "No layer"
-msgstr "Žádná vrstva"
 
 msgid "Layer not found"
 msgstr "Vrstva nenalezena"
@@ -1530,25 +1076,11 @@ msgstr "Spouštěčem může být jedna klávesa nebo kombinace, například Shi
 msgid "When held"
 msgstr "Při držení"
 
-msgid ""
-"Choose a layer active until release, or an action performed once after the "
-"hold duration."
-msgstr "Vyberte vrstvu aktivní až do uvolnění, nebo akci provedenou jednou po uplynutí doby podržení."
-
 msgid "Nothing"
 msgstr "Nic"
 
-msgid "Activate layer"
-msgstr "Aktivovat vrstvu"
-
-msgid "Run action"
-msgstr "Spustit akci"
-
 msgid "Long-hold action"
 msgstr "Akce při dlouhém podržení"
-
-msgid "Runs once after {} s"
-msgstr "Spustí se jednou po {} s"
 
 msgid "Hold another key / combination"
 msgstr "Podržet jinou klávesu / kombinaci"
@@ -1556,17 +1088,8 @@ msgstr "Podržet jinou klávesu / kombinaci"
 msgid "Press a key or combination, then release all keys to finish capture."
 msgstr "Stiskněte klávesu nebo kombinaci a poté uvolněte všechny klávesy pro dokončení záznamu."
 
-msgid "Held key: {}"
-msgstr "Držená klávesa: {}"
-
 msgid "Assigned to"
 msgstr "Přiřazeno k"
-
-msgid "Languages"
-msgstr "Jazyky"
-
-msgid "Excluded applications"
-msgstr "Vyloučené aplikace"
 
 msgid "Preview page"
 msgstr "Náhled stránky"
@@ -1589,17 +1112,11 @@ msgstr "Keymap „{}“ byl přesunut do koše"
 msgid "Keymap “{}” activated"
 msgstr "Keymap „{}“ byl aktivován"
 
-msgid "Could not complete the action"
-msgstr "Akci nelze dokončit"
-
 msgid "Dismiss notification"
 msgstr "Zavřít oznámení"
 
 msgid "Changes to keymap “{}” discarded"
 msgstr "Změny Keymapu „{}“ byly zahozeny"
-
-msgid "Popup menus are unavailable: {}"
-msgstr "Místní nabídky nejsou k dispozici: {}"
 
 msgid "Popup menus are not running. Try opening the menu again."
 msgstr "Vyskakovací nabídky neběží. Zkuste nabídku otevřít znovu."
@@ -1610,17 +1127,8 @@ msgstr "Vyskakovací nabídky se restartují. Zkuste to za chvíli znovu."
 msgid "Popup menus could not recover. Restart the application."
 msgstr "Vyskakovací nabídky se nepodařilo obnovit. Restartujte aplikaci."
 
-msgid "Popup menu error: {}"
-msgstr "Chyba místní nabídky: {}"
-
 msgid "Choose a key or combination for the trigger"
 msgstr "Vyberte klávesu nebo kombinaci pro spouštěč"
-
-msgid ""
-"Mouse buttons, media keys, and other triggers outside the main keyboard "
-"grid. Add a trigger, then choose its action, suppress it, or inherit its "
-"assignment from the lower layer."
-msgstr "Tlačítka myši, mediální klávesy a další spouštěče mimo hlavní mřížku klávesnice. Přidejte spouštěč a pak vyberte jeho akci, potlačte jej nebo zděďte jeho přiřazení ze spodní vrstvy."
 
 msgid ""
 "You can enter emoji, any text, or Unicode symbols here. Drag an item from "
@@ -1630,47 +1138,14 @@ msgstr "Zde můžete zadat emoji, libovolný text nebo symboly Unicode. Přetaž
 msgid "High contrast"
 msgstr "Vysoký kontrast"
 
-msgid ""
-"Pure black or white background, stronger text, borders and focus outlines. "
-"Works with the light and dark themes."
-msgstr "Čistě černé nebo bílé pozadí, výraznější text, okraje a obrysy fokusu. Funguje se světlým i tmavým motivem."
-
-msgid "Reduce motion"
-msgstr "Omezit pohyb"
-
-msgid "Turn off highlight animations in the editor."
-msgstr "Vypnout animace zvýraznění v editoru."
-
-msgid ""
-"Every control can be reached with Tab and activated with Space or Enter. "
-"Interface size follows the desktop scale factor."
-msgstr ""
-"Ke každému ovládacímu prvku se dostanete pomocí Tab a aktivujete mezerníkem "
-"nebo Enterem. Velikost rozhraní odpovídá faktoru měřítka pracovní plochy."
-
 msgid "Always"
 msgstr "Vždy"
-
-msgid "Hold duration"
-msgstr "Trvání držení"
-
-msgid "{} s"
-msgstr "{} s"
-
-msgid "{} s (default)"
-msgstr "{} s (výchozí)"
 
 msgid "Shell command or path to a script, e.g. playerctl play-pause"
 msgstr "Příkaz shellu nebo cesta ke skriptu, např. playerctl play-pause"
 
-msgid "Runs with sh -lc in the background; the result is not awaited."
-msgstr "Spouští se přes sh -lc na pozadí; na výsledek se nečeká."
-
 msgid "Choose script…"
 msgstr "Vyberte skript…"
-
-msgid "Working directory (optional, home by default)"
-msgstr "Pracovní adresář (volitelný, výchozí je domovská složka)"
 
 msgid "Choose folder…"
 msgstr "Vyberte složku…"
@@ -1747,9 +1222,6 @@ msgstr "Vyberte klávesu nebo kombinaci kláves"
 msgid "Examples"
 msgstr "Příklady"
 
-msgid "Add rule…"
-msgstr "Přidat pravidlo…"
-
 msgid ""
 "All filled conditions must match. A rule without conditions always matches."
 msgstr ""
@@ -1772,9 +1244,6 @@ msgstr "Keymap nenalezen"
 
 msgid "New rule"
 msgstr "Nové pravidlo"
-
-msgid "Now: {} (default)"
-msgstr "Nyní: {} (výchozí)"
 
 msgid "No conditions"
 msgstr "Bez podmínek"
@@ -1812,26 +1281,11 @@ msgstr "Pokud"
 msgid "If:"
 msgstr "Pokud:"
 
-msgid "Trigger conditions"
-msgstr "Podmínky spouštěče"
-
 msgid "No keymap"
 msgstr "Žádný Keymap"
 
-msgid "Now: {} (rule {}: {})"
-msgstr "Nyní: {} (pravidlo {}: {})"
-
 msgid "No rules"
 msgstr "Žádná pravidla"
-
-msgid "For games"
-msgstr "Pro hry"
-
-msgid "For an application"
-msgstr "Pro aplikaci"
-
-msgid "Custom rule"
-msgstr "Vlastní pravidlo"
 
 msgid "Game mode detection is off, so this rule never matches."
 msgstr "Detekce herního režimu je vypnutá, takže toto pravidlo nikdy nevyhoví."
@@ -1873,11 +1327,6 @@ msgid "Off — never"
 msgstr "Vypnuto — nikdy"
 
 msgid ""
-"Automatic keymap rules apply only when the keymap is chosen automatically "
-"(Keymaps page)."
-msgstr "Pravidla automatického Keymapu platí, jen když se Keymap volí automaticky (stránka Keymapy)."
-
-msgid ""
 "Borderless windows covering the screen count too. Browsers, video players "
 "and presentations are ignored."
 msgstr "Počítají se i okna bez okrajů pokrývající obrazovku. Prohlížeče, přehrávače videa a prezentace se ignorují."
@@ -1890,8 +1339,6 @@ msgstr "Herní režim je zapnutý (nastaveno ručně)"
 
 msgid "Game mode turns on rules and automatic keymap rules that have a game-mode condition. Automatic keymap rules apply only when the keymap is chosen automatically (Keymaps page). Auto uses the detection sources and custom rules below; On and Off set the state manually. “Doesn't count as a game” takes priority over automatic detection and “Counts as a game”. You can also change the mode in the top bar, in the tray menu or with a key bound to a game mode action."
 msgstr "Herní režim zapíná pravidla a pravidla automatického Keymapu, která mají podmínku herního režimu. Pravidla automatického Keymapu platí, jen když se Keymap volí automaticky (stránka Keymapy). Auto používá níže uvedené zdroje detekce a vlastní pravidla; Zapnuto a Vypnuto nastavují stav ručně. „Nepočítá se jako hra“ má přednost před automatickou detekcí i před „Počítá se jako hra“. Režim můžete změnit také v horní liště, v nabídce v systémové liště nebo klávesou s přiřazenou akcí herního režimu."
-
-
 
 msgid "Game mode: always off"
 msgstr "Herní režim: vždy vypnutý"
@@ -1915,21 +1362,6 @@ msgid ""
 msgstr "Nainstalujte {} pro detekci aktivního okna a oken na celou obrazovku. Je potřeba také pro podmínky aplikací v pravidlech."
 
 msgid ""
-"Nothing uses game mode yet: no rule or automatic keymap rule has a game-mode"
-" condition, so turning it on changes nothing."
-msgstr "Herní režim zatím nic nepoužívá: žádné pravidlo ani pravidlo automatického Keymapu nemá podmínku herního režimu, takže jeho zapnutí nic nezmění."
-
-msgid ""
-"On and Off are remembered after restart. Auto keeps detecting in the "
-"background."
-msgstr "Zapnuto a Vypnuto se po restartu pamatují. Auto dál detekuje na pozadí."
-
-msgid ""
-"Rules of the current keymap with a game-mode condition: {}. Automatic keymap"
-" rules with a game-mode condition: {}."
-msgstr "Pravidla aktuálního Keymapu s podmínkou herního režimu: {}. Pravidla automatického Keymapu s podmínkou herního režimu: {}."
-
-msgid ""
 "Turns on while a game runs through gamemoderun or requests GameMode itself. "
 "In Steam set the launch options to “gamemoderun %command%”."
 msgstr "Zapne se, když hra běží přes gamemoderun nebo si GameMode sama vyžádá. Ve Steamu nastavte možnosti spuštění na „gamemoderun %command%“."
@@ -1939,9 +1371,6 @@ msgstr "Herní režim: zapnuto"
 
 msgid "Game mode: off"
 msgstr "Herní režim: vypnuto"
-
-msgid "Active now: {}"
-msgstr "Nyní aktivní: {}"
 
 msgid ""
 "Active window detection is unavailable in this session, so application "
@@ -1966,16 +1395,6 @@ msgstr "Název okna obsahuje: {}"
 
 msgid "Timing"
 msgstr "Časování"
-
-msgid "Used by macros without their own value."
-msgstr "Používají makra bez vlastní hodnoty."
-
-msgid ""
-"Used by macros without their own value. How long to wait between pressing "
-"modifiers (Shift, Ctrl, …) and the main key of one step."
-msgstr ""
-"Používají makra bez vlastní hodnoty. Jak dlouho se čeká mezi stisknutím "
-"modifikátorů (Shift, Ctrl, …) a hlavní klávesy jednoho kroku."
 
 msgid "Rule without a trigger is saved as a draft and will be ignored."
 msgstr "Pravidlo bez spouštěče se uloží jako koncept a bude ignorováno."
@@ -2019,9 +1438,6 @@ msgstr "Shoda pravidlo zablokuje, i když je okno v seznamu povolených."
 msgid "Any match allows the rule. An empty list allows all windows."
 msgstr "Pravidlo povolí jakákoli shoda. Prázdný seznam povoluje všechna okna."
 
-msgid "Choose applications to exclude"
-msgstr "Vyberte aplikace, které chcete vyloučit"
-
 msgid "Open windows"
 msgstr "Otevřená okna"
 
@@ -2039,9 +1455,6 @@ msgid_plural "{n} windows"
 msgstr[0] "{n} okno"
 msgstr[1] "{n} okna"
 msgstr[2] "{n} oken"
-
-msgid "Do not process"
-msgstr "Nezpracovávat"
 
 msgid "Command name (optional)"
 msgstr "Název příkazu (volitelné)"
@@ -2074,9 +1487,6 @@ msgid ""
 "Command execution by the mapper is not implemented on macOS."
 msgstr "Název je volitelný: při prázdném názvu slouží jako popisek samotný příkaz. Spouštění příkazů mapovačem není v macOS implementováno."
 
-msgid "Triggers"
-msgstr "Spouštěče"
-
 msgid "Reduce animations"
 msgstr "Omezit animace"
 
@@ -2095,20 +1505,8 @@ msgstr "Zahodit změny Keymapu?"
 msgid "Unsaved changes to this keymap will be lost."
 msgstr "Neuložené změny tohoto Keymapu budou ztraceny."
 
-msgid ""
-"Unique identifier used in references like macro:<id>. To bind this macro to "
-"a key, choose that action on the Layers or Triggers tab. Change the ID only "
-"when nothing uses this macro."
-msgstr "Jedinečný identifikátor používaný v odkazech jako macro:<id>. Chcete-li makro přiřadit klávese, vyberte tuto akci na kartě Vrstvy nebo Spouštěče. ID měňte, jen když makro nic nepoužívá."
-
 msgid "Discard"
 msgstr "Zahodit"
-
-msgid ""
-"Build reusable sequences of key chords, text, commands and system actions. Use a unique ID in macro:<id> references and a readable name in action lists. Assign macros on the Layers or Triggers tab; change an ID only when it is unused.\n"
-"\n"
-"The step pause applies between steps of this macro. Modifier delay is the time between pressing a modifier and the main key. Leave delays empty to use Settings defaults."
-msgstr "Vytvářejte opakovaně použitelné sekvence klávesových zkratek, textu, příkazů a systémových akcí. V odkazech macro:<id> používejte jedinečné ID a v seznamech akcí čitelný název. Makra přiřazujte na kartě Vrstvy nebo Spouštěče; ID měňte, jen když se nepoužívá.\n\nPauza mezi kroky platí mezi kroky tohoto makra. Zpoždění modifikátoru je doba mezi stiskem modifikátoru a hlavní klávesy. Ponechte prodlevy prázdné, aby se použily výchozí hodnoty z Nastavení."
 
 msgid "Global defaults: step pause {} ms; modifier delay {} ms."
 msgstr "Globální výchozí hodnoty: pauza mezi kroky {} ms; zpoždění modifikátoru {} ms."
@@ -2130,24 +1528,11 @@ msgstr "Uložit jako nový…"
 msgid "Overwrite"
 msgstr "Přepsat"
 
-msgid "Show Tecloid key codes used in assignments, such as KeyA and ArrowLeft."
-msgstr ""
-"Zobrazit kódy kláves Tecloid používané v přiřazeních, jako je KeyA a ArrowLeft."
-
 msgid "Application"
 msgstr "Aplikace"
 
 msgid "Window title"
 msgstr "Název okna"
-
-msgid "Click to switch"
-msgstr "Kliknutím přepnete"
-
-msgid "Match by app ID or process instead"
-msgstr "Porovnávat raději podle ID aplikace nebo procesu"
-
-msgid "Match by window title instead"
-msgstr "Porovnávat raději podle titulku okna"
 
 msgid "Open now: {n} window"
 msgid_plural "Open now: {n} windows"
@@ -2158,17 +1543,11 @@ msgstr[2] "Nyní otevřeno: {n} oken"
 msgid "Not open now"
 msgstr "Nyní neotevřeno"
 
-msgid "Running process"
-msgstr "Běžící proces"
-
 msgid "Text the window title contains"
 msgstr "Text, který titulek okna obsahuje"
 
 msgid "Already in the list"
 msgstr "Již v seznamu"
-
-msgid "Choose from open windows…"
-msgstr "Vybrat z otevřených oken…"
 
 msgid "Matches {n} open window"
 msgid_plural "Matches {n} open windows"
@@ -2263,9 +1642,6 @@ msgstr "„{}“ bude odebráno ze seznamu."
 msgid "Devices"
 msgstr "Zařízení"
 
-msgid "Required"
-msgstr "Povinné"
-
 msgid "Optional"
 msgstr "Volitelné"
 
@@ -2277,9 +1653,6 @@ msgstr "Připraveno ke spuštění. Dokud mapper nespustíte, klávesy fungují 
 
 msgid "Select a keyboard below to start the mapper."
 msgstr "Chcete-li spustit mapovač, vyberte níže klávesnici."
-
-msgid "Changing a device restarts the mapper."
-msgstr "Změna zařízení restartuje mapovač."
 
 msgid "Auto: known game {}"
 msgstr "Auto: známá hra {}"
@@ -2346,11 +1719,6 @@ msgstr "Přiřadit akci"
 msgid "Action after {} ms of holding"
 msgstr "Akce po {} ms přidržení"
 
-msgid ""
-"These codes are specific to Tecloid, not universal keyboard codes "
-"(e.g. KeyA, ArrowLeft)."
-msgstr "Tyto kódy jsou specifické pro Tecloid, nejde o univerzální kódy klávesnice (např. KeyA, ArrowLeft)."
-
 msgid "While its window is active"
 msgstr "Když je její okno aktivní"
 
@@ -2396,9 +1764,6 @@ msgstr "{} min"
 msgid "{} h {} min"
 msgstr "{} h {} min"
 
-msgid "Running for {}"
-msgstr "Běží {}"
-
 msgid "Stopped unexpectedly"
 msgstr "Nečekaně zastaveno"
 
@@ -2408,25 +1773,14 @@ msgstr "Zastaveno před {} po {} běhu."
 msgid "Text input"
 msgstr "Zadávání textu"
 
-msgid ""
-"How text actions in rules and macros are typed. Key remapping and the emoji "
-"popup do not use it."
-msgstr "Jak se píší textové akce v pravidlech a makrech. Přemapování kláves a vyskakovací okno emoji to nepoužívají."
-
 msgid "Typing method"
 msgstr "Způsob psaní"
-
-msgid "libei + clipboard fallback (recommended)"
-msgstr "libei + schránka jako záloha (doporučeno)"
 
 msgid "Paste from clipboard"
 msgstr "Vložit ze schránky"
 
 msgid "ydotool"
 msgstr "ydotool"
-
-msgid "xdotool"
-msgstr "xdotool"
 
 msgid "Types with the current keyboard layout, or pastes the whole text when a character is unavailable, the text has 32 or more characters, or it spans multiple lines. Paste requires Wayland, clipboard access and a supported paste shortcut. A large or slow clipboard can prevent paste. Cancels when a detected destination changes."
 msgstr "Píše pomocí aktuálního rozložení klávesnice, nebo vloží celý text, pokud znak není dostupný, text má 32 nebo více znaků nebo má více řádků. Vložení vyžaduje Wayland, přístup ke schránce a podporovanou zkratku pro vložení. Velká nebo pomalá schránka může vložení zabránit. Zruší se, když se zjistí změna cíle."
@@ -2442,7 +1796,6 @@ msgstr "Vkládá nastavenou zkratkou ve Waylandu: data-control v KDE, portál Cl
 
 msgid "Paste shortcut"
 msgstr "Zkratka pro vložení"
-
 
 msgid "Paste shortcut in terminals"
 msgstr "Zkratka pro vložení v terminálech"
@@ -2539,36 +1892,11 @@ msgstr "Chcete-li najít procesy běžící bez okna, zadejte název."
 msgid "Process · while its window is active"
 msgstr "Proces · když je jeho okno aktivní"
 
-msgid "While the trigger is held"
-msgstr "Když je spouštěč držen"
-
-msgid "Press key"
-msgstr "Stiskněte klávesu"
-
-msgid ""
-"Which key stays pressed while you hold the trigger, together with the layer."
-" “Don't press” only switches the layer."
-msgstr "Která klávesa zůstane stisknutá, zatímco držíte spouštěč, spolu s vrstvou. „Nestisknout“ jen přepne vrstvu."
-
-msgid ""
-"Which key stays pressed while you hold the trigger. “Trigger itself” keeps "
-"the usual behavior of the key."
-msgstr "Která klávesa zůstane stisknutá, zatímco držíte spouštěč. „Samotný spouštěč“ zachová obvyklé chování klávesy."
-
 msgid "Trigger itself"
 msgstr "Samotný spouštěč"
 
-msgid "Other key…"
-msgstr "Jiná klávesa…"
-
-msgid "When to press"
-msgstr "Kdy stisknout"
-
 msgid "Holds {}"
 msgstr "Drží {}"
-
-msgid "Holds nothing"
-msgstr "Nic nedrží"
 
 msgid "Hold after {} ms"
 msgstr "Podržet po {} ms"
@@ -2616,40 +1944,11 @@ msgid ""
 "ArrowLeft)."
 msgstr "Zobrazit interní kódy kláves používané v Keymapech Tecloid (např. KeyA, ArrowLeft)."
 
-msgid "Hold detection"
-msgstr "Detekce podržení"
-
-msgid "When a key becomes a hold"
-msgstr "Kdy se klávesa považuje za drženou"
-
-msgid ""
-"Decides when a rule key that is still down counts as a hold if you press "
-"another key meanwhile. Applies to all rules."
-msgstr "Určuje, kdy se stále stisknutá klávesa pravidla počítá jako podržení, pokud mezitím stisknete jinou klávesu. Platí pro všechna pravidla."
-
 msgid ""
 "After another key is released: the key becomes a hold once another key is "
 "pressed and released while it is down, or when the hold threshold passes. "
 "Fast rolls while typing stay taps."
 msgstr "Po uvolnění jiné klávesy: klávesa se počítá jako podržená, jakmile je při jejím stisku stisknuta a uvolněna jiná klávesa, nebo když uplyne práh podržení. Rychlé přechody při psaní zůstanou stisky."
-
-msgid ""
-"As soon as another key is pressed: reacts faster, but fast typing can "
-"trigger the hold by mistake."
-msgstr "Jakmile je stisknuta jiná klávesa: reaguje rychleji, ale rychlé psaní může podržení spustit omylem."
-
-msgid "After another key is released (recommended)"
-msgstr "Po uvolnění jiné klávesy (doporučeno)"
-
-msgid "As soon as another key is pressed"
-msgstr "Jakmile je stisknuta jiná klávesa"
-
-msgid ""
-"Used by rules that leave the field empty. A rule can set its own value in "
-"its advanced options."
-msgstr ""
-"Používá se pravidly, která ponechávají pole prázdné. Pravidlo může ve svých "
-"pokročilých možnostech nastavit vlastní hodnotu."
 
 msgid "Hold threshold, ms"
 msgstr "Práh podržení, ms"
@@ -2666,9 +1965,6 @@ msgstr "Nižší: vrstvy se zapínají rychleji, ale rychlé psaní je může sp
 
 msgid "Standard value: {} ms."
 msgstr "Standardní hodnota: {} ms."
-
-msgid "Long hold, ms"
-msgstr "Dlouhé podržení, ms"
 
 msgid ""
 "How long to keep holding a rule key before its long-hold action runs once. "
@@ -2688,13 +1984,6 @@ msgid ""
 "ends, so a large value makes such keys feel slow. Keys without a double-tap "
 "action are not delayed."
 msgstr "Jednoduchý stisk klávesy s akcí dvojitého stisku se provede až po uplynutí tohoto intervalu, takže velká hodnota působí, že takové klávesy reagují pomalu. Klávesy bez akce dvojitého stisku se nezpožďují."
-
-msgid ""
-"Used by macros that leave the field empty. A macro can set its own value on "
-"the Macros page."
-msgstr ""
-"Používají makra, která ponechávají pole prázdné. Makro může nastavit svou "
-"vlastní hodnotu na stránce Makra."
 
 msgid ""
 "Pause between consecutive steps of a macro. Increase it if an application "
@@ -2746,11 +2035,6 @@ msgid "Auto: {} is not counted as a game (built-in list)"
 msgstr "Auto: {} se nepočítá jako hra (vestavěný seznam)"
 
 msgid ""
-"These sources can take another application for a game, so each skips a "
-"built-in list of applications."
-msgstr "Tyto zdroje mohou za hru považovat i jinou aplikaci, proto každý z nich přeskakuje vestavěný seznam aplikací."
-
-msgid ""
 "Turns on while a program that Windows recognized as a game (the Game Bar "
 "list) runs. Launchers are listed there too, so they are skipped."
 msgstr "Zapne se, když běží program, který Windows rozpoznal jako hru (seznam Game Bar). Spouštěče jsou tam uvedeny také, proto se přeskakují."
@@ -2764,23 +2048,11 @@ msgid ""
 "configured separately."
 msgstr "Určuje, kdy se klávesa s dvojí funkcí počítá jako podržení, pokud je stisknuta jiná klávesa. Pravidla mohou tuto výchozí hodnotu změnit v pokročilých možnostech. Detekce kombinací se nastavuje zvlášť."
 
-msgid "After another key is released"
-msgstr "Po uvolnění další klávesy"
-
 msgid ""
 "As soon as another key is pressed: useful for dedicated layer or modifier "
 "keys. Reacts faster, but overlapping letters while typing can trigger the "
 "hold by mistake."
 msgstr "Jakmile je stisknuta jiná klávesa: užitečné pro klávesy vyhrazené vrstvám nebo modifikátorům. Reaguje rychleji, ale překrývající se písmena při psaní mohou podržení spustit omylem."
-
-msgid "Default from Settings: {}"
-msgstr "Výchozí z Nastavení: {}"
-
-msgid "after another key is released"
-msgstr "po uvolnění jiné klávesy"
-
-msgid "as soon as another key is pressed"
-msgstr "jakmile je stisknuta jiná klávesa"
 
 msgid ""
 "Overrides the default hold detection for this rule. Use release detection "
@@ -2788,17 +2060,11 @@ msgid ""
 "This does not change chord detection."
 msgstr "Přepíše výchozí detekci podržení pro toto pravidlo. Pro klávesy na psaní použijte detekci při uvolnění, pro klávesy vyhrazené vrstvám nebo modifikátorům detekci při stisku. Detekce kombinací se tím nemění."
 
-msgid "Cannot list input devices: {}"
-msgstr "Nelze vypsat vstupní zařízení: {}"
-
 msgid "Keyboard interception is not implemented on this operating system."
 msgstr "Zachycování klávesnice není v tomto operačním systému implementováno."
 
 msgid "Defaults"
 msgstr "Výchozí"
-
-msgid "Shared by all rules"
-msgstr "Sdíleno všemi pravidly"
 
 msgid "Hold threshold"
 msgstr "Práh podržení"
@@ -2849,23 +2115,14 @@ msgstr "Odhady — mohou se mýlit"
 msgid "Your rules"
 msgstr "Vaše pravidla"
 
-msgid "“Doesn't count as a game” wins over everything else, automatic detection included."
-msgstr "„Nepočítá se jako hra“ má přednost přede vším ostatním, včetně automatické detekce."
-
-
-
 msgid "Counts as a game"
 msgstr "Počítá se jako hra"
-
 
 msgid "Doesn't count as a game"
 msgstr "Nepočítá se jako hra"
 
-
 msgid "Built-in list. To count one of these anyway, add it to Counts as a game under Your rules."
 msgstr "Vestavěný seznam. Chcete-li některou z nich přesto počítat, přidejte ji do „Počítá se jako hra“ v části „Vaše pravidla“."
-
-
 
 msgid "Hold"
 msgstr "Podržení"
@@ -2873,29 +2130,14 @@ msgstr "Podržení"
 msgid "Tap"
 msgstr "Stisk"
 
-msgid "Don't press"
-msgstr "Nestisknout"
-
 msgid "{} — change…"
 msgstr "{} — změnit…"
-
-msgid "Choose another key above to set when it is pressed."
-msgstr "Výše vyberte jinou klávesu a nastavte, kdy se má stisknout."
-
-msgid "Assign a double-tap action to the rule to change this window."
-msgstr "Chcete-li změnit tento interval, přiřaďte pravidlu akci dvojitého stisku."
 
 msgid "Hold on other key release"
 msgstr "Podržení po uvolnění jiné klávesy"
 
 msgid "Hold on other key press"
 msgstr "Podržení po stisku jiné klávesy"
-
-msgid "Reset"
-msgstr "Obnovit"
-
-msgid "Return all options in this dialog to their defaults"
-msgstr "Vrátit všechny možnosti v tomto dialogu na výchozí hodnoty"
 
 msgid "Macro time limit"
 msgstr "Časový limit makra"
@@ -2918,14 +2160,6 @@ msgid ""
 "guarantee them. Common window and desktop actions that also work on other "
 "platforms are in System actions."
 msgstr "Seznam se načítá ze služby globálních zkratek KDE (kglobalaccel): KWin, Plasma a aplikace v ní registrují své akce. Zvolená akce se vyvolá přímo, jako by byla stisknuta její zkratka, i když k ní nejsou přiřazeny žádné klávesy. Které akce existují a jak se chovají, závisí na verzi Plasmy a nainstalovaných aplikacích, proto je Tecloid nezaručuje. Běžné akce oken a ploch, které fungují i na jiných platformách, najdete v části Systémové akce."
-
-msgid "Hold key or combination"
-msgstr "Podržet klávesu nebo kombinaci"
-
-msgid ""
-"The key or combination stays pressed until you release the trigger. Choose "
-"modifiers plus one main key, for example Ctrl+KeyC."
-msgstr "Klávesa nebo kombinace zůstane stisknutá, dokud neuvolníte spouštěč. Vyberte modifikátory a jednu hlavní klávesu, například Ctrl+KeyC."
 
 msgid "Not used when holding performs a long-hold action."
 msgstr "Nepoužívá se, když přidržení provádí akci dlouhého přidržení."
@@ -2954,28 +2188,8 @@ msgstr "Akce dvojitého stisku jsou k dispozici jen pro spouštěče s jednou kl
 msgid "Applies when a double-tap action is assigned."
 msgstr "Platí, když je přiřazena akce dvojitého stisku."
 
-msgid "Delete trigger"
-msgstr "Smazat spouštěč"
-
-msgid "Delete trigger?"
-msgstr "Smazat spouštěč?"
-
-msgid ""
-"The trigger and all its assigned actions will be removed from the current "
-"keymap."
-msgstr "Spouštěč a všechny jeho přiřazené akce budou odebrány z aktuálního Keymapu."
-
 msgid "Reset {} to default"
 msgstr "Obnovit výchozí: {}"
-
-msgid "Holding activates layer: {}"
-msgstr "Podržením se aktivuje vrstva: {}"
-
-msgid "Holding performs a long-hold action."
-msgstr "Přidržení provede akci dlouhého přidržení."
-
-msgid "Holding keeps a key or combination pressed."
-msgstr "Přidržením podržíte klávesu nebo kombinaci stisknutou."
 
 msgid "Paths"
 msgstr "Cesty"
@@ -3239,15 +2453,11 @@ msgstr "Ve vyskakovacím okně klikněte na buňku nebo stiskněte její kláves
 msgid "Waiting for input device"
 msgstr "Čekání na vstupní zařízení"
 
-
 msgid "The text was not typed: the destination window changed or could not be identified."
 msgstr "Text nebyl napsán: cílové okno se změnilo nebo jej nebylo možné určit."
 
 msgid "Not connected"
 msgstr "Nepřipojeno"
-
-msgid "Choose a mouse"
-msgstr "Vybrat myš"
 
 msgid "Keyboards"
 msgstr "Klávesnice"
@@ -3258,17 +2468,8 @@ msgstr "Myši"
 msgid "All devices"
 msgstr "Všechna zařízení"
 
-msgid "Detected automatically from what each device reports, so the list may be incomplete. If your device is missing, look under All devices."
-msgstr "Zjišťuje se automaticky podle toho, co hlásí každé zařízení, proto seznam nemusí být úplný. Pokud vaše zařízení chybí, podívejte se na kartu „Všechna zařízení“."
-
 msgid "No devices found"
 msgstr "Nenalezena žádná zařízení"
-
-msgid "Show all devices"
-msgstr "Zobrazit všechna zařízení"
-
-msgid "Enter path"
-msgstr "Zadat cestu"
 
 msgid "Refresh"
 msgstr "Obnovit"
@@ -3281,18 +2482,6 @@ msgstr "Zachytávat tlačítka všech myší"
 
 msgid "Windows does not tell input devices apart, so all of them are intercepted."
 msgstr "Windows nerozlišuje jednotlivá vstupní zařízení, proto se zachytávají všechna."
-
-msgid "Connected: {}"
-msgstr "Připojeno: {}"
-
-msgid "This path may change after reconnecting."
-msgstr "Tato cesta se může po opětovném připojení změnit."
-
-msgid "Use the stable path"
-msgstr "Použít stálou cestu"
-
-msgid "A path from /dev/input/by-id/ stays the same after reboots and reconnecting."
-msgstr "Cesta z /dev/input/by-id/ zůstává stejná i po restartu a opětovném připojení."
 
 msgid "Hold modifiers"
 msgstr "Držet modifikátory"
@@ -3323,12 +2512,6 @@ msgstr "Vyprázdnit stránku?"
 
 msgid "All cells on the page will be cleared."
 msgstr "Všechny buňky stránky budou vyprázdněny."
-
-msgid "Not activated by any trigger."
-msgstr "Není aktivována žádným spouštěčem."
-
-msgid "Configure triggers"
-msgstr "Nastavit spouštěče"
 
 msgid "Mouse buttons, media keys, and other triggers outside the main keyboard grid. Add a trigger and choose its action or suppress it. Delete its row to inherit the assignment from the base layer."
 msgstr "Tlačítka myši, mediální klávesy a další spouštěče mimo hlavní mřížku klávesnice. Přidejte spouštěč a vyberte jeho akci, nebo jej potlačte. Smazáním jeho řádku zdědíte přiřazení ze základní vrstvy."
@@ -3438,9 +2621,6 @@ msgstr "Zachyceno: {}"
 msgid "Ctrl+X, then Ctrl+V on another key: move its assignment"
 msgstr "Ctrl+X, pak Ctrl+V na jiné klávese: přesunout její přiřazení"
 
-msgid "Activated by:"
-msgstr "Aktivována pomocí:"
-
 msgid "Delete layer “{}”?"
 msgstr "Smazat vrstvu „{}“?"
 
@@ -3506,7 +2686,6 @@ msgstr "Pravidla automatického režimu"
 msgctxt "Game mode rules"
 msgid "Inactive"
 msgstr "Neaktivní"
-
 
 msgid "The clipboard is too large or too slow to preserve. Copy a small item and try again. The clipboard was left unchanged."
 msgstr "Schránka je příliš velká nebo příliš pomalá na to, aby se dala uložit. Zkopírujte malou položku a zkuste to znovu. Schránka zůstala nezměněna."
@@ -3673,12 +2852,6 @@ msgstr "Nevhodné"
 msgid "No access"
 msgstr "Bez přístupu"
 
-msgid "Not suitable · {}"
-msgstr "Nevhodné · {}"
-
-msgid "No access · {}"
-msgstr "Bez přístupu · {}"
-
 msgid "This device has no keys, so it cannot be the keyboard."
 msgstr "Toto zařízení nemá klávesy, a proto nemůže být klávesnicí."
 
@@ -3732,9 +2905,6 @@ msgstr "Bez přístupu · Mimo pravidla Tecloid"
 
 msgid "If Ctrl, Shift or Alt is already active, it works with the mouse even if you leave the mouse unselected."
 msgstr "Pokud už je Ctrl, Shift nebo Alt aktivní, funguje s myší i bez jejího výběru."
-
-msgid "Keymaps folder"
-msgstr "Složka keymap"
 
 msgid "Choose a keymaps folder"
 msgstr "Vyberte složku keymap"
@@ -3843,9 +3013,6 @@ msgstr "dokumentaci"
 
 msgid "Import"
 msgstr "Importovat"
-
-msgid "Import options"
-msgstr "Možnosti importu"
 
 msgid "From file…"
 msgstr "Ze souboru…"

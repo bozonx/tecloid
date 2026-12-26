@@ -147,7 +147,7 @@ useradd -m "$test_user"
 trap 'userdel -r "$test_user"; rm -rf -- "$work"' EXIT
 test_home=$(getent passwd "$test_user" | cut -d: -f6)
 config="$test_home/.config/$app_id/config.json"
-keymap="$test_home/.local/share/$app_id/keymaps/Smoke.json"
+keymap="$test_home/.local/share/$app_id/keymaps/Smoke.tecloid-keymap"
 mkdir -p "$(dirname "$config")" "$(dirname "$keymap")"
 cp "$fixtures/config.v1.defaults.linux.json" "$config"
 cp "$fixtures/keymap.v1.json" "$keymap"

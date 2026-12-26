@@ -8,7 +8,7 @@ The quick actions menu lets you run any action available in the [action picker](
 
 Configure it on the **Quick actions** page of the keymap you have open for editing.
 
-You trigger quick actions through a popup, which you can [bind to open](#opening-quick-actions-popup) on any key combination.
+You trigger quick actions through a popup, which you can [bind to open](#open-popup) on any key combination.
 
 ## Editing the quick actions menu
 
@@ -32,7 +32,7 @@ Page tabs sit along the top of the **Quick actions** screen. Below them are two 
 - Reorder cells by dragging them with the mouse. You can also drag a cell onto another page — the two cells will swap places
 - Right-click a cell to open the context menu: **Copy**, **Cut**, **Paste**, and **Clear**. The same actions work from the keyboard with `Ctrl+C`, `Ctrl+X`, `Ctrl+V`, and `Delete` (see [keyboard navigation](./interface#keyboard-navigation)). Copy, cut, and paste work both within a page and across pages, carrying both the action and its label. Paste replaces the target cell's contents, and cut also clears the source cell
 
-## Opening the quick actions popup {#opening-quick-actions-popup}
+## Opening the quick actions popup {#open-popup}
 
 To display the quick actions popup, assign an action to open it to a rule, a layer key, or a quick action cell. These actions are under the "Tecloid" category:
 
