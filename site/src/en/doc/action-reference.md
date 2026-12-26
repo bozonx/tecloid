@@ -77,58 +77,102 @@ Prefix: `sys:`. Cross-platform system actions. Tecloid runs these through system
 The table lists limitations for Windows, KDE Plasma, GNOME, Cinnamon, and other environments using the generic X11 backend. Support in other Wayland environments may vary. You can also read about OS limitations on [OS Support and Limitations](./os-support).
 
 
-| Action                                               | Name                         | Limitations                                                                                         |
-| ---------------------------------------------------- | ---------------------------- | --------------------------------------------------------------------------------------------------- |
-| `sys:copy`                                           | Copy                         |                                                                                                     |
-| `sys:cut`                                            | Cut                          |                                                                                                     |
-| `sys:paste`                                          | Paste                        |                                                                                                     |
-| `sys:undo`                                           | Undo                         |                                                                                                     |
-| `sys:redo`                                           | Redo                         |                                                                                                     |
-| `sys:selectAll`                                      | Select all                   |                                                                                                     |
-| `sys:zoomIn`                                         | Zoom in                      |                                                                                                     |
-| `sys:zoomOut`                                        | Zoom out                     |                                                                                                     |
-| `sys:toggleComment`                                  | Toggle comment               |                                                                                                     |
-| `sys:moveWordLeft`                                   | Go to previous word          |                                                                                                     |
-| `sys:moveWordRight`                                  | Go to next word              |                                                                                                     |
-| `sys:selectWordLeft`                                 | Select to previous word      |                                                                                                     |
-| `sys:selectWordRight`                                | Select to next word          |                                                                                                     |
-| `sys:deleteWordBackward`                             | Delete previous word         |                                                                                                     |
-| `sys:deleteWordForward`                              | Delete next word             |                                                                                                     |
-| `sys:moveToDocumentStart`                            | Go to document start         |                                                                                                     |
-| `sys:moveToDocumentEnd`                              | Go to document end           |                                                                                                     |
-| `sys:switchWindow`                                   | Switch window                |                                                                                                     |
-| `sys:closeWindow`                                    | Close window                 |                                                                                                     |
-| `sys:minimizeWindow`                                 | Minimize window              |                                                                                                     |
-| `sys:maximizeWindow`                                 | Maximize window              |                                                                                                     |
-| `sys:maximizeWindowVertically`                       | Maximize window vertically   |                                                                                                     |
-| `sys:maximizeWindowHorizontally`                     | Maximize window horizontally |                                                                                                     |
-| `sys:tileWindowLeft`                                 | Tile window left             | Unavailable with the generic X11 backend.                                                           |
-| `sys:tileWindowRight`                                | Tile window right            | Unavailable with the generic X11 backend.                                                           |
-| `sys:tileWindowTop`                                  | Tile window top              | Unavailable on GNOME. Unavailable with the generic X11 backend.                                     |
-| `sys:tileWindowBottom`                               | Tile window bottom           | Unavailable on GNOME. Unavailable with the generic X11 backend.                                     |
-| `sys:keepWindowAbove`                                | Keep window above others     |                                                                                                     |
-| `sys:moveWindowToNextDesktop`                        | Move window to next desktop  | Unavailable on Windows.                                                                             |
-| `sys:showOverview`                                   | Show window overview         | Unavailable with the generic X11 backend.                                                           |
-| `sys:showAppLauncher`                                | Open application launcher    | Unavailable with the generic X11 backend.                                                           |
-| `sys:showClipboardHistory`                           | Show clipboard history       | On GNOME, Cinnamon, and with the generic X11 backend, requires a clipboard manager bound to Super+V. |
-| `sys:turnOffScreen`                                  | Turn off screen              |                                                                                                     |
-| `sys:switchToDesktopN` (N = 1…4)                     | Switch to desktop N          | Unavailable on Windows.                                                                             |
-| `sys:switchToKeyboardLayoutN` (in the list: N = 1…9) | Switch to keyboard layout N  | On Cinnamon and with the generic X11 backend, only layouts 1–4 are available.                       |
-| `sys:activateTaskManagerEntryN` (in the list: N = 1…9) | Activate taskbar item N    | Unavailable on Cinnamon and with the generic X11 backend.                                           |
+| Action                                                | Name                            | Limitations                                                                                         |
+| ----------------------------------------------------- | ------------------------------- | --------------------------------------------------------------------------------------------------- |
+| `sys:copy`                                            | Copy                            |                                                                                                     |
+| `sys:cut`                                             | Cut                             |                                                                                                     |
+| `sys:paste`                                           | Paste                           |                                                                                                     |
+| `sys:undo`                                            | Undo                            |                                                                                                     |
+| `sys:redo`                                            | Redo                            |                                                                                                     |
+| `sys:selectAll`                                       | Select all                      |                                                                                                     |
+| `sys:find`                                            | Find                            |                                                                                                     |
+| `sys:save`                                            | Save                            |                                                                                                     |
+| `sys:print`                                           | Print                           |                                                                                                     |
+| `sys:newTab`                                          | Open new tab                    |                                                                                                     |
+| `sys:closeTab`                                        | Close tab                       |                                                                                                     |
+| `sys:reopenClosedTab`                                 | Reopen closed tab               |                                                                                                     |
+| `sys:nextTab`                                         | Switch to next tab              |                                                                                                     |
+| `sys:previousTab`                                     | Switch to previous tab          |                                                                                                     |
+| `sys:zoomIn`                                          | Zoom in                         |                                                                                                     |
+| `sys:zoomOut`                                         | Zoom out                        |                                                                                                     |
+| `sys:zoomReset`                                       | Reset zoom                      |                                                                                                     |
+| `sys:toggleComment`                                   | Toggle comment                  |                                                                                                     |
+| `sys:moveWordLeft`                                    | Go to previous word             |                                                                                                     |
+| `sys:moveWordRight`                                   | Go to next word                 |                                                                                                     |
+| `sys:selectWordLeft`                                  | Select to previous word         |                                                                                                     |
+| `sys:selectWordRight`                                 | Select to next word             |                                                                                                     |
+| `sys:deleteWordBackward`                              | Delete previous word            |                                                                                                     |
+| `sys:deleteWordForward`                               | Delete next word                |                                                                                                     |
+| `sys:moveToLineStart`                                 | Go to line start                |                                                                                                     |
+| `sys:moveToLineEnd`                                   | Go to line end                  |                                                                                                     |
+| `sys:selectToLineStart`                               | Select to line start            |                                                                                                     |
+| `sys:selectToLineEnd`                                 | Select to line end              |                                                                                                     |
+| `sys:moveToDocumentStart`                             | Go to document start            |                                                                                                     |
+| `sys:moveToDocumentEnd`                               | Go to document end              |                                                                                                     |
+| `sys:switchWindow`                                    | Switch window                   |                                                                                                     |
+| `sys:closeWindow`                                     | Close window                    |                                                                                                     |
+| `sys:minimizeWindow`                                  | Minimize window                 |                                                                                                     |
+| `sys:maximizeWindow`                                  | Maximize window                 |                                                                                                     |
+| `sys:maximizeWindowVertically`                        | Maximize window vertically      |                                                                                                     |
+| `sys:maximizeWindowHorizontally`                      | Maximize window horizontally    |                                                                                                     |
+| `sys:tileWindowLeft`                                  | Tile window left                | Unavailable with the generic X11 backend.                                                           |
+| `sys:tileWindowRight`                                 | Tile window right               | Unavailable with the generic X11 backend.                                                           |
+| `sys:tileWindowTop`                                   | Tile window top                 | Unavailable on GNOME. Unavailable with the generic X11 backend.                                     |
+| `sys:tileWindowBottom`                                | Tile window bottom              | Unavailable on GNOME. Unavailable with the generic X11 backend.                                     |
+| `sys:keepWindowAbove`                                 | Keep window above others        |                                                                                                     |
+| `sys:moveWindowToNextDesktop`                         | Move window to next desktop     | Unavailable on Windows.                                                                             |
+| `sys:moveWindowToPreviousDesktop`                     | Move window to previous desktop | Unavailable on Windows.                                                                             |
+| `sys:moveWindowToNextScreen`                          | Move window to next screen      | Unavailable on Cinnamon and with the generic X11 backend.                                           |
+| `sys:moveWindowToPreviousScreen`                      | Move window to previous screen  | Unavailable on Cinnamon and with the generic X11 backend.                                           |
+| `sys:switchToNextDesktop`                             | Switch to next desktop          |                                                                                                     |
+| `sys:switchToPreviousDesktop`                         | Switch to previous desktop      |                                                                                                     |
+| `sys:showDesktop`                                     | Show desktop                    | Unavailable on GNOME.                                                                               |
+| `sys:showOverview`                                    | Show window overview            | Unavailable with the generic X11 backend.                                                           |
+| `sys:showAppLauncher`                                 | Open application launcher       | Unavailable with the generic X11 backend.                                                           |
+| `sys:showClipboardHistory`                            | Show clipboard history          | On GNOME, Cinnamon, and with the generic X11 backend, requires a clipboard manager bound to Super+V. |
+| `sys:turnOffScreen`                                   | Turn off screen                 |                                                                                                     |
+| `sys:lockSession`                                     | Lock screen                     |                                                                                                     |
+| `sys:switchToDesktopN` (in the list: N = 1…10)        | Switch to desktop N             | Unavailable on Windows.                                                                             |
+| `sys:switchToKeyboardLayoutN` (in the list: N = 1…10) | Switch to keyboard layout N     | On Cinnamon and with the generic X11 backend, only layouts 1–4 are available.                       |
+| `sys:moveWindowToDesktopN` (in the list: N = 1…10)    | Move window to desktop N        | Unavailable on Windows.                                                                             |
+| `sys:activateTaskManagerEntryN` (in the list: N = 1…10) | Activate taskbar item N       | On GNOME, items 1–9 are available. Unavailable on Cinnamon and with the generic X11 backend.        |
 
-### How Copy, Cut, and Paste work {#clipboard-actions}
+### How system wrappers work {#system-wrappers}
 
-Editing actions (`sys:copy`, `sys:cut`, `sys:paste`, `sys:undo`, `sys:redo`, `sys:selectAll`, `sys:toggleComment`, etc.) pick the right shortcut on the fly — taking into account the operating system, active keyboard layout, and active window.
+Unlike raw shortcuts such as `ControlLeft+KeyC`, system actions fall into three groups that adapt to your environment in different ways.
 
-#### Adapting to keyboard layouts and terminals
+#### Editing, tab, and zoom actions
 
-- **Non-standard layouts.** The letter key (`C`, `X`, `V`, `Z`, `A`, etc.) is matched to your active keyboard layout (for example, Dvorak or QWERTZ), so `sys:copy` and `sys:paste` work outside QWERTY too. If the active layout has no Latin letters (for example, Russian or Greek), Tecloid falls back to the standard physical QWERTY keys
-- **Terminals.** In terminals, standard `Ctrl` shortcuts control running programs (for example, `Ctrl+C` interrupts a command and `Ctrl+Z` suspends it), so Tecloid substitutes safe alternatives:
-  - **`sys:copy`** — sends `Ctrl+C` in regular windows. In Linux terminals it sends `Ctrl+Shift+C`, and in Konsole, Yakuake, and Windows terminals it sends `Ctrl+Insert` to avoid interrupting a running program when nothing is selected. The same shortcut (`Ctrl+Insert`) is used on Linux if the active window cannot be detected
-  - **`sys:cut` and `sys:selectAll`** — send `Ctrl+X` and `Ctrl+A` in regular windows, and `Ctrl+Shift+X` and `Ctrl+Shift+A` in terminals
-  - **`sys:paste`** — sends `Ctrl+V` in regular windows. On Linux, it follows the **Paste shortcut** setting (**Settings → Mapper → Text input**): in **Automatic** mode, regular windows receive `Ctrl+V` and terminals receive `Ctrl+Shift+V` (you can set a separate shortcut for terminals if needed, such as `Shift+Insert`). In Windows terminals it sends `Ctrl+V`
-  - **`sys:undo`, `sys:redo`, and `sys:toggleComment`** — ignored in terminals so control signals (such as `Ctrl+Z`) aren't triggered by mistake
-- **Integrated terminals in editors and IDEs** (VS Code, JetBrains IDEs, etc.) belong to the editor's own window, so Tecloid sees them as a regular window and sends standard `Ctrl+C` / `Ctrl+V`
+`sys:copy`, `sys:cut`, `sys:paste`, `sys:undo`, `sys:redo`, `sys:selectAll`, `sys:find`, `sys:save`, `sys:print`, `sys:newTab`, `sys:closeTab`, `sys:reopenClosedTab`, `sys:nextTab`, `sys:previousTab`, `sys:zoomIn`, `sys:zoomOut`, `sys:zoomReset`, and `sys:toggleComment` pick the right shortcut on the fly — taking into account the operating system, active keyboard layout, and active window:
+
+- **Non-standard layouts.** The letter or symbol key (`C`, `X`, `V`, `Z`, `A`, `F`, `S`, `/`, `=`, `-`, etc.) is matched to your active keyboard layout (for example, Dvorak or QWERTZ; `sys:zoomIn` looks for `=` or `+`, which matters on QWERTZ). If the active layout has no Latin letters (for example, Russian or Greek), Tecloid falls back to the standard physical QWERTY keys
+- **OS differences.** For example, `sys:redo` sends `Ctrl+Shift+Z` on Linux and `Ctrl+Y` on Windows; tab switching (`sys:nextTab` / `sys:previousTab`) uses `Ctrl+PageDown` / `Ctrl+PageUp` in regular windows and Linux terminals, and `Ctrl+Tab` / `Ctrl+Shift+Tab` in Windows terminals
+- **Terminals.** In terminals, standard `Ctrl` shortcuts control running programs (`Ctrl+C` interrupts a command, `Ctrl+Z` suspends it, `Ctrl+S` stops output), so Tecloid substitutes safe alternatives:
+  - **`sys:cut`, `sys:selectAll`, `sys:find`, `sys:newTab`, and `sys:closeTab`** — send `Ctrl+…` in regular windows and `Ctrl+Shift+…` in terminals
+  - **`sys:undo`, `sys:redo`, `sys:save`, `sys:print`, `sys:reopenClosedTab`, and `sys:toggleComment`** — ignored in terminals so control signals or unintended terminal actions aren't triggered by mistake
+  - **`sys:zoomIn`, `sys:zoomOut`, and `sys:zoomReset`** — sent the same way in all windows
+  - **`sys:copy` and `sys:paste`** — follow dedicated shortcut rules (see below)
+- **Integrated terminals in editors and IDEs** (VS Code, JetBrains IDEs, etc.) belong to the editor's own window, so Tecloid sees them as a regular window and sends standard shortcuts
+
+#### Text navigation and window switching
+
+`sys:moveWordLeft/Right`, `sys:selectWordLeft/Right`, `sys:deleteWordBackward/Forward`, `sys:moveToLineStart/End`, `sys:selectToLineStart/End`, `sys:moveToDocumentStart/End`, and `sys:switchWindow` resolve to OS-standard chords (such as `Ctrl+ArrowLeft` or `Alt+Tab`). They are compiled like ordinary key chords, so `holdModifiers` works with them — for example, `sys:switchWindow` keeps `Alt` held while the layer modifier stays pressed, and repeating `sys:moveWordLeft` keeps `Ctrl` held.
+
+#### Window manager and desktop actions
+
+Window, workspace, display, and layout actions (`sys:closeWindow`, `sys:tileWindow*`, `sys:switchToDesktopN`, `sys:switchToKeyboardLayoutN`, `sys:showOverview`, `sys:lockSession`, etc.) are invoked directly through OS and desktop APIs — D-Bus / `kglobalaccel` on KDE Plasma, the Shell extension on GNOME, EWMH/XKB on X11, and Win32 on Windows (falling back to system shortcuts only where no direct API exists). Because of this, they don't depend on the active keyboard layout and generally work even if you've rebound or disabled the desktop's default hotkeys.
+
+One exception is `sys:showClipboardHistory`: on desktop environments without a built-in clipboard history backend (GNOME, Cinnamon, generic X11), it sends `Super+V`.
+
+### Copy, Cut, and Paste {#clipboard-actions}
+
+Clipboard actions (`sys:copy`, `sys:cut`, `sys:paste`) have two additional behaviors.
+
+#### Shortcut selection in terminals and when pasting
+
+- **`sys:copy`** — sends `Ctrl+C` in regular windows. In Linux terminals it sends `Ctrl+Shift+C`, and in Konsole, Yakuake, and Windows terminals it sends `Ctrl+Insert` to avoid interrupting a running program when nothing is selected. The same shortcut (`Ctrl+Insert`) is used on Linux if the active window cannot be detected
+- **`sys:cut`** — sends `Ctrl+X` in regular windows, and `Ctrl+Shift+X` in terminals
+- **`sys:paste`** — sends `Ctrl+V` in regular windows. On Linux, it follows the **Paste shortcut** setting (**Settings → Mapper → Text input**): in **Automatic** mode, regular windows receive `Ctrl+V` and terminals receive `Ctrl+Shift+V` (you can set a separate shortcut for terminals if needed, such as `Shift+Insert`). In Windows terminals it sends `Ctrl+V`
 
 #### Waiting for clipboard updates after Copy and Cut
 
