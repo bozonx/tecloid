@@ -254,17 +254,23 @@ call("ShowLayerHint", "(su)", "null", 6)
                 raise StepFailed(f"timed out waiting for {description}")
             time.sleep(0.3)
 
+    def settings_focused():
+        window = bridge_snapshot().get("window")
+        return bool(window and window["appId"] == APP_ID)
+
+    def hide_fallback_settings():
+        # Vanilla GNOME can start in the overview, where Snapshot has no focused window.
+        vm.qmp.tap("esc")
+        wait_for("settings fallback without a tray host", settings_focused)
+        guest("hide-settings")
+        wait_for("settings to lose focus after hiding", lambda: not settings_focused())
+
     def tray_recovery():
         def disable_host():
             vm.ssh(f"gnome-extensions disable {shlex.quote(tray_host)}")
             wait_for("tray host to disappear", lambda: "false" in vm.ssh(
                 "busctl --user call org.freedesktop.DBus /org/freedesktop/DBus "
                 "org.freedesktop.DBus NameHasOwner s org.kde.StatusNotifierWatcher"))
-
-        def settings_focused():
-            output = vm.ssh(f"DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/$(id -u)/bus {BRIDGE}Snapshot true")
-            window = json.loads(ast.literal_eval(output.strip())[0])["window"]
-            return window and window["appId"] == "dev.bozonx.tecloid"
 
         def restore_host():
             pid = vm.ssh("pgrep -u $(id -u) -x tecloid").strip()
@@ -448,13 +454,14 @@ call("ShowLayerHint", "(su)", "null", 6)
         return "us→ru→us; workspace 1→2→1 via mapper sys: actions"
 
     def bridge_recovery():
-        pid_command = "pgrep -u $(id -u) -x tecloid"
+        pid_command = "pgrep -o -u $(id -u) -x tecloid"
         pid = vm.ssh(pid_command).strip()
         if bridge_snapshot()["workspace"] != 0:
             raise StepFailed("bridge recovery requires starting on workspace 1")
         log = f"{GUEST}/app.log"
         # Only inspect messages written after the baseline actions.
         first_line = int(vm.ssh(f"wc -l < {log}")) + 1
+        since = vm.ssh("date +%s.%6N").strip()
 
         def bridge_available():
             return vm.ssh(
@@ -467,7 +474,9 @@ call("ShowLayerHint", "(su)", "null", 6)
             wait_for("GNOME bridge to disappear", lambda: not bridge_available())
             vm.qmp.tap("1")
             wait_for("Tecloid to report the missing GNOME Action method", lambda: vm.ssh(
-                f"tail -n +{first_line} {log} | "
+                # Native autostart can send stderr to the journal instead of app.log.
+                f"{{ tail -n +{first_line} {log}; "
+                f"journalctl --user --no-pager -o cat --since=@{since} _PID={pid}; }} | "
                 "awk '/action-failed: org[.]gnome[.]Shell[.]Action failed:.*(UnknownMethod|UnknownObject|UnknownInterface)/'"),
                 timeout=10)
         finally:
@@ -530,9 +539,8 @@ call("ShowLayerHint", "(su)", "null", 6)
                 step("shell-hints", shell_hints)
                 if tray_host:
                     step("tray-host-lifecycle", tray_recovery)
-                elif (bridge_snapshot().get("window") or {}).get("appId") == APP_ID:
-                    # With no tray host, startup leaves Settings above test receivers.
-                    step("hide-fallback-settings", guest, "hide-settings")
+                else:
+                    step("hide-fallback-settings", hide_fallback_settings)
                 if args.examples:
                     step("editor-smoke", ui_example, "editor")
                     step("interactions", ui_example, "interactions")

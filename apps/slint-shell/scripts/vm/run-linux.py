@@ -692,7 +692,7 @@ def main():
                         f"{GUEST}/{previous.name}", fatal=True)
         else:
             report.step("install", install, fatal=True)
-        report.step("installed-files", check_install, fatal=True)
+            report.step("installed-files", check_install, fatal=True)
         if args.manual:
             report.step("application-menu", vm.ssh,
                         "systemd-run --user --wait --pipe kbuildsycoca6 --noincremental",
@@ -707,6 +707,8 @@ def main():
             if previous:
                 report.step("previous-release", previous_release, fatal=True)
                 report.step("upgrade-from-previous", upgrade_from_previous, fatal=True)
+                # Older releases need not ship every file in the current package.
+                report.step("installed-files", check_install, fatal=True)
             report.step("start-without-input", start_without_permissions)
             report.step("keymap-loaded", guest, f"check-keymap --device {shlex.quote(state['device'])}", fatal=True, requires=("start-without-input",))
             report.step("tray-item", guest, "tray")

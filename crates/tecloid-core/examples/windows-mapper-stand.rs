@@ -66,7 +66,8 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     }
     let mut crash_probe = CrashProbe(None);
     let mut last_request = Instant::now();
-    while last_request.elapsed() < Duration::from_secs(600) {
+    // Full VM runs finish the desktop popup checks before sending mapper commands.
+    while last_request.elapsed() < Duration::from_secs(3600) {
         let request = fs::read(directory.join("request.json"))
             .ok()
             .and_then(|raw| serde_json::from_slice::<Value>(&raw).ok());
