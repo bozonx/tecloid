@@ -329,6 +329,112 @@ pub fn validate_catalog(
     Ok(())
 }
 
+/// Reject catalog entries and `Locale.text()` handlers that are no longer used.
+pub fn validate_no_orphans(
+    entries: &[Entry],
+    slint: &[(&str, &str)],
+    rust_messages: &[(&str, &str)],
+    rust_ids: &str,
+    rust_source: &str,
+    locale: &str,
+) -> Result<(), String> {
+    let mut used = BTreeSet::new();
+    for (_, text) in slint {
+        let ts = tokens(text)?;
+        for (i, window) in ts.windows(3).enumerate() {
+            if window
+                != [
+                    Token::Symbol('@'),
+                    Token::Word("tr".into()),
+                    Token::Symbol('('),
+                ]
+            {
+                continue;
+            }
+            let at = i + 3;
+            let Some(Token::String(first)) = ts.get(at) else {
+                continue;
+            };
+            let (context, source) = if ts.get(at + 1) == Some(&Token::Symbol('='))
+                && ts.get(at + 2) == Some(&Token::Symbol('>'))
+            {
+                let Some(Token::String(source)) = ts.get(at + 3) else {
+                    continue;
+                };
+                (first.clone(), source.clone())
+            } else {
+                (String::new(), first.clone())
+            };
+            used.insert((context, source));
+        }
+    }
+    for (_, source) in rust_messages {
+        used.insert((String::new(), (*source).to_owned()));
+    }
+    for entry in entries {
+        if !used.contains(&(entry.context.clone(), entry.source.clone())) {
+            return Err(format!(
+                "unused translation: ({:?}, {:?})",
+                entry.context, entry.source
+            ));
+        }
+    }
+
+    let id_tokens = tokens(rust_ids)?;
+    let mut emitted: BTreeSet<String> = id_tokens
+        .iter()
+        .filter_map(|token| match token {
+            Token::String(id) if !id.is_empty() => Some(id.clone()),
+            _ => None,
+        })
+        .collect();
+    let referenced_words: BTreeSet<&str> = id_tokens
+        .iter()
+        .filter_map(|token| match token {
+            Token::Word(word) => Some(word.as_str()),
+            _ => None,
+        })
+        .collect();
+    for window in tokens(rust_source)?.windows(7) {
+        if let [
+            Token::Word(kw),
+            Token::Word(name),
+            Token::Symbol(':'),
+            Token::Symbol('&'),
+            Token::Word(ty),
+            Token::Symbol('='),
+            Token::String(value),
+        ] = window
+            && kw == "const"
+            && ty == "str"
+            && referenced_words.contains(name.as_str())
+            && !value.is_empty()
+        {
+            emitted.insert(value.clone());
+        }
+    }
+    let handlers: BTreeSet<_> = tokens(locale)?
+        .windows(6)
+        .filter_map(|w| match w {
+            [
+                Token::Word(object),
+                Token::Symbol('.'),
+                Token::Word(property),
+                Token::Symbol('='),
+                Token::Symbol('='),
+                Token::String(id),
+            ] if object == "m" && property == "id" && !id.is_empty() => Some(id.clone()),
+            _ => None,
+        })
+        .collect();
+    for id in handlers {
+        if !emitted.contains(&id) {
+            return Err(format!("unused Locale.text handler: {id:?}"));
+        }
+    }
+    Ok(())
+}
+
 /// Core metadata must retain a translatable label for every built-in macro.
 pub fn validate_builtin_macros(core: &str, locale: &str, entries: &[Entry]) -> Result<(), String> {
     let args: BTreeSet<_> = tokens(locale)?
@@ -653,6 +759,35 @@ mod tests {
             )
             .unwrap_err()
             .contains("handler")
+        );
+    }
+
+    #[test]
+    fn orphan_check_rejects_unused_translations_and_handlers() {
+        let slint = [("test.slint", "@tr(\"Hello {}\", name)")];
+        let rust_source = "pub const SAVED_ID: &str = \"saved\";";
+        let rust_ids = "SAVED_ID | \"error\"";
+        let locale = "if m.id == \"saved\" {} if m.id == \"error\" {} if m.id == \"\" {}";
+        assert!(
+            validate_no_orphans(&[entry()], &slint, &[], rust_ids, rust_source, locale).is_ok()
+        );
+
+        assert!(
+            validate_no_orphans(&[entry()], &[], &[], rust_ids, rust_source, locale)
+                .unwrap_err()
+                .contains("unused translation")
+        );
+        assert!(
+            validate_no_orphans(
+                &[entry()],
+                &slint,
+                &[],
+                rust_ids,
+                rust_source,
+                "if m.id == \"stale\" {}"
+            )
+            .unwrap_err()
+            .contains("unused Locale.text handler")
         );
     }
 }

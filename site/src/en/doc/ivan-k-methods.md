@@ -18,7 +18,7 @@ These methods grew out of rethinking existing approaches to computer control, te
 
 - **Constant right-hand travel** between the mouse, the right side of the keyboard, and the arrow cluster while editing text or triggering shortcuts
 - **Inefficient, inconsistent shortcuts** across operating systems, desktop environments, and work apps, along with differing modifier keys across platforms (for example, `Meta` is called `Super`, `Win`, or `Command` depending on the OS, and its shortcuts differ across platforms)
-- **Different symbol placement across language layouts** — punctuation, brackets, and markup symbols. For example, `#` (used for Markdown headings) is missing from several layouts, forcing you to switch to English and back just to type it. Even closely related layouts like English and Spanish QWERTY place symbols in very different positions
+- **Different symbol placement across language layouts** — punctuation, brackets, and other symbols are located on different keys even in similar layouts, such as English and Spanish QWERTY. And some layouts may be missing certain symbols altogether — a prime example is `#`, used for Markdown headings, which forces you to switch to the English layout and back just to type it
 - **Having to memorize rarely used shortcuts** with no quick way to pick the action visually
 
 The Left Hand Control keymap was created to solve these and many other problems.

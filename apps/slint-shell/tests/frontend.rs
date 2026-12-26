@@ -332,8 +332,11 @@ fn library_refresh_handles_corrupt_files_and_disk_failure() {
 
         // A corrupt file is an error row, and an older refresh cannot overwrite
         // the metadata from a newer request.
-        let library_path = document.read().paths().keymaps_dir();
-        let path = library_path.join("Draft regression.json");
+        let path = document
+            .read()
+            .paths()
+            .keymap_path("Draft regression")
+            .unwrap();
         let original = std::fs::read_to_string(&path).unwrap();
         std::fs::write(&path, "not json").unwrap();
         library.invoke_refresh();

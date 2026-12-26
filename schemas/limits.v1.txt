@@ -1,6 +1,6 @@
 max idLength 64
 max items 10000
-max keymapNameBytes 250
+max keymapNameBytes 240
 max keymapNameChars 128
 max macroDepth 10
 max macroSteps 1000

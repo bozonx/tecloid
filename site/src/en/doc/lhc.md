@@ -2,7 +2,7 @@
 title: Left Hand Control Keymap
 description: An introduction to the Left Hand Control keymap by Ivan K.
 ---
-# Left Hand Control Keymap {#left-hand-control}
+# Left Hand Control Keymap
 
 Author: Ivan K.
 
@@ -10,7 +10,7 @@ The name Left Hand Control (LHC for short) speaks for itself — it is a keymap 
 
 Left Hand Control is a complete rethink of how you work with a keyboard — specifically, everything that is *not* typing text. That is the boundary of LHC: it handles shortcuts, layers, symbols, macros, and actions, not text-entry layouts. As a result, Left Hand Control is fully compatible with touch typing, ergonomic layouts like Dvorak and Colemak, and any keyboard layout for any language.
 
-Please read the recommendations for [getting started with LHC](./lhc-recommendations#getting-started). That page also includes a suggested [LHC learning plan](./lhc-recommendations#learning-plan). You can also inspect the [JSON](https://github.com/bozonx/tecloid/blob/main/crates/tecloid-core/assets/lhc1.json) for this keymap.
+Please read the recommendations for [getting started with LHC](./lhc-recommendations#getting-started). That page also includes a suggested [LHC learning plan](./lhc-recommendations#learning-plan). You can also inspect the [JSON](https://github.com/bozonx/tecloid/blob/main/crates/tecloid-core/assets/lhc1.tecloid-keymap) for this keymap.
 
 ## Goals of Left Hand Control {#goals}
 
@@ -22,7 +22,7 @@ The main goals were:
 - **Rework inefficient operating-system shortcuts** that cause great modern OS features, such as virtual desktops, to go unused.
 - **Provide a set of text-editing macros** that replace awkward standard shortcuts requiring you to reach for the arrow cluster. Even better, these text macros turn the simplest text editor — or even a browser input field — into a power editor.
 - **Standardize symbol placement** on dedicated layers so symbols always live in the exact same positions regardless of the active keyboard layout.
-- **Build a keymap** that works well on **both traditional and split keyboards**. LHC works great on any keyboard, though [peak comfort](./lhc-recommendations#keyboard-recommendations) comes from split keyboards or traditional boards with a short spacebar.
+- **Build a keymap** that works well on **both traditional and split keyboards**. LHC works great on any keyboard, though [peak comfort](./lhc-recommendations#keyboards) comes from split keyboards or traditional boards with a short spacebar.
 - Make [**virtual desktops**](#virtual-desktops) effortless and genuinely useful in everyday work.
 
 All of this boosts efficiency. Just as importantly, LHC cuts down the fatigue that builds up over a long day at the computer from tiny moments of friction every time you hit an obstacle, such as:

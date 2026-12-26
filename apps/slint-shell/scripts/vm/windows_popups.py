@@ -214,7 +214,8 @@ def check_popups(vm, ps, report, extended=False):
         for popup, key, piece in (
             ("emoji", "r", "🤨"),
             ("emoji", "t", "💪"),
-            ("emoji", "a", "👀"),
+            # The fixture maps A to B or C before the popup sees it.
+            ("emoji", "x", "👀"),
             ("quick", "e", "Have a nice day!"),
         ):
             before = count("t2_shown", popup)
@@ -234,18 +235,25 @@ def check_popups(vm, ps, report, extended=False):
             except (StepFailed, ValueError):
                 return {}
 
-        def exact_text(expected):
+        def active_state():
             current = state()
-            if current.get("active") and current.get("text", "").rstrip("\r\n") == expected:
-                return current
-            return None
+            return current if current.get("active") else None
+
+        def exact_text(expected):
+            current = active_state()
+            return current if current and current.get("text", "").rstrip("\r\n") == expected else None
 
         probe.reset()
         clipboard = probe.receiver("clipboard-formats", seed=True)["clipboard"]
         if not all(clipboard.values()):
             raise StepFailed(f"Clipboard fixture is incomplete: {clipboard}")
         probe.command("receiver", "notepad", wait_response=False, fresh_document=True)
+        completed = False
         try:
+            initial = wait_for("owned Notepad in the foreground", 45, active_state)
+            if initial.get("text", "").rstrip("\r\n"):
+                # Modern Notepad may activate a restored tab before opening the test file.
+                vm.qmp.tap("ctrl-n")
             wait_for("empty Notepad document", 45, lambda: exact_text(""))
             expected = "?!:#; "
             vm.qmp.type_ascii(expected)
@@ -277,14 +285,20 @@ def check_popups(vm, ps, report, extended=False):
             if restored != clipboard:
                 raise StepFailed(f"Clipboard formats changed after popup paste: {restored}")
             vm.qmp.screendump(vm.logs / "popup-notepad-snippets.png")
+            completed = True
         except StepFailed:
             (vm.logs / "popup-notepad-failure.json").write_text(
                 json.dumps(state(), ensure_ascii=False, indent=2))
             vm.qmp.screendump(vm.logs / "popup-notepad-failure.png")
             raise
         finally:
-            probe.receiver("notepad-close")
-            probe.reset()
+            try:
+                probe.receiver("notepad-close")
+                probe.reset()
+            except (StepFailed, subprocess.SubprocessError, OSError) as error:
+                if completed:
+                    raise
+                report.skip("popup-notepad-cleanup", str(error))
         return "exact emoji and repeated snippets in Notepad; font, focus, typing and rich clipboard verified"
 
     def keymap_remap_restart():

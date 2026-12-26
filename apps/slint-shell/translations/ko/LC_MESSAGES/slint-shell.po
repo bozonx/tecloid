@@ -17,12 +17,6 @@ msgstr "작업이 저장되었습니다"
 msgid "Cancel"
 msgstr "취소"
 
-msgid "Increase"
-msgstr "늘리기"
-
-msgid "Decrease"
-msgstr "줄이기"
-
 msgid "Configuration loaded: {n} rule"
 msgid_plural "Configuration loaded: {n} rules"
 msgstr[0] "구성을 불러왔습니다: 규칙 {n}개"
@@ -30,9 +24,6 @@ msgstr[0] "구성을 불러왔습니다: 규칙 {n}개"
 msgid "Configuration saved: {n} rule"
 msgid_plural "Configuration saved: {n} rules"
 msgstr[0] "구성을 저장했습니다: 규칙 {n}개"
-
-msgid "Configuration unavailable: {}"
-msgstr "구성을 사용할 수 없음: {}"
 
 msgid "Delay: an integer from 1 to 10000 ms"
 msgstr "지연: 1~10000ms의 정수"
@@ -49,17 +40,8 @@ msgstr "{}/{}"
 msgid "Enter non-empty text"
 msgstr "비어 있지 않은 텍스트를 입력하세요"
 
-msgid "Key {} only has conditional or layer rules; edit it in the full editor"
-msgstr "키 {}에는 조건부 또는 레이어 규칙만 있습니다. 전체 편집기에서 편집하세요"
-
 msgid "Keyboard"
 msgstr "키보드"
-
-msgid "Keyboard device"
-msgstr "키보드 장치"
-
-msgid "Keyboard layout"
-msgstr "키보드 레이아웃"
 
 msgid "Load a valid configuration before starting the mapper"
 msgstr "매퍼를 시작하기 전에 유효한 구성을 불러오세요"
@@ -67,17 +49,11 @@ msgstr "매퍼를 시작하기 전에 유효한 구성을 불러오세요"
 msgid "Mapper is running"
 msgstr "매퍼가 실행 중입니다"
 
-msgid "Mapper is running: {}"
-msgstr "매퍼 실행 중: {}"
-
 msgid "Mapper is starting…"
 msgstr "매퍼를 시작하는 중입니다…"
 
 msgid "Mapper is stopped"
 msgstr "매퍼가 중지되었습니다"
-
-msgid "Mapper is stopped: {}"
-msgstr "매퍼가 중지되었습니다: {}"
 
 msgid "Quick actions"
 msgstr "빠른 작업"
@@ -94,41 +70,14 @@ msgstr "Tecloid 열기"
 msgid "Mapper on / off"
 msgstr "매퍼 켜기/끄기"
 
-msgid "Switch to desktop {n}"
-msgstr "데스크톱 {n}(으)로 전환"
-
 msgid "Save"
 msgstr "저장"
-
-msgid "Changes applied, but the mapper was not updated: {}"
-msgstr "변경 사항이 적용되었지만 매퍼가 업데이트되지 않았습니다: {}"
-
-msgid "Select a key to assign an action."
-msgstr "작업을 할당하려면 키를 선택하세요."
 
 msgid "Select an input device in the settings"
 msgstr "설정에서 입력 장치를 선택하세요"
 
 msgid "Select a system action"
 msgstr "시스템 작업 선택"
-
-msgid "Spell popup process unavailable: {}"
-msgstr "Spell 팝업 프로세스를 사용할 수 없습니다: {}"
-
-msgid "Spell worker is not running"
-msgstr "Spell 작업 프로세스가 실행되고 있지 않습니다"
-
-msgid "Spell worker is restarting"
-msgstr "Spell 작업 프로세스를 다시 시작하는 중입니다"
-
-msgid "Spell worker: restart limit exceeded (3 per minute)"
-msgstr "Spell 작업 프로세스: 재시작 한도를 초과했습니다(분당 3회)"
-
-msgid "Spell worker: {}"
-msgstr "Spell 작업 프로세스: {}"
-
-msgid "Stop capture"
-msgstr "캡처 중지"
 
 msgid "System"
 msgstr "시스템"
@@ -160,15 +109,6 @@ msgstr "다크"
 msgid "Light"
 msgstr "라이트"
 
-msgid "Refresh devices"
-msgstr "장치 새로 고침"
-
-msgid "Mouse device path"
-msgstr "마우스 장치 경로"
-
-msgid "General"
-msgstr "일반"
-
 msgid "Appearance"
 msgstr "모양"
 
@@ -177,9 +117,6 @@ msgstr "언어"
 
 msgid "Automatic"
 msgstr "자동"
-
-msgid "Key behavior"
-msgstr "키 동작"
 
 msgid "Game mode"
 msgstr "게임 모드"
@@ -202,9 +139,6 @@ msgstr "설정 디렉토리: {}"
 msgid "Keymaps directory: {}"
 msgstr "Keymap 디렉토리: {}"
 
-msgid "Save settings"
-msgstr "설정 저장"
-
 msgid "Settings saved"
 msgstr "설정이 저장되었습니다"
 
@@ -217,41 +151,11 @@ msgstr "규칙"
 msgid "Remove"
 msgstr "제거"
 
-msgid "Move up"
-msgstr "위로 이동"
-
-msgid "Move down"
-msgstr "아래로 이동"
-
 msgid "Enabled"
 msgstr "활성화됨"
 
-msgid "Trigger key"
-msgstr "트리거 키"
-
 msgid "Tap action"
 msgstr "탭 시 동작"
-
-msgid "Layout conditions (comma separated)"
-msgstr "레이아웃 조건(쉼표로 구분)"
-
-msgid "App whitelist (comma separated)"
-msgstr "앱 허용 목록(쉼표로 구분)"
-
-msgid "App blacklist (comma separated)"
-msgstr "앱 블랙리스트(쉼표로 구분)"
-
-msgid "Isolate"
-msgstr "격리"
-
-msgid "Hold for"
-msgstr "누르고 있는 시간"
-
-msgid "Swallow tap"
-msgstr "짧게 누르기 차단"
-
-msgid "Swallow hold"
-msgstr "길게 누르기 차단"
 
 msgid "New layer name"
 msgstr "새 레이어 이름"
@@ -259,32 +163,17 @@ msgstr "새 레이어 이름"
 msgid "Create layer"
 msgstr "레이어 생성"
 
-msgid "Rules and triggers"
-msgstr "규칙 및 트리거"
-
-msgid "Define how physical keys activate layers or run actions."
-msgstr "물리적 키가 레이어를 활성화하거나 작업을 실행하는 방법을 정의합니다."
-
 msgid "Add rule"
 msgstr "규칙 추가"
 
 msgid "Not set"
 msgstr "설정되지 않음"
 
-msgid "Layer (hold)"
-msgstr "레이어(길게 누르기)"
-
 msgid "Double-tap action"
 msgstr "두 번 탭 시 동작"
 
-msgid "Hold button"
-msgstr "길게 누르는 버튼"
-
 msgid "Default"
 msgstr "기본"
-
-msgid "Advanced"
-msgstr "고급"
 
 msgid "Choose key"
 msgstr "키 선택"
@@ -300,15 +189,6 @@ msgstr "고급 규칙 옵션"
 
 msgid "Choose action"
 msgstr "작업 선택"
-
-msgid "Ignore"
-msgstr "무시"
-
-msgid "On"
-msgstr "켜짐"
-
-msgid "Off"
-msgstr "꺼짐"
 
 msgid "Clear"
 msgstr "지우기"
@@ -340,14 +220,8 @@ msgstr "추가 키"
 msgid "Edit"
 msgstr "편집"
 
-msgid "Rename layer"
-msgstr "레이어 이름 바꾸기"
-
 msgid "Duplicate layer"
 msgstr "레이어 복제"
-
-msgid "Edit layer key"
-msgstr "레이어 키 수정"
 
 msgid "Name"
 msgstr "이름"
@@ -355,17 +229,11 @@ msgstr "이름"
 msgid "Description"
 msgstr "설명"
 
-msgid "Transparent"
-msgstr "투명"
-
 msgid "Swallow"
 msgstr "차단"
 
 msgid "Action"
 msgstr "동작"
-
-msgid "Action code"
-msgstr "액션 코드"
 
 msgid "Enter a layer name"
 msgstr "레이어 이름을 입력하세요"
@@ -375,9 +243,6 @@ msgstr "Keymap 이름을 입력하세요"
 
 msgid "Enter a key code"
 msgstr "키 코드를 입력하세요"
-
-msgid "Native"
-msgstr "기본 동작"
 
 msgid "Layer saved"
 msgstr "레이어가 저장되었습니다"
@@ -466,17 +331,11 @@ msgstr "시작"
 msgid "Custom keymap"
 msgstr "맞춤 Keymap"
 
-msgid "Base keyboard"
-msgstr "기본 키보드"
-
 msgid "Copy path"
 msgstr "경로 복사"
 
 msgid "In development features"
 msgstr "개발 중인 기능"
-
-msgid "Create a layer to assign its keys, or edit the base keyboard."
-msgstr "키를 할당할 레이어를 생성하거나 기본 키보드를 편집하세요."
 
 msgid "Running"
 msgstr "실행 중"
@@ -493,29 +352,14 @@ msgstr "Keymap 선택"
 msgid "Keymap changed on disk; select it again"
 msgstr "디스크에서 Keymap이 변경되었습니다. 다시 선택하세요"
 
-msgid "Any game mode"
-msgstr "모든 게임 모드"
-
 msgid "Game mode on"
 msgstr "게임 모드 켜짐"
 
 msgid "Game mode off"
 msgstr "게임 모드 꺼짐"
 
-msgid "System keyboard layouts (comma separated)"
-msgstr "시스템 키보드 레이아웃(쉼표로 구분)"
-
-msgid "Applications (comma separated)"
-msgstr "애플리케이션(쉼표로 구분)"
-
 msgid "Active"
 msgstr "활성"
-
-msgid "Editing · unsaved"
-msgstr "수정 중 · 저장되지 않음"
-
-msgid "Editing"
-msgstr "편집"
 
 msgid "Activate"
 msgstr "활성화"
@@ -523,20 +367,8 @@ msgstr "활성화"
 msgid "Delete keymap?"
 msgstr "Keymap을 삭제하시겠습니까?"
 
-msgid "Keymap details"
-msgstr "Keymap 세부정보"
-
-msgid "Do not use when"
-msgstr "다음 경우에는 사용 안 함"
-
-msgid "The keymap file will be deleted. This cannot be undone."
-msgstr "Keymap 파일이 삭제됩니다. 이 작업은 취소할 수 없습니다."
-
 msgid "Duplicate…"
 msgstr "복제…"
-
-msgid "Edit keymap"
-msgstr "Keymap 편집"
 
 msgid "New keymap"
 msgstr "새 Keymap"
@@ -564,12 +396,6 @@ msgstr "활성화"
 
 msgid "Single: the keymap you make active works everywhere."
 msgstr "단일: 활성화한 Keymap이 모든 곳에서 작동합니다."
-
-msgid "Not used in automatic mode"
-msgstr "자동 모드에서는 사용되지 않습니다"
-
-msgid "Rename…"
-msgstr "이름 바꾸기…"
 
 msgid "Save and continue"
 msgstr "저장하고 계속"
@@ -606,26 +432,11 @@ msgstr "{}(복사본)"
 msgid "“{}” has unsaved changes. Save them before switching?"
 msgstr "“{}”에 저장되지 않은 변경 사항이 있습니다. 전환하기 전에 저장하시겠습니까?"
 
-msgid "Keymap mode"
-msgstr "Keymap 모드"
-
-msgid "Create keymap"
-msgstr "Keymap 만들기"
-
 msgid "Empty"
 msgstr "비어 있음"
 
 msgid "Empty keymap"
 msgstr "빈 Keymap"
-
-msgid "Previously selected: {}"
-msgstr "이전에 선택됨: {}"
-
-msgid "Current value"
-msgstr "현재 값"
-
-msgid "Capture key"
-msgstr "키 캡처"
 
 msgid "Press and release a key (including modifiers or Escape)."
 msgstr "키를 눌렀다가 놓으세요(보조 키 또는 Escape 포함)."
@@ -633,17 +444,11 @@ msgstr "키를 눌렀다가 놓으세요(보조 키 또는 Escape 포함)."
 msgid "Press a key or shortcut, then release all keys to finish capture."
 msgstr "키 또는 키 조합을 누른 다음 모든 키에서 손을 떼면 캡처가 완료됩니다."
 
-msgid "Choose a valid key or action."
-msgstr "유효한 키나 작업을 선택하세요."
-
 msgid "Search keys and actions"
 msgstr "키 및 작업 검색"
 
 msgid "Search keys"
 msgstr "키 검색"
-
-msgid "Hold action"
-msgstr "길게 누르기 동작"
 
 msgid "Macro step"
 msgstr "매크로 단계"
@@ -685,14 +490,8 @@ msgstr "컨트롤 키"
 msgid "Navigation and numpad"
 msgstr "탐색 및 숫자 패드"
 
-msgid "F1–F24"
-msgstr "F1–F24"
-
 msgid "Media and launch"
 msgstr "미디어 및 실행"
-
-msgid "System and laptop"
-msgstr "시스템 및 노트북"
 
 msgid "Mouse"
 msgstr "마우스"
@@ -717,9 +516,6 @@ msgstr "KDE"
 
 msgid "Pause"
 msgstr "일시 정지"
-
-msgid "Literal text (text: prefix is added automatically)"
-msgstr "리터럴 텍스트(text: 접두사가 자동으로 추가됨)"
 
 msgid "Pause in milliseconds ({}–{})"
 msgstr "일시 정지 시간(밀리초, {0}~{1})"
@@ -793,9 +589,6 @@ msgstr "설명 추가"
 msgid "Type to test..."
 msgstr "입력하여 테스트..."
 
-msgid "Ignore key"
-msgstr "키 무시"
-
 msgid "No layers yet"
 msgstr "아직 레이어가 없습니다"
 
@@ -818,43 +611,16 @@ msgid "No extra keys for this layer yet."
 msgstr "이 레이어에는 아직 추가 키가 없습니다."
 
 msgid ""
-"Mouse buttons, media keys, and other triggers outside the main keyboard "
-"grid."
-msgstr "마우스 버튼, 미디어 키 및 기본 키보드 그리드 외부의 기타 트리거."
-
-msgid ""
 "Display modes affect labels only — the key code stays the same. “QWERTY” "
 "shows standard US QWERTY letter labels for visual reference. “Tecloid codes” "
 "shows app-specific codes (e.g. KeyA, ArrowLeft)."
 msgstr "표시 모드는 라벨에만 영향을 주며 키 코드는 그대로입니다. “QWERTY”은 참고용으로 표준 문자 라벨을 표시합니다. “Tecloid 코드”는 앱 고유 코드(예: KeyA, ArrowLeft)를 표시합니다."
 
-msgid "(copy)"
-msgstr "(복사)"
-
 msgid "Add page"
 msgstr "페이지 추가"
 
-msgid "Allow commands"
-msgstr "명령 허용"
-
 msgid "Animals & Nature"
 msgstr "동물과 자연"
-
-msgid ""
-"Build reusable sequences from key chords, text actions, commands, or system "
-"actions. Steps run in order with the configured pause between them."
-msgstr "키 조합, 텍스트 동작, 명령 또는 시스템 동작으로 재사용 가능한 시퀀스를 만듭니다. 단계는 설정된 일시 정지를 사이에 두고 순서대로 실행됩니다."
-
-msgid ""
-"Built-in macros that cannot be edited. To customize, create a user macro "
-"based on one."
-msgstr "편집할 수 없는 내장 매크로입니다. 사용자 지정하려면 이 중 하나를 기반으로 사용자 매크로를 만드세요."
-
-msgid "Cell {}"
-msgstr "셀 {}"
-
-msgid "Command name"
-msgstr "명령 이름"
 
 msgid "Create based on"
 msgstr "이것을 기반으로 만들기"
@@ -892,23 +658,11 @@ msgstr "이모지 기호"
 msgid "Emoji, symbol, or any text"
 msgstr "이모티콘, 기호 또는 텍스트"
 
-msgid "Empty step — pick an action or remove it."
-msgstr "빈 단계 — 작업을 선택하거나 제거합니다."
-
-msgid "Fix the existing macro errors first"
-msgstr "기존 매크로 오류를 먼저 수정하세요."
-
 msgid "Food & Drink"
 msgstr "음식 및 음료"
 
-msgid "Human-readable macro name, shown in picker lists."
-msgstr "선택 목록에 표시되는 알아보기 쉬운 매크로 이름입니다."
-
 msgid "ID"
 msgstr "ID"
-
-msgid "Key {}"
-msgstr "키 {}"
 
 msgid "Label"
 msgstr "라벨"
@@ -918,12 +672,6 @@ msgstr "매크로 이름"
 
 msgid "Modifier delay"
 msgstr "보조 키 지연"
-
-msgid "Move page left"
-msgstr "페이지를 왼쪽으로 이동"
-
-msgid "Move page right"
-msgstr "페이지를 오른쪽으로 이동"
 
 msgid "New macro"
 msgstr "새 매크로"
@@ -941,12 +689,6 @@ msgid ""
 "phrase (e.g. \"// TODO: \")."
 msgstr "app:showEmojiMenuN 동작으로 열립니다. 여기서 N은 페이지 위치입니다. 페이지 순서를 바꾸면 키가 여는 페이지가 바뀝니다. 각 셀에는 이모지, UTF 기호(예: ≠), 기타 문자(예: №) 또는 짧은 문구(예: “// TODO: ”)를 넣을 수 있습니다."
 
-msgid "Opened by the app:showQuickMenu1...5 actions."
-msgstr "app:showQuickMenu1...5 동작으로 열립니다."
-
-msgid "Page"
-msgstr "페이지"
-
 msgid "Pause (ms)"
 msgstr "일시 정지(밀리초)"
 
@@ -956,52 +698,17 @@ msgstr "단계 사이 일시 정지"
 msgid "People & Gestures"
 msgstr "사람과 제스처"
 
-msgid "Per-macro pause between steps. Defaults to the Settings value."
-msgstr "이 매크로의 단계 사이 일시 정지입니다. 기본값은 설정의 값입니다."
-
-msgid "Pick an action"
-msgstr "작업 선택"
-
 msgid "Quick Actions"
 msgstr "빠른 작업"
-
-msgid ""
-"Reusable shell commands for the current keymap. On Linux they run through sh"
-" -lc after you explicitly allow them. Shell commands run one at a time, with"
-" a 30-second limit, in your home directory."
-msgstr "현재 Keymap에 대해 재사용 가능한 셸 명령입니다. Linux에서는 명시적으로 허용한 후 sh -lc를 통해 실행됩니다. 셸 명령은 홈 디렉터리에서 30초 제한으로 한 번에 하나씩 실행됩니다."
-
-msgid "Shell commands are allowed for this version of the current keymap."
-msgstr "이 버전의 현재 Keymap에는 셸 명령이 허용됩니다."
 
 msgid "Smileys & Emotion"
 msgstr "스마일리 및 감정"
 
-msgid ""
-"The command will be deleted. Keys or macros that reference cmd:{} will stop "
-"working."
-msgstr "명령이 삭제됩니다. cmd:{}를 참조하는 키나 매크로는 작동이 중지됩니다."
-
-msgid "The macro will be deleted. References macro:{} will stop working."
-msgstr "매크로가 삭제됩니다. macro:{} 참조가 더 이상 작동하지 않습니다."
-
 msgid "The page and all assigned cells on it will be deleted."
 msgstr "페이지와 페이지에 할당된 모든 셀이 삭제됩니다."
 
-msgid ""
-"This keymap contains shell scripts. Read every script before allowing them, "
-"especially in keymaps from other people. Approval applies to the reviewed "
-"command definitions and resets when the command set, IDs, or Linux scripts "
-"change."
-msgstr "이 Keymap에는 셸 스크립트가 포함되어 있습니다. 허용하기 전에 모든 스크립트를 읽어 보세요. 다른 사람에게서 받은 Keymap이라면 특히 주의하세요. 승인은 검토한 명령 정의에 적용되며 명령 세트, ID 또는 Linux 스크립트가 바뀌면 초기화됩니다."
-
 msgid "This step will be removed from the macro."
 msgstr "이 단계는 매크로에서 제거됩니다."
-
-msgid ""
-"Time between pressing a modifier and the main key within one step. Defaults "
-"to the Settings value."
-msgstr "한 단계 안에서 보조 키를 누른 뒤 기본 키를 누르기까지의 시간입니다. 기본값은 설정의 값입니다."
 
 msgid "Travel & Places"
 msgstr "여행 및 장소"
@@ -1017,30 +724,6 @@ msgstr "텍스트"
 
 msgid "Non-breaking space"
 msgstr "줄 바꿈 없는 공백"
-
-msgid "continue"
-msgstr "계속해"
-
-msgid "do all you recommended"
-msgstr "추천한 대로 다 해 줘"
-
-msgid "fix the errors above"
-msgstr "위의 오류를 고쳐 줘"
-
-msgid "I'll call you back later"
-msgstr "나중에 다시 전화할게요"
-
-msgid "Thanks!"
-msgstr "감사해요!"
-
-msgid "OK, got it 👍"
-msgstr "알겠습니다 👍"
-
-msgid ""
-"Unique identifier used in references like macro:<id>. To bind this macro to "
-"a key, choose that action on the Layers or Rules tab. Change the ID only "
-"when nothing uses this macro."
-msgstr "macro:<id> 같은 참조에 사용되는 고유 식별자입니다. 이 매크로를 키에 할당하려면 레이어 또는 규칙 탭에서 해당 동작을 선택하세요. 이 매크로를 사용하는 곳이 없을 때만 ID를 변경하세요."
 
 msgid "Used in:"
 msgstr "사용 대상:"
@@ -1060,12 +743,6 @@ msgstr "ms"
 msgid "Rule saved"
 msgstr "규칙이 저장되었습니다"
 
-msgid "Search layers"
-msgstr "레이어 검색"
-
-msgid "Set"
-msgstr "설정"
-
 msgid "Start the mapper to run actions from the menus"
 msgstr "메뉴에서 동작을 실행하려면 매퍼를 시작하세요"
 
@@ -1077,25 +754,8 @@ msgstr "텍스트가 입력되지 않았습니다: 키보드 레이아웃에 이
 msgid "The text was not typed: the active keyboard layout is unknown."
 msgstr "텍스트가 입력되지 않았습니다. 활성 키보드 레이아웃을 알 수 없습니다."
 
-msgid ""
-"The text was not typed: the typing method is unavailable ({}). Restart the "
-"mapper to try again."
-msgstr "텍스트가 입력되지 않았습니다. 입력 방법을 사용할 수 없습니다({}). 다시 시도하려면 매퍼를 다시 시작하세요."
-
-msgid "The text was not typed: safe clipboard access failed ({})."
-msgstr "텍스트가 입력되지 않았습니다. 안전한 클립보드 액세스에 실패했습니다({})."
-
-msgid "The text was not typed: {}"
-msgstr "텍스트가 입력되지 않았습니다: {}"
-
 msgid "The keymap file is empty"
 msgstr "Keymap 파일이 비어 있습니다"
-
-msgid "↑"
-msgstr "↑"
-
-msgid "↓"
-msgstr "↓"
 
 msgid "Does not matter"
 msgstr "상관없음"
@@ -1114,9 +774,6 @@ msgstr "시스템 언어"
 
 msgid "No system languages detected"
 msgstr "감지된 시스템 언어가 없습니다."
-
-msgid "Applications"
-msgstr "애플리케이션"
 
 msgid "“{}” will be moved to the system trash if possible, or deleted permanently where trash is not supported (such as network drives)."
 msgstr "“{}”은(는) 가능하면 시스템 휴지통으로 이동되며, 네트워크 드라이브 등 휴지통이 지원되지 않는 위치에서는 영구 삭제됩니다."
@@ -1181,20 +838,11 @@ msgstr "상단의 시작을 눌러 적용하세요"
 msgid "No active keymap"
 msgstr "활성 Keymap 없음"
 
-msgid "Current active keymap (automatic)"
-msgstr "현재 활성 Keymap(자동)"
-
 msgid "Current active keymap — click to switch"
 msgstr "현재 활성 Keymap — 클릭하여 전환"
 
 msgid "Current keyboard layout in the system"
 msgstr "시스템의 현재 키보드 레이아웃"
-
-msgid "Game mode: active"
-msgstr "게임 모드: 활성"
-
-msgid "Game mode: inactive"
-msgstr "게임 모드: 비활성"
 
 msgid "Active: {}"
 msgstr "활성: {}"
@@ -1202,41 +850,11 @@ msgstr "활성: {}"
 msgid "Trigger"
 msgstr "트리거"
 
-msgid "New rule: choose a trigger"
-msgstr "새 규칙: 트리거 선택"
-
-msgid "Swallow key"
-msgstr "키 차단"
-
-msgid "Pass through"
-msgstr "그대로 통과"
-
 msgid "Double tap: {} ms"
 msgstr "두 번 탭: {}ms"
 
-msgid "Custom hold options"
-msgstr "길게 누르기 사용자 지정 옵션"
-
-msgid "Leave empty to use the global timing settings."
-msgstr "전역 타이밍 설정을 사용하려면 비워 두세요."
-
-msgid ""
-"Temporarily releases the held key or modifier while these keys are pressed "
-"in the layer."
-msgstr "레이어에서 이 키들을 누르고 있는 동안 누르고 있던 키나 보조 키를 잠시 놓습니다."
-
-msgid ""
-"Defers the held action until one of these keys is pressed in the layer. "
-"Requires a hold action and a layer."
-msgstr "레이어에서 이 키 중 하나를 누를 때까지 길게 누르기 동작을 미룹니다. 길게 누르기 동작과 레이어가 필요합니다."
-
 msgid "Delete rule"
 msgstr "규칙 삭제"
-
-msgid ""
-"Clear restores normal key behavior. Swallow prevents the key from reaching "
-"the application."
-msgstr "“지우기”는 키의 기본 동작을 복원합니다. “차단”은 키가 앱에 전달되지 않게 합니다."
 
 msgctxt "Game mode control"
 msgid "Auto"
@@ -1300,9 +918,6 @@ msgstr "E-ink"
 msgid "Mode"
 msgstr "모드"
 
-msgid "New"
-msgstr "새로 만들기"
-
 msgid "Auto"
 msgstr "자동"
 
@@ -1318,12 +933,6 @@ msgstr "이 플랫폼이나 데스크톱 환경에서는 사용할 수 없습니
 msgid "This action is not supported on macOS"
 msgstr "이 작업은 macOS에서 지원되지 않습니다."
 
-msgid "Approve commands on the Commands tab before running this action"
-msgstr "이 작업을 실행하기 전에 명령 탭에서 명령을 승인하세요."
-
-msgid "Pick the physical device whose events should be intercepted."
-msgstr "이벤트를 가로챌 물리적 장치를 선택하세요."
-
 msgid "Select the mouse so dual-role and layer keys react to its clicks and wheel, and so its extra buttons can be remapped."
 msgstr "이중 역할 키와 레이어 키가 마우스 클릭과 휠에 반응하고 마우스의 추가 버튼을 다시 지정할 수 있도록 마우스를 선택하세요."
 
@@ -1333,23 +942,8 @@ msgstr "키를 다시 매핑할 키보드를 선택하세요. 마우스나 터�
 msgid "This device is not a mouse or touchpad. Touchscreens, pen tablets and game controllers cannot be selected."
 msgstr "이 장치는 마우스나 터치패드가 아닙니다. 터치스크린, 펜 태블릿, 게임 컨트롤러는 선택할 수 없습니다."
 
-msgid "Refresh device list"
-msgstr "장치 목록 새로 고침"
-
-msgid "Mouse (optional)"
-msgstr "마우스(선택사항)"
-
 msgid "Not selected"
 msgstr "선택되지 않음"
-
-msgid "Not selected (no mouse support)"
-msgstr "선택되지 않음(마우스 지원 안 함)"
-
-msgid "Virtual devices"
-msgstr "가상 장치"
-
-msgid "Not connected · {}"
-msgstr "연결되지 않음 · {}"
 
 msgid "Search devices"
 msgstr "장치 검색"
@@ -1384,33 +978,14 @@ msgstr[0] "명령 {n}개"
 msgid "Main"
 msgstr "기본"
 
-msgid "Saved assignment: {}"
-msgstr "저장된 할당: {}"
-
-msgid "Behavior"
-msgstr "동작 방식"
-
-msgid "Inherit"
-msgstr "상속"
-
-msgid "No separate action"
-msgstr "별도 동작 없음"
-
 msgid "Activate layer only"
 msgstr "레이어만 활성화"
-
-
-msgid "Suppress"
-msgstr "차단"
 
 msgid "Assign held key"
 msgstr "누르고 있을 키 할당"
 
 msgid "Perform action"
 msgstr "동작 실행"
-
-msgid "The key will not reach the application."
-msgstr "키가 앱에 전달되지 않습니다."
 
 msgid "Use the assignment from the base layer: the key's rule, or the key itself."
 msgstr "베이스 레이어의 할당을 사용합니다: 키의 규칙 또는 키 자체."
@@ -1420,12 +995,6 @@ msgstr "이 제스처에 별도의 동작을 할당하지 않습니다."
 
 msgid "Holding activates the selected layer. The original key is not sent."
 msgstr "길게 누르면 선택한 레이어가 활성화됩니다. 원래 키는 전송되지 않습니다."
-
-msgid "Send the original key to the application."
-msgstr "원래 키를 앱에 전송합니다."
-
-msgid "Capture shortcut"
-msgstr "단축키 캡처"
 
 msgid "Choose a valid trigger key."
 msgstr "유효한 트리거 키를 선택하세요."
@@ -1445,9 +1014,6 @@ msgstr "할당 편집"
 msgid "Holding also activates the selected layer."
 msgstr "길게 누르면 선택한 레이어도 활성화됩니다."
 
-msgid "Block"
-msgstr "차단"
-
 msgid ""
 "The key press is consumed: the system and the active application will not "
 "receive it."
@@ -1460,12 +1026,6 @@ msgstr "키 입력이 할당이 없는 것처럼 그대로 통과합니다."
 msgid "Capture"
 msgstr "캡처"
 
-msgid "Unchanged"
-msgstr "변경 없음"
-
-msgid "Leave a delay empty to use the global setting."
-msgstr "전역 설정을 사용하려면 지연을 비워 두세요."
-
 msgid "Allow command execution"
 msgstr "명령 실행 허용"
 
@@ -1475,14 +1035,8 @@ msgstr "할당된 명령이 없습니다."
 msgid "Commands are disabled in Settings."
 msgstr "설정에서 명령이 비활성화되어 있습니다."
 
-msgid "Working directory (optional)"
-msgstr "작업 디렉터리(선택 사항)"
-
 msgid "Save keymap changes before opening another keymap."
 msgstr "다른 Keymap을 열기 전에 Keymap 변경 사항을 저장하세요."
-
-msgid "No layer"
-msgstr "레이어 없음"
 
 msgid "Layer not found"
 msgstr "레이어를 찾을 수 없습니다"
@@ -1502,25 +1056,11 @@ msgstr "트리거는 단일 키이거나 ShiftLeft+ControlLeft 같은 조합일 
 msgid "When held"
 msgstr "길게 누를 때"
 
-msgid ""
-"Choose a layer active until release, or an action performed once after the "
-"hold duration."
-msgstr "키를 뗄 때까지 활성화되는 레이어 또는 길게 누른 시간이 지난 후 한 번 실행되는 동작을 선택하세요."
-
 msgid "Nothing"
 msgstr "없음"
 
-msgid "Activate layer"
-msgstr "레이어 활성화"
-
-msgid "Run action"
-msgstr "동작 실행"
-
 msgid "Long-hold action"
 msgstr "아주 길게 누르기 동작"
-
-msgid "Runs once after {} s"
-msgstr "{}초 후 한 번 실행"
 
 msgid "Hold another key / combination"
 msgstr "다른 키/조합 누르고 있기"
@@ -1528,17 +1068,8 @@ msgstr "다른 키/조합 누르고 있기"
 msgid "Press a key or combination, then release all keys to finish capture."
 msgstr "키 또는 키 조합을 누른 다음 모든 키에서 손을 떼면 캡처가 완료됩니다."
 
-msgid "Held key: {}"
-msgstr "누르고 있는 키: {}"
-
 msgid "Assigned to"
 msgstr "할당 위치"
-
-msgid "Languages"
-msgstr "언어"
-
-msgid "Excluded applications"
-msgstr "제외된 애플리케이션"
 
 msgid "Preview page"
 msgstr "페이지 미리 보기"
@@ -1561,17 +1092,11 @@ msgstr "Keymap “{}”을(를) 휴지통으로 이동했습니다"
 msgid "Keymap “{}” activated"
 msgstr "Keymap “{}”을(를) 활성화했습니다"
 
-msgid "Could not complete the action"
-msgstr "작업을 완료할 수 없습니다"
-
 msgid "Dismiss notification"
 msgstr "알림 닫기"
 
 msgid "Changes to keymap “{}” discarded"
 msgstr "Keymap “{}”의 변경 사항을 취소했습니다"
-
-msgid "Popup menus are unavailable: {}"
-msgstr "팝업 메뉴를 사용할 수 없습니다: {}"
 
 msgid "Popup menus are not running. Try opening the menu again."
 msgstr "팝업 메뉴가 실행되고 있지 않습니다. 메뉴를 다시 열어 보세요."
@@ -1582,17 +1107,8 @@ msgstr "팝업 메뉴를 다시 시작하는 중입니다. 잠시 후 다시 시
 msgid "Popup menus could not recover. Restart the application."
 msgstr "팝업 메뉴를 복구할 수 없습니다. 앱을 다시 시작하세요."
 
-msgid "Popup menu error: {}"
-msgstr "팝업 메뉴 오류: {}"
-
 msgid "Choose a key or combination for the trigger"
 msgstr "트리거에 대한 키 또는 조합을 선택하세요"
-
-msgid ""
-"Mouse buttons, media keys, and other triggers outside the main keyboard "
-"grid. Add a trigger, then choose its action, suppress it, or inherit its "
-"assignment from the lower layer."
-msgstr "마우스 버튼, 미디어 키 및 기본 키보드 그리드 밖의 기타 트리거입니다. 트리거를 추가한 다음 동작을 선택하거나, 차단하거나, 하위 레이어의 할당을 상속하세요."
 
 msgid ""
 "You can enter emoji, any text, or Unicode symbols here. Drag an item from "
@@ -1602,45 +1118,14 @@ msgstr "여기에 이모지, 텍스트 또는 유니코드 기호를 입력할 �
 msgid "High contrast"
 msgstr "고대비"
 
-msgid ""
-"Pure black or white background, stronger text, borders and focus outlines. "
-"Works with the light and dark themes."
-msgstr "순수한 검정 또는 흰색 배경에 텍스트, 테두리, 포커스 윤곽선을 더 뚜렷하게 표시합니다. 밝은 테마와 어두운 테마 모두에서 작동합니다."
-
-msgid "Reduce motion"
-msgstr "움직임 줄이기"
-
-msgid "Turn off highlight animations in the editor."
-msgstr "편집기에서 하이라이트 애니메이션을 끕니다."
-
-msgid ""
-"Every control can be reached with Tab and activated with Space or Enter. "
-"Interface size follows the desktop scale factor."
-msgstr "모든 컨트롤은 Tab으로 이동하고 Space나 Enter로 실행할 수 있습니다. 인터페이스 크기는 데스크톱 배율을 따릅니다."
-
 msgid "Always"
 msgstr "항상"
-
-msgid "Hold duration"
-msgstr "길게 누르기 시간"
-
-msgid "{} s"
-msgstr "{}초"
-
-msgid "{} s (default)"
-msgstr "{}초(기본값)"
 
 msgid "Shell command or path to a script, e.g. playerctl play-pause"
 msgstr "셸 명령 또는 스크립트 경로(예: playerctl play-pause)"
 
-msgid "Runs with sh -lc in the background; the result is not awaited."
-msgstr "백그라운드에서 sh -lc로 실행됩니다. 결과는 기다리지 않습니다."
-
 msgid "Choose script…"
 msgstr "스크립트 선택…"
-
-msgid "Working directory (optional, home by default)"
-msgstr "작업 디렉터리(선택 사항, 기본값은 홈)"
 
 msgid "Choose folder…"
 msgstr "폴더 선택…"
@@ -1717,9 +1202,6 @@ msgstr "키 또는 키 조합을 선택하세요"
 msgid "Examples"
 msgstr "예"
 
-msgid "Add rule…"
-msgstr "규칙 추가…"
-
 msgid ""
 "All filled conditions must match. A rule without conditions always matches."
 msgstr "채워진 모든 조건이 일치해야 합니다. 조건이 없는 규칙은 항상 일치합니다."
@@ -1740,9 +1222,6 @@ msgstr "Keymap을 찾을 수 없습니다"
 
 msgid "New rule"
 msgstr "새 규칙"
-
-msgid "Now: {} (default)"
-msgstr "현재: {} (기본값)"
 
 msgid "No conditions"
 msgstr "조건 없음"
@@ -1780,26 +1259,11 @@ msgstr "조건"
 msgid "If:"
 msgstr "조건:"
 
-msgid "Trigger conditions"
-msgstr "트리거 조건"
-
 msgid "No keymap"
 msgstr "Keymap 없음"
 
-msgid "Now: {} (rule {}: {})"
-msgstr "현재: {} (규칙 {}: {})"
-
 msgid "No rules"
 msgstr "규칙 없음"
-
-msgid "For games"
-msgstr "게임용"
-
-msgid "For an application"
-msgstr "애플리케이션용"
-
-msgid "Custom rule"
-msgstr "사용자 지정 규칙"
 
 msgid "Game mode detection is off, so this rule never matches."
 msgstr "게임 모드 감지가 꺼져 있으므로 이 규칙은 일치하지 않습니다."
@@ -1837,11 +1301,6 @@ msgid "Off — never"
 msgstr "꺼짐 — 사용 안 함"
 
 msgid ""
-"Automatic keymap rules apply only when the keymap is chosen automatically "
-"(Keymaps page)."
-msgstr "자동 Keymap 규칙은 Keymap을 자동으로 선택할 때만 적용됩니다(Keymaps 페이지)."
-
-msgid ""
 "Borderless windows covering the screen count too. Browsers, video players "
 "and presentations are ignored."
 msgstr "화면을 덮는 테두리 없는 창도 포함됩니다. 브라우저, 동영상 플레이어, 프레젠테이션은 무시됩니다."
@@ -1854,8 +1313,6 @@ msgstr "게임 모드가 켜져 있습니다(수동 설정)"
 
 msgid "Game mode turns on rules and automatic keymap rules that have a game-mode condition. Automatic keymap rules apply only when the keymap is chosen automatically (Keymaps page). Auto uses the detection sources and custom rules below; On and Off set the state manually. “Doesn't count as a game” takes priority over automatic detection and “Counts as a game”. You can also change the mode in the top bar, in the tray menu or with a key bound to a game mode action."
 msgstr "게임 모드는 게임 모드 조건이 있는 규칙과 자동 Keymap 규칙을 켭니다. 자동 Keymap 규칙은 Keymap을 자동으로 선택할 때만 적용됩니다(Keymaps 페이지). 자동은 아래의 감지 소스와 사용자 지정 규칙을 사용하고, 켜기와 끄기는 상태를 수동으로 설정합니다. “게임으로 간주 안 함”은 자동 감지와 “게임으로 간주”보다 우선합니다. 상단 표시줄, 트레이 메뉴 또는 게임 모드 동작이 할당된 키로도 모드를 바꿀 수 있습니다."
-
-
 
 msgid "Game mode: always off"
 msgstr "게임 모드: 항상 꺼짐"
@@ -1879,21 +1336,6 @@ msgid ""
 msgstr "활성 창과 전체 화면 창을 감지하려면 {}을(를) 설치하세요. 규칙의 애플리케이션 조건에도 필요합니다."
 
 msgid ""
-"Nothing uses game mode yet: no rule or automatic keymap rule has a game-mode"
-" condition, so turning it on changes nothing."
-msgstr "아직 게임 모드를 사용하는 곳이 없습니다. 게임 모드 조건이 있는 규칙이나 자동 Keymap 규칙이 없으므로 켜도 아무것도 바뀌지 않습니다."
-
-msgid ""
-"On and Off are remembered after restart. Auto keeps detecting in the "
-"background."
-msgstr "켜기와 끄기는 다시 시작한 후에도 유지됩니다. 자동은 백그라운드에서 계속 감지합니다."
-
-msgid ""
-"Rules of the current keymap with a game-mode condition: {}. Automatic keymap"
-" rules with a game-mode condition: {}."
-msgstr "게임 모드 조건이 있는 현재 Keymap의 규칙: {}. 게임 모드 조건이 포함된 자동 Keymap 규칙: {}."
-
-msgid ""
 "Turns on while a game runs through gamemoderun or requests GameMode itself. "
 "In Steam set the launch options to “gamemoderun %command%”."
 msgstr "게임이 gamemoderun으로 실행되거나 게임이 직접 GameMode를 요청하는 동안 켜집니다. Steam에서는 실행 옵션을 “gamemoderun %command%”로 설정하세요."
@@ -1903,9 +1345,6 @@ msgstr "게임 모드: 켜짐"
 
 msgid "Game mode: off"
 msgstr "게임 모드: 꺼짐"
-
-msgid "Active now: {}"
-msgstr "현재 활성 상태: {}"
 
 msgid ""
 "Active window detection is unavailable in this session, so application "
@@ -1930,14 +1369,6 @@ msgstr "창 제목에 다음이 포함됩니다: {}"
 
 msgid "Timing"
 msgstr "타이밍"
-
-msgid "Used by macros without their own value."
-msgstr "자체 값이 없는 매크로에서 사용됩니다."
-
-msgid ""
-"Used by macros without their own value. How long to wait between pressing "
-"modifiers (Shift, Ctrl, …) and the main key of one step."
-msgstr "자체 값이 없는 매크로에서 사용됩니다. 한 단계에서 보조 키(Shift, Ctrl, …)를 누른 뒤 기본 키를 누르기까지 기다리는 시간입니다."
 
 msgid "Rule without a trigger is saved as a draft and will be ignored."
 msgstr "트리거가 없는 규칙은 초안으로 저장되며 무시됩니다."
@@ -1981,9 +1412,6 @@ msgstr "창이 허용 목록에 있더라도 일치하면 규칙이 차단됩니
 msgid "Any match allows the rule. An empty list allows all windows."
 msgstr "하나라도 일치하면 규칙이 허용됩니다. 목록이 비어 있으면 모든 창이 허용됩니다."
 
-msgid "Choose applications to exclude"
-msgstr "제외할 애플리케이션 선택"
-
 msgid "Open windows"
 msgstr "열린 창"
 
@@ -1999,9 +1427,6 @@ msgstr "제한 없음: 규칙은 모든 창에서 작동합니다."
 msgid "{n} window"
 msgid_plural "{n} windows"
 msgstr[0] "창 {n}개"
-
-msgid "Do not process"
-msgstr "처리하지 않음"
 
 msgid "Command name (optional)"
 msgstr "명령 이름(선택 사항)"
@@ -2034,9 +1459,6 @@ msgid ""
 "Command execution by the mapper is not implemented on macOS."
 msgstr "이름은 선택 사항입니다. 이름이 비어 있으면 명령 자체가 라벨로 사용됩니다. 매퍼의 명령 실행은 macOS에서 구현되지 않았습니다."
 
-msgid "Triggers"
-msgstr "트리거"
-
 msgid "Reduce animations"
 msgstr "애니메이션 줄이기"
 
@@ -2055,20 +1477,8 @@ msgstr "Keymap 변경 사항을 버리시겠습니까?"
 msgid "Unsaved changes to this keymap will be lost."
 msgstr "이 Keymap의 저장되지 않은 변경 사항이 사라집니다."
 
-msgid ""
-"Unique identifier used in references like macro:<id>. To bind this macro to "
-"a key, choose that action on the Layers or Triggers tab. Change the ID only "
-"when nothing uses this macro."
-msgstr "macro:<id> 같은 참조에 사용되는 고유 식별자입니다. 이 매크로를 키에 할당하려면 레이어 또는 트리거 탭에서 해당 동작을 선택하세요. 이 매크로를 사용하는 곳이 없을 때만 ID를 변경하세요."
-
 msgid "Discard"
 msgstr "버리기"
-
-msgid ""
-"Build reusable sequences of key chords, text, commands and system actions. Use a unique ID in macro:<id> references and a readable name in action lists. Assign macros on the Layers or Triggers tab; change an ID only when it is unused.\n"
-"\n"
-"The step pause applies between steps of this macro. Modifier delay is the time between pressing a modifier and the main key. Leave delays empty to use Settings defaults."
-msgstr "키 조합, 텍스트, 명령, 시스템 동작으로 재사용 가능한 시퀀스를 만듭니다. macro:<id> 참조에는 고유 ID를, 동작 목록에는 알아보기 쉬운 이름을 사용하세요. 매크로는 레이어 또는 트리거 탭에서 할당하며, ID는 사용되지 않을 때만 변경하세요.\n\n단계 사이 일시 정지는 이 매크로의 단계 사이에 적용됩니다. 보조 키 지연은 보조 키를 누른 뒤 기본 키를 누르기까지의 시간입니다. 지연을 비워 두면 설정의 기본값이 사용됩니다."
 
 msgid "Global defaults: step pause {} ms; modifier delay {} ms."
 msgstr "전역 기본값: 단계 사이 일시 정지 {}ms, 보조 키 지연 {}ms."
@@ -2090,23 +1500,11 @@ msgstr "새로 저장…"
 msgid "Overwrite"
 msgstr "덮어쓰기"
 
-msgid "Show Tecloid key codes used in assignments, such as KeyA and ArrowLeft."
-msgstr "할당에 사용되는 KeyA, ArrowLeft 같은 Tecloid 키 코드를 표시합니다."
-
 msgid "Application"
 msgstr "애플리케이션"
 
 msgid "Window title"
 msgstr "창 제목"
-
-msgid "Click to switch"
-msgstr "클릭하여 전환"
-
-msgid "Match by app ID or process instead"
-msgstr "대신 앱 ID 또는 프로세스로 일치"
-
-msgid "Match by window title instead"
-msgstr "대신 창 제목으로 일치"
 
 msgid "Open now: {n} window"
 msgid_plural "Open now: {n} windows"
@@ -2115,17 +1513,11 @@ msgstr[0] "지금 열려 있음: 창 {n}개"
 msgid "Not open now"
 msgstr "지금 열려 있지 않음"
 
-msgid "Running process"
-msgstr "실행 중인 프로세스"
-
 msgid "Text the window title contains"
 msgstr "창 제목에 포함된 텍스트"
 
 msgid "Already in the list"
 msgstr "이미 목록에 있습니다"
-
-msgid "Choose from open windows…"
-msgstr "열린 창에서 선택하세요…"
 
 msgid "Matches {n} open window"
 msgid_plural "Matches {n} open windows"
@@ -2216,9 +1608,6 @@ msgstr "“{}”가 목록에서 제거됩니다."
 msgid "Devices"
 msgstr "장치"
 
-msgid "Required"
-msgstr "필수"
-
 msgid "Optional"
 msgstr "선택 사항"
 
@@ -2230,9 +1619,6 @@ msgstr "시작할 준비가 되었습니다. 매퍼를 시작하기 전까지 �
 
 msgid "Select a keyboard below to start the mapper."
 msgstr "매퍼를 시작하려면 아래 키보드를 선택하세요."
-
-msgid "Changing a device restarts the mapper."
-msgstr "장치를 변경하면 매퍼가 다시 시작됩니다."
 
 msgid "Auto: known game {}"
 msgstr "자동: 알려진 게임 {}"
@@ -2298,11 +1684,6 @@ msgstr "동작 할당"
 msgid "Action after {} ms of holding"
 msgstr "{}ms 동안 누른 후의 동작"
 
-msgid ""
-"These codes are specific to Tecloid, not universal keyboard codes "
-"(e.g. KeyA, ArrowLeft)."
-msgstr "이 코드는 범용 키보드 코드가 아니라 Tecloid 전용 코드입니다(예: KeyA, ArrowLeft)."
-
 msgid "While its window is active"
 msgstr "창이 활성화된 동안"
 
@@ -2348,9 +1729,6 @@ msgstr "{}분"
 msgid "{} h {} min"
 msgstr "{}시간 {}분"
 
-msgid "Running for {}"
-msgstr "{} 동안 실행 중"
-
 msgid "Stopped unexpectedly"
 msgstr "예기치 않게 중지됨"
 
@@ -2360,25 +1738,14 @@ msgstr "{} 동안 실행된 후 {} 전에 중지되었습니다."
 msgid "Text input"
 msgstr "텍스트 입력"
 
-msgid ""
-"How text actions in rules and macros are typed. Key remapping and the emoji "
-"popup do not use it."
-msgstr "규칙과 매크로의 텍스트 동작을 입력하는 방식입니다. 키 재매핑과 이모지 팝업에서는 사용하지 않습니다."
-
 msgid "Typing method"
 msgstr "입력 방식"
-
-msgid "libei + clipboard fallback (recommended)"
-msgstr "libei + 클립보드 대체 사용(권장)"
 
 msgid "Paste from clipboard"
 msgstr "클립보드에서 붙여넣기"
 
 msgid "ydotool"
 msgstr "ydotool"
-
-msgid "xdotool"
-msgstr "xdotool"
 
 msgid "Types with the current keyboard layout, or pastes the whole text when a character is unavailable, the text has 32 or more characters, or it spans multiple lines. Paste requires Wayland, clipboard access and a supported paste shortcut. A large or slow clipboard can prevent paste. Cancels when a detected destination changes."
 msgstr "현재 키보드 레이아웃으로 입력하고, 입력할 수 없는 문자가 있거나 32자 이상이거나 여러 줄이면 전체 텍스트를 붙여넣습니다. 붙여넣기에는 Wayland, 클립보드 접근 권한, 지원되는 붙여넣기 단축키가 필요합니다. 클립보드가 크거나 느리면 붙여넣지 못할 수 있습니다. 감지된 대상이 바뀌면 취소됩니다."
@@ -2394,7 +1761,6 @@ msgstr "Wayland에서 설정된 단축키로 붙여넣습니다(KDE에서는 dat
 
 msgid "Paste shortcut"
 msgstr "붙여넣기 단축키"
-
 
 msgid "Paste shortcut in terminals"
 msgstr "터미널의 붙여넣기 단축키"
@@ -2487,36 +1853,11 @@ msgstr "창 없이 실행 중인 프로세스를 찾으려면 이름을 입력�
 msgid "Process · while its window is active"
 msgstr "프로세스 · 창이 활성화된 동안"
 
-msgid "While the trigger is held"
-msgstr "트리거를 누르고 있는 동안"
-
-msgid "Press key"
-msgstr "키 누르기"
-
-msgid ""
-"Which key stays pressed while you hold the trigger, together with the layer."
-" “Don't press” only switches the layer."
-msgstr "트리거를 누르고 있는 동안 레이어와 함께 눌린 상태로 유지할 키입니다. “누르지 않음”은 레이어만 전환합니다."
-
-msgid ""
-"Which key stays pressed while you hold the trigger. “Trigger itself” keeps "
-"the usual behavior of the key."
-msgstr "트리거를 누르고 있는 동안 눌린 상태로 유지할 키입니다. “트리거 자체”는 키의 평소 동작을 유지합니다."
-
 msgid "Trigger itself"
 msgstr "트리거 자체"
 
-msgid "Other key…"
-msgstr "다른 키…"
-
-msgid "When to press"
-msgstr "누르는 시점"
-
 msgid "Holds {}"
 msgstr "{} 누르고 있음"
-
-msgid "Holds nothing"
-msgstr "누르고 있는 키 없음"
 
 msgid "Hold after {} ms"
 msgstr "{}ms 후 누르고 있기"
@@ -2564,38 +1905,11 @@ msgid ""
 "ArrowLeft)."
 msgstr "Tecloid Keymap에서 사용하는 내부 키 코드를 표시합니다(예: KeyA, ArrowLeft)."
 
-msgid "Hold detection"
-msgstr "길게 누르기 감지"
-
-msgid "When a key becomes a hold"
-msgstr "키가 길게 누르기로 인식될 때"
-
-msgid ""
-"Decides when a rule key that is still down counts as a hold if you press "
-"another key meanwhile. Applies to all rules."
-msgstr "아직 눌린 규칙 키가, 그 사이 다른 키를 누를 경우 언제 길게 누르기로 간주될지 결정합니다. 모든 규칙에 적용됩니다."
-
 msgid ""
 "After another key is released: the key becomes a hold once another key is "
 "pressed and released while it is down, or when the hold threshold passes. "
 "Fast rolls while typing stay taps."
 msgstr "다른 키를 놓은 후: 키를 누르고 있는 동안 다른 키를 눌렀다 떼거나 길게 누르기 임계값이 지나면 길게 누르기가 됩니다. 입력 중의 빠른 연속 입력은 탭으로 유지됩니다."
-
-msgid ""
-"As soon as another key is pressed: reacts faster, but fast typing can "
-"trigger the hold by mistake."
-msgstr "다른 키를 누르는 즉시: 반응은 빠르지만 빠르게 입력하면 실수로 길게 누르기가 실행될 수 있습니다."
-
-msgid "After another key is released (recommended)"
-msgstr "다른 키를 놓은 후(권장)"
-
-msgid "As soon as another key is pressed"
-msgstr "다른 키를 누르자마자"
-
-msgid ""
-"Used by rules that leave the field empty. A rule can set its own value in "
-"its advanced options."
-msgstr "필드를 비워 두는 규칙에 사용됩니다. 규칙은 고급 옵션에서 자체 값을 설정할 수 있습니다."
 
 msgid "Hold threshold, ms"
 msgstr "길게 누르기 임계값(ms)"
@@ -2612,9 +1926,6 @@ msgstr "낮게: 레이어가 더 빨리 켜지지만 빠르게 입력하면 실�
 
 msgid "Standard value: {} ms."
 msgstr "표준 값: {} ms."
-
-msgid "Long hold, ms"
-msgstr "아주 길게 누르기(ms)"
 
 msgid ""
 "How long to keep holding a rule key before its long-hold action runs once. "
@@ -2634,11 +1945,6 @@ msgid ""
 "ends, so a large value makes such keys feel slow. Keys without a double-tap "
 "action are not delayed."
 msgstr "두 번 탭 동작이 있는 키는 한 번 탭해도 이 간격이 지나야 실행되므로 값이 크면 해당 키가 느리게 느껴집니다. 두 번 탭 동작이 없는 키는 지연되지 않습니다."
-
-msgid ""
-"Used by macros that leave the field empty. A macro can set its own value on "
-"the Macros page."
-msgstr "해당 필드를 비워 둔 매크로에 사용됩니다. 매크로 페이지에서 매크로별 값을 설정할 수 있습니다."
 
 msgid ""
 "Pause between consecutive steps of a macro. Increase it if an application "
@@ -2690,11 +1996,6 @@ msgid "Auto: {} is not counted as a game (built-in list)"
 msgstr "자동: {}은(는) 게임으로 간주되지 않습니다(내장 목록)."
 
 msgid ""
-"These sources can take another application for a game, so each skips a "
-"built-in list of applications."
-msgstr "이 소스들은 게임이 아닌 애플리케이션에도 사용될 수 있으므로, 각 소스는 내장 애플리케이션 목록을 건너뜁니다."
-
-msgid ""
 "Turns on while a program that Windows recognized as a game (the Game Bar "
 "list) runs. Launchers are listed there too, so they are skipped."
 msgstr "Windows가 게임으로 인식한 프로그램(Game Bar 목록)이 실행되는 동안 켜집니다. 런처도 이 목록에 있으므로 건너뜁니다."
@@ -2708,23 +2009,11 @@ msgid ""
 "configured separately."
 msgstr "규칙 키를 누르고 있는 동안 다른 키를 누르면 언제 길게 누르기로 간주할지 결정합니다. 규칙은 고급 옵션에서 이 기본값을 재정의할 수 있습니다. 동시 누르기 감지는 별도로 설정합니다."
 
-msgid "After another key is released"
-msgstr "다른 키를 놓은 후"
-
 msgid ""
 "As soon as another key is pressed: useful for dedicated layer or modifier "
 "keys. Reacts faster, but overlapping letters while typing can trigger the "
 "hold by mistake."
 msgstr "다른 키를 누르는 즉시: 레이어 전용 키나 보조 키에 유용합니다. 반응은 빠르지만 입력 중 키가 겹치면 실수로 길게 누르기가 실행될 수 있습니다."
-
-msgid "Default from Settings: {}"
-msgstr "설정의 기본값: {}"
-
-msgid "after another key is released"
-msgstr "다른 키를 놓은 후"
-
-msgid "as soon as another key is pressed"
-msgstr "다른 키를 누르자마자"
 
 msgid ""
 "Overrides the default hold detection for this rule. Use release detection "
@@ -2732,17 +2021,11 @@ msgid ""
 "This does not change chord detection."
 msgstr "이 규칙에서 기본 길게 누르기 감지를 재정의합니다. 입력용 키에는 놓기 감지를, 레이어 전용 키나 보조 키에는 누르기 감지를 사용하세요. 동시 누르기 감지는 바뀌지 않습니다."
 
-msgid "Cannot list input devices: {}"
-msgstr "입력 장치를 나열할 수 없습니다: {}"
-
 msgid "Keyboard interception is not implemented on this operating system."
 msgstr "이 운영 체제에서는 키보드 가로채기가 구현되지 않았습니다."
 
 msgid "Defaults"
 msgstr "기본값"
-
-msgid "Shared by all rules"
-msgstr "모든 규칙에서 공유됨"
 
 msgid "Hold threshold"
 msgstr "길게 누르기 임계값"
@@ -2790,24 +2073,14 @@ msgstr "추측 — 틀릴 수 있음"
 msgid "Your rules"
 msgstr "사용자 규칙"
 
-msgid "“Doesn't count as a game” wins over everything else, automatic detection included."
-msgstr "“게임으로 간주 안 함”은 자동 감지를 포함하여 다른 모든 것보다 우선합니다."
-
-
-
-
 msgid "Counts as a game"
 msgstr "게임으로 간주"
-
 
 msgid "Doesn't count as a game"
 msgstr "게임으로 간주 안 함"
 
-
 msgid "Built-in list. To count one of these anyway, add it to Counts as a game under Your rules."
 msgstr "내장 목록입니다. 그래도 이 중 하나를 게임으로 간주하려면 “사용자 규칙”의 “게임으로 간주”에 추가하세요."
-
-
 
 msgid "Hold"
 msgstr "아주 길게 누르기"
@@ -2815,29 +2088,14 @@ msgstr "아주 길게 누르기"
 msgid "Tap"
 msgstr "탭"
 
-msgid "Don't press"
-msgstr "누르지 않음"
-
 msgid "{} — change…"
 msgstr "{} — 변경…"
-
-msgid "Choose another key above to set when it is pressed."
-msgstr "누르고 있을 다른 키를 위에서 선택하세요."
-
-msgid "Assign a double-tap action to the rule to change this window."
-msgstr "이 간격을 변경하려면 규칙에 두 번 탭 동작을 할당하세요."
 
 msgid "Hold on other key release"
 msgstr "다른 키를 놓을 때"
 
 msgid "Hold on other key press"
 msgstr "다른 키를 누를 때"
-
-msgid "Reset"
-msgstr "초기화"
-
-msgid "Return all options in this dialog to their defaults"
-msgstr "이 대화 상자의 모든 옵션을 기본값으로 되돌립니다."
 
 msgid "Macro time limit"
 msgstr "매크로 시간 제한"
@@ -2860,14 +2118,6 @@ msgid ""
 "guarantee them. Common window and desktop actions that also work on other "
 "platforms are in System actions."
 msgstr "목록은 KDE 전역 단축키 서비스(kglobalaccel)에서 읽습니다. KWin, Plasma와 애플리케이션이 여기에 동작을 등록합니다. 선택한 동작은 할당된 키가 없어도 단축키를 누른 것처럼 그대로 호출됩니다. 어떤 동작이 있고 어떻게 작동하는지는 Plasma 버전과 설치된 애플리케이션에 따라 다르므로 Tecloid가 보장하지 않습니다. 다른 플랫폼에서도 작동하는 일반적인 창 및 데스크톱 동작은 시스템 동작에 있습니다."
-
-msgid "Hold key or combination"
-msgstr "키 또는 조합 누르고 있기"
-
-msgid ""
-"The key or combination stays pressed until you release the trigger. Choose "
-"modifiers plus one main key, for example Ctrl+KeyC."
-msgstr "트리거를 놓을 때까지 키 또는 조합을 누른 상태로 유지합니다. 보조 키와 기본 키 하나를 선택하세요(예: Ctrl+KeyC)."
 
 msgid "Not used when holding performs a long-hold action."
 msgstr "아주 길게 누르기 동작이 있으면 사용되지 않습니다."
@@ -2896,28 +2146,8 @@ msgstr "두 번 탭 동작은 단일 키 트리거에서만 사용할 수 있습
 msgid "Applies when a double-tap action is assigned."
 msgstr "두 번 탭 동작이 할당된 경우에 적용됩니다."
 
-msgid "Delete trigger"
-msgstr "트리거 삭제"
-
-msgid "Delete trigger?"
-msgstr "트리거를 삭제하시겠습니까?"
-
-msgid ""
-"The trigger and all its assigned actions will be removed from the current "
-"keymap."
-msgstr "트리거와 할당된 모든 동작이 현재 Keymap에서 제거됩니다."
-
 msgid "Reset {} to default"
 msgstr "{}을(를) 기본값으로 재설정"
-
-msgid "Holding activates layer: {}"
-msgstr "길게 누르면 레이어 활성화: {}"
-
-msgid "Holding performs a long-hold action."
-msgstr "아주 길게 누르면 아주 길게 누르기 동작을 실행합니다."
-
-msgid "Holding keeps a key or combination pressed."
-msgstr "길게 누르면 키 또는 조합을 누른 상태로 유지합니다."
 
 msgid "Paths"
 msgstr "위치"
@@ -3173,15 +2403,11 @@ msgstr "팝업에서 셀을 클릭하거나 해당 키를 누릅니다. 셀은 �
 msgid "Waiting for input device"
 msgstr "입력 장치를 기다리는 중"
 
-
 msgid "The text was not typed: the destination window changed or could not be identified."
 msgstr "텍스트가 입력되지 않았습니다. 대상 창이 변경되었거나 식별할 수 없습니다."
 
 msgid "Not connected"
 msgstr "연결되지 않음"
-
-msgid "Choose a mouse"
-msgstr "마우스 선택"
 
 msgid "Keyboards"
 msgstr "키보드"
@@ -3192,17 +2418,8 @@ msgstr "마우스"
 msgid "All devices"
 msgstr "모든 장치"
 
-msgid "Detected automatically from what each device reports, so the list may be incomplete. If your device is missing, look under All devices."
-msgstr "장치가 보고하는 기능을 바탕으로 자동 감지하므로 목록이 불완전할 수 있습니다. 원하는 장치가 없으면 \"모든 장치\" 탭을 확인하세요."
-
 msgid "No devices found"
 msgstr "장치를 찾을 수 없음"
-
-msgid "Show all devices"
-msgstr "모든 장치 표시"
-
-msgid "Enter path"
-msgstr "경로 입력"
 
 msgid "Refresh"
 msgstr "새로 고침"
@@ -3215,18 +2432,6 @@ msgstr "모든 마우스의 버튼 가로채기"
 
 msgid "Windows does not tell input devices apart, so all of them are intercepted."
 msgstr "Windows는 입력 장치를 구분하지 않으므로 모든 장치를 가로챕니다."
-
-msgid "Connected: {}"
-msgstr "연결됨: {}"
-
-msgid "This path may change after reconnecting."
-msgstr "이 경로는 다시 연결한 후 바뀔 수 있습니다."
-
-msgid "Use the stable path"
-msgstr "고정 경로 사용"
-
-msgid "A path from /dev/input/by-id/ stays the same after reboots and reconnecting."
-msgstr "/dev/input/by-id/의 경로는 재부팅하거나 다시 연결해도 바뀌지 않습니다."
 
 msgid "Hold modifiers"
 msgstr "보조 키 유지"
@@ -3257,12 +2462,6 @@ msgstr "페이지를 비울까요?"
 
 msgid "All cells on the page will be cleared."
 msgstr "페이지의 모든 셀이 비워집니다."
-
-msgid "Not activated by any trigger."
-msgstr "이 레이어를 활성화하는 트리거가 없습니다."
-
-msgid "Configure triggers"
-msgstr "트리거 설정"
 
 msgid "Mouse buttons, media keys, and other triggers outside the main keyboard grid. Add a trigger and choose its action or suppress it. Delete its row to inherit the assignment from the base layer."
 msgstr "기본 키보드 격자 밖의 마우스 버튼, 미디어 키 및 기타 트리거입니다. 트리거를 추가하고 동작 또는 억제를 선택하세요. 베이스 레이어의 할당을 상속하려면 해당 행을 삭제하세요."
@@ -3372,9 +2571,6 @@ msgstr "캡처됨: {}"
 msgid "Ctrl+X, then Ctrl+V on another key: move its assignment"
 msgstr "Ctrl+X 후 다른 키에서 Ctrl+V: 할당 이동"
 
-msgid "Activated by:"
-msgstr "활성화 트리거:"
-
 msgid "Delete layer “{}”?"
 msgstr "레이어 “{}”을(를) 삭제하시겠습니까?"
 
@@ -3440,7 +2636,6 @@ msgstr "자동 모드 규칙"
 msgctxt "Game mode rules"
 msgid "Inactive"
 msgstr "비활성"
-
 
 msgid "The clipboard is too large or too slow to preserve. Copy a small item and try again. The clipboard was left unchanged."
 msgstr "클립보드가 너무 크거나 느려서 보존할 수 없습니다. 작은 항목을 복사한 뒤 다시 시도하세요. 클립보드는 변경되지 않았습니다."
@@ -3607,12 +2802,6 @@ msgstr "사용할 수 없음"
 msgid "No access"
 msgstr "접근 권한 없음"
 
-msgid "Not suitable · {}"
-msgstr "사용할 수 없음 · {}"
-
-msgid "No access · {}"
-msgstr "접근 권한 없음 · {}"
-
 msgid "This device has no keys, so it cannot be the keyboard."
 msgstr "이 장치에는 키가 없어 키보드로 사용할 수 없습니다."
 
@@ -3666,9 +2855,6 @@ msgstr "접근 불가 · Tecloid 규칙 적용 대상 아님"
 
 msgid "If Ctrl, Shift or Alt is already active, it works with the mouse even if you leave the mouse unselected."
 msgstr "Ctrl, Shift, Alt가 이미 활성화되어 있으면 마우스를 선택하지 않아도 함께 사용할 수 있습니다."
-
-msgid "Keymaps folder"
-msgstr "키맵 폴더"
 
 msgid "Choose a keymaps folder"
 msgstr "키맵 폴더 선택"
@@ -3778,9 +2964,6 @@ msgstr "문서"
 msgid "Import"
 msgstr "가져오기"
 
-msgid "Import options"
-msgstr "가져오기 옵션"
-
 msgid "From file…"
 msgstr "파일에서…"
 
@@ -3810,3 +2993,15 @@ msgstr "키맵 가져오기"
 
 msgid "Export keymap"
 msgstr "키맵 내보내기"
+
+msgid "In other mappers and the keymap file: permissiveHold (tap-hold-release) and holdOnOtherKeyPress (tap-hold-press)."
+msgstr "다른 매퍼 및 키맵 파일에서는: permissiveHold (tap-hold-release) 및 holdOnOtherKeyPress (tap-hold-press)."
+
+msgid "In other mappers: tapping term / tap-hold timeout."
+msgstr "다른 매퍼에서는: tapping term / tap-hold timeout."
+
+msgid "In other mappers and the keymap file: retro tap (retroTap)."
+msgstr "다른 매퍼 및 키맵 파일에서는: retro tap (retroTap)."
+
+msgid "In other mappers and the config file: chord / combo (chordMs)."
+msgstr "다른 매퍼 및 설정 파일에서는: chord / combo (chordMs)."

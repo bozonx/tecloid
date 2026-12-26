@@ -64,7 +64,7 @@ def cycle(vm, ps, work, previous=None):
        "New-Item -ItemType Directory -Force (Join-Path $dir 'keymaps') | Out-Null; "
        "$encoding=[Text.UTF8Encoding]::new($false); "
        f"[IO.File]::WriteAllText((Join-Path $dir 'config.json'), '{config}', $encoding); "
-       f"[IO.File]::WriteAllText((Join-Path $dir 'keymaps\\Autostart.json'), '{keymap}', $encoding)")
+       f"[IO.File]::WriteAllText((Join-Path $dir 'keymaps\\Autostart.tecloid-keymap'), '{keymap}', $encoding)")
     current = work + r'\src\target\release\tecloid.exe'
     executable = current
     previous_version = None

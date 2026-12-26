@@ -11,7 +11,7 @@
 //! polled. Switching the active layout goes through the same DBus interface
 //! (`setLayout(uint)`).
 
-use std::sync::OnceLock;
+use std::sync::Mutex;
 use std::thread;
 use std::time::Duration;
 
@@ -21,6 +21,8 @@ use super::KeyboardLayoutInfo;
 
 /// Pause before the signal watcher reconnects.
 const RECONNECT_DELAY: Duration = Duration::from_secs(2);
+/// Reply timeout for one-shot KDE keyboard layout D-Bus calls.
+const METHOD_TIMEOUT: Duration = Duration::from_secs(2);
 
 type LayoutList = Vec<(String, String, String)>;
 
@@ -29,23 +31,38 @@ use crate::platform::dbus::{
     KEYBOARD_SERVICE as SERVICE, SERVICE_UNKNOWN_ERROR,
 };
 
-/// Session-bus connection for one-shot calls, opened once: layout
-/// actions call in from the key path.
-fn session_bus() -> Result<&'static Connection, String> {
-    static BUS: OnceLock<Connection> = OnceLock::new();
-    if let Some(bus) = BUS.get() {
-        return Ok(bus);
+static BUS: Mutex<Option<Connection>> = Mutex::new(None);
+
+/// Session-bus connection for one-shot calls, opened lazily with a bounded
+/// method timeout and reset on transport errors.
+fn session_bus() -> Result<Connection, String> {
+    let mut slot = BUS.lock().unwrap_or_else(|e| e.into_inner());
+    if let Some(bus) = slot.as_ref() {
+        return Ok(bus.clone());
     }
-    let bus = Connection::session().map_err(|e| format!("Cannot connect to session bus: {e}"))?;
-    Ok(BUS.get_or_init(|| bus))
+    let bus = zbus::blocking::connection::Builder::session()
+        .and_then(|builder| builder.method_timeout(METHOD_TIMEOUT).build())
+        .map_err(|e| format!("Cannot connect to session bus: {e}"))?;
+    *slot = Some(bus.clone());
+    Ok(bus)
+}
+
+fn reset_if_transport(error: &zbus::Error) {
+    if !matches!(error, zbus::Error::MethodError(..)) {
+        *BUS.lock().unwrap_or_else(|e| e.into_inner()) = None;
+    }
 }
 
 fn keyboard_proxy(conn: &Connection) -> Result<Proxy<'static>, String> {
-    Proxy::new(conn, SERVICE, OBJECT, IFACE).map_err(|e| format!("create keyboard proxy: {e}"))
+    Proxy::new_owned(conn.clone(), SERVICE, OBJECT, IFACE)
+        .map_err(|e| format!("create keyboard proxy: {e}"))
 }
 
 pub fn current() -> Result<Option<KeyboardLayoutInfo>, String> {
-    let result = (|| current_with_proxy(&keyboard_proxy(session_bus()?)?))();
+    let result = (|| {
+        let bus = session_bus()?;
+        current_with_proxy(&keyboard_proxy(&bus)?)
+    })();
     if !matches!(result, Ok(Some(_))) {
         super::clear();
     }
@@ -57,7 +74,8 @@ pub fn refresh_cache() -> Result<Option<KeyboardLayoutInfo>, String> {
 }
 
 pub fn available_layouts() -> Result<Vec<KeyboardLayoutInfo>, String> {
-    let proxy = keyboard_proxy(session_bus()?)?;
+    let bus = session_bus()?;
+    let proxy = keyboard_proxy(&bus)?;
     let list = match call_list(&proxy)? {
         Some(v) => v,
         None => return Ok(vec![]),
@@ -84,10 +102,12 @@ pub fn available_layouts() -> Result<Vec<KeyboardLayoutInfo>, String> {
 /// that as an error so the shell can fall back to refreshing the
 /// list and retrying.
 pub fn set_layout(index: u32) -> Result<(), String> {
-    let proxy = keyboard_proxy(session_bus()?)?;
-    let msg = proxy
-        .call_method("setLayout", &(index,))
-        .map_err(|e| format!("Failed to switch layout to {index}: {e}"))?;
+    let bus = session_bus()?;
+    let proxy = keyboard_proxy(&bus)?;
+    let msg = proxy.call_method("setLayout", &(index,)).map_err(|e| {
+        reset_if_transport(&e);
+        format!("Failed to switch layout to {index}: {e}")
+    })?;
     let ok: bool = msg
         .body()
         .deserialize()
@@ -266,7 +286,8 @@ fn checked_position(list: &LayoutList, index: u32) -> Result<usize, String> {
 /// gives layout codes and user labels, so they come from `kxkbrc`, and only
 /// when its layout list matches `list`; otherwise none are known.
 pub(super) fn verified_shortcut_layouts() -> Option<Vec<(String, String)>> {
-    let proxy = keyboard_proxy(session_bus().ok()?).ok()?;
+    let bus = session_bus().ok()?;
+    let proxy = keyboard_proxy(&bus).ok()?;
     let list = call_list(&proxy).ok()??;
     let variants = configured_variants(&list);
     if variants.len() != list.len() || list.is_empty() {
@@ -281,7 +302,8 @@ pub(super) fn verified_shortcut_layouts() -> Option<Vec<(String, String)>> {
 }
 
 pub(super) fn verified_variant(index: u32, code: &str) -> Option<String> {
-    let proxy = keyboard_proxy(session_bus().ok()?).ok()?;
+    let bus = session_bus().ok()?;
+    let proxy = keyboard_proxy(&bus).ok()?;
     let list = call_list(&proxy).ok()??;
     let position = usize::try_from(index).ok()?;
     if list.get(position)?.0 != code {
@@ -342,7 +364,10 @@ fn call_index(proxy: &Proxy<'_>) -> Result<Option<u32>, String> {
         Err(zbus::Error::MethodError(name, _, _)) if name.as_str() == SERVICE_UNKNOWN_ERROR => {
             return Ok(None);
         }
-        Err(e) => return Err(format!("Failed to get current layout: {e}")),
+        Err(e) => {
+            reset_if_transport(&e);
+            return Err(format!("Failed to get current layout: {e}"));
+        }
     };
     let idx: u32 = msg
         .body()
@@ -357,7 +382,10 @@ fn call_list(proxy: &Proxy<'_>) -> Result<Option<LayoutList>, String> {
         Err(zbus::Error::MethodError(name, _, _)) if name.as_str() == SERVICE_UNKNOWN_ERROR => {
             return Ok(None);
         }
-        Err(e) => return Err(format!("Failed to get layout list: {e}")),
+        Err(e) => {
+            reset_if_transport(&e);
+            return Err(format!("Failed to get layout list: {e}"));
+        }
     };
     let list: Vec<(String, String, String)> = msg
         .body()

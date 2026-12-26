@@ -17,12 +17,6 @@ msgstr "Acțiune salvată"
 msgid "Cancel"
 msgstr "Anulează"
 
-msgid "Increase"
-msgstr "Crește"
-
-msgid "Decrease"
-msgstr "Scade"
-
 msgid "Configuration loaded: {n} rule"
 msgid_plural "Configuration loaded: {n} rules"
 msgstr[0] "Configurație încărcată: {n} regulă"
@@ -34,9 +28,6 @@ msgid_plural "Configuration saved: {n} rules"
 msgstr[0] "Configurație salvată: {n} regulă"
 msgstr[1] "Configurație salvată: {n} reguli"
 msgstr[2] "Configurație salvată: {n} de reguli"
-
-msgid "Configuration unavailable: {}"
-msgstr "Configurație indisponibilă: {}"
 
 msgid "Delay: an integer from 1 to 10000 ms"
 msgstr "Întârziere: un număr întreg de la 1 la 10000 ms"
@@ -53,17 +44,8 @@ msgstr "{}/{}"
 msgid "Enter non-empty text"
 msgstr "Introduceți text care nu este gol"
 
-msgid "Key {} only has conditional or layer rules; edit it in the full editor"
-msgstr "Tasta {} are doar reguli condiționale sau de strat; editați-o în editorul complet"
-
 msgid "Keyboard"
 msgstr "Tastatură"
-
-msgid "Keyboard device"
-msgstr "Dispozitiv de tastatură"
-
-msgid "Keyboard layout"
-msgstr "Aranjament tastatură"
 
 msgid "Load a valid configuration before starting the mapper"
 msgstr "Încărcați o configurație validă înainte de a porni mapperul"
@@ -71,17 +53,11 @@ msgstr "Încărcați o configurație validă înainte de a porni mapperul"
 msgid "Mapper is running"
 msgstr "Mapperul rulează"
 
-msgid "Mapper is running: {}"
-msgstr "Mapperul rulează: {}"
-
 msgid "Mapper is starting…"
 msgstr "Mapperul pornește…"
 
 msgid "Mapper is stopped"
 msgstr "Mapperul este oprit"
-
-msgid "Mapper is stopped: {}"
-msgstr "Mapperul este oprit: {}"
 
 msgid "Quick actions"
 msgstr "Acțiuni rapide"
@@ -98,41 +74,14 @@ msgstr "Deschide Tecloid"
 msgid "Mapper on / off"
 msgstr "Mapper pornit/oprit"
 
-msgid "Switch to desktop {n}"
-msgstr "Comutați la desktopul {n}"
-
 msgid "Save"
 msgstr "Salvează"
-
-msgid "Changes applied, but the mapper was not updated: {}"
-msgstr "Modificările au fost aplicate, dar mapperul nu a fost actualizat: {}"
-
-msgid "Select a key to assign an action."
-msgstr "Selectați o tastă pentru a atribui o acțiune."
 
 msgid "Select an input device in the settings"
 msgstr "Selectați un dispozitiv de intrare în setări"
 
 msgid "Select a system action"
 msgstr "Selectați o acțiune de sistem"
-
-msgid "Spell popup process unavailable: {}"
-msgstr "Procesul ferestrelor pop-up Spell nu este disponibil: {}"
-
-msgid "Spell worker is not running"
-msgstr "Procesul de lucru Spell nu rulează"
-
-msgid "Spell worker is restarting"
-msgstr "Procesul de lucru Spell repornește"
-
-msgid "Spell worker: restart limit exceeded (3 per minute)"
-msgstr "Procesul de lucru Spell: limita de reporniri a fost depășită (3 pe minut)"
-
-msgid "Spell worker: {}"
-msgstr "Procesul de lucru Spell: {}"
-
-msgid "Stop capture"
-msgstr "Opriți capturarea"
 
 msgid "System"
 msgstr "Sistem"
@@ -164,15 +113,6 @@ msgstr "Întunecat"
 msgid "Light"
 msgstr "Luminos"
 
-msgid "Refresh devices"
-msgstr "Actualizează dispozitivele"
-
-msgid "Mouse device path"
-msgstr "Calea dispozitivului mouse-ului"
-
-msgid "General"
-msgstr "General"
-
 msgid "Appearance"
 msgstr "Aspect"
 
@@ -181,9 +121,6 @@ msgstr "Limbă"
 
 msgid "Automatic"
 msgstr "Automat"
-
-msgid "Key behavior"
-msgstr "Comportamentul tastelor"
 
 msgid "Game mode"
 msgstr "Mod joc"
@@ -206,9 +143,6 @@ msgstr "Director de setări: {}"
 msgid "Keymaps directory: {}"
 msgstr "Directorul Keymap-urilor: {}"
 
-msgid "Save settings"
-msgstr "Salvați setările"
-
 msgid "Settings saved"
 msgstr "Setările au fost salvate"
 
@@ -221,41 +155,11 @@ msgstr "Reguli"
 msgid "Remove"
 msgstr "Elimină"
 
-msgid "Move up"
-msgstr "Mută în sus"
-
-msgid "Move down"
-msgstr "Mută în jos"
-
 msgid "Enabled"
 msgstr "Activat"
 
-msgid "Trigger key"
-msgstr "Tasta de declanșare"
-
 msgid "Tap action"
 msgstr "Acțiune la apăsare"
-
-msgid "Layout conditions (comma separated)"
-msgstr "Condiții de aranjament (separate prin virgulă)"
-
-msgid "App whitelist (comma separated)"
-msgstr "Lista albă a aplicațiilor (separate prin virgulă)"
-
-msgid "App blacklist (comma separated)"
-msgstr "Lista neagră a aplicațiilor (separate prin virgulă)"
-
-msgid "Isolate"
-msgstr "Izolează"
-
-msgid "Hold for"
-msgstr "Ține apăsat pentru"
-
-msgid "Swallow tap"
-msgstr "Blochează apăsarea scurtă"
-
-msgid "Swallow hold"
-msgstr "Blochează apăsarea lungă"
 
 msgid "New layer name"
 msgstr "Nume nou strat"
@@ -263,32 +167,17 @@ msgstr "Nume nou strat"
 msgid "Create layer"
 msgstr "Creați un strat"
 
-msgid "Rules and triggers"
-msgstr "Reguli și declanșatoare"
-
-msgid "Define how physical keys activate layers or run actions."
-msgstr "Definiți cum activează tastele fizice straturile sau execută acțiuni."
-
 msgid "Add rule"
 msgstr "Adăugați o regulă"
 
 msgid "Not set"
 msgstr "Nu setat"
 
-msgid "Layer (hold)"
-msgstr "Strat (ține)"
-
 msgid "Double-tap action"
 msgstr "Acțiune la apăsare dublă"
 
-msgid "Hold button"
-msgstr "Buton ținut apăsat"
-
 msgid "Default"
 msgstr "Implicit"
-
-msgid "Advanced"
-msgstr "Avansat"
 
 msgid "Choose key"
 msgstr "Alegeți o tastă"
@@ -304,15 +193,6 @@ msgstr "Opțiuni avansate de reguli"
 
 msgid "Choose action"
 msgstr "Alegeți acțiunea"
-
-msgid "Ignore"
-msgstr "Ignoră"
-
-msgid "On"
-msgstr "Activat"
-
-msgid "Off"
-msgstr "Dezactivat"
 
 msgid "Clear"
 msgstr "Șterge"
@@ -344,14 +224,8 @@ msgstr "Taste suplimentare"
 msgid "Edit"
 msgstr "Editează"
 
-msgid "Rename layer"
-msgstr "Redenumiți stratul"
-
 msgid "Duplicate layer"
 msgstr "Duplică stratul"
-
-msgid "Edit layer key"
-msgstr "Editați tasta stratului"
 
 msgid "Name"
 msgstr "Nume"
@@ -359,17 +233,11 @@ msgstr "Nume"
 msgid "Description"
 msgstr "Descriere"
 
-msgid "Transparent"
-msgstr "Transparent"
-
 msgid "Swallow"
 msgstr "Blochează"
 
 msgid "Action"
 msgstr "Acțiune"
-
-msgid "Action code"
-msgstr "Cod de acțiune"
 
 msgid "Enter a layer name"
 msgstr "Introduceți un nume de strat"
@@ -379,9 +247,6 @@ msgstr "Introduceți un nume de Keymap"
 
 msgid "Enter a key code"
 msgstr "Introduceți un cod de tastă"
-
-msgid "Native"
-msgstr "Nativ"
 
 msgid "Layer saved"
 msgstr "Stratul salvat"
@@ -470,18 +335,11 @@ msgstr "Pornește"
 msgid "Custom keymap"
 msgstr "Keymap personalizat"
 
-msgid "Base keyboard"
-msgstr "Tastatură de bază"
-
 msgid "Copy path"
 msgstr "Copiați calea"
 
 msgid "In development features"
 msgstr "Funcții în dezvoltare"
-
-msgid "Create a layer to assign its keys, or edit the base keyboard."
-msgstr ""
-"Creați un strat pentru a-i atribui tastele sau editați tastatura de bază."
 
 msgid "Running"
 msgstr "Rulează"
@@ -498,29 +356,14 @@ msgstr "Selectați un Keymap"
 msgid "Keymap changed on disk; select it again"
 msgstr "Keymap modificat pe disc; selectați-l din nou"
 
-msgid "Any game mode"
-msgstr "Orice mod de joc"
-
 msgid "Game mode on"
 msgstr "Modul joc activat"
 
 msgid "Game mode off"
 msgstr "Modul joc dezactivat"
 
-msgid "System keyboard layouts (comma separated)"
-msgstr "Aranjamente de tastatură ale sistemului (separate prin virgulă)"
-
-msgid "Applications (comma separated)"
-msgstr "Aplicații (separate prin virgulă)"
-
 msgid "Active"
 msgstr "Activ"
-
-msgid "Editing · unsaved"
-msgstr "Editare · nesalvat"
-
-msgid "Editing"
-msgstr "Editare"
 
 msgid "Activate"
 msgstr "Activează"
@@ -528,20 +371,8 @@ msgstr "Activează"
 msgid "Delete keymap?"
 msgstr "Ștergeți Keymap?"
 
-msgid "Keymap details"
-msgstr "Detalii Keymap"
-
-msgid "Do not use when"
-msgstr "Nu utilizați când"
-
-msgid "The keymap file will be deleted. This cannot be undone."
-msgstr "Fișierul de Keymap va fi șters. Acest lucru nu poate fi anulat."
-
 msgid "Duplicate…"
 msgstr "Duplică…"
-
-msgid "Edit keymap"
-msgstr "Editați Keymap"
 
 msgid "New keymap"
 msgstr "Keymap nou"
@@ -569,12 +400,6 @@ msgstr "Activează"
 
 msgid "Single: the keymap you make active works everywhere."
 msgstr "Unic: Keymap-ul pe care îl activați funcționează peste tot."
-
-msgid "Not used in automatic mode"
-msgstr "Nu este utilizat în modul automat"
-
-msgid "Rename…"
-msgstr "Redenumiți…"
 
 msgid "Save and continue"
 msgstr "Salvați și continuați"
@@ -612,26 +437,11 @@ msgstr "{} (copie)"
 msgid "“{}” has unsaved changes. Save them before switching?"
 msgstr "„{}” are modificări nesalvate. Le salvați înainte de a comuta?"
 
-msgid "Keymap mode"
-msgstr "Modul Keymap"
-
-msgid "Create keymap"
-msgstr "Creați Keymap"
-
 msgid "Empty"
 msgstr "Gol"
 
 msgid "Empty keymap"
 msgstr "Keymap gol"
-
-msgid "Previously selected: {}"
-msgstr "Selectat anterior: {}"
-
-msgid "Current value"
-msgstr "Valoarea curentă"
-
-msgid "Capture key"
-msgstr "Captează tasta"
 
 msgid "Press and release a key (including modifiers or Escape)."
 msgstr "Apăsați și eliberați o tastă (inclusiv un modificator sau Escape)."
@@ -639,17 +449,11 @@ msgstr "Apăsați și eliberați o tastă (inclusiv un modificator sau Escape)."
 msgid "Press a key or shortcut, then release all keys to finish capture."
 msgstr "Apăsați o tastă sau o combinație, apoi eliberați toate tastele pentru a încheia capturarea."
 
-msgid "Choose a valid key or action."
-msgstr "Alegeți o tastă sau o acțiune validă."
-
 msgid "Search keys and actions"
 msgstr "Căutați taste și acțiuni"
 
 msgid "Search keys"
 msgstr "Căutare taste"
-
-msgid "Hold action"
-msgstr "Acțiune la ținere apăsată"
 
 msgid "Macro step"
 msgstr "Pas macro"
@@ -695,14 +499,8 @@ msgstr "Taste de control"
 msgid "Navigation and numpad"
 msgstr "Navigație și tastatură numerică"
 
-msgid "F1–F24"
-msgstr "F1–F24"
-
 msgid "Media and launch"
 msgstr "Media și lansare"
-
-msgid "System and laptop"
-msgstr "Sistem și laptop"
 
 msgid "Mouse"
 msgstr "Mouse"
@@ -727,9 +525,6 @@ msgstr "KDE"
 
 msgid "Pause"
 msgstr "Pauză"
-
-msgid "Literal text (text: prefix is added automatically)"
-msgstr "Text literal (text: prefixul este adăugat automat)"
 
 msgid "Pause in milliseconds ({}–{})"
 msgstr "Pauză în milisecunde ({0}–{1})"
@@ -803,9 +598,6 @@ msgstr "Adăugați descriere"
 msgid "Type to test..."
 msgstr "Tastați pentru a testa..."
 
-msgid "Ignore key"
-msgstr "Ignoră tasta"
-
 msgid "No layers yet"
 msgstr "Încă nu există straturi"
 
@@ -828,45 +620,16 @@ msgid "No extra keys for this layer yet."
 msgstr "Încă nu există taste suplimentare pentru acest strat."
 
 msgid ""
-"Mouse buttons, media keys, and other triggers outside the main keyboard "
-"grid."
-msgstr ""
-"Butoanele mouse-ului, tastele media și alte declanșatoare din afara grilei "
-"principale a tastaturii."
-
-msgid ""
 "Display modes affect labels only — the key code stays the same. “QWERTY” "
 "shows standard US QWERTY letter labels for visual reference. “Tecloid codes” "
 "shows app-specific codes (e.g. KeyA, ArrowLeft)."
 msgstr "Modurile de afișare schimbă doar etichetele — codul tastei rămâne același. „QWERTY” afișează literele standard ca reper vizual. „Coduri Tecloid” afișează codurile specifice aplicației (de ex. KeyA, ArrowLeft)."
 
-msgid "(copy)"
-msgstr "(copie)"
-
 msgid "Add page"
 msgstr "Adăugați o pagină"
 
-msgid "Allow commands"
-msgstr "Permite comenzi"
-
 msgid "Animals & Nature"
 msgstr "Animale și natură"
-
-msgid ""
-"Build reusable sequences from key chords, text actions, commands, or system "
-"actions. Steps run in order with the configured pause between them."
-msgstr "Creați secvențe reutilizabile din combinații de taste, acțiuni text, comenzi sau acțiuni de sistem. Pașii rulează în ordine, cu pauza configurată între ei."
-
-msgid ""
-"Built-in macros that cannot be edited. To customize, create a user macro "
-"based on one."
-msgstr "Macro-uri încorporate care nu pot fi editate. Pentru personalizare, creați un macro de utilizator pe baza unuia dintre ele."
-
-msgid "Cell {}"
-msgstr "Celula {}"
-
-msgid "Command name"
-msgstr "Numele comenzii"
 
 msgid "Create based on"
 msgstr "Creează pe baza"
@@ -904,23 +667,11 @@ msgstr "Simboluri Emoji"
 msgid "Emoji, symbol, or any text"
 msgstr "Emoji, simbol sau orice text"
 
-msgid "Empty step — pick an action or remove it."
-msgstr "Pas gol — alegeți o acțiune sau eliminați-o."
-
-msgid "Fix the existing macro errors first"
-msgstr "Remediați mai întâi erorile existente din macro-uri"
-
 msgid "Food & Drink"
 msgstr "Mâncare și băutură"
 
-msgid "Human-readable macro name, shown in picker lists."
-msgstr "Nume lizibil al macro-ului, afișat în listele de selecție."
-
 msgid "ID"
 msgstr "ID"
-
-msgid "Key {}"
-msgstr "Tastă {}"
 
 msgid "Label"
 msgstr "Eticheta"
@@ -930,12 +681,6 @@ msgstr "Nume macro"
 
 msgid "Modifier delay"
 msgstr "Întârziere modificator"
-
-msgid "Move page left"
-msgstr "Mutați pagina spre stânga"
-
-msgid "Move page right"
-msgstr "Mutați pagina spre dreapta"
 
 msgid "New macro"
 msgstr "Macro nou"
@@ -953,12 +698,6 @@ msgid ""
 "phrase (e.g. \"// TODO: \")."
 msgstr "Se deschide prin acțiunile app:showEmojiMenuN, unde N este poziția paginii: reordonarea paginilor schimbă pagina pe care o deschide o tastă. Fiecare celulă poate conține un emoji, un simbol UTF (de ex. ≠), orice alt caracter (de ex. №) sau o frază scurtă (de ex. „// TODO: ”)."
 
-msgid "Opened by the app:showQuickMenu1...5 actions."
-msgstr "Se deschide prin acțiunile app:showQuickMenu1...5."
-
-msgid "Page"
-msgstr "Pagină"
-
 msgid "Pause (ms)"
 msgstr "Pauză (ms)"
 
@@ -968,52 +707,17 @@ msgstr "Pauză între pași"
 msgid "People & Gestures"
 msgstr "Oameni și Gesturi"
 
-msgid "Per-macro pause between steps. Defaults to the Settings value."
-msgstr "Pauză între pași specifică acestui macro. Implicit, valoarea din Setări."
-
-msgid "Pick an action"
-msgstr "Alegeți o acțiune"
-
 msgid "Quick Actions"
 msgstr "Acțiuni rapide"
-
-msgid ""
-"Reusable shell commands for the current keymap. On Linux they run through sh"
-" -lc after you explicitly allow them. Shell commands run one at a time, with"
-" a 30-second limit, in your home directory."
-msgstr "Comenzi shell reutilizabile pentru Keymap-ul curent. Pe Linux rulează prin sh -lc după ce le permiteți explicit. Comenzile shell rulează pe rând, cu o limită de 30 de secunde, în directorul dvs. personal."
-
-msgid "Shell commands are allowed for this version of the current keymap."
-msgstr "Comenzile shell sunt permise pentru această versiune a Keymap-ului curent."
 
 msgid "Smileys & Emotion"
 msgstr "Fețe zâmbitoare și emoții"
 
-msgid ""
-"The command will be deleted. Keys or macros that reference cmd:{} will stop "
-"working."
-msgstr "Comanda va fi ștearsă. Tastele sau macro-urile care fac referire la cmd:{} nu vor mai funcționa."
-
-msgid "The macro will be deleted. References macro:{} will stop working."
-msgstr "Macro-ul va fi șters. Referințele macro:{} nu vor mai funcționa."
-
 msgid "The page and all assigned cells on it will be deleted."
 msgstr "Pagina și toate celulele atribuite de pe ea vor fi șterse."
 
-msgid ""
-"This keymap contains shell scripts. Read every script before allowing them, "
-"especially in keymaps from other people. Approval applies to the reviewed "
-"command definitions and resets when the command set, IDs, or Linux scripts "
-"change."
-msgstr "Acest Keymap conține scripturi shell. Citiți fiecare script înainte de a le permite, mai ales în Keymap-urile de la alte persoane. Aprobarea se aplică definițiilor de comenzi verificate și se resetează când se schimbă setul de comenzi, ID-urile sau scripturile Linux."
-
 msgid "This step will be removed from the macro."
 msgstr "Acest pas va fi eliminat din macro."
-
-msgid ""
-"Time between pressing a modifier and the main key within one step. Defaults "
-"to the Settings value."
-msgstr "Timpul dintre apăsarea unui modificator și a tastei principale în cadrul unui pas. Implicit, valoarea din Setări."
 
 msgid "Travel & Places"
 msgstr "Călătorii și Locuri"
@@ -1029,30 +733,6 @@ msgstr "Texte"
 
 msgid "Non-breaking space"
 msgstr "Spațiu neseparator"
-
-msgid "continue"
-msgstr "continuă"
-
-msgid "do all you recommended"
-msgstr "fă tot ce ai recomandat"
-
-msgid "fix the errors above"
-msgstr "corectează erorile de mai sus"
-
-msgid "I'll call you back later"
-msgstr "Te sun mai târziu"
-
-msgid "Thanks!"
-msgstr "Mulțumesc!"
-
-msgid "OK, got it 👍"
-msgstr "OK, am înțeles 👍"
-
-msgid ""
-"Unique identifier used in references like macro:<id>. To bind this macro to "
-"a key, choose that action on the Layers or Rules tab. Change the ID only "
-"when nothing uses this macro."
-msgstr "Identificator unic folosit în referințe precum macro:<id>. Pentru a lega acest macro de o tastă, alegeți acțiunea respectivă în fila Straturi sau Reguli. Schimbați ID-ul doar când nimic nu folosește acest macro."
 
 msgid "Used in:"
 msgstr "Folosit în:"
@@ -1072,12 +752,6 @@ msgstr "ms"
 msgid "Rule saved"
 msgstr "Regulă salvată"
 
-msgid "Search layers"
-msgstr "Căutați straturi"
-
-msgid "Set"
-msgstr "Setează"
-
 msgid "Start the mapper to run actions from the menus"
 msgstr "Porniți mapperul pentru a rula acțiuni din meniuri"
 
@@ -1089,25 +763,8 @@ msgstr "Textul nu a fost introdus: aranjamentul tastaturii nu conține unele din
 msgid "The text was not typed: the active keyboard layout is unknown."
 msgstr "Textul nu a fost introdus: aranjamentul activ al tastaturii este necunoscut."
 
-msgid ""
-"The text was not typed: the typing method is unavailable ({}). Restart the "
-"mapper to try again."
-msgstr "Textul nu a fost introdus: metoda de introducere nu este disponibilă ({}). Reporniți mapperul pentru a încerca din nou."
-
-msgid "The text was not typed: safe clipboard access failed ({})."
-msgstr "Textul nu a fost introdus: accesul sigur la clipboard a eșuat ({})."
-
-msgid "The text was not typed: {}"
-msgstr "Textul nu a fost introdus: {}"
-
 msgid "The keymap file is empty"
 msgstr "Fișierul de Keymap este gol"
-
-msgid "↑"
-msgstr "↑"
-
-msgid "↓"
-msgstr "↓"
 
 msgid "Does not matter"
 msgstr "Nu contează"
@@ -1126,9 +783,6 @@ msgstr "Limbi de sistem"
 
 msgid "No system languages detected"
 msgstr "Nu au fost detectate limbi de sistem"
-
-msgid "Applications"
-msgstr "Aplicații"
 
 msgid "“{}” will be moved to the system trash if possible, or deleted permanently where trash is not supported (such as network drives)."
 msgstr "„{}” va fi mutat în coșul de gunoi al sistemului dacă este posibil, sau șters definitiv acolo unde coșul de gunoi nu este acceptat (cum ar fi pe unitățile de rețea)."
@@ -1193,20 +847,11 @@ msgstr "Apăsați Pornește din partea de sus pentru a-l aplica"
 msgid "No active keymap"
 msgstr "Niciun Keymap activ"
 
-msgid "Current active keymap (automatic)"
-msgstr "Keymap activ curent (automat)"
-
 msgid "Current active keymap — click to switch"
 msgstr "Keymap activ curent — faceți clic pentru a comuta"
 
 msgid "Current keyboard layout in the system"
 msgstr "Aranjamentul curent al tastaturii în sistem"
-
-msgid "Game mode: active"
-msgstr "Mod joc: activ"
-
-msgid "Game mode: inactive"
-msgstr "Mod joc: inactiv"
 
 msgid "Active: {}"
 msgstr "Activ: {}"
@@ -1214,41 +859,11 @@ msgstr "Activ: {}"
 msgid "Trigger"
 msgstr "Declanșator"
 
-msgid "New rule: choose a trigger"
-msgstr "Regulă nouă: alegeți un declanșator"
-
-msgid "Swallow key"
-msgstr "Blochează tasta"
-
-msgid "Pass through"
-msgstr "Lasă să treacă"
-
 msgid "Double tap: {} ms"
 msgstr "Apăsare dublă: {} ms"
 
-msgid "Custom hold options"
-msgstr "Opțiuni personalizate de ținere apăsată"
-
-msgid "Leave empty to use the global timing settings."
-msgstr "Lăsați gol pentru a folosi setările globale de temporizare."
-
-msgid ""
-"Temporarily releases the held key or modifier while these keys are pressed "
-"in the layer."
-msgstr "Eliberează temporar tasta sau modificatorul ținut cât timp aceste taste sunt apăsate în strat."
-
-msgid ""
-"Defers the held action until one of these keys is pressed in the layer. "
-"Requires a hold action and a layer."
-msgstr "Amână acțiunea la ținere apăsată până când una dintre aceste taste este apăsată în strat. Necesită o acțiune la ținere apăsată și un strat."
-
 msgid "Delete rule"
 msgstr "Ștergeți regula"
-
-msgid ""
-"Clear restores normal key behavior. Swallow prevents the key from reaching "
-"the application."
-msgstr "„Șterge” restabilește comportamentul normal al tastei. „Blochează” împiedică tasta să ajungă la aplicație."
 
 msgctxt "Game mode control"
 msgid "Auto"
@@ -1314,9 +929,6 @@ msgstr "E-ink"
 msgid "Mode"
 msgstr "Mod"
 
-msgid "New"
-msgstr "Nou"
-
 msgid "Auto"
 msgstr "Automat"
 
@@ -1332,14 +944,6 @@ msgstr "Indisponibil pe această platformă sau în acest mediu desktop"
 msgid "This action is not supported on macOS"
 msgstr "Această acțiune nu este acceptată pe macOS"
 
-msgid "Approve commands on the Commands tab before running this action"
-msgstr ""
-"Aprobați comenzile din fila Comenzi înainte de a executa această acțiune"
-
-msgid "Pick the physical device whose events should be intercepted."
-msgstr ""
-"Alegeți dispozitivul fizic ale cărui evenimente ar trebui interceptate."
-
 msgid "Select the mouse so dual-role and layer keys react to its clicks and wheel, and so its extra buttons can be remapped."
 msgstr "Selectați mouse-ul pentru ca tastele cu rol dublu și tastele de strat să reacționeze la clicurile și rotița lui și pentru ca butoanele lui suplimentare să poată fi reatribuite."
 
@@ -1349,23 +953,8 @@ msgstr "Selectează tastaturile ale căror taste vrei să le remapezi. Poți sel
 msgid "This device is not a mouse or touchpad. Touchscreens, pen tablets and game controllers cannot be selected."
 msgstr "Acest dispozitiv nu este mouse sau touchpad. Ecranele tactile, tabletele grafice și controlerele de joc nu pot fi selectate."
 
-msgid "Refresh device list"
-msgstr "Actualizează lista de dispozitive"
-
-msgid "Mouse (optional)"
-msgstr "Mouse (opțional)"
-
 msgid "Not selected"
 msgstr "Neselectat"
-
-msgid "Not selected (no mouse support)"
-msgstr "Neselectat (fără suport pentru mouse)"
-
-msgid "Virtual devices"
-msgstr "Dispozitive virtuale"
-
-msgid "Not connected · {}"
-msgstr "Neconectat · {}"
 
 msgid "Search devices"
 msgstr "Căutați dispozitive"
@@ -1412,33 +1001,14 @@ msgstr[2] "{n} de comenzi"
 msgid "Main"
 msgstr "Principal"
 
-msgid "Saved assignment: {}"
-msgstr "Atribuire salvată: {}"
-
-msgid "Behavior"
-msgstr "Comportament"
-
-msgid "Inherit"
-msgstr "Moștenește"
-
-msgid "No separate action"
-msgstr "Nicio acțiune separată"
-
 msgid "Activate layer only"
 msgstr "Activați numai stratul"
-
-
-msgid "Suppress"
-msgstr "Blochează"
 
 msgid "Assign held key"
 msgstr "Atribuie tasta ținută"
 
 msgid "Perform action"
 msgstr "Efectuați acțiunea"
-
-msgid "The key will not reach the application."
-msgstr "Tasta nu va ajunge la aplicație."
 
 msgid "Use the assignment from the base layer: the key's rule, or the key itself."
 msgstr "Utilizați atribuirea din stratul de bază: regula tastei sau tasta însăși."
@@ -1448,12 +1018,6 @@ msgstr "Nu atribuiți o acțiune separată acestui gest."
 
 msgid "Holding activates the selected layer. The original key is not sent."
 msgstr "Menținerea apăsată activează stratul selectat. Tasta originală nu este trimisă."
-
-msgid "Send the original key to the application."
-msgstr "Trimite tasta originală către aplicație."
-
-msgid "Capture shortcut"
-msgstr "Captează combinația"
 
 msgid "Choose a valid trigger key."
 msgstr "Alegeți o tastă de declanșare validă."
@@ -1473,9 +1037,6 @@ msgstr "Editează atribuirea"
 msgid "Holding also activates the selected layer."
 msgstr "Ținerea apăsată activează și stratul selectat."
 
-msgid "Block"
-msgstr "Blochează"
-
 msgid ""
 "The key press is consumed: the system and the active application will not "
 "receive it."
@@ -1488,12 +1049,6 @@ msgstr "Apăsarea tastei trece neschimbată, ca și cum nu ar fi configurată ni
 msgid "Capture"
 msgstr "Captează"
 
-msgid "Unchanged"
-msgstr "Neschimbat"
-
-msgid "Leave a delay empty to use the global setting."
-msgstr "Lăsați o întârziere goală pentru a folosi setarea globală."
-
 msgid "Allow command execution"
 msgstr "Permite executarea comenzilor"
 
@@ -1503,14 +1058,8 @@ msgstr "Nu sunt atribuite comenzi."
 msgid "Commands are disabled in Settings."
 msgstr "Comenzile sunt dezactivate în Setări."
 
-msgid "Working directory (optional)"
-msgstr "Director de lucru (opțional)"
-
 msgid "Save keymap changes before opening another keymap."
 msgstr "Salvați modificările Keymap-ului înainte de a deschide alt Keymap."
-
-msgid "No layer"
-msgstr "Niciun strat"
 
 msgid "Layer not found"
 msgstr "Stratul nu a fost găsit"
@@ -1533,25 +1082,11 @@ msgstr ""
 msgid "When held"
 msgstr "La ținere apăsată"
 
-msgid ""
-"Choose a layer active until release, or an action performed once after the "
-"hold duration."
-msgstr "Alegeți un strat activ până la eliberare sau o acțiune executată o dată după durata de ținere apăsată."
-
 msgid "Nothing"
 msgstr "Nimic"
 
-msgid "Activate layer"
-msgstr "Activați stratul"
-
-msgid "Run action"
-msgstr "Rulați acțiune"
-
 msgid "Long-hold action"
 msgstr "Acțiune la ținere lungă"
-
-msgid "Runs once after {} s"
-msgstr "Rulează o dată după {} s"
 
 msgid "Hold another key / combination"
 msgstr "Țineți apăsată o altă tastă/combinație"
@@ -1559,17 +1094,8 @@ msgstr "Țineți apăsată o altă tastă/combinație"
 msgid "Press a key or combination, then release all keys to finish capture."
 msgstr "Apăsați o tastă sau o combinație, apoi eliberați toate tastele pentru a încheia capturarea."
 
-msgid "Held key: {}"
-msgstr "Tasta ținută: {}"
-
 msgid "Assigned to"
 msgstr "Atribuit la"
-
-msgid "Languages"
-msgstr "Limbi"
-
-msgid "Excluded applications"
-msgstr "Aplicații excluse"
 
 msgid "Preview page"
 msgstr "Previzualizare pagină"
@@ -1592,17 +1118,11 @@ msgstr "Keymap-ul „{}” a fost mutat în coșul de gunoi"
 msgid "Keymap “{}” activated"
 msgstr "Keymap-ul „{}” a fost activat"
 
-msgid "Could not complete the action"
-msgstr "Nu s-a putut finaliza acțiunea"
-
 msgid "Dismiss notification"
 msgstr "Închide notificarea"
 
 msgid "Changes to keymap “{}” discarded"
 msgstr "Modificările Keymap-ului „{}” au fost abandonate"
-
-msgid "Popup menus are unavailable: {}"
-msgstr "Meniurile pop-up nu sunt disponibile: {}"
 
 msgid "Popup menus are not running. Try opening the menu again."
 msgstr "Meniurile pop-up nu rulează. Încercați să deschideți din nou meniul."
@@ -1613,17 +1133,8 @@ msgstr "Meniurile pop-up repornesc. Încercați din nou în scurt timp."
 msgid "Popup menus could not recover. Restart the application."
 msgstr "Meniurile pop-up nu au putut fi recuperate. Reporniți aplicația."
 
-msgid "Popup menu error: {}"
-msgstr "Eroare meniu pop-up: {}"
-
 msgid "Choose a key or combination for the trigger"
 msgstr "Alegeți o tastă sau o combinație pentru declanșator"
-
-msgid ""
-"Mouse buttons, media keys, and other triggers outside the main keyboard "
-"grid. Add a trigger, then choose its action, suppress it, or inherit its "
-"assignment from the lower layer."
-msgstr "Butoanele mouse-ului, tastele media și alte declanșatoare din afara grilei principale a tastaturii. Adăugați un declanșator, apoi alegeți-i acțiunea, blocați-l sau moșteniți-i atribuirea din stratul inferior."
 
 msgid ""
 "You can enter emoji, any text, or Unicode symbols here. Drag an item from "
@@ -1635,47 +1146,14 @@ msgstr ""
 msgid "High contrast"
 msgstr "Contrast ridicat"
 
-msgid ""
-"Pure black or white background, stronger text, borders and focus outlines. "
-"Works with the light and dark themes."
-msgstr "Fundal negru sau alb pur, text, margini și contururi de focalizare mai pronunțate. Funcționează cu temele luminoasă și întunecată."
-
-msgid "Reduce motion"
-msgstr "Reduceți mișcarea"
-
-msgid "Turn off highlight animations in the editor."
-msgstr "Dezactivați animațiile de evidențiere în editor."
-
-msgid ""
-"Every control can be reached with Tab and activated with Space or Enter. "
-"Interface size follows the desktop scale factor."
-msgstr ""
-"Fiecare control poate fi accesat cu Tab și activat cu Space sau Enter. "
-"Dimensiunea interfeței urmează factorul de scară de pe desktop."
-
 msgid "Always"
 msgstr "Întotdeauna"
-
-msgid "Hold duration"
-msgstr "Durata ținerii apăsate"
-
-msgid "{} s"
-msgstr "{} s"
-
-msgid "{} s (default)"
-msgstr "{} s (implicit)"
 
 msgid "Shell command or path to a script, e.g. playerctl play-pause"
 msgstr "Comandă shell sau cale către un script, de ex. playerctl play-pause"
 
-msgid "Runs with sh -lc in the background; the result is not awaited."
-msgstr "Rulează cu sh -lc în fundal; rezultatul nu este așteptat."
-
 msgid "Choose script…"
 msgstr "Alegeți scriptul…"
-
-msgid "Working directory (optional, home by default)"
-msgstr "Director de lucru (opțional, implicit directorul personal)"
 
 msgid "Choose folder…"
 msgstr "Alegeți dosarul…"
@@ -1754,9 +1232,6 @@ msgstr "Alegeți o tastă sau o combinație de taste"
 msgid "Examples"
 msgstr "Exemple"
 
-msgid "Add rule…"
-msgstr "Adăugați o regulă…"
-
 msgid ""
 "All filled conditions must match. A rule without conditions always matches."
 msgstr ""
@@ -1779,9 +1254,6 @@ msgstr "Keymap-ul nu a fost găsit"
 
 msgid "New rule"
 msgstr "Regulă nouă"
-
-msgid "Now: {} (default)"
-msgstr "Acum: {} (implicit)"
 
 msgid "No conditions"
 msgstr "Fără condiții"
@@ -1819,26 +1291,11 @@ msgstr "Dacă"
 msgid "If:"
 msgstr "Dacă:"
 
-msgid "Trigger conditions"
-msgstr "Condițiile declanșatorului"
-
 msgid "No keymap"
 msgstr "Fără Keymap"
 
-msgid "Now: {} (rule {}: {})"
-msgstr "Acum: {} (regula {}: {})"
-
 msgid "No rules"
 msgstr "Fără reguli"
-
-msgid "For games"
-msgstr "Pentru jocuri"
-
-msgid "For an application"
-msgstr "Pentru o aplicație"
-
-msgid "Custom rule"
-msgstr "Regulă personalizată"
 
 msgid "Game mode detection is off, so this rule never matches."
 msgstr "Detectarea modului joc este dezactivată, deci această regulă nu se potrivește niciodată."
@@ -1880,11 +1337,6 @@ msgid "Off — never"
 msgstr "Dezactivat — niciodată"
 
 msgid ""
-"Automatic keymap rules apply only when the keymap is chosen automatically "
-"(Keymaps page)."
-msgstr "Regulile de Keymap automat se aplică doar când Keymap-ul este ales automat (pagina Keymap-uri)."
-
-msgid ""
 "Borderless windows covering the screen count too. Browsers, video players "
 "and presentations are ignored."
 msgstr "Contează și ferestrele fără margini care acoperă ecranul. Browserele, playerele video și prezentările sunt ignorate."
@@ -1897,8 +1349,6 @@ msgstr "Modul joc este activat (setat manual)"
 
 msgid "Game mode turns on rules and automatic keymap rules that have a game-mode condition. Automatic keymap rules apply only when the keymap is chosen automatically (Keymaps page). Auto uses the detection sources and custom rules below; On and Off set the state manually. “Doesn't count as a game” takes priority over automatic detection and “Counts as a game”. You can also change the mode in the top bar, in the tray menu or with a key bound to a game mode action."
 msgstr "Modul joc activează regulile și regulile de Keymap automat care au o condiție de mod joc. Regulile de Keymap automat se aplică doar când Keymap-ul este ales automat (pagina Keymap-uri). Auto folosește sursele de detectare și regulile personalizate de mai jos; Activat și Dezactivat setează starea manual. „Nu se consideră joc” are prioritate față de detectarea automată și față de „Se consideră joc”. Puteți schimba modul și din bara de sus, din meniul din zona de notificare sau cu o tastă asociată unei acțiuni de mod joc."
-
-
 
 msgid "Game mode: always off"
 msgstr "Mod joc: întotdeauna dezactivat"
@@ -1922,21 +1372,6 @@ msgid ""
 msgstr "Instalați {} pentru a detecta fereastra activă și ferestrele pe ecran complet. Este necesar și pentru condițiile de aplicație din reguli."
 
 msgid ""
-"Nothing uses game mode yet: no rule or automatic keymap rule has a game-mode"
-" condition, so turning it on changes nothing."
-msgstr "Nimic nu folosește încă modul joc: nicio regulă și nicio regulă de Keymap automat nu are o condiție de mod joc, deci activarea lui nu schimbă nimic."
-
-msgid ""
-"On and Off are remembered after restart. Auto keeps detecting in the "
-"background."
-msgstr "Activat și Dezactivat sunt reținute după repornire. Auto continuă detectarea în fundal."
-
-msgid ""
-"Rules of the current keymap with a game-mode condition: {}. Automatic keymap"
-" rules with a game-mode condition: {}."
-msgstr "Regulile Keymap-ului curent cu o condiție de mod joc: {}. Reguli de Keymap automat cu o condiție de mod joc: {}."
-
-msgid ""
 "Turns on while a game runs through gamemoderun or requests GameMode itself. "
 "In Steam set the launch options to “gamemoderun %command%”."
 msgstr "Se activează cât timp un joc rulează prin gamemoderun sau solicită singur GameMode. În Steam, setați opțiunile de lansare la „gamemoderun %command%”."
@@ -1946,9 +1381,6 @@ msgstr "Mod joc: activat"
 
 msgid "Game mode: off"
 msgstr "Mod joc: dezactivat"
-
-msgid "Active now: {}"
-msgstr "Activ acum: {}"
 
 msgid ""
 "Active window detection is unavailable in this session, so application "
@@ -1973,14 +1405,6 @@ msgstr "Titlul ferestrei conține: {}"
 
 msgid "Timing"
 msgstr "Temporizare"
-
-msgid "Used by macros without their own value."
-msgstr "Folosit de macro-urile fără valoare proprie."
-
-msgid ""
-"Used by macros without their own value. How long to wait between pressing "
-"modifiers (Shift, Ctrl, …) and the main key of one step."
-msgstr "Folosit de macro-urile fără valoare proprie. Cât se așteaptă între apăsarea modificatorilor (Shift, Ctrl, …) și tasta principală a unui pas."
 
 msgid "Rule without a trigger is saved as a draft and will be ignored."
 msgstr "O regulă fără declanșator este salvată ca ciornă și va fi ignorată."
@@ -2028,9 +1452,6 @@ msgid "Any match allows the rule. An empty list allows all windows."
 msgstr ""
 "Orice potrivire permite regula. O listă goală permite toate ferestrele."
 
-msgid "Choose applications to exclude"
-msgstr "Alegeți aplicațiile de exclus"
-
 msgid "Open windows"
 msgstr "Ferestre deschise"
 
@@ -2048,9 +1469,6 @@ msgid_plural "{n} windows"
 msgstr[0] "{n} fereastră"
 msgstr[1] "{n} ferestre"
 msgstr[2] "{n} de ferestre"
-
-msgid "Do not process"
-msgstr "Nu procesa"
 
 msgid "Command name (optional)"
 msgstr "Numele comenzii (opțional)"
@@ -2083,9 +1501,6 @@ msgid ""
 "Command execution by the mapper is not implemented on macOS."
 msgstr "Numele este opțional: cu un nume gol, comanda însăși este folosită ca etichetă. Execuția comenzilor de către mapper nu este implementată pe macOS."
 
-msgid "Triggers"
-msgstr "Declanșatoare"
-
 msgid "Reduce animations"
 msgstr "Reducere animații"
 
@@ -2104,20 +1519,8 @@ msgstr "Renunțați la modificările Keymap-ului?"
 msgid "Unsaved changes to this keymap will be lost."
 msgstr "Modificările nesalvate ale acestui Keymap se vor pierde."
 
-msgid ""
-"Unique identifier used in references like macro:<id>. To bind this macro to "
-"a key, choose that action on the Layers or Triggers tab. Change the ID only "
-"when nothing uses this macro."
-msgstr "Identificator unic folosit în referințe precum macro:<id>. Pentru a lega acest macro de o tastă, alegeți acțiunea respectivă în fila Straturi sau Declanșatoare. Schimbați ID-ul doar când nimic nu folosește acest macro."
-
 msgid "Discard"
 msgstr "Renunță"
-
-msgid ""
-"Build reusable sequences of key chords, text, commands and system actions. Use a unique ID in macro:<id> references and a readable name in action lists. Assign macros on the Layers or Triggers tab; change an ID only when it is unused.\n"
-"\n"
-"The step pause applies between steps of this macro. Modifier delay is the time between pressing a modifier and the main key. Leave delays empty to use Settings defaults."
-msgstr "Creați secvențe reutilizabile de combinații de taste, text, comenzi și acțiuni de sistem. Folosiți un ID unic în referințele macro:<id> și un nume lizibil în listele de acțiuni. Atribuiți macro-urile în fila Straturi sau Declanșatoare; schimbați un ID doar când nu este folosit.\n\nPauza dintre pași se aplică între pașii acestui macro. Întârzierea modificatorului este timpul dintre apăsarea unui modificator și a tastei principale. Lăsați întârzierile goale pentru a folosi valorile implicite din Setări."
 
 msgid "Global defaults: step pause {} ms; modifier delay {} ms."
 msgstr "Valori implicite globale: pauză între pași {} ms; întârziere modificator {} ms."
@@ -2141,23 +1544,11 @@ msgstr "Salvează ca nou…"
 msgid "Overwrite"
 msgstr "Suprascrie"
 
-msgid "Show Tecloid key codes used in assignments, such as KeyA and ArrowLeft."
-msgstr "Afișează codurile de taste Tecloid folosite în atribuiri, precum KeyA și ArrowLeft."
-
 msgid "Application"
 msgstr "Aplicație"
 
 msgid "Window title"
 msgstr "Titlul ferestrei"
-
-msgid "Click to switch"
-msgstr "Faceți clic pentru a comuta"
-
-msgid "Match by app ID or process instead"
-msgstr "Potrivește după ID-ul aplicației sau proces"
-
-msgid "Match by window title instead"
-msgstr "Potrivește după titlul ferestrei"
 
 msgid "Open now: {n} window"
 msgid_plural "Open now: {n} windows"
@@ -2168,17 +1559,11 @@ msgstr[2] "Deschise acum: {n} de ferestre"
 msgid "Not open now"
 msgstr "Nu este deschisă acum"
 
-msgid "Running process"
-msgstr "Proces în execuție"
-
 msgid "Text the window title contains"
 msgstr "Textul conținut în titlul ferestrei"
 
 msgid "Already in the list"
 msgstr "Deja în listă"
-
-msgid "Choose from open windows…"
-msgstr "Alegeți dintre ferestrele deschise…"
 
 msgid "Matches {n} open window"
 msgid_plural "Matches {n} open windows"
@@ -2271,9 +1656,6 @@ msgstr "„{}” va fi eliminat din listă."
 msgid "Devices"
 msgstr "Dispozitive"
 
-msgid "Required"
-msgstr "Necesar"
-
 msgid "Optional"
 msgstr "Opțional"
 
@@ -2285,9 +1667,6 @@ msgstr "Gata de pornire. Tastele funcționează normal până când pornești ma
 
 msgid "Select a keyboard below to start the mapper."
 msgstr "Selectați o tastatură mai jos pentru a porni mapperul."
-
-msgid "Changing a device restarts the mapper."
-msgstr "Schimbarea dispozitivului repornește mapperul."
 
 msgid "Auto: known game {}"
 msgstr "Auto: joc cunoscut {}"
@@ -2354,11 +1733,6 @@ msgstr "Atribuiți o acțiune"
 msgid "Action after {} ms of holding"
 msgstr "Acțiune după {} ms de ținere apăsată"
 
-msgid ""
-"These codes are specific to Tecloid, not universal keyboard codes "
-"(e.g. KeyA, ArrowLeft)."
-msgstr "Aceste coduri sunt specifice Tecloid, nu coduri universale de tastatură (de ex. KeyA, ArrowLeft)."
-
 msgid "While its window is active"
 msgstr "În timp ce fereastra sa este activă"
 
@@ -2406,9 +1780,6 @@ msgstr "{} min"
 msgid "{} h {} min"
 msgstr "{} h {} min"
 
-msgid "Running for {}"
-msgstr "Rulează de {}"
-
 msgid "Stopped unexpectedly"
 msgstr "S-a oprit pe neașteptate"
 
@@ -2418,25 +1789,14 @@ msgstr "Oprit acum {}, după ce a rulat {}."
 msgid "Text input"
 msgstr "Introducerea textului"
 
-msgid ""
-"How text actions in rules and macros are typed. Key remapping and the emoji "
-"popup do not use it."
-msgstr "Cum sunt introduse acțiunile text din reguli și macro-uri. Remaparea tastelor și fereastra pop-up emoji nu folosesc această setare."
-
 msgid "Typing method"
 msgstr "Metodă de introducere"
-
-msgid "libei + clipboard fallback (recommended)"
-msgstr "libei + clipboard ca rezervă (recomandat)"
 
 msgid "Paste from clipboard"
 msgstr "Lipiți din clipboard"
 
 msgid "ydotool"
 msgstr "ydotool"
-
-msgid "xdotool"
-msgstr "xdotool"
 
 msgid "Types with the current keyboard layout, or pastes the whole text when a character is unavailable, the text has 32 or more characters, or it spans multiple lines. Paste requires Wayland, clipboard access and a supported paste shortcut. A large or slow clipboard can prevent paste. Cancels when a detected destination changes."
 msgstr "Tastează cu aranjamentul curent al tastaturii sau lipește întregul text când un caracter nu este disponibil, textul are 32 sau mai multe caractere ori se întinde pe mai multe rânduri. Lipirea necesită Wayland, acces la clipboard și o scurtătură de lipire acceptată. Un clipboard mare sau lent poate împiedica lipirea. Se anulează când destinația detectată se schimbă."
@@ -2452,7 +1812,6 @@ msgstr "Lipește cu combinația configurată pe Wayland: data-control pe KDE, po
 
 msgid "Paste shortcut"
 msgstr "Combinație de lipire"
-
 
 msgid "Paste shortcut in terminals"
 msgstr "Combinație de lipire în terminale"
@@ -2551,36 +1910,11 @@ msgstr "Tastați un nume pentru a găsi procese care rulează fără fereastră.
 msgid "Process · while its window is active"
 msgstr "Proces · cât timp fereastra sa este activă"
 
-msgid "While the trigger is held"
-msgstr "Cât timp declanșatorul este ținut apăsat"
-
-msgid "Press key"
-msgstr "Apăsați tasta"
-
-msgid ""
-"Which key stays pressed while you hold the trigger, together with the layer."
-" “Don't press” only switches the layer."
-msgstr "Ce tastă rămâne apăsată cât timp țineți declanșatorul, împreună cu stratul. „Nu apăsa” doar comută stratul."
-
-msgid ""
-"Which key stays pressed while you hold the trigger. “Trigger itself” keeps "
-"the usual behavior of the key."
-msgstr "Ce tastă rămâne apăsată cât timp țineți declanșatorul. „Declanșatorul însuși” păstrează comportamentul obișnuit al tastei."
-
 msgid "Trigger itself"
 msgstr "Declanșatorul însuși"
 
-msgid "Other key…"
-msgstr "Altă tastă…"
-
-msgid "When to press"
-msgstr "Când să apăsați"
-
 msgid "Holds {}"
 msgstr "Ține apăsat {}"
-
-msgid "Holds nothing"
-msgstr "Nu ține apăsat nimic"
 
 msgid "Hold after {} ms"
 msgstr "Ține apăsat după {} ms"
@@ -2628,40 +1962,11 @@ msgid ""
 "ArrowLeft)."
 msgstr "Afișează codurile interne ale tastelor folosite în Keymap-urile Tecloid (de ex. KeyA, ArrowLeft)."
 
-msgid "Hold detection"
-msgstr "Detectarea ținerii apăsate"
-
-msgid "When a key becomes a hold"
-msgstr "Când o tastă este considerată ținută"
-
-msgid ""
-"Decides when a rule key that is still down counts as a hold if you press "
-"another key meanwhile. Applies to all rules."
-msgstr "Decide când o tastă de regulă încă apăsată contează ca ținută dacă între timp apăsați altă tastă. Se aplică tuturor regulilor."
-
 msgid ""
 "After another key is released: the key becomes a hold once another key is "
 "pressed and released while it is down, or when the hold threshold passes. "
 "Fast rolls while typing stay taps."
 msgstr "După eliberarea altei taste: tasta devine ținută odată ce altă tastă este apăsată și eliberată cât timp ea este apăsată, sau când pragul de ținere este depășit. Secvențele rapide la tastare rămân apăsări."
-
-msgid ""
-"As soon as another key is pressed: reacts faster, but fast typing can "
-"trigger the hold by mistake."
-msgstr "Imediat ce altă tastă este apăsată: reacționează mai repede, dar tastarea rapidă poate declanșa ținerea din greșeală."
-
-msgid "After another key is released (recommended)"
-msgstr "După eliberarea unei alte taste (recomandat)"
-
-msgid "As soon as another key is pressed"
-msgstr "De îndată ce o altă tastă este apăsată"
-
-msgid ""
-"Used by rules that leave the field empty. A rule can set its own value in "
-"its advanced options."
-msgstr ""
-"Folosit de reguli care lasă câmpul gol. O regulă își poate stabili propria "
-"valoare în opțiunile sale avansate."
 
 msgid "Hold threshold, ms"
 msgstr "Prag de ținere, ms"
@@ -2678,9 +1983,6 @@ msgstr "Mai mic: straturile se activează mai repede, dar tastarea rapidă le po
 
 msgid "Standard value: {} ms."
 msgstr "Valoare standard: {} ms."
-
-msgid "Long hold, ms"
-msgstr "Ținere lungă, ms"
 
 msgid ""
 "How long to keep holding a rule key before its long-hold action runs once. "
@@ -2700,11 +2002,6 @@ msgid ""
 "ends, so a large value makes such keys feel slow. Keys without a double-tap "
 "action are not delayed."
 msgstr "O apăsare simplă pe o tastă cu acțiune la apăsare dublă rulează doar după ce acest interval se încheie, deci o valoare mare face ca astfel de taste să pară lente. Tastele fără acțiune la apăsare dublă nu sunt întârziate."
-
-msgid ""
-"Used by macros that leave the field empty. A macro can set its own value on "
-"the Macros page."
-msgstr "Folosit de macro-urile care lasă câmpul gol. Un macro își poate seta propria valoare pe pagina Macro-uri."
 
 msgid ""
 "Pause between consecutive steps of a macro. Increase it if an application "
@@ -2756,11 +2053,6 @@ msgid "Auto: {} is not counted as a game (built-in list)"
 msgstr "Auto: {} nu este considerat un joc (lista încorporată)"
 
 msgid ""
-"These sources can take another application for a game, so each skips a "
-"built-in list of applications."
-msgstr "Aceste surse pot confunda altă aplicație cu un joc, deci fiecare omite o listă încorporată de aplicații."
-
-msgid ""
 "Turns on while a program that Windows recognized as a game (the Game Bar "
 "list) runs. Launchers are listed there too, so they are skipped."
 msgstr "Se activează cât timp rulează un program pe care Windows l-a recunoscut ca joc (lista Game Bar). Lansatoarele apar și ele acolo, deci sunt omise."
@@ -2774,23 +2066,11 @@ msgid ""
 "configured separately."
 msgstr "Decide când o tastă cu rol dublu contează ca ținută dacă se apasă altă tastă. Regulile pot înlocui această valoare implicită în opțiunile avansate. Detectarea combinațiilor se configurează separat."
 
-msgid "After another key is released"
-msgstr "După eliberarea altei taste"
-
 msgid ""
 "As soon as another key is pressed: useful for dedicated layer or modifier "
 "keys. Reacts faster, but overlapping letters while typing can trigger the "
 "hold by mistake."
 msgstr "Imediat ce altă tastă este apăsată: util pentru tastele dedicate straturilor sau modificatorilor. Reacționează mai repede, dar literele care se suprapun la tastare pot declanșa ținerea din greșeală."
-
-msgid "Default from Settings: {}"
-msgstr "Implicit din Setări: {}"
-
-msgid "after another key is released"
-msgstr "după ce o altă tastă este eliberată"
-
-msgid "as soon as another key is pressed"
-msgstr "de îndată ce o altă tastă este apăsată"
 
 msgid ""
 "Overrides the default hold detection for this rule. Use release detection "
@@ -2798,18 +2078,12 @@ msgid ""
 "This does not change chord detection."
 msgstr "Înlocuiește detectarea implicită a ținerii pentru această regulă. Folosiți detectarea la eliberare pentru tastele de scris și detectarea la apăsare pentru tastele dedicate straturilor sau modificatorilor. Nu schimbă detectarea combinațiilor."
 
-msgid "Cannot list input devices: {}"
-msgstr "Nu se pot enumera dispozitivele de intrare: {}"
-
 msgid "Keyboard interception is not implemented on this operating system."
 msgstr ""
 "Interceptarea tastaturii nu este implementată pe acest sistem de operare."
 
 msgid "Defaults"
 msgstr "Valori implicite"
-
-msgid "Shared by all rules"
-msgstr "Comun tuturor regulilor"
 
 msgid "Hold threshold"
 msgstr "Prag de ținere"
@@ -2858,23 +2132,14 @@ msgstr "Presupuneri — pot fi greșite"
 msgid "Your rules"
 msgstr "Regulile dvs."
 
-msgid "“Doesn't count as a game” wins over everything else, automatic detection included."
-msgstr "„Nu se consideră joc” are prioritate față de orice altceva, inclusiv detectarea automată."
-
-
-
 msgid "Counts as a game"
 msgstr "Se consideră joc"
-
 
 msgid "Doesn't count as a game"
 msgstr "Nu se consideră joc"
 
-
 msgid "Built-in list. To count one of these anyway, add it to Counts as a game under Your rules."
 msgstr "Listă încorporată. Pentru a considera totuși unul dintre acestea joc, adăugați-l la „Se consideră joc” în „Regulile dvs.”."
-
-
 
 msgid "Hold"
 msgstr "Ținere apăsată"
@@ -2882,29 +2147,14 @@ msgstr "Ținere apăsată"
 msgid "Tap"
 msgstr "Apăsare"
 
-msgid "Don't press"
-msgstr "Nu apăsa"
-
 msgid "{} — change…"
 msgstr "{} — schimbă…"
-
-msgid "Choose another key above to set when it is pressed."
-msgstr "Alegeți mai sus altă tastă pentru a seta când este apăsată."
-
-msgid "Assign a double-tap action to the rule to change this window."
-msgstr "Atribuiți regulii o acțiune la apăsare dublă pentru a schimba acest interval."
 
 msgid "Hold on other key release"
 msgstr "Ținere la eliberarea altei taste"
 
 msgid "Hold on other key press"
 msgstr "Ținere la apăsarea altei taste"
-
-msgid "Reset"
-msgstr "Resetează"
-
-msgid "Return all options in this dialog to their defaults"
-msgstr "Readuce toate opțiunile din acest dialog la valorile implicite"
 
 msgid "Macro time limit"
 msgstr "Limită de timp pentru macro"
@@ -2927,14 +2177,6 @@ msgid ""
 "guarantee them. Common window and desktop actions that also work on other "
 "platforms are in System actions."
 msgstr "Lista este citită din serviciul de combinații globale KDE (kglobalaccel): KWin, Plasma și aplicațiile își înregistrează acolo acțiunile. Acțiunea aleasă este invocată direct, ca și cum s-ar apăsa combinația ei, chiar dacă nu are taste atribuite. Ce acțiuni există și cum se comportă depinde de versiunea Plasma și de aplicațiile instalate, deci Tecloid nu le garantează. Acțiunile obișnuite pentru ferestre și desktopuri care funcționează și pe alte platforme sunt în Acțiuni de sistem."
-
-msgid "Hold key or combination"
-msgstr "Ține apăsată o tastă sau o combinație"
-
-msgid ""
-"The key or combination stays pressed until you release the trigger. Choose "
-"modifiers plus one main key, for example Ctrl+KeyC."
-msgstr "Tasta sau combinația rămâne apăsată până eliberați declanșatorul. Alegeți modificatori plus o tastă principală, de exemplu Ctrl+KeyC."
 
 msgid "Not used when holding performs a long-hold action."
 msgstr "Nu se folosește când ținerea apăsată execută o acțiune la ținere lungă."
@@ -2963,28 +2205,8 @@ msgstr "Acțiunile la apăsare dublă sunt disponibile doar pentru declanșatoar
 msgid "Applies when a double-tap action is assigned."
 msgstr "Se aplică atunci când este atribuită o acțiune la apăsare dublă."
 
-msgid "Delete trigger"
-msgstr "Ștergeți declanșatorul"
-
-msgid "Delete trigger?"
-msgstr "Ștergeți declanșatorul?"
-
-msgid ""
-"The trigger and all its assigned actions will be removed from the current "
-"keymap."
-msgstr "Declanșatorul și toate acțiunile atribuite lui vor fi eliminate din Keymap-ul curent."
-
 msgid "Reset {} to default"
 msgstr "Resetați {} la valoarea implicită"
-
-msgid "Holding activates layer: {}"
-msgstr "Ținerea apăsată activează stratul: {}"
-
-msgid "Holding performs a long-hold action."
-msgstr "Ținerea apăsată execută o acțiune la ținere lungă."
-
-msgid "Holding keeps a key or combination pressed."
-msgstr "Ținerea apăsată menține apăsată o tastă sau o combinație."
 
 msgid "Paths"
 msgstr "Căi"
@@ -3262,15 +2484,11 @@ msgstr "În fereastra pop-up, faceți clic pe o celulă sau apăsați tasta aces
 msgid "Waiting for input device"
 msgstr "Se așteaptă un dispozitiv de intrare"
 
-
 msgid "The text was not typed: the destination window changed or could not be identified."
 msgstr "Textul nu a fost introdus: fereastra de destinație s-a schimbat sau nu a putut fi identificată."
 
 msgid "Not connected"
 msgstr "Neconectat"
-
-msgid "Choose a mouse"
-msgstr "Alegeți un mouse"
 
 msgid "Keyboards"
 msgstr "Tastaturi"
@@ -3281,17 +2499,8 @@ msgstr "Mouse-uri"
 msgid "All devices"
 msgstr "Toate dispozitivele"
 
-msgid "Detected automatically from what each device reports, so the list may be incomplete. If your device is missing, look under All devices."
-msgstr "Detectate automat după ce raportează fiecare dispozitiv, așa că lista poate fi incompletă. Dacă dispozitivul dvs. lipsește, uitați-vă în „Toate dispozitivele”."
-
 msgid "No devices found"
 msgstr "Nu s-au găsit dispozitive"
-
-msgid "Show all devices"
-msgstr "Afișați toate dispozitivele"
-
-msgid "Enter path"
-msgstr "Introduceți calea"
 
 msgid "Refresh"
 msgstr "Reîmprospătare"
@@ -3304,18 +2513,6 @@ msgstr "Interceptează butoanele tuturor mouse-urilor"
 
 msgid "Windows does not tell input devices apart, so all of them are intercepted."
 msgstr "Windows nu deosebește dispozitivele de intrare, așa că sunt interceptate toate."
-
-msgid "Connected: {}"
-msgstr "Conectat: {}"
-
-msgid "This path may change after reconnecting."
-msgstr "Această cale se poate schimba după reconectare."
-
-msgid "Use the stable path"
-msgstr "Folosește calea stabilă"
-
-msgid "A path from /dev/input/by-id/ stays the same after reboots and reconnecting."
-msgstr "O cale din /dev/input/by-id/ rămâne aceeași după reporniri și reconectări."
 
 msgid "Hold modifiers"
 msgstr "Menține modificatorii"
@@ -3346,12 +2543,6 @@ msgstr "Goliți pagina?"
 
 msgid "All cells on the page will be cleared."
 msgstr "Toate celulele paginii vor fi golite."
-
-msgid "Not activated by any trigger."
-msgstr "Nu este activat de niciun declanșator."
-
-msgid "Configure triggers"
-msgstr "Configurează declanșatoarele"
 
 msgid "Mouse buttons, media keys, and other triggers outside the main keyboard grid. Add a trigger and choose its action or suppress it. Delete its row to inherit the assignment from the base layer."
 msgstr "Butoanele mouse-ului, tastele media și alte declanșatoare din afara grilei principale a tastaturii. Adăugați un declanșator și alegeți-i acțiunea sau blocați-l. Ștergeți-i rândul pentru a moșteni atribuirea din stratul de bază."
@@ -3461,9 +2652,6 @@ msgstr "Capturat: {}"
 msgid "Ctrl+X, then Ctrl+V on another key: move its assignment"
 msgstr "Ctrl+X, apoi Ctrl+V pe altă tastă: mută atribuirea"
 
-msgid "Activated by:"
-msgstr "Activat de:"
-
 msgid "Delete layer “{}”?"
 msgstr "Ștergeți stratul „{}”?"
 
@@ -3529,7 +2717,6 @@ msgstr "Regulile modului automat"
 msgctxt "Game mode rules"
 msgid "Inactive"
 msgstr "Inactive"
-
 
 msgid "The clipboard is too large or too slow to preserve. Copy a small item and try again. The clipboard was left unchanged."
 msgstr "Clipboard-ul este prea mare sau prea lent pentru a fi păstrat. Copiați un articol mic și încercați din nou. Clipboard-ul a fost lăsat neschimbat."
@@ -3696,12 +2883,6 @@ msgstr "Nepotrivit"
 msgid "No access"
 msgstr "Fără acces"
 
-msgid "Not suitable · {}"
-msgstr "Nepotrivit · {}"
-
-msgid "No access · {}"
-msgstr "Fără acces · {}"
-
 msgid "This device has no keys, so it cannot be the keyboard."
 msgstr "Acest dispozitiv nu are taste, deci nu poate fi tastatura."
 
@@ -3755,9 +2936,6 @@ msgstr "Fără acces · În afara regulilor Tecloid"
 
 msgid "If Ctrl, Shift or Alt is already active, it works with the mouse even if you leave the mouse unselected."
 msgstr "Dacă Ctrl, Shift sau Alt este deja activă, tasta funcționează cu mouse-ul chiar dacă acesta nu este selectat."
-
-msgid "Keymaps folder"
-msgstr "Dosar keymap"
 
 msgid "Choose a keymaps folder"
 msgstr "Alegeți un dosar keymap"
@@ -3867,9 +3045,6 @@ msgstr "documentație"
 msgid "Import"
 msgstr "Importă"
 
-msgid "Import options"
-msgstr "Opțiuni de import"
-
 msgid "From file…"
 msgstr "Din fișier…"
 
@@ -3899,3 +3074,15 @@ msgstr "Importă hartă de taste"
 
 msgid "Export keymap"
 msgstr "Exportă hartă de taste"
+
+msgid "In other mappers and the keymap file: permissiveHold (tap-hold-release) and holdOnOtherKeyPress (tap-hold-press)."
+msgstr "În alte aplicații de mapare și în fișierul hărții de taste: permissiveHold (tap-hold-release) și holdOnOtherKeyPress (tap-hold-press)."
+
+msgid "In other mappers: tapping term / tap-hold timeout."
+msgstr "În alte aplicații de mapare: tapping term / tap-hold timeout."
+
+msgid "In other mappers and the keymap file: retro tap (retroTap)."
+msgstr "În alte aplicații de mapare și în fișierul hărții de taste: retro tap (retroTap)."
+
+msgid "In other mappers and the config file: chord / combo (chordMs)."
+msgstr "În alte aplicații de mapare și în fișierul de configurare: chord / combo (chordMs)."

@@ -158,7 +158,7 @@ def check_remap(device, reports):
                 }
             )
         )
-        (keymaps / "HidTest.json").write_text(
+        (keymaps / "HidTest.tecloid-keymap").write_text(
             json.dumps(
                 {
                     "version": 1,

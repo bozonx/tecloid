@@ -72,7 +72,7 @@ The first time you press that key while the layer is open, Tecloid holds the sho
 ::: tip 💡 How this differs from the hold options on a rule
 - **Hold modifiers** (on a layer key) holds the shortcut's modifier **only after you press that key on the layer** and keeps it held until the layer is released — until you press it, the other keys on the layer work without that modifier
 - **[Also hold key with layer](./rules#hold-key-on-layer)** (in a rule's advanced options) holds the chosen modifier **from the moment the layer opens** for the entire layer — useful when you want `Alt+click`, `Ctrl+mouse wheel`, or transparent keys with a modifier to work immediately
-- **[Hold detection when another key is pressed](./rules#hold-detection-and-timing)** (in a rule's advanced options) doesn't hold any modifiers; instead, it controls when the trigger itself counts as held (opening the layer) if you press another key right after it
+- **[Hold detection when another key is pressed](./rules#hold-timing)** (in a rule's advanced options) doesn't hold any modifiers; instead, it controls when the trigger itself counts as held (opening the layer) if you press another key right after it
 :::
 
 For details on using several such shortcuts on the same layer (for example, `Alt+Tab` and `Alt+Shift+Tab`), see [Keeping modifiers held on a layer](./advanced#key-simulation).
@@ -108,4 +108,4 @@ Extra layer keys can be keyboard keys as well as mouse buttons (including left, 
 ## Good to Know About Layers
 
 - Modifiers still apply: holding `Shift`, `Ctrl`, or `Alt` along with a layer key adds that modifier to its action. For example, if `H` sends the left arrow on your layer, `Shift` + `H` selects the character to the left of the cursor
-- Layers do not stack/blend. If you hold another layer's trigger while one layer is already active, only the second layer is active until its trigger is released. See [How layers work](./advanced#how-layers-work)
+- Layers do not stack/blend. If you hold another layer's trigger while one layer is already active, only the second layer is active until its trigger is released. See [How layers work](./advanced#layers)

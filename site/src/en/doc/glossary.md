@@ -13,7 +13,7 @@ description: Core concepts and terminology in Tecloid.
 - **Condition** — a check performed after a rule's trigger fires to decide whether its actions should run (for example, whether a specific keyboard layout is active)
 - **Action** — what runs when a trigger fires, a layer key is pressed, or an item is chosen from the quick actions menu. An action can press a key or shortcut, type text, run a built-in macro, trigger a system action, and more. See [Actions](./actions)
 - **Short press, hold, double press** — the actions you can assign to a single trigger in a rule. On hold, you can hold down another key/shortcut or activate a layer. See [Actions in a rule card](./rules#actions)
-- **Swallow** — an option in the **Behavior** section of the action picker. When selected, the key does nothing: neither the OS nor the app receives the press. See [The Behavior section](./actions#behavior-block)
+- **Swallow** — an option in the **Behavior** section of the action picker. When selected, the key does nothing: neither the OS nor the app receives the press. See [The Behavior section](./actions#behavior)
 
 ## Layers {#layers}
 
@@ -21,7 +21,7 @@ description: Core concepts and terminology in Tecloid.
 - **Base layer** — the default (zero) layer that applies when no other layer is open
 - **Layer trigger** — the key or key combination you hold to open a layer in Tecloid. It doesn't have to be `Ctrl` or `Alt` — it can be any key, mouse button, or macropad button. While it's held, other keys run the layer's actions; when you release it, everything returns to normal
 - **Opening a layer** — what happens as soon as you hold down a layer trigger. For as long as the layer stays open, every key on your keyboard and other devices (except the layer trigger itself) follows the assignments in that layer. Releasing the layer trigger closes the layer
-- **Transparent key** (the **Not set** behavior in the action picker) — a key with no assignment on the current layer. The layer ignores it: if a rule exists for that key in the keymap, the rule runs as usual; otherwise, the key behaves as it does on the base layer. See [How layers work](./advanced#how-layers-work)
+- **Transparent key** (the **Not set** behavior in the action picker) — a key with no assignment on the current layer. The layer ignores it: if a rule exists for that key in the keymap, the rule runs as usual; otherwise, the key behaves as it does on the base layer. See [How layers work](./advanced#layers)
 
 ## Keys
 

@@ -1,6 +1,6 @@
 ---
 title: About Tecloid
-description: Features of the Tecloid keyboard mapper and the principles behind the Left Hand Control keymap.
+description: Features, philosophy, goals, and security principles of the Tecloid keyboard mapper.
 ---
 # About Tecloid
 
@@ -43,9 +43,9 @@ Popular features include:
 
 ## How Tecloid compares to other mappers
 
-Existing tools typically cover only part of the workflow: programmable keyboard firmware (**QMK / Vial / ZMK**) requires custom hardware and cannot natively type arbitrary UTF-8 symbols or emoji; headless daemons (**Kanata**, **keyd**, **KMonad**, **xremap**) rely on hand-written text configs and run into layout-dependent punctuation issues (especially `.` and `,`) on modern Linux Wayland desktops; and single-OS tools like **Input Remapper** or **AutoHotkey** lock your setup to one platform.
+Other solutions cover only part of the picture: programmable keyboard firmware (**QMK / Vial / ZMK**) doesn't work on laptop keyboards or standard keyboards and cannot natively type arbitrary UTF-8 symbols or emoji; console mappers (**Kanata**, **keyd**, **KMonad**, **xremap**) require manually editing text configs and run into issues typing punctuation on modern Linux Wayland desktops; and tools like **Input Remapper** or **AutoHotkey** are tied to a single operating system.
 
-For a full side-by-side feature table, an honest look at where each alternative shines, and guidance on choosing the right tool, see [Tecloid vs Kanata, keyd, Input Remapper, AutoHotkey, and QMK / Vial](./comparison).
+For more details, see [Tecloid vs Kanata, keyd, Input Remapper, AutoHotkey, and QMK / Vial](./comparison).
 
 ## Tecloid's philosophy and goal
 

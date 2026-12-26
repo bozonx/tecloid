@@ -48,7 +48,7 @@ KEY_CODES = [f"Key{k}" for k in HOTKEYS]
 
 
 def load_lhc_pages() -> tuple[list[str], list[str]]:
-    lhc_path = REPO / "crates/tecloid-core/assets/lhc1.json"
+    lhc_path = REPO / "crates/tecloid-core/assets/lhc1.tecloid-keymap"
     with open(lhc_path, "r", encoding="utf-8") as f:
         data = json.load(f)
     emoji_cells = data["emojiMenuPages"][1]["cells"]  # "Chat"

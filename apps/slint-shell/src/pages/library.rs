@@ -1467,7 +1467,7 @@ mod tests {
     fn import_from_file_prefills_create_dialog_and_export_roundtrips() {
         let (dir, document, ui) = bound_document();
         let library = ui.global::<KeymapLibrary>();
-        let file = dir.path().join("Shared Map.json");
+        let file = dir.path().join("Shared Map.tecloid-keymap");
         std::fs::write(&file, r#"{"version":1,"meta":{"description":"From file"}}"#).unwrap();
 
         assert!(import_from_path(&ui, &file).is_ok());
@@ -1478,13 +1478,13 @@ mod tests {
         library.invoke_submit_create();
         assert_eq!(library.get_dialog(), LibraryDialog::None);
 
-        let exported = dir.path().join("Exported.json");
+        let exported = dir.path().join("Exported.tecloid-keymap");
         let msg = export_to_path(&document, "Shared Map", &exported).unwrap();
         assert_eq!(msg, Msg::KeymapExported("Shared Map".into()));
         let (_, preset) = tecloid_core::config::library::read_imported_keymap(&exported).unwrap();
         assert_eq!(preset.description.as_deref(), Some("From file"));
 
-        let bad_file = dir.path().join("bad.json");
+        let bad_file = dir.path().join("bad.tecloid-keymap");
         std::fs::write(&bad_file, "not valid json").unwrap();
         assert_eq!(
             import_from_path(&ui, &bad_file),

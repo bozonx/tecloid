@@ -12,7 +12,7 @@ Below, **Tecloid** is compared with the main alternatives — **Kanata / KMonad*
 
 | Feature | Tecloid | Kanata / KMonad | keyd | Input Remapper | QMK / Vial |
 | --- | --- | --- | --- | --- | --- |
-| **Level & supported hardware** | OS: laptops, any keyboard, macropad, mouse, or touchpad | OS: laptops, any keyboard or mouse | OS: laptops, any keyboard or mouse | OS: keyboards, mice, gamepads | Firmware: programmable keyboards only |
+| **Level & supported hardware** | OS: laptops, any keyboard, macropad, mouse, or touchpad | OS: laptops, any keyboard, macropad, or mouse | OS: laptops, any keyboard, macropad, or mouse | OS: keyboards, macropads, mice, gamepads | Firmware: compatible keyboards and macropads only |
 | **Platforms** | Linux (KDE 6, GNOME 46+, Cinnamon X11), Windows | Linux, Windows, macOS | Linux only | Linux only (X11 & Wayland) | Any OS, BIOS/UEFI, tablets |
 | **Visual editor (GUI)** | ✅ Yes (changes apply on the fly) | ❌ No (config file, manual reload) | ❌ No (config file, manual reload) | ✅ Yes (GTK) | ✅ Yes (Vial / VIA desktop or web app) |
 | **Privilege model & keymap safety** | User session (`uaccess`), pure JSON with no shell commands | User session / daemon (`cmd` disabled by default) | System `root` daemon | System `root` daemon (Polkit) | Inside keyboard microcontroller |
@@ -29,12 +29,12 @@ Below, **Tecloid** is compared with the main alternatives — **Kanata / KMonad*
 
 ### Tecloid vs Kanata and KMonad
 
-**KMonad** pioneered bringing QMK-style software layers and tap-hold to standard keyboards (Tecloid's author originally built the first version of [Left Hand Control](./lhc) on KMonad), and **Kanata** evolved those ideas into a fast, modern Rust daemon across Linux, Windows, and macOS.
+**KMonad** popularized QMK-style software layers and tap-hold for standard keyboards (Tecloid's author originally built the first version of [Left Hand Control](./lhc) on KMonad), and **Kanata** evolved those ideas into a fast, modern Rust daemon across Linux, Windows, and macOS.
 
 - **Where Kanata (and KMonad) shine:** Tiny headless daemon footprint, macOS support, simultaneous key chords (`defchords` in Kanata), low-level conditional branching (`fork`, `defoverrides`, dynamic macros), and a TCP server for external companion scripts.
 - **Why users pick Tecloid:**
   - **Native GUI instead of S-expressions:** Build [rules](./rules), [layers](./layers), and visual menus with live validation — edits to your active keymap take effect immediately, even before pressing `Ctrl+S`, without hand-editing `.kbd` files.
-  - **Native Wayland UTF-8 and punctuation:** As Linux desktops moved from X11 to Wayland, typing layout-independent `.`, `,`, brackets, typographic symbols, and multi-line [snippets](./snippets) in headless remappers broke across multiple language layouts. Tecloid commits UTF-8 directly through native compositor interfaces (EIS on KDE Plasma 6 and `CommitText` on GNOME) while preserving clipboard contents and respecting password-manager hints.
+  - **Native Wayland UTF-8 and punctuation:** `evdev`-level remappers only emit keycodes, so switching layouts (e.g. to Cyrillic or another non-Latin layout) breaks `.`, `,`, `;`, brackets, typographic symbols, and multi-line [snippets](./snippets). On X11, users worked around this with `xdotool`, but `xdotool` does not work in native Wayland windows and `ydotool` is also layout-dependent. Tecloid commits UTF-8 directly through native compositor interfaces (EIS on KDE Plasma 6 and `CommitText` on GNOME) while preserving clipboard contents and respecting password-manager hints.
   - **Out-of-the-box OS context awareness:** Per-language rule conditions, smart [copy and paste actions](./action-reference#clipboard-actions) (automatically adapting to Linux terminals and non-QWERTY layouts like Dvorak/Colemak, and waiting for clipboard updates before switching focus), 5×3 popup menus, and safe-to-share JSON keymaps with zero embedded shell commands.
 
 ### Tecloid vs keyd and xremap (Linux)

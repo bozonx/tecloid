@@ -37,7 +37,8 @@ fn foreground_layout() -> Option<HKL> {
     if window.is_invalid() {
         return None;
     }
-    let thread = unsafe { GetWindowThreadProcessId(window, None) };
+    let target = crate::platform::windows::layout_target_window(window);
+    let thread = unsafe { GetWindowThreadProcessId(target, None) };
     let layout = unsafe { GetKeyboardLayout(thread) };
     (!layout.is_invalid()).then_some(layout)
 }
@@ -131,9 +132,10 @@ pub fn set_layout(index: u32) -> Result<(), String> {
     if window.is_invalid() {
         return Err("No window is focused to switch its keyboard layout".into());
     }
+    let target = crate::platform::windows::layout_target_window(window);
     unsafe {
         PostMessageW(
-            Some(window),
+            Some(target),
             WM_INPUTLANGCHANGEREQUEST,
             WPARAM(0),
             LPARAM(layout.0 as isize),

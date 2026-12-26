@@ -337,15 +337,54 @@ export default class Bridge extends Extension {
     }
 
     ActionAsync([action], invocation) {
+        if (action === 'turnOffScreen') {
+            this._authorizedAsync(invocation, () => {
+                // Mutter's display power-save mode 3 (off); any input wakes it.
+                Gio.DBus.session.call('org.gnome.Mutter.DisplayConfig', '/org/gnome/Mutter/DisplayConfig',
+                    'org.freedesktop.DBus.Properties', 'Set',
+                    new GLib.Variant('(ssv)', ['org.gnome.Mutter.DisplayConfig', 'PowerSaveMode',
+                        new GLib.Variant('i', 3)]),
+                    null, Gio.DBusCallFlags.NONE, 2000, null,
+                    (connection, result) => {
+                        try {
+                            connection.call_finish(result);
+                            invocation.return_value(null);
+                        } catch (error) {
+                            invocation.return_dbus_error(`${IFACE}.Unavailable`, error.message);
+                        }
+                    });
+            });
+            return;
+        }
         this._authorized(invocation, () => {
             this._action(action);
             return null;
         });
     }
 
+    _authorizedAsync(invocation, operation) {
+        Gio.DBus.session.call('org.freedesktop.DBus', '/org/freedesktop/DBus',
+            'org.freedesktop.DBus', 'GetConnectionUnixUser',
+            new GLib.Variant('(s)', [invocation.get_sender()]),
+            new GLib.VariantType('(u)'), Gio.DBusCallFlags.NONE, 1000, null,
+            (connection, result) => {
+                try {
+                    const [uid] = connection.call_finish(result).deepUnpack();
+                    if (uid !== new Gio.Credentials().get_unix_user() || !this._object)
+                        throw new Error('Session user or extension is unavailable');
+                    if (Main.sessionMode.isLocked || Main.sessionMode.isGreeter)
+                        throw new Error('Session is locked');
+                    operation();
+                } catch (error) {
+                    invocation.return_dbus_error(error.dbusName ?? `${IFACE}.Unavailable`, error.message);
+                }
+            });
+    }
+
     _action(action) {
         const match = /^(switchToDesktop|moveWindowToDesktop|switchToKeyboardLayout)([1-9][0-9]*)$/.exec(action);
-        const window = global.display.focus_window;
+        const window = Main.modalCount > 0 || Main.overview.visible
+            ? null : global.display.focus_window;
         if (match) {
             const index = Number(match[2]) - 1;
             if (match[1] === 'switchToKeyboardLayout') {
@@ -360,22 +399,29 @@ export default class Bridge extends Extension {
                 throw new Error('Workspace is unavailable');
             if (match[1] === 'switchToDesktop')
                 workspace.activate(global.get_current_time());
-            else if (window)
-                window.change_workspace(workspace);
-            else
+            else if (!window)
                 throw new Error('No focused window');
+            else if (window.is_on_all_workspaces())
+                throw new Error('Window is on all workspaces');
+            else
+                window.change_workspace(workspace);
             return;
         }
         switch (action) {
         case 'showOverview': Main.overview.toggle(); return;
-        case 'showAppLauncher': Main.overview.showApps(); return;
+        case 'showAppLauncher':
+            if (Main.overview.visible && Main.overview.dash?.showAppsButton?.checked)
+                Main.overview.hide();
+            else
+                Main.overview.showApps();
+            return;
         case 'switchToNextDesktop':
         case 'switchToPreviousDesktop': {
             const manager = global.workspace_manager;
             const step = action === 'switchToNextDesktop' ? 1 : -1;
             const target = manager.get_workspace_by_index(manager.get_active_workspace_index() + step);
             if (!target)
-                throw new Error('Workspace is unavailable');
+                return;
             target.activate(global.get_current_time());
             return;
         }
@@ -383,14 +429,6 @@ export default class Bridge extends Extension {
             if (!Main.screenShield)
                 throw new Error('Screen locking is unavailable');
             Main.screenShield.lock(true);
-            return;
-        case 'turnOffScreen':
-            // Mutter's display power-save mode 3 (off); any input wakes it.
-            Gio.DBus.session.call('org.gnome.Mutter.DisplayConfig', '/org/gnome/Mutter/DisplayConfig',
-                'org.freedesktop.DBus.Properties', 'Set',
-                new GLib.Variant('(ssv)', ['org.gnome.Mutter.DisplayConfig', 'PowerSaveMode',
-                    new GLib.Variant('i', 3)]),
-                null, Gio.DBusCallFlags.NONE, -1, null, null);
             return;
         }
         if (!window)
@@ -414,9 +452,12 @@ export default class Bridge extends Extension {
         case 'maximizeWindowHorizontally': {
             // Partial maximization is public again only in some Mutter
             // releases; without it the action reports itself unsupported.
+            const flags = Meta.MaximizeFlags;
+            if (!flags)
+                throw new Error('Unsupported action');
             const flag = action === 'maximizeWindowVertically'
-                ? Meta.MaximizeFlags.VERTICAL
-                : Meta.MaximizeFlags.HORIZONTAL;
+                ? flags.VERTICAL
+                : flags.HORIZONTAL;
             if (typeof window.get_maximized === 'function') {
                 if (window.get_maximized() & flag)
                     window.unmaximize(flag);
@@ -454,14 +495,14 @@ export default class Bridge extends Extension {
         case 'moveWindowToNextScreen': {
             const count = global.display.get_n_monitors();
             if (count < 2)
-                throw new Error('There is only one screen');
+                return;
             window.move_to_monitor((window.get_monitor() + 1) % count);
             return;
         }
         case 'moveWindowToPreviousScreen': {
             const count = global.display.get_n_monitors();
             if (count < 2)
-                throw new Error('There is only one screen');
+                return;
             window.move_to_monitor((window.get_monitor() + count - 1) % count);
             return;
         }

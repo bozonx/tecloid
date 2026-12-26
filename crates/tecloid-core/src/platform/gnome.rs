@@ -1,6 +1,6 @@
 //! Narrow GNOME Shell extension API, served by the authenticated Shell bus owner.
 
-use std::sync::{Arc, OnceLock};
+use std::sync::{Arc, Mutex, OnceLock};
 use std::time::Duration;
 
 use serde::Deserialize;
@@ -47,19 +47,29 @@ pub(crate) struct InputSource {
     pub index: u32,
 }
 
-fn connection() -> Result<&'static Connection, String> {
-    static BUS: OnceLock<Connection> = OnceLock::new();
-    if let Some(bus) = BUS.get() {
-        return Ok(bus);
+static BUS: Mutex<Option<Connection>> = Mutex::new(None);
+
+fn connection() -> Result<Connection, String> {
+    let mut slot = BUS.lock().unwrap_or_else(|e| e.into_inner());
+    if let Some(bus) = slot.as_ref() {
+        return Ok(bus.clone());
     }
     let bus = zbus::blocking::connection::Builder::session()
         .and_then(|builder| builder.method_timeout(METHOD_TIMEOUT).build())
         .map_err(|error| format!("GNOME session bus: {error}"))?;
-    Ok(BUS.get_or_init(|| bus))
+    *slot = Some(bus.clone());
+    Ok(bus)
+}
+
+fn reset_if_transport(error: &zbus::Error) {
+    if !matches!(error, zbus::Error::MethodError(..)) {
+        *BUS.lock().unwrap_or_else(|e| e.into_inner()) = None;
+    }
 }
 
 pub(crate) fn proxy() -> Result<Proxy<'static>, String> {
-    Proxy::new(connection()?, SERVICE, PATH, INTERFACE)
+    let conn = connection()?;
+    Proxy::new_owned(conn, SERVICE, PATH, INTERFACE)
         .map_err(|error| format!("GNOME bridge: {error}"))
 }
 
@@ -95,12 +105,16 @@ pub(crate) fn supports_clipboard_changed() -> bool {
 
 fn introspect_contains(needle: &str) -> bool {
     let Ok(conn) = connection() else { return false };
-    let Ok(proxy) = Proxy::new(conn, SERVICE, PATH, "org.freedesktop.DBus.Introspectable") else {
+    let Ok(proxy) = Proxy::new(&conn, SERVICE, PATH, "org.freedesktop.DBus.Introspectable") else {
         return false;
     };
-    proxy
-        .call::<_, _, String>("Introspect", &())
-        .is_ok_and(|xml| xml.contains(needle))
+    match proxy.call::<_, _, String>("Introspect", &()) {
+        Ok(xml) => xml.contains(needle),
+        Err(error) => {
+            reset_if_transport(&error);
+            false
+        }
+    }
 }
 
 pub(crate) fn commit_text(text: &str, window: &str) -> Result<(), crate::events::TextInputFailure> {
@@ -150,9 +164,10 @@ pub(crate) fn windows() -> Result<Vec<Value>, String> {
 }
 
 pub(crate) fn action(name: &str) -> Result<(), String> {
-    proxy()?
-        .call("Action", &(name,))
-        .map_err(|error| format!("GNOME action {name}: {error}"))
+    proxy()?.call("Action", &(name,)).map_err(|error| {
+        reset_if_transport(&error);
+        format!("GNOME action {name}: {error}")
+    })
 }
 
 pub(super) fn reveal_window_on_current_workspace(title: &str) -> Result<bool, String> {

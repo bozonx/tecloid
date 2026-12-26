@@ -3,7 +3,7 @@
 Tecloid stores two kinds of files:
 
 - `config.json` — settings of this computer (auto-saved);
-- `keymaps/<name>.json` — library keymaps (saved explicitly; portable between computers).
+- `keymaps/<name>.tecloid-keymap` — library keymaps (JSON; saved explicitly; portable between computers).
 
 Paths come from `StoragePaths::resolve()` (see [development.md](development.md#paths)).
 Both files are written only by the application, atomically, with mode `0600`.
@@ -14,9 +14,9 @@ from disk when opening the Keymaps page or the top-bar keymap switcher.
 Readers live in `crates/tecloid-core/src/config/` (`settings.rs`,
 `keymap_file.rs`); versions in `config/schema.rs`. **Current versions:
 `config.json` = 1, keymap = 1.** The contract below applies from release
-0.5.0 on: user files in these versions must keep loading in every later
-build, including 1.0. Files of 0.4.0 and earlier (`schemaVersion`,
-`layouts/`) are a different, unsupported format. Features shown only in
+0.8.0 on: user files in these versions must keep loading in every later
+build, including 1.0. Earlier pre-0.8.0 files (including `0.4.0` `schemaVersion`
+and `layouts/`, and pre-0.8.0 `*.json` keymap filenames) are not supported. Features shown only in
 development mode (game mode, automatic keymaps, `when.gameMode`) are
 part of version 1 under the same rules.
 
@@ -142,11 +142,11 @@ field. The editor names new layers after their name (`Navigation` → `navigatio
 `copy-line`, `macro` for non-Latin names) and new commands `c1`, `c2`, …. Layer names are display text only and may repeat; a
 new layer whose derived id is taken gets a number (`nav`, `nav2`).
 
-Library keymap ids are `user:<file name without .json>`. The name is 1–128
-characters (at most 250 UTF-8 bytes), no control characters or
+Library keymap ids are `user:<file name without .tecloid-keymap>`. The name is 1–128
+characters (at most 240 UTF-8 bytes), no control characters or
 `\ / : * ? " < > |`, no leading or trailing blank, does not start or end with
-`.`. Other `*.json` files in `keymaps/` are not keymaps: they are ignored
-with a warning, never listed or referenced. The id is exactly the file
+`.`. Other `*.tecloid-keymap` files in `keymaps/` with invalid names are not keymaps: they are ignored
+with a warning, never listed or referenced; files with other extensions are ignored. The id is exactly the file
 stem and is never normalized; keymap files carry no id of their own, so
 downloaded or copied files never collide. Ids are unique ignoring case: of
 library files whose names differ only in case, the first in sort order is

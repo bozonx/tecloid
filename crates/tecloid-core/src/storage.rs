@@ -17,6 +17,8 @@ pub const POPUP_APP_ID: &str = "dev.bozonx.tecloid.popup";
 pub const APP_NAME: &str = "Tecloid";
 /// Settings file inside the config directory.
 pub const CONFIG_FILE: &str = "config.json";
+/// File extension (without leading dot) for user keymap files.
+pub const KEYMAP_EXTENSION: &str = "tecloid-keymap";
 
 /// How a user keymap file was removed from disk.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -179,7 +181,7 @@ impl StoragePaths {
             if !p.is_file() {
                 continue;
             }
-            if p.extension().and_then(|s| s.to_str()) != Some("json") {
+            if p.extension().and_then(|s| s.to_str()) != Some(KEYMAP_EXTENSION) {
                 continue;
             }
             if let Some(stem) = p.file_stem().and_then(|s| s.to_str()) {
@@ -188,7 +190,9 @@ impl StoragePaths {
                 if validate_keymap_name(stem).as_deref() == Ok(stem) {
                     out.push(stem.to_string());
                 } else {
-                    log::warn!("keymap file {stem:?}.json ignored: not a valid keymap name");
+                    log::warn!(
+                        "keymap file {stem:?}.{KEYMAP_EXTENSION} ignored: not a valid keymap name"
+                    );
                 }
             }
         }
@@ -241,7 +245,7 @@ impl StoragePaths {
         let dir = self.keymaps_dir();
         fs::create_dir_all(&dir).map_err(|e| format!("create_dir_all: {e}"))?;
         let safe = validate_keymap_name(name)?;
-        let path = dir.join(format!("{safe}.json"));
+        let path = dir.join(format!("{safe}.{KEYMAP_EXTENSION}"));
         if path.exists() && !overwrite {
             return Err(format!("Keymap \"{safe}\" already exists"));
         }
@@ -284,7 +288,7 @@ impl StoragePaths {
         let new_safe = validate_keymap_name(new_name)?;
         let dir = self.keymaps_dir();
         fs::create_dir_all(&dir).map_err(|e| format!("create_dir_all: {e}"))?;
-        let new_path = dir.join(format!("{new_safe}.json"));
+        let new_path = dir.join(format!("{new_safe}.{KEYMAP_EXTENSION}"));
         if old_path != new_path && same_file(&old_path, &new_path) {
             // Only the case changes on a case-insensitive file system
             // (Windows, macOS): the "existing" target is this very file.
@@ -337,14 +341,16 @@ impl StoragePaths {
 
     pub fn keymap_path(&self, name: &str) -> Result<PathBuf, String> {
         let safe = validate_keymap_name(name)?;
-        Ok(self.keymaps_dir().join(format!("{safe}.json")))
+        Ok(self
+            .keymaps_dir()
+            .join(format!("{safe}.{KEYMAP_EXTENSION}")))
     }
 }
 
 /// Longest keymap name, in characters.
 pub const MAX_KEYMAP_NAME_CHARS: usize = 128;
 // Common file systems limit a component to 255 bytes; reserve the extension.
-pub const MAX_KEYMAP_NAME_BYTES: usize = 255 - ".json".len();
+pub const MAX_KEYMAP_NAME_BYTES: usize = 255 - (KEYMAP_EXTENSION.len() + 1);
 
 pub fn validate_keymap_name(name: &str) -> Result<String, String> {
     let trimmed = name.trim();
@@ -766,9 +772,9 @@ mod tests {
             PathBuf::from("/repo/dev-files/linux/.config/dev.bozonx.tecloid/config.json")
         );
         assert_eq!(
-            linux.keymaps_dir().join("Test.json"),
+            linux.keymap_path("Test").unwrap(),
             PathBuf::from(
-                "/repo/dev-files/linux/.local/share/dev.bozonx.tecloid/keymaps/Test.json"
+                "/repo/dev-files/linux/.local/share/dev.bozonx.tecloid/keymaps/Test.tecloid-keymap"
             )
         );
         let windows = StoragePaths::dev(base, "windows");
@@ -791,7 +797,7 @@ mod tests {
         assert_eq!(base, absolute);
     }
 
-    use super::{StoragePaths, validate_keymap_name};
+    use super::{KEYMAP_EXTENSION, StoragePaths, validate_keymap_name};
     use std::fs;
     use std::path::PathBuf;
     use std::time::{SystemTime, UNIX_EPOCH};
@@ -835,13 +841,14 @@ mod tests {
     fn unicode_keymap_names_fit_both_destination_and_temporary_files() {
         let dir = tempfile::tempdir().unwrap();
         let storage = StoragePaths::new(dir.path().join("config"), dir.path().join("data"));
-        let name = "я".repeat(125);
+        let max_two_byte = super::MAX_KEYMAP_NAME_BYTES / 2;
+        let name = "я".repeat(max_two_byte);
         assert!(validate_keymap_name(&name).is_ok());
         storage.save_user_keymap(&name, "first", false).unwrap();
         storage.save_user_keymap(&name, "second", true).unwrap();
         assert_eq!(storage.load_user_keymap(&name).unwrap(), "second");
-        assert!(validate_keymap_name(&"я".repeat(126)).is_err());
-        assert!(validate_keymap_name(&"a".repeat(128)).is_ok());
+        assert!(validate_keymap_name(&"я".repeat(max_two_byte + 1)).is_err());
+        assert!(validate_keymap_name(&"a".repeat(super::MAX_KEYMAP_NAME_CHARS)).is_ok());
     }
 
     #[test]
@@ -943,11 +950,13 @@ mod tests {
         let keymaps = paths.keymaps_dir();
         std::fs::create_dir_all(&keymaps).unwrap();
         for name in ["Main", ".hidden", "Main ", " Lead", "dot."] {
-            std::fs::write(keymaps.join(format!("{name}.json")), "{}").unwrap();
+            std::fs::write(keymaps.join(format!("{name}.{KEYMAP_EXTENSION}")), "{}").unwrap();
         }
+        // Plain .json files are not keymaps and must be ignored.
+        std::fs::write(keymaps.join("Legacy.json"), "{}").unwrap();
         // On Windows a colon refers to an alternate stream, not a filename.
         #[cfg(unix)]
-        std::fs::write(keymaps.join("a:b.json"), "{}").unwrap();
+        std::fs::write(keymaps.join(format!("a:b.{KEYMAP_EXTENSION}")), "{}").unwrap();
         assert_eq!(paths.list_user_keymaps().unwrap(), ["Main"]);
     }
 
@@ -960,7 +969,7 @@ mod tests {
         std::fs::create_dir_all(&dir).unwrap();
         // On a case-insensitive filesystem the first write sets the casing.
         for name in ["Main", "main", "Other"] {
-            std::fs::write(dir.join(format!("{name}.json")), "{}").unwrap();
+            std::fs::write(dir.join(format!("{name}.{KEYMAP_EXTENSION}")), "{}").unwrap();
         }
         assert_eq!(storage.list_user_keymaps().unwrap(), ["Main", "Other"]);
     }

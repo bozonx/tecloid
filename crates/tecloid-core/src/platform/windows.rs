@@ -86,7 +86,7 @@ const UWP_FRAME_HOST: &str = "ApplicationFrameHost.exe";
 /// Window classes of the shell that cover a monitor without being an
 /// application: the desktop (`WorkerW` hosts it once a wallpaper is
 /// drawn), the taskbars and the task switchers.
-const SHELL_WINDOW_CLASSES: [&str; 7] = [
+const SHELL_WINDOW_CLASSES: [&str; 12] = [
     "Progman",
     "WorkerW",
     "Shell_TrayWnd",
@@ -94,6 +94,11 @@ const SHELL_WINDOW_CLASSES: [&str; 7] = [
     "MultitaskingViewFrame",
     "XamlExplorerHostIslandWindow",
     "ForegroundStaging",
+    "NotifyIconOverflowWindow",
+    "TopLevelWindowForOverflowXamlIsland",
+    "ApplicationManager_DesktopShellWindow",
+    "Windows.UI.Input.InputSite.WindowClass",
+    "Shell_InputSwitchTopLevelWindow",
 ];
 
 pub(crate) fn active_window(titles: bool) -> Option<ActiveWindow> {
@@ -150,6 +155,40 @@ fn window_pid(window: HWND) -> u32 {
     let mut pid = 0;
     unsafe { GetWindowThreadProcessId(window, Some(&mut pid)) };
     pid
+}
+
+/// For a UWP frame hosted by `ApplicationFrameHost.exe`, returns the child
+/// window belonging to the app process so thread-targeted messages (such as
+/// `WM_INPUTLANGCHANGEREQUEST`) reach the actual input thread.
+pub(crate) fn layout_target_window(window: HWND) -> HWND {
+    let pid = window_pid(window);
+    if !process_name(pid).is_some_and(|name| name.eq_ignore_ascii_case(UWP_FRAME_HOST)) {
+        return window;
+    }
+    let mut found = (pid, HWND::default());
+    unsafe {
+        let _ = EnumChildWindows(
+            Some(window),
+            Some(child_window_of_other_process),
+            LPARAM(&mut found as *mut (u32, HWND) as isize),
+        );
+    }
+    if !found.1.is_invalid() {
+        found.1
+    } else {
+        window
+    }
+}
+
+unsafe extern "system" fn child_window_of_other_process(child: HWND, data: LPARAM) -> BOOL {
+    // SAFETY: `data` points at the `(u32, HWND)` owned by `layout_target_window`,
+    // which outlives the synchronous enumeration.
+    let found = unsafe { &mut *(data.0 as *mut (u32, HWND)) };
+    if window_pid(child) != found.0 {
+        found.1 = child;
+        return false.into();
+    }
+    true.into()
 }
 
 /// Process of the app showing `window`: for a UWP frame the process of

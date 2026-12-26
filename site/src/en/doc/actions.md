@@ -20,7 +20,7 @@ You can assign actions to:
 
 Let's walk through the controls in the action picker:
 
-### “Behavior” Section {#behavior-block}
+### “Behavior” Section {#behavior}
 
 Depending on where you are assigning the action, the **Behavior** section shows up to three options:
 
@@ -95,7 +95,7 @@ Prefix: `sys:`
 
 Cross-platform wrappers for OS and desktop actions: copy, paste, undo, close or minimize a window, snap a window to an edge, switch workspaces, switch keyboard layout, and more. See the full list in the [Action reference](./action-reference#system-actions).
 
-Some wrappers include extra smarts: for example, `sys:copy` and `sys:paste` adapt the shortcut to your keyboard layout and active window (sending safe terminal shortcuts instead of `Ctrl+C`/`Ctrl+V` in Linux terminals), and after copying, Tecloid waits for the clipboard to update before switching windows or pasting. For text editing, it's better to assign `sys:copy`, `sys:cut`, and `sys:paste` instead of raw key combinations (see [How Copy, Cut, and Paste work](./action-reference#clipboard-actions)).
+Some wrappers include extra smarts: for example, `sys:copy` and `sys:paste` adapt the shortcut to your keyboard layout and active window (sending safe terminal shortcuts instead of `Ctrl+C`/`Ctrl+V` in Linux terminals), and after copying, Tecloid waits for the clipboard to update before switching windows or pasting. For text editing, it's better to assign `sys:copy`, `sys:cut`, and `sys:paste` instead of raw key combinations (see [How system wrappers work](./action-reference#system-wrappers) and [Copy, Cut, and Paste](./action-reference#clipboard-actions)).
 
 ::: info ℹ️ Is it really cross-platform?
 Operating systems and Linux desktop environments vary quite a bit, so not every `sys:` action works everywhere, but most of them are available on all or nearly all supported platforms.
@@ -133,6 +133,6 @@ You can insert fairly long snippets — up to **64 KiB UTF-8**. Depending on the
 
 - Don't confuse the **Action** field with the search box — they are separate fields. Only what's in the **Action** field gets saved
 - A common mistake when trying to type a letter key is entering `A` instead of `KeyA`
-- Modifiers you are physically holding are added to the action: if you hold a layer key that sends the left arrow while holding `Shift`, the result is `Shift+ArrowLeft`. See [How actions run](./advanced#how-actions-run) for details
+- Modifiers you are physically holding are added to the action: if you hold a layer key that sends the left arrow while holding `Shift`, the result is `Shift+ArrowLeft`. See [How actions run](./advanced#actions) for details
 - After changing actions, remember to save the keymap (`Ctrl+S`), as edits are not saved automatically
 - If an action you want appears in more than one category, see our recommendation on [action priority](./custom-keymap#action-priority)

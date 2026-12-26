@@ -971,7 +971,11 @@ mod tests {
         let dir = tempfile::tempdir().unwrap();
         let paths = StoragePaths::new(dir.path().join("config"), dir.path().join("data"));
         let doc = ConfigDocument::load(paths.clone()).unwrap();
-        for base in ["a".repeat(128), "я".repeat(125), "界".repeat(83)] {
+        for base in [
+            "a".repeat(crate::storage::MAX_KEYMAP_NAME_CHARS),
+            "я".repeat(crate::storage::MAX_KEYMAP_NAME_BYTES / 2),
+            "界".repeat(crate::storage::MAX_KEYMAP_NAME_BYTES / 3),
+        ] {
             paths
                 .save_user_keymap(&base, r#"{"version":1}"#, false)
                 .unwrap();
@@ -1518,7 +1522,7 @@ mod tests {
         document
             .create_library_keymap("Source", "exported", LibrarySource::Json(json))
             .unwrap();
-        let export_path = dir.path().join("out.json");
+        let export_path = dir.path().join("out.tecloid-keymap");
         document
             .export_library_keymap("Source", &export_path)
             .unwrap();

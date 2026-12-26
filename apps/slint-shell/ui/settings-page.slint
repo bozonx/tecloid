@@ -800,7 +800,8 @@ export component SettingsPage inherits PageLayout {
                                 label: @tr("Simultaneous presses");
                                 info: @tr("For rules triggered by several keys pressed together, such as KeyJ+KeyK. All keys must go down within this time, in any order. Until then the first key is held back; if the combination does not complete, it is typed as usual. Modifiers are never held back.")
                                 + "\n\n" + @tr("Higher: the combination is easier to hit, but typing with these keys lags slightly. Applies to all rules; a rule cannot override it.")
-                                + "\n\n" + @tr("Standard value: {} ms.", SettingsEditor.default-trigger-chord-timeout);
+                                + "\n\n" + @tr("Standard value: {} ms.", SettingsEditor.default-trigger-chord-timeout)
+                                + "\n\n" + @tr("In other mappers and the config file: chord / combo (chordMs).");
                                 minimum: Timing.trigger-chord.minimum; maximum: Timing.trigger-chord.maximum;
                                 value <=> SettingsEditor.trigger-chord-timeout;
                                 standard: SettingsEditor.default-trigger-chord-timeout;
@@ -843,7 +844,8 @@ export component SettingsPage inherits PageLayout {
                                 text: @tr("Hold detection when another key is pressed");
                                 info: @tr("Decides when a dual-role key counts as a hold if another key is pressed. Rules can override this default in advanced options. Chord detection is configured separately.")
                                 + "\n\n" + @tr("After another key is released: the key becomes a hold once another key is pressed and released while it is down, or when the hold threshold passes. Fast rolls while typing stay taps.")
-                                + "\n\n" + @tr("As soon as another key is pressed: useful for dedicated layer or modifier keys. Reacts faster, but overlapping letters while typing can trigger the hold by mistake.");
+                                + "\n\n" + @tr("As soon as another key is pressed: useful for dedicated layer or modifier keys. Reacts faster, but overlapping letters while typing can trigger the hold by mistake.")
+                                + "\n\n" + @tr("In other mappers and the keymap file: permissiveHold (tap-hold-release) and holdOnOtherKeyPress (tap-hold-press).");
                             }
                             SelectField { accessible-label: @tr("Hold detection when another key is pressed"); width: 320px; height: Theme.control-height; vertical-stretch: 0; model: [@tr("After release"), @tr("Immediately on press")]; current-index: SettingsEditor.tap-decision-index; selected(value) => { SettingsEditor.tap-decision-index = self.current-index; SettingsEditor.save(); } }
                         }
@@ -852,7 +854,8 @@ export component SettingsPage inherits PageLayout {
                                 label: @tr("Hold threshold");
                                 info: @tr("How long to hold a rule key before it counts as a hold: its layer or hold action. Released earlier, the key runs its tap action.")
                                 + "\n\n" + @tr("Lower: layers turn on faster, but fast typing may trigger them by mistake. Higher: fewer false holds, but a longer wait. Usually 150–250 ms.")
-                                + "\n\n" + @tr("Standard value: {} ms.", SettingsEditor.default-hold-timeout);
+                                + "\n\n" + @tr("Standard value: {} ms.", SettingsEditor.default-hold-timeout)
+                                + "\n\n" + @tr("In other mappers: tapping term / tap-hold timeout.");
                                 minimum: Timing.tap-hold.minimum; maximum: Timing.tap-hold.maximum;
                                 value <=> SettingsEditor.hold-timeout;
                                 standard: SettingsEditor.default-hold-timeout;

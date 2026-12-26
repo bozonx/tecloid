@@ -7,7 +7,7 @@ description: How to diagnose and fix issues with starting the mapper, keymaps, l
 
 ## Mapper and devices
 
-### Keys stay remapped after closing the window {#tray-icon}
+### Keys stay remapped after closing the window {#remapped-after-close}
 
 - **Closing the main window doesn't quit Tecloid.** Clicking the window's close button (`×`) only hides it to the [system tray](./interface#tray), while Tecloid and the running mapper keep working in the background
 - To temporarily **restore normal keyboard behavior**, click [Stop] in the top bar (or **Mapper on / off** in the tray menu)
@@ -50,7 +50,7 @@ Open **Settings → Mapper** and check the status card at the top of the page as
 ### Media keys, scroll wheel, or modifier + wheel don't work {#media-and-mouse}
 
 - **Media keys and extra keyboard buttons (Linux).** A single physical device often exposes multiple interfaces (`Consumer Control`, `System Control`, `Mouse`, etc.). In **Settings → Mapper → Devices → Select devices…**, check the entire group for your device — extra interfaces don't hurt
-- **Hold modifier + mouse click or wheel.** If a key combines a short press and a hold (for example, `Ctrl` or a layer when held), combos like `Ctrl`+wheel or `Ctrl`+click will trigger **without a pause** only if your mouse or touchpad is also selected in **Settings → Mapper → Devices** (on Windows, with **Intercept buttons of all mice** enabled). Otherwise the mapper doesn't see mouse input and activates the hold only after the hold threshold expires (see [Why the mapper wants your mouse and touchpad](./advanced#why-mouse-and-touchpad))
+- **Hold modifier + mouse click or wheel.** If a key combines a short press and a hold (for example, `Ctrl` or a layer when held), combos like `Ctrl`+wheel or `Ctrl`+click will trigger **without a pause** only if your mouse or touchpad is also selected in **Settings → Mapper → Devices** (on Windows, with **Intercept buttons of all mice** enabled). Otherwise the mapper doesn't see mouse input and activates the hold only after the hold threshold expires (see [Why the mapper wants your mouse and touchpad](./advanced#mouse-and-touchpad))
 - **Capturing a non-standard button in the editor (Linux).** If key capture doesn't respond to an extra mouse or macropad button, first select the device in mapper settings, **start the mapper**, and try capturing again. If a warning appears about an unknown system code (`KEY_UNKNOWN`), map that scan code to a key via `udev hwdb` first. DPI or profile-switch buttons handled internally by the device without reporting to the OS can't be intercepted
 
 ---
@@ -61,10 +61,10 @@ Open **Settings → Mapper** and check the status card at the top of the page as
 
 Check the path in **Settings → Main → Paths → Keymaps folder**:
 
-- Changing the keymaps folder doesn't move existing files automatically — Tecloid immediately reads keymaps from the newly chosen folder. Switch back to the previous folder (see [Where keymaps are stored](./keymaps#folder) for default paths) or copy your `.json` files into the new folder manually
-- If you added keymap files manually, check their names and extension: Tecloid only loads `.json` files with valid names (no control characters and not starting with a dot). Tecloid never overwrites a corrupted JSON file, so fix its syntax before loading it
+- Changing the keymaps folder doesn't move existing files automatically — Tecloid immediately reads keymaps from the newly chosen folder. Switch back to the previous folder (see [Where keymaps are stored](./keymaps#folder) for default paths) or copy your `.tecloid-keymap` files into the new folder manually
+- If you added keymap files manually, check their names and extension: Tecloid only loads `.tecloid-keymap` files with valid names (no control characters and not starting with a dot). Tecloid never overwrites a corrupted JSON file, so fix its syntax before loading it
 
-### Changes to a keymap aren't taking effect {#keymap-assignment}
+### Changes to a keymap aren't taking effect {#changes-not-applied}
 
 Check the most common causes:
 
@@ -74,7 +74,7 @@ Check the most common causes:
 4. **The rule is disabled, incomplete, or shadowed by another rule.** On the **Rules** tab, check that the rule card isn't dimmed (disabled), has an action or layer assigned, and shows no warnings. Rules sharing the same trigger are checked **top to bottom** until the first match: place a layout-conditional rule **above** a rule with the **Always** condition ([rule priority](./advanced#rule-priority))
 5. **Wrong key order for a combo trigger (or a chord of two regular keys).** When pressing a modifier combo trigger, hold the modifiers **before** pressing the main key. Chords of two regular keys (such as `KeyJ+KeyK`) aren't supported (see [Key codes and combinations](./key-codes))
 6. **The action was entered in the wrong field or with the wrong code.** The action picker saves the **Action** field, not the search box below it. When typing codes manually, write `KeyA` and `Digit1` (not `A` and `1`), and specify the modifier side in actions (`ControlLeft`, not `Ctrl`)
-7. **The keymap file was changed outside Tecloid.** After updating a file via a file manager or sync tool (such as Syncthing), click [Refresh] on the **Keymaps** page — see [External changes to keymap files](./keymaps#external-keymap-changes)
+7. **The keymap file was changed outside Tecloid.** After updating a file via a file manager or sync tool (such as Syncthing), click [Refresh] on the **Keymaps** page — see [External changes to keymap files](./keymaps#external-changes)
 
 ### `F-keys` or `Edit+D` doesn't work in Left Hand Control {#lhc-issues}
 
@@ -90,7 +90,7 @@ The actions **Activate keymap N**, **Show Emoji & Symbols menu page N**, and **S
 - after reordering or deleting cards on the **Keymaps** page (or page tabs in **Emoji** and **Quick actions**), update the `N` numbers in those switching actions
 - if there is no item at position `N`, Tecloid shows a notification and doesn't switch
 
-### A popup menu opens, but actions or insertions from it don't run {#quick-menu-stopped}
+### A popup menu opens, but actions or insertions from it don't run {#popup-not-running}
 
 You can open the quick actions popup from the tray menu (and either popup from the command line) even while the mapper is stopped. However, running the chosen action or inserting a character goes through the mapper — click [Start] in Tecloid's top bar.
 
@@ -117,7 +117,7 @@ A layer on the **Layers** tab does nothing on its own until at least one rule ac
 
 ### A layer doesn't activate right after typing letters {#typing-streak}
 
-When a typing key (such as `Space`) triggers a layer in **After release** mode, pressing it within 135 ms of a letter `A–Z` is treated as continued typing and fires the short press immediately. Pause briefly after the last letter before holding the trigger — see [Layer trigger right after typing letters](./advanced#layer-trigger-after-typing).
+When a typing key (such as `Space`) triggers a layer in **After release** mode, pressing it within 135 ms of a letter `A–Z` is treated as continued typing and fires the short press immediately. Pause briefly after the last letter before holding the trigger — see [Layer trigger right after typing letters](./advanced#after-typing).
 
 ### A key on a layer does something unexpected {#unexpected-layer-key}
 
@@ -126,7 +126,7 @@ Check the key on the **Layers** tab (and under **Extra keys** below the visual k
 - **Set to “Not set” instead of “Swallow”.** A transparent key (**Not set**) falls through to the base layer (its rule or physical key). To make a key do nothing on a layer, select **Swallow** ([details](./layers#assigning-actions-and-managing-layer-keys))
 - **The “QWERTY / Tecloid codes” toggle** only changes on-screen labels: layer keys always match physical key positions, regardless of the active keyboard layout
 - **Modifiers are combining.** Any physically held modifier, the rule's [Also hold key with layer](./rules#hold-key-on-layer) option, and a previously pressed key on the same layer with [Hold modifiers](./layers#hold-modifiers) enabled all combine with the key's action
-- **Two layer triggers are held at once.** Layers don't merge: only the most recently activated layer is active, and its **Not set** keys fall back to the base layer rather than the earlier held layer — see [How layers work](./advanced#how-layers-work)
+- **Two layer triggers are held at once.** Layers don't merge: only the most recently activated layer is active, and its **Not set** keys fall back to the base layer rather than the earlier held layer — see [How layers work](./advanced#layers)
 
 ### A single press fires with a noticeable delay {#tap-delay}
 
@@ -143,11 +143,11 @@ Some applications can't keep up with a rapid burst of keystrokes. In **Settings 
 
 ## Text input and emoji
 
-### Text or emoji don't get typed at all {#text-and-emoji-input}
+### Text or emoji don't get typed at all {#text-input}
 
 For how each text delivery mechanism works, see [Text input](./advanced#text-input). If a `text:` action or an emoji menu cell doesn't insert characters, check the most common causes:
 
-- **Desktop portal permission denied (Linux, Wayland).** On first use of portal-based methods, your desktop prompts for keyboard and/or clipboard access (`xdg-desktop-portal` and your desktop's portal backend must be installed — see [Installing on Linux](./installation#install-from-archive)). If you closed or denied the dialog, open **Settings → Mapper → Text input**, click [Reset saved permissions], trigger text input again, and approve the prompt
+- **Desktop portal permission denied (Linux, Wayland).** On first use of portal-based methods, your desktop prompts for keyboard and/or clipboard access (`xdg-desktop-portal` and your desktop's portal backend must be installed — see [Installing on Linux](./installation#archive)). If you closed or denied the dialog, open **Settings → Mapper → Text input**, click [Reset saved permissions], trigger text input again, and approve the prompt
 - **Limitation of the selected Linux input method** (**Settings → Mapper → Text input**):
   - **EIS (ei_text.utf8)** (KDE Wayland) and **GNOME CommitText** (GNOME Wayland with the Tecloid extension enabled) don't work in windows without a standard Wayland text-input context (including XWayland apps on GNOME) — switch to **libei + clipboard** or **Paste from clipboard**
   - **XTest (xdotool)** (X11 sessions such as Cinnamon) requires `xdotool` to be installed (see [Extra step for X11](./installation#x11)). For strings with non-ASCII characters, `xdotool` pauses 100 ms between characters, so long text types slowly; keys pressed on the keyboard during a slow insertion are discarded with a notification

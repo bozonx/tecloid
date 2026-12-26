@@ -20,7 +20,7 @@ Because Linux distributions ship with many different desktop environments and sy
 
 ### Distributions
 
-The table below lists popular Linux distributions and the desktop environments they ship with. If you run a different desktop environment on one of these distros, check the desktop environments table [below](#linux-desktop-environments).
+The table below lists popular Linux distributions and the desktop environments they ship with. If you run a different desktop environment on one of these distros, check the desktop environments table [below](#desktop-environments).
 
 | Distribution | Desktop | Support | Notes |
 | --- | --- | --- | --- |
@@ -63,7 +63,7 @@ The table below lists popular Linux distributions and the desktop environments t
 | Ubuntu | GNOME | ✅ | Requires GNOME Shell 46+ (Ubuntu 24.04 and newer) |
 | Zorin OS | GNOME | ❌ | Heavily modified/outdated GNOME; Zorin OS Lite uses XFCE |
 
-### Desktop environments {#linux-desktop-environments}
+### Desktop environments {#desktop-environments}
 
 The best-tested setups are **KDE Plasma 6** on Wayland (starting with KWin 6.8.0, which adds direct UTF‑8 input via EIS), **GNOME** on Wayland (version 46+, where text input uses `CommitText`), and **Cinnamon** on X11.
 
@@ -127,5 +127,6 @@ When typing text or emoji through the portal input method, the Remote Desktop po
 - Remappings don't work on the sign-in or lock screens, the `Ctrl+Alt+Del` screen, or User Account Control (UAC) prompts on the secure desktop. When Tecloid isn't running as administrator, Windows blocks it from sending remapped keys and text to elevated apps
 - Tecloid passes through keyboard and mouse events that Windows marks as programmatically generated (including input from automation tools) without remapping them
 - You can switch to the next or previous virtual desktop, but Windows doesn't let you jump to a specific virtual desktop or move an app between virtual desktops
+- Tiling a window to the top or bottom edge (`sys:tileWindowTop`, `sys:tileWindowBottom`) isn't available on Windows
 
 If you run into an unlisted issue, please [open an issue](https://github.com/bozonx/tecloid/issues).

@@ -4,11 +4,15 @@
 //! The list leaves out what cannot run or is offered elsewhere: components
 //! of applications that are not running (stale entries in
 //! `kglobalshortcutsrc`), shortcuts a plain `sys:` action already runs, and
-//! desktop-numbered shortcuts above the `sys:` range.
+//! desktop-numbered shortcuts already covered by the `sys:` picker range.
 
 use super::dbus;
-use zbus::blocking::{Connection, Proxy};
+use std::time::Duration;
+use zbus::blocking::Proxy;
 use zbus::zvariant::OwnedObjectPath;
+
+/// Reply timeout for kglobalaccel D-Bus enumeration calls.
+const METHOD_TIMEOUT: Duration = Duration::from_secs(2);
 
 /// One kglobalaccel action.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -47,7 +51,9 @@ type ShortcutInfo = (
 /// component and label; unnamed shortcuts go last within a component.
 /// Components that fail to answer are skipped.
 pub fn list() -> Result<Vec<KdeShortcut>, String> {
-    let conn = Connection::session().map_err(|e| format!("session bus: {e}"))?;
+    let conn = zbus::blocking::connection::Builder::session()
+        .and_then(|builder| builder.method_timeout(METHOD_TIMEOUT).build())
+        .map_err(|e| format!("session bus: {e}"))?;
     let accel = Proxy::new(
         &conn,
         dbus::KGLOBALACCEL_SERVICE,
@@ -148,7 +154,7 @@ fn offered(component: &str, name: &str) -> bool {
         .iter()
         .find_map(|prefix| name.strip_prefix(prefix))
         .and_then(|n| n.parse::<u32>().ok())
-        .is_none_or(|n| n <= crate::config::actions::SYSTEM_PICKER_COUNT)
+        .is_none_or(|n| n > crate::config::actions::SYSTEM_PICKER_COUNT)
 }
 
 #[cfg(test)]
@@ -156,13 +162,14 @@ mod tests {
     use super::*;
 
     #[test]
-    fn filters_duplicates_and_desktops_above_ten() {
+    fn filters_duplicates_and_desktops_covered_by_sys_picker() {
         assert!(!offered("kwin", "Window Close"));
         assert!(!offered("ksmserver", "Lock Session"));
         assert!(!offered("org_kde_powerdevil", "Turn Off Screen"));
-        assert!(offered("kwin", "Switch to Desktop 10"));
-        assert!(!offered("kwin", "Switch to Desktop 11"));
-        assert!(!offered("kwin", "Window to Desktop 20"));
+        assert!(!offered("kwin", "Switch to Desktop 1"));
+        assert!(!offered("kwin", "Switch to Desktop 10"));
+        assert!(offered("kwin", "Switch to Desktop 11"));
+        assert!(offered("kwin", "Window to Desktop 20"));
         assert!(offered("kwin", "Window Fullscreen"));
         assert!(!offered("plasmashell", "activate task manager entry 10"));
         assert!(!offered("kwin", "Window Quick Tile Left"));

@@ -8,7 +8,7 @@ Rules are how you program the mapper's behavior. A rule fires when its trigger (
 
 Each rule appears as its own card in the rules list:
 
-- **In the card header**, the left side has the drag handle (to reorder rules) and the [condition](#condition) button; the right side shows a brief summary of non-default options and the button to open [advanced rule options](#advanced-settings)
+- **In the card header**, the left side has the drag handle (to reorder rules) and the [condition](#condition) button; the right side shows a brief summary of non-default options and the button to open [advanced rule options](#advanced)
 - **In the main area of the card**, you choose the [trigger](#trigger) and the behavior for short press, hold, and double press
 
 ::: info ℹ️
@@ -61,7 +61,7 @@ You can make a short press of `CapsLock` send `Escape` while holding it acts as 
 You aren't limited to a single modifier either. You can hold two modifiers at once from a single key — for example, holding `CapsLock` can hold `ShiftLeft+ControlLeft` to make it easier to press combinations on a layer opened by those modifiers together.
 :::
 
-## Advanced Rule Options {#advanced-settings}
+## Advanced Rule Options {#advanced}
 
 The button in the top-right corner of the rule card opens the **Advanced rule options** dialog. If any option differs from the default, a short summary appears next to the button. Everything in this dialog applies only to that specific rule.
 
@@ -76,7 +76,7 @@ This option appears **only for rules that select a layer under “When held”**
 The rule option **Also hold key with layer** keeps a modifier held from the moment the layer opens and applies to the entire layer. If you only need a modifier held for specific combinations inside a mixed layer (for example, `Alt` in `Alt+Tab` for switching windows, without adding `Alt` to the other keys on the layer), leave this set to **Nothing** and enable **Hold modifiers** on that layer key instead — see [Layers](./layers#hold-modifiers).
 :::
 
-### Hold Detection and Timing {#hold-detection-and-timing}
+### Hold Detection and Timing {#hold-timing}
 
 Here you can override the global hold detection mode and timing values from [Settings → Timing](./settings#timing) for this rule alone. An empty timing field inherits the global setting, and the reset button clears any overridden value.
 

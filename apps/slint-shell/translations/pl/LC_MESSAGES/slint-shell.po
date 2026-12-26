@@ -17,12 +17,6 @@ msgstr "Akcja zapisana"
 msgid "Cancel"
 msgstr "Anuluj"
 
-msgid "Increase"
-msgstr "Zwiększ"
-
-msgid "Decrease"
-msgstr "Zmniejsz"
-
 msgid "Configuration loaded: {n} rule"
 msgid_plural "Configuration loaded: {n} rules"
 msgstr[0] "Wczytano konfigurację: {n} reguła"
@@ -34,9 +28,6 @@ msgid_plural "Configuration saved: {n} rules"
 msgstr[0] "Zapisano konfigurację: {n} reguła"
 msgstr[1] "Zapisano konfigurację: {n} reguły"
 msgstr[2] "Zapisano konfigurację: {n} reguł"
-
-msgid "Configuration unavailable: {}"
-msgstr "Konfiguracja niedostępna: {}"
 
 msgid "Delay: an integer from 1 to 10000 ms"
 msgstr "Opóźnienie: liczba całkowita od 1 do 10000 ms"
@@ -53,17 +44,8 @@ msgstr "{}/{}"
 msgid "Enter non-empty text"
 msgstr "Wpisz niepusty tekst"
 
-msgid "Key {} only has conditional or layer rules; edit it in the full editor"
-msgstr "Klawisz {} ma tylko reguły warunkowe lub reguły warstw; edytuj go w pełnym edytorze"
-
 msgid "Keyboard"
 msgstr "Klawiatura"
-
-msgid "Keyboard device"
-msgstr "Urządzenie klawiatury"
-
-msgid "Keyboard layout"
-msgstr "Układ klawiatury"
 
 msgid "Load a valid configuration before starting the mapper"
 msgstr "Wczytaj prawidłową konfigurację przed uruchomieniem mapera"
@@ -71,17 +53,11 @@ msgstr "Wczytaj prawidłową konfigurację przed uruchomieniem mapera"
 msgid "Mapper is running"
 msgstr "Maper działa"
 
-msgid "Mapper is running: {}"
-msgstr "Maper działa: {}"
-
 msgid "Mapper is starting…"
 msgstr "Uruchamianie mapera…"
 
 msgid "Mapper is stopped"
 msgstr "Maper jest zatrzymany"
-
-msgid "Mapper is stopped: {}"
-msgstr "Maper jest zatrzymany: {}"
 
 msgid "Quick actions"
 msgstr "Szybkie akcje"
@@ -98,41 +74,14 @@ msgstr "Otwórz Tecloid"
 msgid "Mapper on / off"
 msgstr "Maper wł./wył."
 
-msgid "Switch to desktop {n}"
-msgstr "Przełącz na pulpit {n}"
-
 msgid "Save"
 msgstr "Zapisz"
-
-msgid "Changes applied, but the mapper was not updated: {}"
-msgstr "Zmiany zostały zastosowane, ale maper nie został zaktualizowany: {}"
-
-msgid "Select a key to assign an action."
-msgstr "Wybierz klawisz, aby przypisać akcję."
 
 msgid "Select an input device in the settings"
 msgstr "Wybierz urządzenie wejściowe w ustawieniach"
 
 msgid "Select a system action"
 msgstr "Wybierz akcję systemową"
-
-msgid "Spell popup process unavailable: {}"
-msgstr "Proces okien Spell jest niedostępny: {}"
-
-msgid "Spell worker is not running"
-msgstr "Proces roboczy Spell nie działa"
-
-msgid "Spell worker is restarting"
-msgstr "Proces roboczy Spell uruchamia się ponownie"
-
-msgid "Spell worker: restart limit exceeded (3 per minute)"
-msgstr "Proces roboczy Spell: przekroczono limit ponownych uruchomień (3 na minutę)"
-
-msgid "Spell worker: {}"
-msgstr "Proces roboczy Spell: {}"
-
-msgid "Stop capture"
-msgstr "Zatrzymaj przechwytywanie"
 
 msgid "System"
 msgstr "System"
@@ -164,15 +113,6 @@ msgstr "Ciemny"
 msgid "Light"
 msgstr "Jasny"
 
-msgid "Refresh devices"
-msgstr "Odśwież urządzenia"
-
-msgid "Mouse device path"
-msgstr "Ścieżka urządzenia myszy"
-
-msgid "General"
-msgstr "Ogólne"
-
 msgid "Appearance"
 msgstr "Wygląd"
 
@@ -181,9 +121,6 @@ msgstr "Język"
 
 msgid "Automatic"
 msgstr "Automatycznie"
-
-msgid "Key behavior"
-msgstr "Zachowanie klawiszy"
 
 msgid "Game mode"
 msgstr "Tryb gry"
@@ -206,9 +143,6 @@ msgstr "Katalog ustawień: {}"
 msgid "Keymaps directory: {}"
 msgstr "Katalog Keymap: {}"
 
-msgid "Save settings"
-msgstr "Zapisz ustawienia"
-
 msgid "Settings saved"
 msgstr "Ustawienia zostały zapisane"
 
@@ -221,41 +155,11 @@ msgstr "Reguły"
 msgid "Remove"
 msgstr "Usuń"
 
-msgid "Move up"
-msgstr "Przenieś w górę"
-
-msgid "Move down"
-msgstr "Przenieś w dół"
-
 msgid "Enabled"
 msgstr "Włączony"
 
-msgid "Trigger key"
-msgstr "Klawisz wyzwalacza"
-
 msgid "Tap action"
 msgstr "Akcja przy naciśnięciu"
-
-msgid "Layout conditions (comma separated)"
-msgstr "Warunki układu (oddzielone przecinkami)"
-
-msgid "App whitelist (comma separated)"
-msgstr "Biała lista aplikacji (oddzielona przecinkami)"
-
-msgid "App blacklist (comma separated)"
-msgstr "Czarna lista aplikacji (oddzielona przecinkami)"
-
-msgid "Isolate"
-msgstr "Izolować"
-
-msgid "Hold for"
-msgstr "Przytrzymaj przez"
-
-msgid "Swallow tap"
-msgstr "Blokuj naciśnięcie"
-
-msgid "Swallow hold"
-msgstr "Blokuj przytrzymanie"
 
 msgid "New layer name"
 msgstr "Nowa nazwa warstwy"
@@ -263,32 +167,17 @@ msgstr "Nowa nazwa warstwy"
 msgid "Create layer"
 msgstr "Utwórz warstwę"
 
-msgid "Rules and triggers"
-msgstr "Reguły i wyzwalacze"
-
-msgid "Define how physical keys activate layers or run actions."
-msgstr "Określ, jak fizyczne klawisze aktywują warstwy lub uruchamiają akcje."
-
 msgid "Add rule"
 msgstr "Dodaj regułę"
 
 msgid "Not set"
 msgstr "Nie ustawiono"
 
-msgid "Layer (hold)"
-msgstr "Warstwa (przytrzymaj)"
-
 msgid "Double-tap action"
 msgstr "Akcja przy dwukrotnym naciśnięciu"
 
-msgid "Hold button"
-msgstr "Przytrzymywany przycisk"
-
 msgid "Default"
 msgstr "Domyślne"
-
-msgid "Advanced"
-msgstr "Zaawansowane"
 
 msgid "Choose key"
 msgstr "Wybierz klawisz"
@@ -304,15 +193,6 @@ msgstr "Zaawansowane opcje reguły"
 
 msgid "Choose action"
 msgstr "Wybierz akcję"
-
-msgid "Ignore"
-msgstr "Ignoruj"
-
-msgid "On"
-msgstr "Włączone"
-
-msgid "Off"
-msgstr "Wyłączone"
 
 msgid "Clear"
 msgstr "Wyczyść"
@@ -344,14 +224,8 @@ msgstr "Dodatkowe klawisze"
 msgid "Edit"
 msgstr "Edytuj"
 
-msgid "Rename layer"
-msgstr "Zmień nazwę warstwy"
-
 msgid "Duplicate layer"
 msgstr "Zduplikuj warstwę"
-
-msgid "Edit layer key"
-msgstr "Edytuj klawisz warstwy"
 
 msgid "Name"
 msgstr "Nazwa"
@@ -359,17 +233,11 @@ msgstr "Nazwa"
 msgid "Description"
 msgstr "Opis"
 
-msgid "Transparent"
-msgstr "Przezroczysty"
-
 msgid "Swallow"
 msgstr "Zablokuj"
 
 msgid "Action"
 msgstr "Akcja"
-
-msgid "Action code"
-msgstr "Kod akcji"
 
 msgid "Enter a layer name"
 msgstr "Wprowadź nazwę warstwy"
@@ -379,9 +247,6 @@ msgstr "Wprowadź nazwę Keymap"
 
 msgid "Enter a key code"
 msgstr "Wprowadź kod klawisza"
-
-msgid "Native"
-msgstr "Natywne"
 
 msgid "Layer saved"
 msgstr "Warstwa została zapisana"
@@ -473,18 +338,11 @@ msgstr "Uruchom"
 msgid "Custom keymap"
 msgstr "Własny Keymap"
 
-msgid "Base keyboard"
-msgstr "Klawiatura podstawowa"
-
 msgid "Copy path"
 msgstr "Skopiuj ścieżkę"
 
 msgid "In development features"
 msgstr "Funkcje w fazie rozwoju"
-
-msgid "Create a layer to assign its keys, or edit the base keyboard."
-msgstr ""
-"Utwórz warstwę, aby przypisać jej klawisze lub edytuj klawiaturę podstawową."
 
 msgid "Running"
 msgstr "Działa"
@@ -501,29 +359,14 @@ msgstr "Wybierz Keymap"
 msgid "Keymap changed on disk; select it again"
 msgstr "Keymap zmieniony na dysku; wybierz go ponownie"
 
-msgid "Any game mode"
-msgstr "Dowolny tryb gry"
-
 msgid "Game mode on"
 msgstr "Tryb gry włączony"
 
 msgid "Game mode off"
 msgstr "Tryb gry wyłączony"
 
-msgid "System keyboard layouts (comma separated)"
-msgstr "Układy klawiatury systemu (oddzielone przecinkami)"
-
-msgid "Applications (comma separated)"
-msgstr "Aplikacje (oddzielone przecinkami)"
-
 msgid "Active"
 msgstr "Aktywny"
-
-msgid "Editing · unsaved"
-msgstr "Edycja · niezapisane"
-
-msgid "Editing"
-msgstr "Edycja"
 
 msgid "Activate"
 msgstr "Aktywuj"
@@ -531,20 +374,8 @@ msgstr "Aktywuj"
 msgid "Delete keymap?"
 msgstr "Usunąć Keymap?"
 
-msgid "Keymap details"
-msgstr "Szczegóły Keymap"
-
-msgid "Do not use when"
-msgstr "Nie używaj kiedy"
-
-msgid "The keymap file will be deleted. This cannot be undone."
-msgstr "Plik Keymap zostanie usunięty. Tego nie można cofnąć."
-
 msgid "Duplicate…"
 msgstr "Duplikuj…"
-
-msgid "Edit keymap"
-msgstr "Edytuj Keymap"
 
 msgid "New keymap"
 msgstr "Nowy Keymap"
@@ -572,12 +403,6 @@ msgstr "Ustaw jako aktywny"
 
 msgid "Single: the keymap you make active works everywhere."
 msgstr "Pojedynczy: Keymap, który aktywujesz, działa wszędzie."
-
-msgid "Not used in automatic mode"
-msgstr "Nieużywany w trybie automatycznym"
-
-msgid "Rename…"
-msgstr "Zmień nazwę…"
 
 msgid "Save and continue"
 msgstr "Zapisz i kontynuuj"
@@ -614,26 +439,11 @@ msgstr "{} (kopia)"
 msgid "“{}” has unsaved changes. Save them before switching?"
 msgstr "„{}” zawiera niezapisane zmiany. Zapisać je przed zmianą?"
 
-msgid "Keymap mode"
-msgstr "Tryb Keymap"
-
-msgid "Create keymap"
-msgstr "Utwórz Keymap"
-
 msgid "Empty"
 msgstr "Pusty"
 
 msgid "Empty keymap"
 msgstr "Pusty Keymap"
-
-msgid "Previously selected: {}"
-msgstr "Poprzednio wybrane: {}"
-
-msgid "Current value"
-msgstr "Aktualna wartość"
-
-msgid "Capture key"
-msgstr "Przechwyć klawisz"
 
 msgid "Press and release a key (including modifiers or Escape)."
 msgstr "Naciśnij i zwolnij klawisz (w tym modyfikator lub Escape)."
@@ -641,17 +451,11 @@ msgstr "Naciśnij i zwolnij klawisz (w tym modyfikator lub Escape)."
 msgid "Press a key or shortcut, then release all keys to finish capture."
 msgstr "Naciśnij klawisz lub kombinację, a następnie zwolnij wszystkie klawisze, aby zakończyć przechwytywanie."
 
-msgid "Choose a valid key or action."
-msgstr "Wybierz prawidłowy klawisz lub akcję."
-
 msgid "Search keys and actions"
 msgstr "Szukaj klawiszy i akcji"
 
 msgid "Search keys"
 msgstr "Szukaj klawiszy"
-
-msgid "Hold action"
-msgstr "Akcja przy przytrzymaniu"
 
 msgid "Macro step"
 msgstr "Krok makra"
@@ -698,14 +502,8 @@ msgstr "Klawisze sterujące"
 msgid "Navigation and numpad"
 msgstr "Nawigacja i klawiatura numeryczna"
 
-msgid "F1–F24"
-msgstr "F1–F24"
-
 msgid "Media and launch"
 msgstr "Multimedia i uruchamianie"
-
-msgid "System and laptop"
-msgstr "System i laptop"
 
 msgid "Mouse"
 msgstr "Mysz"
@@ -730,9 +528,6 @@ msgstr "KDE"
 
 msgid "Pause"
 msgstr "Pauza"
-
-msgid "Literal text (text: prefix is added automatically)"
-msgstr "Tekst dosłowny (prefiks text: jest dodawany automatycznie)"
 
 msgid "Pause in milliseconds ({}–{})"
 msgstr "Pauza w milisekundach ({0}–{1})"
@@ -806,9 +601,6 @@ msgstr "Dodaj opis"
 msgid "Type to test..."
 msgstr "Wpisz, aby przetestować..."
 
-msgid "Ignore key"
-msgstr "Ignoruj klawisz"
-
 msgid "No layers yet"
 msgstr "Nie ma jeszcze warstw"
 
@@ -831,45 +623,16 @@ msgid "No extra keys for this layer yet."
 msgstr "Ta warstwa nie ma jeszcze dodatkowych klawiszy."
 
 msgid ""
-"Mouse buttons, media keys, and other triggers outside the main keyboard "
-"grid."
-msgstr ""
-"Przyciski myszy, klawisze multimedialne i inne wyzwalacze poza główną siatką"
-" klawiatury."
-
-msgid ""
 "Display modes affect labels only — the key code stays the same. “QWERTY” "
 "shows standard US QWERTY letter labels for visual reference. “Tecloid codes” "
 "shows app-specific codes (e.g. KeyA, ArrowLeft)."
 msgstr "Tryby wyświetlania zmieniają tylko etykiety — kod klawisza pozostaje taki sam. „QWERTY” pokazuje standardowe litery jako punkt odniesienia. „Kody Tecloid” pokazują kody używane przez aplikację (np. KeyA, ArrowLeft)."
 
-msgid "(copy)"
-msgstr "(kopia)"
-
 msgid "Add page"
 msgstr "Dodaj stronę"
 
-msgid "Allow commands"
-msgstr "Zezwalaj na polecenia"
-
 msgid "Animals & Nature"
 msgstr "Zwierzęta i przyroda"
-
-msgid ""
-"Build reusable sequences from key chords, text actions, commands, or system "
-"actions. Steps run in order with the configured pause between them."
-msgstr "Twórz sekwencje wielokrotnego użytku z kombinacji klawiszy, akcji tekstowych, poleceń lub akcji systemowych. Kroki są wykonywane po kolei, z ustawioną przerwą między nimi."
-
-msgid ""
-"Built-in macros that cannot be edited. To customize, create a user macro "
-"based on one."
-msgstr "Wbudowane makra, których nie można edytować. Aby je dostosować, utwórz na podstawie jednego z nich makro użytkownika."
-
-msgid "Cell {}"
-msgstr "Komórka {}"
-
-msgid "Command name"
-msgstr "Nazwa polecenia"
 
 msgid "Create based on"
 msgstr "Utwórz na podstawie"
@@ -907,23 +670,11 @@ msgstr "Symbole emoji"
 msgid "Emoji, symbol, or any text"
 msgstr "Emoji, symbol lub dowolny tekst"
 
-msgid "Empty step — pick an action or remove it."
-msgstr "Pusty krok — wybierz akcję lub usuń ją."
-
-msgid "Fix the existing macro errors first"
-msgstr "Najpierw napraw istniejące błędy makr"
-
 msgid "Food & Drink"
 msgstr "Jedzenie i napoje"
 
-msgid "Human-readable macro name, shown in picker lists."
-msgstr "Czytelna nazwa makra wyświetlana na listach wyboru."
-
 msgid "ID"
 msgstr "ID"
-
-msgid "Key {}"
-msgstr "Klawisz {}"
 
 msgid "Label"
 msgstr "Etykieta"
@@ -933,12 +684,6 @@ msgstr "Nazwa makra"
 
 msgid "Modifier delay"
 msgstr "Opóźnienie modyfikatora"
-
-msgid "Move page left"
-msgstr "Przesuń stronę w lewo"
-
-msgid "Move page right"
-msgstr "Przesuń stronę w prawo"
 
 msgid "New macro"
 msgstr "Nowe makro"
@@ -956,12 +701,6 @@ msgid ""
 "phrase (e.g. \"// TODO: \")."
 msgstr "Otwierane akcjami app:showEmojiMenuN, gdzie N to pozycja strony: zmiana kolejności stron zmienia, którą stronę otwiera klawisz. Każda komórka może zawierać emoji, symbol UTF (np. ≠), dowolny inny znak (np. №) lub krótką frazę (np. „// TODO: ”)."
 
-msgid "Opened by the app:showQuickMenu1...5 actions."
-msgstr "Otwierane akcjami app:showQuickMenu1...5."
-
-msgid "Page"
-msgstr "Strona"
-
 msgid "Pause (ms)"
 msgstr "Pauza (ms)"
 
@@ -971,54 +710,17 @@ msgstr "Przerwa między krokami"
 msgid "People & Gestures"
 msgstr "Ludzie i gesty"
 
-msgid "Per-macro pause between steps. Defaults to the Settings value."
-msgstr "Przerwa między krokami dla tego makra. Domyślnie wartość z Ustawień."
-
-msgid "Pick an action"
-msgstr "Wybierz akcję"
-
 msgid "Quick Actions"
 msgstr "Szybkie akcje"
-
-msgid ""
-"Reusable shell commands for the current keymap. On Linux they run through sh"
-" -lc after you explicitly allow them. Shell commands run one at a time, with"
-" a 30-second limit, in your home directory."
-msgstr "Wielokrotnego użytku polecenia powłoki dla bieżącego Keymap. W systemie Linux są uruchamiane przez sh -lc po wyraźnym zezwoleniu. Polecenia powłoki są wykonywane pojedynczo, z limitem 30 sekund, w katalogu domowym."
-
-msgid "Shell commands are allowed for this version of the current keymap."
-msgstr "Polecenia powłoki są dozwolone w tej wersji bieżącego Keymap."
 
 msgid "Smileys & Emotion"
 msgstr "Buźki i emocje"
 
-msgid ""
-"The command will be deleted. Keys or macros that reference cmd:{} will stop "
-"working."
-msgstr ""
-"Polecenie zostanie usunięte. Klawisze lub makra odwołujące się do cmd:{} "
-"przestaną działać."
-
-msgid "The macro will be deleted. References macro:{} will stop working."
-msgstr "Makro zostanie usunięte. Odwołania macro:{} przestaną działać."
-
 msgid "The page and all assigned cells on it will be deleted."
 msgstr "Strona i wszystkie przypisane do niej komórki zostaną usunięte."
 
-msgid ""
-"This keymap contains shell scripts. Read every script before allowing them, "
-"especially in keymaps from other people. Approval applies to the reviewed "
-"command definitions and resets when the command set, IDs, or Linux scripts "
-"change."
-msgstr "Ten Keymap zawiera skrypty powłoki. Przeczytaj każdy skrypt, zanim na nie zezwolisz, zwłaszcza w Keymapach od innych osób. Zezwolenie dotyczy sprawdzonych definicji poleceń i jest resetowane po zmianie zestawu poleceń, identyfikatorów lub skryptów dla Linuksa."
-
 msgid "This step will be removed from the macro."
 msgstr "Ten krok zostanie usunięty z makra."
-
-msgid ""
-"Time between pressing a modifier and the main key within one step. Defaults "
-"to the Settings value."
-msgstr "Czas między naciśnięciem modyfikatora a klawisza głównego w obrębie jednego kroku. Domyślnie wartość z Ustawień."
 
 msgid "Travel & Places"
 msgstr "Podróże i miejsca"
@@ -1034,30 +736,6 @@ msgstr "Teksty"
 
 msgid "Non-breaking space"
 msgstr "Spacja nierozdzielająca"
-
-msgid "continue"
-msgstr "kontynuuj"
-
-msgid "do all you recommended"
-msgstr "zrób wszystko, co zaleciłeś"
-
-msgid "fix the errors above"
-msgstr "napraw powyższe błędy"
-
-msgid "I'll call you back later"
-msgstr "Zadzwonię do ciebie później"
-
-msgid "Thanks!"
-msgstr "Dzięki!"
-
-msgid "OK, got it 👍"
-msgstr "OK, rozumiem 👍"
-
-msgid ""
-"Unique identifier used in references like macro:<id>. To bind this macro to "
-"a key, choose that action on the Layers or Rules tab. Change the ID only "
-"when nothing uses this macro."
-msgstr "Unikalny identyfikator używany w odwołaniach takich jak macro:<id>. Aby przypisać to makro do klawisza, wybierz tę akcję na karcie Warstwy lub Reguły. Zmieniaj identyfikator tylko wtedy, gdy nic nie używa tego makra."
 
 msgid "Used in:"
 msgstr "Używany w:"
@@ -1077,12 +755,6 @@ msgstr "ms"
 msgid "Rule saved"
 msgstr "Reguła zapisana"
 
-msgid "Search layers"
-msgstr "Przeszukaj warstwy"
-
-msgid "Set"
-msgstr "Ustaw"
-
 msgid "Start the mapper to run actions from the menus"
 msgstr "Uruchom maper, aby wykonywać akcje z menu"
 
@@ -1094,25 +766,8 @@ msgstr "Tekst nie został wpisany: w układzie klawiatury brakuje niektórych je
 msgid "The text was not typed: the active keyboard layout is unknown."
 msgstr "Tekst nie został wpisany: aktywny układ klawiatury jest nieznany."
 
-msgid ""
-"The text was not typed: the typing method is unavailable ({}). Restart the "
-"mapper to try again."
-msgstr "Tekst nie został wpisany: metoda wpisywania jest niedostępna ({}). Uruchom ponownie maper, aby spróbować jeszcze raz."
-
-msgid "The text was not typed: safe clipboard access failed ({})."
-msgstr "Tekst nie został wpisany: bezpieczny dostęp do schowka nie powiódł się ({})."
-
-msgid "The text was not typed: {}"
-msgstr "Tekst nie został wpisany: {}"
-
 msgid "The keymap file is empty"
 msgstr "Plik Keymap jest pusty"
-
-msgid "↑"
-msgstr "↑"
-
-msgid "↓"
-msgstr "↓"
 
 msgid "Does not matter"
 msgstr "Nie ma znaczenia"
@@ -1131,9 +786,6 @@ msgstr "Języki systemowe"
 
 msgid "No system languages detected"
 msgstr "Nie wykryto języków systemowych"
-
-msgid "Applications"
-msgstr "Aplikacje"
 
 msgid "“{}” will be moved to the system trash if possible, or deleted permanently where trash is not supported (such as network drives)."
 msgstr "„{}” zostanie przeniesiony do kosza systemowego, jeśli to możliwe, lub usunięty trwale tam, gdzie kosz nie jest obsługiwany (np. na dyskach sieciowych)."
@@ -1198,20 +850,11 @@ msgstr "Naciśnij Uruchom u góry, aby go zastosować"
 msgid "No active keymap"
 msgstr "Brak aktywnego Keymap"
 
-msgid "Current active keymap (automatic)"
-msgstr "Bieżący aktywny Keymap (automatyczny)"
-
 msgid "Current active keymap — click to switch"
 msgstr "Bieżący aktywny Keymap — kliknij, aby przełączyć"
 
 msgid "Current keyboard layout in the system"
 msgstr "Bieżący układ klawiatury w systemie"
-
-msgid "Game mode: active"
-msgstr "Tryb gry: aktywny"
-
-msgid "Game mode: inactive"
-msgstr "Tryb gry: nieaktywny"
 
 msgid "Active: {}"
 msgstr "Aktywny: {}"
@@ -1219,43 +862,11 @@ msgstr "Aktywny: {}"
 msgid "Trigger"
 msgstr "Wyzwalacz"
 
-msgid "New rule: choose a trigger"
-msgstr "Nowa reguła: wybierz wyzwalacz"
-
-msgid "Swallow key"
-msgstr "Blokuj klawisz"
-
-msgid "Pass through"
-msgstr "Przepuść"
-
 msgid "Double tap: {} ms"
 msgstr "Dwukrotne naciśnięcie: {} ms"
 
-msgid "Custom hold options"
-msgstr "Własne opcje przytrzymania"
-
-msgid "Leave empty to use the global timing settings."
-msgstr "Pozostaw puste, aby użyć globalnych ustawień czasu."
-
-msgid ""
-"Temporarily releases the held key or modifier while these keys are pressed "
-"in the layer."
-msgstr ""
-"Tymczasowo zwalnia przytrzymany klawisz lub modyfikator, gdy te klawisze są "
-"wciśnięte w warstwie."
-
-msgid ""
-"Defers the held action until one of these keys is pressed in the layer. "
-"Requires a hold action and a layer."
-msgstr "Odracza akcję przytrzymania do naciśnięcia jednego z tych klawiszy w warstwie. Wymaga akcji przytrzymania i warstwy."
-
 msgid "Delete rule"
 msgstr "Usuń regułę"
-
-msgid ""
-"Clear restores normal key behavior. Swallow prevents the key from reaching "
-"the application."
-msgstr "„Wyczyść” przywraca normalne zachowanie klawisza. „Zablokuj” nie pozwala, by klawisz dotarł do aplikacji."
 
 msgctxt "Game mode control"
 msgid "Auto"
@@ -1319,9 +930,6 @@ msgstr "E-ink"
 msgid "Mode"
 msgstr "Tryb"
 
-msgid "New"
-msgstr "Nowy"
-
 msgid "Auto"
 msgstr "Automatycznie"
 
@@ -1337,13 +945,6 @@ msgstr "Niedostępne na tej platformie lub w tym środowisku pulpitu"
 msgid "This action is not supported on macOS"
 msgstr "Ta akcja nie jest obsługiwana w systemie macOS"
 
-msgid "Approve commands on the Commands tab before running this action"
-msgstr "Przed uruchomieniem tej akcji zatwierdź polecenia na karcie Polecenia"
-
-msgid "Pick the physical device whose events should be intercepted."
-msgstr ""
-"Wybierz urządzenie fizyczne, którego zdarzenia mają zostać przechwycone."
-
 msgid "Select the mouse so dual-role and layer keys react to its clicks and wheel, and so its extra buttons can be remapped."
 msgstr "Wybierz mysz, aby klawisze o podwójnej funkcji i klawisze warstw reagowały na jej kliknięcia i kółko oraz aby można było przypisać na nowo jej dodatkowe przyciski."
 
@@ -1353,23 +954,8 @@ msgstr "Wybierz klawiatury, których klawisze chcesz przemapować. Możesz też 
 msgid "This device is not a mouse or touchpad. Touchscreens, pen tablets and game controllers cannot be selected."
 msgstr "To urządzenie nie jest myszą ani touchpadem. Nie można wybrać ekranów dotykowych, tabletów graficznych ani kontrolerów do gier."
 
-msgid "Refresh device list"
-msgstr "Odśwież listę urządzeń"
-
-msgid "Mouse (optional)"
-msgstr "Mysz (opcjonalnie)"
-
 msgid "Not selected"
 msgstr "Nie wybrano"
-
-msgid "Not selected (no mouse support)"
-msgstr "Nie wybrano (brak obsługi myszy)"
-
-msgid "Virtual devices"
-msgstr "Urządzenia wirtualne"
-
-msgid "Not connected · {}"
-msgstr "Niepodłączone · {}"
 
 msgid "Search devices"
 msgstr "Wyszukaj urządzenia"
@@ -1416,33 +1002,14 @@ msgstr[2] "{n} poleceń"
 msgid "Main"
 msgstr "Główny"
 
-msgid "Saved assignment: {}"
-msgstr "Zapisane przypisanie: {}"
-
-msgid "Behavior"
-msgstr "Zachowanie"
-
-msgid "Inherit"
-msgstr "Dziedzicz"
-
-msgid "No separate action"
-msgstr "Brak osobnej akcji"
-
 msgid "Activate layer only"
 msgstr "Aktywuj tylko warstwę"
-
-
-msgid "Suppress"
-msgstr "Zablokuj"
 
 msgid "Assign held key"
 msgstr "Przypisz przytrzymany klawisz"
 
 msgid "Perform action"
 msgstr "Wykonaj akcję"
-
-msgid "The key will not reach the application."
-msgstr "Klawisz nie dotrze do aplikacji."
 
 msgid "Use the assignment from the base layer: the key's rule, or the key itself."
 msgstr "Użyj przypisania z warstwy podstawowej: reguły klawisza lub samego klawisza."
@@ -1452,12 +1019,6 @@ msgstr "Nie przypisuj do tego gestu osobnej akcji."
 
 msgid "Holding activates the selected layer. The original key is not sent."
 msgstr "Przytrzymanie aktywuje wybraną warstwę. Oryginalny klawisz nie jest wysyłany."
-
-msgid "Send the original key to the application."
-msgstr "Wyślij oryginalny klawisz do aplikacji."
-
-msgid "Capture shortcut"
-msgstr "Przechwyć skrót"
 
 msgid "Choose a valid trigger key."
 msgstr "Wybierz prawidłowy klawisz wyzwalacza."
@@ -1477,9 +1038,6 @@ msgstr "Edytuj przypisanie"
 msgid "Holding also activates the selected layer."
 msgstr "Przytrzymanie aktywuje także wybraną warstwę."
 
-msgid "Block"
-msgstr "Zablokuj"
-
 msgid ""
 "The key press is consumed: the system and the active application will not "
 "receive it."
@@ -1492,12 +1050,6 @@ msgstr "Naciśnięcie klawisza przechodzi bez zmian, jakby nie skonfigurowano ż
 msgid "Capture"
 msgstr "Przechwyć"
 
-msgid "Unchanged"
-msgstr "Niezmienione"
-
-msgid "Leave a delay empty to use the global setting."
-msgstr "Aby użyć ustawienia globalnego, pozostaw pole opóźnienia puste."
-
 msgid "Allow command execution"
 msgstr "Zezwól na wykonywanie poleceń"
 
@@ -1507,14 +1059,8 @@ msgstr "Nie przypisano żadnych poleceń."
 msgid "Commands are disabled in Settings."
 msgstr "Polecenia są wyłączone w Ustawieniach."
 
-msgid "Working directory (optional)"
-msgstr "Katalog roboczy (opcjonalnie)"
-
 msgid "Save keymap changes before opening another keymap."
 msgstr "Zapisz zmiany Keymap przed otwarciem innego Keymap."
-
-msgid "No layer"
-msgstr "Brak warstwy"
 
 msgid "Layer not found"
 msgstr "Nie znaleziono warstwy"
@@ -1537,25 +1083,11 @@ msgstr ""
 msgid "When held"
 msgstr "Przy przytrzymaniu"
 
-msgid ""
-"Choose a layer active until release, or an action performed once after the "
-"hold duration."
-msgstr "Wybierz warstwę aktywną do zwolnienia klawisza lub akcję wykonywaną raz po upływie czasu przytrzymania."
-
 msgid "Nothing"
 msgstr "Nic"
 
-msgid "Activate layer"
-msgstr "Aktywuj warstwę"
-
-msgid "Run action"
-msgstr "Uruchom akcję"
-
 msgid "Long-hold action"
 msgstr "Akcja przy długim przytrzymaniu"
-
-msgid "Runs once after {} s"
-msgstr "Wykonuje się raz po {} s"
 
 msgid "Hold another key / combination"
 msgstr "Przytrzymaj inny klawisz/kombinację"
@@ -1563,17 +1095,8 @@ msgstr "Przytrzymaj inny klawisz/kombinację"
 msgid "Press a key or combination, then release all keys to finish capture."
 msgstr "Naciśnij klawisz lub kombinację, a następnie zwolnij wszystkie klawisze, aby zakończyć przechwytywanie."
 
-msgid "Held key: {}"
-msgstr "Przytrzymany klawisz: {}"
-
 msgid "Assigned to"
 msgstr "Przypisany do"
-
-msgid "Languages"
-msgstr "Języki"
-
-msgid "Excluded applications"
-msgstr "Wykluczone aplikacje"
 
 msgid "Preview page"
 msgstr "Podgląd strony"
@@ -1596,17 +1119,11 @@ msgstr "Przeniesiono Keymap „{}” do kosza"
 msgid "Keymap “{}” activated"
 msgstr "Aktywowano Keymap „{}”"
 
-msgid "Could not complete the action"
-msgstr "Nie można ukończyć akcji"
-
 msgid "Dismiss notification"
 msgstr "Zamknij powiadomienie"
 
 msgid "Changes to keymap “{}” discarded"
 msgstr "Zmiany w Keymap „{}” odrzucone"
-
-msgid "Popup menus are unavailable: {}"
-msgstr "Menu wyskakujące są niedostępne: {}"
 
 msgid "Popup menus are not running. Try opening the menu again."
 msgstr "Menu wyskakujące nie działają. Spróbuj ponownie otworzyć menu."
@@ -1618,17 +1135,8 @@ msgid "Popup menus could not recover. Restart the application."
 msgstr ""
 "Nie udało się odzyskać menu wyskakujących. Uruchom ponownie aplikację."
 
-msgid "Popup menu error: {}"
-msgstr "Błąd menu wyskakującego: {}"
-
 msgid "Choose a key or combination for the trigger"
 msgstr "Wybierz klawisz lub kombinację wyzwalacza"
-
-msgid ""
-"Mouse buttons, media keys, and other triggers outside the main keyboard "
-"grid. Add a trigger, then choose its action, suppress it, or inherit its "
-"assignment from the lower layer."
-msgstr "Przyciski myszy, klawisze multimedialne i inne wyzwalacze poza główną siatką klawiatury. Dodaj wyzwalacz, a następnie wybierz jego akcję, zablokuj go lub odziedzicz przypisanie z niższej warstwy."
 
 msgid ""
 "You can enter emoji, any text, or Unicode symbols here. Drag an item from "
@@ -1640,45 +1148,14 @@ msgstr ""
 msgid "High contrast"
 msgstr "Wysoki kontrast"
 
-msgid ""
-"Pure black or white background, stronger text, borders and focus outlines. "
-"Works with the light and dark themes."
-msgstr "Czysto czarne lub białe tło, wyraźniejszy tekst, obramowania i obrysy fokusu. Działa z jasnym i ciemnym motywem."
-
-msgid "Reduce motion"
-msgstr "Ogranicz ruch"
-
-msgid "Turn off highlight animations in the editor."
-msgstr "Wyłącz animacje podświetlenia w edytorze."
-
-msgid ""
-"Every control can be reached with Tab and activated with Space or Enter. "
-"Interface size follows the desktop scale factor."
-msgstr "Do każdego elementu sterującego można przejść klawiszem Tab i aktywować go spacją lub Enter. Rozmiar interfejsu zależy od współczynnika skalowania pulpitu."
-
 msgid "Always"
 msgstr "Zawsze"
-
-msgid "Hold duration"
-msgstr "Czas przytrzymania"
-
-msgid "{} s"
-msgstr "{} s"
-
-msgid "{} s (default)"
-msgstr "{} s (domyślnie)"
 
 msgid "Shell command or path to a script, e.g. playerctl play-pause"
 msgstr "Polecenie powłoki lub ścieżka do skryptu, np. playerctl play-pause"
 
-msgid "Runs with sh -lc in the background; the result is not awaited."
-msgstr "Uruchamiane przez sh -lc w tle; wynik nie jest oczekiwany."
-
 msgid "Choose script…"
 msgstr "Wybierz skrypt…"
-
-msgid "Working directory (optional, home by default)"
-msgstr "Katalog roboczy (opcjonalnie, domyślnie home)"
 
 msgid "Choose folder…"
 msgstr "Wybierz folder…"
@@ -1755,9 +1232,6 @@ msgstr "Wybierz klawisz lub kombinację klawiszy"
 msgid "Examples"
 msgstr "Przykłady"
 
-msgid "Add rule…"
-msgstr "Dodaj regułę…"
-
 msgid ""
 "All filled conditions must match. A rule without conditions always matches."
 msgstr ""
@@ -1780,9 +1254,6 @@ msgstr "Nie znaleziono Keymap"
 
 msgid "New rule"
 msgstr "Nowa reguła"
-
-msgid "Now: {} (default)"
-msgstr "Teraz: {} (domyślnie)"
 
 msgid "No conditions"
 msgstr "Bez warunków"
@@ -1820,26 +1291,11 @@ msgstr "Jeśli"
 msgid "If:"
 msgstr "Jeśli:"
 
-msgid "Trigger conditions"
-msgstr "Warunki wyzwalania"
-
 msgid "No keymap"
 msgstr "Brak Keymap"
 
-msgid "Now: {} (rule {}: {})"
-msgstr "Teraz: {} (reguła {}: {})"
-
 msgid "No rules"
 msgstr "Brak reguł"
-
-msgid "For games"
-msgstr "Do gier"
-
-msgid "For an application"
-msgstr "Dla aplikacji"
-
-msgid "Custom rule"
-msgstr "Niestandardowa reguła"
 
 msgid "Game mode detection is off, so this rule never matches."
 msgstr "Wykrywanie trybu gry jest wyłączone, więc ta reguła nigdy nie pasuje."
@@ -1881,11 +1337,6 @@ msgid "Off — never"
 msgstr "Wyłączone — nigdy"
 
 msgid ""
-"Automatic keymap rules apply only when the keymap is chosen automatically "
-"(Keymaps page)."
-msgstr "Reguły automatycznego Keymap działają tylko wtedy, gdy Keymap jest wybierany automatycznie (strona Keymapy)."
-
-msgid ""
 "Borderless windows covering the screen count too. Browsers, video players "
 "and presentations are ignored."
 msgstr "Liczą się też okna bez obramowania zakrywające ekran. Przeglądarki, odtwarzacze wideo i prezentacje są ignorowane."
@@ -1898,8 +1349,6 @@ msgstr "Tryb gry jest włączony (ustawiony ręcznie)"
 
 msgid "Game mode turns on rules and automatic keymap rules that have a game-mode condition. Automatic keymap rules apply only when the keymap is chosen automatically (Keymaps page). Auto uses the detection sources and custom rules below; On and Off set the state manually. “Doesn't count as a game” takes priority over automatic detection and “Counts as a game”. You can also change the mode in the top bar, in the tray menu or with a key bound to a game mode action."
 msgstr "Tryb gry włącza reguły i reguły automatycznego Keymap, które mają warunek trybu gry. Reguły automatycznego Keymap działają tylko wtedy, gdy Keymap jest wybierany automatycznie (strona Keymapy). Auto korzysta z poniższych źródeł wykrywania i własnych reguł; Włączone i Wyłączone ustawiają stan ręcznie. „Nie liczy się jako gra” ma pierwszeństwo przed automatycznym wykrywaniem i „Liczy się jako gra”. Tryb można też zmienić na górnym pasku, w menu w zasobniku systemowym lub klawiszem z przypisaną akcją trybu gry."
-
-
 
 msgid "Game mode: always off"
 msgstr "Tryb gry: zawsze wyłączony"
@@ -1923,21 +1372,6 @@ msgid ""
 msgstr "Zainstaluj {}, aby wykrywać aktywne okno i okna pełnoekranowe. Jest to też potrzebne dla warunków aplikacji w regułach."
 
 msgid ""
-"Nothing uses game mode yet: no rule or automatic keymap rule has a game-mode"
-" condition, so turning it on changes nothing."
-msgstr "Nic nie korzysta jeszcze z trybu gry: żadna reguła ani reguła automatycznego Keymap nie ma warunku trybu gry, więc włączenie tego niczego nie zmienia."
-
-msgid ""
-"On and Off are remembered after restart. Auto keeps detecting in the "
-"background."
-msgstr "Włączone i Wyłączone są zapamiętywane po ponownym uruchomieniu. Auto nadal wykrywa w tle."
-
-msgid ""
-"Rules of the current keymap with a game-mode condition: {}. Automatic keymap"
-" rules with a game-mode condition: {}."
-msgstr "Reguły bieżącego Keymap z warunkiem trybu gry: {}. Reguły automatycznego Keymap z warunkiem trybu gry: {}."
-
-msgid ""
 "Turns on while a game runs through gamemoderun or requests GameMode itself. "
 "In Steam set the launch options to “gamemoderun %command%”."
 msgstr "Włącza się, gdy gra jest uruchomiona przez gamemoderun lub sama żąda GameMode. W Steamie ustaw opcje uruchamiania na „gamemoderun %command%”."
@@ -1947,9 +1381,6 @@ msgstr "Tryb gry: włączony"
 
 msgid "Game mode: off"
 msgstr "Tryb gry: wyłączony"
-
-msgid "Active now: {}"
-msgstr "Aktywny teraz: {}"
 
 msgid ""
 "Active window detection is unavailable in this session, so application "
@@ -1974,14 +1405,6 @@ msgstr "Tytuł okna zawiera: {}"
 
 msgid "Timing"
 msgstr "Czasy"
-
-msgid "Used by macros without their own value."
-msgstr "Używane przez makra bez własnej wartości."
-
-msgid ""
-"Used by macros without their own value. How long to wait between pressing "
-"modifiers (Shift, Ctrl, …) and the main key of one step."
-msgstr "Używane przez makra bez własnej wartości. Jak długo czekać między naciśnięciem modyfikatorów (Shift, Ctrl, …) a klawiszem głównym jednego kroku."
 
 msgid "Rule without a trigger is saved as a draft and will be ignored."
 msgstr ""
@@ -2030,9 +1453,6 @@ msgstr ""
 msgid "Any match allows the rule. An empty list allows all windows."
 msgstr "Każde dopasowanie dopuszcza regułę. Pusta lista dopuszcza wszystkie okna."
 
-msgid "Choose applications to exclude"
-msgstr "Wybierz aplikacje do wykluczenia"
-
 msgid "Open windows"
 msgstr "Otwarte okna"
 
@@ -2050,9 +1470,6 @@ msgid_plural "{n} windows"
 msgstr[0] "{n} okno"
 msgstr[1] "{n} okna"
 msgstr[2] "{n} okien"
-
-msgid "Do not process"
-msgstr "Nie przetwarzaj"
 
 msgid "Command name (optional)"
 msgstr "Nazwa polecenia (opcjonalnie)"
@@ -2085,9 +1502,6 @@ msgid ""
 "Command execution by the mapper is not implemented on macOS."
 msgstr "Nazwa jest opcjonalna: przy pustej nazwie etykietą jest samo polecenie. Wykonywanie poleceń przez maper nie jest zaimplementowane w systemie macOS."
 
-msgid "Triggers"
-msgstr "Wyzwalacze"
-
 msgid "Reduce animations"
 msgstr "Ogranicz animacje"
 
@@ -2106,20 +1520,8 @@ msgstr "Odrzucić zmiany Keymap?"
 msgid "Unsaved changes to this keymap will be lost."
 msgstr "Niezapisane zmiany w tym Keymap zostaną utracone."
 
-msgid ""
-"Unique identifier used in references like macro:<id>. To bind this macro to "
-"a key, choose that action on the Layers or Triggers tab. Change the ID only "
-"when nothing uses this macro."
-msgstr "Unikalny identyfikator używany w odwołaniach takich jak macro:<id>. Aby przypisać to makro do klawisza, wybierz tę akcję na karcie Warstwy lub Wyzwalacze. Zmieniaj identyfikator tylko wtedy, gdy nic nie używa tego makra."
-
 msgid "Discard"
 msgstr "Odrzuć"
-
-msgid ""
-"Build reusable sequences of key chords, text, commands and system actions. Use a unique ID in macro:<id> references and a readable name in action lists. Assign macros on the Layers or Triggers tab; change an ID only when it is unused.\n"
-"\n"
-"The step pause applies between steps of this macro. Modifier delay is the time between pressing a modifier and the main key. Leave delays empty to use Settings defaults."
-msgstr "Twórz wielokrotnego użytku sekwencje kombinacji klawiszy, tekstu, poleceń i akcji systemowych. Używaj unikalnego identyfikatora w odwołaniach macro:<id> i czytelnej nazwy na listach akcji. Przypisuj makra na karcie Warstwy lub Wyzwalacze; zmieniaj identyfikator tylko wtedy, gdy nie jest używany.\n\nPrzerwa między krokami obowiązuje między krokami tego makra. Opóźnienie modyfikatora to czas między naciśnięciem modyfikatora a klawisza głównego. Pozostaw opóźnienia puste, aby użyć wartości domyślnych z Ustawień."
 
 msgid "Global defaults: step pause {} ms; modifier delay {} ms."
 msgstr "Globalne wartości domyślne: przerwa między krokami {} ms; opóźnienie modyfikatora {} ms."
@@ -2141,24 +1543,11 @@ msgstr "Zapisz jako nowy…"
 msgid "Overwrite"
 msgstr "Nadpisz"
 
-msgid "Show Tecloid key codes used in assignments, such as KeyA and ArrowLeft."
-msgstr ""
-"Pokaż kody klawiszy Tecloid używane w przypisaniach, takie jak KeyA i ArrowLeft."
-
 msgid "Application"
 msgstr "Aplikacja"
 
 msgid "Window title"
 msgstr "Tytuł okna"
-
-msgid "Click to switch"
-msgstr "Kliknij, aby przełączyć"
-
-msgid "Match by app ID or process instead"
-msgstr "Dopasuj zamiast tego po ID aplikacji lub procesie"
-
-msgid "Match by window title instead"
-msgstr "Dopasuj zamiast tego po tytule okna"
 
 msgid "Open now: {n} window"
 msgid_plural "Open now: {n} windows"
@@ -2169,17 +1558,11 @@ msgstr[2] "Otwarte teraz: {n} okien"
 msgid "Not open now"
 msgstr "Teraz nieotwarte"
 
-msgid "Running process"
-msgstr "Uruchomiony proces"
-
 msgid "Text the window title contains"
 msgstr "Tekst zawarty w tytule okna"
 
 msgid "Already in the list"
 msgstr "Już na liście"
-
-msgid "Choose from open windows…"
-msgstr "Wybierz spośród otwartych okien…"
 
 msgid "Matches {n} open window"
 msgid_plural "Matches {n} open windows"
@@ -2272,9 +1655,6 @@ msgstr "„{}” zostanie usunięte z listy."
 msgid "Devices"
 msgstr "Urządzenia"
 
-msgid "Required"
-msgstr "Wymagane"
-
 msgid "Optional"
 msgstr "Opcjonalne"
 
@@ -2286,9 +1666,6 @@ msgstr "Gotowy do uruchomienia. Dopóki nie uruchomisz mapera, klawisze działaj
 
 msgid "Select a keyboard below to start the mapper."
 msgstr "Wybierz klawiaturę poniżej, aby uruchomić maper."
-
-msgid "Changing a device restarts the mapper."
-msgstr "Zmiana urządzenia uruchamia maper ponownie."
 
 msgid "Auto: known game {}"
 msgstr "Auto: znana gra {}"
@@ -2353,11 +1730,6 @@ msgstr "Przypisz akcję"
 msgid "Action after {} ms of holding"
 msgstr "Akcja po {} ms przytrzymania"
 
-msgid ""
-"These codes are specific to Tecloid, not universal keyboard codes "
-"(e.g. KeyA, ArrowLeft)."
-msgstr "Te kody są specyficzne dla Tecloid i nie są uniwersalnymi kodami klawiatury (np. KeyA, ArrowLeft)."
-
 msgid "While its window is active"
 msgstr "Gdy jego okno jest aktywne"
 
@@ -2403,9 +1775,6 @@ msgstr "{} min"
 msgid "{} h {} min"
 msgstr "{} h {} min"
 
-msgid "Running for {}"
-msgstr "Działa od {}"
-
 msgid "Stopped unexpectedly"
 msgstr "Zatrzymano nieoczekiwanie"
 
@@ -2415,25 +1784,14 @@ msgstr "Zatrzymany {} temu po {} działania."
 msgid "Text input"
 msgstr "Wprowadzanie tekstu"
 
-msgid ""
-"How text actions in rules and macros are typed. Key remapping and the emoji "
-"popup do not use it."
-msgstr "Sposób wpisywania akcji tekstowych w regułach i makrach. Przemapowanie klawiszy i okienko emoji z tego nie korzystają."
-
 msgid "Typing method"
 msgstr "Metoda wpisywania"
-
-msgid "libei + clipboard fallback (recommended)"
-msgstr "libei + schowek awaryjnie (zalecane)"
 
 msgid "Paste from clipboard"
 msgstr "Wklej ze schowka"
 
 msgid "ydotool"
 msgstr "ydotool"
-
-msgid "xdotool"
-msgstr "xdotool"
 
 msgid "Types with the current keyboard layout, or pastes the whole text when a character is unavailable, the text has 32 or more characters, or it spans multiple lines. Paste requires Wayland, clipboard access and a supported paste shortcut. A large or slow clipboard can prevent paste. Cancels when a detected destination changes."
 msgstr "Pisze w bieżącym układzie klawiatury albo wkleja cały tekst, gdy znak jest niedostępny, tekst ma co najmniej 32 znaki lub obejmuje wiele wierszy. Wklejanie wymaga Wayland, dostępu do schowka i obsługiwanego skrótu wklejania. Duży lub wolny schowek może uniemożliwić wklejenie. Przerywa po wykryciu zmiany okna docelowego."
@@ -2449,7 +1807,6 @@ msgstr "Wkleja skonfigurowanym skrótem w Waylandzie: data-control w KDE, portal
 
 msgid "Paste shortcut"
 msgstr "Skrót wklejania"
-
 
 msgid "Paste shortcut in terminals"
 msgstr "Skrót wklejania w terminalach"
@@ -2548,36 +1905,11 @@ msgstr "Wpisz nazwę, aby znaleźć procesy działające bez okna."
 msgid "Process · while its window is active"
 msgstr "Proces · gdy jego okno jest aktywne"
 
-msgid "While the trigger is held"
-msgstr "Podczas przytrzymania wyzwalacza"
-
-msgid "Press key"
-msgstr "Naciśnij klawisz"
-
-msgid ""
-"Which key stays pressed while you hold the trigger, together with the layer."
-" “Don't press” only switches the layer."
-msgstr "Który klawisz pozostaje wciśnięty, gdy przytrzymujesz wyzwalacz, razem z warstwą. „Nie naciskaj” tylko przełącza warstwę."
-
-msgid ""
-"Which key stays pressed while you hold the trigger. “Trigger itself” keeps "
-"the usual behavior of the key."
-msgstr "Który klawisz pozostaje wciśnięty, gdy przytrzymujesz wyzwalacz. „Sam wyzwalacz” zachowuje zwykłe zachowanie klawisza."
-
 msgid "Trigger itself"
 msgstr "Sam wyzwalacz"
 
-msgid "Other key…"
-msgstr "Inny klawisz…"
-
-msgid "When to press"
-msgstr "Kiedy nacisnąć"
-
 msgid "Holds {}"
 msgstr "Przytrzymuje {}"
-
-msgid "Holds nothing"
-msgstr "Niczego nie przytrzymuje"
 
 msgid "Hold after {} ms"
 msgstr "Przytrzymaj po {} ms"
@@ -2625,40 +1957,11 @@ msgid ""
 "ArrowLeft)."
 msgstr "Pokaż wewnętrzne kody klawiszy używane w Keymapach Tecloid (np. KeyA, ArrowLeft)."
 
-msgid "Hold detection"
-msgstr "Wykrywanie przytrzymania"
-
-msgid "When a key becomes a hold"
-msgstr "Kiedy klawisz liczy się jako przytrzymany"
-
-msgid ""
-"Decides when a rule key that is still down counts as a hold if you press "
-"another key meanwhile. Applies to all rules."
-msgstr "Decyduje, kiedy wciąż wciśnięty klawisz reguły liczy się jako przytrzymany, jeśli w międzyczasie naciśniesz inny klawisz. Dotyczy wszystkich reguł."
-
 msgid ""
 "After another key is released: the key becomes a hold once another key is "
 "pressed and released while it is down, or when the hold threshold passes. "
 "Fast rolls while typing stay taps."
 msgstr "Po zwolnieniu innego klawisza: klawisz liczy się jako przytrzymany, gdy inny klawisz zostanie naciśnięty i zwolniony w czasie, gdy jest on wciśnięty, lub gdy minie próg przytrzymania. Szybkie przejścia podczas pisania pozostają naciśnięciami."
-
-msgid ""
-"As soon as another key is pressed: reacts faster, but fast typing can "
-"trigger the hold by mistake."
-msgstr "Gdy tylko zostanie naciśnięty inny klawisz: reaguje szybciej, ale szybkie pisanie może przypadkowo wywołać przytrzymanie."
-
-msgid "After another key is released (recommended)"
-msgstr "Po zwolnieniu innego klawisza (zalecane)"
-
-msgid "As soon as another key is pressed"
-msgstr "Gdy tylko zostanie naciśnięty inny klawisz"
-
-msgid ""
-"Used by rules that leave the field empty. A rule can set its own value in "
-"its advanced options."
-msgstr ""
-"Używane przez reguły, które pozostawiają pole puste. Reguła może ustawić "
-"własną wartość w opcjach zaawansowanych."
 
 msgid "Hold threshold, ms"
 msgstr "Próg przytrzymania, ms"
@@ -2675,9 +1978,6 @@ msgstr "Niżej: warstwy włączają się szybciej, ale szybkie pisanie może je 
 
 msgid "Standard value: {} ms."
 msgstr "Wartość standardowa: {} ms."
-
-msgid "Long hold, ms"
-msgstr "Długie przytrzymanie, ms"
 
 msgid ""
 "How long to keep holding a rule key before its long-hold action runs once. "
@@ -2697,13 +1997,6 @@ msgid ""
 "ends, so a large value makes such keys feel slow. Keys without a double-tap "
 "action are not delayed."
 msgstr "Pojedyncze naciśnięcie klawisza z akcją dwukrotnego naciśnięcia wykonuje się dopiero po upływie tego czasu, więc duża wartość sprawia, że takie klawisze wydają się powolne. Klawisze bez akcji dwukrotnego naciśnięcia nie są opóźniane."
-
-msgid ""
-"Used by macros that leave the field empty. A macro can set its own value on "
-"the Macros page."
-msgstr ""
-"Używane przez makra, które pozostawiają pole puste. Makro może ustawić "
-"własną wartość na stronie Makra."
 
 msgid ""
 "Pause between consecutive steps of a macro. Increase it if an application "
@@ -2755,11 +2048,6 @@ msgid "Auto: {} is not counted as a game (built-in list)"
 msgstr "Auto: {} nie jest liczony jako gra (wbudowana lista)"
 
 msgid ""
-"These sources can take another application for a game, so each skips a "
-"built-in list of applications."
-msgstr "Te źródła mogą wziąć inną aplikację za grę, dlatego każde pomija wbudowaną listę aplikacji."
-
-msgid ""
 "Turns on while a program that Windows recognized as a game (the Game Bar "
 "list) runs. Launchers are listed there too, so they are skipped."
 msgstr "Włącza się, gdy działa program rozpoznany przez Windows jako gra (lista Game Bar). Launchery też są na tej liście, więc są pomijane."
@@ -2773,32 +2061,17 @@ msgid ""
 "configured separately."
 msgstr "Określa, kiedy klawisz o podwójnej funkcji liczy się jako przytrzymany po naciśnięciu innego klawisza. Reguły mogą zmienić tę wartość domyślną w opcjach zaawansowanych. Wykrywanie kombinacji konfiguruje się osobno."
 
-msgid "After another key is released"
-msgstr "Po zwolnieniu innego klawisza"
-
 msgid ""
 "As soon as another key is pressed: useful for dedicated layer or modifier "
 "keys. Reacts faster, but overlapping letters while typing can trigger the "
 "hold by mistake."
 msgstr "Gdy tylko zostanie naciśnięty inny klawisz: przydatne dla klawiszy przeznaczonych tylko do warstw lub modyfikatorów. Reaguje szybciej, ale nakładające się litery podczas pisania mogą przypadkowo wywołać przytrzymanie."
 
-msgid "Default from Settings: {}"
-msgstr "Domyślnie z Ustawień: {}"
-
-msgid "after another key is released"
-msgstr "po zwolnieniu innego klawisza"
-
-msgid "as soon as another key is pressed"
-msgstr "gdy tylko zostanie naciśnięty inny klawisz"
-
 msgid ""
 "Overrides the default hold detection for this rule. Use release detection "
 "for typing keys and press detection for dedicated layer or modifier keys. "
 "This does not change chord detection."
 msgstr "Zastępuje domyślne wykrywanie przytrzymania dla tej reguły. Używaj wykrywania przy zwolnieniu dla klawiszy do pisania, a przy naciśnięciu dla klawiszy przeznaczonych tylko do warstw lub modyfikatorów. Nie zmienia to wykrywania kombinacji."
-
-msgid "Cannot list input devices: {}"
-msgstr "Nie można wyświetlić listy urządzeń wejściowych: {}"
 
 msgid "Keyboard interception is not implemented on this operating system."
 msgstr ""
@@ -2807,9 +2080,6 @@ msgstr ""
 
 msgid "Defaults"
 msgstr "Domyślne"
-
-msgid "Shared by all rules"
-msgstr "Wspólne dla wszystkich reguł"
 
 msgid "Hold threshold"
 msgstr "Próg przytrzymania"
@@ -2858,24 +2128,14 @@ msgstr "Domysły — mogą być błędne"
 msgid "Your rules"
 msgstr "Twoje reguły"
 
-msgid "“Doesn't count as a game” wins over everything else, automatic detection included."
-msgstr "„Nie liczy się jako gra” ma pierwszeństwo przed wszystkim innym, także przed automatycznym wykrywaniem."
-
-
-
-
 msgid "Counts as a game"
 msgstr "Liczy się jako gra"
-
 
 msgid "Doesn't count as a game"
 msgstr "Nie liczy się jako gra"
 
-
 msgid "Built-in list. To count one of these anyway, add it to Counts as a game under Your rules."
 msgstr "Wbudowana lista. Aby mimo to liczyć któryś z nich, dodaj go do „Liczy się jako gra” w sekcji „Twoje reguły”."
-
-
 
 msgid "Hold"
 msgstr "Przytrzymanie"
@@ -2883,30 +2143,14 @@ msgstr "Przytrzymanie"
 msgid "Tap"
 msgstr "Naciśnięcie"
 
-msgid "Don't press"
-msgstr "Nie naciskaj"
-
 msgid "{} — change…"
 msgstr "{} — zmień…"
-
-msgid "Choose another key above to set when it is pressed."
-msgstr "Wybierz powyżej inny klawisz, aby ustawić, kiedy ma zostać naciśnięty."
-
-msgid "Assign a double-tap action to the rule to change this window."
-msgstr "Przypisz regule akcję dwukrotnego naciśnięcia, aby zmienić ten czas."
 
 msgid "Hold on other key release"
 msgstr "Przytrzymanie po zwolnieniu innego klawisza"
 
 msgid "Hold on other key press"
 msgstr "Przytrzymanie po naciśnięciu innego klawisza"
-
-msgid "Reset"
-msgstr "Resetuj"
-
-msgid "Return all options in this dialog to their defaults"
-msgstr ""
-"Przywróć wszystkie opcje w tym oknie dialogowym do wartości domyślnych"
 
 msgid "Macro time limit"
 msgstr "Limit czasu makra"
@@ -2929,14 +2173,6 @@ msgid ""
 "guarantee them. Common window and desktop actions that also work on other "
 "platforms are in System actions."
 msgstr "Lista jest odczytywana z usługi globalnych skrótów KDE (kglobalaccel): KWin, Plasma i aplikacje rejestrują tam swoje akcje. Wybrana akcja jest wywoływana bezpośrednio, tak jakby naciśnięto jej skrót, nawet jeśli nie ma przypisanych klawiszy. To, jakie akcje istnieją i jak działają, zależy od wersji Plasmy i zainstalowanych aplikacji, dlatego Tecloid ich nie gwarantuje. Typowe akcje okien i pulpitów, które działają też na innych platformach, znajdują się w sekcji Akcje systemowe."
-
-msgid "Hold key or combination"
-msgstr "Przytrzymaj klawisz lub kombinację"
-
-msgid ""
-"The key or combination stays pressed until you release the trigger. Choose "
-"modifiers plus one main key, for example Ctrl+KeyC."
-msgstr "Klawisz lub kombinacja pozostaje wciśnięta do zwolnienia wyzwalacza. Wybierz modyfikatory i jeden klawisz główny, np. Ctrl+KeyC."
 
 msgid "Not used when holding performs a long-hold action."
 msgstr "Nieużywane, gdy przytrzymanie wykonuje akcję długiego przytrzymania."
@@ -2965,28 +2201,8 @@ msgstr "Akcje dwukrotnego naciśnięcia są dostępne tylko dla wyzwalaczy jedno
 msgid "Applies when a double-tap action is assigned."
 msgstr "Obowiązuje, gdy przypisano akcję dwukrotnego naciśnięcia."
 
-msgid "Delete trigger"
-msgstr "Usuń wyzwalacz"
-
-msgid "Delete trigger?"
-msgstr "Usunąć wyzwalacz?"
-
-msgid ""
-"The trigger and all its assigned actions will be removed from the current "
-"keymap."
-msgstr "Wyzwalacz i wszystkie przypisane do niego akcje zostaną usunięte z bieżącego Keymap."
-
 msgid "Reset {} to default"
 msgstr "Przywróć domyślne: {}"
-
-msgid "Holding activates layer: {}"
-msgstr "Przytrzymanie aktywuje warstwę: {}"
-
-msgid "Holding performs a long-hold action."
-msgstr "Przytrzymanie wykonuje akcję długiego przytrzymania."
-
-msgid "Holding keeps a key or combination pressed."
-msgstr "Przytrzymanie utrzymuje wciśnięty klawisz lub kombinację."
 
 msgid "Paths"
 msgstr "Ścieżki"
@@ -3249,15 +2465,11 @@ msgstr "W okienku kliknij komórkę lub naciśnij jej klawisz: komórki odpowiad
 msgid "Waiting for input device"
 msgstr "Oczekiwanie na urządzenie wejściowe"
 
-
 msgid "The text was not typed: the destination window changed or could not be identified."
 msgstr "Nie wpisano tekstu: okno docelowe zmieniło się lub nie można go zidentyfikować."
 
 msgid "Not connected"
 msgstr "Niepodłączone"
-
-msgid "Choose a mouse"
-msgstr "Wybierz mysz"
 
 msgid "Keyboards"
 msgstr "Klawiatury"
@@ -3268,17 +2480,8 @@ msgstr "Myszy"
 msgid "All devices"
 msgstr "Wszystkie urządzenia"
 
-msgid "Detected automatically from what each device reports, so the list may be incomplete. If your device is missing, look under All devices."
-msgstr "Wykrywane automatycznie na podstawie tego, co zgłasza każde urządzenie, więc lista może być niepełna. Jeśli brakuje Twojego urządzenia, zajrzyj do karty „Wszystkie urządzenia”."
-
 msgid "No devices found"
 msgstr "Nie znaleziono urządzeń"
-
-msgid "Show all devices"
-msgstr "Pokaż wszystkie urządzenia"
-
-msgid "Enter path"
-msgstr "Podaj ścieżkę"
 
 msgid "Refresh"
 msgstr "Odśwież"
@@ -3291,18 +2494,6 @@ msgstr "Przechwytuj przyciski wszystkich myszy"
 
 msgid "Windows does not tell input devices apart, so all of them are intercepted."
 msgstr "Windows nie rozróżnia urządzeń wejściowych, więc przechwytywane są wszystkie."
-
-msgid "Connected: {}"
-msgstr "Podłączone: {}"
-
-msgid "This path may change after reconnecting."
-msgstr "Ta ścieżka może się zmienić po ponownym podłączeniu."
-
-msgid "Use the stable path"
-msgstr "Użyj stałej ścieżki"
-
-msgid "A path from /dev/input/by-id/ stays the same after reboots and reconnecting."
-msgstr "Ścieżka z /dev/input/by-id/ nie zmienia się po ponownym uruchomieniu i podłączeniu."
 
 msgid "Hold modifiers"
 msgstr "Przytrzymuj modyfikatory"
@@ -3333,12 +2524,6 @@ msgstr "Wyczyścić stronę?"
 
 msgid "All cells on the page will be cleared."
 msgstr "Wszystkie komórki strony zostaną wyczyszczone."
-
-msgid "Not activated by any trigger."
-msgstr "Nie aktywuje jej żaden wyzwalacz."
-
-msgid "Configure triggers"
-msgstr "Konfiguruj wyzwalacze"
 
 msgid "Mouse buttons, media keys, and other triggers outside the main keyboard grid. Add a trigger and choose its action or suppress it. Delete its row to inherit the assignment from the base layer."
 msgstr "Przyciski myszy, klawisze multimedialne i inne wyzwalacze poza główną siatką klawiatury. Dodaj wyzwalacz i wybierz jego akcję lub go zablokuj. Usuń jego wiersz, aby odziedziczyć przypisanie z warstwy podstawowej."
@@ -3448,9 +2633,6 @@ msgstr "Przechwycono: {}"
 msgid "Ctrl+X, then Ctrl+V on another key: move its assignment"
 msgstr "Ctrl+X, potem Ctrl+V na innym klawiszu: przenieś jego przypisanie"
 
-msgid "Activated by:"
-msgstr "Aktywowana przez:"
-
 msgid "Delete layer “{}”?"
 msgstr "Usunąć warstwę „{}”?"
 
@@ -3516,7 +2698,6 @@ msgstr "Reguły trybu automatycznego"
 msgctxt "Game mode rules"
 msgid "Inactive"
 msgstr "Nieaktywne"
-
 
 msgid "The clipboard is too large or too slow to preserve. Copy a small item and try again. The clipboard was left unchanged."
 msgstr "Schowek jest zbyt duży lub zbyt wolny, aby go zachować. Skopiuj mały element i spróbuj ponownie. Schowek pozostawiono bez zmian."
@@ -3683,12 +2864,6 @@ msgstr "Nieodpowiednie"
 msgid "No access"
 msgstr "Brak dostępu"
 
-msgid "Not suitable · {}"
-msgstr "Nieodpowiednie · {}"
-
-msgid "No access · {}"
-msgstr "Brak dostępu · {}"
-
 msgid "This device has no keys, so it cannot be the keyboard."
 msgstr "To urządzenie nie ma klawiszy, więc nie może być klawiaturą."
 
@@ -3742,9 +2917,6 @@ msgstr "Brak dostępu · Poza regułami Tecloid"
 
 msgid "If Ctrl, Shift or Alt is already active, it works with the mouse even if you leave the mouse unselected."
 msgstr "Jeśli Ctrl, Shift lub Alt jest już aktywny, działa z myszą również wtedy, gdy jej nie wybierzesz."
-
-msgid "Keymaps folder"
-msgstr "Folder map klawiszy"
 
 msgid "Choose a keymaps folder"
 msgstr "Wybierz folder map klawiszy"
@@ -3854,9 +3026,6 @@ msgstr "dokumentacji"
 msgid "Import"
 msgstr "Importuj"
 
-msgid "Import options"
-msgstr "Opcje importu"
-
 msgid "From file…"
 msgstr "Z pliku…"
 
@@ -3886,3 +3055,15 @@ msgstr "Importuj mapę klawiszy"
 
 msgid "Export keymap"
 msgstr "Eksportuj mapę klawiszy"
+
+msgid "In other mappers and the keymap file: permissiveHold (tap-hold-release) and holdOnOtherKeyPress (tap-hold-press)."
+msgstr "W innych maperach i pliku mapy klawiszy: permissiveHold (tap-hold-release) oraz holdOnOtherKeyPress (tap-hold-press)."
+
+msgid "In other mappers: tapping term / tap-hold timeout."
+msgstr "W innych maperach: tapping term / tap-hold timeout."
+
+msgid "In other mappers and the keymap file: retro tap (retroTap)."
+msgstr "W innych maperach i pliku mapy klawiszy: retro tap (retroTap)."
+
+msgid "In other mappers and the config file: chord / combo (chordMs)."
+msgstr "W innych maperach i pliku konfiguracji: chord / combo (chordMs)."

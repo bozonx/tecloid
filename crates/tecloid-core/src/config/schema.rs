@@ -876,8 +876,8 @@ mod tests {
     #[test]
     fn backup_sits_next_to_the_file() {
         assert_eq!(
-            backup_path(Path::new("/c/keymaps/Main.json"), 1),
-            Path::new("/c/keymaps/Main.json.v1.bak")
+            backup_path(Path::new("/c/keymaps/Main.tecloid-keymap"), 1),
+            Path::new("/c/keymaps/Main.tecloid-keymap.v1.bak")
         );
     }
 }

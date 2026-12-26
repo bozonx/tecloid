@@ -8,7 +8,7 @@ The quick actions menu lets you run any action available in the [action picker](
 
 Configure it on the **Quick actions** page of the keymap you have open for editing.
 
-You trigger quick actions through a popup, which you can [bind to open](#opening-quick-actions-popup) on any key combination.
+You trigger quick actions through a popup, which you can [bind to open](#open-popup) on any key combination.
 
 ## Editing the quick actions menu
 
@@ -32,7 +32,7 @@ Page tabs sit along the top of the **Quick actions** screen. Below them are two 
 - Reorder cells by dragging them with the mouse. You can also drag a cell onto another page — the two cells will swap places
 - Right-click a cell to open the context menu: **Copy**, **Cut**, **Paste**, and **Clear**. The same actions work from the keyboard with `Ctrl+C`, `Ctrl+X`, `Ctrl+V`, and `Delete` (see [keyboard navigation](./interface#keyboard-navigation)). Copy, cut, and paste work both within a page and across pages, carrying both the action and its label. Paste replaces the target cell's contents, and cut also clears the source cell
 
-## Opening the quick actions popup {#opening-quick-actions-popup}
+## Opening the quick actions popup {#open-popup}
 
 To display the quick actions popup, assign an action to open it to a rule, a layer key, or a quick action cell. These actions are under the "Tecloid" category:
 
@@ -71,7 +71,7 @@ If the popup is already open and you press the key that opened it again — or a
 
 ## Usage ideas
 
-- The most obvious use is a page for system actions like sleep, turn off screen, toggle fullscreen, take a screenshot, and so on. You can see an example page like this in the [LHC keymap](https://github.com/bozonx/tecloid/blob/main/crates/tecloid-core/assets/lhc1.json)
+- The most obvious use is a page for system actions like sleep, turn off screen, toggle fullscreen, take a screenshot, and so on. You can see an example page like this in the [LHC keymap](https://github.com/bozonx/tecloid/blob/main/crates/tecloid-core/assets/lhc1.tecloid-keymap)
 - You can put together a page of frequently used text snippets for different situations — for example, working with AI agents. Check out [this page](./snippets) for ideas
 - The quick actions menu is also great for holding keyboard shortcuts for the apps you use. It makes the most sense to put shortcuts you don't hit very often here: you can spot them visually instead of memorizing them all
 
