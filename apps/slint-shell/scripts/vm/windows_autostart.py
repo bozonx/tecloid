@@ -5,6 +5,7 @@ With a previous ZIP, replaces the executable in place before a second login.
 """
 
 import json
+from pathlib import Path
 import subprocess
 import time
 
@@ -127,11 +128,24 @@ def cycle(vm, ps, work, previous=None):
     def running():
         return 'True' in ps("[bool](Get-Process tecloid -ErrorAction SilentlyContinue)")
 
+    ipc_script = (Path(__file__).resolve().parents[1] / "windows" /
+                  "test-ipc-client.ps1").read_text(encoding="utf-8")
+
+    def shell_command(command):
+        ps("$ErrorActionPreference='Stop'; "
+           "$sid = [Security.Principal.WindowsIdentity]::GetCurrent().User.Value; "
+           "$env:TECLOID_PIPE = 'tecloid-slint-shell-' + $sid; "
+           + ipc_script + f"\nSend-TestIpc '{command}'", timeout=30)
+
+    def quit_shell():
+        shell_command('quit')
+        wait_for('settings shell to exit', 30, lambda: not running())
+
     def enabled(expect_hidden=True):
         reboot(vm, ps)
         wait_for('autostarted release shell', 120, running)
         # IPC distinguishes a usable shell from a hung process.
-        result = ps(f"& '{executable}' ping; if ($LASTEXITCODE) {{ throw 'Startup IPC failed' }}", timeout=30)
+        shell_command('ping')
         time.sleep(2)
         if expect_hidden:
             ps("if (Get-Process tecloid -ErrorAction SilentlyContinue | "
@@ -157,22 +171,19 @@ def cycle(vm, ps, work, previous=None):
             probe.text('b')
         finally:
             ps('Stop-ScheduledTask -TaskName Tecloid-Autostart-Receiver')
-        return result.strip()
 
     toggle_startup(True, expect_background=previous is None)
-    ps(f"& '{executable}' quit; if ($LASTEXITCODE) {{ throw 'Could not quit before login test' }}")
-    wait_for('settings shell to exit', 30, lambda: not running())
+    quit_shell()
     enabled()
     if previous is not None:
-        ps(f"& '{executable}' quit")
-        wait_for('previous shell to exit', 30, lambda: not running())
+        quit_shell()
         registration = ps(f"(Get-ItemProperty '{RUN}').'{APP_ID}'").strip()
         ps(f"$ErrorActionPreference='Stop'; Copy-Item '{current}' '{executable}' -Force")
         if ps(f"(Get-ItemProperty '{RUN}').'{APP_ID}'").strip() != registration:
             raise StepFailed('Portable executable replacement changed startup registration')
         enabled(expect_hidden='--minimized' in registration)
     toggle_startup(False)
-    ps(f"& '{executable}' quit; if ($LASTEXITCODE) {{ throw 'Could not quit before login test' }}")
+    quit_shell()
     reboot(vm, ps)
     deadline = time.monotonic() + 120
     while time.monotonic() < deadline:
@@ -181,8 +192,8 @@ def cycle(vm, ps, work, previous=None):
         time.sleep(2)
     # Re-enable and verify a second login, catching stale StartupApproved state.
     toggle_startup(True)
-    ps(f"& '{executable}' quit; if ($LASTEXITCODE) {{ throw 'Could not quit before login test' }}")
+    quit_shell()
     enabled()
-    ps(f"& '{executable}' quit")
+    quit_shell()
     return ('Settings checkbox and Run entry: enabled login, disabled login (120s), re-enabled login, IPC, tray and QEMU A -> B mapper input'
             + (f'; upgraded from {previous_version}' if previous is not None else '; version upgrade NOT RUN'))

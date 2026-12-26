@@ -328,7 +328,23 @@ call("ShowLayerHint", "(su)", "null", 6)
         guest("start-app --popups auto")
         guest("mapper")
         clipboard_seed()
-        expect("clipboard-only-unicode", "Привет 👩🏽‍💻", ("i",))
+
+        def keys():
+            vm.qmp.tap("i")
+            # Some portals prompt again after the backend change, even when
+            # the first request asked to remember the selection.
+            deadline = time.monotonic() + 6
+            while time.monotonic() < deadline:
+                window = bridge_snapshot(titles=True).get("window")
+                if window and window["title"] == "Remote Desktop":
+                    vm.qmp.screendump(vm.logs / "clipboard-only-consent.png")
+                    wait_for("the portal to release the mouse", lambda: guest("mouse-grabbed") == "no")
+                    approve_portal()
+                    wait_for("Tecloid to reclaim the mouse", lambda: guest("mouse-grabbed") == "yes")
+                    break
+                time.sleep(0.3)
+
+        expect("clipboard-only-unicode", "Привет 👩🏽‍💻", action=keys)
         return clipboard_preserved()
 
     def commit_through_mapper():
@@ -408,6 +424,15 @@ call("ShowLayerHint", "(su)", "null", 6)
         vm.qmp.screendump(vm.logs / f"clipboard-{mode}.png")
         return "new owner retained" if mode == "replace" else "pending paste cancelled on mapper stop; clipboard restored"
 
+    def approve_portal():
+        clicks = vm.get("portal_clicks", [])
+        if clicks:
+            for x, y in clicks:
+                vm.qmp.click(x, y)
+                time.sleep(0.4)
+        else:
+            vm.qmp.tap(*vm.get("portal_keys", ["ret"]))
+
     def consent():
         wait_for("Tecloid to grab the configured mouse", lambda: guest("mouse-grabbed") == "yes")
 
@@ -416,13 +441,7 @@ call("ShowLayerHint", "(su)", "null", 6)
             time.sleep(4)
             vm.qmp.screendump(vm.logs / "portal-consent.png")
             wait_for("the portal to release the mouse", lambda: guest("mouse-grabbed") == "no")
-            clicks = vm.get("portal_clicks", [])
-            if clicks:
-                for x, y in clicks:
-                    vm.qmp.click(x, y)
-                    time.sleep(0.4)
-            else:
-                vm.qmp.tap(*vm.get("portal_keys", ["ret"]))
+            approve_portal()
             time.sleep(4)
         result = expect("text-ascii", "tecloid-ok", action=keys)
         wait_for("Tecloid to reclaim the mouse", lambda: guest("mouse-grabbed") == "yes")
@@ -437,8 +456,9 @@ call("ShowLayerHint", "(su)", "null", 6)
             time.sleep(3)
         return expect("quick-popup", "quick-ok", action=choose)
 
-    def bridge_snapshot():
-        output = vm.ssh(f"DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/$(id -u)/bus {BRIDGE}Snapshot false",
+    def bridge_snapshot(*, titles=False):
+        output = vm.ssh(f"DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/$(id -u)/bus "
+                        f"{BRIDGE}Snapshot {'true' if titles else 'false'}",
                         timeout=10)
         return json.loads(ast.literal_eval(output.strip())[0])
 
