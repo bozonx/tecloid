@@ -12,7 +12,7 @@ Below, **Tecloid** is compared with the main alternatives — **Kanata / KMonad*
 
 | Feature | Tecloid | Kanata / KMonad | keyd | Input Remapper | QMK / Vial |
 | --- | --- | --- | --- | --- | --- |
-| **Level & supported hardware** | OS: laptops, any keyboard, macropad, mouse, or touchpad | OS: laptops, any keyboard or mouse | OS: laptops, any keyboard or mouse | OS: keyboards, mice, gamepads | Firmware: programmable keyboards only |
+| **Level & supported hardware** | OS: laptops, any keyboard, macropad, mouse, or touchpad | OS: laptops, any keyboard, macropad, or mouse | OS: laptops, any keyboard, macropad, or mouse | OS: keyboards, macropads, mice, gamepads | Firmware: compatible keyboards and macropads only |
 | **Platforms** | Linux (KDE 6, GNOME 46+, Cinnamon X11), Windows | Linux, Windows, macOS | Linux only | Linux only (X11 & Wayland) | Any OS, BIOS/UEFI, tablets |
 | **Visual editor (GUI)** | ✅ Yes (changes apply on the fly) | ❌ No (config file, manual reload) | ❌ No (config file, manual reload) | ✅ Yes (GTK) | ✅ Yes (Vial / VIA desktop or web app) |
 | **Privilege model & keymap safety** | User session (`uaccess`), pure JSON with no shell commands | User session / daemon (`cmd` disabled by default) | System `root` daemon | System `root` daemon (Polkit) | Inside keyboard microcontroller |
