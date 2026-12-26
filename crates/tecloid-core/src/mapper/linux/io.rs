@@ -1240,23 +1240,26 @@ pub(super) fn flush_out_tracked_virt(
 const SCREEN_OFF_DELAY: Duration = Duration::from_millis(500);
 
 fn schedule_screen_off(action: impl FnOnce() + Send + 'static) {
-    use std::sync::atomic::AtomicBool;
-    static PENDING: AtomicBool = AtomicBool::new(false);
-    if PENDING.swap(true, Ordering::AcqRel) {
+    // Stores `generation + 1` while a timer for that mapper generation is
+    // pending, or `0` when idle. A mapper restart bumps `generation` so a
+    // stale timer never blocks a new `turnOffScreen` press.
+    static PENDING_GEN: AtomicU64 = AtomicU64::new(0);
+    let generation = DBUS_GENERATION.load(Ordering::SeqCst);
+    let token = generation.wrapping_add(1).max(1);
+    if PENDING_GEN.swap(token, Ordering::AcqRel) == token {
         return;
     }
-    let generation = DBUS_GENERATION.load(Ordering::SeqCst);
     let spawned = thread::Builder::new()
         .name("tecloid-screen-off".into())
         .spawn(move || {
             thread::sleep(SCREEN_OFF_DELAY);
-            PENDING.store(false, Ordering::Release);
+            let _ = PENDING_GEN.compare_exchange(token, 0, Ordering::AcqRel, Ordering::Relaxed);
             if generation == DBUS_GENERATION.load(Ordering::SeqCst) {
                 action();
             }
         });
     if let Err(error) = spawned {
-        PENDING.store(false, Ordering::Release);
+        let _ = PENDING_GEN.compare_exchange(token, 0, Ordering::AcqRel, Ordering::Relaxed);
         report_action_failure(format!("Screen off failed: {error}"));
     }
 }
@@ -1302,72 +1305,87 @@ struct X11Job {
     queued: Instant,
 }
 
+fn spawn_x11_worker() -> Option<mpsc::SyncSender<X11Job>> {
+    let (tx, rx) = mpsc::sync_channel::<X11Job>(WORKER_QUEUE);
+    let spawned = thread::Builder::new()
+        .name("tecloid-x11".into())
+        .spawn(move || {
+            let mut display = None;
+            for job in rx {
+                let action = job.action;
+                // Same rule as D-Bus jobs: nothing runs after the mapper stops.
+                if job.generation != DBUS_GENERATION.load(Ordering::SeqCst) {
+                    continue;
+                }
+                if job.queued.elapsed() > DBUS_JOB_MAX_AGE {
+                    report_action_failure(format!(
+                        "{action:?} skipped: queued too long behind a slow system action"
+                    ));
+                    continue;
+                }
+                if display.is_none() {
+                    display = crate::platform::x11::Display::open()
+                        .map_err(report_action_failure)
+                        .ok();
+                }
+                let Some(connection) = &display else { continue };
+                match connection.run(action) {
+                    Ok(()) => {
+                        if matches!(action, crate::platform::x11::X11Action::SwitchLayout(_)) {
+                            super::super::refresh_layout();
+                        }
+                        log::debug!("[mapper] x11 {action:?}");
+                    }
+                    Err(error) => {
+                        // Only reopen on transport errors; logical rejections
+                        // (missing desktop, no active window) keep the display.
+                        if error.disconnect {
+                            display = None;
+                        }
+                        if matches!(action, crate::platform::x11::X11Action::SwitchLayout(_)) {
+                            super::super::refresh_layout();
+                        }
+                        report_action_failure(format!("{action:?}: {}", error.message));
+                    }
+                }
+            }
+        });
+    if let Err(e) = spawned {
+        log::debug!("[mapper] could not spawn x11 worker: {e}");
+        return None;
+    }
+    Some(tx)
+}
+
 /// Queue an X11 request on the `tecloid-x11` worker, which keeps one
 /// display connection, so a slow X server never blocks the input loop.
 fn run_x11(action: crate::platform::x11::X11Action) {
-    static TX: OnceLock<mpsc::SyncSender<X11Job>> = OnceLock::new();
-    let tx = TX.get_or_init(|| {
-        let (tx, rx) = mpsc::sync_channel::<X11Job>(WORKER_QUEUE);
-        let spawned = thread::Builder::new()
-            .name("tecloid-x11".into())
-            .spawn(move || {
-                let mut display = None;
-                for job in rx {
-                    let action = job.action;
-                    // Same rule as D-Bus jobs: nothing runs after the mapper stops.
-                    if job.generation != DBUS_GENERATION.load(Ordering::SeqCst) {
-                        continue;
-                    }
-                    if job.queued.elapsed() > DBUS_JOB_MAX_AGE {
-                        report_action_failure(format!(
-                            "{action:?} skipped: queued too long behind a slow system action"
-                        ));
-                        continue;
-                    }
-                    if display.is_none() {
-                        display = crate::platform::x11::Display::open()
-                            .map_err(report_action_failure)
-                            .ok();
-                    }
-                    let Some(connection) = &display else { continue };
-                    match connection.run(action) {
-                        Ok(()) => {
-                            if matches!(action, crate::platform::x11::X11Action::SwitchLayout(_)) {
-                                super::super::refresh_layout();
-                            }
-                            log::debug!("[mapper] x11 {action:?}");
-                        }
-                        Err(error) => {
-                            // Only reopen on transport errors; logical rejections
-                            // (missing desktop, no active window) keep the display.
-                            if error.disconnect {
-                                display = None;
-                            }
-                            if matches!(action, crate::platform::x11::X11Action::SwitchLayout(_)) {
-                                super::super::refresh_layout();
-                            }
-                            report_action_failure(format!("{action:?}: {}", error.message));
-                        }
-                    }
-                }
-            });
-        if let Err(e) = spawned {
-            log::debug!("[mapper] could not spawn x11 worker: {e}");
+    static TX: Mutex<Option<mpsc::SyncSender<X11Job>>> = Mutex::new(None);
+    let mut job = X11Job {
+        action,
+        generation: DBUS_GENERATION.load(Ordering::SeqCst),
+        queued: Instant::now(),
+    };
+    let mut slot = TX.lock().unwrap_or_else(|e| e.into_inner());
+    for _ in 0..2 {
+        if slot.is_none() {
+            *slot = spawn_x11_worker();
         }
-        tx
-    });
-    if tx
-        .try_send(X11Job {
-            action,
-            generation: DBUS_GENERATION.load(Ordering::SeqCst),
-            queued: Instant::now(),
-        })
-        .is_err()
-    {
-        report_action_failure(format!(
-            "System action queue unavailable or full: {action:?}"
-        ));
+        let Some(tx) = slot.as_ref() else {
+            break;
+        };
+        match tx.try_send(job) {
+            Ok(()) => return,
+            Err(mpsc::TrySendError::Disconnected(returned)) => {
+                *slot = None;
+                job = returned;
+            }
+            Err(mpsc::TrySendError::Full(_)) => break,
+        }
     }
+    report_action_failure(format!(
+        "System action queue unavailable or full: {action:?}"
+    ));
 }
 
 /// Mapper generation of D-Bus jobs. Stopping the mapper bumps it, so calls
@@ -1389,45 +1407,59 @@ struct DbusJob {
     queued: Instant,
 }
 
+fn spawn_dbus_worker() -> Option<mpsc::SyncSender<DbusJob>> {
+    let (tx, rx) = mpsc::sync_channel(WORKER_QUEUE);
+    if let Err(e) = thread::Builder::new()
+        .name("tecloid-dbus".into())
+        .spawn(move || {
+            run_dbus_worker(rx, &mut SessionBus::default(), &DBUS_GENERATION, |error| {
+                report_action_failure(error)
+            })
+        })
+    {
+        log::debug!("[mapper] could not spawn dbus worker: {e}");
+        return None;
+    }
+    Some(tx)
+}
+
 /// Enqueue a DBus call on the dedicated `tecloid-dbus` worker. Calls stay
 /// ordered among themselves (macros rely on that) but never block the
 /// side-effect worker, so a hung DBus service cannot stall text
 /// injection or shell commands queued after it.
 fn call_dbus(call: &DbusCall) {
-    let job = DbusJob {
+    static TX: Mutex<Option<mpsc::SyncSender<DbusJob>>> = Mutex::new(None);
+    let mut job = DbusJob {
         call: call.clone(),
         generation: DBUS_GENERATION.load(Ordering::SeqCst),
         queued: Instant::now(),
     };
-    if dbus_tx().try_send(job).is_err() {
-        report_action_failure(format!(
-            "System action queue unavailable or full: {}.{}",
-            call.destination, call.method
-        ));
-        log::debug!(
-            "[mapper] dbus {}.{} dropped (worker unavailable)",
-            call.destination,
-            call.method
-        );
-    }
-}
-
-fn dbus_tx() -> &'static mpsc::SyncSender<DbusJob> {
-    static TX: OnceLock<mpsc::SyncSender<DbusJob>> = OnceLock::new();
-    TX.get_or_init(|| {
-        let (tx, rx) = mpsc::sync_channel(WORKER_QUEUE);
-        match thread::Builder::new()
-            .name("tecloid-dbus".into())
-            .spawn(move || {
-                run_dbus_worker(rx, &mut SessionBus::default(), &DBUS_GENERATION, |error| {
-                    report_action_failure(error)
-                })
-            }) {
-            Ok(_) => {}
-            Err(e) => log::debug!("[mapper] could not spawn dbus worker: {e}"),
+    let mut slot = TX.lock().unwrap_or_else(|e| e.into_inner());
+    for _ in 0..2 {
+        if slot.is_none() {
+            *slot = spawn_dbus_worker();
         }
-        tx
-    })
+        let Some(tx) = slot.as_ref() else {
+            break;
+        };
+        match tx.try_send(job) {
+            Ok(()) => return,
+            Err(mpsc::TrySendError::Disconnected(returned)) => {
+                *slot = None;
+                job = returned;
+            }
+            Err(mpsc::TrySendError::Full(_)) => break,
+        }
+    }
+    report_action_failure(format!(
+        "System action queue unavailable or full: {}.{}",
+        call.destination, call.method
+    ));
+    log::debug!(
+        "[mapper] dbus {}.{} dropped (worker unavailable)",
+        call.destination,
+        call.method
+    );
 }
 
 /// Failure of one D-Bus call.

@@ -398,10 +398,12 @@ export default class Bridge extends Extension {
                 throw new Error('Workspace is unavailable');
             if (match[1] === 'switchToDesktop')
                 workspace.activate(global.get_current_time());
-            else if (window)
-                window.change_workspace(workspace);
-            else
+            else if (!window)
                 throw new Error('No focused window');
+            else if (window.is_on_all_workspaces())
+                throw new Error('Window is on all workspaces');
+            else
+                window.change_workspace(workspace);
             return;
         }
         switch (action) {
@@ -449,9 +451,12 @@ export default class Bridge extends Extension {
         case 'maximizeWindowHorizontally': {
             // Partial maximization is public again only in some Mutter
             // releases; without it the action reports itself unsupported.
+            const flags = Meta.MaximizeFlags;
+            if (!flags)
+                throw new Error('Unsupported action');
             const flag = action === 'maximizeWindowVertically'
-                ? Meta.MaximizeFlags.VERTICAL
-                : Meta.MaximizeFlags.HORIZONTAL;
+                ? flags.VERTICAL
+                : flags.HORIZONTAL;
             if (typeof window.get_maximized === 'function') {
                 if (window.get_maximized() & flag)
                     window.unmaximize(flag);

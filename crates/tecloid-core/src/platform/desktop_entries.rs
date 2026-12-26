@@ -37,8 +37,12 @@ pub enum Launch {
         path: String,
         action: String,
     },
-    /// The action's `Exec` command line, split into program and arguments.
-    Exec(Vec<String>),
+    /// The action's `Exec` command line, split into program and arguments,
+    /// with the optional `Path=` working directory.
+    Exec {
+        argv: Vec<String>,
+        working_directory: Option<String>,
+    },
 }
 
 /// Actions of every application visible on this desktop, sorted by
@@ -90,14 +94,43 @@ pub fn resolve(app_id: &str, action: &str) -> Option<Launch> {
     if entry.main.get("Hidden") == Some("true") || !entry.actions().any(|known| known == action) {
         return None;
     }
-    entry.launch(action).map(|launch| match launch {
-        EntryLaunch::Activate => Launch::Activate {
-            bus_name: app_id.to_owned(),
-            path: format!("/{}", app_id.replace('.', "/").replace('-', "_")),
-            action: action.to_owned(),
-        },
-        EntryLaunch::Exec(exec) => Launch::Exec(expand_exec(exec, &entry, &path.to_string_lossy())),
+    entry.launch(action).and_then(|launch| match launch {
+        EntryLaunch::Activate => {
+            let path = dbus_object_path(app_id)?;
+            Some(Launch::Activate {
+                bus_name: app_id.to_owned(),
+                path,
+                action: action.to_owned(),
+            })
+        }
+        EntryLaunch::Exec(exec) => {
+            let working_directory = entry
+                .main
+                .get("Path")
+                .map(unescape_value)
+                .filter(|dir| !dir.trim().is_empty());
+            Some(Launch::Exec {
+                argv: expand_exec(exec, &entry, &path.to_string_lossy()),
+                working_directory,
+            })
+        }
     })
+}
+
+/// D-Bus object path for a `DBusActivatable` desktop id: `.` → `/`, `-` → `_`,
+/// rejecting malformed empty segments (e.g. `a..b`).
+fn dbus_object_path(app_id: &str) -> Option<String> {
+    let mut path = String::with_capacity(app_id.len() + 1);
+    for segment in app_id.split('.') {
+        if segment.is_empty() {
+            return None;
+        }
+        path.push('/');
+        for ch in segment.chars() {
+            path.push(if ch == '-' { '_' } else { ch });
+        }
+    }
+    (!path.is_empty()).then_some(path)
 }
 
 /// `applications/` directories, most important first.
@@ -160,16 +193,52 @@ fn desktop_id(root: &Path, path: &Path) -> Option<String> {
 }
 
 fn find(app_id: &str) -> Option<PathBuf> {
-    application_dirs()
-        .into_iter()
+    let dirs = application_dirs();
+    if let Some(path) = dirs
+        .iter()
         .map(|dir| dir.join(format!("{app_id}.desktop")))
         .find(|path| path.is_file())
-        .or_else(|| {
-            desktop_files()
-                .into_iter()
-                .find(|(id, _)| id == app_id)
-                .map(|(_, path)| path)
-        })
+    {
+        return Some(path);
+    }
+    // Subdirectory desktop ids encode `/` as `-` (e.g. `kde4/foo.desktop` →
+    // `kde4-foo`). If `app_id` has no `-`, it cannot live in a subdirectory,
+    // so avoid walking every `applications/` tree on disk.
+    if !app_id.contains('-') {
+        return None;
+    }
+    for dir in &dirs {
+        if let Some(found) = find_in_subdirs(dir, app_id) {
+            return Some(found);
+        }
+    }
+    None
+}
+
+/// Look up a hyphenated desktop id (`a-b-c`) inside subdirectories of `dir`
+/// without scanning unrelated subtrees.
+fn find_in_subdirs(dir: &Path, remaining: &str) -> Option<PathBuf> {
+    for (idx, _) in remaining.match_indices('-') {
+        let (prefix, rest) = remaining.split_at(idx);
+        let rest = &rest[1..];
+        if prefix.is_empty() || rest.is_empty() {
+            continue;
+        }
+        let sub = dir.join(prefix);
+        if !sub.is_dir() {
+            continue;
+        }
+        let direct = sub.join(format!("{rest}.desktop"));
+        if direct.is_file() {
+            return Some(direct);
+        }
+        if rest.contains('-')
+            && let Some(found) = find_in_subdirs(&sub, rest)
+        {
+            return Some(found);
+        }
+    }
+    None
 }
 
 /// Names this desktop matches in `OnlyShowIn` / `NotShowIn`.
@@ -271,8 +340,7 @@ impl<'a> Entry<'a> {
                     .entry(group)
                     .or_default()
                     .0
-                    .entry(key.trim())
-                    .or_insert(value.trim());
+                    .insert(key.trim(), value.trim());
             }
         }
         let main = groups.remove("Desktop Entry").unwrap_or_default();
@@ -312,6 +380,9 @@ impl<'a> Entry<'a> {
         let group = self.action_group(action)?;
         if self.main.get("DBusActivatable") == Some("true") {
             return Some(EntryLaunch::Activate);
+        }
+        if self.main.get("Terminal") == Some("true") {
+            return None;
         }
         group
             .get("Exec")
@@ -395,8 +466,8 @@ fn split_exec(exec: &str) -> Vec<(String, bool)> {
 /// The command line of an `Exec` value with its field codes expanded. No
 /// files or URLs are passed, so `%f`, `%u` and the like disappear.
 fn expand_exec(exec: &str, entry: &Entry, file: &str) -> Vec<String> {
-    let name = entry.main.get("Name").unwrap_or_default();
-    let icon = entry.main.get("Icon").unwrap_or_default();
+    let name = unescape_value(entry.main.get("Name").unwrap_or_default());
+    let icon = unescape_value(entry.main.get("Icon").unwrap_or_default());
     let mut out = Vec::new();
     for (arg, quoted) in split_exec(&unescape_value(exec)) {
         if !quoted {
@@ -405,7 +476,7 @@ fn expand_exec(exec: &str, entry: &Entry, file: &str) -> Vec<String> {
                 "%i" => {
                     if !icon.is_empty() {
                         out.push("--icon".into());
-                        out.push(icon.into());
+                        out.push(icon.clone());
                     }
                     continue;
                 }
@@ -421,9 +492,9 @@ fn expand_exec(exec: &str, entry: &Entry, file: &str) -> Vec<String> {
             }
             match chars.next() {
                 Some('%') => expanded.push('%'),
-                Some('c') => expanded.push_str(name),
+                Some('c') => expanded.push_str(&name),
                 Some('k') => expanded.push_str(file),
-                Some('i') if !icon.is_empty() => expanded.push_str(icon),
+                Some('i') if !icon.is_empty() => expanded.push_str(&icon),
                 _ => {}
             }
         }
@@ -521,5 +592,42 @@ Name=Broken
             Some("kde4-foo")
         );
         assert_eq!(desktop_id(root, &root.join("foo.txt")), None);
+    }
+
+    #[test]
+    fn terminal_entries_duplicate_keys_unescape_and_dbus_path_validation() {
+        let terminal = Entry::parse(
+            "[Desktop Entry]\nType=Application\nName=Htop\nTerminal=true\nActions=a;\n[Desktop Action a]\nName=A\nExec=htop\n",
+        );
+        assert!(terminal.launch("a").is_none());
+
+        let dup = Entry::parse(
+            "[Desktop Entry]\nType=Application\nName=First\nName=My\\sApp\nIcon=my\\sicon\nActions=a;\n[Desktop Action a]\nName=A\nExec=run %c %i\n",
+        );
+        let Some(EntryLaunch::Exec(exec)) = dup.launch("a") else {
+            panic!("expected Exec");
+        };
+        assert_eq!(
+            expand_exec(exec, &dup, ""),
+            ["run", "My App", "--icon", "my icon"]
+        );
+
+        assert_eq!(
+            dbus_object_path("org.mozilla.firefox-nightly").as_deref(),
+            Some("/org/mozilla/firefox_nightly")
+        );
+        assert_eq!(dbus_object_path("org..bad"), None);
+        assert_eq!(dbus_object_path(".leading"), None);
+
+        let dir = tempfile::tempdir().unwrap();
+        let nested = dir.path().join("kde4").join("sub");
+        std::fs::create_dir_all(&nested).unwrap();
+        let target = nested.join("my-app.desktop");
+        std::fs::write(&target, "[Desktop Entry]\n").unwrap();
+        assert_eq!(
+            find_in_subdirs(dir.path(), "kde4-sub-my-app").as_deref(),
+            Some(target.as_path())
+        );
+        assert_eq!(find_in_subdirs(dir.path(), "kde4-missing"), None);
     }
 }

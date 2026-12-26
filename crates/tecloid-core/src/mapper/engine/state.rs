@@ -188,15 +188,7 @@ impl VirtualKeys {
         match action {
             SystemAction::Edit(command) => EngineOutput::EditShortcut {
                 command,
-                held: [
-                    KeyCode::KEY_LEFTCTRL,
-                    KeyCode::KEY_RIGHTCTRL,
-                    KeyCode::KEY_LEFTSHIFT,
-                    KeyCode::KEY_RIGHTSHIFT,
-                ]
-                .into_iter()
-                .filter(|m| self.is_held(*m))
-                .collect(),
+                held: self.held_modifiers(),
                 mod_delay,
             },
             action => EngineOutput::RunSystem(action),

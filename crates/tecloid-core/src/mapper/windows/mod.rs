@@ -683,49 +683,77 @@ struct SystemJob {
     queued: Instant,
 }
 
-fn enqueue_system_action(action: system::WindowsAction) {
-    static TX: OnceLock<mpsc::SyncSender<SystemJob>> = OnceLock::new();
-    let tx = TX.get_or_init(|| {
-        let (tx, rx) = mpsc::sync_channel::<SystemJob>(SYSTEM_QUEUE);
-        if let Err(error) = thread::Builder::new()
-            .name("tecloid-win-sys".into())
-            .spawn(move || {
-                for job in rx {
-                    if job.generation != system_generation() {
-                        continue;
+fn spawn_system_worker() -> Option<mpsc::SyncSender<SystemJob>> {
+    let (tx, rx) = mpsc::sync_channel::<SystemJob>(SYSTEM_QUEUE);
+    if let Err(error) = thread::Builder::new()
+        .name("tecloid-win-sys".into())
+        .spawn(move || {
+            for job in rx {
+                if job.generation != system_generation() {
+                    continue;
+                }
+                if job.queued.elapsed() > SYSTEM_JOB_MAX_AGE {
+                    report_action_failure(format!(
+                        "{:?} skipped: queued too long behind a slow system action",
+                        job.action
+                    ));
+                    continue;
+                }
+                match system::run(job.action, job.generation) {
+                    Ok(()) => {
+                        if matches!(job.action, system::WindowsAction::SwitchLayout(_)) {
+                            // `WM_INPUTLANGCHANGEREQUEST` is processed asynchronously
+                            // by the target thread (or ignored by some windows);
+                            // reconcile the optimistic layout cache shortly after.
+                            thread::sleep(Duration::from_millis(50));
+                            if job.generation == system_generation() {
+                                super::refresh_layout();
+                            }
+                        }
                     }
-                    if job.queued.elapsed() > SYSTEM_JOB_MAX_AGE {
-                        report_action_failure(format!(
-                            "{:?} skipped: queued too long behind a slow system action",
-                            job.action
-                        ));
-                        continue;
-                    }
-                    if let Err(error) = system::run(job.action, job.generation) {
+                    Err(error) => {
                         if matches!(job.action, system::WindowsAction::SwitchLayout(_)) {
                             super::refresh_layout();
                         }
                         report_action_failure(error);
                     }
                 }
-            })
-        {
-            log::debug!("[mapper] could not spawn windows system worker: {error}");
-        }
-        tx
-    });
-    if tx
-        .try_send(SystemJob {
-            action,
-            generation: system_generation(),
-            queued: Instant::now(),
+            }
         })
-        .is_err()
     {
-        report_action_failure(format!(
-            "System action queue unavailable or full: {action:?}"
-        ));
+        log::debug!("[mapper] could not spawn windows system worker: {error}");
+        return None;
     }
+    Some(tx)
+}
+
+fn enqueue_system_action(action: system::WindowsAction) {
+    static TX: Mutex<Option<mpsc::SyncSender<SystemJob>>> = Mutex::new(None);
+    let mut job = SystemJob {
+        action,
+        generation: system_generation(),
+        queued: Instant::now(),
+    };
+    let mut slot = TX.lock().unwrap_or_else(|e| e.into_inner());
+    for _ in 0..2 {
+        if slot.is_none() {
+            *slot = spawn_system_worker();
+        }
+        let Some(tx) = slot.as_ref() else {
+            break;
+        };
+        match tx.try_send(job) {
+            Ok(()) => return,
+            Err(mpsc::TrySendError::Disconnected(returned)) => {
+                *slot = None;
+                job = returned;
+            }
+            Err(mpsc::TrySendError::Full(_)) => break,
+        }
+    }
+    report_action_failure(format!(
+        "System action queue unavailable or full: {action:?}"
+    ));
 }
 
 fn report_action_failure(error: String) {

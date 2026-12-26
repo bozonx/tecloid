@@ -332,7 +332,10 @@ pub fn resolve_desktop_entry(id: &str) -> Option<SystemAction> {
                     DbusArg::EmptyVariantDict,
                 ],
             }),
-            Launch::Exec(mut argv) => {
+            Launch::Exec {
+                mut argv,
+                working_directory,
+            } => {
                 if argv.is_empty() {
                     return None;
                 }
@@ -340,7 +343,7 @@ pub fn resolve_desktop_entry(id: &str) -> Option<SystemAction> {
                 SystemAction::Process(ProcessInvocation {
                     program,
                     args: argv,
-                    working_directory: None,
+                    working_directory,
                 })
             }
         })

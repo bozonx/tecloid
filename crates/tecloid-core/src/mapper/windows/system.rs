@@ -167,8 +167,9 @@ fn visible_window_rect(window: HWND, raw: RECT) -> RECT {
     }
 }
 
-/// The window's raw rectangle, visible DWM rectangle, and its monitor's work area.
-fn window_and_work_area(window: HWND) -> Result<(RECT, RECT, RECT), String> {
+/// The window's raw rectangle, visible DWM rectangle, monitor work area, and
+/// monitor handle.
+fn window_and_work_area(window: HWND) -> Result<(RECT, RECT, RECT, isize), String> {
     let mut rect = RECT::default();
     unsafe { GetWindowRect(window, &mut rect) }
         .map_err(|error| format!("Window geometry failed: {error}"))?;
@@ -181,89 +182,116 @@ fn window_and_work_area(window: HWND) -> Result<(RECT, RECT, RECT), String> {
     if !unsafe { GetMonitorInfoW(monitor, &mut info) }.as_bool() {
         return Err("Monitor geometry failed".into());
     }
-    Ok((rect, visible, info.rcWork))
+    Ok((rect, visible, info.rcWork, monitor.0 as isize))
 }
 
-/// Whether the window spans its monitor's work area from top to bottom.
-fn spans_work_area_vertically(window: HWND) -> Result<bool, String> {
-    let (_, visible, work) = window_and_work_area(window)?;
-    Ok((visible.top - work.top).abs() <= EDGE_SLACK
-        && (visible.bottom - work.bottom).abs() <= EDGE_SLACK)
+#[derive(Clone, Copy)]
+struct AxisRestore {
+    hwnd: isize,
+    monitor: isize,
+    start: i32,
+    end: i32,
 }
 
-/// Left and right edges of windows stretched by
-/// [`toggle_maximize_horizontal`], keyed by window handle, to restore them.
-static HORIZONTAL_RESTORE: std::sync::Mutex<Vec<(isize, i32, i32)>> =
-    std::sync::Mutex::new(Vec::new());
+/// Edges of windows stretched by [`toggle_maximize_axis`], keyed by window and
+/// monitor handle so moving a window to another monitor never restores old
+/// coordinates from the previous monitor.
+static HORIZONTAL_RESTORE: std::sync::Mutex<Vec<AxisRestore>> = std::sync::Mutex::new(Vec::new());
+static VERTICAL_RESTORE: std::sync::Mutex<Vec<AxisRestore>> = std::sync::Mutex::new(Vec::new());
 
-/// Windows has no shortcut for horizontal maximization, so the window is
-/// stretched to the work area width and keeps its height; a second run
-/// gives back the remembered edges, like the KDE toggle. A maximized window
-/// is left alone.
-fn toggle_maximize_horizontal() -> Result<(), String> {
+/// Stretch the foreground window to the work area along one axis and remember
+/// its previous edges on that monitor; a second run restores them, like the
+/// KDE toggle. A maximized window (or one already spanning that axis without a
+/// saved size on this monitor) is left alone instead of minimizing it.
+fn toggle_maximize_axis(
+    vertical: bool,
+    store: &std::sync::Mutex<Vec<AxisRestore>>,
+    label: &str,
+) -> Result<(), String> {
     let window = app_window()?;
     if unsafe { IsZoomed(window) }.as_bool() {
         return Ok(());
     }
-    let (rect, visible, work) = window_and_work_area(window)?;
-    let spans = (visible.left - work.left).abs() <= EDGE_SLACK
-        && (visible.right - work.right).abs() <= EDGE_SLACK;
+    let (rect, visible, work, monitor) = window_and_work_area(window)?;
+    let (raw_start, raw_end, vis_start, vis_end, work_start, work_end) = if vertical {
+        (
+            rect.top,
+            rect.bottom,
+            visible.top,
+            visible.bottom,
+            work.top,
+            work.bottom,
+        )
+    } else {
+        (
+            rect.left,
+            rect.right,
+            visible.left,
+            visible.right,
+            work.left,
+            work.right,
+        )
+    };
+    let spans =
+        (vis_start - work_start).abs() <= EDGE_SLACK && (vis_end - work_end).abs() <= EDGE_SLACK;
     let id = window.0 as isize;
-    let previous = HORIZONTAL_RESTORE
+    let previous = store
         .lock()
         .unwrap_or_else(|e| e.into_inner())
         .iter()
-        .find(|entry| entry.0 == id)
+        .find(|entry| entry.hwnd == id && entry.monitor == monitor)
         .copied();
-    let (left, right, restoring) = match previous {
-        Some((_, left, right)) if spans => (left, right, true),
+    let (start, end, restoring) = match previous {
+        Some(entry) if spans => (entry.start, entry.end, true),
         _ if spans => return Ok(()),
         _ => {
             // Compensate by the window's actual DWM invisible frame borders
             // (0 for borderless windows, DPI-scaled for standard frames).
-            let left_border = (visible.left - rect.left).max(0);
-            let right_border = (rect.right - visible.right).max(0);
-            (work.left - left_border, work.right + right_border, false)
+            let start_border = (vis_start - raw_start).max(0);
+            let end_border = (raw_end - vis_end).max(0);
+            (work_start - start_border, work_end + end_border, false)
         }
+    };
+    let (x, y, width, height) = if vertical {
+        (rect.left, start, rect.right - rect.left, end - start)
+    } else {
+        (start, rect.top, end - start, rect.bottom - rect.top)
     };
     unsafe {
         SetWindowPos(
             window,
             None,
-            left,
-            rect.top,
-            right - left,
-            rect.bottom - rect.top,
+            x,
+            y,
+            width,
+            height,
             SWP_NOZORDER | SWP_NOACTIVATE | SWP_ASYNCWINDOWPOS,
         )
     }
-    .map_err(|error| format!("Maximize horizontally failed: {error}"))?;
-    let mut saved = HORIZONTAL_RESTORE.lock().unwrap_or_else(|e| e.into_inner());
-    saved.retain(|entry| entry.0 != id);
+    .map_err(|error| format!("{label} failed: {error}"))?;
+    let mut saved = store.lock().unwrap_or_else(|e| e.into_inner());
+    saved.retain(|entry| entry.hwnd != id);
     if !restoring {
         // Keep the list small: handles of closed windows are reused.
         if saved.len() >= 32 {
             saved.remove(0);
         }
-        saved.push((id, rect.left, rect.right));
+        saved.push(AxisRestore {
+            hwnd: id,
+            monitor,
+            start: raw_start,
+            end: raw_end,
+        });
     }
     Ok(())
 }
 
-/// Win+Shift+Up stretches the window to the work area height; Win+Shift+Down
-/// gives it back the height Windows remembered, which makes the action a
-/// toggle like on KDE. A fully maximized window is left alone.
+fn toggle_maximize_horizontal() -> Result<(), String> {
+    toggle_maximize_axis(false, &HORIZONTAL_RESTORE, "Maximize horizontally")
+}
+
 fn toggle_maximize_vertical() -> Result<(), String> {
-    let window = app_window()?;
-    if unsafe { IsZoomed(window) }.as_bool() {
-        return Ok(());
-    }
-    let key = if spans_work_area_vertically(window)? {
-        KeyCode::KEY_DOWN
-    } else {
-        KeyCode::KEY_UP
-    };
-    super::input::shortcut(&[KeyCode::KEY_LEFTMETA, KeyCode::KEY_LEFTSHIFT], key)
+    toggle_maximize_axis(true, &VERTICAL_RESTORE, "Maximize vertically")
 }
 
 /// Minimize or restore every window through the Shell, the documented
@@ -292,16 +320,20 @@ fn toggle_desktop() -> Result<(), String> {
 const SCREEN_OFF_DELAY: std::time::Duration = std::time::Duration::from_millis(500);
 
 fn turn_off_screen(generation: u64) -> Result<(), String> {
-    use std::sync::atomic::{AtomicBool, Ordering};
-    static PENDING: AtomicBool = AtomicBool::new(false);
-    if PENDING.swap(true, Ordering::AcqRel) {
+    use std::sync::atomic::{AtomicU64, Ordering};
+    // Stores `generation + 1` while a timer for that mapper generation is
+    // pending, or `0` when idle. A mapper restart bumps `generation` so a
+    // stale timer never blocks a new `turnOffScreen` press.
+    static PENDING_GEN: AtomicU64 = AtomicU64::new(0);
+    let token = generation.wrapping_add(1).max(1);
+    if PENDING_GEN.swap(token, Ordering::AcqRel) == token {
         return Ok(());
     }
     let spawned = std::thread::Builder::new()
         .name("tecloid-screen-off".into())
         .spawn(move || {
             std::thread::sleep(SCREEN_OFF_DELAY);
-            PENDING.store(false, Ordering::Release);
+            let _ = PENDING_GEN.compare_exchange(token, 0, Ordering::AcqRel, Ordering::Relaxed);
             if generation != super::system_generation() {
                 return;
             }
@@ -333,7 +365,7 @@ fn turn_off_screen(generation: u64) -> Result<(), String> {
             }
         });
     if let Err(error) = spawned {
-        PENDING.store(false, Ordering::Release);
+        let _ = PENDING_GEN.compare_exchange(token, 0, Ordering::AcqRel, Ordering::Relaxed);
         return Err(format!("Screen off failed: {error}"));
     }
     Ok(())

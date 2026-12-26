@@ -1248,17 +1248,33 @@ pub(super) fn flush_out_tracked<S: EventSink, E: SideEffects>(
                 let is_shift = |k: KeyCode| {
                     matches!(k, KeyCode::KEY_LEFTSHIFT | KeyCode::KEY_RIGHTSHIFT)
                 };
+                let is_alt = |k: KeyCode| {
+                    matches!(k, KeyCode::KEY_LEFTALT | KeyCode::KEY_RIGHTALT)
+                };
+                let is_meta = |k: KeyCode| {
+                    matches!(k, KeyCode::KEY_LEFTMETA | KeyCode::KEY_RIGHTMETA)
+                };
                 let wants_ctrl = ks.mods.iter().copied().any(is_ctrl);
                 let wants_shift = ks.mods.iter().copied().any(is_shift);
+                let wants_alt = ks.mods.iter().copied().any(is_alt);
+                let wants_meta = ks.mods.iter().copied().any(is_meta);
                 let held_ctrl = held.iter().copied().any(is_ctrl);
                 let held_shift = held.iter().copied().any(is_shift);
-                // Temporarily release held Ctrl/Shift that the resolved edit
+                let held_alt = held.iter().copied().any(is_alt);
+                let held_meta = held.iter().copied().any(is_meta);
+                // Temporarily release held modifiers that the resolved edit
                 // shortcut does not want (e.g. held Shift must not turn
-                // sys:undo into Ctrl+Shift+Z).
+                // sys:undo into Ctrl+Shift+Z, and held Alt/Meta must not turn
+                // sys:copy into Alt+Ctrl+C).
                 let suppressed: Vec<KeyCode> = held
                     .iter()
                     .copied()
-                    .filter(|&m| (!wants_ctrl && is_ctrl(m)) || (!wants_shift && is_shift(m)))
+                    .filter(|&m| {
+                        (!wants_ctrl && is_ctrl(m))
+                            || (!wants_shift && is_shift(m))
+                            || (!wants_alt && is_alt(m))
+                            || (!wants_meta && is_meta(m))
+                    })
                     .collect();
                 if !suppressed.is_empty() {
                     let release: Vec<_> = suppressed.iter().map(|&m| (m, false)).collect();
@@ -1266,8 +1282,12 @@ pub(super) fn flush_out_tracked<S: EventSink, E: SideEffects>(
                     all_ok &= sink.take_injection_ok();
                     effects.sleep(KEY_TAP_GAP);
                 }
-                ks.mods
-                    .retain(|&m| !(is_ctrl(m) && held_ctrl) && !(is_shift(m) && held_shift));
+                ks.mods.retain(|&m| {
+                    !(is_ctrl(m) && held_ctrl)
+                        && !(is_shift(m) && held_shift)
+                        && !(is_alt(m) && held_alt)
+                        && !(is_meta(m) && held_meta)
+                });
                 emit_stroke_tap(sink, effects, &ks, mod_delay)?;
                 let ok = sink.take_injection_ok();
                 all_ok &= ok;
@@ -3463,4 +3483,31 @@ mod tests {
         );
     }
 
+    #[test]
+    fn edit_shortcut_suppresses_unwanted_held_alt_and_meta() {
+        let mut sink = FakeSink::default();
+        let mut effects = FakeEffects::default();
+        let mut buf = vec![EngineOutput::EditShortcut {
+            command: crate::mapper::shortcuts::EditCommand::Undo,
+            held: vec![KeyCode::KEY_LEFTALT, KeyCode::KEY_LEFTMETA],
+            mod_delay: Duration::ZERO,
+        }];
+        flush_out_with(&mut sink, &mut effects, &mut buf).unwrap();
+        let events: Vec<_> = sink.batches.iter().flat_map(|b| key_events(b)).collect();
+        // Alt and Meta are released before Ctrl+Z and restored afterwards.
+        assert_eq!(
+            &events[..2],
+            &[(KeyCode::KEY_LEFTALT.code(), 0), (KeyCode::KEY_LEFTMETA.code(), 0)]
+        );
+        assert_eq!(
+            &events[events.len() - 2..],
+            &[(KeyCode::KEY_LEFTALT.code(), 1), (KeyCode::KEY_LEFTMETA.code(), 1)]
+        );
+        assert!(
+            events
+                .iter()
+                .any(|&(code, val)| code == KeyCode::KEY_LEFTCTRL.code() && val == 1),
+            "should press LeftCtrl: {events:?}"
+        );
+    }
 }

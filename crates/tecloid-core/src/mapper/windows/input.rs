@@ -114,9 +114,13 @@ pub(super) fn key(key: KeyCode, down: bool) -> Option<INPUT> {
     })
 }
 
-/// Inject `inputs`; partial injection is an error (UIPI or a secure
-/// desktop can block input).
-pub(super) fn send(inputs: &[INPUT]) -> Result<(), String> {
+/// Serializes `SendInput` batches and multi-step synthetic shortcuts across
+/// `tecloid-mapper`, `tecloid-win-sys` and `tecloid-text` so a background
+/// system shortcut cannot interleave its temporary modifier releases with
+/// foreground keystrokes.
+static SEND_LOCK: std::sync::Mutex<()> = std::sync::Mutex::new(());
+
+fn send_locked(inputs: &[INPUT]) -> Result<(), String> {
     if inputs.is_empty() {
         return Ok(());
     }
@@ -131,6 +135,16 @@ pub(super) fn send(inputs: &[INPUT]) -> Result<(), String> {
         }
         Ok(())
     })
+}
+
+/// Inject `inputs`; partial injection is an error (UIPI or a secure
+/// desktop can block input).
+pub(super) fn send(inputs: &[INPUT]) -> Result<(), String> {
+    if inputs.is_empty() {
+        return Ok(());
+    }
+    let _guard = SEND_LOCK.lock().unwrap_or_else(|e| e.into_inner());
+    send_locked(inputs)
 }
 
 fn is_down(vk: i32) -> bool {
@@ -149,6 +163,7 @@ pub(crate) fn paste_shortcut() -> Result<(), String> {
 /// are released first and pressed again afterwards, so a held Ctrl does not
 /// turn Win+D into another shortcut.
 pub(super) fn shortcut(mods: &[KeyCode], main: KeyCode) -> Result<(), String> {
+    let _guard = SEND_LOCK.lock().unwrap_or_else(|e| e.into_inner());
     let held: Vec<KeyCode> = MODIFIERS
         .iter()
         .filter(|(_, vk)| is_down(*vk))
@@ -170,14 +185,23 @@ pub(super) fn shortcut(mods: &[KeyCode], main: KeyCode) -> Result<(), String> {
     down.extend(held.iter().filter_map(|k| key(*k, false)));
     down.extend(mods.iter().filter_map(|k| key(*k, true)));
     down.extend(key(main, true));
-    send(&down)?;
+    send_locked(&down)?;
     // Non-zero hold duration so shell shortcuts do not coalesce down+up.
     std::thread::sleep(std::time::Duration::from_millis(1));
     let mut up = Vec::new();
     up.extend(key(main, false));
+    // Mask a synthetic Win release in case the shell did not consume the chord
+    // (e.g. Win+Shift+Right on a single monitor), preventing the Start menu.
+    if mods
+        .iter()
+        .any(|k| matches!(*k, KeyCode::KEY_LEFTMETA | KeyCode::KEY_RIGHTMETA))
+    {
+        up.push(keyboard(MASK_KEY, 0, KEYBD_EVENT_FLAGS(0)));
+        up.push(keyboard(MASK_KEY, 0, KEYEVENTF_KEYUP));
+    }
     up.extend(mods.iter().rev().filter_map(|k| key(*k, false)));
     up.extend(held.iter().filter_map(|k| key(*k, true)));
-    send(&up)
+    send_locked(&up)
 }
 
 /// Type `text` as Unicode characters, independent of the keyboard layout.

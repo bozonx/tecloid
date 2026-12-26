@@ -115,15 +115,23 @@ impl From<String> for ActionError {
     }
 }
 
-fn cinnamon_bus() -> Result<&'static zbus::blocking::Connection, String> {
-    static BUS: std::sync::OnceLock<zbus::blocking::Connection> = std::sync::OnceLock::new();
-    if let Some(bus) = BUS.get() {
-        return Ok(bus);
+static CINNAMON_BUS: std::sync::Mutex<Option<zbus::blocking::Connection>> =
+    std::sync::Mutex::new(None);
+
+fn cinnamon_bus() -> Result<zbus::blocking::Connection, String> {
+    let mut slot = CINNAMON_BUS.lock().unwrap_or_else(|e| e.into_inner());
+    if let Some(bus) = slot.as_ref() {
+        return Ok(bus.clone());
     }
     let bus = zbus::blocking::connection::Builder::session()
         .and_then(|builder| builder.method_timeout(CINNAMON_DBUS_TIMEOUT).build())
         .map_err(err)?;
-    Ok(BUS.get_or_init(|| bus))
+    *slot = Some(bus.clone());
+    Ok(bus)
+}
+
+fn reset_cinnamon_bus() {
+    *CINNAMON_BUS.lock().unwrap_or_else(|e| e.into_inner()) = None;
 }
 
 fn err(error: impl std::fmt::Display) -> String {
@@ -379,14 +387,14 @@ impl Display {
         Ok(matched)
     }
 
-    fn turn_off_screen(&self) -> Result<(), String> {
+    fn turn_off_screen(&self) -> Result<(), ActionError> {
         let capable = dpms::capable(&self.conn)
             .map_err(err)?
             .reply()
             .map_err(err)?
             .capable;
         if !capable {
-            return Err("X11: DPMS is not supported".into());
+            return Err(ActionError::logical("X11: DPMS is not supported"));
         }
         let enabled = dpms::info(&self.conn)
             .map_err(err)?
@@ -402,7 +410,8 @@ impl Display {
         dpms::force_level(&self.conn, dpms::DPMSMode::OFF)
             .map_err(err)?
             .check()
-            .map_err(err)
+            .map_err(err)?;
+        Ok(())
     }
 
     pub fn pointer_position(&self) -> Result<(i32, i32), String> {
@@ -587,14 +596,36 @@ impl Display {
                 )?;
                 Ok(())
             }
-            X11Action::TurnOffScreen => self.turn_off_screen().map_err(ActionError::from),
+            X11Action::TurnOffScreen => self.turn_off_screen(),
             X11Action::SwitchLayout(group) => self.lock_group_checked(group),
         }
     }
 
+    fn is_desktop_or_dock(&self, window: Window) -> Result<bool, String> {
+        let type_atom = self.atom("_NET_WM_WINDOW_TYPE")?;
+        let desktop_atom = self.atom("_NET_WM_WINDOW_TYPE_DESKTOP")?;
+        let dock_atom = self.atom("_NET_WM_WINDOW_TYPE_DOCK")?;
+        let reply = self
+            .conn
+            .get_property(false, window, type_atom, AtomEnum::ATOM, 0, 32)
+            .map_err(err)?
+            .reply()
+            .map_err(err)?;
+        Ok(reply
+            .value32()
+            .is_some_and(|mut atoms| atoms.any(|a| a == desktop_atom || a == dock_atom)))
+    }
+
     fn require_active_window(&self) -> Result<Window, ActionError> {
-        self.active_window_opt()?
-            .ok_or_else(|| ActionError::logical("X11: no active window"))
+        let window = self
+            .active_window_opt()?
+            .ok_or_else(|| ActionError::logical("X11: no active window"))?;
+        if self.is_desktop_or_dock(window)? {
+            return Err(ActionError::logical(
+                "X11: no application window is focused",
+            ));
+        }
+        Ok(window)
     }
 
     fn require_xkb(&self) -> Result<(), String> {
@@ -647,7 +678,12 @@ impl Display {
                 Ok(_) => return Ok(()),
                 Err(zbus::Error::MethodError(name, _, _))
                     if name.as_str() == "org.freedesktop.DBus.Error.UnknownMethod" => {}
-                Err(error) => return Err(ActionError::logical(err(error))),
+                Err(error) => {
+                    if !matches!(error, zbus::Error::MethodError(..)) {
+                        reset_cinnamon_bus();
+                    }
+                    return Err(ActionError::logical(err(error)));
+                }
             }
         }
         self.conn

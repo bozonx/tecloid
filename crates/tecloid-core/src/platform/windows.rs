@@ -86,7 +86,7 @@ const UWP_FRAME_HOST: &str = "ApplicationFrameHost.exe";
 /// Window classes of the shell that cover a monitor without being an
 /// application: the desktop (`WorkerW` hosts it once a wallpaper is
 /// drawn), the taskbars and the task switchers.
-const SHELL_WINDOW_CLASSES: [&str; 7] = [
+const SHELL_WINDOW_CLASSES: [&str; 12] = [
     "Progman",
     "WorkerW",
     "Shell_TrayWnd",
@@ -94,6 +94,11 @@ const SHELL_WINDOW_CLASSES: [&str; 7] = [
     "MultitaskingViewFrame",
     "XamlExplorerHostIslandWindow",
     "ForegroundStaging",
+    "NotifyIconOverflowWindow",
+    "TopLevelWindowForOverflowXamlIsland",
+    "ApplicationManager_DesktopShellWindow",
+    "Windows.UI.Input.InputSite.WindowClass",
+    "Shell_InputSwitchTopLevelWindow",
 ];
 
 pub(crate) fn active_window(titles: bool) -> Option<ActiveWindow> {
