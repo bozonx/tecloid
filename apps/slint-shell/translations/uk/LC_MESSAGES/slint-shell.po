@@ -3892,3 +3892,15 @@ msgstr "Імпортувати розкладку клавіш"
 
 msgid "Export keymap"
 msgstr "Експортувати розкладку клавіш"
+
+msgid "In other mappers and the keymap file: permissiveHold (tap-hold-release) and holdOnOtherKeyPress (tap-hold-press)."
+msgstr "В інших маперах і файлі карти клавіш: permissiveHold (tap-hold-release) та holdOnOtherKeyPress (tap-hold-press)."
+
+msgid "In other mappers: tapping term / tap-hold timeout."
+msgstr "В інших маперах: tapping term / tap-hold timeout."
+
+msgid "In other mappers and the keymap file: retro tap (retroTap)."
+msgstr "В інших маперах і файлі карти клавіш: retro tap (retroTap)."
+
+msgid "In other mappers and the config file: chord / combo (chordMs)."
+msgstr "В інших маперах і файлі налаштувань: chord / combo (chordMs)."

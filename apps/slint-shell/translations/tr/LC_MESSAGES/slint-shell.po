@@ -3857,3 +3857,15 @@ msgstr "Tuş haritasını içe aktar"
 
 msgid "Export keymap"
 msgstr "Tuş haritasını dışa aktar"
+
+msgid "In other mappers and the keymap file: permissiveHold (tap-hold-release) and holdOnOtherKeyPress (tap-hold-press)."
+msgstr "Diğer eşleyicilerde ve tuş haritası dosyasında: permissiveHold (tap-hold-release) ve holdOnOtherKeyPress (tap-hold-press)."
+
+msgid "In other mappers: tapping term / tap-hold timeout."
+msgstr "Diğer eşleyicilerde: tapping term / tap-hold timeout."
+
+msgid "In other mappers and the keymap file: retro tap (retroTap)."
+msgstr "Diğer eşleyicilerde ve tuş haritası dosyasında: retro tap (retroTap)."
+
+msgid "In other mappers and the config file: chord / combo (chordMs)."
+msgstr "Diğer eşleyicilerde ve yapılandırma dosyasında: chord / combo (chordMs)."

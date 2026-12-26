@@ -3876,3 +3876,15 @@ msgstr "Importovat mapu kláves"
 
 msgid "Export keymap"
 msgstr "Exportovat mapu kláves"
+
+msgid "In other mappers and the keymap file: permissiveHold (tap-hold-release) and holdOnOtherKeyPress (tap-hold-press)."
+msgstr "V jiných mapperech a souboru mapy kláves: permissiveHold (tap-hold-release) a holdOnOtherKeyPress (tap-hold-press)."
+
+msgid "In other mappers: tapping term / tap-hold timeout."
+msgstr "V jiných mapperech: tapping term / tap-hold timeout."
+
+msgid "In other mappers and the keymap file: retro tap (retroTap)."
+msgstr "V jiných mapperech a souboru mapy kláves: retro tap (retroTap)."
+
+msgid "In other mappers and the config file: chord / combo (chordMs)."
+msgstr "V jiných mapperech a konfiguračním souboru: chord / combo (chordMs)."

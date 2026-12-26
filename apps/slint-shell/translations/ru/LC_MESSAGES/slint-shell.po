@@ -3584,3 +3584,15 @@ msgstr "Импорт карты клавиш"
 
 msgid "Export keymap"
 msgstr "Экспорт карты клавиш"
+
+msgid "In other mappers and the keymap file: permissiveHold (tap-hold-release) and holdOnOtherKeyPress (tap-hold-press)."
+msgstr "В других мапперах и файле карты клавиш: permissiveHold (tap-hold-release) и holdOnOtherKeyPress (tap-hold-press)."
+
+msgid "In other mappers: tapping term / tap-hold timeout."
+msgstr "В других мапперах: tapping term / tap-hold timeout."
+
+msgid "In other mappers and the keymap file: retro tap (retroTap)."
+msgstr "В других мапперах и файле карты клавиш: retro tap (retroTap)."
+
+msgid "In other mappers and the config file: chord / combo (chordMs)."
+msgstr "В других мапперах и файле настроек: chord / combo (chordMs)."

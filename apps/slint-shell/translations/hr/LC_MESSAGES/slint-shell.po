@@ -3882,3 +3882,15 @@ msgstr "Uvezi raspored tipki"
 
 msgid "Export keymap"
 msgstr "Izvezi raspored tipki"
+
+msgid "In other mappers and the keymap file: permissiveHold (tap-hold-release) and holdOnOtherKeyPress (tap-hold-press)."
+msgstr "U drugim maperima i datoteci mape tipki: permissiveHold (tap-hold-release) i holdOnOtherKeyPress (tap-hold-press)."
+
+msgid "In other mappers: tapping term / tap-hold timeout."
+msgstr "U drugim maperima: tapping term / tap-hold timeout."
+
+msgid "In other mappers and the keymap file: retro tap (retroTap)."
+msgstr "U drugim maperima i datoteci mape tipki: retro tap (retroTap)."
+
+msgid "In other mappers and the config file: chord / combo (chordMs)."
+msgstr "U drugim maperima i konfiguracijskoj datoteci: chord / combo (chordMs)."

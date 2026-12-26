@@ -3810,3 +3810,15 @@ msgstr "导入按键映射"
 
 msgid "Export keymap"
 msgstr "导出按键映射"
+
+msgid "In other mappers and the keymap file: permissiveHold (tap-hold-release) and holdOnOtherKeyPress (tap-hold-press)."
+msgstr "在其他映射工具和键位映射文件中：permissiveHold（tap-hold-release）和 holdOnOtherKeyPress（tap-hold-press）。"
+
+msgid "In other mappers: tapping term / tap-hold timeout."
+msgstr "在其他映射工具中：tapping term / tap-hold timeout。"
+
+msgid "In other mappers and the keymap file: retro tap (retroTap)."
+msgstr "在其他映射工具和键位映射文件中：retro tap（retroTap）。"
+
+msgid "In other mappers and the config file: chord / combo (chordMs)."
+msgstr "在其他映射工具和配置文件中：chord / combo（chordMs）。"

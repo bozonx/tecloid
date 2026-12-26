@@ -3821,3 +3821,15 @@ msgstr "キーマップをインポート"
 
 msgid "Export keymap"
 msgstr "キーマップをエクスポート"
+
+msgid "In other mappers and the keymap file: permissiveHold (tap-hold-release) and holdOnOtherKeyPress (tap-hold-press)."
+msgstr "他のマッパーやキーマップファイルでは: permissiveHold (tap-hold-release) および holdOnOtherKeyPress (tap-hold-press)。"
+
+msgid "In other mappers: tapping term / tap-hold timeout."
+msgstr "他のマッパーでは: tapping term / tap-hold timeout。"
+
+msgid "In other mappers and the keymap file: retro tap (retroTap)."
+msgstr "他のマッパーやキーマップファイルでは: retro tap (retroTap)。"
+
+msgid "In other mappers and the config file: chord / combo (chordMs)."
+msgstr "他のマッパーや設定ファイルでは: chord / combo (chordMs)。"

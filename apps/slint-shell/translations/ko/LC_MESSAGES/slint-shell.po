@@ -3810,3 +3810,15 @@ msgstr "키맵 가져오기"
 
 msgid "Export keymap"
 msgstr "키맵 내보내기"
+
+msgid "In other mappers and the keymap file: permissiveHold (tap-hold-release) and holdOnOtherKeyPress (tap-hold-press)."
+msgstr "다른 매퍼 및 키맵 파일에서는: permissiveHold (tap-hold-release) 및 holdOnOtherKeyPress (tap-hold-press)."
+
+msgid "In other mappers: tapping term / tap-hold timeout."
+msgstr "다른 매퍼에서는: tapping term / tap-hold timeout."
+
+msgid "In other mappers and the keymap file: retro tap (retroTap)."
+msgstr "다른 매퍼 및 키맵 파일에서는: retro tap (retroTap)."
+
+msgid "In other mappers and the config file: chord / combo (chordMs)."
+msgstr "다른 매퍼 및 설정 파일에서는: chord / combo (chordMs)."

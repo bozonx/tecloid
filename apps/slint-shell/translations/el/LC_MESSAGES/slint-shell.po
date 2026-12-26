@@ -3881,3 +3881,15 @@ msgstr "Εισαγωγή αντιστοίχισης πλήκτρων"
 
 msgid "Export keymap"
 msgstr "Εξαγωγή αντιστοίχισης πλήκτρων"
+
+msgid "In other mappers and the keymap file: permissiveHold (tap-hold-release) and holdOnOtherKeyPress (tap-hold-press)."
+msgstr "Σε άλλους mappers και στο αρχείο χάρτη πλήκτρων: permissiveHold (tap-hold-release) και holdOnOtherKeyPress (tap-hold-press)."
+
+msgid "In other mappers: tapping term / tap-hold timeout."
+msgstr "Σε άλλους mappers: tapping term / tap-hold timeout."
+
+msgid "In other mappers and the keymap file: retro tap (retroTap)."
+msgstr "Σε άλλους mappers και στο αρχείο χάρτη πλήκτρων: retro tap (retroTap)."
+
+msgid "In other mappers and the config file: chord / combo (chordMs)."
+msgstr "Σε άλλους mappers και στο αρχείο ρυθμίσεων: chord / combo (chordMs)."

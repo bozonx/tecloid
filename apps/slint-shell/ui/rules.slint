@@ -472,7 +472,8 @@ export component RuleDialogOverlay inherits FocusScope {
                 }
                 detection-form := ResettableField {
                     label: @tr("Hold detection when another key is pressed");
-                    info: @tr("Overrides the default hold detection for this rule. Use release detection for typing keys and press detection for dedicated layer or modifier keys. This does not change chord detection.");
+                    info: @tr("Overrides the default hold detection for this rule. Use release detection for typing keys and press detection for dedicated layer or modifier keys. This does not change chord detection.")
+                        + "\n\n" + @tr("In other mappers and the keymap file: permissiveHold (tap-hold-release) and holdOnOtherKeyPress (tap-hold-press).");
                     active: !RulesEditor.is-chord && (!AppState.in-development || !advanced-form.long-hold);
                     inactive-reason: @tr("Used for single-key triggers without a long-hold action.");
                     resettable: false;
@@ -480,7 +481,8 @@ export component RuleDialogOverlay inherits FocusScope {
                 }
                 if AppState.in-development || !advanced-form.long-hold: hold-form := ResettableField {
                     label: @tr("Hold threshold, ms");
-                    info: @tr("Released earlier, the trigger counts as a tap; held longer, as a hold. Empty uses the default from Settings: {} ms.", RulesEditor.default-hold-timeout);
+                    info: @tr("Released earlier, the trigger counts as a tap; held longer, as a hold. Empty uses the default from Settings: {} ms.", RulesEditor.default-hold-timeout)
+                        + "\n\n" + @tr("In other mappers: tapping term / tap-hold timeout.");
                     active: !advanced-form.long-hold;
                     inactive-reason: @tr("Not used when holding performs a long-hold action.");
                     modified: RulesEditor.hold-timeout != "";
@@ -499,7 +501,8 @@ export component RuleDialogOverlay inherits FocusScope {
                     VerticalLayout { alignment: center;
                         InfoTip {
                             text: @tr("Holding activates the layer as usual. Released within twice the hold threshold ({} ms) with nothing pressed, clicked or scrolled meanwhile, the trigger still runs its tap. Useful for typing keys such as Space or punctuation.", RulesEditor.default-retro-tap)
-                                + "\n\n" + @tr("Used for single-key triggers that activate a layer without holding another key or swallowing the tap.");
+                                + "\n\n" + @tr("Used for single-key triggers that activate a layer without holding another key or swallowing the tap.")
+                                + "\n\n" + @tr("In other mappers and the keymap file: retro tap (retroTap).");
                         }
                     }
                 }

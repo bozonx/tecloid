@@ -3927,3 +3927,15 @@ msgstr "Keymap importieren"
 
 msgid "Export keymap"
 msgstr "Keymap exportieren"
+
+msgid "In other mappers and the keymap file: permissiveHold (tap-hold-release) and holdOnOtherKeyPress (tap-hold-press)."
+msgstr "In anderen Mappern und in der Keymap-Datei: permissiveHold (tap-hold-release) und holdOnOtherKeyPress (tap-hold-press)."
+
+msgid "In other mappers: tapping term / tap-hold timeout."
+msgstr "In anderen Mappern: tapping term / tap-hold timeout."
+
+msgid "In other mappers and the keymap file: retro tap (retroTap)."
+msgstr "In anderen Mappern und in der Keymap-Datei: retro tap (retroTap)."
+
+msgid "In other mappers and the config file: chord / combo (chordMs)."
+msgstr "In anderen Mappern und in der Konfigurationsdatei: chord / combo (chordMs)."

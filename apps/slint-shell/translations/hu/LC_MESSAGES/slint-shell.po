@@ -3859,3 +3859,15 @@ msgstr "Billentyűkiosztás importálása"
 
 msgid "Export keymap"
 msgstr "Billentyűkiosztás exportálása"
+
+msgid "In other mappers and the keymap file: permissiveHold (tap-hold-release) and holdOnOtherKeyPress (tap-hold-press)."
+msgstr "Más mapperekben és a billentyűkiosztás-fájlban: permissiveHold (tap-hold-release) és holdOnOtherKeyPress (tap-hold-press)."
+
+msgid "In other mappers: tapping term / tap-hold timeout."
+msgstr "Más mapperekben: tapping term / tap-hold timeout."
+
+msgid "In other mappers and the keymap file: retro tap (retroTap)."
+msgstr "Más mapperekben és a billentyűkiosztás-fájlban: retro tap (retroTap)."
+
+msgid "In other mappers and the config file: chord / combo (chordMs)."
+msgstr "Más mapperekben és a konfigurációs fájlban: chord / combo (chordMs)."

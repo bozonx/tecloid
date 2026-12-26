@@ -3854,3 +3854,15 @@ msgstr "კლავიშების რუკის იმპორტი"
 
 msgid "Export keymap"
 msgstr "კლავიშების რუკის ექსპორტი"
+
+msgid "In other mappers and the keymap file: permissiveHold (tap-hold-release) and holdOnOtherKeyPress (tap-hold-press)."
+msgstr "სხვა მეპერებში და კლავიშების რუკის ფაილში: permissiveHold (tap-hold-release) და holdOnOtherKeyPress (tap-hold-press)."
+
+msgid "In other mappers: tapping term / tap-hold timeout."
+msgstr "სხვა მეპერებში: tapping term / tap-hold timeout."
+
+msgid "In other mappers and the keymap file: retro tap (retroTap)."
+msgstr "სხვა მეპერებში და კლავიშების რუკის ფაილში: retro tap (retroTap)."
+
+msgid "In other mappers and the config file: chord / combo (chordMs)."
+msgstr "სხვა მეპერებში და კონფიგურაციის ფაილში: chord / combo (chordMs)."

@@ -3899,3 +3899,15 @@ msgstr "Importă hartă de taste"
 
 msgid "Export keymap"
 msgstr "Exportă hartă de taste"
+
+msgid "In other mappers and the keymap file: permissiveHold (tap-hold-release) and holdOnOtherKeyPress (tap-hold-press)."
+msgstr "În alte aplicații de mapare și în fișierul hărții de taste: permissiveHold (tap-hold-release) și holdOnOtherKeyPress (tap-hold-press)."
+
+msgid "In other mappers: tapping term / tap-hold timeout."
+msgstr "În alte aplicații de mapare: tapping term / tap-hold timeout."
+
+msgid "In other mappers and the keymap file: retro tap (retroTap)."
+msgstr "În alte aplicații de mapare și în fișierul hărții de taste: retro tap (retroTap)."
+
+msgid "In other mappers and the config file: chord / combo (chordMs)."
+msgstr "În alte aplicații de mapare și în fișierul de configurare: chord / combo (chordMs)."
