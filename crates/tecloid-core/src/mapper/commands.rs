@@ -117,8 +117,8 @@ pub(super) fn spawn(command: ProcessInvocation) {
     spawn_reporting(command, report);
 }
 
-/// Starts a system action child process (e.g. `lockSession` or `xdg:` action)
-/// and reports launch or non-zero exit failures as [`CoreEvent::MapperActionFailed`]
+/// Starts a system action child process (e.g. `lockSession`) and reports
+/// launch or non-zero exit failures as [`CoreEvent::MapperActionFailed`]
 /// rather than a user shell-command result.
 #[cfg(target_os = "linux")]
 pub(super) fn spawn_system(command: ProcessInvocation) {
@@ -127,6 +127,80 @@ pub(super) fn spawn_system(command: ProcessInvocation) {
             events::emit(CoreEvent::MapperActionFailed(error));
         }
     });
+}
+
+/// Starts a detached GUI application (e.g. `xdg:` `Exec=`) without holding a
+/// stderr pipe or reporting its eventual exit status hours later. Only launch
+/// failures are reported; a single shared reaper thread collects exited
+/// children so none remain as zombies.
+#[cfg(target_os = "linux")]
+pub(super) fn spawn_detached(command: ProcessInvocation) {
+    match start_with_stderr(&command, Stdio::null()) {
+        Ok(child) => reap_detached(child),
+        Err(error) => {
+            log::warn!("[mapper] {error}");
+            events::emit(CoreEvent::MapperActionFailed(error));
+        }
+    }
+}
+
+#[cfg(target_os = "linux")]
+fn reap_detached(child: std::process::Child) {
+    use std::sync::mpsc;
+    use std::sync::{Mutex, OnceLock};
+    use std::time::Duration;
+
+    static TX: OnceLock<Mutex<Option<mpsc::Sender<std::process::Child>>>> = OnceLock::new();
+    let slot = TX.get_or_init(|| Mutex::new(None));
+    let mut guard = slot.lock().unwrap_or_else(|e| e.into_inner());
+    let mut pending = Some(child);
+    for _ in 0..2 {
+        if guard.is_none() {
+            let (tx, rx) = mpsc::channel::<std::process::Child>();
+            if std::thread::Builder::new()
+                .name("tecloid-detached-reaper".into())
+                .spawn(move || {
+                    let mut children: Vec<std::process::Child> = Vec::new();
+                    loop {
+                        if children.is_empty() {
+                            match rx.recv() {
+                                Ok(child) => children.push(child),
+                                Err(_) => break,
+                            }
+                        } else {
+                            match rx.recv_timeout(Duration::from_secs(1)) {
+                                Ok(child) => children.push(child),
+                                Err(mpsc::RecvTimeoutError::Timeout) => {}
+                                Err(mpsc::RecvTimeoutError::Disconnected) => break,
+                            }
+                        }
+                        while let Ok(child) = rx.try_recv() {
+                            children.push(child);
+                        }
+                        children.retain_mut(|child| matches!(child.try_wait(), Ok(None)));
+                    }
+                })
+                .is_ok()
+            {
+                *guard = Some(tx);
+            }
+        }
+        let Some(tx) = guard.as_ref() else {
+            break;
+        };
+        if let Some(child) = pending.take() {
+            match tx.send(child) {
+                Ok(()) => return,
+                Err(mpsc::SendError(returned)) => {
+                    *guard = None;
+                    pending = Some(returned);
+                }
+            }
+        }
+    }
+    // Fallback if the reaper thread could not be spawned: drop handle rather
+    // than blocking the mapper thread.
+    drop(pending);
 }
 
 #[cfg(any(target_os = "linux", target_os = "windows"))]
@@ -726,6 +800,30 @@ mod tests {
         ));
         std::thread::sleep(Duration::from_millis(30));
         assert!(!marker.exists());
+    }
+
+    #[test]
+    fn detached_process_reports_launch_failure_without_late_exit_errors() {
+        let (tx, rx) = std::sync::mpsc::channel();
+        let _sub = crate::events::bus()
+            .subscribe(move |event| {
+                if let crate::events::CoreEvent::MapperActionFailed(error) = event {
+                    let _ = tx.send(error.clone());
+                }
+            })
+            .unwrap();
+        // A detached process that exits non-zero does not emit MapperActionFailed.
+        spawn_detached(shell("exit 7".into(), None));
+        assert!(rx.recv_timeout(Duration::from_millis(200)).is_err());
+
+        // A missing binary reports a launch failure immediately.
+        spawn_detached(ProcessInvocation {
+            program: "/definitely/missing/tecloid-detached-binary".into(),
+            args: Vec::new(),
+            working_directory: None,
+        });
+        let error = rx.recv_timeout(Duration::from_secs(1)).unwrap();
+        assert!(error.contains("Cannot start command"), "{error}");
     }
 }
 

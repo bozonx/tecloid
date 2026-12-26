@@ -77,9 +77,12 @@ pub struct Session {
 
 /// Restore or move the caller's Wayland settings window to the current desktop.
 pub fn reveal_tray_settings(title: &str) -> Result<bool, String> {
-    match detect().desktop {
+    let session = detect();
+    match session.desktop {
         Desktop::Kde => crate::active_window::kwin::reveal_tray_settings(),
-        Desktop::Gnome => super::gnome::reveal_window_on_current_workspace(title),
+        Desktop::Gnome if session.session_type != SessionType::X11 => {
+            super::gnome::reveal_window_on_current_workspace(title)
+        }
         _ => Ok(false),
     }
 }

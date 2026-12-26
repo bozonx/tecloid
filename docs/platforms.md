@@ -104,8 +104,11 @@ GNOME no longer ships an X11 session.
 - **Keyboard layout** (`keyboard_layout/linux_x11.rs`): the effective XKB group
   of the core keyboard, layout codes and variants from the `_XKB_RULES_NAMES`
   root property, long names from `evdev.lst`. A watcher polls one X connection
-  every 150 ms. `switchToKeyboardLayoutN` locks the XKB group; desktop
-  indicators follow. XKB has at most four groups, so N ≤ 4.
+  every 150 ms. `switchToKeyboardLayoutN` locks the XKB group (on Cinnamon 6.6+,
+  via `org.Cinnamon.ActivateInputSourceIndex` with XKB fallback); desktop
+  indicators follow. XKB has at most four groups, so N ≤ 4. GNOME on X11 /
+  GNOME Flashback uses the same X11/EWMH/XKB backends instead of the
+  Wayland-only GNOME Shell extension.
 - **System actions** (`platform/x11.rs`, `SystemAction::X11`): EWMH client
   messages to the root window on a `tecloid-x11` worker with one connection —
   `_NET_CURRENT_DESKTOP` (numbered, next/previous, clamped), `_NET_WM_DESKTOP`,
@@ -249,7 +252,8 @@ known, which KDE reports; otherwise the QWERTY key), the terminal variant by
 window class, and for paste the paste settings (copy and cut do not depend
 on them). The Paste key
 (`pasteShortcut: Paste`) is not handled by every application. On Windows the
-letter comes from the foreground window's layout and the shortcuts are the
+letter comes from the foreground window's layout (resolving UWP
+`ApplicationFrameHost.exe` child windows) and the shortcuts are the
 Windows ones (redo `Ctrl+Y`). User `Ctrl+KeyC` chords stay physical. Settings
 → reset text input permissions clears portal tokens.
 

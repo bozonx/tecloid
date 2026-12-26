@@ -137,6 +137,15 @@ fn send_locked(inputs: &[INPUT]) -> Result<(), String> {
     })
 }
 
+/// Emit a tap of the unassigned mask key so releasing a held `Win` or `Alt`
+/// does not open the Start menu or activate a window's menu bar.
+pub(super) fn mask_modifier_release() -> Result<(), String> {
+    send(&[
+        keyboard(MASK_KEY, 0, KEYBD_EVENT_FLAGS(0)),
+        keyboard(MASK_KEY, 0, KEYEVENTF_KEYUP),
+    ])
+}
+
 /// Inject `inputs`; partial injection is an error (UIPI or a secure
 /// desktop can block input).
 pub(super) fn send(inputs: &[INPUT]) -> Result<(), String> {

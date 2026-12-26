@@ -7,8 +7,12 @@
 //! desktop-numbered shortcuts already covered by the `sys:` picker range.
 
 use super::dbus;
-use zbus::blocking::{Connection, Proxy};
+use std::time::Duration;
+use zbus::blocking::Proxy;
 use zbus::zvariant::OwnedObjectPath;
+
+/// Reply timeout for kglobalaccel D-Bus enumeration calls.
+const METHOD_TIMEOUT: Duration = Duration::from_secs(2);
 
 /// One kglobalaccel action.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -47,7 +51,9 @@ type ShortcutInfo = (
 /// component and label; unnamed shortcuts go last within a component.
 /// Components that fail to answer are skipped.
 pub fn list() -> Result<Vec<KdeShortcut>, String> {
-    let conn = Connection::session().map_err(|e| format!("session bus: {e}"))?;
+    let conn = zbus::blocking::connection::Builder::session()
+        .and_then(|builder| builder.method_timeout(METHOD_TIMEOUT).build())
+        .map_err(|e| format!("session bus: {e}"))?;
     let accel = Proxy::new(
         &conn,
         dbus::KGLOBALACCEL_SERVICE,

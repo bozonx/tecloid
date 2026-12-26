@@ -187,6 +187,10 @@ pub enum SystemAction {
     Dbus(DbusCall),
     #[cfg(target_os = "linux")]
     Process(ProcessInvocation),
+    /// A detached Linux child process (`xdg:` `Exec=` GUI apps) whose exit
+    /// status is reaped without keeping a stderr pipe or reporting late exits.
+    #[cfg(target_os = "linux")]
+    DetachedProcess(ProcessInvocation),
     #[cfg(target_os = "linux")]
     X11(crate::platform::x11::X11Action),
     #[cfg(target_os = "windows")]
@@ -224,7 +228,7 @@ impl SystemAction {
             #[cfg(target_os = "linux")]
             Self::Dbus(call) => call.switches_focus(),
             #[cfg(target_os = "linux")]
-            Self::Process(_) => true,
+            Self::Process(_) | Self::DetachedProcess(_) => true,
             #[cfg(target_os = "linux")]
             Self::X11(action) => matches!(
                 action,
@@ -246,6 +250,7 @@ impl SystemAction {
                     | super::windows::system::WindowsAction::ShowDesktop
                     | super::windows::system::WindowsAction::Overview
                     | super::windows::system::WindowsAction::AppLauncher
+                    | super::windows::system::WindowsAction::ClipboardHistory
                     | super::windows::system::WindowsAction::Lock
             ),
             _ => false,
@@ -340,7 +345,7 @@ pub fn resolve_desktop_entry(id: &str) -> Option<SystemAction> {
                     return None;
                 }
                 let program = argv.remove(0);
-                SystemAction::Process(ProcessInvocation {
+                SystemAction::DetachedProcess(ProcessInvocation {
                     program,
                     args: argv,
                     working_directory,

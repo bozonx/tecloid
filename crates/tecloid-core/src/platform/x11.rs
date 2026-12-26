@@ -138,6 +138,30 @@ fn err(error: impl std::fmt::Display) -> String {
     format!("X11: {error}")
 }
 
+/// Convert an X11 reply error to [`ActionError`]: a `BadWindow` race (the
+/// active window closed between queries) is logical and keeps the display.
+fn reply_action_err(error: x11rb::errors::ReplyError) -> ActionError {
+    if matches!(
+        error,
+        x11rb::errors::ReplyError::X11Error(ref x11)
+            if x11.error_kind == x11rb::protocol::ErrorKind::Window
+    ) {
+        ActionError::logical(err(error))
+    } else {
+        ActionError::transport(err(error))
+    }
+}
+
+/// Convert an X11 connection error for an optional extension call: an
+/// unsupported extension is logical and keeps the display.
+fn extension_action_err(error: x11rb::errors::ConnectionError) -> ActionError {
+    if matches!(error, x11rb::errors::ConnectionError::UnsupportedExtension) {
+        ActionError::logical(err(error))
+    } else {
+        ActionError::transport(err(error))
+    }
+}
+
 fn wrapped_desktop(current: u32, count: u32, step: i32) -> Result<u32, String> {
     if current == u32::MAX {
         return Err("X11: the window is on all desktops".into());
@@ -264,14 +288,14 @@ impl Display {
             .map(u64::from))
     }
 
-    fn window_states(&self, window: Window) -> Result<Vec<u32>, String> {
+    fn window_states(&self, window: Window) -> Result<Vec<u32>, ActionError> {
         let state_atom = self.atom("_NET_WM_STATE")?;
         let reply = self
             .conn
             .get_property(false, window, state_atom, AtomEnum::ATOM, 0, 256)
             .map_err(err)?
             .reply()
-            .map_err(err)?;
+            .map_err(reply_action_err)?;
         Ok(reply
             .value32()
             .map(|atoms| atoms.collect())
@@ -280,7 +304,11 @@ impl Display {
 
     pub fn window_has_fullscreen_hint(&self, window: Window) -> Result<bool, String> {
         let fullscreen_atom = self.atom("_NET_WM_STATE_FULLSCREEN")?;
-        if self.window_states(window)?.contains(&fullscreen_atom) {
+        if self
+            .window_states(window)
+            .map_err(|e| e.message)?
+            .contains(&fullscreen_atom)
+        {
             return Ok(true);
         }
         Ok(self.cardinal(window, "_NET_WM_BYPASS_COMPOSITOR", AtomEnum::CARDINAL)? == Some(1))
@@ -389,7 +417,7 @@ impl Display {
 
     fn turn_off_screen(&self) -> Result<(), ActionError> {
         let capable = dpms::capable(&self.conn)
-            .map_err(err)?
+            .map_err(extension_action_err)?
             .reply()
             .map_err(err)?
             .capable;
@@ -474,10 +502,12 @@ impl Display {
         Ok(true)
     }
 
-    fn desktops(&self) -> Result<(u32, u32), String> {
+    fn desktops(&self) -> Result<(u32, u32), ActionError> {
         let count = self
             .root_cardinal("_NET_NUMBER_OF_DESKTOPS", AtomEnum::CARDINAL)?
-            .ok_or_else(|| "X11: the window manager does not report desktops".to_owned())?;
+            .ok_or_else(|| {
+                ActionError::logical("X11: the window manager does not report desktops")
+            })?;
         let current = self
             .root_cardinal("_NET_CURRENT_DESKTOP", AtomEnum::CARDINAL)?
             .unwrap_or(0);
@@ -496,7 +526,7 @@ impl Display {
         }
     }
 
-    fn relative_desktop(&self, step: i32) -> Result<u32, String> {
+    fn relative_desktop(&self, step: i32) -> Result<u32, ActionError> {
         let (current, count) = self.desktops()?;
         let target = i64::from(current) + i64::from(step);
         Ok(target.clamp(0, i64::from(count.max(1)) - 1) as u32)
@@ -524,7 +554,7 @@ impl Display {
                 let window = self.require_active_window()?;
                 let (current, count) = self.desktops()?;
                 let desktop = self
-                    .cardinal(window, "_NET_WM_DESKTOP", AtomEnum::CARDINAL)?
+                    .window_cardinal_action(window, "_NET_WM_DESKTOP", AtomEnum::CARDINAL)?
                     .unwrap_or(current);
                 let index = wrapped_desktop(desktop, count, step).map_err(ActionError::logical)?;
                 if index == desktop {
@@ -601,7 +631,23 @@ impl Display {
         }
     }
 
-    fn is_desktop_or_dock(&self, window: Window) -> Result<bool, String> {
+    fn window_cardinal_action(
+        &self,
+        window: Window,
+        name: &str,
+        kind: AtomEnum,
+    ) -> Result<Option<u32>, ActionError> {
+        let atom = self.atom(name)?;
+        let reply = self
+            .conn
+            .get_property(false, window, atom, kind, 0, 1)
+            .map_err(err)?
+            .reply()
+            .map_err(reply_action_err)?;
+        Ok(reply.value32().and_then(|mut values| values.next()))
+    }
+
+    fn is_desktop_or_dock(&self, window: Window) -> Result<bool, ActionError> {
         let type_atom = self.atom("_NET_WM_WINDOW_TYPE")?;
         let desktop_atom = self.atom("_NET_WM_WINDOW_TYPE_DESKTOP")?;
         let dock_atom = self.atom("_NET_WM_WINDOW_TYPE_DOCK")?;
@@ -610,7 +656,7 @@ impl Display {
             .get_property(false, window, type_atom, AtomEnum::ATOM, 0, 32)
             .map_err(err)?
             .reply()
-            .map_err(err)?;
+            .map_err(reply_action_err)?;
         Ok(reply
             .value32()
             .is_some_and(|mut atoms| atoms.any(|a| a == desktop_atom || a == dock_atom)))
@@ -822,5 +868,27 @@ mod tests {
         assert!(parse_rules_names(b"evdev\0pc105\0\0\0\0").is_empty());
         assert!(parse_rules_names(b"").is_empty());
         assert_eq!(parse_rules_names(b"evdev\0pc105\0a,b,c,d,e\0\0\0").len(), 4);
+    }
+
+    #[test]
+    fn bad_window_and_unsupported_extension_keep_display_connected() {
+        let bad_window = x11rb::errors::ReplyError::X11Error(x11rb::x11_utils::X11Error {
+            error_kind: x11rb::protocol::ErrorKind::Window,
+            error_code: 3,
+            sequence: 1,
+            bad_value: 42,
+            minor_opcode: 0,
+            major_opcode: 20,
+            extension_name: None,
+            request_name: None,
+        });
+        assert!(!super::reply_action_err(bad_window).disconnect);
+        assert!(
+            !super::extension_action_err(x11rb::errors::ConnectionError::UnsupportedExtension)
+                .disconnect
+        );
+        assert!(
+            super::extension_action_err(x11rb::errors::ConnectionError::UnknownError).disconnect
+        );
     }
 }

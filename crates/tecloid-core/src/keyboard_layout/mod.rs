@@ -209,16 +209,28 @@ pub(crate) fn clear() {
         .clear(crate::runtime_state::current(), crate::events::emit);
 }
 
+#[cfg(target_os = "linux")]
+fn uses_gnome_extension(
+    desktop: &crate::platform::linux::Desktop,
+    session_type: crate::platform::linux::SessionType,
+) -> bool {
+    matches!(desktop, crate::platform::linux::Desktop::Gnome)
+        && session_type != crate::platform::linux::SessionType::X11
+}
+
 pub fn current() -> Result<Option<KeyboardLayoutInfo>, String> {
     #[cfg(target_os = "linux")]
     {
         use crate::platform::linux::{Desktop, detect};
-        match detect().desktop {
+        let session = detect();
+        match session.desktop {
             Desktop::Kde => linux_kde::current(),
-            Desktop::Gnome => linux_gnome::current(),
+            Desktop::Gnome if uses_gnome_extension(&session.desktop, session.session_type) => {
+                linux_gnome::current()
+            }
             Desktop::Sway => linux_sway::current(),
-            // Cinnamon, Xfce, MATE, Unknown, …: the XKB state of an X11
-            // session; `Ok(None)` under Wayland.
+            // Cinnamon, Xfce, MATE, GNOME on X11, Unknown, …: the XKB state
+            // of an X11 session; `Ok(None)` under Wayland.
             _ => linux_x11::current(),
         }
     }
@@ -254,9 +266,12 @@ pub fn available_layouts() -> Result<Vec<KeyboardLayoutInfo>, String> {
     #[cfg(target_os = "linux")]
     {
         use crate::platform::linux::{Desktop, detect};
-        match detect().desktop {
+        let session = detect();
+        match session.desktop {
             Desktop::Kde => linux_kde::available_layouts(),
-            Desktop::Gnome => linux_gnome::available_layouts(),
+            Desktop::Gnome if uses_gnome_extension(&session.desktop, session.session_type) => {
+                linux_gnome::available_layouts()
+            }
             Desktop::Sway => Ok(vec![]),
             _ => linux_x11::available_layouts(),
         }
@@ -278,9 +293,12 @@ pub fn set(index: u32) -> Result<(), String> {
     #[cfg(target_os = "linux")]
     {
         use crate::platform::linux::{Desktop, detect};
-        match detect().desktop {
+        let session = detect();
+        match session.desktop {
             Desktop::Kde => linux_kde::set_layout(index),
-            Desktop::Gnome => linux_gnome::set_layout(index),
+            Desktop::Gnome if uses_gnome_extension(&session.desktop, session.session_type) => {
+                linux_gnome::set_layout(index)
+            }
             d @ (Desktop::Sway | Desktop::Hyprland) => Err(format!(
                 "Switching layout is not implemented for desktop '{}'",
                 d.label()
@@ -315,7 +333,9 @@ pub fn start_watcher() {
         );
         match s.desktop {
             Desktop::Kde => linux_kde::start_watcher(),
-            Desktop::Gnome => linux_gnome::start_watcher(),
+            Desktop::Gnome if uses_gnome_extension(&s.desktop, s.session_type) => {
+                linux_gnome::start_watcher()
+            }
             Desktop::Sway => linux_sway::start_watcher(),
             _ => linux_x11::start_watcher(),
         }
@@ -454,5 +474,15 @@ mod tests {
         // Out-of-range slot leaves the current cached layout untouched.
         anticipate_in_state(5, &layouts, &cache);
         assert_eq!(cache.keyboard_layout().unwrap().code, "ru");
+    }
+
+    #[cfg(target_os = "linux")]
+    #[test]
+    fn gnome_extension_is_skipped_on_x11_sessions() {
+        use crate::platform::linux::{Desktop, SessionType};
+        assert!(uses_gnome_extension(&Desktop::Gnome, SessionType::Wayland));
+        assert!(!uses_gnome_extension(&Desktop::Gnome, SessionType::X11));
+        assert!(!uses_gnome_extension(&Desktop::Kde, SessionType::Wayland));
+        assert!(!uses_gnome_extension(&Desktop::Cinnamon, SessionType::X11));
     }
 }

@@ -662,6 +662,11 @@ pub(super) trait EventSink {
     fn take_injection_ok(&mut self) -> bool {
         true
     }
+    /// Suppress Start-menu / menu-bar activation before temporarily releasing
+    /// a held `Meta` or `Alt` modifier (used on Windows).
+    fn mask_modifier_release(&mut self) -> Result<(), String> {
+        Ok(())
+    }
     #[cfg(target_os = "linux")]
     fn physical_input(&mut self, _key: KeyCode, _source: Option<usize>) {}
     #[cfg(target_os = "linux")]
@@ -1277,6 +1282,10 @@ pub(super) fn flush_out_tracked<S: EventSink, E: SideEffects>(
                     })
                     .collect();
                 if !suppressed.is_empty() {
+                    if suppressed.iter().copied().any(|m| is_alt(m) || is_meta(m)) {
+                        sink.mask_modifier_release()?;
+                        all_ok &= sink.take_injection_ok();
+                    }
                     let release: Vec<_> = suppressed.iter().map(|&m| (m, false)).collect();
                     sink.emit(&release)?;
                     all_ok &= sink.take_injection_ok();
@@ -1343,11 +1352,17 @@ mod tests {
         batches: Vec<Vec<(u16, i32)>>,
         fail_after: Option<usize>,
         reject_injection: bool,
+        masked_releases: usize,
     }
 
     impl EventSink for FakeSink {
         fn take_injection_ok(&mut self) -> bool {
             !self.reject_injection
+        }
+
+        fn mask_modifier_release(&mut self) -> Result<(), String> {
+            self.masked_releases += 1;
+            Ok(())
         }
 
         fn emit(&mut self, events: &[(KeyCode, bool)]) -> Result<(), String> {
@@ -1420,6 +1435,8 @@ mod tests {
                 SystemAction::Dbus(call) => format!("dbus:{}:{}", call.destination, call.method),
                 #[cfg(target_os = "linux")]
                 SystemAction::Process(process) => format!("process:{}", process.program),
+                #[cfg(target_os = "linux")]
+                SystemAction::DetachedProcess(process) => format!("detached:{}", process.program),
                 #[cfg(target_os = "linux")]
                 SystemAction::X11(action) => format!("x11:{action:?}"),
                 #[cfg(target_os = "windows")]
@@ -3481,6 +3498,7 @@ mod tests {
                 .any(|&(code, _)| code == KeyCode::KEY_LEFTCTRL.code()),
             "should not press LeftCtrl while RightCtrl is held: {events:?}"
         );
+        assert_eq!(sink.masked_releases, 0);
     }
 
     #[test]
@@ -3494,7 +3512,8 @@ mod tests {
         }];
         flush_out_with(&mut sink, &mut effects, &mut buf).unwrap();
         let events: Vec<_> = sink.batches.iter().flat_map(|b| key_events(b)).collect();
-        // Alt and Meta are released before Ctrl+Z and restored afterwards.
+        // Alt and Meta are masked and released before Ctrl+Z and restored afterwards.
+        assert_eq!(sink.masked_releases, 1);
         assert_eq!(
             &events[..2],
             &[(KeyCode::KEY_LEFTALT.code(), 0), (KeyCode::KEY_LEFTMETA.code(), 0)]

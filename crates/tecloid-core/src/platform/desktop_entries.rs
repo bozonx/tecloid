@@ -67,7 +67,7 @@ pub fn list() -> Vec<AppAction> {
             let Some(label) = group.localized("Name", &languages) else {
                 continue;
             };
-            if entry.launch(action).is_none() {
+            if resolve_entry(&entry, &app_id, action, &path).is_none() {
                 continue;
             }
             out.push(AppAction {
@@ -94,6 +94,10 @@ pub fn resolve(app_id: &str, action: &str) -> Option<Launch> {
     if entry.main.get("Hidden") == Some("true") || !entry.actions().any(|known| known == action) {
         return None;
     }
+    resolve_entry(&entry, app_id, action, &path)
+}
+
+fn resolve_entry(entry: &Entry, app_id: &str, action: &str, path: &Path) -> Option<Launch> {
     entry.launch(action).and_then(|launch| match launch {
         EntryLaunch::Activate => {
             let path = dbus_object_path(app_id)?;
@@ -104,25 +108,39 @@ pub fn resolve(app_id: &str, action: &str) -> Option<Launch> {
             })
         }
         EntryLaunch::Exec(exec) => {
+            let argv = expand_exec(exec, entry, &path.to_string_lossy());
+            if argv.first().is_none_or(|program| program.is_empty()) {
+                return None;
+            }
             let working_directory = entry
                 .main
                 .get("Path")
                 .map(unescape_value)
                 .filter(|dir| !dir.trim().is_empty());
             Some(Launch::Exec {
-                argv: expand_exec(exec, &entry, &path.to_string_lossy()),
+                argv,
                 working_directory,
             })
         }
     })
 }
 
-/// D-Bus object path for a `DBusActivatable` desktop id: `.` → `/`, `-` → `_`,
-/// rejecting malformed empty segments (e.g. `a..b`).
+/// D-Bus object path for a `DBusActivatable` desktop id: validates that
+/// `app_id` is a legal D-Bus well-known bus name (at least two dot-separated
+/// elements, none empty or starting with a digit, only `[A-Za-z0-9_-]`), then
+/// maps `.` → `/` and `-` → `_`.
 fn dbus_object_path(app_id: &str) -> Option<String> {
+    if app_id.len() > 255 || !app_id.contains('.') {
+        return None;
+    }
     let mut path = String::with_capacity(app_id.len() + 1);
     for segment in app_id.split('.') {
-        if segment.is_empty() {
+        if segment.is_empty()
+            || segment.starts_with(|c: char| c.is_ascii_digit())
+            || !segment
+                .chars()
+                .all(|c| c.is_ascii_alphanumeric() || c == '_' || c == '-')
+        {
             return None;
         }
         path.push('/');
@@ -193,22 +211,20 @@ fn desktop_id(root: &Path, path: &Path) -> Option<String> {
 }
 
 fn find(app_id: &str) -> Option<PathBuf> {
-    let dirs = application_dirs();
-    if let Some(path) = dirs
-        .iter()
-        .map(|dir| dir.join(format!("{app_id}.desktop")))
-        .find(|path| path.is_file())
-    {
-        return Some(path);
-    }
-    // Subdirectory desktop ids encode `/` as `-` (e.g. `kde4/foo.desktop` →
-    // `kde4-foo`). If `app_id` has no `-`, it cannot live in a subdirectory,
-    // so avoid walking every `applications/` tree on disk.
-    if !app_id.contains('-') {
-        return None;
-    }
-    for dir in &dirs {
-        if let Some(found) = find_in_subdirs(dir, app_id) {
+    find_in_dirs(&application_dirs(), app_id)
+}
+
+/// Search `dirs` in XDG priority order: within each directory check the flat
+/// `<app_id>.desktop` file and, when `app_id` contains `-`, matching
+/// subdirectories before falling through to lower-priority directories.
+fn find_in_dirs(dirs: &[PathBuf], app_id: &str) -> Option<PathBuf> {
+    let has_hyphen = app_id.contains('-');
+    for dir in dirs {
+        let direct = dir.join(format!("{app_id}.desktop"));
+        if direct.is_file() {
+            return Some(direct);
+        }
+        if has_hyphen && let Some(found) = find_in_subdirs(dir, app_id) {
             return Some(found);
         }
     }
@@ -470,18 +486,20 @@ fn expand_exec(exec: &str, entry: &Entry, file: &str) -> Vec<String> {
     let icon = unescape_value(entry.main.get("Icon").unwrap_or_default());
     let mut out = Vec::new();
     for (arg, quoted) in split_exec(&unescape_value(exec)) {
-        if !quoted {
-            match arg.as_str() {
-                "%f" | "%F" | "%u" | "%U" | "%d" | "%D" | "%n" | "%N" | "%v" | "%m" => continue,
-                "%i" => {
-                    if !icon.is_empty() {
-                        out.push("--icon".into());
-                        out.push(icon.clone());
-                    }
-                    continue;
+        match arg.as_str() {
+            // Single-token file/URL field codes have no target here and must
+            // disappear even when quoted (`"%u"`, `"%f"`), so applications do
+            // not receive a bogus empty positional argument.
+            "%f" | "%F" | "%u" | "%U" | "%d" | "%D" | "%n" | "%N" | "%v" | "%m" => continue,
+            "%i" if !quoted => {
+                if !icon.is_empty() {
+                    out.push("--icon".into());
+                    out.push(icon.clone());
                 }
-                _ => {}
+                continue;
             }
+            "%i" if icon.is_empty() => continue,
+            _ => {}
         }
         let mut expanded = String::with_capacity(arg.len());
         let mut chars = arg.chars();
@@ -616,18 +634,55 @@ Name=Broken
             dbus_object_path("org.mozilla.firefox-nightly").as_deref(),
             Some("/org/mozilla/firefox_nightly")
         );
-        assert_eq!(dbus_object_path("org..bad"), None);
-        assert_eq!(dbus_object_path(".leading"), None);
+        for bad in [
+            "firefox",
+            "org..bad",
+            ".leading",
+            "org.1bad.app",
+            "org.bad!.app",
+        ] {
+            assert_eq!(dbus_object_path(bad), None, "{bad}");
+        }
 
-        let dir = tempfile::tempdir().unwrap();
-        let nested = dir.path().join("kde4").join("sub");
-        std::fs::create_dir_all(&nested).unwrap();
-        let target = nested.join("my-app.desktop");
-        std::fs::write(&target, "[Desktop Entry]\n").unwrap();
-        assert_eq!(
-            find_in_subdirs(dir.path(), "kde4-sub-my-app").as_deref(),
-            Some(target.as_path())
+        // Quoted file/URL field codes must disappear instead of producing `""`.
+        let quoted_codes = Entry::parse(
+            "[Desktop Entry]\nType=Application\nName=App\nActions=open;empty;\n[Desktop Action open]\nName=Open\nExec=app --new-window \"%u\" \"%F\" \"%i\"\n[Desktop Action empty]\nName=Empty\nExec=\"%u\"\n",
         );
-        assert_eq!(find_in_subdirs(dir.path(), "kde4-missing"), None);
+        let Some(EntryLaunch::Exec(exec)) = quoted_codes.launch("open") else {
+            panic!("expected Exec");
+        };
+        assert_eq!(
+            expand_exec(exec, &quoted_codes, ""),
+            ["app", "--new-window"]
+        );
+        assert!(
+            resolve_entry(
+                &quoted_codes,
+                "org.example.app",
+                "empty",
+                Path::new("/a.desktop")
+            )
+            .is_none()
+        );
+
+        // XDG directory precedence: a subdirectory entry in a higher-priority
+        // dir overrides a flat file with the same desktop id in a lower dir.
+        let high = tempfile::tempdir().unwrap();
+        let low = tempfile::tempdir().unwrap();
+        let nested = high.path().join("kde4").join("sub");
+        std::fs::create_dir_all(&nested).unwrap();
+        let high_target = nested.join("my-app.desktop");
+        std::fs::write(&high_target, "[Desktop Entry]\n").unwrap();
+        let low_flat = low.path().join("kde4-sub-my-app.desktop");
+        std::fs::write(&low_flat, "[Desktop Entry]\n").unwrap();
+        assert_eq!(
+            find_in_dirs(
+                &[high.path().to_path_buf(), low.path().to_path_buf()],
+                "kde4-sub-my-app"
+            )
+            .as_deref(),
+            Some(high_target.as_path())
+        );
+        assert_eq!(find_in_subdirs(high.path(), "kde4-missing"), None);
     }
 }

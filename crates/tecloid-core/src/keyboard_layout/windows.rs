@@ -37,7 +37,8 @@ fn foreground_layout() -> Option<HKL> {
     if window.is_invalid() {
         return None;
     }
-    let thread = unsafe { GetWindowThreadProcessId(window, None) };
+    let target = crate::platform::windows::layout_target_window(window);
+    let thread = unsafe { GetWindowThreadProcessId(target, None) };
     let layout = unsafe { GetKeyboardLayout(thread) };
     (!layout.is_invalid()).then_some(layout)
 }

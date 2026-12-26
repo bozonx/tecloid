@@ -16,10 +16,10 @@ use windows::Win32::Graphics::Gdi::{
     GetMonitorInfoW, MONITOR_DEFAULTTONEAREST, MONITORINFO, MonitorFromWindow,
 };
 use windows::Win32::UI::WindowsAndMessaging::{
-    GWL_EXSTYLE, GetForegroundWindow, GetShellWindow, GetWindowLongW, GetWindowRect, HWND_TOPMOST,
-    IsZoomed, PostMessageW, SC_CLOSE, SC_MAXIMIZE, SC_MINIMIZE, SC_MONITORPOWER, SC_RESTORE,
-    SWP_ASYNCWINDOWPOS, SWP_NOACTIVATE, SWP_NOMOVE, SWP_NOSIZE, SWP_NOZORDER, SetWindowPos,
-    WM_SYSCOMMAND, WS_EX_TOPMOST,
+    GWL_EXSTYLE, GWL_STYLE, GetForegroundWindow, GetShellWindow, GetWindowLongW, GetWindowRect,
+    HWND_TOPMOST, IsIconic, IsZoomed, PostMessageW, SC_CLOSE, SC_MAXIMIZE, SC_MINIMIZE,
+    SC_MONITORPOWER, SC_RESTORE, SWP_ASYNCWINDOWPOS, SWP_NOACTIVATE, SWP_NOMOVE, SWP_NOSIZE,
+    SWP_NOZORDER, SetWindowPos, WM_SYSCOMMAND, WS_EX_TOPMOST, WS_THICKFRAME,
 };
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -39,6 +39,7 @@ pub enum WindowsAction {
     ShowDesktop,
     Overview,
     AppLauncher,
+    ClipboardHistory,
     ScreenOff,
     Lock,
 }
@@ -57,7 +58,6 @@ pub fn resolve(name: &str) -> Option<SystemAction> {
     let keys = match name {
         "tileWindowLeft" => Some("Meta+ArrowLeft".to_owned()),
         "tileWindowRight" => Some("Meta+ArrowRight".to_owned()),
-        "showClipboardHistory" => Some("Meta+KeyV".to_owned()),
         _ => slot("activateTaskManagerEntry")
             .filter(|n| *n <= 10)
             .map(|n| format!("Meta+Digit{}", n % 10)),
@@ -79,6 +79,7 @@ pub fn resolve(name: &str) -> Option<SystemAction> {
         "showDesktop" => WindowsAction::ShowDesktop,
         "showOverview" => WindowsAction::Overview,
         "showAppLauncher" => WindowsAction::AppLauncher,
+        "showClipboardHistory" => WindowsAction::ClipboardHistory,
         "turnOffScreen" => WindowsAction::ScreenOff,
         "lockSession" => WindowsAction::Lock,
         _ => return None,
@@ -209,7 +210,11 @@ fn toggle_maximize_axis(
     label: &str,
 ) -> Result<(), String> {
     let window = app_window()?;
-    if unsafe { IsZoomed(window) }.as_bool() {
+    let style = unsafe { GetWindowLongW(window, GWL_STYLE) } as u32;
+    if unsafe { IsZoomed(window) }.as_bool()
+        || unsafe { IsIconic(window) }.as_bool()
+        || style & WS_THICKFRAME.0 == 0
+    {
         return Ok(());
     }
     let (rect, visible, work, monitor) = window_and_work_area(window)?;
@@ -421,6 +426,9 @@ pub(super) fn run(action: WindowsAction, generation: u64) -> Result<(), String> 
         }
         WindowsAction::AppLauncher => {
             super::input::shortcut(&[KeyCode::KEY_LEFTCTRL], KeyCode::KEY_ESC)
+        }
+        WindowsAction::ClipboardHistory => {
+            super::input::shortcut(&[KeyCode::KEY_LEFTMETA], KeyCode::KEY_V)
         }
         WindowsAction::ScreenOff => turn_off_screen(generation),
     }

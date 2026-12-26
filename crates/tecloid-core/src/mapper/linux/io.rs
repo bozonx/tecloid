@@ -1281,6 +1281,9 @@ fn run_sys_action(action: &SystemAction) {
             call_dbus(call);
         }
         SystemAction::Process(process) => super::super::commands::spawn_system(process.clone()),
+        SystemAction::DetachedProcess(process) => {
+            super::super::commands::spawn_detached(process.clone())
+        }
         SystemAction::X11(action) => {
             if matches!(action, crate::platform::x11::X11Action::TurnOffScreen) {
                 let action = *action;
