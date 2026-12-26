@@ -35,6 +35,7 @@ for (const count of [1, 2, 4]) {
     }));
     const context = vm.createContext({
         Extension: class {},
+        Main: {modalCount: 0, overview: {visible: false}},
         global: {
             display: {focus_window: window},
             workspace_manager: {
@@ -59,7 +60,8 @@ for (const count of [1, 2, 4]) {
     assert.throws(() => context.bridge._action('moveWindowToPreviousDesktop'), /all workspaces/);
 }
 '''
-        subprocess.run(["node", "-e", script, str(extension)], check=True, capture_output=True, text=True)
+        result = subprocess.run(["node", "-e", script, str(extension)], capture_output=True, text=True)
+        self.assertEqual(result.returncode, 0, result.stderr)
 
     def test_clipboard_changed_signal_emits_only_for_non_null_clipboard_owner(self):
         extension = Path(__file__).resolve().parents[4] / "crates/tecloid-core/assets/gnome-extension/tecloid@bozonx.dev/extension.js"
