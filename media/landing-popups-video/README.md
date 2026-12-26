@@ -4,7 +4,7 @@ Source assets and rebuild script for the 7.5s 16:9 dark-theme looping demo video
 
 ## Contents
 
-- `build_video.py` — renders all UI assets from Tecloid's dark-theme tokens (`apps/slint-shell/ui/theme.slint`) and real `Left Hand Control` data (`crates/tecloid-core/assets/lhc1.json`), composites 60 fps frames, and encodes MP4 + WebM + poster WebP via `ffmpeg`.
+- `build_video.py` — renders all UI assets from Tecloid's dark-theme tokens (`apps/slint-shell/ui/theme.slint`) and real `Left Hand Control` data (`crates/tecloid-core/assets/lhc1.tecloid-keymap`), composites 60 fps frames, and encodes MP4 + WebM + poster WebP via `ffmpeg`.
 - `assets/` — saved standalone PNG assets:
   - `bg-glass.png` — 1280×720 glassy vector abstract dark background
   - `emoji-popup.png`, `emoji-popup-press.png` — 5×3 Emoji (`Chat` 2/2) popup

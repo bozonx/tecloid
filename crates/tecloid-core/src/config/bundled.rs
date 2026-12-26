@@ -2,7 +2,7 @@
 //!
 //! Each one is a keymap file in `assets/`, in the same format as the user
 //! library; `meta.name` supplies its display name and the default name of a
-//! new copy, falling back to the file name (without `.json`).
+//! new copy, falling back to the file name (without `.tecloid-keymap`).
 
 use super::{keymap_file, model::KeymapPreset};
 
@@ -18,7 +18,7 @@ macro_rules! bundled {
         &[$(BundledKeymap {
             name: $name,
             doc_slug: bundled!(@opt $($doc_slug)?),
-            text: include_str!(concat!("../../assets/", $name, ".json")),
+            text: include_str!(concat!("../../assets/", $name, ".tecloid-keymap")),
         }),*]
     };
     (@opt $slug:literal) => { Some($slug) };
