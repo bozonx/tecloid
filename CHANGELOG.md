@@ -6,6 +6,13 @@ New entries go under `[Unreleased]`; `cargo release` turns it into a dated versi
 
 ## [Unreleased]
 - Changed user keymap files (library storage, import, and export) to use the `.tecloid-keymap` extension instead of `.json`. The on-disk `config.json` and keymap file formats are now frozen starting from `0.8.0`.
+- Fixed system action wrappers across KDE, GNOME, X11/Cinnamon, and Windows:
+  - Fixed inverted `kde:` shortcut picker filtering so desktops 1–10 are no longer duplicated alongside `sys:` actions while desktops 11–20 remain available, enforced KDE (1–20 desktops, 1–4 layouts) and GNOME (1–20 desktops, 1–10 layouts) slot limits, and checked KDE `setLayout` failures.
+  - Added a 500 ms release delay (with deduplication and stop cancellation) for `sys:turnOffScreen` on Linux (KDE, GNOME, X11) and switched Windows `sys:turnOffScreen` off `HWND_BROADCAST` so key release does not immediately wake the display.
+  - Fixed GNOME extension boundary actions (`switchToNextDesktop`/`PreviousDesktop`, `moveWindowToNextScreen`/`PreviousScreen`) to be no-ops instead of reporting errors, made `showAppLauncher` toggle the app grid, propagated `turnOffScreen` D-Bus errors, and fell back to X11/EWMH on GNOME X11 sessions.
+  - Fixed X11 `maximizeWindow` toggling partially maximized windows, cached Cinnamon's layout D-Bus connection with a timeout and range check, added stale-job expiry and transport-only reconnects to the X11 worker, and stopped resolving desktop actions in TTY sessions.
+  - Moved Windows system actions off the mapper loop onto a dedicated worker thread, removed misleading `tileWindowTop`/`tileWindowBottom` bindings on Windows (`Win+Up`/`Down` maximize/minimize), fixed `maximizeWindowVertically` on maximized windows and DPI/borderless handling in `maximizeWindowHorizontally`, targeted UWP child windows for `switchToKeyboardLayoutN`, and added a 1 ms tap gap to synthetic Windows system shortcuts.
+  - Fixed `sys:` edit shortcuts (`sys:undo`, `sys:copy`, etc.) to respect right-side Ctrl/Shift and temporarily release unwanted held Shift/Ctrl, validated `[Desktop Action]` groups for `DBusActivatable` `xdg:` entries, and reported system process action failures as mapper action errors.
 
 ## [0.7.0] - 2026-12-25
 - Added keymap import (**Import** menu button to import from a `.json` file or paste JSON) and export (in each keymap card's actions menu) in the Keymap Library.

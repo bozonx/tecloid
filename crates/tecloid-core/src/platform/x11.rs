@@ -74,12 +74,57 @@ pub struct Display {
 
 /// `_NET_*` source indication: a pager or other tool acting for the user.
 const SOURCE_PAGER: u32 = 2;
-/// `_NET_WM_STATE` toggle.
+/// `_NET_WM_STATE` operations.
+const STATE_REMOVE: u32 = 0;
+const STATE_ADD: u32 = 1;
 const STATE_TOGGLE: u32 = 2;
 /// ICCCM `IconicState` for `WM_CHANGE_STATE`.
 const ICONIC_STATE: u32 = 3;
 /// XKB supports at most four groups.
 pub const MAX_GROUPS: u32 = 4;
+/// Timeout for Cinnamon D-Bus layout switching inside the X11 worker.
+const CINNAMON_DBUS_TIMEOUT: std::time::Duration = std::time::Duration::from_secs(2);
+
+/// Failure of an [`X11Action`], distinguishing connection errors from logical
+/// rejections (no active window, desktop out of range, etc.).
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct ActionError {
+    pub message: String,
+    pub disconnect: bool,
+}
+
+impl ActionError {
+    fn logical(message: impl Into<String>) -> Self {
+        Self {
+            message: message.into(),
+            disconnect: false,
+        }
+    }
+
+    fn transport(message: impl Into<String>) -> Self {
+        Self {
+            message: message.into(),
+            disconnect: true,
+        }
+    }
+}
+
+impl From<String> for ActionError {
+    fn from(message: String) -> Self {
+        Self::transport(message)
+    }
+}
+
+fn cinnamon_bus() -> Result<&'static zbus::blocking::Connection, String> {
+    static BUS: std::sync::OnceLock<zbus::blocking::Connection> = std::sync::OnceLock::new();
+    if let Some(bus) = BUS.get() {
+        return Ok(bus);
+    }
+    let bus = zbus::blocking::connection::Builder::session()
+        .and_then(|builder| builder.method_timeout(CINNAMON_DBUS_TIMEOUT).build())
+        .map_err(err)?;
+    Ok(BUS.get_or_init(|| bus))
+}
 
 fn err(error: impl std::fmt::Display) -> String {
     format!("X11: {error}")
@@ -211,19 +256,23 @@ impl Display {
             .map(u64::from))
     }
 
-    pub fn window_has_fullscreen_hint(&self, window: Window) -> Result<bool, String> {
+    fn window_states(&self, window: Window) -> Result<Vec<u32>, String> {
         let state_atom = self.atom("_NET_WM_STATE")?;
-        let fullscreen_atom = self.atom("_NET_WM_STATE_FULLSCREEN")?;
         let reply = self
             .conn
             .get_property(false, window, state_atom, AtomEnum::ATOM, 0, 256)
             .map_err(err)?
             .reply()
             .map_err(err)?;
-        if reply
+        Ok(reply
             .value32()
-            .is_some_and(|mut atoms| atoms.any(|atom| atom == fullscreen_atom))
-        {
+            .map(|atoms| atoms.collect())
+            .unwrap_or_default())
+    }
+
+    pub fn window_has_fullscreen_hint(&self, window: Window) -> Result<bool, String> {
+        let fullscreen_atom = self.atom("_NET_WM_STATE_FULLSCREEN")?;
+        if self.window_states(window)?.contains(&fullscreen_atom) {
             return Ok(true);
         }
         Ok(self.cardinal(window, "_NET_WM_BYPASS_COMPOSITOR", AtomEnum::CARDINAL)? == Some(1))
@@ -426,15 +475,15 @@ impl Display {
         Ok((current, count))
     }
 
-    fn checked_desktop(&self, index: u32) -> Result<u32, String> {
+    fn checked_desktop(&self, index: u32) -> Result<u32, ActionError> {
         let (_, count) = self.desktops()?;
         if index < count {
             Ok(index)
         } else {
-            Err(format!(
+            Err(ActionError::logical(format!(
                 "X11: desktop {} does not exist ({count} desktops)",
                 index + 1
-            ))
+            )))
         }
     }
 
@@ -444,70 +493,88 @@ impl Display {
         Ok(target.clamp(0, i64::from(count.max(1)) - 1) as u32)
     }
 
-    pub fn run(&self, action: X11Action) -> Result<(), String> {
+    pub fn run(&self, action: X11Action) -> Result<(), ActionError> {
         match action {
             X11Action::SwitchToDesktop(index) => {
                 let index = self.checked_desktop(index)?;
-                self.message(self.root, "_NET_CURRENT_DESKTOP", [index, 0, 0, 0, 0])
+                self.message(self.root, "_NET_CURRENT_DESKTOP", [index, 0, 0, 0, 0])?;
+                Ok(())
             }
             X11Action::SwitchDesktopBy(step) => {
                 let index = self.relative_desktop(step)?;
-                self.message(self.root, "_NET_CURRENT_DESKTOP", [index, 0, 0, 0, 0])
+                self.message(self.root, "_NET_CURRENT_DESKTOP", [index, 0, 0, 0, 0])?;
+                Ok(())
             }
             X11Action::MoveWindowToDesktop(index) => {
                 let index = self.checked_desktop(index)?;
-                let window = self.active_window()?;
-                self.message(window, "_NET_WM_DESKTOP", [index, SOURCE_PAGER, 0, 0, 0])
+                let window = self.require_active_window()?;
+                self.message(window, "_NET_WM_DESKTOP", [index, SOURCE_PAGER, 0, 0, 0])?;
+                Ok(())
             }
             X11Action::MoveWindowBy(step) => {
-                let window = self.active_window()?;
+                let window = self.require_active_window()?;
                 let (current, count) = self.desktops()?;
                 let desktop = self
                     .cardinal(window, "_NET_WM_DESKTOP", AtomEnum::CARDINAL)?
                     .unwrap_or(current);
-                let index = wrapped_desktop(desktop, count, step)?;
+                let index = wrapped_desktop(desktop, count, step).map_err(ActionError::logical)?;
                 if index == desktop {
                     return Ok(());
                 }
                 self.message(window, "_NET_WM_DESKTOP", [index, SOURCE_PAGER, 0, 0, 0])?;
                 self.message(self.root, "_NET_CURRENT_DESKTOP", [index, 0, 0, 0, 0])?;
-                self.message(window, "_NET_ACTIVE_WINDOW", [SOURCE_PAGER, 0, 0, 0, 0])
+                self.message(window, "_NET_ACTIVE_WINDOW", [SOURCE_PAGER, 0, 0, 0, 0])?;
+                Ok(())
             }
             X11Action::CloseWindow => {
-                let window = self.active_window()?;
-                self.message(window, "_NET_CLOSE_WINDOW", [0, SOURCE_PAGER, 0, 0, 0])
+                let window = self.require_active_window()?;
+                self.message(window, "_NET_CLOSE_WINDOW", [0, SOURCE_PAGER, 0, 0, 0])?;
+                Ok(())
             }
             X11Action::MinimizeWindow => {
-                let window = self.active_window()?;
-                self.message(window, "WM_CHANGE_STATE", [ICONIC_STATE, 0, 0, 0, 0])
+                let window = self.require_active_window()?;
+                self.message(window, "WM_CHANGE_STATE", [ICONIC_STATE, 0, 0, 0, 0])?;
+                Ok(())
             }
             X11Action::ToggleMaximize {
                 vertical,
                 horizontal,
             } => {
-                let window = self.active_window()?;
-                let atom = |set: bool, name| if set { self.atom(name) } else { Ok(0) };
-                let first = atom(vertical, "_NET_WM_STATE_MAXIMIZED_VERT")?;
-                let second = atom(horizontal, "_NET_WM_STATE_MAXIMIZED_HORZ")?;
-                let (first, second) = if first == 0 {
-                    (second, 0)
-                } else {
-                    (first, second)
+                let window = self.require_active_window()?;
+                let vert_atom = self.atom("_NET_WM_STATE_MAXIMIZED_VERT")?;
+                let horz_atom = self.atom("_NET_WM_STATE_MAXIMIZED_HORZ")?;
+                let (op, first, second) = match (vertical, horizontal) {
+                    (true, true) => {
+                        // Toggling both flags on a half-maximized window would
+                        // invert its axes instead of maximizing it fully.
+                        let states = self.window_states(window)?;
+                        let both = states.contains(&vert_atom) && states.contains(&horz_atom);
+                        (
+                            if both { STATE_REMOVE } else { STATE_ADD },
+                            vert_atom,
+                            horz_atom,
+                        )
+                    }
+                    (true, false) => (STATE_TOGGLE, vert_atom, 0),
+                    (false, true) => (STATE_TOGGLE, horz_atom, 0),
+                    (false, false) => return Ok(()),
                 };
                 self.message(
                     window,
                     "_NET_WM_STATE",
-                    [STATE_TOGGLE, first, second, SOURCE_PAGER, 0],
-                )
+                    [op, first, second, SOURCE_PAGER, 0],
+                )?;
+                Ok(())
             }
             X11Action::ToggleKeepAbove => {
-                let window = self.active_window()?;
+                let window = self.require_active_window()?;
                 let above = self.atom("_NET_WM_STATE_ABOVE")?;
                 self.message(
                     window,
                     "_NET_WM_STATE",
                     [STATE_TOGGLE, above, 0, SOURCE_PAGER, 0],
-                )
+                )?;
+                Ok(())
             }
             X11Action::ToggleShowDesktop => {
                 let showing = self
@@ -517,11 +584,17 @@ impl Display {
                     self.root,
                     "_NET_SHOWING_DESKTOP",
                     [u32::from(showing == 0), 0, 0, 0, 0],
-                )
+                )?;
+                Ok(())
             }
-            X11Action::TurnOffScreen => self.turn_off_screen(),
-            X11Action::SwitchLayout(group) => self.lock_group(group),
+            X11Action::TurnOffScreen => self.turn_off_screen().map_err(ActionError::from),
+            X11Action::SwitchLayout(group) => self.lock_group_checked(group),
         }
+    }
+
+    fn require_active_window(&self) -> Result<Window, ActionError> {
+        self.active_window_opt()?
+            .ok_or_else(|| ActionError::logical("X11: no active window"))
     }
 
     fn require_xkb(&self) -> Result<(), String> {
@@ -547,13 +620,23 @@ impl Display {
     /// Lock the core keyboard to group `group` (zero-based). Desktop
     /// indicators follow the XKB state, so no desktop API is needed.
     pub fn lock_group(&self, group: u32) -> Result<(), String> {
-        self.require_xkb()?;
-        if group < MAX_GROUPS
-            && crate::platform::linux::detect().desktop == crate::platform::linux::Desktop::Cinnamon
-        {
+        self.lock_group_checked(group)
+            .map_err(|error| error.message)
+    }
+
+    fn lock_group_checked(&self, group: u32) -> Result<(), ActionError> {
+        self.require_xkb().map_err(ActionError::logical)?;
+        let layouts = self.layouts()?;
+        if group >= MAX_GROUPS || (!layouts.is_empty() && group as usize >= layouts.len()) {
+            return Err(ActionError::logical(format!(
+                "X11: keyboard layout {} is not configured",
+                group + 1
+            )));
+        }
+        if crate::platform::linux::detect().desktop == crate::platform::linux::Desktop::Cinnamon {
             // Muffin owns the locked group on Cinnamon 6.6 and restores it
             // after external XKB requests. Older versions use XKB directly.
-            let bus = zbus::blocking::Connection::session().map_err(err)?;
+            let bus = cinnamon_bus().map_err(ActionError::logical)?;
             match bus.call_method(
                 Some("org.Cinnamon"),
                 "/org/Cinnamon",
@@ -564,15 +647,8 @@ impl Display {
                 Ok(_) => return Ok(()),
                 Err(zbus::Error::MethodError(name, _, _))
                     if name.as_str() == "org.freedesktop.DBus.Error.UnknownMethod" => {}
-                Err(error) => return Err(err(error)),
+                Err(error) => return Err(ActionError::logical(err(error))),
             }
-        }
-        let layouts = self.layouts()?;
-        if group >= MAX_GROUPS || (!layouts.is_empty() && group as usize >= layouts.len()) {
-            return Err(format!(
-                "X11: keyboard layout {} is not configured",
-                group + 1
-            ));
         }
         self.conn
             .xkb_latch_lock_state(
@@ -587,7 +663,8 @@ impl Display {
             )
             .map_err(err)?
             .check()
-            .map_err(err)
+            .map_err(err)?;
+        Ok(())
     }
 
     /// Configured `(layout, variant)` pairs in group order.

@@ -1235,19 +1235,55 @@ pub(super) fn flush_out_tracked_virt(
     flush_out_tracked(&mut sink, &mut effects, buf)
 }
 
+/// Delay before turning off the display so releasing the bound key or layer
+/// modifier does not wake the monitor again at once.
+const SCREEN_OFF_DELAY: Duration = Duration::from_millis(500);
+
+fn schedule_screen_off(action: impl FnOnce() + Send + 'static) {
+    use std::sync::atomic::AtomicBool;
+    static PENDING: AtomicBool = AtomicBool::new(false);
+    if PENDING.swap(true, Ordering::AcqRel) {
+        return;
+    }
+    let generation = DBUS_GENERATION.load(Ordering::SeqCst);
+    let spawned = thread::Builder::new()
+        .name("tecloid-screen-off".into())
+        .spawn(move || {
+            thread::sleep(SCREEN_OFF_DELAY);
+            PENDING.store(false, Ordering::Release);
+            if generation == DBUS_GENERATION.load(Ordering::SeqCst) {
+                action();
+            }
+        });
+    if let Err(error) = spawned {
+        PENDING.store(false, Ordering::Release);
+        report_action_failure(format!("Screen off failed: {error}"));
+    }
+}
+
 /// Dispatch a resolved system action on the current OS/DE.
 fn run_sys_action(action: &SystemAction) {
     match action {
         // Emitted through the output sink.
         SystemAction::Edit(_) | SystemAction::Keys(_) => {}
         SystemAction::Dbus(call) => {
+            if call.is_turn_off_screen() {
+                let call = call.clone();
+                schedule_screen_off(move || call_dbus(&call));
+                return;
+            }
             if let Some(index) = call.layout_switch_index() {
                 crate::keyboard_layout::anticipate_layout_index(index);
             }
             call_dbus(call);
         }
-        SystemAction::Process(process) => super::super::commands::spawn(process.clone()),
+        SystemAction::Process(process) => super::super::commands::spawn_system(process.clone()),
         SystemAction::X11(action) => {
+            if matches!(action, crate::platform::x11::X11Action::TurnOffScreen) {
+                let action = *action;
+                schedule_screen_off(move || run_x11(action));
+                return;
+            }
             if let crate::platform::x11::X11Action::SwitchLayout(group) = *action {
                 crate::keyboard_layout::anticipate_layout_index(group);
             }
@@ -1259,19 +1295,33 @@ fn run_sys_action(action: &SystemAction) {
     }
 }
 
+/// One queued X11 action with the generation and time it was queued at.
+struct X11Job {
+    action: crate::platform::x11::X11Action,
+    generation: u64,
+    queued: Instant,
+}
+
 /// Queue an X11 request on the `tecloid-x11` worker, which keeps one
 /// display connection, so a slow X server never blocks the input loop.
 fn run_x11(action: crate::platform::x11::X11Action) {
-    static TX: OnceLock<mpsc::SyncSender<(crate::platform::x11::X11Action, u64)>> = OnceLock::new();
+    static TX: OnceLock<mpsc::SyncSender<X11Job>> = OnceLock::new();
     let tx = TX.get_or_init(|| {
-        let (tx, rx) = mpsc::sync_channel::<(crate::platform::x11::X11Action, u64)>(WORKER_QUEUE);
+        let (tx, rx) = mpsc::sync_channel::<X11Job>(WORKER_QUEUE);
         let spawned = thread::Builder::new()
             .name("tecloid-x11".into())
             .spawn(move || {
                 let mut display = None;
-                for (action, generation) in rx {
+                for job in rx {
+                    let action = job.action;
                     // Same rule as D-Bus jobs: nothing runs after the mapper stops.
-                    if generation != DBUS_GENERATION.load(Ordering::SeqCst) {
+                    if job.generation != DBUS_GENERATION.load(Ordering::SeqCst) {
+                        continue;
+                    }
+                    if job.queued.elapsed() > DBUS_JOB_MAX_AGE {
+                        report_action_failure(format!(
+                            "{action:?} skipped: queued too long behind a slow system action"
+                        ));
                         continue;
                     }
                     if display.is_none() {
@@ -1288,12 +1338,15 @@ fn run_x11(action: crate::platform::x11::X11Action) {
                             log::debug!("[mapper] x11 {action:?}");
                         }
                         Err(error) => {
-                            // A lost connection is reopened for the next request.
-                            display = None;
+                            // Only reopen on transport errors; logical rejections
+                            // (missing desktop, no active window) keep the display.
+                            if error.disconnect {
+                                display = None;
+                            }
                             if matches!(action, crate::platform::x11::X11Action::SwitchLayout(_)) {
                                 super::super::refresh_layout();
                             }
-                            report_action_failure(format!("{action:?}: {error}"));
+                            report_action_failure(format!("{action:?}: {}", error.message));
                         }
                     }
                 }
@@ -1304,7 +1357,11 @@ fn run_x11(action: crate::platform::x11::X11Action) {
         tx
     });
     if tx
-        .try_send((action, DBUS_GENERATION.load(Ordering::SeqCst)))
+        .try_send(X11Job {
+            action,
+            generation: DBUS_GENERATION.load(Ordering::SeqCst),
+            queued: Instant::now(),
+        })
         .is_err()
     {
         report_action_failure(format!(
@@ -1408,7 +1465,7 @@ impl DbusTransport for SessionBus {
                 conn
             }
         };
-        dispatch_dbus_call(&conn, call).map_err(|e| {
+        let reply = dispatch_dbus_call(&conn, call).map_err(|e| {
             // Method-level errors keep the connection; anything else
             // (transport, serialization, timeout) forces a reconnect.
             let reconnect = !matches!(e, zbus::Error::MethodError(..));
@@ -1419,7 +1476,17 @@ impl DbusTransport for SessionBus {
                 message: format!("{}.{} failed: {e}", call.destination, call.method),
                 reconnect,
             }
-        })
+        })?;
+        // KDE's `org.kde.KeyboardLayouts.setLayout(u32) -> bool` returns false
+        // when the requested layout index is not configured.
+        if call.is_kde_set_layout() && reply.body().deserialize::<bool>().ok() == Some(false) {
+            let slot = call.layout_switch_index().map_or(0, |index| index + 1);
+            return Err(DbusFailure {
+                message: format!("KDE keyboard layout {slot} is not configured"),
+                reconnect: false,
+            });
+        }
+        Ok(())
     }
 }
 
@@ -1478,18 +1545,20 @@ fn report_action_failure(error: String) {
     crate::events::emit(crate::events::CoreEvent::MapperActionFailed(error));
 }
 
-fn dispatch_dbus_call(conn: &zbus::blocking::Connection, call: &DbusCall) -> zbus::Result<()> {
+fn dispatch_dbus_call(
+    conn: &zbus::blocking::Connection,
+    call: &DbusCall,
+) -> zbus::Result<zbus::Message> {
     use zbus::zvariant::StructureBuilder;
 
     if call.args.is_empty() {
-        conn.call_method(
+        return conn.call_method(
             Some(call.destination.as_str()),
             call.path.as_str(),
             call.interface.as_deref(),
             call.method.as_str(),
             &(),
-        )?;
-        return Ok(());
+        );
     }
     let mut b = StructureBuilder::new();
     for a in &call.args {
@@ -1511,8 +1580,7 @@ fn dispatch_dbus_call(conn: &zbus::blocking::Connection, call: &DbusCall) -> zbu
         call.interface.as_deref(),
         call.method.as_str(),
         &body,
-    )?;
-    Ok(())
+    )
 }
 
 #[cfg(test)]

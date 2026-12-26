@@ -127,5 +127,6 @@ When typing text or emoji through the portal input method, the Remote Desktop po
 - Remappings don't work on the sign-in or lock screens, the `Ctrl+Alt+Del` screen, or User Account Control (UAC) prompts on the secure desktop. When Tecloid isn't running as administrator, Windows blocks it from sending remapped keys and text to elevated apps
 - Tecloid passes through keyboard and mouse events that Windows marks as programmatically generated (including input from automation tools) without remapping them
 - You can switch to the next or previous virtual desktop, but Windows doesn't let you jump to a specific virtual desktop or move an app between virtual desktops
+- Tiling a window to the top or bottom edge (`sys:tileWindowTop`, `sys:tileWindowBottom`) isn't available on Windows
 
 If you run into an unlisted issue, please [open an issue](https://github.com/bozonx/tecloid/issues).

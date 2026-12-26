@@ -101,6 +101,25 @@ impl DbusCall {
         self.layout_switch_index().is_some()
     }
 
+    /// Whether this call is KDE's `org.kde.KeyboardLayouts.setLayout(u32) -> bool`.
+    pub fn is_kde_set_layout(&self) -> bool {
+        use crate::platform::dbus;
+        self.destination == dbus::KEYBOARD_SERVICE && self.method == dbus::KEYBOARD_SET_LAYOUT
+    }
+
+    /// Whether this call turns off the monitor and should wait briefly so
+    /// releasing the bound key does not wake the display at once.
+    pub fn is_turn_off_screen(&self) -> bool {
+        use crate::platform::{dbus, gnome};
+        (self.destination == dbus::KGLOBALACCEL_SERVICE
+            && self.method == "invokeShortcut"
+            && matches!(self.args.as_slice(), [DbusArg::Str(s)] if s == "Turn Off Screen"))
+            || (self.destination == gnome::SERVICE
+                && self.path == gnome::PATH
+                && self.method == "Action"
+                && matches!(self.args.as_slice(), [DbusArg::Str(s)] if s == "turnOffScreen"))
+    }
+
     /// Whether the call can take keyboard focus away from the current window
     /// (switching desktops/windows/overview/launcher/taskbar, closing or
     /// minimizing the window, locking, or activating another application).
@@ -246,8 +265,8 @@ pub fn resolve(name: &str) -> Option<SystemAction> {
     }
     #[cfg(target_os = "linux")]
     {
-        use crate::platform::linux::detect;
-        resolve_for_desktop(name, &detect().desktop)
+        let session = crate::platform::linux::detect();
+        resolve_for_session(name, &session.desktop, session.session_type)
     }
     #[cfg(target_os = "windows")]
     {
@@ -351,25 +370,36 @@ fn kde_shortcut(id: &str) -> Option<SystemAction> {
     Some(kde::invoke_shortcut(component, shortcut))
 }
 
-#[cfg(target_os = "linux")]
+#[cfg(all(test, target_os = "linux"))]
 fn resolve_for_desktop(
     name: &str,
     desktop: &crate::platform::linux::Desktop,
 ) -> Option<SystemAction> {
-    if !is_known(name) {
+    resolve_for_session(name, desktop, crate::platform::linux::detect().session_type)
+}
+
+#[cfg(target_os = "linux")]
+fn resolve_for_session(
+    name: &str,
+    desktop: &crate::platform::linux::Desktop,
+    session_type: crate::platform::linux::SessionType,
+) -> Option<SystemAction> {
+    use crate::platform::linux::{Desktop, SessionType};
+    if !is_known(name) || session_type == SessionType::Tty {
         return None;
     }
 
-    use crate::platform::linux::Desktop;
     let action = match desktop {
         Desktop::Kde => kde::resolve(name),
-        Desktop::Gnome => gnome::resolve(name),
+        // GNOME Shell extension is Wayland-only; GNOME Flashback / X11 falls
+        // back to EWMH.
+        Desktop::Gnome if session_type != SessionType::X11 => gnome::resolve(name),
         Desktop::Sway => sway::resolve(name),
         // Under Wayland `DISPLAY` is XWayland, which cannot act on the
         // compositor's windows.
-        _ if !x11_session() => None,
+        _ if session_type != SessionType::X11 => None,
         Desktop::Cinnamon => cinnamon::resolve(name),
-        // Xfce, MATE, Unknown, …: any EWMH window manager.
+        // Xfce, MATE, GNOME Flashback, Unknown, …: any EWMH window manager.
         _ => x11_generic::resolve(name),
     };
     action.or_else(|| default_fallback(name))
@@ -385,14 +415,6 @@ fn default_fallback(name: &str) -> Option<SystemAction> {
         }
         _ => None,
     }
-}
-
-#[cfg(target_os = "linux")]
-fn x11_session() -> bool {
-    matches!(
-        crate::platform::linux::detect().session_type,
-        crate::platform::linux::SessionType::X11
-    )
 }
 
 // --- KDE Plasma -------------------------------------------------------------
@@ -430,6 +452,10 @@ mod kde {
 
     /// Task manager entries Plasma registers global shortcuts for.
     pub(super) const TASK_MANAGER_ENTRIES: u32 = 10;
+    /// Virtual desktops KWin registers global shortcuts for.
+    const MAX_DESKTOPS: u32 = 20;
+    /// XKB supports at most four keyboard layout groups.
+    const MAX_LAYOUTS: u32 = 4;
 
     pub(super) fn task_manager_entry(n: u32) -> String {
         format!("activate task manager entry {n}")
@@ -454,23 +480,27 @@ mod kde {
         // as every other window action, instead of the legacy
         // org.kde.KWin.setCurrentDesktop.
         if let Some(n) = numbered("switchToDesktop") {
-            return Some(invoke_shortcut("kwin", &format!("Switch to Desktop {n}")));
+            return (n <= MAX_DESKTOPS)
+                .then(|| invoke_shortcut("kwin", &format!("Switch to Desktop {n}")));
         }
         if let Some(n) = numbered("moveWindowToDesktop") {
-            return Some(invoke_shortcut("kwin", &format!("Window to Desktop {n}")));
+            return (n <= MAX_DESKTOPS)
+                .then(|| invoke_shortcut("kwin", &format!("Window to Desktop {n}")));
         }
         if let Some(n) = numbered("activateTaskManagerEntry") {
             return (n <= TASK_MANAGER_ENTRIES)
                 .then(|| invoke_shortcut("plasmashell", &task_manager_entry(n)));
         }
         if let Some(n) = numbered("switchToKeyboardLayout") {
-            return Some(SystemAction::Dbus(DbusCall {
-                destination: dbus::KEYBOARD_SERVICE.into(),
-                path: dbus::KEYBOARD_LAYOUTS_PATH.into(),
-                interface: Some(dbus::KEYBOARD_LAYOUTS_INTERFACE.into()),
-                method: dbus::KEYBOARD_SET_LAYOUT.into(),
-                args: vec![DbusArg::U32(n - 1)],
-            }));
+            return (n <= MAX_LAYOUTS).then(|| {
+                SystemAction::Dbus(DbusCall {
+                    destination: dbus::KEYBOARD_SERVICE.into(),
+                    path: dbus::KEYBOARD_LAYOUTS_PATH.into(),
+                    interface: Some(dbus::KEYBOARD_LAYOUTS_INTERFACE.into()),
+                    method: dbus::KEYBOARD_SET_LAYOUT.into(),
+                    args: vec![DbusArg::U32(n - 1)],
+                })
+            });
         }
         if name == "lockSession" {
             // The freedesktop screen saver API, served by KScreenLocker.
@@ -651,26 +681,88 @@ mod linux_tests {
     }
 
     #[test]
-    fn known_ids_match_the_kde_catalog() {
-        for prefix in [
-            "switchToDesktop",
-            "moveWindowToDesktop",
-            "switchToKeyboardLayout",
-            "closeWindow",
+    fn known_ids_match_the_kde_catalog_within_kwin_and_xkb_limits() {
+        for (prefix, limit) in [
+            ("switchToDesktop", 20_u32),
+            ("moveWindowToDesktop", 20_u32),
+            ("switchToKeyboardLayout", 4_u32),
         ] {
             for n in 0..=25 {
-                let id = if prefix == "closeWindow" {
-                    prefix.to_string()
-                } else {
-                    format!("{prefix}{n}")
-                };
+                let id = format!("{prefix}{n}");
                 assert_eq!(
-                    is_known(&id),
+                    is_known(&id) && (1..=limit).contains(&n),
                     resolve_for_desktop(&id, &Desktop::Kde).is_some(),
                     "{id}"
                 );
             }
         }
+        assert!(resolve_for_desktop("closeWindow", &Desktop::Kde).is_some());
+    }
+
+    #[test]
+    fn session_type_gates_tty_and_gnome_on_x11() {
+        use super::resolve_for_session;
+        use crate::platform::linux::SessionType;
+
+        // TTY never resolves desktop actions, including fallback clipboard history.
+        for id in ["closeWindow", "showClipboardHistory", "switchToDesktop1"] {
+            assert!(
+                resolve_for_session(id, &Desktop::Unknown, SessionType::Tty).is_none(),
+                "{id} should not resolve in TTY"
+            );
+            assert!(
+                resolve_for_session(id, &Desktop::Kde, SessionType::Tty).is_none(),
+                "{id} should not resolve in TTY"
+            );
+        }
+
+        // GNOME Flashback / GNOME on X11 falls back to generic X11/EWMH instead
+        // of the Wayland-only GNOME Shell extension.
+        assert!(matches!(
+            resolve_for_session("closeWindow", &Desktop::Gnome, SessionType::X11),
+            Some(SystemAction::X11(crate::platform::x11::X11Action::CloseWindow))
+        ));
+        assert!(matches!(
+            resolve_for_session("closeWindow", &Desktop::Gnome, SessionType::Wayland),
+            Some(SystemAction::Dbus(call)) if call.destination == "org.gnome.Shell"
+        ));
+
+        // GNOME slot limits match extension.js (20 desktops, 10 layouts).
+        assert!(resolve_for_session("switchToDesktop20", &Desktop::Gnome, SessionType::Wayland).is_some());
+        assert!(resolve_for_session("switchToDesktop21", &Desktop::Gnome, SessionType::Wayland).is_none());
+        assert!(resolve_for_session("moveWindowToDesktop20", &Desktop::Gnome, SessionType::Wayland).is_some());
+        assert!(resolve_for_session("moveWindowToDesktop21", &Desktop::Gnome, SessionType::Wayland).is_none());
+        assert!(resolve_for_session("switchToKeyboardLayout10", &Desktop::Gnome, SessionType::Wayland).is_some());
+        assert!(resolve_for_session("switchToKeyboardLayout11", &Desktop::Gnome, SessionType::Wayland).is_none());
+    }
+
+    #[test]
+    fn dbus_call_helpers_detect_turn_off_screen_and_kde_set_layout() {
+        use super::resolve_for_session;
+        use crate::platform::linux::SessionType;
+
+        let Some(SystemAction::Dbus(kde_off)) =
+            resolve_for_session("turnOffScreen", &Desktop::Kde, SessionType::Wayland)
+        else {
+            panic!("KDE turnOffScreen should resolve to Dbus");
+        };
+        assert!(kde_off.is_turn_off_screen());
+        assert!(!kde_off.is_kde_set_layout());
+
+        let Some(SystemAction::Dbus(gnome_off)) =
+            resolve_for_session("turnOffScreen", &Desktop::Gnome, SessionType::Wayland)
+        else {
+            panic!("GNOME turnOffScreen should resolve to Dbus");
+        };
+        assert!(gnome_off.is_turn_off_screen());
+
+        let Some(SystemAction::Dbus(kde_layout)) =
+            resolve_for_session("switchToKeyboardLayout2", &Desktop::Kde, SessionType::Wayland)
+        else {
+            panic!("KDE switchToKeyboardLayout2 should resolve to Dbus");
+        };
+        assert!(kde_layout.is_kde_set_layout());
+        assert!(!kde_layout.is_turn_off_screen());
     }
     #[test]
     fn gnome_actions_use_only_the_fixed_bridge_api() {
@@ -924,11 +1016,17 @@ mod linux_tests {
 mod gnome {
     use super::{DbusArg, DbusCall, SystemAction};
 
+    /// Matches the limits enforced by `extension.js`.
+    const MAX_DESKTOPS: u32 = 20;
+    const MAX_LAYOUTS: u32 = 10;
+
     pub fn resolve(name: &str) -> Option<SystemAction> {
+        let numbered = |prefix: &str| {
+            name.strip_prefix(prefix)
+                .and_then(crate::config::actions::slot_number)
+        };
         // Mutter's default keybindings: the extension has no API for these.
-        let task_entry = name
-            .strip_prefix("activateTaskManagerEntry")
-            .and_then(crate::config::actions::slot_number);
+        let task_entry = numbered("activateTaskManagerEntry");
         let keys = match name {
             "tileWindowLeft" => Some("Meta+ArrowLeft".to_owned()),
             "tileWindowRight" => Some("Meta+ArrowRight".to_owned()),
@@ -938,6 +1036,12 @@ mod gnome {
         };
         if let Some(keys) = keys {
             return crate::mapper::action::parse_action(&keys).map(SystemAction::Keys);
+        }
+        if numbered("switchToDesktop").is_some_and(|n| n > MAX_DESKTOPS)
+            || numbered("moveWindowToDesktop").is_some_and(|n| n > MAX_DESKTOPS)
+            || numbered("switchToKeyboardLayout").is_some_and(|n| n > MAX_LAYOUTS)
+        {
+            return None;
         }
         // GNOME has no "show desktop" mode, top/bottom tiling or clipboard
         // history.

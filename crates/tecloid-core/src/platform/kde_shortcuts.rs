@@ -4,7 +4,7 @@
 //! The list leaves out what cannot run or is offered elsewhere: components
 //! of applications that are not running (stale entries in
 //! `kglobalshortcutsrc`), shortcuts a plain `sys:` action already runs, and
-//! desktop-numbered shortcuts above the `sys:` range.
+//! desktop-numbered shortcuts already covered by the `sys:` picker range.
 
 use super::dbus;
 use zbus::blocking::{Connection, Proxy};
@@ -148,7 +148,7 @@ fn offered(component: &str, name: &str) -> bool {
         .iter()
         .find_map(|prefix| name.strip_prefix(prefix))
         .and_then(|n| n.parse::<u32>().ok())
-        .is_none_or(|n| n <= crate::config::actions::SYSTEM_PICKER_COUNT)
+        .is_none_or(|n| n > crate::config::actions::SYSTEM_PICKER_COUNT)
 }
 
 #[cfg(test)]
@@ -156,13 +156,14 @@ mod tests {
     use super::*;
 
     #[test]
-    fn filters_duplicates_and_desktops_above_ten() {
+    fn filters_duplicates_and_desktops_covered_by_sys_picker() {
         assert!(!offered("kwin", "Window Close"));
         assert!(!offered("ksmserver", "Lock Session"));
         assert!(!offered("org_kde_powerdevil", "Turn Off Screen"));
-        assert!(offered("kwin", "Switch to Desktop 10"));
-        assert!(!offered("kwin", "Switch to Desktop 11"));
-        assert!(!offered("kwin", "Window to Desktop 20"));
+        assert!(!offered("kwin", "Switch to Desktop 1"));
+        assert!(!offered("kwin", "Switch to Desktop 10"));
+        assert!(offered("kwin", "Switch to Desktop 11"));
+        assert!(offered("kwin", "Window to Desktop 20"));
         assert!(offered("kwin", "Window Fullscreen"));
         assert!(!offered("plasmashell", "activate task manager entry 10"));
         assert!(!offered("kwin", "Window Quick Tile Left"));

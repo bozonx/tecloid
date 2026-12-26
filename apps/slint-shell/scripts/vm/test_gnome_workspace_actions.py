@@ -142,6 +142,73 @@ assert.equal([...handlers.values()].filter(h => h.name === 'owner-changed').leng
 '''
         subprocess.run(["node", "-e", script, str(extension)], check=True, capture_output=True, text=True)
 
+    def test_boundary_noops_and_app_launcher_toggle(self):
+        extension = Path(__file__).resolve().parents[4] / "crates/tecloid-core/assets/gnome-extension/tecloid@bozonx.dev/extension.js"
+        script = r'''
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const vm = require('node:vm');
+const source = fs.readFileSync(process.argv[1], 'utf8')
+    .replace(/^import .*;$/gm, '')
+    .replace('export default class Bridge', 'class Bridge');
+
+let activated = [];
+let movedMonitors = [];
+let overviewCalls = [];
+const overview = {
+    visible: false,
+    dash: {showAppsButton: {checked: false}},
+    showApps() { overviewCalls.push('showApps'); this.visible = true; this.dash.showAppsButton.checked = true; },
+    hide() { overviewCalls.push('hide'); this.visible = false; this.dash.showAppsButton.checked = false; },
+    toggle() { overviewCalls.push('toggle'); this.visible = !this.visible; },
+};
+const workspaces = [
+    {activate: ts => activated.push([0, ts])},
+    {activate: ts => activated.push([1, ts])},
+];
+let activeWorkspace = 0;
+const window = {
+    get_monitor: () => 0,
+    move_to_monitor: m => movedMonitors.push(m),
+};
+const context = vm.createContext({
+    Extension: class {},
+    Main: {overview},
+    global: {
+        display: {
+            focus_window: window,
+            get_n_monitors: () => 1,
+        },
+        workspace_manager: {
+            get_active_workspace_index: () => activeWorkspace,
+            get_workspace_by_index: id => workspaces[id] ?? null,
+        },
+        get_current_time: () => 42,
+    },
+});
+vm.runInContext(source + '\nthis.bridge = new Bridge();', context);
+
+// Boundary desktop switches are no-ops instead of throwing.
+context.bridge._action('switchToPreviousDesktop');
+assert.deepEqual(activated, []);
+activeWorkspace = 1;
+context.bridge._action('switchToNextDesktop');
+assert.deepEqual(activated, []);
+context.bridge._action('switchToPreviousDesktop');
+assert.deepEqual(activated, [[0, 42]]);
+
+// Single-monitor screen moves are no-ops instead of throwing.
+context.bridge._action('moveWindowToNextScreen');
+context.bridge._action('moveWindowToPreviousScreen');
+assert.deepEqual(movedMonitors, []);
+
+// showAppLauncher toggles between opening apps and hiding the overview.
+context.bridge._action('showAppLauncher');
+context.bridge._action('showAppLauncher');
+assert.deepEqual(overviewCalls, ['showApps', 'hide']);
+'''
+        subprocess.run(["node", "-e", script, str(extension)], check=True, capture_output=True, text=True)
+
 
 if __name__ == "__main__":
     unittest.main()

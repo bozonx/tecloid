@@ -117,8 +117,8 @@ The table lists limitations for Windows, KDE Plasma, GNOME, Cinnamon, and other 
 | `sys:maximizeWindowHorizontally`                      | Maximize window horizontally    |                                                                                                     |
 | `sys:tileWindowLeft`                                  | Tile window left                | Unavailable with the generic X11 backend.                                                           |
 | `sys:tileWindowRight`                                 | Tile window right               | Unavailable with the generic X11 backend.                                                           |
-| `sys:tileWindowTop`                                   | Tile window top                 | Unavailable on GNOME. Unavailable with the generic X11 backend.                                     |
-| `sys:tileWindowBottom`                                | Tile window bottom              | Unavailable on GNOME. Unavailable with the generic X11 backend.                                     |
+| `sys:tileWindowTop`                                   | Tile window top                 | Unavailable on GNOME and Windows. Unavailable with the generic X11 backend.                         |
+| `sys:tileWindowBottom`                                | Tile window bottom              | Unavailable on GNOME and Windows. Unavailable with the generic X11 backend.                         |
 | `sys:keepWindowAbove`                                 | Keep window above others        |                                                                                                     |
 | `sys:moveWindowToNextDesktop`                         | Move window to next desktop     | Unavailable on Windows.                                                                             |
 | `sys:moveWindowToPreviousDesktop`                     | Move window to previous desktop | Unavailable on Windows.                                                                             |
@@ -133,7 +133,7 @@ The table lists limitations for Windows, KDE Plasma, GNOME, Cinnamon, and other 
 | `sys:turnOffScreen`                                   | Turn off screen                 |                                                                                                     |
 | `sys:lockSession`                                     | Lock screen                     |                                                                                                     |
 | `sys:switchToDesktopN` (in the list: N = 1…10)        | Switch to desktop N             | Unavailable on Windows.                                                                             |
-| `sys:switchToKeyboardLayoutN` (in the list: N = 1…10) | Switch to keyboard layout N     | On Cinnamon and with the generic X11 backend, only layouts 1–4 are available.                       |
+| `sys:switchToKeyboardLayoutN` (in the list: N = 1…10) | Switch to keyboard layout N     | On KDE, Cinnamon, and with the generic X11 backend, only layouts 1–4 are available.                 |
 | `sys:moveWindowToDesktopN` (in the list: N = 1…10)    | Move window to desktop N        | Unavailable on Windows.                                                                             |
 | `sys:activateTaskManagerEntryN` (in the list: N = 1…10) | Activate taskbar item N       | On GNOME, items 1–9 are available. Unavailable on Cinnamon and with the generic X11 backend.        |
 

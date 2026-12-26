@@ -154,7 +154,7 @@ pub(super) fn shortcut(mods: &[KeyCode], main: KeyCode) -> Result<(), String> {
         .filter(|(_, vk)| is_down(*vk))
         .map(|(key, _)| *key)
         .collect();
-    let mut inputs = Vec::new();
+    let mut down = Vec::new();
     if held.iter().any(|key| {
         matches!(
             *key,
@@ -164,16 +164,20 @@ pub(super) fn shortcut(mods: &[KeyCode], main: KeyCode) -> Result<(), String> {
                 | KeyCode::KEY_RIGHTALT
         )
     }) {
-        inputs.push(keyboard(MASK_KEY, 0, KEYBD_EVENT_FLAGS(0)));
-        inputs.push(keyboard(MASK_KEY, 0, KEYEVENTF_KEYUP));
+        down.push(keyboard(MASK_KEY, 0, KEYBD_EVENT_FLAGS(0)));
+        down.push(keyboard(MASK_KEY, 0, KEYEVENTF_KEYUP));
     }
-    inputs.extend(held.iter().filter_map(|k| key(*k, false)));
-    inputs.extend(mods.iter().filter_map(|k| key(*k, true)));
-    inputs.extend(key(main, true));
-    inputs.extend(key(main, false));
-    inputs.extend(mods.iter().rev().filter_map(|k| key(*k, false)));
-    inputs.extend(held.iter().filter_map(|k| key(*k, true)));
-    send(&inputs)
+    down.extend(held.iter().filter_map(|k| key(*k, false)));
+    down.extend(mods.iter().filter_map(|k| key(*k, true)));
+    down.extend(key(main, true));
+    send(&down)?;
+    // Non-zero hold duration so shell shortcuts do not coalesce down+up.
+    std::thread::sleep(std::time::Duration::from_millis(1));
+    let mut up = Vec::new();
+    up.extend(key(main, false));
+    up.extend(mods.iter().rev().filter_map(|k| key(*k, false)));
+    up.extend(held.iter().filter_map(|k| key(*k, true)));
+    send(&up)
 }
 
 /// Type `text` as Unicode characters, independent of the keyboard layout.

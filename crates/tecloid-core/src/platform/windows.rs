@@ -152,6 +152,40 @@ fn window_pid(window: HWND) -> u32 {
     pid
 }
 
+/// For a UWP frame hosted by `ApplicationFrameHost.exe`, returns the child
+/// window belonging to the app process so thread-targeted messages (such as
+/// `WM_INPUTLANGCHANGEREQUEST`) reach the actual input thread.
+pub(crate) fn layout_target_window(window: HWND) -> HWND {
+    let pid = window_pid(window);
+    if !process_name(pid).is_some_and(|name| name.eq_ignore_ascii_case(UWP_FRAME_HOST)) {
+        return window;
+    }
+    let mut found = (pid, HWND::default());
+    unsafe {
+        let _ = EnumChildWindows(
+            Some(window),
+            Some(child_window_of_other_process),
+            LPARAM(&mut found as *mut (u32, HWND) as isize),
+        );
+    }
+    if !found.1.is_invalid() {
+        found.1
+    } else {
+        window
+    }
+}
+
+unsafe extern "system" fn child_window_of_other_process(child: HWND, data: LPARAM) -> BOOL {
+    // SAFETY: `data` points at the `(u32, HWND)` owned by `layout_target_window`,
+    // which outlives the synchronous enumeration.
+    let found = unsafe { &mut *(data.0 as *mut (u32, HWND)) };
+    if window_pid(child) != found.0 {
+        found.1 = child;
+        return false.into();
+    }
+    true.into()
+}
+
 /// Process of the app showing `window`: for a UWP frame the process of
 /// the child window that belongs to another process.
 fn app_pid(window: HWND) -> u32 {

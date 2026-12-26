@@ -12,7 +12,7 @@ environments compile and partly work; implemented code is not acceptance.
 | Literal text (`text:`) | ✅ Direct EIS text on compatible KWin, portal libei, data-control clipboard | ⚠ GNOME CommitText, portal keyboard and Clipboard portal | ✅ `xdotool` (XTEST) or `ydotool`, without portal consent | ⚠ same as Cinnamon | ⚠ backend dependent | ✅ Unicode `SendInput` |
 | Keyboard layout | ✅ D-Bus `org.kde.keyboard` | ⚠ extension | ✅ XKB group + `_XKB_RULES_NAMES` (≤ 4 layouts) | ✅ same | 🚧 | ✅ foreground window input language |
 | Standard shortcuts (`sys:copy`, `sys:undo`, `sys:moveWordLeft`, …) | ✅ layout via XKB, terminals by window class | ✅ | ✅ | ✅ | ✅ | ✅ layout via `VkKeyScanEx` |
-| System actions (`sys:`) | ✅ kglobalaccel, `org.kde.keyboard`, ScreenSaver | ⚠ extension; Super+Arrow / Super+N for side tiling and task entries 1–9; Meta+V for clipboard history; no `showDesktop`, top/bottom tiling | ✅ EWMH (desktops, window state, show desktop), XKB layouts, DPMS screen-off, Muffin keys for tiling, Expo over `org.Cinnamon`, menu via Super, Meta+V for clipboard history, `cinnamon-screensaver-command`; no next/previous screen, task entries | ⚠ EWMH, XKB, DPMS screen-off, Meta+V for clipboard history, `loginctl lock-session`; no tiling, overview, launcher | 🚧 | ⚠ no desktop switching by number or moving windows between desktops; taskbar entries 1–10 |
+| System actions (`sys:`) | ✅ kglobalaccel, `org.kde.keyboard` (layouts 1–4, desktops 1–20), ScreenSaver | ⚠ extension; Super+Arrow / Super+N for side tiling and task entries 1–9; Meta+V for clipboard history; no `showDesktop`, top/bottom tiling | ✅ EWMH (desktops, window state, show desktop), XKB layouts, DPMS screen-off, Muffin keys for tiling, Expo over `org.Cinnamon`, menu via Super, Meta+V for clipboard history, `cinnamon-screensaver-command`; no next/previous screen, task entries | ⚠ EWMH, XKB, DPMS screen-off, Meta+V for clipboard history, `loginctl lock-session`; no tiling, overview, launcher | 🚧 | ⚠ no desktop switching by number, moving windows between desktops, or top/bottom tiling; taskbar entries 1–10 |
 | `kde:` shortcuts | ✅ | — | — | — | — | — |
 | `xdg:` app actions | ✅ | ✅ | ✅ | ✅ | ✅ | — |
 | Held-layer hint and keymap/copy OSD | ✅ | ⚠ extension | ✅ | ⚠ same as Cinnamon | ⚠ backend dependent | ✅ Slint overlays without focus |
@@ -285,8 +285,9 @@ Windows ones (redo `Ctrl+Y`). User `Ctrl+KeyC` chords stay physical. Settings
   restore the previous clipboard contents if their temporary offer still owns
   the clipboard.
 - Switching to the next or previous virtual desktop is supported. Switching
-  by number and moving windows between desktops are unavailable and skipped
-  with a notice. Activating a taskbar entry supports positions 1–10.
+  by number, moving windows between desktops, and top/bottom half tiling
+  (`tileWindowTop` / `tileWindowBottom`) are unavailable and skipped with a
+  notice. Activating a taskbar entry supports positions 1–10.
 - KDE shortcuts (`kde:`) and actions based on Linux desktop entries (`xdg:`)
   are unavailable. User commands need a Windows script, run in PowerShell
   (`-NoProfile -NonInteractive -ExecutionPolicy Bypass`, no console).

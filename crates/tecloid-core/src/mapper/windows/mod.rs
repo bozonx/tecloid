@@ -32,7 +32,7 @@ use crate::events::{CoreEvent, TextInputFailure};
 use crate::text_input::job::TextRequest;
 use hook::{HookEvent, Hooks};
 use std::collections::VecDeque;
-use std::sync::atomic::{AtomicBool, Ordering};
+use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
 use std::sync::mpsc;
 use std::sync::{Arc, Mutex, OnceLock};
 use std::thread;
@@ -110,6 +110,7 @@ impl Handle {
 
     pub fn stop(mut self) {
         crate::text_input::job::cancel();
+        invalidate_pending_system_actions();
         self.stop.store(true, Ordering::SeqCst);
         hook::wake(&self.wake_tx);
         if let Some(join) = self.join.take() {
@@ -292,6 +293,7 @@ fn run(
         return Err("mapper start cancelled".into());
     }
     let _lock = MapperLock::acquire()?;
+    let _system_actions = SystemActionsOwner;
     let hooks = Hooks::install(mouse)?;
     // The guard installs its pass-through hook after ours. Input keeps
     // passing through until both processes are ready.
@@ -636,16 +638,10 @@ impl SideEffects for RuntimeSideEffects<'_> {
     fn run_system(&mut self, action: &SystemAction) {
         match action {
             SystemAction::Windows(action) => {
-                let result = system::run(*action);
-                if let system::WindowsAction::SwitchLayout(slot) = *action
-                    && result.is_ok()
-                {
+                if let system::WindowsAction::SwitchLayout(slot) = *action {
                     crate::keyboard_layout::anticipate_layout_index(slot.saturating_sub(1));
-                    super::refresh_layout();
                 }
-                if let Err(error) = result {
-                    report_action_failure(error);
-                }
+                enqueue_system_action(*action);
             }
             SystemAction::AppEvent(event) => super::emit_app_event(event),
             // Emitted through the output sink.
@@ -655,6 +651,80 @@ impl SideEffects for RuntimeSideEffects<'_> {
 
     fn run_command(&mut self, command: &ProcessInvocation) {
         super::commands::spawn(command.clone());
+    }
+}
+
+/// Mapper generation of queued Windows system actions. Stopping the mapper
+/// bumps it so queued actions and pending screen-off timers never run after
+/// remapping stops.
+static SYSTEM_GENERATION: AtomicU64 = AtomicU64::new(0);
+const SYSTEM_JOB_MAX_AGE: Duration = Duration::from_secs(2);
+const SYSTEM_QUEUE: usize = 32;
+
+pub(super) fn system_generation() -> u64 {
+    SYSTEM_GENERATION.load(Ordering::SeqCst)
+}
+
+fn invalidate_pending_system_actions() {
+    SYSTEM_GENERATION.fetch_add(1, Ordering::SeqCst);
+}
+
+struct SystemActionsOwner;
+
+impl Drop for SystemActionsOwner {
+    fn drop(&mut self) {
+        invalidate_pending_system_actions();
+    }
+}
+
+struct SystemJob {
+    action: system::WindowsAction,
+    generation: u64,
+    queued: Instant,
+}
+
+fn enqueue_system_action(action: system::WindowsAction) {
+    static TX: OnceLock<mpsc::SyncSender<SystemJob>> = OnceLock::new();
+    let tx = TX.get_or_init(|| {
+        let (tx, rx) = mpsc::sync_channel::<SystemJob>(SYSTEM_QUEUE);
+        if let Err(error) = thread::Builder::new()
+            .name("tecloid-win-sys".into())
+            .spawn(move || {
+                for job in rx {
+                    if job.generation != system_generation() {
+                        continue;
+                    }
+                    if job.queued.elapsed() > SYSTEM_JOB_MAX_AGE {
+                        report_action_failure(format!(
+                            "{:?} skipped: queued too long behind a slow system action",
+                            job.action
+                        ));
+                        continue;
+                    }
+                    if let Err(error) = system::run(job.action, job.generation) {
+                        if matches!(job.action, system::WindowsAction::SwitchLayout(_)) {
+                            super::refresh_layout();
+                        }
+                        report_action_failure(error);
+                    }
+                }
+            })
+        {
+            log::debug!("[mapper] could not spawn windows system worker: {error}");
+        }
+        tx
+    });
+    if tx
+        .try_send(SystemJob {
+            action,
+            generation: system_generation(),
+            queued: Instant::now(),
+        })
+        .is_err()
+    {
+        report_action_failure(format!(
+            "System action queue unavailable or full: {action:?}"
+        ));
     }
 }
 

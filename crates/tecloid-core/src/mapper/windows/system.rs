@@ -16,7 +16,7 @@ use windows::Win32::Graphics::Gdi::{
     GetMonitorInfoW, MONITOR_DEFAULTTONEAREST, MONITORINFO, MonitorFromWindow,
 };
 use windows::Win32::UI::WindowsAndMessaging::{
-    GWL_EXSTYLE, GetForegroundWindow, GetWindowLongW, GetWindowRect, HWND_BROADCAST, HWND_TOPMOST,
+    GWL_EXSTYLE, GetForegroundWindow, GetShellWindow, GetWindowLongW, GetWindowRect, HWND_TOPMOST,
     IsZoomed, PostMessageW, SC_CLOSE, SC_MAXIMIZE, SC_MINIMIZE, SC_MONITORPOWER, SC_RESTORE,
     SWP_ASYNCWINDOWPOS, SWP_NOACTIVATE, SWP_NOMOVE, SWP_NOSIZE, SWP_NOZORDER, SetWindowPos,
     WM_SYSCOMMAND, WS_EX_TOPMOST,
@@ -52,11 +52,11 @@ pub fn resolve(name: &str) -> Option<SystemAction> {
         return Some(SystemAction::Windows(WindowsAction::SwitchLayout(n)));
     }
     // Fixed Windows shortcuts: Win+N opens the Nth taskbar button.
+    // Windows has no native shortcut for top/bottom half tiling (Win+Up/Down
+    // maximize and minimize instead), so those ids do not resolve here.
     let keys = match name {
         "tileWindowLeft" => Some("Meta+ArrowLeft".to_owned()),
         "tileWindowRight" => Some("Meta+ArrowRight".to_owned()),
-        "tileWindowTop" => Some("Meta+ArrowUp".to_owned()),
-        "tileWindowBottom" => Some("Meta+ArrowDown".to_owned()),
         "showClipboardHistory" => Some("Meta+KeyV".to_owned()),
         _ => slot("activateTaskManagerEntry")
             .filter(|n| *n <= 10)
@@ -95,8 +95,7 @@ fn app_window() -> Result<HWND, String> {
     Ok(window)
 }
 
-fn system_command(command: u32) -> Result<(), String> {
-    let window = app_window()?;
+fn post_system_command(window: HWND, command: u32) -> Result<(), String> {
     unsafe {
         PostMessageW(
             Some(window),
@@ -106,6 +105,10 @@ fn system_command(command: u32) -> Result<(), String> {
         )
     }
     .map_err(|error| format!("Window command failed: {error}"))
+}
+
+fn system_command(command: u32) -> Result<(), String> {
+    post_system_command(app_window()?, command)
 }
 
 fn toggle_keep_above() -> Result<(), String> {
@@ -131,15 +134,45 @@ fn toggle_keep_above() -> Result<(), String> {
     .map_err(|error| format!("Keep above failed: {error}"))
 }
 
-/// Slack for the invisible resize borders that `GetWindowRect` includes
-/// (about 8 px at 100 % scale, more at higher scales).
-const EDGE_SLACK: i32 = 24;
+/// Tolerance for rounding when comparing visible DWM frame bounds to the
+/// monitor's work area.
+const EDGE_SLACK: i32 = 8;
 
-/// The window's rectangle and its monitor's work area.
-fn window_and_work_area(window: HWND) -> Result<(RECT, RECT), String> {
+/// Visible frame bounds without DWM's invisible resize borders, falling back
+/// to `GetWindowRect` if DWM is unavailable.
+fn visible_window_rect(window: HWND, raw: RECT) -> RECT {
+    const DWMWA_EXTENDED_FRAME_BOUNDS: u32 = 9;
+    #[link(name = "dwmapi")]
+    unsafe extern "system" {
+        fn DwmGetWindowAttribute(
+            hwnd: HWND,
+            dwattribute: u32,
+            pvattribute: *mut std::ffi::c_void,
+            cbattribute: u32,
+        ) -> i32;
+    }
+    let mut visible = RECT::default();
+    let hr = unsafe {
+        DwmGetWindowAttribute(
+            window,
+            DWMWA_EXTENDED_FRAME_BOUNDS,
+            (&mut visible as *mut RECT).cast(),
+            std::mem::size_of::<RECT>() as u32,
+        )
+    };
+    if hr == 0 && visible.right > visible.left && visible.bottom > visible.top {
+        visible
+    } else {
+        raw
+    }
+}
+
+/// The window's raw rectangle, visible DWM rectangle, and its monitor's work area.
+fn window_and_work_area(window: HWND) -> Result<(RECT, RECT, RECT), String> {
     let mut rect = RECT::default();
     unsafe { GetWindowRect(window, &mut rect) }
         .map_err(|error| format!("Window geometry failed: {error}"))?;
+    let visible = visible_window_rect(window, rect);
     let monitor = unsafe { MonitorFromWindow(window, MONITOR_DEFAULTTONEAREST) };
     let mut info = MONITORINFO {
         cbSize: std::mem::size_of::<MONITORINFO>() as u32,
@@ -148,16 +181,14 @@ fn window_and_work_area(window: HWND) -> Result<(RECT, RECT), String> {
     if !unsafe { GetMonitorInfoW(monitor, &mut info) }.as_bool() {
         return Err("Monitor geometry failed".into());
     }
-    Ok((rect, info.rcWork))
+    Ok((rect, visible, info.rcWork))
 }
 
 /// Whether the window spans its monitor's work area from top to bottom.
 fn spans_work_area_vertically(window: HWND) -> Result<bool, String> {
-    let (rect, work) = window_and_work_area(window)?;
-    Ok(
-        (rect.top - work.top).abs() <= EDGE_SLACK
-            && (rect.bottom - work.bottom).abs() <= EDGE_SLACK,
-    )
+    let (_, visible, work) = window_and_work_area(window)?;
+    Ok((visible.top - work.top).abs() <= EDGE_SLACK
+        && (visible.bottom - work.bottom).abs() <= EDGE_SLACK)
 }
 
 /// Left and right edges of windows stretched by
@@ -174,27 +205,25 @@ fn toggle_maximize_horizontal() -> Result<(), String> {
     if unsafe { IsZoomed(window) }.as_bool() {
         return Ok(());
     }
-    let (rect, work) = window_and_work_area(window)?;
-    let spans = (rect.left - work.left).abs() <= EDGE_SLACK
-        && (rect.right - work.right).abs() <= EDGE_SLACK;
-    let mut saved = HORIZONTAL_RESTORE.lock().unwrap_or_else(|e| e.into_inner());
+    let (rect, visible, work) = window_and_work_area(window)?;
+    let spans = (visible.left - work.left).abs() <= EDGE_SLACK
+        && (visible.right - work.right).abs() <= EDGE_SLACK;
     let id = window.0 as isize;
-    let previous = saved
+    let previous = HORIZONTAL_RESTORE
+        .lock()
+        .unwrap_or_else(|e| e.into_inner())
         .iter()
-        .position(|entry| entry.0 == id)
-        .map(|i| saved.remove(i));
-    let (left, right) = match previous {
-        Some((_, left, right)) if spans => (left, right),
+        .find(|entry| entry.0 == id)
+        .copied();
+    let (left, right, restoring) = match previous {
+        Some((_, left, right)) if spans => (left, right, true),
         _ if spans => return Ok(()),
         _ => {
-            // Keep the list small: handles of closed windows are reused.
-            if saved.len() >= 32 {
-                saved.remove(0);
-            }
-            saved.push((id, rect.left, rect.right));
-            // Extend by the invisible borders so the frame meets the edges.
-            let border = (rect.right - rect.left).min(EDGE_SLACK) / 3;
-            (work.left - border, work.right + border)
+            // Compensate by the window's actual DWM invisible frame borders
+            // (0 for borderless windows, DPI-scaled for standard frames).
+            let left_border = (visible.left - rect.left).max(0);
+            let right_border = (rect.right - visible.right).max(0);
+            (work.left - left_border, work.right + right_border, false)
         }
     };
     unsafe {
@@ -208,14 +237,27 @@ fn toggle_maximize_horizontal() -> Result<(), String> {
             SWP_NOZORDER | SWP_NOACTIVATE | SWP_ASYNCWINDOWPOS,
         )
     }
-    .map_err(|error| format!("Maximize horizontally failed: {error}"))
+    .map_err(|error| format!("Maximize horizontally failed: {error}"))?;
+    let mut saved = HORIZONTAL_RESTORE.lock().unwrap_or_else(|e| e.into_inner());
+    saved.retain(|entry| entry.0 != id);
+    if !restoring {
+        // Keep the list small: handles of closed windows are reused.
+        if saved.len() >= 32 {
+            saved.remove(0);
+        }
+        saved.push((id, rect.left, rect.right));
+    }
+    Ok(())
 }
 
 /// Win+Shift+Up stretches the window to the work area height; Win+Shift+Down
 /// gives it back the height Windows remembered, which makes the action a
-/// toggle like on KDE.
+/// toggle like on KDE. A fully maximized window is left alone.
 fn toggle_maximize_vertical() -> Result<(), String> {
     let window = app_window()?;
+    if unsafe { IsZoomed(window) }.as_bool() {
+        return Ok(());
+    }
     let key = if spans_work_area_vertically(window)? {
         KeyCode::KEY_DOWN
     } else {
@@ -249,15 +291,38 @@ fn toggle_desktop() -> Result<(), String> {
 /// wake it again at once.
 const SCREEN_OFF_DELAY: std::time::Duration = std::time::Duration::from_millis(500);
 
-fn turn_off_screen() -> Result<(), String> {
-    std::thread::Builder::new()
+fn turn_off_screen(generation: u64) -> Result<(), String> {
+    use std::sync::atomic::{AtomicBool, Ordering};
+    static PENDING: AtomicBool = AtomicBool::new(false);
+    if PENDING.swap(true, Ordering::AcqRel) {
+        return Ok(());
+    }
+    let spawned = std::thread::Builder::new()
         .name("tecloid-screen-off".into())
-        .spawn(|| {
+        .spawn(move || {
             std::thread::sleep(SCREEN_OFF_DELAY);
+            PENDING.store(false, Ordering::Release);
+            if generation != super::system_generation() {
+                return;
+            }
+            // Send to a single top-level window rather than HWND_BROADCAST so
+            // every application does not process SC_MONITORPOWER independently.
+            let target = {
+                let shell = unsafe { GetShellWindow() };
+                if !shell.is_invalid() {
+                    shell
+                } else {
+                    unsafe { GetForegroundWindow() }
+                }
+            };
+            if target.is_invalid() {
+                report_failure("Screen off failed: no target window".into());
+                return;
+            }
             // 2 = the display is being shut off.
             let posted = unsafe {
                 PostMessageW(
-                    Some(HWND_BROADCAST),
+                    Some(target),
                     WM_SYSCOMMAND,
                     WPARAM(SC_MONITORPOWER as usize),
                     LPARAM(2),
@@ -266,16 +331,19 @@ fn turn_off_screen() -> Result<(), String> {
             if let Err(error) = posted {
                 report_failure(format!("Screen off failed: {error}"));
             }
-        })
-        .map(|_| ())
-        .map_err(|error| format!("Screen off failed: {error}"))
+        });
+    if let Err(error) = spawned {
+        PENDING.store(false, Ordering::Release);
+        return Err(format!("Screen off failed: {error}"));
+    }
+    Ok(())
 }
 
 fn report_failure(error: String) {
     crate::events::emit(crate::events::CoreEvent::MapperActionFailed(error));
 }
 
-pub(super) fn run(action: WindowsAction) -> Result<(), String> {
+pub(super) fn run(action: WindowsAction, generation: u64) -> Result<(), String> {
     match action {
         WindowsAction::SwitchLayout(n) => crate::keyboard_layout::set(n - 1),
         WindowsAction::WindowClose => system_command(SC_CLOSE),
@@ -283,9 +351,9 @@ pub(super) fn run(action: WindowsAction) -> Result<(), String> {
         WindowsAction::WindowMaximize => {
             let window = app_window()?;
             if unsafe { IsZoomed(window) }.as_bool() {
-                system_command(SC_RESTORE)
+                post_system_command(window, SC_RESTORE)
             } else {
-                system_command(SC_MAXIMIZE)
+                post_system_command(window, SC_MAXIMIZE)
             }
         }
         WindowsAction::WindowMaximizeVertical => toggle_maximize_vertical(),
@@ -322,7 +390,7 @@ pub(super) fn run(action: WindowsAction) -> Result<(), String> {
         WindowsAction::AppLauncher => {
             super::input::shortcut(&[KeyCode::KEY_LEFTCTRL], KeyCode::KEY_ESC)
         }
-        WindowsAction::ScreenOff => turn_off_screen(),
+        WindowsAction::ScreenOff => turn_off_screen(generation),
     }
 }
 
@@ -331,13 +399,16 @@ mod tests {
     use super::*;
 
     #[test]
-    fn resolves_every_plain_action_but_not_virtual_desktops() {
+    fn resolves_every_plain_action_except_virtual_desktop_moves_and_vertical_tiling() {
         for id in crate::config::actions::PLAIN_SYSTEM_ACTIONS {
             assert_eq!(
                 resolve(id).is_some(),
                 !matches!(
                     id,
-                    "moveWindowToNextDesktop" | "moveWindowToPreviousDesktop"
+                    "moveWindowToNextDesktop"
+                        | "moveWindowToPreviousDesktop"
+                        | "tileWindowTop"
+                        | "tileWindowBottom"
                 ),
                 "{id}"
             );

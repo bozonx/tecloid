@@ -306,12 +306,14 @@ impl<'a> Entry<'a> {
     }
 
     /// D-Bus activation wins when the application supports it; otherwise
-    /// the action needs its own `Exec`.
+    /// the action needs its own `Exec`. Either way the `[Desktop Action ...]`
+    /// section must exist.
     fn launch(&self, action: &str) -> Option<EntryLaunch<'a>> {
+        let group = self.action_group(action)?;
         if self.main.get("DBusActivatable") == Some("true") {
             return Some(EntryLaunch::Activate);
         }
-        self.action_group(action)?
+        group
             .get("Exec")
             .filter(|exec| !exec.trim().is_empty())
             .map(EntryLaunch::Exec)
@@ -504,6 +506,7 @@ Name=Broken
             "[Desktop Entry]\nType=Application\nName=X\nDBusActivatable=true\nOnlyShowIn=GNOME;\nActions=a;\n[Desktop Action a]\nName=A\n",
         );
         assert!(matches!(entry.launch("a"), Some(EntryLaunch::Activate)));
+        assert!(entry.launch("missing").is_none());
         assert!(entry.visible(&["GNOME"]));
         assert!(!entry.visible(&["KDE"]));
         let hidden = Entry::parse("[Desktop Entry]\nType=Application\nNoDisplay=true\n");

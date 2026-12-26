@@ -117,6 +117,18 @@ pub(super) fn spawn(command: ProcessInvocation) {
     spawn_reporting(command, report);
 }
 
+/// Starts a system action child process (e.g. `lockSession` or `xdg:` action)
+/// and reports launch or non-zero exit failures as [`CoreEvent::MapperActionFailed`]
+/// rather than a user shell-command result.
+#[cfg(target_os = "linux")]
+pub(super) fn spawn_system(command: ProcessInvocation) {
+    spawn_reporting(command, |_, result| {
+        if let Err(error) = result {
+            events::emit(CoreEvent::MapperActionFailed(error));
+        }
+    });
+}
+
 #[cfg(any(target_os = "linux", target_os = "windows"))]
 fn spawn_reporting(
     command: ProcessInvocation,

@@ -1242,10 +1242,41 @@ pub(super) fn flush_out_tracked<S: EventSink, E: SideEffects>(
                 let Some(mut ks) = resolved else {
                     continue;
                 };
-                ks.mods.retain(|m| !held.contains(m));
+                let is_ctrl = |k: KeyCode| {
+                    matches!(k, KeyCode::KEY_LEFTCTRL | KeyCode::KEY_RIGHTCTRL)
+                };
+                let is_shift = |k: KeyCode| {
+                    matches!(k, KeyCode::KEY_LEFTSHIFT | KeyCode::KEY_RIGHTSHIFT)
+                };
+                let wants_ctrl = ks.mods.iter().copied().any(is_ctrl);
+                let wants_shift = ks.mods.iter().copied().any(is_shift);
+                let held_ctrl = held.iter().copied().any(is_ctrl);
+                let held_shift = held.iter().copied().any(is_shift);
+                // Temporarily release held Ctrl/Shift that the resolved edit
+                // shortcut does not want (e.g. held Shift must not turn
+                // sys:undo into Ctrl+Shift+Z).
+                let suppressed: Vec<KeyCode> = held
+                    .iter()
+                    .copied()
+                    .filter(|&m| (!wants_ctrl && is_ctrl(m)) || (!wants_shift && is_shift(m)))
+                    .collect();
+                if !suppressed.is_empty() {
+                    let release: Vec<_> = suppressed.iter().map(|&m| (m, false)).collect();
+                    sink.emit(&release)?;
+                    all_ok &= sink.take_injection_ok();
+                    effects.sleep(KEY_TAP_GAP);
+                }
+                ks.mods
+                    .retain(|&m| !(is_ctrl(m) && held_ctrl) && !(is_shift(m) && held_shift));
                 emit_stroke_tap(sink, effects, &ks, mod_delay)?;
                 let ok = sink.take_injection_ok();
                 all_ok &= ok;
+                if !suppressed.is_empty() {
+                    effects.sleep(KEY_TAP_GAP);
+                    let restore: Vec<_> = suppressed.iter().map(|&m| (m, true)).collect();
+                    sink.emit(&restore)?;
+                    all_ok &= sink.take_injection_ok();
+                }
                 if ok && command == super::shortcuts::EditCommand::Copy {
                     effects.copy_command_sent();
                 }
@@ -3407,6 +3438,29 @@ mod tests {
         assert_eq!(effects.copies_sent, 0);
         assert!(!hold.copy_pending());
         assert!(!engine.macro_running());
+    }
+
+    #[test]
+    fn edit_shortcut_suppresses_unwanted_held_shift_and_respects_right_ctrl() {
+        let mut sink = FakeSink::default();
+        let mut effects = FakeEffects::default();
+        let mut buf = vec![EngineOutput::EditShortcut {
+            command: crate::mapper::shortcuts::EditCommand::Undo,
+            held: vec![KeyCode::KEY_RIGHTCTRL, KeyCode::KEY_LEFTSHIFT],
+            mod_delay: Duration::ZERO,
+        }];
+        flush_out_with(&mut sink, &mut effects, &mut buf).unwrap();
+        let events: Vec<_> = sink.batches.iter().flat_map(|b| key_events(b)).collect();
+        // Held Shift is released before the shortcut and restored afterwards,
+        // and RightCtrl satisfies Ctrl without pressing a duplicate LeftCtrl.
+        assert_eq!(events.first(), Some(&(KeyCode::KEY_LEFTSHIFT.code(), 0)));
+        assert_eq!(events.last(), Some(&(KeyCode::KEY_LEFTSHIFT.code(), 1)));
+        assert!(
+            !events
+                .iter()
+                .any(|&(code, _)| code == KeyCode::KEY_LEFTCTRL.code()),
+            "should not press LeftCtrl while RightCtrl is held: {events:?}"
+        );
     }
 
 }
