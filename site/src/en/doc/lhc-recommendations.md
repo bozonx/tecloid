@@ -30,6 +30,20 @@ With the mapper enabled and LHC active, test whether `Edit+D` deletes the entire
 `Ctrl + Shift + K` is the default line-deletion shortcut in some editors, but unfortunately not all of them, so you may need to assign it manually. That is the shortcut Tecloid sends when you press `Edit+D` with LHC active.
 :::
 
+### Add `Ctrl` Layer Shortcuts if Needed {#ctrl-recommendations}
+
+By default, LHC leaves the `Ctrl` layer untouched so it doesn't break existing habits, but there are a few functions that Ivan K (the author of LHC) recommends adding:
+
+| Trigger             | Action            | Description                                                                |
+| ------------------- | ----------------- | -------------------------------------------------------------------------- |
+| `MetaLeft+KeyQ`     | `sys:closeWindow` | Close the window, just like clicking the [×] close button in the title bar |
+| `MetaLeft+KeyA`     | `sys:nextTab`     | Switch to the next tab                                                     |
+| `MetaLeft+CapsLock` | `sys:previousTab` | Switch to the previous tab                                                 |
+
+::: tip 💡
+If you replaced the `Ctrl` layer on the `App` key with your own layer, simply place these actions on your layer.
+:::
+
 ## Keyboard Recommendations {#keyboards}
 
 LHC works on any keyboard, but a few hardware choices will give you the best experience.
@@ -96,6 +110,8 @@ These can also be remapped if you find you don't use them:
 ::: tip 💡
 To remap these keys, you can either add individual rules on the **Rules** page, or create your own layer, assign it to the `App` key, and populate it with both your new actions and standard shortcuts like `Ctrl+KeyF`, `Ctrl+KeyR`, and so on.
 :::
+
+See also the author's [`Ctrl` layer recommendations](#ctrl-recommendations).
 
 ## Recommendations for the English Layout {#english-layout}
 
