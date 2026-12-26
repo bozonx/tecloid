@@ -11,7 +11,10 @@ function Send-TestIpc([string]$Command) {
         $task = $reader.ReadLineAsync()
         if (-not $task.Wait(2000)) { throw "Test IPC command '$Command' timed out" }
         $reply = $task.Result
-        if ($reply -cne 'queued') { throw "Test IPC command '$Command' failed: $reply" }
+        # The shell can exit after dispatching quit but before writing its reply.
+        if ($reply -cne 'queued' -and -not ($Command -ceq 'quit' -and $null -eq $reply)) {
+            throw "Test IPC command '$Command' failed: $reply"
+        }
     } finally {
         $client.Dispose()
     }
