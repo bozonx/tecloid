@@ -75,6 +75,7 @@ You can operate both the Tecloid main window and the keymap editor entirely from
 | --- | --- |
 | `Ctrl+S` | Save the keymap currently open in the editor |
 | `Ctrl+Shift+S` | Save the open keymap as a new one (**Save as…**) |
+| `Ctrl+Tab` / `Ctrl+Shift+Tab`, `Ctrl+PageDown` / `Ctrl+PageUp` | Switch to the next or previous tab in the keymap editor (**Rules**, **Layers**, **Emoji**, **Quick actions**) |
 | `Tab` / `Shift+Tab` | Move between sections, panels, control groups, and input fields |
 | Arrow keys (`←`, `→`, `↑`, `↓`) | Move inside tabs, lists, the visual layer keyboard, and menu cell grids |
 | `Home` / `End` | Jump to the first or last item in the current group |
