@@ -5,9 +5,12 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 New entries go under `[Unreleased]`; `cargo release` turns it into a dated version section.
 
 ## [Unreleased]
+
 - Added keyboard tab switching (`Ctrl+Tab` / `Ctrl+Shift+Tab` and `Ctrl+PageDown` / `Ctrl+PageUp`) for keymap editor tabs (Rules, Layers, Emoji, Quick actions), matching `sys:nextTab` and `sys:previousTab`.
+- Enhanced empty states
 
 ## [0.8.0] - 2026-12-26
+
 - Changed user keymap files (library storage, import, and export) to use the `.tecloid-keymap` extension instead of `.json`. The on-disk `config.json` and keymap file formats are now frozen starting from `0.8.0`.
 - Fixed system action wrappers across KDE, GNOME, X11/Cinnamon, and Windows:
   - Fixed KDE one-shot layout and `kde:` shortcut enumeration D-Bus connections to use bounded timeouts and reconnect on transport errors, fixed inverted `kde:` shortcut picker filtering so desktops 1–10 are no longer duplicated alongside `sys:` actions while desktops 11–20 remain available, enforced KDE (1–20 desktops, 1–4 layouts) and GNOME (1–20 desktops, 1–10 layouts) slot limits, and checked KDE `setLayout` failures.
@@ -18,6 +21,7 @@ New entries go under `[Unreleased]`; `cargo release` turns it into a dated versi
   - Fixed `sys:` edit shortcuts (`sys:undo`, `sys:copy`, etc.) to respect right-side modifiers and temporarily release unwanted held `Ctrl`/`Shift`/`Alt`/`Meta`, respected `Path=`, rejected `Terminal=true` non-D-Bus entries, validated D-Bus bus names/object paths, preserved XDG directory precedence for subdirectory desktop ids, dropped quoted `%u`/`%f` field codes, unescaped `%c`/`%i`, launched `xdg:` `Exec=` apps detached via a shared reaper (avoiding per-app polling threads and late exit errors), and reported system process action failures as mapper action errors.
 
 ## [0.7.0] - 2026-12-25
+
 - Added keymap import (**Import** menu button to import from a `.json` file or paste JSON) and export (in each keymap card's actions menu) in the Keymap Library.
 - Focus-switching (including tab switches/closes, moving windows across desktops, and custom `kde:` shortcuts), Paste, shell command, and clipboard-backed text actions triggered right after Copy or Cut — including steps inside macros — now wait briefly (up to 200 ms with live clipboard-owner detection on Wayland data-control, GNOME Shell extension v6+, X11 XFixes, and Windows, releasing early as soon as the clipboard updates, or 100 ms fallback elsewhere) so the focused app finishes writing to the clipboard before losing focus or being pasted.
 - `Control` is now accepted as a case-insensitive alias for `Ctrl` in triggers and action chords and normalized to `Ctrl` when saved.
@@ -29,6 +33,7 @@ New entries go under `[Unreleased]`; `cargo release` turns it into a dated versi
 - Fixed the "Press Start at the top to apply it" step in the empty Keymap Library getting-started card not being marked done when the mapper is already running.
 
 ## [0.6.0] - 2026-12-24
+
 - Linux Bluetooth and other input devices without udev `by-id`/`by-path` symlinks are now stored by stable hardware identity (`evdev:` id) instead of raw `/dev/input/eventN` paths, so they stay selected and reconnect automatically after sleeping or power-cycling.
 - Linux packages (`.deb`, `.rpm`, `.pkg.tar.zst`) now install the GNOME Shell extension system-wide into `/usr/share/gnome-shell/extensions/tecloid@bozonx.dev/` automatically, removing the manual `install-gnome-extension.sh` step.
 - Fixed text insertion on GNOME 46 when the clipboard already contains data.
@@ -36,4 +41,5 @@ New entries go under `[Unreleased]`; `cargo release` turns it into a dated versi
 - Simplified the About tab in Settings into a single Links card with the tagline and links to documentation, Left Hand Control, source code, and issue tracker.
 
 ## [0.5.0] - 2026-12-21
+
 - Added a native Arch Linux `.pkg.tar.zst` release package (`sudo pacman -U ./tecloid-*.pkg.tar.zst`) with automatic udev and `uinput` setup alongside `.deb`, `.rpm`, and `.tar.gz`.
