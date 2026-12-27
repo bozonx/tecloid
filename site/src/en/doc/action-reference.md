@@ -170,7 +170,7 @@ Clipboard actions (`sys:copy`, `sys:cut`, `sys:paste`) have two additional behav
 
 #### Shortcut selection in terminals and when pasting
 
-- **`sys:copy`** — sends `Ctrl+C` in regular windows. In Linux terminals it sends `Ctrl+Shift+C`, and in Konsole, Yakuake, and Windows terminals it sends `Ctrl+Insert` to avoid interrupting a running program when nothing is selected. The same shortcut (`Ctrl+Insert`) is used on Linux if the active window cannot be detected
+- **`sys:copy`** — sends `Ctrl+C` in regular windows. In most Linux terminals it sends `Ctrl+Shift+C`, while in Konsole, Yakuake (where `Ctrl+Shift+C` with no selection interrupts a running program), and Windows terminals it sends `Ctrl+Insert`. The same shortcut (`Ctrl+Insert`) is used on Linux if the active window cannot be detected
 - **`sys:cut`** — sends `Ctrl+X` in regular windows, and `Ctrl+Shift+X` in terminals
 - **`sys:paste`** — sends `Ctrl+V` in regular windows. On Linux, it follows the **Paste shortcut** setting (**Settings → Mapper → Text input**): in **Automatic** mode, regular windows receive `Ctrl+V` and terminals receive `Ctrl+Shift+V` (you can set a separate shortcut for terminals if needed, such as `Shift+Insert`). In Windows terminals it sends `Ctrl+V`
 
