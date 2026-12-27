@@ -14,7 +14,6 @@ For an overview of categories and the action picker, see [Actions](./actions). K
 
 Prefix: `builtin:`. Text-editing macros. They work across operating systems, browsers, and text editors because they rely on standard editing shortcuts.
 
-
 | Action                                    | Name                                      |
 | ----------------------------------------- | ----------------------------------------- |
 | `builtin:goToPreviousLineStart`           | Move to previous line start               |
@@ -47,7 +46,6 @@ Prefix: `builtin:`. Text-editing macros. They work across operating systems, bro
 | `builtin:replaceToLineEndWithClipboard`   | Replace text to line end with clipboard   |
 | `builtin:replaceLineTextWithClipboard`    | Replace line text with clipboard          |
 
-
 ::: info ℹ️ Notes on specific macros
 
 - `builtin:cutLineText` cuts only the text and leaves an empty line behind, whereas `builtin:cutLine` also removes the newline character
@@ -59,7 +57,6 @@ Prefix: `builtin:`. Text-editing macros. They work across operating systems, bro
 
 Prefix: `app:`. Here `N` is a menu page number or a [keymap position in the library](./keymaps#switch-by-key).
 
-
 | Action                    | Name                                                |
 | ------------------------- | --------------------------------------------------- |
 | `app:showEmojiMenuN`      | Show Emoji & Symbols menu page N                    |
@@ -69,13 +66,11 @@ Prefix: `app:`. Here `N` is a menu page number or a [keymap position in the libr
 | `app:activateKeymapN`     | Activate keymap N                                   |
 | `app:showAppWindow`       | Show the application window                         |
 
-
 ## System actions {#system-actions}
 
 Prefix: `sys:`. Cross-platform system actions. Tecloid runs these through system commands or keyboard shortcuts. Because of OS-specific differences, some actions may be unavailable; when that happens, a warning appears under the action's name in the picker.
 
 The table lists limitations for Windows, KDE Plasma, GNOME, Cinnamon, and other environments using the generic X11 backend. Support in other Wayland environments may vary. You can also read about OS limitations on [OS Support and Limitations](./os-support).
-
 
 | Action                                                | Name                            | Limitations                                                                                         |
 | ----------------------------------------------------- | ------------------------------- | --------------------------------------------------------------------------------------------------- |
@@ -139,7 +134,7 @@ The table lists limitations for Windows, KDE Plasma, GNOME, Cinnamon, and other 
 
 ### How system wrappers work {#system-wrappers}
 
-Unlike raw shortcuts such as `ControlLeft+KeyC`, system actions fall into three groups that adapt to your environment in different ways.
+Wrappers around system functions are designed to provide a consistent experience across different operating systems and applications, and in some cases compensate for limitations of the native system functions.
 
 #### Editing, tab, and zoom actions
 
@@ -176,12 +171,13 @@ Clipboard actions (`sys:copy`, `sys:cut`, `sys:paste`) have two additional behav
 
 #### Waiting for clipboard updates after Copy and Cut
 
-Applications often write copied text to the clipboard asynchronously, tens of milliseconds after receiving the shortcut. If a window, tab, or desktop switch—or a Paste—fires immediately after Copy or Cut (via `sys:copy`, `sys:cut`, raw `Ctrl+C`/`Ctrl+X`, or a macro step such as `builtin:duplicateLine`), the previous window can lose focus before writing to the clipboard, or Paste can insert the previous clipboard contents.
+Applications often write copied text to the clipboard asynchronously — tens or hundreds of milliseconds after the shortcut is pressed. If you immediately switch a window, tab, or desktop, or press Paste right after copying or cutting, the previous window may lose focus before writing to the clipboard, and the old contents will be pasted instead.
 
-To prevent this, Tecloid briefly holds the following actions triggered right after Copy or Cut (including subsequent steps inside a macro):
-- focus and tab switches (windows, desktops, moving a window to another desktop, overview, taskbar, closing or minimizing a window, switching or closing tabs like `Ctrl+Tab`/`Ctrl+W`/`Ctrl+F4`, custom `kde:` shortcuts, etc.);
-- Paste actions (`sys:paste`, `Ctrl+V`, `Ctrl+Shift+V`, `Shift+Insert`);
-- shell commands (`cmd:`);
-- literal text insertion (`text:`) when the active text input mode uses the clipboard.
+To prevent this, Tecloid briefly holds what follows Copy or Cut, including subsequent steps inside the same macro. Held actions include:
 
-On **KDE Plasma (Wayland)**, **GNOME (Wayland, with extension v6+)**, **X11 (Cinnamon, etc.)**, and **Windows**, Tecloid watches clipboard ownership changes (without reading clipboard contents) and releases the hold as soon as the app updates the clipboard—typically within 10–40 ms, capped at 200 ms (for example, when nothing was selected and the clipboard did not change). In environments without a live signal, it uses a short 100 ms fallback pause. Ordinary typing and navigation (arrows, `Enter`, letters) are never delayed.
+- Focus and tab switches (windows, desktops, moving a window to another desktop, overview, taskbar, closing/minimizing a window, switching and closing tabs `Ctrl+Tab`/`Ctrl+W`/`Ctrl+F4`, custom `kde:` actions, etc.)
+- Paste actions (`sys:paste`, `Ctrl+V`, `Ctrl+Shift+V`, `Shift+Insert`)
+- Running commands (`cmd:`)
+- Text input (`text:`) when the active input method uses the clipboard
+
+On **KDE Plasma (Wayland)**, **GNOME (Wayland, with extension v6+)**, **X11 (Cinnamon, etc.)**, and **Windows**, Tecloid tracks the clipboard ownership change itself (without reading its contents) and releases the hold as soon as the app updates the clipboard — typically within 10–40 ms, but no longer than 200 ms (for example, if no text was selected and the clipboard didn't change). In environments without such a signal, a short fixed 100 ms pause is used. Ordinary typing and navigation (arrows, `Enter`, letters) are not delayed after copying.
