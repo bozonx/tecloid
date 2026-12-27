@@ -6,6 +6,8 @@ New entries go under `[Unreleased]`; `cargo release` turns it into a dated versi
 
 ## [Unreleased]
 
+## [0.8.1] - 2026-12-27
+
 - Added keyboard tab switching (`Ctrl+Tab` / `Ctrl+Shift+Tab` and `Ctrl+PageDown` / `Ctrl+PageUp`) for keymap editor tabs (Rules, Layers, Emoji, Quick actions), matching `sys:nextTab` and `sys:previousTab`.
 - Enhanced empty states
 
