@@ -345,7 +345,7 @@ export component RulesPage inherits PageLayout {
     PageHeader {
         title: @tr("Rules");
         info: @tr("Define how physical keys behave: tap for a key or action, hold to switch layers, or double-tap for extra shortcuts.");
-        VerticalLayout { alignment: center;
+        if RulesEditor.rows.length > 0: VerticalLayout { alignment: center;
             Button { text: @tr("Add rule"); primary: true; icon: @image-url("icons/plus.svg"); colorize-icon: true; clicked => { RulesEditor.add(); rule-scroll.viewport-y = 0px; } }
         }
     }

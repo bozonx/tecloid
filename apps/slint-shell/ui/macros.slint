@@ -355,7 +355,7 @@ export component MacrosPage inherits Rectangle {
         PageHeader {
             title: @tr("User macros");
             info: @tr("ID changes update references automatically. Nested macros keep their delays. Commands must finish successfully before the next step. Pauses, text and commands count towards the macro timeout.") + "\n" + @tr("Global defaults: step pause {} ms; modifier delay {} ms.", MacroEditor.default-step-pause, MacroEditor.default-modifier-delay);
-            VerticalLayout {
+            if MacroEditor.macros.length > 0: VerticalLayout {
                 alignment: center;
                 Button {
                     text: @tr("New macro");

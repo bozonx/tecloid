@@ -337,7 +337,7 @@ component HandGrid inherits VerticalLayout {
 export component LayersPage inherits PageLayout {
     accessible-label: @tr("Layers");
     in-out property <LabelMode> label-mode <=> LayersEditor.label-mode;
-    HorizontalLayout {
+    if LayersEditor.names.length > 0: HorizontalLayout {
         padding-right: Theme.scrollbar-size + Theme.scrollbar-gap;
         ScrollView { accessible-role: tab-list; accessible-label: @tr("Layers"); height: 52px; viewport-height: self.visible-height; vertical-scrollbar-policy: always-off; horizontal-scrollbar-policy: as-needed; drag-scroll: true;
             HorizontalLayout { spacing: Theme.space-s; alignment: start;

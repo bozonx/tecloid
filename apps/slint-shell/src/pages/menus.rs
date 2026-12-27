@@ -81,15 +81,15 @@ fn first_filled(keymap: &KeymapPreset, page: usize) -> i32 {
                     .is_some_and(|item| !item.action.trim().is_empty())
             })
         })
-        .map_or(-1, |i| i as i32)
+        .map_or(0, |i| i as i32)
 }
 
-/// The cell to select when a page opens: emoji pages always edit a cell,
-/// quick action pages start on the first assigned one.
+/// The cell to select when a page opens: emoji pages start on cell 0,
+/// quick action pages start on the first assigned one (or cell 0 if empty).
 fn initial_cell(kind: MenuKind, keymap: &KeymapPreset, page: i32) -> i32 {
     match kind {
         MenuKind::Emoji => 0,
-        MenuKind::Quick => usize::try_from(page).map_or(-1, |page| first_filled(keymap, page)),
+        MenuKind::Quick => usize::try_from(page).map_or(0, |page| first_filled(keymap, page)),
     }
 }
 
@@ -128,9 +128,7 @@ fn refresh(ui: &SettingsWindow, keymap: &KeymapPreset, fields: bool) {
     {
         e.set_pages(super::strings(names.clone()));
     }
-    // Emoji pages always edit a cell; quick action pages may have none selected.
-    let min = if kind == MenuKind::Emoji { 0 } else { -1 };
-    let c = e.get_selected_cell().clamp(min, PAGE as i32 - 1);
+    let c = e.get_selected_cell().clamp(0, PAGE as i32 - 1);
     e.set_selected_cell(c);
     let selected = usize::try_from(c).ok().map(|c| LEFT_HAND_HOTKEYS[c]);
     let cells: Vec<MenuCell> = match kind {
@@ -317,7 +315,7 @@ pub(super) fn choose(
         &previous_label,
     )
     .map_err(|error| Msg::from(&error))?;
-    e.set_selected_cell(if action.is_empty() { -1 } else { cell });
+    e.set_selected_cell(cell);
     if let Some(command) = command {
         super::stage_command(&mut state.commands, command);
     }
@@ -612,9 +610,6 @@ pub(super) fn bind(ui: &SettingsWindow, document: &Rc<Document>) -> Shared {
             let kind = e.get_kind();
             if let Some((page, cell)) = selection(e, keymap) {
                 menus::clear_cell(keymap, core_kind(kind), page, cell);
-                if kind == MenuKind::Quick {
-                    e.set_selected_cell(-1);
-                }
             }
         });
     });

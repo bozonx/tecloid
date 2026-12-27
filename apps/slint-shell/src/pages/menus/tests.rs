@@ -74,18 +74,18 @@ fn invalid_menu_does_not_overwrite_saved_pages_and_can_be_corrected() {
 }
 
 #[test]
-fn draft_has_pages_and_quick_pages_start_without_a_selection() {
+fn draft_has_pages_and_empty_pages_start_on_first_cell() {
     let keymap = draft(&KeymapPreset::default());
     assert_eq!(keymap.emoji_pages.len(), 1);
     assert_eq!(keymap.quick_action_pages.len(), 1);
     assert_eq!(initial_cell(MenuKind::Emoji, &keymap, 0), 0);
-    assert_eq!(initial_cell(MenuKind::Quick, &keymap, 0), -1);
+    assert_eq!(initial_cell(MenuKind::Quick, &keymap, 0), 0);
     assert_eq!(
         initial_cell(MenuKind::Quick, &keymap, 5),
-        -1,
-        "missing pages are empty"
+        0,
+        "missing pages fall back to the first cell"
     );
-    assert_eq!(initial_cell(MenuKind::Quick, &keymap, -1), -1);
+    assert_eq!(initial_cell(MenuKind::Quick, &keymap, -1), 0);
 }
 
 #[test]
