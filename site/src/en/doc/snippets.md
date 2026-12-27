@@ -16,13 +16,13 @@ Snippets are often quite short—50 characters or less—so it can feel like you
 
 - **Less fatigue.** What wears you down isn’t just thinking and typing—it’s friction. Doing the same repetitive thing over and over when you *know* it could be simpler drains energy and takes the joy out of working. Turning even a short phrase like "Continue" into a snippet cuts down that fatigue and gives you a tiny hit of satisfaction from streamlining your workflow
 - **No unnecessary hand trips.** Typing even a short word means pulling your right hand off the mouse and back to the keyboard, which adds pointless movement. A snippet can be opened and inserted entirely with your left hand
-- **Better than maintaining AI skills for tiny prompts.** With AI, you constantly repeat prompts like "Continue," "Go ahead with everything you recommend," and other small prompt fragments. Writing a formal skill for each one is overkill—you have to maintain it, it goes stale, and keeping skills in sync across multiple AI agents is a pain
+- **Better than maintaining AI skills for tiny prompts.** With AI, you constantly repeat prompts like "Continue," "Go ahead with everything you recommend," and other small prompt fragments. Writing a formal skill for each one is overkill—you have to maintain it, it goes stale, and keeping skills in sync across multiple AI agents is a pain. Snippets work much better here: they aren’t tied to any specific AI agent, and every time you insert one you see the exact text and can tweak it on the spot
 
 ## Build your own snippets page
 
 1. Open your keymap for editing and go to the **Quick actions** tab
-2. Create a page—for example, "Phrases"—and enter one phrase per cell
-3. Assign a shortcut to open that page in [Rules](./rules). Under the **Tecloid** category, choose **Show Emoji & Symbols menu page N**, where `N` is your page number
+2. Create a page—for example, "Client replies"—and enter one phrase per cell
+3. Assign a shortcut to open that page in [Rules](./rules). Under the **Tecloid** category, choose **Show Quick Action Menu page N**, where `N` is your page number
 4. Place your cursor in any text field, press your shortcut, and pick a cell. Tecloid will insert the phrase right into the original field
 
 ## How to pick your phrases
@@ -63,8 +63,8 @@ Instead of creating full skills for recurring tasks or sub-tasks, you can make s
 
 ### Snippets for developers and sysadmins
 
-- // TODO
-- // FIXME
+- // TODO:
+- // FIXME:
 - npm run dev (or any command you run constantly)
 - docker compose down && docker compose up
 - ~/cleanup.sh — the path to a cleanup script you often paste into a terminal
@@ -73,7 +73,7 @@ If you still write code by hand, you can also keep snippets for `if/else` blocks
 
 ### Git commit messages
 
-If you work solo in a repository, you’ll rarely read old commit descriptions—so there’s little reason to write essays. A simple trick is to use a single English verb in its base form:
+If you work solo in a repository, you’ll rarely read old commit descriptions—so there’s little reason to write essays. A simple trick is to use a single verb in its base form:
 
 - Add — when you added something
 - Fix — when you fixed something
@@ -111,12 +111,12 @@ Also, if you use different email sign-offs depending on who you’re writing to,
 ### Phrases for men texting their wife
 
 - Pick up some bread on the way home
-- Put the kettle on
+- Put the coffee on
 - Leaving work in 5 minutes
-- Kisses 😘
+- Love you 😘
 - I’ll call you back 😗
-- Book a table for tonight at — then type the restaurant type or name, e.g., the sushi place, pizzeria, etc.
-- Pick up the kid from daycare (better to fill in your child’s name)
+- Book a table for tonight at
+- Pick up the kid from daycare (better to use your child’s name)
 
 ### Phrases for women texting their husband
 
@@ -124,10 +124,10 @@ Also, if you use different email sign-offs depending on who you’re writing to,
 - Whatever you say, love
 - I’m heading to the store after work—need anything?
 - Call me at lunch if you’re free
-- Kisses 😘
+- Love you 😘
 - Leaving work in 5 minutes
-- I’ll pick up the kid from daycare (better to fill in your child’s name)
-- I booked a table at — then type the restaurant name
+- I booked a table at
+- I’ll pick up the kid from daycare (better to use your child’s name)
 
 ### Websites and social media
 

@@ -119,7 +119,7 @@ When typing text or emoji through the portal input method, the Remote Desktop po
 - "Show clipboard history" (`sys:showClipboardHistory`) sends `Super+V`. To open clipboard history with this shortcut, assign it in a third-party clipboard manager
 - When typing via `xdotool`, Tecloid adds a 100 ms interval between characters whenever the text contains at least one non-ASCII character. On long strings, the delay can be noticeable
 - XKB supports up to four keyboard layouts in an X11 session
-- Typing text (`text:`) in an X11 session requires `xdotool` (`.deb` and `.rpm` packages pull it in automatically; archive installs need it manually — see [X11 Setup](./installation#x11)). Active window conditions (including title and fullscreen state) and the "Turn off screen" action work directly through X11 with no extra tools
+- Typing text (`text:`) in an X11 session requires `xdotool` (`.deb` and `.rpm` packages pull it in automatically; archive installs need it manually — see [Extra step for X11](./installation#x11)). Active window conditions (including title and fullscreen state) and the "Turn off screen" action work directly through X11 with no extra tools
 
 ### Windows {#windows-limitations}
 

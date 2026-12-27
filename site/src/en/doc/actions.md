@@ -8,7 +8,7 @@ An action can be a simulated key press or shortcut, a built-in macro, a system a
 
 You assign actions in the action picker — almost the same dialog used for choosing trigger keys or combinations, just extended with action categories.
 
-## Where Actions Are Assigned
+## Where actions are assigned
 
 You can assign actions to:
 
@@ -16,11 +16,11 @@ You can assign actions to:
 - [**Layers**](./layers) — for a key on the visual keyboard or an extra key
 - [**Quick actions**](./quick-actions) — for a cell in the quick actions popup
 
-## The Action Picker
+## The action picker
 
 Let's walk through the controls in the action picker:
 
-### “Behavior” Section {#behavior}
+### "Behavior" section {#behavior}
 
 Depending on where you are assigning the action, the **Behavior** section shows up to three options:
 
@@ -28,13 +28,13 @@ Depending on where you are assigning the action, the **Behavior** section shows 
 - **Swallow** — the key press is swallowed: neither the system nor the active application receives it. Handy when you want to keep a layer key from accidentally typing a base-layer character
 - **Perform action** — runs the assigned action
 
-### “Action” Field {#action-field}
+### "Action" field {#action-field}
 
 The **Action** field holds the final value saved to the rule, layer, or cell. You can pick it from the categories below or type it manually — for example, `ControlLeft+KeyC` or `sys:copy`.
 
-Different action types use prefixes: `builtin:`, `app:`, `sys:`, `kde:`, `xdg:`, `text:`. Simulated key presses have no prefix — you just enter the key code or combination, such as `KeyA` or `ControlLeft+ShiftLeft+KeyT`. See [Key codes, modifiers, and combinations](./key-codes) for details.
+Different action types use prefixes: `builtin:`, `app:`, `sys:`, `kde:`, `xdg:`, `text:`. Simulated key presses have no prefix — you just enter the key code or combination, such as `KeyA` or `ControlLeft+ShiftLeft+KeyT`. See [Key codes, modifiers, and shortcuts](./key-codes) for details.
 
-### Capturing a Key Combination
+### Capturing a key combination
 
 The [Capture] button to the right of the action field records key presses from your keyboard or other devices, saving you from typing codes by hand. To capture:
 
@@ -44,11 +44,11 @@ The [Capture] button to the right of the action field records key presses from y
 
 You can cancel capture early by clicking [Stop] or holding `Escape` for 2 seconds.
 
-### “Hold modifiers” Checkbox {#hold-modifiers}
+### "Hold modifiers" checkbox {#hold-modifiers}
 
 When assigning an action to a layer key, a **Hold modifiers** checkbox appears to the right of the **Action** field. It is enabled for combinations with modifiers (such as `AltLeft+Tab` or the **Switch window** system action `sys:switchWindow`) and keeps the shortcut's modifiers held from the first press of that key until the layer trigger is released — just like real `Alt+Tab` window switching. See [Layers](./layers#hold-modifiers) for details.
 
-### Categories and Search
+### Categories and search
 
 Below the action field are two columns: on the left, the list of categories and the search box; on the right, the items in the selected category or your search results.
 
@@ -59,18 +59,18 @@ Categories are split into two groups:
 
 Search runs across all categories in both groups at once, matching both display names and action values. Click [Clear search] to return to the normal view.
 
-## Keys and Combinations
+## Keys and combinations
 
 The most common action is simulating another key or key combination. When it runs, Tecloid tells the system that those keys were pressed, so the OS and every app receive them just as if you had pressed them yourself.
 
-To simulate a key press, pick a code from one of the categories under **Keys**, or capture a combination. Key codes and combinations follow the same rules as rule triggers (see [Key codes, modifiers, and combinations](./key-codes)), with two differences for actions:
+To simulate a key press, pick a code from one of the categories under **Keys**, or capture a combination. Key codes and combinations follow the same rules as rule triggers (see [Key codes, modifiers, and shortcuts](./key-codes)), with two differences for actions:
 
 - Modifiers must specify the exact side of the keyboard, e.g. `ControlLeft`, `ShiftRight`. Generic `Ctrl` or `Shift` are not allowed here, unlike in triggers
 - Only keys from the category lists can be assigned. Custom or non-standard key codes cannot be used as actions, unlike triggers, which can capture any key
 
-## Action Categories
+## Action categories
 
-### Built-in Macros
+### Built-in macros
 
 Prefix: `builtin:`
 
@@ -84,18 +84,18 @@ Prefix: `app:`
 
 Actions that control Tecloid itself:
 
-- open the [emoji and symbols menu](./emoji) on page 1…N or on the last opened page
-- open the [quick actions menu](./quick-actions) on page 1…N or on the last opened page
-- [activate keymap](./keymaps#switch-by-key) 1…N by its position in the list
-- open the Settings window
+- Open the [emoji and symbols menu](./emoji) on page 1…N or on the last opened page
+- Open the [quick actions menu](./quick-actions) on page 1…N or on the last opened page
+- [Activate keymap](./keymaps#switch-by-key) 1…N by its position in the list
+- Open the Settings window
 
-### System Actions
+### System actions
 
 Prefix: `sys:`
 
 Cross-platform wrappers for OS and desktop actions: copy, paste, undo, close or minimize a window, snap a window to an edge, switch workspaces, switch keyboard layout, and more. See the full list in the [Action reference](./action-reference#system-actions).
 
-Some wrappers include extra smarts: for example, `sys:copy` and `sys:paste` adapt the shortcut to your keyboard layout and active window (sending safe terminal shortcuts instead of `Ctrl+C`/`Ctrl+V` in Linux terminals), and after copying, Tecloid waits for the clipboard to update before switching windows or pasting. For text editing, it's better to assign `sys:copy`, `sys:cut`, and `sys:paste` instead of raw key combinations (see [How system wrappers work](./action-reference#system-wrappers) and [Copy, Cut, and Paste](./action-reference#clipboard-actions)).
+Some wrappers include additional logic: for example, `sys:copy` and `sys:paste` adapt the shortcut to your keyboard layout and active window (sending safe terminal shortcuts instead of `Ctrl+C`/`Ctrl+V` in Linux terminals), and after copying, Tecloid waits for the clipboard to update before switching windows or pasting. For text editing, it's better to assign `sys:copy`, `sys:cut`, and `sys:paste` instead of raw key combinations (see [How system wrappers work](./action-reference#system-wrappers) and [Copy, cut, and paste](./action-reference#clipboard-actions)).
 
 ::: info ℹ️ Is it really cross-platform?
 Operating systems and Linux desktop environments vary quite a bit, so not every `sys:` action works everywhere, but most of them are available on all or nearly all supported platforms.
@@ -117,7 +117,7 @@ These actions are not cross-platform, so when possible prefer **System actions**
 
 Prefix: `xdg:`
 
-Available only on Linux. These are secondary actions declared by installed apps in their freedesktop `.desktop` files — for example, a browser's “New Private Window”. They launch the same way they do from the application menu. The available list depends on what you have installed.
+Available only on Linux. These are secondary actions declared by installed apps in their freedesktop `.desktop` files — for example, a browser's "New Private Window". They launch the same way they do from the application menu. The available list depends on what you have installed.
 
 ### Text {#text}
 
@@ -129,7 +129,7 @@ There is no list here — just a text box. Type any text, and when the action fi
 You can insert fairly long snippets — up to **64 KiB UTF-8**. Depending on the OS, long text may be inserted via the clipboard, which can add a slight delay, though Tecloid uses direct insertion with minimal delay whenever possible.
 :::
 
-## Good to Know About Actions
+## Key points about actions
 
 - Don't confuse the **Action** field with the search box — they are separate fields. Only what's in the **Action** field gets saved
 - A common mistake when trying to type a letter key is entering `A` instead of `KeyA`

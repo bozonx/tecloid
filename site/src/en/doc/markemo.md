@@ -108,7 +108,7 @@ Let’s talk about modern task management—both MarkEmo and a few broader habit
 
 Older productivity systems leaned heavily on the word "important," but I suggest dropping it—it creates a psychological barrier. Splitting tasks into "important" and "unimportant" is also kind of odd: what are you supposed to do with the unimportant ones? Why are they even on the list? Can you just delete them?
 
-That split only sort of works when you have a small list for a single project. Once a project grows to hundreds of tasks, it falls apart. Instead of marking individual tasks by importance, keep *several* lists.
+That split only makes sense when you have a small list for a single project. Once a project grows to hundreds of tasks, it falls apart. Instead of marking individual tasks by importance, keep *several* lists.
 
 If you’re working on a personal project—and probably using Markdown files—keep your main active list in one file, like `PLAN.md`, even if it gets long. Put the rest in `backlog.md`, and optionally split out `ideas.md` if the backlog grows too big.
 
@@ -189,7 +189,7 @@ The trap with editing while you proofread is that it knocks you out of reading m
 
 Use the symbols from the table [above](#semantic-emoji). We already covered `☝️`, and the table explains `❓`, `‼️`, `✅`, and `ℹ️` clearly enough. Here’s a bit more on the rest:
 
-- ❌ — Use this during proofreading for paragraphs that are redundant, repeat something said elsewhere, or need to be dismantled and folded into other sections. Early in a draft, you can ask AI to absorb/redistribute all ❌ paragraphs in a single prompt—then check the diff to make sure everything landed in the right place
+- ❌ — Use this during proofreading for paragraphs that are redundant, repeat something said elsewhere, or need to be dismantled and folded into other sections. Early in a draft, you can ask AI to absorb or redistribute all ❌ paragraphs in a single prompt—then check the diff to make sure everything landed in the right place
 - 👀 — Mark paragraphs or headings you want to revisit later. Maybe it needs a fresh pair of eyes, a bit of tightening, or a rephrase—nothing badly broken, just not quite done. AI can be handy here too, especially for offering alternate phrasings
 - ⬆️ and ⬇️ — Quickly flag a paragraph that feels out of place and belongs higher up or lower down. AI is great at this: it can find the right spot and smooth the transitions above and below, and you can process several moves in one prompt. As always, check the diff afterward
 
@@ -209,4 +209,4 @@ With that toolkit plus emoji, you can work efficiently on almost any piece of wr
 
 If you ever feel short on semantics, you can add your own emoji. Just keep in mind that too many symbols and categories will only confuse you and cancel out the whole benefit.
 
-Any remaining tips are mostly about working with AI when writing—which is a story for another day. Just keep your head on straight: let AI take the busywork, and keep the creativity for yourself.
+Any remaining tips are mostly about working with AI when writing—which is a story for another day. Just keep a clear head: let AI take the busywork, and keep the creativity for yourself.

@@ -4,7 +4,7 @@ description: Select your devices, try Left Hand Control, and create your own key
 ---
 # Getting Started
 
-If you're new to keyboard mappers, take a look at the [Glossary](./glossary) and the [Interface Overview](./interface).
+If you're new to keyboard mappers, take a look at the [Glossary](./glossary) and the [App interface](./interface) overview.
 
 After [installing Tecloid](./installation), select the devices you want the mapper to manage and create a keymap — then you're ready to go.
 
@@ -22,7 +22,7 @@ A good way to start is with the [Left Hand Control](./lhc) (LHC) keymap: go to t
 
 In normal mode, the first keymap in your library is automatically marked **Active**. If you already have other keymaps, activate LHC from its card. Click [Start] in the top bar if the mapper is stopped. [How to activate and test a keymap](./keymaps#activate)
 
-If you already have a `.tecloid-keymap` keymap file (or JSON text), you can load it right away with [Import] on the **Keymaps** page (see [Transferring Keymaps and Backups](./keymaps#transfer)).
+If you already have a `.tecloid-keymap` file (or JSON text), you can load it right away with [Import] on the **Keymaps** page (see [Transferring keymaps and backups](./keymaps#transfer)).
 
 ## Create a blank keymap and add your own rules
 
@@ -35,5 +35,5 @@ If you already have a `.tecloid-keymap` keymap file (or JSON text), you can load
 ## Recommended settings after first launch
 
 - On the **Main** tab in Settings, pick your language and theme
-- On the **Main** tab you can also enable launching Tecloid at login, and on the **Mapper** tab enable **Start the mapper when the application launches**. That way your keymap is ready right after you log in (see [System Tray and Background Mode](./interface#tray))
+- On the **Main** tab you can also enable launching Tecloid at login, and on the **Mapper** tab enable **Start the mapper when the application launches**. That way your keymap is ready right after you log in (see [System tray and background operation](./interface#tray))
 - On the **Mapper** tab, adjust the text insertion mode if automatic mode causes issues. Pick the shortcut to simulate for pasting text (for example, `Ctrl+V`), and optionally set a separate shortcut for terminals

@@ -159,7 +159,7 @@ Window, workspace, display, and layout actions (`sys:closeWindow`, `sys:tileWind
 
 One exception is `sys:showClipboardHistory`: on desktop environments without a built-in clipboard history backend (GNOME, Cinnamon, generic X11), it sends `Super+V`.
 
-### Copy, Cut, and Paste {#clipboard-actions}
+### Copy, cut, and paste {#clipboard-actions}
 
 Clipboard actions (`sys:copy`, `sys:cut`, `sys:paste`) have two additional behaviors.
 

@@ -34,12 +34,12 @@ Popular features include:
 - **Hidden OS capabilities** — Tecloid encourages you to use the great features built into modern operating systems that often go untouched because their default shortcuts are awkward or inconsistent: virtual desktops, switching to a specific keyboard layout, opening clipboard history, and more
 - **Symbols on a dedicated layer** — solve the long-standing problem of punctuation and symbols jumping around between language layouts. For example, English QWERTY and Spanish QWERTY have nearly identical letter placement, yet very different symbol layouts; the same happens with Cyrillic and other layouts. It's far more convenient to keep common symbols on a single language-independent layer, like in [LHC](./lhc#layer-symbols)
 - **Emoji** — type frequently used emoji quickly, something that's usually much harder on a desktop than on a phone
-- **Snippets** — insert text snippets in a couple of keystrokes, which is especially handy in the age of AI (for example, "Continue from where you left off" or "Do everything you recommend")
+- **Snippets** — insert text snippets in a couple of keystrokes, which is especially handy in the age of AI (for example, "Pick up where you left off" or "Proceed with everything you recommend")
 - **Unified system actions menu** — keep one consistent menu of system actions across all your machines, whether you're switching between operating systems or between a desktop and a laptop. Adjust speaker volume, display brightness, mute/unmute audio and microphone, and more in a couple of presses
 - **Visual picker for actions and emoji** — instead of memorizing dozens of rarely used shortcuts or where every emoji and snippet lives on your keyboard, pick them visually from a popup menu
 - **Fixing Ctrl+C and Ctrl+V in Linux terminals** — for historical reasons, `Ctrl+C` cancels the running command in terminals instead of copying text. With Tecloid, copy is copy and cancel is cancel. You also don't need a separate `Ctrl+Shift+V` shortcut to paste into terminals — the same paste action (`sys:paste`) works everywhere
 - **Built-in text-editing macros** — a curated set of macros by Ivan K that work across any text editor, browser, and OS. Copy an entire line, cut/copy/replace the text to the left or right of the cursor, trim the left or right half of a word, insert onto the line above or below, and much more — all in a single key press. For many workflows, this unlocks text-editing power without needing to learn a complex editor like Vim
-- **Conditional rules** — a feature you rarely see in other mappers. Scope rules to a specific keyboard layout: replace the apostrophe with a typographic `’` in the [English layout](./lhc-recommendations#english-layout), put `¿` and `¡` in better spots in the [Spanish layout](./lhc-recommendations#spanish-layout), or bring `ё` closer in the [Russian layout](./lhc-recommendations#russian-layout)
+- **Conditional rules** — a feature you rarely see in other mappers. Scope rules to a specific keyboard layout: replace the apostrophe with a typographic `’` in the [English layout](./lhc-recommendations#english-layout), place `¿` and `¡` on more accessible keys in the [Spanish layout](./lhc-recommendations#spanish-layout), or bring `ё` closer in the [Russian layout](./lhc-recommendations#russian-layout)
 
 ## How Tecloid compares to other mappers
 
@@ -54,7 +54,7 @@ Tecloid is first and foremost a universal key mapper, though because it grew out
 - Tecloid goes beyond traditional remapping and aims to put **full control over your computer**, apps, and text editing at your fingertips
 - In that sense, Tecloid isn't just a mapper — it's a **command center** for driving your computer from the keyboard
 - **Portability and cross-platform consistency** — build your keymaps once, copy them to your other machines, and get the exact same experience across operating systems and devices
-- **Power without sacrificing usability** — flexibility and a clean UI rarely go hand in hand, and Tecloid aims to be the exception, giving you both a great experience and the freedom to build whatever you imagine
+- **Power without sacrificing usability** — flexibility and a clean UI rarely go hand in hand, and Tecloid aims to be the exception, giving you both a smooth experience and the flexibility to implement any idea
 
 Ultimately, Tecloid's main goal is to tackle a huge, long-standing problem: awkward, inconsistent shortcuts across operating systems and everyday apps.
 

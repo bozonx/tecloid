@@ -15,7 +15,7 @@ Choosing a keyboard remapper depends on your operating system, whether you prefe
 | **Visual editor (GUI)** | ✅ Yes (changes apply on the fly) | ❌ No (config file, manual reload) | ❌ No (config file, manual reload) | ✅ Yes | ✅ Yes |
 | **Privilege model and keymap safety** | User session (`uaccess`), pure JSON with no shell commands | User session / daemon (`cmd` disabled by default) | System `root` daemon | System `root` daemon (Polkit) | Inside keyboard microcontroller |
 | **Config portability** | ✅ Single keymap file for Linux and Windows | ⚠️ Portable (with platform-specific sections) | ❌ Linux only | ❌ Linux only | ✅ Stored in the keyboard's own memory |
-| **Layers and dual-role keys (tap-hold)** | ✅ Yes (tap, hold, double tap, retro tap, fast-typing protection) | ✅ Yes (very flexible tap-hold, chords, `fork`, `defoverrides`) | ✅ Yes (`overload`, layers, chords, timings) | ⚠️ No visual layers (text `if_tap` macros only) | ✅ Yes (full firmware-level control) |
+| **Layers and dual-role keys (tap-hold)** | ✅ Yes (tap, hold, double tap, late tap, fast-typing protection) | ✅ Yes (very flexible tap-hold, chords, `fork`, `defoverrides`) | ✅ Yes (`overload`, layers, chords, timings) | ⚠️ No visual layers (text `if_tap` macros only) | ✅ Yes (full firmware-level control) |
 | **Layout-independent UTF character and text input** | ✅ Yes (direct UTF-8 on Wayland in KDE/GNOME and on Windows; `xdotool` on X11) | ⚠️ Partial (`unicode` on Windows/macOS; layout-dependent on Wayland) | ❌ No built-in UTF-8 engine (external scripts / XCompose) | ❌ No (keycodes and key macros only) | ⚠️ Limited (fragile OS Unicode input hotkeys) |
 | **Rule conditions based on keyboard layout** | ✅ Yes (built-in) | ❌ No built-in language tracking | ❌ No built-in language tracking | ❌ No | ❌ No (firmware cannot see OS language) |
 | **On-screen popup menus** | ✅ Yes ([Emoji](./emoji) and [Quick actions](./quick-actions) menus) | ❌ No | ❌ No | ❌ No | ❌ No |
@@ -52,7 +52,7 @@ Choosing a keyboard remapper depends on your operating system, whether you prefe
 
 - **Where Input Remapper shines:** Support for gamepads, joysticks, and analog axes, as well as simple one-to-one remapping of individual buttons in any Linux environment
 - **Why users choose Tecloid**
-  - **A true visual editor for layers and tap-hold:** Input Remapper has no visual layer matrix — complex logic has to be assembled manually from text macros (`if_tap`, variables). Tecloid is designed from the ground up for layers and advanced press handling, including modes ([*After release*](./advanced#hold-threshold) and [*Retro tap*](./advanced#late-tap)), holding modifiers for layer keys, and so on
+  - **A true visual editor for layers and tap-hold:** Input Remapper has no visual layer matrix — complex logic has to be assembled manually from text macros (`if_tap`, variables). Tecloid is designed from the ground up for layers and advanced press handling, including modes ([*After release*](./advanced#hold-threshold) and [*Late tap*](./advanced#late-tap)), holding modifiers for layer keys, and so on
   - **No background `root` daemon or Polkit password prompts:** Input Remapper's service runs as `root` and prompts for authorization via Polkit, while Tecloid runs entirely with the current user's permissions — on both Linux and Windows
 
 ### Tecloid vs AutoHotkey and Microsoft PowerToys (Windows)

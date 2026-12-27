@@ -33,9 +33,9 @@ Because of this, the same physical key can type a character, move the cursor, or
 
 Selecting your mouse and touchpad in [device settings](./settings#linux-devices) (or enabling mouse button interception on Windows) is useful even if you don't remap their buttons:
 
-- a click or wheel scroll immediately confirms a pending hold — so combos like `Ctrl`+wheel, `Shift`+wheel, or `Alt`+click react without delay on dual-role keys
-- a click, scroll, or touchpad tap marks a held layer as used, preventing an accidental [late tap](#late-tap) when you release the trigger
-- the three main mouse buttons (left, right, and middle) can't be used as a rule trigger on the base layer, so you can't accidentally lock yourself out of the system, but you can assign actions to them on [layers](./layers#extra-keys)
+- A click or wheel scroll immediately confirms a pending hold — so combos like `Ctrl`+wheel, `Shift`+wheel, or `Alt`+click react without delay on dual-role keys
+- A click, scroll, or touchpad tap marks a held layer as used, preventing an accidental [late tap](#late-tap) when you release the trigger
+- The three main mouse buttons (left, right, and middle) can't be used as a rule trigger on the base layer, so you can't accidentally lock yourself out of the system, but you can assign actions to them on [layers](./layers#extra-keys)
 
 ## How a rule is selected {#rule-selection}
 
@@ -59,17 +59,17 @@ When a rule only defines a **short press** (holding doesn't activate a layer or 
 
 When a key has both a short press and a hold action or layer, Tecloid can't tell at the instant you press it which one you intend:
 
-- if you press only that key and release it before the **hold threshold** (200 ms by default), the short press fires on release
-- if you keep holding it until the threshold expires, the hold activates
+- If you press only that key and release it before the **hold threshold** (200 ms by default), the short press fires on release
+- If you keep holding it until the threshold expires, the hold activates
 
 During fast typing, fingers often overlap: the next key is pressed a fraction of a second before the previous one is released. What the mapper does when **another key** is pressed before the threshold expires depends on the hold detection mode (set globally in [Settings → Timing](./settings#timing) or per rule in [advanced rule options](./rules#hold-timing)):
 
-- **After another key is released** (default). While the first key is still undecided, Tecloid briefly **buffers** subsequent keypresses to preserve character order and watches which key is released first. Imagine holding Space opens a navigation layer where `KeyH` is Left Arrow:
-  - hold Space → press `KeyH` → release Space → release `KeyH` (a normal typing roll): Tecloid recognizes a short Space press and immediately replays `KeyH` after it
-  - hold Space → press and release `KeyH` → release Space (a nested press): Tecloid activates the navigation layer and sends Left Arrow
-  - if a layer trigger types a character on short press and the first ordinary key pressed after it is transparent (**Not set**) on that layer, Tecloid recognizes ordinary typing and resolves it as text input even if the hold threshold has already passed
-  - if a layer trigger's short press doesn't type a character (for example, `CapsLock` sends `Escape` or Paste), overlapping it with a mapped layer key for at least 50 ms still counts as using the layer, even if you release the trigger slightly before the layer key
-- **As soon as another key is pressed**. Simply pressing the next ordinary key immediately activates the hold on the first key without waiting for the threshold or release (pressing only a modifier still waits for the next ordinary key). This gives the fastest response for a layer or modifier, but any overlapping keystroke during fast typing will trigger the hold too. When a rule's detection mode is left at **Default**, Tecloid automatically uses **As soon as another key is pressed** for a single modifier key that holds as the same or another single modifier (for example, `ShiftLeft` with a short-press action) — this lets you release `Shift` slightly before the letter and still get a capital letter. An explicit mode chosen in the rule's options always takes precedence
+- **After release** (default). While the first key is still undecided, Tecloid briefly **buffers** subsequent keypresses to preserve character order and watches which key is released first. Imagine holding Space opens a navigation layer where `KeyH` is Left Arrow:
+  - Hold Space → press `KeyH` → release Space → release `KeyH` (a normal typing roll): Tecloid recognizes a short Space press and immediately replays `KeyH` after it
+  - Hold Space → press and release `KeyH` → release Space (a nested press): Tecloid activates the navigation layer and sends Left Arrow
+  - If a layer trigger types a character on short press and the first ordinary key pressed after it is transparent (**Not set**) on that layer, Tecloid recognizes ordinary typing and resolves it as text input even if the hold threshold has already passed
+  - If a layer trigger's short press doesn't type a character (for example, `CapsLock` sends `Escape` or Paste), overlapping it with a mapped layer key for at least 50 ms still counts as using the layer, even if you release the trigger slightly before the layer key
+- **Immediately on press**. Simply pressing the next ordinary key immediately activates the hold on the first key without waiting for the threshold or release (pressing only a modifier still waits for the next ordinary key). This gives the fastest response for a layer or modifier, but any overlapping keystroke during fast typing will trigger the hold too. When a rule's detection mode is left at **Default**, Tecloid automatically uses **Immediately on press** for a single modifier key that holds as the same or another single modifier (for example, `ShiftLeft` with a short-press action) — this lets you release `Shift` slightly before the letter and still get a capital letter. An explicit mode chosen in the rule's options always takes precedence
 
 Clicking a mouse button or scrolling the wheel on a selected pointing device while a decision is pending also confirms the hold immediately. For practical tips on tuning the threshold, see [Troubleshooting](./troubleshooting#accidental-layer).
 
@@ -89,7 +89,7 @@ This option is only available for a single-key layer trigger when no extra key i
 
 When a layer trigger is a key you also type with (such as `Space`), pressing it immediately after a letter almost always means you're continuing to type, not trying to open a layer.
 
-So in **After another key is released** mode (for a plain layer trigger with no extra key held alongside it, no double press, and no modifiers held), if you press the trigger within **135 ms** of an ordinary letter `A–Z`, Tecloid fires it immediately as a short press without interrupting your typing flow. To open that layer right after typing a word, pause briefly before holding the trigger.
+So in **After release** mode (for a plain layer trigger with no extra key held alongside it, no double press, and no modifiers held), if you press the trigger within **135 ms** of an ordinary letter `A–Z`, Tecloid fires it immediately as a short press without interrupting your typing flow. To open that layer right after typing a word, pause briefly before holding the trigger.
 
 ## How layers work {#layers}
 
@@ -134,9 +134,9 @@ For an overview of action types and the picker dialog, see [Actions](./actions).
 - **Combining modifiers.** Modifiers you physically hold (as well as a modifier held by the rule's [Also hold key with layer](./rules#hold-key-on-layer) option) combine with the assigned action: if `KeyH` on a layer sends `ArrowLeft`, holding `Shift` at the same time sends `Shift+ArrowLeft` to the application
 - **Clean key release.** The mapper tracks which virtual key it pressed for each physical key and releases exactly that key when you let go. If you press `KeyH` (`ArrowLeft`) on a layer, release the layer trigger first, and then release `KeyH`, Left Arrow is still released cleanly with no stuck keys
 - **Extending modifiers on a layer.** The [Hold modifiers](./layers#hold-modifiers) checkbox on a layer key presses the modifiers from that key's shortcut on first press and keeps them held until the layer trigger is released (unlike the rule option [Also hold key with layer](./rules#hold-key-on-layer), which holds a modifier as soon as the layer opens). While the layer trigger stays held:
-  - pressing the same key again sends only the main key without re-pressing the modifier or adding extra delay
-  - pressing another key on the same layer **with the same checkbox enabled** updates the set of held modifiers without dropping shared ones — for example, moving from `AltLeft+ShiftLeft+Tab` to `AltLeft+Tab` releases `ShiftLeft` while keeping `AltLeft` held continuously so the window switcher stays open
-  - modifiers held this way remain active in the system until the layer closes (so regular arrow keys work in an open `Alt+Tab` switcher too), and modifiers you hold physically aren't reset
+  - Pressing the same key again sends only the main key without re-pressing the modifier or adding extra delay
+  - Pressing another key on the same layer **with the same checkbox enabled** updates the set of held modifiers without dropping shared ones — for example, moving from `AltLeft+ShiftLeft+Tab` to `AltLeft+Tab` releases `ShiftLeft` while keeping `AltLeft` held continuously so the window switcher stays open
+  - Modifiers held this way remain active in the system until the layer closes (so regular arrow keys work in an open `Alt+Tab` switcher too), and modifiers you hold physically aren't reset
 
 ### Built-in macros {#builtin-macros}
 
@@ -151,7 +151,7 @@ Unlike a raw shortcut simulation like `ControlLeft+KeyC`, a system action (`sys:
 - **Editing and text navigation actions** (`sys:copy`, `sys:paste`, `sys:undo`, moving by word, etc.) are translated into the right keystrokes on the fly — accounting for OS conventions, your current keyboard layout (so the right letter fires even on non-QWERTY layouts like Dvorak or QWERTZ), and the active window class (Linux terminals automatically get terminal shortcuts). In addition, right after Copy or Cut, Tecloid briefly holds focus switches, Paste, and clipboard-based text insertion until the clipboard updates (see [How system wrappers work](./action-reference#system-wrappers) and [Copy, Cut, and Paste](./action-reference#clipboard-actions))
 - **Window, workspace, and session actions** are called through native OS and desktop environment mechanisms (or standard desktop shortcuts where no direct API exists). Actions that aren't supported in the current environment are marked in the picker; see [OS Support and Limitations](./os-support#known-limitations) for the summary of limitations
 
-**KDE** actions (`kde:`, available on KDE Plasma) invoke global actions registered in the session by Plasma, KWin, and apps directly — even if they don't have a shortcut assigned in KDE settings. **XDG** actions (`xdg:`, available on Linux) launch extra actions defined in installed applications' `.desktop` files (for example, a browser's “New Private Window”).
+**KDE** actions (`kde:`, available on KDE Plasma) invoke global actions registered in the session by Plasma, KWin, and apps directly — even if they don't have a shortcut assigned in KDE settings. **XDG** actions (`xdg:`, available on Linux) launch extra actions defined in installed applications' `.desktop` files (for example, a browser's "New Private Window").
 
 ### Text input {#text-input}
 

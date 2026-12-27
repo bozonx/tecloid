@@ -20,7 +20,7 @@ When an action can be triggered in more than one way, go through these options i
 
 Online, you'll often find guides and even utilities that let you use Space as a layer trigger — holding Space opens a layer where you can map all sorts of actions. The idea sounds tempting because Space feels underused doing just one job (typing a space), so you want to give it more. Tecloid supports this out of the box without any extra utilities.
 
-However, using Space as a layer trigger only really makes sense for keymaps tailored to [specific applications](#app-keymaps), such as 3D editors, graphics editors, video editors, DAWs, and so on. There, it's practical and convenient.
+However, using Space as a layer trigger only really makes sense for keymaps tailored to [specific applications](#app-keymaps), such as 3D editors, graphics editors, video editors, DAWs, and so on. There, it's practical and effective.
 
 For general-purpose keymaps used for writing text, it's better not to use Space as a layer trigger — leave it with its single job of typing a space. The main problem is key overlap caused by how our hands move during fast typing. It's very common for another finger to hit the next key while Space is still held down; if Space opens a layer, you get a layer action instead of the letter you meant to type.
 
@@ -48,9 +48,9 @@ Beyond general-purpose keymaps (like [Left Hand Control](./lhc)), Tecloid lets y
 - Another great option is putting less-used shortcuts in the [quick actions](./quick-actions) menu, so you don't have to memorize them and can pick them visually by name from the popup
 - If you only need a few actions, you can [replace some keys on the standard Ctrl layer](./lhc-recommendations#unused-ctrl-keys) with shortcuts for your apps
 
-## Tips for setting up switching to custom keymaps
+## Setting up switching to custom keymaps
 
-Technically, switching by keymap number is configured with the **Activate keymap N** action — see [Switching between keymaps with a key](./keymaps#switch-by-key) for details. Below are practical tips for setting up switching cleanly.
+Technically, switching by keymap number is configured with the **Activate keymap N** action — see [Switching keymaps from the keyboard](./keymaps#switch-by-key) for details. Below are practical tips for setting up switching cleanly.
 
 ### Try this pattern
 

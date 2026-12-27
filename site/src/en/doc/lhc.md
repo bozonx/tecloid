@@ -1,8 +1,8 @@
 ---
-title: Left Hand Control Keymap
+title: Left Hand Control keymap
 description: An introduction to the Left Hand Control keymap by Ivan K.
 ---
-# Left Hand Control Keymap
+# Left Hand Control keymap
 
 Author: Ivan K.
 
@@ -27,30 +27,30 @@ The main goals were:
 
 All of this boosts efficiency. Just as importantly, LHC cuts down the fatigue that builds up over a long day at the computer from tiny moments of friction every time you hit an obstacle, such as:
 
-- pressing needlessly awkward or complex key combinations;
-- remembering scattered, historically arbitrary shortcuts across layers;
-- pulling your hand off the home row for a shortcut and then having to feel your way back while touch typing;
-- moving your right hand back and forth because certain hotkeys live on the right side of the keyboard.
+- Pressing needlessly awkward or complex key combinations
+- Remembering scattered, historically arbitrary shortcuts across layers
+- Pulling your hand off the home row for a shortcut and then having to feel your way back while touch typing
+- Moving your right hand back and forth because certain hotkeys live on the right side of the keyboard
 
 Beyond those practical goals, there are subjective meta-goals:
 
-- eliminating the feeling that you are constantly fighting your computer;
-- achieving a sense of harmony between human and computer;
-- helping you stay in a state of flow by removing interruptions that pull you out of it.
+- Eliminating the feeling that you are constantly fighting your computer
+- Achieving a sense of harmony between human and computer
+- Helping you stay in a state of flow by removing interruptions that pull you out of it
 
 Ultimately, the aim is for the computer to feel like an extension of your own thinking. The author of LHC believes this is achievable with today's technology simply by rethinking how we control and feed input to our computers — no waiting required for brain–computer interfaces that let us type at the speed of thought.
 
-## Core Principles of Left Hand Control {#principles}
+## Core principles of Left Hand Control {#principles}
 
 - **Fewer right-hand trips** — as the name implies, LHC prioritizes the left hand, so the right hand stays mostly on the mouse and moves to the keyboard only to type. It also reduces right-hand travel by offering text navigation on the right side of the `Edit` layer and keyboard-based selection on the `Select` layer.
 - **Language-layout independent** — every symbol and punctuation mark stays in the same place across all keyboard layouts.
-- **At most two keys per combination** — LHC never uses chords of more than two keys: every combination is either a single key or a layer trigger plus a key on that layer.
+- **At most two keys per combination** — LHC never uses combinations of more than two keys: every combination is either a single key or a layer trigger plus a key on that layer.
 - **Active use of the thumbs** — on standard keymaps, thumbs mostly just hit the spacebar; in LHC, they do a lot more work.
 - **No unreachable keys off the home row.** The only exception is `Escape`, which may sit too far away depending on your keyboard, though there are [recommendations for remapping it](./lhc-recommendations#escape-key). All of LHC fits into just 42 keys (aside from `Escape` and the optional number row): 3 thumb keys and 18 finger keys per hand.
 - **The top number row is not used for typing digits**, because it is hard to reach with the common posture where your wrists rest on the desk rather than hovering ergonomically above it. In LHC, digits live on the [Symbols](#layer-symbols) layer under the right-hand letter keys.
 - **A gentle learning curve** — LHC is an addition rather than a replacement for your standard keymap, so you can adopt it right away without breaking your existing workflow, picking up new features layer by layer.
 
-### Standardized Hand and Finger Position {#hand-position}
+### Standardized hand and finger position {#hand-position}
 
 - Your right hand rests on the mouse by default and moves to the right side of the keyboard only when typing text. Your left hand always stays on the left side of the keyboard.
 - Your left thumb rests over the `Desktop` key (`AltLeft`, just to the left of `Space`) by default; while typing, both thumbs rest over the spacebar, one on each side.
@@ -67,7 +67,7 @@ Ultimately, the aim is for the computer to feel like an extension of your own th
     - finger 3 — `L`
     - finger 4 — `'`
 
-### 4 Virtual Desktops {#virtual-desktops}
+### 4 virtual desktops {#virtual-desktops}
 
 LHC encourages working across four virtual desktops, each with a dedicated purpose and its own set of apps:
 
@@ -76,7 +76,7 @@ LHC encourages working across four virtual desktops, each with a dedicated purpo
 3. Desktop 3 — **Work**. Do your main work in apps like your IDE, DAW, video editor, etc.
 4. Desktop 4 — **Files**. Keep your file manager open here — ideally one with tabs, such as Dolphin — along with any other apps that don't fit into the main groups.
 
-## Trigger Keys and Their Functions {#trigger-keys}
+## Trigger keys and their functions {#trigger-keys}
 
 In LHC, each layer has a name, and that same name belongs to its [layer trigger](./glossary#layers) key. These names are worth memorizing, as every key has a fixed position on the keyboard.
 
@@ -130,12 +130,12 @@ Here are all the trigger keys, going counterclockwise:
 - Hold: acts as a regular `Shift`
 - Single press: types a **minus** (`-`)
 
-### Additional Notes {#additional-keys}
+### Additional notes {#additional-keys}
 
 - The spacebar has no extra function — it simply types a space as usual.
 - `Escape` works as usual (you can [remap it](./lhc-recommendations#escape-key) on keyboards where it is awkwardly placed or missing).
 - The number row is not used for typing digits, but on the [Select](#layer-select) layer keys `1`–`9` switch keyboard layouts by index, and on the [Desktop](#layer-desktop) layer the same keys activate apps by their position on the taskbar.
-- So you don't lose access to `Alt`, it is recommended to remap `AltLeft` to `ControlLeft`, and `MetaLeft` to `ControlRight`.
+- To keep access to `Alt`, we recommend remapping `AltLeft` to `ControlLeft` and `MetaLeft` to `ControlRight`.
 
 ## Layers {#layers}
 
@@ -143,11 +143,11 @@ The layers are not as hard to memorize as they might look: there are only 5 of t
 
 Browse the layers below and pick what will help you right away — start learning those keys first. In general, starting with the left sides of the [Symbols](#layer-symbols) and [Desktop](#layer-desktop) layers gives you the biggest immediate payoff.
 
-## Select Layer {#layer-select}
+## Select layer {#layer-select}
 
 This layer contains macros for selecting text and editing it with copy, cut, and paste.
 
-### Left Side {#select-left}
+### Left side {#select-left}
 
 The main group sits under fingers 2 and 3. `W` and `E` act like compass directions: **W** for west (left), **E** for east (right):
 
@@ -159,7 +159,7 @@ The main group sits under fingers 2 and 3. `W` and `E` act like compass directio
 | `KeyX` — replace everything from cursor to line start | `KeyC` — replace everything from cursor to line end |
 
 
-#### Other Keys {#select-other-keys}
+#### Other keys {#select-other-keys}
 
 - `KeyQ` — Undo
 - `KeyR` — `PageDown`
@@ -171,7 +171,7 @@ The main group sits under fingers 2 and 3. `W` and `E` act like compass directio
 - `KeyV` — replace the entire line with the clipboard contents
 - `KeyB` — replace the current word with the clipboard contents
 
-### Right Side {#select-right}
+### Right side {#select-right}
 
 The right side largely mirrors the right side of the [Edit](#layer-edit) layer, making it easy to remember.
 
@@ -198,11 +198,11 @@ Other keys:
 
 - `1`, `2`, `3`, `4`, `5`, `6`, `7`, `8`, `9` — switch to the keyboard layout at that ordinal position in the system
 
-## Edit Layer {#layer-edit}
+## Edit layer {#layer-edit}
 
 This layer holds text-editing and navigation macros.
 
-### Left Side {#edit-left}
+### Left side {#edit-left}
 
 The main groups here are paired actions on the top and bottom rows.
 
@@ -239,7 +239,7 @@ Other keys:
 To remember this pair, picture `Space` trying to eat `Desktop` and `Desktop` trying to eat `Space`.
 :::
 
-### Right Side {#edit-right}
+### Right side {#edit-right}
 
 Groups:
 
@@ -263,11 +263,11 @@ The home row provides Vim-style arrow navigation:
 
 Notice that the column under finger 1 moves downward, while the column under finger 2 moves upward.
 
-## Desktop Layer {#layer-desktop}
+## Desktop layer {#layer-desktop}
 
 Everything related to managing the desktop environment lives here.
 
-### Left Side {#desktop-left}
+### Left side {#desktop-left}
 
 Switching [virtual desktops](#virtual-desktops):
 
@@ -303,7 +303,7 @@ Other keys:
 `Desktop+CapsLock` switches straight to the previous app without the switcher animation, unlike `Desktop+Tab`, which cycles through the animated app switcher. This usually works out of the box.
 :::
 
-### Right Side {#desktop-right}
+### Right side {#desktop-right}
 
 Groups:
 
@@ -332,9 +332,9 @@ Other keys:
 - `ShiftRight` — mute/unmute microphone
 - `1`, `2`, `3`, `4`, `5`, `6`, `7`, `8`, `9` — activate the app at that position on the system taskbar
 
-## Symbols Layer {#layer-symbols}
+## Symbols layer {#layer-symbols}
 
-### Left Side {#symbols-left}
+### Left side {#symbols-left}
 
 ```
 < { [ ( |
@@ -342,7 +342,7 @@ Other keys:
 $ ` ' " @
 ```
 
-#### Top Row: Opening Brackets {#symbols-top-row}
+#### Top row: opening brackets {#symbols-top-row}
 
 - `KeyQ` — `<`
 - `KeyW` — `{`
@@ -356,7 +356,7 @@ The brackets follow three ideas:
 - `<>` is grouped with the brackets because it is used that way all the time, for instance in `<HTML>` tags.
 - To remember the order, look at `< { [ ( |` — there is a visual progression. Picture `|` as a flattened bracket; moving left, each bracket bends farther outward to the left.
 
-#### Home Row {#symbols-home-row}
+#### Home row {#symbols-home-row}
 
 - `KeyA` — `#`
 - `KeyS` — `:`
@@ -370,7 +370,7 @@ The logic here:
 - `#` is quick to memorize if you write Markdown, where it marks headings. In fact, `#` sparked the original idea for LHC: the author got tired of switching keyboard layouts just to type `#` while writing Markdown in his native language.
 - `&` sits directly under `|` because both are boolean operators in programming.
 
-#### Bottom Row {#symbols-bottom-row}
+#### Bottom row {#symbols-bottom-row}
 
 - `KeyZ` — `$`
 - `KeyX` — `` ` ``
@@ -383,7 +383,7 @@ Here:
 - The quote marks are grouped together. The "fullest" quote mark — the double quote `"` — sits under finger 1, the single quote `'` sits to its left, and the backtick `` ` `` sits farthest left.
 - `$` and `@` simply need to be memorized — there is no strict rule behind them. If it helps, notice that on QWERTY `#` and `$` sit side by side; in LHC they stay together, just stacked vertically.
 
-### Right Side {#symbols-right}
+### Right side {#symbols-right}
 
 ```
 ^ 7 8 9 + -
@@ -417,11 +417,11 @@ The remaining symbols surrounding the numpad are for math, except `_`:
 
 Unfortunately, there isn't a neat mnemonic for all of these, so you just have to learn them. One loose pattern: the top-left corner (`^ + *`) holds operators that tend to make numbers larger, while the bottom-right corner (`- % /`) holds operators that make them smaller.
 
-## F-keys Layer {#layer-f-keys}
+## F-keys layer {#layer-f-keys}
 
 This layer mirrors much of the Symbols layer. It also includes emoji designed for [task lists and note-taking](./markemo).
 
-### Left Side {#f-keys-left}
+### Left side {#f-keys-left}
 
 ```
 >  }  ]  )  ☝️
@@ -429,7 +429,7 @@ This layer mirrors much of the Symbols layer. It also includes emoji designed fo
 €  ~  ⏩ ✅ ℹ️
 ```
 
-#### Top Row {#f-keys-top-row}
+#### Top row {#f-keys-top-row}
 
 This row holds the closing brackets, directly mirroring the opening brackets on the [Symbols](#symbols-top-row) layer.
 
@@ -439,7 +439,7 @@ This row holds the closing brackets, directly mirroring the opening brackets on 
 - `KeyR` — `)`
 - `KeyT` — `☝️`
 
-#### Home Row {#f-keys-home-row}
+#### Home row {#f-keys-home-row}
 
 - `KeyA` — `№`
 - `KeyS` — `;`
@@ -449,7 +449,7 @@ This row holds the closing brackets, directly mirroring the opening brackets on 
 
 `№` mirrors `#` on the [Symbols](#layer-symbols) layer, `;` mirrors `:`, and the emoji `‼️` and `❓` mirror `!` and `?`.
 
-#### Bottom Row {#f-keys-bottom-row}
+#### Bottom row {#f-keys-bottom-row}
 
 - `KeyZ` — `€`
 - `KeyX` — `~`
@@ -461,7 +461,7 @@ This row holds the closing brackets, directly mirroring the opening brackets on 
 
 The checkmark `✅` visually resembles the letter `V`, and `ℹ️` sits in the same place as `@` on the [Symbols](#layer-symbols) layer (think *internet* / *information*).
 
-### Right Side {#f-keys-right}
+### Right side {#f-keys-right}
 
 ```
 F12 F7 F8 F9 ⬆️ ⬇️
@@ -495,7 +495,7 @@ Symbols and emoji:
 
 `≠` and `\` sit in the same spots as `=` and `/` on the Symbols layer.
 
-## Emoji Menu {#emoji-menu}
+## Emoji menu {#emoji-menu}
 
 The LHC keymap includes 2 emoji pages:
 
@@ -521,11 +521,11 @@ If this set doesn't suit you, swap them out for your own favorites.
 Press `Edit+KeyA` to open the first page, or press `Edit+KeyA` twice to jump to the second page.
 :::
 
-## Quick Actions Menu {#quick-actions-menu}
+## Quick actions menu {#quick-actions-menu}
 
 The LHC keymap includes 2 quick actions pages:
 
-1. Example text snippets. You are encouraged to customize this page to fit your workflow — see [Text Snippets](./snippets) for details.
+1. Example text snippets. You are encouraged to customize this page to fit your workflow — see [Text snippets](./snippets) for details.
 2. A set of system actions. You can customize these too, swapping out anything you don't use — for example, replacing `D` (Overview) with another action like show desktop (`sys:showDesktop`).
 
 ::: tip 💡

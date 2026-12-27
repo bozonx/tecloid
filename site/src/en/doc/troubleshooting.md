@@ -20,12 +20,12 @@ description: How to diagnose and fix issues with starting the mapper, keymaps, l
 
 ### The mapper doesn't start automatically at login or app launch {#autostart}
 
-To have Tecloid and key interception start on their own, check two separate settings (see [Configuring autostart](./interface#autostart)):
+To have Tecloid and key interception start on their own, check two separate settings (see [Autostart setup](./interface#autostart)):
 
 - **Settings → Main → Launch at login** — starts the app itself in the background in the system tray
 - **Settings → Mapper → Start the mapper when the application launches** — turns on key interception as soon as Tecloid starts
 
-### A keyboard or mouse is missing from the device list, or says “No access” {#device-list}
+### A keyboard or mouse is missing from the device list, or says "No access" {#device-list}
 
 On Windows, individual devices aren't selected — use the **Intercept all keyboards** and **Intercept buttons of all mice** checkboxes in **Settings → Mapper → Devices**.
 
@@ -40,7 +40,7 @@ On Linux, open **Settings → Mapper → Devices → Select devices…**:
 
 Open **Settings → Mapper** and check the status card at the top of the page as well as any warning banner above the page:
 
-- **The [Start] button is disabled** (“Select a keyboard below to start the mapper”) — choose a device under **Devices**. If you migrated your settings file from another OS, reselect your devices: Linux device paths don't apply on Windows and vice versa
+- **The [Start] button is disabled** ("Select a keyboard below to start the mapper") — choose a device under **Devices**. If you migrated your settings file from another OS, reselect your devices: Linux device paths don't apply on Windows and vice versa
 - **`/dev/uinput` is missing** (Linux) — the kernel module for creating a virtual keyboard isn't loaded. Run `sudo modprobe uinput` or `./install-linux.sh permissions` (which also enables loading the module at boot)
 - **No access to `/dev/uinput` or the keyboard** (Linux) — run `./install-linux.sh permissions` (for the archive install) or reinstall the `.deb` / `.rpm` / `.pkg.tar.zst` package, and make sure you're in an active local session
 - **The selected keyboard is not connected** — the device is currently disconnected (for example, a Bluetooth keyboard is asleep or unplugged). If the mapper was already started, you don't need to stop it: it stays in the **Running** state and picks the device up automatically once it reconnects
@@ -68,11 +68,11 @@ Check the path in **Settings → Main → Paths → Keymaps folder**:
 
 Check the most common causes:
 
-1. **You're editing one keymap while another is active (or none is active).** Opening a keymap in the editor doesn't activate it. If a banner under the tab bar says *“You are editing “…” , but “…” is active.”* (or *“…no keymap is active.”*), click [Make active] on it or pick the keymap in the top bar ([details](./keymaps#activate))
+1. **You're editing one keymap while another is active (or none is active).** Opening a keymap in the editor doesn't activate it. If a banner under the tab bar says *"You are editing "...", but "..." is active."* (or *"...no keymap is active."*), click [Make active] on it or pick the keymap in the top bar ([details](./keymaps#activate))
 2. **The mapper is stopped or you're pressing a key on another device.** When the mapper is running, the top-right button says [Stop]. On Linux, make sure you're pressing the key on the physical device selected in **Settings → Mapper → Devices**
 3. **Unsaved edits were discarded.** While the active keymap is open in the editor, edits apply live even before saving. When closing the editor or quitting Tecloid, you're prompted to save unsaved changes, but if you choose **Discard** (or if the process terminates abnormally), the keymap reverts to the version on disk — press **Save** (`Ctrl+S`) whenever a dot `•` appears on an editor tab
 4. **The rule is disabled, incomplete, or shadowed by another rule.** On the **Rules** tab, check that the rule card isn't dimmed (disabled), has an action or layer assigned, and shows no warnings. Rules sharing the same trigger are checked **top to bottom** until the first match: place a layout-conditional rule **above** a rule with the **Always** condition ([rule priority](./advanced#rule-priority))
-5. **Wrong key order for a combo trigger (or a chord of two regular keys).** When pressing a modifier combo trigger, hold the modifiers **before** pressing the main key. Chords of two regular keys (such as `KeyJ+KeyK`) aren't supported (see [Key codes and combinations](./key-codes))
+5. **Wrong key order for a combo trigger (or a chord of two regular keys).** When pressing a modifier combo trigger, hold the modifiers **before** pressing the main key. Chords of two regular keys (such as `KeyJ+KeyK`) aren't supported (see [Key codes, modifiers, and shortcuts](./key-codes))
 6. **The action was entered in the wrong field or with the wrong code.** The action picker saves the **Action** field, not the search box below it. When typing codes manually, write `KeyA` and `Digit1` (not `A` and `1`), and specify the modifier side in actions (`ControlLeft`, not `Ctrl`)
 7. **The keymap file was changed outside Tecloid.** After updating a file via a file manager or sync tool (such as Syncthing), click [Refresh] on the **Keymaps** page — see [External changes to keymap files](./keymaps#external-changes)
 
@@ -87,8 +87,8 @@ See [LHC recommendations](./lhc-recommendations#getting-started) for details.
 
 The actions **Activate keymap N**, **Show Emoji & Symbols menu page N**, and **Show Quick Action Menu page N** reference the item's **position** in the list, not its name:
 
-- after reordering or deleting cards on the **Keymaps** page (or page tabs in **Emoji** and **Quick actions**), update the `N` numbers in those switching actions
-- if there is no item at position `N`, Tecloid shows a notification and doesn't switch
+- After reordering or deleting cards on the **Keymaps** page (or page tabs in **Emoji** and **Quick actions**), update the `N` numbers in those switching actions
+- If there is no item at position `N`, Tecloid shows a notification and doesn't switch
 
 ### A popup menu opens, but actions or insertions from it don't run {#popup-not-running}
 
@@ -99,8 +99,8 @@ You can open the quick actions popup from the tray menu (and either popup from t
 - **Administrator apps on Windows.** When the active window is running as administrator (or a UAC prompt / lock screen is open) while Tecloid runs with normal privileges, Windows blocks remapped keys and text from reaching it (UIPI protection — see [Windows limitations](./os-support#windows-limitations))
 - **Tecloid extension not enabled on GNOME.** Without the `tecloid@bozonx.dev` extension, GNOME doesn't report the active window or layout and some system actions are unavailable. After installation, log out and back in and enable the extension — see [Extra step for GNOME](./installation#gnome)
 - **`sys:copy` in Linux terminals and desktop-level shortcuts:**
-  - the **Copy** action (`sys:copy`, including a single press of `Desktop` in LHC) sends the copy shortcut (`Ctrl+Shift+C`) in Linux terminals, so it **does not interrupt** a running terminal command (`SIGINT`). To interrupt a command, send an explicit `Ctrl+C` (in LHC, press `App+C` — see [LHC recommendations](./lhc-recommendations#unused-ctrl-keys))
-  - window-tiling and clipboard-history actions (`sys:showClipboardHistory`) on GNOME and Cinnamon send the desktop's standard shortcuts and depend on its keybindings — see [Known limitations](./os-support#known-limitations)
+  - The **Copy** action (`sys:copy`, including a single press of `Desktop` in LHC) sends the copy shortcut (`Ctrl+Shift+C`) in Linux terminals, so it **does not interrupt** a running terminal command (`SIGINT`). To interrupt a command, send an explicit `Ctrl+C` (in LHC, press `App+C` — see [LHC recommendations](./lhc-recommendations#unused-ctrl-keys))
+  - Window-tiling and clipboard-history actions (`sys:showClipboardHistory`) on GNOME and Cinnamon send the desktop's standard shortcuts and depend on its keybindings — see [Known limitations](./os-support#known-limitations)
 
 ---
 
@@ -123,8 +123,8 @@ When a typing key (such as `Space`) triggers a layer in **After release** mode, 
 
 Check the key on the **Layers** tab (and under **Extra keys** below the visual keyboard):
 
-- **Set to “Not set” instead of “Swallow”.** A transparent key (**Not set**) falls through to the base layer (its rule or physical key). To make a key do nothing on a layer, select **Swallow** ([details](./layers#assigning-actions-and-managing-layer-keys))
-- **The “QWERTY / Tecloid codes” toggle** only changes on-screen labels: layer keys always match physical key positions, regardless of the active keyboard layout
+- **Set to "Not set" instead of "Swallow".** A transparent key (**Not set**) falls through to the base layer (its rule or physical key). To make a key do nothing on a layer, select **Swallow** ([details](./layers#assigning-actions-and-managing-layer-keys))
+- **The "QWERTY / Tecloid codes" toggle** only changes on-screen labels: layer keys always match physical key positions, regardless of the active keyboard layout
 - **Modifiers are combining.** Any physically held modifier, the rule's [Also hold key with layer](./rules#hold-key-on-layer) option, and a previously pressed key on the same layer with [Hold modifiers](./layers#hold-modifiers) enabled all combine with the key's action
 - **Two layer triggers are held at once.** Layers don't merge: only the most recently activated layer is active, and its **Not set** keys fall back to the base layer rather than the earlier held layer — see [How layers work](./advanced#layers)
 
@@ -132,7 +132,7 @@ Check the key on the **Layers** tab (and under **Extra keys** below the visual k
 
 Two rule options can delay a short press:
 
-1. **A “Double-tap action” is set.** A single press waits for the **Double-tap window** (200 ms by default) unless another key is pressed first. Set it to **Not set** if you don't need a double tap, or shorten the interval in the rule's advanced options ([details](./advanced#double-tap))
+1. **A "Double-tap action" is set.** A single press waits for the **Double-tap window** (200 ms by default) unless another key is pressed first. Set it to **Not set** if you don't need a double tap, or shorten the interval in the rule's advanced options ([details](./advanced#double-tap))
 2. **Tap and hold share the same key.** When a key has both a short press and a hold action or layer, the mapper cannot tell at key-down whether you will release it right away or keep holding it. The short press therefore fires **when you release the key** rather than on key-down — the delay is only how long you physically hold the key, not the hold threshold (this applies in every hold-recognition mode; [details](./advanced#hold-threshold))
 
 ### A built-in macro skips steps or fires without its modifier {#macro-timing}
@@ -168,7 +168,7 @@ In **Paste shortcut → Automatic** mode (**Settings → Mapper → Text input**
 
 ## Viewing error details (logs) {#logs}
 
-If a notification or status card says *“See the application log”* / *“Details are in the application log”*, run Tecloid from a terminal:
+If a notification or status card says *"See the application log"* / *"Details are in the application log"*, run Tecloid from a terminal:
 
 1. Quit the running Tecloid instance completely via **Quit** in the tray icon menu
 2. Start Tecloid from a terminal with debug logging enabled and reproduce the issue:
