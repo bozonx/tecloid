@@ -157,7 +157,7 @@ description: Полный список встроенных макросов, д
 
 Действия управления окнами, рабочими столами, экраном и раскладками (`sys:closeWindow`, `sys:tileWindow*`, `sys:switchToDesktopN`, `sys:switchToKeyboardLayoutN`, `sys:showOverview`, `sys:lockSession` и др.) вызываются напрямую через интерфейсы ОС и рабочего окружения — D-Bus / `kglobalaccel` в KDE Plasma, расширение Shell в GNOME, EWMH/XKB в X11, Win32 в Windows (и системные сочетания лишь там, где прямого API нет). Поэтому они не зависят от текущей раскладки и обычно работают, даже если штатные хоткеи в настройках окружения изменены или отключены.
 
-Исключение — `sys:showClipboardHistory`: в окружениях без встроенного интерфейса истории буфера (GNOME, Cinnamon, универсальный X11) действие отправляет `Super+V`.
+Исключение — `sys:showClipboardHistory`: в окружениях без встроенного интерфейса истории буфера (GNOME, Cinnamon) действие отправляет `Super+V`.
 
 ### Копирование, вырезание и вставка {#clipboard-actions}
 
