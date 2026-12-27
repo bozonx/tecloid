@@ -1,8 +1,8 @@
 ---
-title: Application Interface
+title: App interface
 description: Overview of the Tecloid main window, top bar, keymap editor bar, system tray, autostart, and keyboard navigation.
 ---
-# Application Interface
+# App interface
 
 The Tecloid interface consists of three parts:
 
@@ -14,7 +14,7 @@ The Tecloid interface consists of three parts:
 
 ![Tecloid 5×3 on-screen popup menu](/media/feature-popups-poster.webp)
 
-## Top Bar {#top-bar}
+## Top bar {#top-bar}
 
 The top bar is always visible in the main window and gives you access to the main sections and mapper status:
 
@@ -23,7 +23,7 @@ The top bar is always visible in the main window and gives you access to the mai
 - **Active keymap** dropdown — shows the name of the active keymap the mapper is currently using. Click it to open a dropdown list and switch the active keymap
 - **[Start] / [Stop] button** — turns the mapper on or off. The button becomes enabled once at least one input device is selected under **Settings → Mapper → Devices**
 
-## Keymap Editor Bar {#keymap-editor}
+## Keymap editor bar {#keymap-editor}
 
 The editor bar appears below the top bar whenever a keymap is open for editing.
 
@@ -35,11 +35,11 @@ It contains:
 
 For more details on using the editor, saving behavior, and other aspects, see [Keymaps](./keymaps#editor).
 
-## Notifications and Errors {#notifications}
+## Notifications and errors {#notifications}
 
 Brief toast notifications in the bottom-right corner report completed actions and one-off errors, while persistent issues (such as a broken rule or missing device permissions) appear as a prominent bar at the top of the current page and on the status card under **Settings → Mapper**.
 
-## System Tray and Background Operation {#tray}
+## System tray and background operation {#tray}
 
 Tecloid is designed to run continuously in the background. How the tray works:
 
@@ -58,23 +58,24 @@ The tray icon's context menu has four items:
 In GNOME, the system tray may not work out of the box — see [Tecloid icon in the GNOME top bar](./installation#gnome-tray-icon) for how to enable it.
 :::
 
-### Autostart Setup {#autostart}
+### Autostart setup {#autostart}
 
 When Tecloid starts, it automatically activates the keymap that was active before the previous exit. To have Tecloid launch and start the mapper automatically when you log in, enable these settings:
 
 1. **Settings → Main → Launch at login** — starts Tecloid automatically in the background in the system tray
 2. **Settings → Mapper → Start the mapper when the application launches** — begins key interception as soon as Tecloid starts
 
-## Keyboard Navigation {#keyboard-navigation}
+## Keyboard navigation {#keyboard-navigation}
 
 You can operate both the Tecloid main window and the keymap editor entirely from the keyboard, without a mouse.
 
-### General Navigation, Saving, and Reordering
+### General navigation, saving, and reordering
 
 | Shortcut | What it does |
 | --- | --- |
 | `Ctrl+S` | Save the keymap currently open in the editor |
 | `Ctrl+Shift+S` | Save the open keymap as a new one (**Save as…**) |
+| `Ctrl+Tab` / `Ctrl+Shift+Tab`, `Ctrl+PageDown` / `Ctrl+PageUp` | Switch to the next or previous tab in the keymap editor (**Rules**, **Layers**, **Emoji**, **Quick actions**) |
 | `Tab` / `Shift+Tab` | Move between sections, panels, control groups, and input fields |
 | Arrow keys (`←`, `→`, `↑`, `↓`) | Move inside tabs, lists, the visual layer keyboard, and menu cell grids |
 | `Home` / `End` | Jump to the first or last item in the current group |
@@ -85,7 +86,7 @@ You can operate both the Tecloid main window and the keymap editor entirely from
 
 Note that keyboard navigation only works when an element has focus.
 
-### Editing Layer Keys and Menu Cells
+### Editing layer keys and menu cells
 
 These actions only work when focus is on a key on the visual keyboard in the [Layers](./layers) tab, or on a cell in the [Emoji](./emoji) or [Quick actions](./quick-actions) editor:
 

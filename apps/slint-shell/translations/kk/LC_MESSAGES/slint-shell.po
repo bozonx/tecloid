@@ -679,8 +679,6 @@ msgstr "Модификатордың кешігуі"
 msgid "New macro"
 msgstr "Жаңа макрос"
 
-msgid "No macros yet. Click \"New macro\" to create the first one."
-msgstr ""
 "Әзірге макростар жоқ. Біріншісін жасау үшін «Жаңа макрос» түймесін басыңыз."
 
 msgid "No steps yet. Each step — one chord or action."
@@ -1050,8 +1048,6 @@ msgstr "Пәрмендер «Баптаулар» бөлімінде өшірі�
 msgid "Save keymap changes before opening another keymap."
 msgstr "Басқа Keymap-ты ашпас бұрын Keymap өзгерістерін сақтаңыз."
 
-msgid "Layer not found"
-msgstr "Қабат табылмады"
 
 msgid "Create new layer…"
 msgstr "Жаңа қабат жасау…"
@@ -3041,3 +3037,15 @@ msgstr "Басқа мапперлерде және пернелер картас
 
 msgid "In other mappers and the config file: chord / combo (chordMs)."
 msgstr "Басқа мапперлерде және баптаулар файлында: chord / combo (chordMs)."
+
+msgid "No rules yet"
+msgstr "Әзірге ережелер жоқ"
+
+msgid "Add a rule to remap a key on tap, hold, or double-tap."
+msgstr "Басу, ұстап тұру немесе қос басу кезінде пернені қайта тағайындау үшін ереже қосыңыз."
+
+msgid "No macros yet"
+msgstr "Әзірге макростар жоқ"
+
+msgid "Create a macro to replay a sequence of keys or actions."
+msgstr "Пернелер немесе әрекеттер тізбегін ойнату үшін макрос жасаңыз."

@@ -5,7 +5,7 @@ import { PageContent, ScrollView } from "scroll.slint";
 import { DragArea, DragAxis, DragDrop, DragGroups, DragHandle, DropMarker } from "reorder.slint";
 import { ActionPicker } from "action-picker.slint";
 import { CategoryIcon } from "action-controls.slint";
-import { ButtonGroup, InlineTextField, InlineTextArea, Card, Divider, MenuSurface, MenuItem, ConfirmDialog, DialogFrame, IconButton, InfoTip, FieldLabel, FormField, PageLayout, TooltipSurface, CardTitle, FieldButton, EmptyState } from "controls.slint";
+import { ButtonGroup, InlineTextField, InlineTextArea, Card, Divider, MenuSurface, MenuItem, ConfirmDialog, DialogFrame, IconButton, InfoTip, FieldLabel, FormField, PageLayout, TooltipSurface, CardTitle, FieldButton, EmptyState, EmptyCard } from "controls.slint";
 import { Theme } from "theme.slint";
 import { Locale, Message } from "i18n.slint";
 import { ActionKind, Assignment, LabelMode, LayerDialog, PickerCategory, PickerTarget } from "types.slint";
@@ -337,7 +337,7 @@ component HandGrid inherits VerticalLayout {
 export component LayersPage inherits PageLayout {
     accessible-label: @tr("Layers");
     in-out property <LabelMode> label-mode <=> LayersEditor.label-mode;
-    HorizontalLayout {
+    if LayersEditor.names.length > 0: HorizontalLayout {
         padding-right: Theme.scrollbar-size + Theme.scrollbar-gap;
         ScrollView { accessible-role: tab-list; accessible-label: @tr("Layers"); height: 52px; viewport-height: self.visible-height; vertical-scrollbar-policy: always-off; horizontal-scrollbar-policy: as-needed; drag-scroll: true;
             HorizontalLayout { spacing: Theme.space-s; alignment: start;
@@ -435,15 +435,13 @@ export component LayersPage inherits PageLayout {
                 }
             }
 
-            if LayersEditor.selected < 0: Card {
-                vertical-stretch: 0;
-                max-height: empty-content.preferred-height;
-                empty-content := VerticalLayout {
+            if LayersEditor.selected < 0: EmptyCard {
+                title: @tr("No layers yet");
+                description: @tr("Create a layer to assign its keys.");
+                HorizontalLayout {
+                    padding-top: Theme.space-m;
                     alignment: start;
-                    padding: Theme.space-2xl;
-                    spacing: Theme.space-xs;
-                    Text { text: @tr("No layers yet"); color: Theme.text; font-size: Theme.font-default; font-weight: Theme.weight-semibold; }
-                    Text { text: @tr("Create a layer to assign its keys."); color: Theme.muted; wrap: word-wrap; }
+                    Button { text: @tr("Create layer"); primary: true; icon: @image-url("icons/plus.svg"); colorize-icon: true; clicked => { LayersEditor.open-dialog(LayerDialog.create); } }
                 }
             }
 

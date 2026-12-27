@@ -1,6 +1,6 @@
 # Development
 
-All commands run from the repository root; artefacts go to the shared `target/`.
+All commands run from the repository root; build artifacts go to the shared `target/`.
 
 ## Environment
 
@@ -73,7 +73,7 @@ used from Rust needs a rebuild. Quit the running instance first. Never enable
 `slint/live-preview` in regular or release builds.
 
 Renderer of the settings window: `SLINT_BACKEND=winit-skia` (default, GPU) or
-`winit-skia-software`. The Slint software renderer is not built (no colour emoji).
+`winit-skia-software`. The Slint software renderer is not built (no color emoji).
 
 ### CLI
 
@@ -171,20 +171,19 @@ Enable it through the hidden area at the bottom right of the general settings;
 once enabled, the visible checkbox can turn it off.
 
 With the flag off, experimental controls and entry points must be absent, not
-disabled placeholders. Experimental runtime behaviour must be inactive even if
+disabled placeholders. Experimental runtime behavior must be inactive even if
 its settings remain enabled in a previously saved file. Keep those settings and
 keymap data intact so enabling the flag again restores them. Stable features
 must remain usable, including mouse support and built-in macros. System actions
 assigned in the bundled Left Hand Control keymap are available in both modes.
-Other system actions and mouse-button outputs beyond left, middle and right
+Other system actions and mouse-button outputs beyond left, middle, and right
 require opt-in. The flag also gates game mode and rules that depend on it,
 automatic keymap selection, application-scoped trigger rules, user macros,
-commands, long-hold actions, E-ink appearance, keymap and copy OSDs and
+commands, long-hold actions, E-ink appearance, keymap and copy OSDs, and
 held-layer hints. Dynamic KDE global shortcuts (`kde:`), application desktop
-actions (`xdg:`) and the separate terminal paste shortcut are available in
-both modes. Key assignments
-for numbered and recent Emoji and Quick Actions pages and tray entries are
-available in both modes.
+actions (`xdg:`), and the separate terminal paste shortcut are available in
+both modes. Key assignments for numbered and recent Emoji and Quick Actions
+pages and tray entries are available in both modes.
 
 Debug storage isolation serves a separate purpose: development and tests must
 not modify real user configuration or OS registrations. Debug builds use the

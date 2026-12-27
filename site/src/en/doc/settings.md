@@ -6,7 +6,7 @@ description: What you can configure in Tecloid — language and theme, autostart
 
 Open Settings with the [Settings] button in the [app's top bar](./interface#top-bar) (or via **Settings** in the system tray menu). Changes to settings fields are saved automatically.
 
-## General tab
+## Main tab
 
 - **Language** — the interface language. **Automatic** uses your system language
 - **Theme** — **System**, **Light**, or **Dark**. **System** follows your OS setting. This section also holds the accessibility options **High contrast** and **Reduce motion**, both of which follow your system setting by default
@@ -78,7 +78,7 @@ These set global defaults for rules and built-in macros. For a specific rule, yo
 | Setting | Default | What it does |
 | --- | --- | --- |
 | [Double-tap window](./advanced#double-tap) | 200 ms | How long to wait for a second press after the first release (for rules with a double-press action assigned) |
-| [Hold detection when another key is pressed](./advanced#hold-threshold) | After another key is released | When to treat a single-key trigger as a hold if another key is pressed before the threshold expires: **After another key is released** (guards against accidental triggers while typing fast) or **As soon as another key is pressed** (faster response for dedicated layer keys and modifiers) |
+| [Hold detection when another key is pressed](./advanced#hold-threshold) | After release | When to treat a single-key trigger as a hold if another key is pressed before the threshold expires: **After release** of that other key (guards against accidental triggers while typing fast) or **Immediately on press** (faster response for dedicated layer keys and modifiers) |
 | [Hold threshold](./advanced#hold-threshold) | 200 ms | How long a trigger must be held with no other keys pressed before it triggers a hold or layer instead of a short press |
 | [Pause between steps](./advanced#builtin-macros) | 20 ms | Interval between consecutive steps of a built-in macro |
 | [Modifier delay](./advanced#builtin-macros) | 5 ms | Pause between pressing a modifier (`Ctrl`, `Shift`, etc.) and the main key in a macro step |

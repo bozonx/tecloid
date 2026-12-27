@@ -677,8 +677,6 @@ msgstr "Değiştirici gecikmesi"
 msgid "New macro"
 msgstr "Yeni makro"
 
-msgid "No macros yet. Click \"New macro\" to create the first one."
-msgstr "Henüz makro yok. İlkini oluşturmak için “Yeni makro”ya tıklayın."
 
 msgid "No steps yet. Each step — one chord or action."
 msgstr "Henüz adım yok. Her adım bir tuş kombinasyonu veya eylemdir."
@@ -1047,8 +1045,6 @@ msgstr "Komutlar Ayarlar'da devre dışı bırakıldı."
 msgid "Save keymap changes before opening another keymap."
 msgstr "Başka bir Keymap açmadan önce Keymap değişikliklerini kaydedin."
 
-msgid "Layer not found"
-msgstr "Katman bulunamadı"
 
 msgid "Create new layer…"
 msgstr "Yeni katman oluştur…"
@@ -3042,3 +3038,15 @@ msgstr "Diğer eşleyicilerde ve tuş haritası dosyasında: retro tap (retroTap
 
 msgid "In other mappers and the config file: chord / combo (chordMs)."
 msgstr "Diğer eşleyicilerde ve yapılandırma dosyasında: chord / combo (chordMs)."
+
+msgid "No rules yet"
+msgstr "Henüz kural yok"
+
+msgid "Add a rule to remap a key on tap, hold, or double-tap."
+msgstr "Bir tuşu dokunma, basılı tutma veya çift dokunmada yeniden atamak için kural ekleyin."
+
+msgid "No macros yet"
+msgstr "Henüz makro yok"
+
+msgid "Create a macro to replay a sequence of keys or actions."
+msgstr "Bir tuş veya eylem dizisini oynatmak için makro oluşturun."

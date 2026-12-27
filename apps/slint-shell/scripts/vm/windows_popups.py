@@ -255,6 +255,8 @@ def check_popups(vm, ps, report, extended=False):
                 # Modern Notepad may activate a restored tab before opening the test file.
                 vm.qmp.tap("ctrl-n")
             wait_for("empty Notepad document", 45, lambda: exact_text(""))
+            # Notepad can foreground the new tab with focus on its tab strip.
+            vm.qmp.click(0.5, 0.5)
             expected = "?!:#; "
             vm.qmp.type_ascii(expected)
             baseline = wait_for("Notepad punctuation", 10, lambda: exact_text(expected))
@@ -317,7 +319,9 @@ def check_popups(vm, ps, report, extended=False):
         vm.qmp.tap("a")
         probe.text("c")
         old_pid = metadata["pid"]
-        probe.ps(f"Set-Content '{WORK}\\popups\\restart-request' -Value 1", timeout=30)
+        restart = f"{WORK}\\popups\\restart-request"
+        probe.ps(f"[IO.File]::WriteAllText('{restart}.tmp', '1'); "
+                 f"[IO.File]::Move('{restart}.tmp', '{restart}')", timeout=30)
 
         def restarted():
             current = json.loads(probe.read(ready))
@@ -393,7 +397,9 @@ def check_popups(vm, ps, report, extended=False):
             if not elevated_state()["elevated"]:
                 raise StepFailed("Popup target is not elevated")
             shown = count("t2_shown", "quick")
-            vm.qmp.tap("f10")
+            # Elevated windows bypass the mapper hook. Open Tecloid's own
+            # popup over IPC to exercise the separate text-injection refusal.
+            shell_command("show", "quick")
             wait_for("Quick actions over elevated editor", 10, lambda: count("t2_shown", "quick") > shown)
             wait_for("popup takes focus", 10, lambda: not elevated_state()["form_active"])
             vm.qmp.tap("q")
@@ -467,7 +473,7 @@ def check_popups(vm, ps, report, extended=False):
             report.step("popup-emoji-then-snippet", emoji_then_snippet, fatal=False)
             report.step("popup-repeat-lhc-emoji", repeat_emoji, False)
             report.step("popup-repeat-lhc-emoji-held-layer", repeat_emoji, True)
-            report.step("passive-overlays", passive_overlays, fatal=True)
+            report.step("passive-overlays", passive_overlays)
             if extended:
                 report.step("popup-notepad-snippets", notepad_snippets, fatal=True)
                 report.step("popup-after-unlock", popup_after_unlock, fatal=True)
@@ -503,10 +509,7 @@ def check_popups(vm, ps, report, extended=False):
         try:
             if not app_crashed:
                 metadata = json.loads(probe.read(ready))
-                command = (f"$env:TECLOID_DEV_DIR = '{metadata['keymap']}'; "
-                           f"$env:TECLOID_PIPE = '{metadata['pipe']}'; & '{metadata['exe']}' quit; "
-                           "if ($LASTEXITCODE -ne 0) { throw 'Popup shell quit failed' }")
-                probe.ps(command, timeout=30)
+                shell_ipc(metadata, "quit")
         except (StepFailed, subprocess.TimeoutExpired, ValueError, OSError):
             if completed:
                 raise

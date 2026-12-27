@@ -5,15 +5,15 @@ results of a run apply to the sources it recorded, not automatically to HEAD.
 
 ## Levels
 
-| Level | What                                                                                                                                             | Where                                     | When                                                                        |     |
-| ----- | ------------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------- | --------------------------------------------------------------------------- | --- |
-| L0    | Unit / component / integration tests: core, config → engine, IPC, i18n, Slint pages on a test platform                                           | CI (`ci.yml`), Linux/Windows              | Every push/PR                                                               |     |
-| L0+   | UI scenarios (`examples/`) under headless Weston: real pointer/key events, geometry, navigation, themes. Does not cover KDE, tray, Spell, portal | CI                                        | Every push/PR                                                               |     |
-| L1    | Mapper e2e: evdev → engine → uinput without a desktop                                                                                            | Host; CI (missing `uinput` fails the job) | Every PR                                                                    |     |
-| L2    | Package smoke: install/reinstall/remove in the shared Docker matrix                                                                              | Local Docker, CI (`release.yml`)          | Packaging changes, release rehearsal, release tag                          |     |
-| L3    | Desktop scenarios in a real KDE Wayland session + L1                                                                                             | Developer machine                         | Before a release, after UI changes                                          |     |
-| L4    | Disposable KVM/QEMU VMs: package install, permissions, relogin, autostart, tray, mapper, portal, upgrade, removal                                | Local VMs                                 | Before a release, after packaging/permissions/autostart/tray/portal changes |     |
-| L5    | Manual acceptance on physical hardware                                                                                                           | Real machines                             | Before a release                                                            |     |
+| Level | What | Where | When |
+| --- | --- | --- | --- |
+| L0 | Unit / component / integration tests: core, config → engine, IPC, i18n, Slint pages on a test platform | CI (`ci.yml`), Linux/Windows | Every push/PR |
+| L0+ | UI scenarios (`examples/`) under headless Weston: real pointer/key events, geometry, navigation, themes. Does not cover KDE, tray, Spell, portal | CI | Every push/PR |
+| L1 | Mapper e2e: evdev → engine → uinput without a desktop | Host; CI (missing `uinput` fails the job) | Every PR |
+| L2 | Package smoke: install/reinstall/remove in the shared Docker matrix | Local Docker, CI (`release.yml`) | Packaging changes, release rehearsal, release tag |
+| L3 | Desktop scenarios in a real KDE Wayland session + L1 | Developer machine | Before a release, after UI changes |
+| L4 | Disposable KVM/QEMU VMs: package install, permissions, relogin, autostart, tray, mapper, portal, upgrade, removal | Local VMs | Before a release, after packaging/permissions/autostart/tray/portal changes |
+| L5 | Manual acceptance on physical hardware | Real machines | Before a release |
 
 Desktop e2e (L3–L5) never run on GitHub: cloud runners have no Plasma session,
 tray or portal, and a self-hosted runner would let fork PRs execute code locally.
@@ -28,9 +28,9 @@ how to run the full matrix or reproduce one case.
 cargo fmt -p tecloid-core -p slint-shell --check
 cargo clippy --locked -p tecloid-core -p slint-shell \
   --features slint-shell/spell --all-targets --no-deps -- -D warnings
-cargo test --locked --workspace --features slint-shell/spell
+cargo test --locked --workspace --features slint-shell/spell --all-targets
 cargo check --locked -p slint-shell --all-targets          # build without Spell
-cargo deny check                                           # advisories, licences, sources (deny.toml)
+cargo deny check --locked --all-features                   # advisories, licenses, sources (deny.toml)
 python3 -m unittest discover -s apps/slint-shell/scripts/vm -p 'test_*.py'
 ```
 
@@ -47,7 +47,7 @@ Do not raise `CARGO_BUILD_JOBS` / `RUST_TEST_THREADS`; they may be limited on
 purpose. On Windows run natively:
 `cargo test --locked -p tecloid-core -p slint-shell --all-targets` and
 `cargo check --release --locked -p slint-shell`; on Windows also
-`scripts/windows/check-windows-syntax.ps1`.
+`apps/slint-shell/scripts/windows/check-windows-syntax.ps1`.
 
 The build itself checks translations ([i18n.md](i18n.md)).
 
@@ -115,8 +115,9 @@ Game mode: `cargo test --locked -p tecloid-core gamemode`,
 
 For end-to-end Emoji selection and text delivery in KVM, see the [popup text latency measurements](popup-text-latency.md).
 
-Popup latency benches: `scripts/bench/bench-open.sh`, `bench-virtual.sh <dir>
-geometry|input|lifecycle` (private KWin with two outputs), `summarize.py`
+Popup latency benches: `apps/slint-shell/scripts/bench/bench-open.sh`,
+`apps/slint-shell/scripts/bench/bench-virtual.sh <dir> geometry|input|lifecycle`
+(private KWin with two outputs), and `apps/slint-shell/scripts/bench/summarize.py`
 over the `TECLOID_METRICS` CSV. Metrics `t0`…`t5` are trigger, UI callback,
 show, first frame commit (not presentation), focus, first handled key.
 
@@ -329,8 +330,9 @@ checklist before interacting with the guest. No generated test keymap, injected
 keys, portal consent clicks or automated mapper scenarios run in manual mode.
 Launch Tecloid from the application overview and create a test keymap. The extra
 GNOME checks cover desktop actions/focus and Unicode insertion with clipboard
-restoration. Removal commands are shown in the checklist. GNOME remains
-experimental; operator checks are not a claim of KDE feature parity.
+restoration. Removal commands are shown in the checklist. GNOME is a supported
+target with known capability gaps (see [platforms.md](platforms.md)); operator
+checks do not imply KDE feature parity.
 
 For Cinnamon, the runner installs the DEB, sets four fixed workspaces and
 us/ru layouts and reboots into the X11 session, then hands over the checklist
@@ -662,10 +664,6 @@ physical KDE Plasma 6 Wayland (and Windows 11 if its backend is shipped) when:
 
 About 15–20 minutes on a **physical** KDE Plasma 6 Wayland machine with the
 `Manual acceptance` test keymap ([assignments](manual-acceptance.md#prepare-one-run)):
-
-
-
-
 
 - [ ] Launch from the menu; tray icon present; a second instance opens the
   existing one.

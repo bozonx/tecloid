@@ -69,11 +69,11 @@ See [config-format.md](config-format.md#compatibility-contract).
 
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Entries go under
 `### Added`, `### Changed`, `### Fixed`, `### Removed`, in English, from the
-user's point of view. Internal refactors, tests and CI are not listed. Behaviour
-changes of defaults, removed or renamed features and format version bumps must
+user's point of view. Internal refactors, tests, and CI are not listed. Behavior
+changes of defaults, removed or renamed features, and format version bumps must
 be called out explicitly.
 
-## Artefacts
+## Artifacts
 
 | File | Contents |
 | --- | --- |
@@ -108,10 +108,10 @@ fallback for systems without logind and use outside an active local session.
 
 ```sh
 apps/slint-shell/scripts/release/package-linux.sh   # tar.gz for this machine → target/packages/
-apps/slint-shell/scripts/release/release-linux.sh   # all Linux artefacts → target/release-artifacts/ (needs nfpm)
+apps/slint-shell/scripts/release/release-linux.sh   # all Linux artifacts → target/release-artifacts/ (needs nfpm)
 ```
 
-Portable Linux artefacts must be built in `ubuntu:22.04` like the workflow:
+Portable Linux artifacts must be built in `ubuntu:22.04` like the workflow:
 
 ```sh
 apps/slint-shell/scripts/release/release-linux-docker.sh   # → target/release-artifacts/

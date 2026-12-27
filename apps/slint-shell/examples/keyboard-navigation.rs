@@ -396,7 +396,42 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                 key(&ui, Key::RightArrow);
                 key(&ui, Key::Return);
                 assert_eq!(ui.get_page(), Page::Layers);
+                let ctrl_key = |k: Key| {
+                    ui.window().dispatch_event(slint::platform::WindowEvent::KeyPressed { text: Key::Control.into() });
+                    key(&ui, k);
+                    ui.window().dispatch_event(slint::platform::WindowEvent::KeyReleased { text: Key::Control.into() });
+                };
+                let ctrl_shift_tab = || {
+                    ui.window().dispatch_event(slint::platform::WindowEvent::KeyPressed { text: Key::Control.into() });
+                    ui.window().dispatch_event(slint::platform::WindowEvent::KeyPressed { text: Key::Shift.into() });
+                    key(&ui, Key::Tab);
+                    ui.window().dispatch_event(slint::platform::WindowEvent::KeyReleased { text: Key::Shift.into() });
+                    ui.window().dispatch_event(slint::platform::WindowEvent::KeyReleased { text: Key::Control.into() });
+                };
+                ctrl_key(Key::PageDown);
+                assert_eq!(ui.get_page(), Page::Menus);
+                assert_eq!(ui.global::<MenuEditor>().get_kind(), MenuKind::Emoji, "Ctrl+PageDown switches to Emoji");
+                ctrl_key(Key::Tab);
+                assert_eq!(ui.get_page(), Page::Menus);
+                assert_eq!(ui.global::<MenuEditor>().get_kind(), MenuKind::Quick, "Ctrl+Tab switches to Quick actions");
+                ctrl_shift_tab();
+                assert_eq!(ui.get_page(), Page::Menus);
+                assert_eq!(ui.global::<MenuEditor>().get_kind(), MenuKind::Emoji, "Ctrl+Shift+Tab switches back to Emoji");
+                ctrl_key(Key::PageUp);
+                assert_eq!(ui.get_page(), Page::Layers, "Ctrl+PageUp switches back to Layers");
+                ctrl_key(Key::PageUp);
+                assert_eq!(ui.get_page(), Page::Rules, "Ctrl+PageUp switches to Rules");
+                ctrl_key(Key::PageUp);
+                assert!(
+                    ui.get_page() == Page::Macros
+                        || (ui.get_page() == Page::Menus && ui.global::<MenuEditor>().get_kind() == MenuKind::Quick),
+                    "Ctrl+PageUp wraps around from Rules to the last editor tab"
+                );
+                ctrl_key(Key::PageDown);
+                assert_eq!(ui.get_page(), Page::Rules, "Ctrl+PageDown wraps around to Rules");
                 ui.invoke_navigate(Page::Settings, MenuKind::Emoji);
+                ctrl_key(Key::PageDown);
+                assert_eq!(ui.get_page(), Page::Settings, "editor tab shortcuts do not switch away from Settings");
             }
             25 => {
                 tab_to(&ui, "Timing");

@@ -2,7 +2,7 @@
 title: Tecloid — GUI Keyboard & Mouse Remapper for Linux & Windows
 titleTemplate: false
 layout: landing
-description: A keyboard mapper with layers, macros, popup action and emoji menus, a convenient user interface, and cross-platform keymaps.
+description: A keyboard mapper with layers, macros, popup action and emoji menus, an intuitive user interface, and cross-platform keymaps.
 
 blocks:
   - type: hero
@@ -12,7 +12,7 @@ blocks:
     glow: true
     eyebrow: Keyboard Mapper · Linux & Windows
     title: 'Tecloid — a keyboard <span class="ln-accent">control deck</span> for your computer'
-    text: Remap keys on keyboards, mice, and other devices; build layers with convenient OS and app shortcuts; type UTF symbols regardless of your language layout; insert emoji and snippets; create powerful cross-platform keymaps in a convenient user interface.
+    text: Remap keys on keyboards, mice, and other devices; build layers with ergonomic OS and app shortcuts; type UTF-8 symbols regardless of your active keyboard layout; insert emoji and snippets; and create powerful cross-platform keymaps in a clean user interface.
     note: GPL-3.0 · KDE, GNOME, Cinnamon, Windows · Written in Rust and Slint.
     image:
       src: /media/mascot.webp
@@ -39,7 +39,7 @@ blocks:
     align: center
     eyebrow: Capabilities
     title: More than just a mapper
-    text: Powerful capabilities to boost your computer productivity and plenty of room to experiment
+    text: Powerful capabilities for working faster at your computer, with plenty of room to experiment
     cols: 3
     items:
       - icon: fa6-solid:layer-group
@@ -47,13 +47,13 @@ blocks:
         text: Single and double tap handling, layer activation by holding a key or chord, any key combinations, and fine-grained tuning for individual rules
       - icon: fa6-solid:language
         title: Insert any symbols, emoji, and text
-        text: Any symbols — even those not on your keyboard — UTF symbols, emoji, and text snippets can be entered either by pressing an assigned key or shortcut, or via a popup menu where you can pick them visually
+        text: Any symbols — even those not on your keyboard — UTF-8 symbols, emoji, and text snippets can be entered either by pressing an assigned key or shortcut, or through a popup menu where you can pick them visually
       - icon: fa6-solid:sliders
         title: Separate rules for different languages
         text: Scope rules so they only trigger when a specific language layout is active. For example, replace the straight apostrophe in the English QWERTY layout with the officially recommended `’`
       - icon: fa6-solid:desktop
         title: Cross-platform system actions
-        text: Many system functions are wrapped into cross-platform actions — switching virtual desktops, controlling volume, screen brightness, and more. No need to maintain a separate keymap for each OS. Also solves the long-standing copy-and-paste issue in Linux terminals
+        text: Many system functions are wrapped into cross-platform actions — switching virtual desktops, adjusting volume and screen brightness, and more. No need to maintain a separate keymap for each OS. Also solves the long-standing copy-and-paste issue in Linux terminals
       - icon: fa6-solid:pen-nib
         title: Powerful macros
         text: Built-in text-editing macros turn even the simplest text editor — or even an ordinary browser text field — into an advanced text editor.
@@ -66,12 +66,12 @@ blocks:
     align: center
     eyebrow: In Detail
     title: Three ideas that set Tecloid apart
-    text: Tecloid is a complete rethinking of what a keyboard mapper is for, with extra capabilities that take working at a computer to the next level.
+    text: Tecloid rethinks what a keyboard mapper is for, with extra capabilities that take working at a computer to a new level.
     mediaRatio: '16/10'
     items:
       - badge: Native UI
         title: A visual editor instead of hand-editing configs
-        text: The ideal balance between configuration power and user interface. Manage your keymap library, rules, layers, emoji menus, and quick actions in a convenient editor.
+        text: The ideal balance between configuration power and usability. Manage your keymap library, rules, layers, emoji menus, and quick actions in a clean visual editor.
         bullets:
           - Edits apply on the fly
           - Unlimited room for experimentation
@@ -166,7 +166,7 @@ blocks:
         label: Native graphical editor for rules and layers
         values: [true, true, false]
       - group: Usability & features
-        label: Arbitrary UTF-8 symbols, emoji, and snippets
+        label: Typing arbitrary UTF-8 symbols, emoji, and snippets
         values: [true, Limited, Via external tools]
       - group: Usability & features
         label: On-screen popup menus for emoji and quick actions
@@ -215,7 +215,7 @@ blocks:
     chrome: false
     eyebrow: Installation
     title: Ready to use right after install
-    text: The .deb, .rpm, and .pkg.tar.zst packages for Linux automatically configure input device access rules — no reboot or extra setup required. For Windows, a portable build is available with no installation needed.
+    text: The .deb, .rpm, and .pkg.tar.zst packages for Linux automatically configure input device access rules — no reboot or extra setup required. A portable build is available for Windows — no installation required.
     items:
       - label: Debian / Ubuntu
         lang: bash
@@ -266,11 +266,11 @@ blocks:
       - question: Why can antivirus tools flag mappers as unsafe?
         answer: Any keyboard mapper intercepts keyboard events, so antivirus tools and SmartScreen treat such utilities more strictly than usual. Safety is ensured by Tecloid’s principles — the source code is fully open under GPL-3.0, the app makes no network requests, does not log keystrokes to disk, and does not load third-party plugins.
       - question: Which Linux desktop environments are supported?
-        answer: Officially tested and supported are **KDE Plasma 6 on Wayland** (direct UTF-8 input via EIS starts with KWin 6.8), **GNOME 46+ on Wayland** (with the bundled Tecloid extension), and **Cinnamon on X11** (Linux Mint). On many other distributions not yet officially supported, much will still work — issues usually arise with text insertion and some minor features. See the [OS and desktop environment matrix](/en/doc/os-support) for details.
-      - question: What are the specifics of the Windows 11 version?
+        answer: "**KDE Plasma 6 on Wayland** (direct UTF-8 input via EIS starts in KWin 6.8), **GNOME 46+ on Wayland** (with the bundled Tecloid extension), and **Cinnamon on X11** (Linux Mint) are officially tested and supported. On many other distributions not yet officially supported, most features still work — issues usually affect text insertion and a few secondary features. See the [OS and desktop environment matrix](/en/doc/os-support) for details."
+      - question: How does the Windows 11 version differ?
         answer: All features work on Windows 11, but due to Windows limitations you cannot select individual devices for remapping — all devices are selected together. Also, the mapper does not work in elevated administrator windows unless run as administrator.
       - question: Is macOS supported?
-        answer: macOS is not supported at the moment, but is planned for the future.
+        answer: macOS is not supported yet, though support is planned for the future.
     actions:
       - text: Quick start after install
         link: /en/doc/getting-started

@@ -71,6 +71,11 @@ site/
     │   ├── index.md           # English landing page
     │   └── doc/               # English documentation pages
     │       └── index.md       # Docs overview
+    ├── es/
+    │   ├── _site.yaml         # Spanish locale metadata, nav & sidebar
+    │   ├── index.md           # Spanish landing page
+    │   └── doc/               # Spanish documentation pages
+    │       └── index.md       # Docs overview
     └── ru/
         ├── _site.yaml         # Russian locale metadata, nav & sidebar
         ├── index.md           # Russian landing page
@@ -80,5 +85,5 @@ site/
 
 ## Adding Documentation Pages
 
-1. Add your markdown file to `src/en/doc/<page-name>.md` and `src/ru/doc/<page-name>.md`.
-2. Register the page in the sidebar in `src/en/_site.yaml` and `src/ru/_site.yaml` under `themeConfig.sidebar.doc`.
+1. Add your markdown file to `src/en/doc/<page-name>.md`, `src/es/doc/<page-name>.md`, and `src/ru/doc/<page-name>.md`.
+2. Register the page in the sidebar in `src/en/_site.yaml`, `src/es/_site.yaml`, and `src/ru/_site.yaml` under `themeConfig.sidebar.doc`.

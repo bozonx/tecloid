@@ -16,7 +16,12 @@ all-features = true
 # dependencies: transitive ones (zbus 5 internals, ttf-parser via winit) wait for
 # Slint and its stack to move on.
 unmaintained = "workspace"
-ignore = []
+ignore = [
+    # zbus 5.x is pinned transitively by i-slint-backend-winit (=1.19.1),
+    # rfd/ashpd and ksni; the fix is only in zbus >= 6.9.0. Tecloid only uses
+    # the user session D-Bus, not a privileged system-bus service.
+    { id = "RUSTSEC-2026-0724", reason = "zbus 5.x is transitive via Slint, rfd and ksni; Tecloid only uses the session bus" },
+]
 
 [licenses]
 # Every licence must be compatible with the project's GPL-3.0-or-later.

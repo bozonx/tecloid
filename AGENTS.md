@@ -12,12 +12,14 @@ virtual device. It also shows popups (Emoji, Quick actions) and lives in the
 system tray.
 
 - The product is the Slint shell `apps/slint-shell/` on top of
-  `crates/tecloid-core/`. `_old/` is an inactive archive.
+  `crates/tecloid-core/`.
 - Supported targets: **KDE Plasma 6 on Wayland** (primary), **GNOME on
   Wayland** (Shell extension) and **Cinnamon on X11** (Linux Mint; generic X11
   backends). Windows has a mapper backend. macOS is outside this release’s support scope. Matrix: [`docs/platforms.md`](docs/platforms.md).
-- **Formats are frozen from 0.8.0 on.** Users of 0.8.0 and later have
-  `config.json` files and keymaps on disk; never break them (see
+- **Tecloid is a released product (0.8.0+).** Users have `config.json` and
+  `.tecloid-keymap` files on disk and rely on existing behaviour, CLI/IPC, and
+  packaging. Make changes carefully, preserve backwards compatibility, cover
+  changes with tests, and keep docs and `CHANGELOG.md` up to date (see
   [Compatibility contract](#compatibility-contract)). Earlier pre-0.8.0 formats
   are not supported.
 
@@ -41,9 +43,16 @@ Checks (CI):
 cargo fmt -p tecloid-core -p slint-shell --check
 cargo clippy --locked -p tecloid-core -p slint-shell \
   --features slint-shell/spell --all-targets --no-deps -- -D warnings
-cargo test --locked --workspace --features slint-shell/spell
+cargo test --locked --workspace --features slint-shell/spell --all-targets
 cargo check --locked -p slint-shell --all-targets              # build without Spell
-cargo deny check
+cargo deny check --locked --all-features
+```
+
+When touching packaging, release metadata, or VM scripts, also run:
+
+```sh
+python3 apps/slint-shell/scripts/release/check-linux-install.py
+python3 -m unittest discover -s apps/slint-shell/scripts/vm -p 'test_*.py'
 ```
 
 While iterating run only affected tests (`cargo test --locked -p <crate> --lib
@@ -102,10 +111,12 @@ Full description: [`docs/architecture.md`](docs/architecture.md).
 | Tray, global hotkeys, focus return | `apps/slint-shell/src/platform/{linux,portable}/` |
 | CLI/IPC command | `apps/slint-shell/src/command.rs` |
 | User-visible text | `src/i18n.rs` + `ui/i18n.slint` + every PO catalog ([`docs/i18n.md`](docs/i18n.md)) |
+| Developer / user docs | `docs/`, `README.md`, `site/` |
+| Linux packaging & release checks | `apps/slint-shell/packaging/linux/`, `apps/slint-shell/scripts/release/` |
 
 ## Compatibility contract
 
-Current format versions: **`config.json` = 1, keymap = 1**
+Current format versions: **`config.json` = 1, keymap (`.tecloid-keymap`) = 1**
 (`CONFIG_SCHEMA_VERSION`, `KEYMAP_SCHEMA_VERSION` in
 `crates/tecloid-core/src/config/schema.rs`). Details:
 [`docs/config-format.md`](docs/config-format.md#compatibility-contract).
@@ -164,22 +175,30 @@ Current format versions: **`config.json` = 1, keymap = 1**
   catalog together (Russian by hand).
 
 **Vendored crates**
-- Every change in `vendor/i-slint-core` or `vendor/spell-framework` is recorded in
-  that directory's `PATCHES.md`. On a Slint upgrade, port or drop patches and keep
-  the `=1.19.1` pins (`slint`, `i-slint-core`, `slint-build`) in sync.
+- Every change in `apps/slint-shell/vendor/i-slint-core` or
+  `apps/slint-shell/vendor/spell-framework` is recorded in that directory's
+  `PATCHES.md`. On a Slint upgrade, port or drop patches and keep the `=1.19.1`
+  pins (`slint`, `i-slint-core`, `slint-build`) in sync.
 
 ## Definition of done
 
-1. fmt, clippy `-D warnings` and workspace tests pass.
-2. `cargo check --locked -p slint-shell --all-targets` passes.
-3. UI changes: `editor -- --smoke`, `interactions` and the relevant page example
-   pass in a graphical session.
-4. New strings: all catalogs updated, build-time translation checks pass.
-5. Format changes: old-version fixture loads, schemas regenerated.
-6. User-visible changes: entry under `## [Unreleased]` in `CHANGELOG.md` (no
-   version or date).
-7. Platform-dependent behaviour: state the verified environment and what remains
-   untested.
+1. **Tests for the change:** every bug fix has a regression test and every new
+   feature or behaviour change has unit, integration, or UI scenario coverage
+   (if automated testing is not feasible, state why).
+2. **Checks pass:** fmt, clippy `-D warnings`, workspace tests (`--all-targets`),
+   `cargo check --locked -p slint-shell --all-targets`, and `cargo deny check
+   --locked --all-features` (plus packaging/VM scripts if touched).
+3. **UI changes:** `editor -- --smoke`, `interactions` and the relevant page
+   example pass in a graphical session.
+4. **New strings:** all catalogs updated, build-time translation checks pass.
+5. **Format changes:** old-version fixture loads, schemas regenerated.
+6. **Documentation:** update affected files in `docs/` (and `README.md` /
+   `site/` for user-facing changes) so docs stay in sync with the code.
+7. **Changelog:** add a Keep a Changelog entry under `## [Unreleased]` in
+   `CHANGELOG.md` (no version or date) for every user-visible feature, bug fix,
+   or behaviour change (skip pure internal refactors).
+8. **Platform-dependent behaviour:** state the verified environment and what
+   remains untested.
 
 Report the exact commands you ran and their results. If something could not run
 (no graphical session, no `/dev/uinput`), say so.
@@ -189,7 +208,9 @@ Report the exact commands you ran and their results. If something could not run
 **Always**
 - Domain and platform logic in `tecloid-core`; keep the shell thin.
 - Config through `Document`, paths through `StoragePaths::resolve()`.
-- Keep every released config/keymap version loadable.
+- Keep every released config/keymap version loadable and preserve existing
+  user-facing behaviour unless a breaking change was explicitly agreed.
+- Cover fixes and features with tests and keep docs and `CHANGELOG.md` current.
 
 **Ask first**
 - Any change to the on-disk config or keymap format, including a version bump.
@@ -198,12 +219,10 @@ Report the exact commands you ran and their results. If something could not run
 - Changing a default that affects input behaviour.
 - Adding a dependency or bumping Slint / `spell-framework` / `i-slint-core`.
 - `cargo release --execute` or pushing `v*` tags.
-- Touching `_old/`.
 
 **Never**
 - Read or write the real user config from debug builds or tests (use
   `dev-files/`, `TECLOID_DEV_DIR` or a temp dir).
 - Hardcode absolute paths, call Slint from `tecloid-core`, add UI text outside `@tr`.
-- Use `_old/` as specification or depend on it.
 - Commit build artefacts, test results, dev config/data or dependency caches.
 - Enable `slint/live-preview` in regular or release builds.

@@ -682,8 +682,6 @@ msgstr "Módosító késleltetés"
 msgid "New macro"
 msgstr "Új makró"
 
-msgid "No macros yet. Click \"New macro\" to create the first one."
-msgstr ""
 "Még nincsenek makrók. Kattintson az „Új makró” gombra az első makró "
 "létrehozásához."
 
@@ -1054,8 +1052,6 @@ msgstr "A parancsok le vannak tiltva a Beállításokban."
 msgid "Save keymap changes before opening another keymap."
 msgstr "Mentse a Keymap módosításait, mielőtt másik Keymapet nyit meg."
 
-msgid "Layer not found"
-msgstr "A réteg nem található"
 
 msgid "Create new layer…"
 msgstr "Új réteg létrehozása…"
@@ -3046,3 +3042,15 @@ msgstr "Más mapperekben és a billentyűkiosztás-fájlban: retro tap (retroTap
 
 msgid "In other mappers and the config file: chord / combo (chordMs)."
 msgstr "Más mapperekben és a konfigurációs fájlban: chord / combo (chordMs)."
+
+msgid "No rules yet"
+msgstr "Még nincsenek szabályok"
+
+msgid "Add a rule to remap a key on tap, hold, or double-tap."
+msgstr "Adj hozzá egy szabályt egy billentyű újrakiosztásához érintésre, nyomva tartásra vagy dupla érintésre."
+
+msgid "No macros yet"
+msgstr "Még nincsenek makrók"
+
+msgid "Create a macro to replay a sequence of keys or actions."
+msgstr "Hozz létre egy makrót billentyűk vagy műveletek sorozatának lejátszásához."

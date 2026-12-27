@@ -10,7 +10,7 @@ import { CategoryIcon } from "action-controls.slint";
 import { Theme } from "theme.slint";
 import { Locale, Message } from "i18n.slint";
 import { MacroField, PickerCategory, PickerTarget } from "types.slint";
-import { InlineTextField, Badge, Card, CardHeader, ConfirmDialog, Divider, FieldLabel, IconButton, DurationInput, PageLayout, PageHeader, CardTitle, EmptyState } from "controls.slint";
+import { InlineTextField, Badge, Card, CardHeader, ConfirmDialog, Divider, FieldLabel, IconButton, DurationInput, PageLayout, PageHeader, CardTitle, EmptyState, EmptyCard } from "controls.slint";
 import { Button } from "std-widgets.slint";
 
 export struct MacroStepRow { action: string, pause: bool, pause-ms: string, category: PickerCategory, error: Message }
@@ -355,7 +355,7 @@ export component MacrosPage inherits Rectangle {
         PageHeader {
             title: @tr("User macros");
             info: @tr("ID changes update references automatically. Nested macros keep their delays. Commands must finish successfully before the next step. Pauses, text and commands count towards the macro timeout.") + "\n" + @tr("Global defaults: step pause {} ms; modifier delay {} ms.", MacroEditor.default-step-pause, MacroEditor.default-modifier-delay);
-            VerticalLayout {
+            if MacroEditor.macros.length > 0: VerticalLayout {
                 alignment: center;
                 Button {
                     text: @tr("New macro");
@@ -381,7 +381,15 @@ export component MacrosPage inherits Rectangle {
                         Button { text: @tr("Discard changes"); clicked => { root.discard-draft = true; } }
                     }
                 }
-                if MacroEditor.macros.length == 0: EmptyState { text: @tr("No macros yet. Click \"New macro\" to create the first one."); }
+                if MacroEditor.macros.length == 0: EmptyCard {
+                    title: @tr("No macros yet");
+                    description: @tr("Create a macro to replay a sequence of keys or actions.");
+                    HorizontalLayout {
+                        padding-top: Theme.space-m;
+                        alignment: start;
+                        Button { text: @tr("New macro"); primary: true; icon: @image-url("icons/plus.svg"); colorize-icon: true; clicked => { MacroEditor.add(@tr("New macro")); } }
+                    }
+                }
                 for item[index] in MacroEditor.macros: MacroCard {
                     index: index;
                     count: MacroEditor.macros.length;

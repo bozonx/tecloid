@@ -134,6 +134,22 @@ export component EmptyState inherits Text {
     wrap: word-wrap;
 }
 
+/// Placeholder card for an empty page or primary list, with an optional action slot.
+export component EmptyCard inherits Card {
+    in property <string> title;
+    in property <string> description;
+    vertical-stretch: 0;
+    max-height: content.preferred-height;
+    content := VerticalLayout {
+        alignment: start;
+        padding: Theme.space-2xl;
+        spacing: Theme.space-xs;
+        Text { text: root.title; color: Theme.text; font-size: Theme.font-default; font-weight: Theme.weight-semibold; wrap: word-wrap; }
+        if root.description != "": Text { text: root.description; color: Theme.muted; wrap: word-wrap; }
+        @children
+    }
+}
+
 export component Divider inherits Rectangle {
     height: 1px;
     background: Theme.divider;

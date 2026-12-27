@@ -1,8 +1,11 @@
 # Emoji popup insertion latency
 
-Measured on 2026-11-27 in disposable overlays of the repository's KVM stands,
-with Tecloid 0.4.7 and the default Emoji page. Each main series uses one
-unmeasured warm-up and 20 measured insertions of the exact string `🙂`.
+Point-in-time benchmark report measured on 2026-11-27 in disposable overlays of
+the repository's KVM stands, using Tecloid 0.4.7 and the default Emoji page.
+Each main series runs one unmeasured warm-up followed by 20 measured insertions
+of the exact string `🙂`.
+
+## Baseline across desktop environments
 
 | VM | Popup | Text method | Samples | Min | Median | p95 | Max | Median to confirmed target |
 | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |

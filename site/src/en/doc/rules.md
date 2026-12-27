@@ -1,8 +1,8 @@
 ---
-title: Rules and Triggers
+title: Rules and triggers
 description: How to configure triggers, conditions, actions, and advanced options in Tecloid keymap rules.
 ---
-# Rules and Triggers
+# Rules and triggers
 
 Rules are how you program the mapper's behavior. A rule fires when its trigger (a pressed key or key combination) is activated, then checks its conditions and runs its actions. Rules are configured on the **Rules** tab of the keymap currently open for editing.
 
@@ -15,12 +15,12 @@ Each rule appears as its own card in the rules list:
 For definitions of key terms like trigger, condition, and action, see the [Glossary](./glossary#keymap-and-rules).
 :::
 
-## How to Create a Rule
+## How to create a rule
 
 As an example, let's make a short press of `Caps Lock` act as `Escape`:
 
 1. Open your keymap for editing and, on the **Rules** tab, click [Add rule] in the top-right corner of the page
-2. In the **Trigger** field, select `CapsLock` in the “Choose a key or key combination” dialog under **Modifiers**
+2. In the **Trigger** field, select `CapsLock` in the "Choose a key or key combination" dialog under **Modifiers**
 3. In the **Tap action** field, select `Escape` (Esc) in the action picker under **Control keys**
 4. Click [Save] (`Ctrl+S`) to write the change to the keymap file
 5. Make sure your keymap is active and the mapper is running. Open any context menu and tap `Caps Lock` — the menu closes, just as if you pressed `Escape`
@@ -29,7 +29,7 @@ As an example, let's make a short press of `Caps Lock` act as `Escape`:
 
 A trigger is a key or key combination pressed on a keyboard or another selected input device with buttons, such as a mouse or macropad.
 
-The trigger value is a key code or a combination of key codes joined by `+`. See [Key codes, modifiers, and combinations](./key-codes) for details on key codes and combination syntax.
+The trigger value is a key code or a combination of key codes joined by `+`. See [Key codes, modifiers, and shortcuts](./key-codes) for details on key codes and combination syntax.
 
 ## Condition {#condition}
 
@@ -50,33 +50,33 @@ To the right of the trigger on the rule card are three action fields:
   - **Trigger itself** — holding sends the trigger key itself to the system. When available, this is the default. For example, a short press of `ShiftLeft` can send `Enter` while holding it still works as a normal `ShiftLeft`
   - **Swallow** — nothing is sent to the system while held
   - **Other key or combination…** — holds any key or combination down until you release the trigger. Useful for remapping a modifier on hold
-  - **Layers** — activates the chosen [layer](./layers) until the trigger is released; you can also create a new layer right here with [Create new layer]
+  - **Layers** — activates the chosen [layer](./layers) until the trigger is released; you can also create a new layer right here with [Create new layer…]
 - **Double-tap action** — runs when you quickly press a single trigger twice within the double-tap interval (configurable in the rule's advanced options or globally under Settings → Timing). Double-tap is not available for multi-key combinations
 
 See [Actions](./actions) for what you can assign and how to use the action picker.
 
-::: tip 💡 Examples of Remapping Modifiers on Hold
+::: tip 💡 Examples of remapping modifiers on hold
 You can make a short press of `CapsLock` send `Escape` while holding it acts as `ControlLeft`. Other keys will behave as if the real `ControlLeft` modifier were held — so holding `CapsLock + ShiftLeft` and pressing `V` pastes plain text from the clipboard, just like a regular `ControlLeft + ShiftLeft + V`.
 
 You aren't limited to a single modifier either. You can hold two modifiers at once from a single key — for example, holding `CapsLock` can hold `ShiftLeft+ControlLeft` to make it easier to press combinations on a layer opened by those modifiers together.
 :::
 
-## Advanced Rule Options {#advanced}
+## Advanced rule options {#advanced}
 
 The button in the top-right corner of the rule card opens the **Advanced rule options** dialog. If any option differs from the default, a short summary appears next to the button. Everything in this dialog applies only to that specific rule.
 
-### Also Hold Key with Layer {#hold-key-on-layer}
+### Also hold key with layer {#hold-key-on-layer}
 
-This option appears **only for rules that select a layer under “When held”**. It lets you hold down a key or key combination (usually a modifier) along with the layer for as long as the layer stays open — even before you press any key on the layer. That way, things like `Alt+click`, `Ctrl+mouse wheel`, or transparent keys with a modifier work right away. The options are:
+This option appears **only for rules that select a layer under "When held"**. It lets you hold down a key or key combination (usually a modifier) along with the layer for as long as the layer stays open — even before you press any key on the layer. That way, things like `Alt+click`, `Ctrl+mouse wheel`, or transparent keys with a modifier work right away. The options are:
 
 - **Nothing** (default) — when a hold is detected, Tecloid only activates the layer without holding a modifier in the system. For example, if the trigger is `AltLeft`, `Alt` itself is not held down
 - **Other key or combination…** — Tecloid activates the layer and holds the chosen keys down until the trigger is released. The held modifier applies to both layer assignments and transparent keys. **Late tap** is unavailable with this option
 
-::: tip 💡 How this differs from “Hold modifiers” on a layer
+::: tip 💡 How this differs from "Hold modifiers" on a layer
 The rule option **Also hold key with layer** keeps a modifier held from the moment the layer opens and applies to the entire layer. If you only need a modifier held for specific combinations inside a mixed layer (for example, `Alt` in `Alt+Tab` for switching windows, without adding `Alt` to the other keys on the layer), leave this set to **Nothing** and enable **Hold modifiers** on that layer key instead — see [Layers](./layers#hold-modifiers).
 :::
 
-### Hold Detection and Timing {#hold-timing}
+### Hold detection and timing {#hold-timing}
 
 Here you can override the global hold detection mode and timing values from [Settings → Timing](./settings#timing) for this rule alone. An empty timing field inherits the global setting, and the reset button clears any overridden value.
 
@@ -90,7 +90,7 @@ Here you can override the global hold detection mode and timing values from [Set
 - **Late tap** — if a layer trigger is held past the threshold but released within **twice the hold threshold** without [any other input](./advanced#layer-used), the tap action still runs (useful for Space and punctuation with a layer). Off by default; available for a single layer trigger when no key is held alongside the layer and the tap action is not swallowed
 - **Double-tap interval, ms** — maximum pause between the first release and the second press of a single trigger to count as a double press
 
-## Enabling, Disabling, and Deleting a Rule
+## Enabling, disabling, and deleting a rule
 
 Right-click a rule card to open its context menu:
 

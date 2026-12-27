@@ -682,8 +682,6 @@ msgstr "Kašnjenje modifikatora"
 msgid "New macro"
 msgstr "Nova makronaredba"
 
-msgid "No macros yet. Click \"New macro\" to create the first one."
-msgstr "Još nema makronaredbi. Kliknite „Nova makronaredba” za izradu prve."
 
 msgid "No steps yet. Each step — one chord or action."
 msgstr "Još nema koraka. Svaki korak je jedna kombinacija tipki ili radnja."
@@ -1058,8 +1056,6 @@ msgstr "Naredbe su onemogućene u postavkama."
 msgid "Save keymap changes before opening another keymap."
 msgstr "Spremite promjene Keymapa prije otvaranja drugog Keymapa."
 
-msgid "Layer not found"
-msgstr "Sloj nije pronađen"
 
 msgid "Create new layer…"
 msgstr "Stvori novi sloj…"
@@ -3064,3 +3060,15 @@ msgstr "U drugim maperima i datoteci mape tipki: retro tap (retroTap)."
 
 msgid "In other mappers and the config file: chord / combo (chordMs)."
 msgstr "U drugim maperima i konfiguracijskoj datoteci: chord / combo (chordMs)."
+
+msgid "No rules yet"
+msgstr "Još nema pravila"
+
+msgid "Add a rule to remap a key on tap, hold, or double-tap."
+msgstr "Dodajte pravilo za ponovno mapiranje tipke pri dodiru, držanju ili dvostrukom dodiru."
+
+msgid "No macros yet"
+msgstr "Još nema makroa"
+
+msgid "Create a macro to replay a sequence of keys or actions."
+msgstr "Izradite makro za ponavljanje niza tipki ili radnji."

@@ -691,8 +691,6 @@ msgstr "Délai du modificateur"
 msgid "New macro"
 msgstr "Nouvelle macro"
 
-msgid "No macros yet. Click \"New macro\" to create the first one."
-msgstr "Aucune macro pour l'instant. Cliquez sur « Nouvelle macro » pour créer la première."
 
 msgid "No steps yet. Each step — one chord or action."
 msgstr "Aucune étape pour l'instant. Chaque étape est une combinaison de touches ou une action."
@@ -1064,8 +1062,6 @@ msgstr "Les commandes sont désactivées dans les paramètres."
 msgid "Save keymap changes before opening another keymap."
 msgstr "Enregistrez les modifications de la Keymap avant d'ouvrir une autre Keymap."
 
-msgid "Layer not found"
-msgstr "Calque introuvable"
 
 msgid "Create new layer…"
 msgstr "Créer un nouveau calque…"
@@ -3088,3 +3084,15 @@ msgstr "Dans d'autres mappeurs et dans le fichier de disposition : retro tap (re
 
 msgid "In other mappers and the config file: chord / combo (chordMs)."
 msgstr "Dans d'autres mappeurs et dans le fichier de configuration : chord / combo (chordMs)."
+
+msgid "No rules yet"
+msgstr "Aucune règle pour l'instant"
+
+msgid "Add a rule to remap a key on tap, hold, or double-tap."
+msgstr "Ajoutez une règle pour remapper une touche par appui court, maintien ou double appui."
+
+msgid "No macros yet"
+msgstr "Aucune macro pour l'instant"
+
+msgid "Create a macro to replay a sequence of keys or actions."
+msgstr "Créez une macro pour rejouer une séquence de touches ou d'actions."

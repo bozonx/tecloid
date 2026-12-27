@@ -112,9 +112,9 @@ class WindowsMapper:
     def reset(self):
         self.receiver("reset")
         self.receiver("show")
-        self.vm.qmp.click(0.5, 0.5)
         self.receiver("focus")
         self.receiver("unpin")
+        self.vm.qmp.click(0.5, 0.5)
         try:
             wait_for("receiver focus", 10, lambda: self.state()["form_active"] and self.state()["editor_focused"])
         except StepFailed:
@@ -461,6 +461,7 @@ class WindowsMapper:
         self.config({"rules": [{"key": "KeyF", "tapAction": "KeyZ", "holdAction": "ControlLeft"}]})
         self.vm.qmp.tap("a")
         self.release("f")
+        wait_for("virtual Shift up", 10, lambda: (16, False) in self.transitions(since))
         self.vm.qmp.tap("f")
         self.text("Az")
         keys = self.transitions(since)
@@ -510,7 +511,10 @@ class WindowsMapper:
         self.text("fd")
 
     def focus_cancel(self):
-        self.config({"rules": [{"key": "KeyA", "tapAction": "text:" + "x" * 4096}]})
+        # Keep this below the clipboard-paste threshold so the worker sends
+        # individual characters and can observe the receiver losing focus.
+        sample = "x" * 31
+        self.config({"rules": [{"key": "KeyA", "tapAction": "text:" + sample}]})
         self.reset()
         # The receiver changes foreground after its first character, while
         # the real mapper text worker is still sending the remaining text.
@@ -524,7 +528,7 @@ class WindowsMapper:
         wait_for("text worker reports focus cancellation", 10, cancelled)
         self.receiver("show")
         text = self.state()["text"]
-        if not text or len(text) >= 4096:
+        if not text or len(text) >= len(sample):
             raise StepFailed(f"Focus cancellation did not interrupt text: {len(text)} characters")
         time.sleep(0.5)
         if self.state()["text"] != text:

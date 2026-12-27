@@ -674,8 +674,6 @@ msgstr "修飾鍵延遲"
 msgid "New macro"
 msgstr "新巨集"
 
-msgid "No macros yet. Click \"New macro\" to create the first one."
-msgstr "還沒有巨集。點選“新巨集”建立第一個。"
 
 msgid "No steps yet. Each step — one chord or action."
 msgstr "還沒有步驟。每個步驟是一個組合鍵或一個操作。"
@@ -1036,8 +1034,6 @@ msgstr "命令已在“設定”中禁用。"
 msgid "Save keymap changes before opening another keymap."
 msgstr "開啟另一個 Keymap 之前，請先儲存 Keymap 的更改。"
 
-msgid "Layer not found"
-msgstr "未找到層"
 
 msgid "Create new layer…"
 msgstr "建立新層…"
@@ -3006,3 +3002,15 @@ msgstr "在其他對應工具與按鍵對應檔中：retro tap（retroTap）。"
 
 msgid "In other mappers and the config file: chord / combo (chordMs)."
 msgstr "在其他對應工具與設定檔中：chord / combo（chordMs）。"
+
+msgid "No rules yet"
+msgstr "尚無規則"
+
+msgid "Add a rule to remap a key on tap, hold, or double-tap."
+msgstr "新增規則以在輕按、長按或連按兩下時重新對應按鍵。"
+
+msgid "No macros yet"
+msgstr "尚無巨集"
+
+msgid "Create a macro to replay a sequence of keys or actions."
+msgstr "建立巨集以重播一連串按鍵或動作。"

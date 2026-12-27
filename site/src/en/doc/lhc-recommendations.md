@@ -1,18 +1,18 @@
 ---
-title: Left Hand Control Recommendations, Customization, and Learning Plan
+title: Guide to using, customizing, and learning Left Hand Control
 description: Tips on setup, choosing a keyboard, adapting LHC to different keyboard layouts, and learning the Left Hand Control keymap step by step.
 ---
-# Left Hand Control Recommendations, Customization, and Learning Plan
+# Guide to using, customizing, and learning Left Hand Control
 
-For an overview of the keymap itself, see [Left Hand Control Keymap](./lhc).
+For an overview of the keymap itself, see [Left Hand Control keymap](./lhc).
 
-## Getting Started {#getting-started}
+## Getting started {#getting-started}
 
 To add the Left Hand Control (LHC) keymap to Tecloid, open the **Keymaps** page, click [+ Left Hand Control], and then click [Create] in the dialog.
 
 Next, check the bottom-row key layout on your keyboard as described below.
 
-### Remap the Bottom-Row Keys
+### Remap the bottom-row keys
 
 LHC assumes the standard bottom-row key order around the spacebar: `[MetaLeft] [AltLeft] [Space] [AltRight] [ContextMenu]`. If your keyboard uses a different order, you will need to remap those triggers.
 
@@ -22,7 +22,7 @@ Do the same for the second key to the left of your spacebar: if it isn't [Win], 
 
 Finally, check the keys immediately to the left and right of the spacebar. They are usually Alt keys; if not, remap the rules triggered by `AltLeft` and `AltRight`.
 
-### Bind Line Deletion in Your Text Editors
+### Bind line deletion in your text editors
 
 With the mapper enabled and LHC active, test whether `Edit+D` deletes the entire current line in your text editor. If it doesn't, open your editor or IDE settings and bind `Ctrl + Shift + K` to delete line.
 
@@ -30,7 +30,7 @@ With the mapper enabled and LHC active, test whether `Edit+D` deletes the entire
 `Ctrl + Shift + K` is the default line-deletion shortcut in some editors, but unfortunately not all of them, so you may need to assign it manually. That is the shortcut Tecloid sends when you press `Edit+D` with LHC active.
 :::
 
-### Add `Ctrl` Layer Shortcuts if Needed {#ctrl-recommendations}
+### Add `Ctrl` layer shortcuts if needed {#ctrl-recommendations}
 
 By default, LHC leaves the `Ctrl` layer untouched so it doesn't break existing habits, but there are a few functions that Ivan K (the author of LHC) recommends adding:
 
@@ -44,11 +44,11 @@ By default, LHC leaves the `Ctrl` layer untouched so it doesn't break existing h
 If you replaced the `Ctrl` layer on the `App` key with your own layer, simply place these actions on your layer.
 :::
 
-## Keyboard Recommendations {#keyboards}
+## Keyboard recommendations {#keyboards}
 
 LHC works on any keyboard, but a few hardware choices will give you the best experience.
 
-### Traditional (Unibody) Keyboards
+### Traditional (unibody) keyboards
 
 Traditional keyboards are laptop keyboards and standalone one-piece boards with staggered rows.
 
@@ -56,13 +56,13 @@ In general, for serious work a standalone keyboard is better than a laptop keybo
 
 Even better, because LHC puts your thumbs to heavy use, a keyboard with a short spacebar makes a huge difference in comfort.
 
-#### Short Spacebar
+#### Short spacebar
 
 The problem on many regional keyboards is that the spacebar is overly wide. Reaching the keys on either side without shifting your hand forces your thumbs to curl sharply inward — especially for the second key out from the spacebar: [Win] on the left and [Menu] on the right.
 
 As LHC grows more popular, short-spacebar keyboards may become easier to find. In the meantime, consider a Japanese-layout keyboard, which typically comes with a narrow 2.5u–4u spacebar (1u is the width of a standard letter or number key).
 
-### Split Keyboards
+### Split keyboards
 
 Split keyboards separate the left and right halves for each hand. They avoid the spacebar problem entirely — the spacebar is usually the same width as other keys, and there are two or more comfortable thumb keys on each side.
 
@@ -70,7 +70,7 @@ Their trade-off is fewer keys overall: they often omit the cluster near `Enter`,
 
 Missing keys are not an issue for LHC, because it packs everything from a standard layout — and much more — into the keys your fingers already reach without leaving the home row. All of LHC fits on 42 keys, so even minimalist boards work great. The only real snag is a missing `Escape` key; see the solutions below.
 
-## Solving the `Escape` Key {#escape-key}
+## Solving the `Escape` key {#escape-key}
 
 On standard keyboards, `Escape` sits in the top-left corner so you can hit it without worrying about missing.
 
@@ -87,7 +87,7 @@ There is no single right answer, just several good options — pick one or inven
 - Put `Escape` on double-pressing `Desktop` if you don't use that gesture for cut (cut is also available on `Edit + App`).
 - On split keyboards without a number row, put `Escape` on one of the extra thumb keys that these boards commonly offer.
 
-## Reusing Unused Keys on the Standard `Ctrl` Layer {#unused-ctrl-keys}
+## Reusing unused keys on the standard `Ctrl` layer {#unused-ctrl-keys}
 
 Because LHC takes over many standard shortcuts, several keys on the regular `Ctrl` layer become free to reuse.
 
@@ -101,7 +101,7 @@ You can safely remap these:
 
 These can also be remapped if you find you don't use them:
 
-- `Q` — quit application from within the app. Not every app supports it, which limits its usefulness; consider binding `Alt + F4` or something else entirely.
+- `Q` — quit application from within the app. `Ctrl + Q` behaves inconsistently across apps and operating systems, which limits its usefulness. If you want apps to close the same way as clicking the [×] button in the title bar, assign `sys:closeWindow` here — or bind it to something else entirely.
 - `W` — close tab. Free to remap if you don't use it.
 - `S` — typically save document. Free to remap if you don't use it.
 - `D` — deletes or duplicates a line in some editors. Free to remap if you don't use it.
@@ -117,7 +117,7 @@ When remapping, keep in mind that the `App` key is on the physical `MetaLeft` ke
 
 See also the [`Ctrl` layer recommendations](#ctrl-recommendations) from the author of LHC.
 
-## Recommendations for the English Layout {#english-layout}
+## Recommendations for the English layout {#english-layout}
 
 On English QWERTY, the apostrophe `'` is placed awkwardly for how often it's used. On top of that, the straight quote isn't the officially preferred apostrophe character.
 
@@ -131,7 +131,7 @@ To put the proper apostrophe under your right pinky, create a rule in your keyma
 - Condition: English layout
 - Tap action: `text:’`
 
-## Recommendations for the Spanish Layout {#spanish-layout}
+## Recommendations for the Spanish layout {#spanish-layout}
 
 On the Spanish layout, `¿`, `¡`, and `ü` sit in awkward positions.
 
@@ -150,7 +150,7 @@ Create the rules below, each with the Spanish-language layout condition:
 | `Slash`       | `text:¿`  |
 
 
-## Recommendations for the Russian Layout {#russian-layout}
+## Recommendations for the Russian layout {#russian-layout}
 
 The Russian JCUKEN layout has two awkward keys: `ё` and the hard sign `ъ`.
 
@@ -160,7 +160,7 @@ The hard sign is a bigger problem: nothing can replace it, it sits far out on th
 
 There are two ways to handle this:
 
-### Move Only the Hard Sign
+### Move only the hard sign
 
 In LHC, the period is typed by double-pressing `Symbols` or single-pressing `F-keys`, which leaves `Slash` unused in the Russian layout. Put `ъ` there, with uppercase `Ъ` on `Shift+Slash`.
 
@@ -171,7 +171,7 @@ Create these rules, each with the Russian-language layout condition:
 | `Slash`       | `text:ъ`  |
 | `Shift+Slash` | `text:Ъ`  |
 
-### Move Both `ё` and `ъ`
+### Move both `ё` and `ъ`
 
 Put `ё` on `Slash` (and uppercase `Ё` on `Shift+Slash`), and move the hard sign `ъ` to `Shift+KeyM` — the same key as the soft sign `ь`. Both signs share one key, trading away uppercase versions that you almost never need.
 
@@ -183,13 +183,13 @@ Create these rules, each with the Russian-language layout condition:
 | `Shift+Slash` | `text:Ё`  |
 | `Shift+KeyM`  | `text:ъ`  |
 
-### What to Do With the Old Hard-Sign Key?
+### What to do with the old hard-sign key?
 
 Leave it as is, or block it so you don't accidentally type a hard sign when reaching for `х`.
 
 To block it, create a rule triggered by `BracketRight` and set **Tap action** to **Swallow**.
 
-## Tips on the `Alt` Keys
+## Tips on the `Alt` keys
 
 Non-English users rarely use `AltLeft` directly these days — it opens an app's menu bar, but triggering items from that menu requires switching to the app's language, which is inconvenient.
 
@@ -201,17 +201,17 @@ Several European keyboard layouts have an `AltGr` layer on the right `Alt` key f
 
 LHC doesn't use `AltGr`. Instead, take only the symbols you actually need and [put them on the F-keys layer](#f-keys) in place of emoji — or add a page to the [emoji and symbols menu](./emoji) so you can pick rarely used symbols visually without having to memorize where they live.
 
-## Tips on Complex System Shortcuts
+## Tips on complex system shortcuts
 
 LHC covers the core system functions, though operating systems still have actions bound to `Meta`, `Shift + Meta`, `Alt + Shift + Meta`, and similar chords.
 
 In the spirit of LHC, it's best to move away from those awkward multi-modifier chords altogether. A few options:
 
-- remap them to [unused keys on the `Control` layer](#unused-ctrl-keys);
-- place them on the [Desktop](./lhc#layer-desktop) layer in place of keys you don't use;
-- best of all, create a [quick actions](./quick-actions) page and trigger rarely used shortcuts from the quick actions popup.
+- Remap them to [unused keys on the `Control` layer](#unused-ctrl-keys)
+- Place them on the [Desktop](./lhc#layer-desktop) layer in place of keys you don't use
+- Best of all, create a [quick actions](./quick-actions) page and trigger rarely used shortcuts from the quick actions popup
 
-## Preventing Accidental `Enter` Presses
+## Preventing accidental `Enter` presses
 
 On keymaps that make heavy use of the key just to the left of `Enter`, touch typists often hit `Enter` by mistake when typing fast.
 
@@ -221,7 +221,7 @@ Because LHC moves `Enter` to `ShiftLeft`, you can safely disable the regular `En
 
 Create a rule triggered by `Enter` and set **Tap action** to **Swallow**.
 
-## Customizing the F-keys Layer {#f-keys}
+## Customizing the F-keys layer {#f-keys}
 
 Besides function keys and symbols, the [F-keys](./lhc#layer-f-keys) layer includes emoji — all of which are also available from the emoji and symbols popup.
 
@@ -229,7 +229,7 @@ If you frequently type specialized Unicode symbols (math, scientific, financial,
 
 Keep only symbols you use often on the layer itself, since you'll need to remember their positions. For symbols you use rarely, it's better to create a page in the [emoji and symbols menu](./emoji) so you can pick them visually.
 
-## LHC Learning Plan {#learning-plan}
+## LHC learning plan {#learning-plan}
 
 To learn LHC smoothly, take it in small, steady steps. The stages below are ordered by payoff, so you learn the most useful things first.
 
@@ -241,18 +241,18 @@ Get used to the rearranged bottom row — especially `ControlLeft` sitting under
 
 Start using the [layer triggers](./lhc#trigger-keys) whose single presses perform actions or type punctuation:
 
-- paste: single press of `Edit`
+- Paste: single press of `Edit`
 - `Enter`: `ShiftLeft`
-- copy: `Desktop`
-- cut: double press of `Desktop`, or `Edit+App`
-- comma: `Symbols`
-- period: double press of `Symbols`, or single press of `F-keys`
-- minus: `ShiftRight`
+- Copy: `Desktop`
+- Cut: double press of `Desktop`, or `Edit+App`
+- Comma: `Symbols`
+- Period: double press of `Symbols`, or single press of `F-keys`
+- Minus: `ShiftRight`
 
 Learn how to open the two popups right away as well:
 
-- emoji: `Edit+A`
-- quick actions: `App`
+- Emoji: `Edit+A`
+- Quick actions: `App`
 
 Also memorize switching keyboard layouts with `Desktop + V, C, X, Z`.
 

@@ -674,8 +674,6 @@ msgstr "修饰键延迟"
 msgid "New macro"
 msgstr "新宏"
 
-msgid "No macros yet. Click \"New macro\" to create the first one."
-msgstr "还没有宏。点击“新宏”创建第一个。"
 
 msgid "No steps yet. Each step — one chord or action."
 msgstr "还没有步骤。每个步骤是一个组合键或一个操作。"
@@ -1036,8 +1034,6 @@ msgstr "命令已在“设置”中禁用。"
 msgid "Save keymap changes before opening another keymap."
 msgstr "打开另一个 Keymap 之前，请先保存 Keymap 的更改。"
 
-msgid "Layer not found"
-msgstr "未找到层"
 
 msgid "Create new layer…"
 msgstr "创建新层…"
@@ -3006,3 +3002,15 @@ msgstr "在其他映射工具和键位映射文件中：retro tap（retroTap）�
 
 msgid "In other mappers and the config file: chord / combo (chordMs)."
 msgstr "在其他映射工具和配置文件中：chord / combo（chordMs）。"
+
+msgid "No rules yet"
+msgstr "暂无规则"
+
+msgid "Add a rule to remap a key on tap, hold, or double-tap."
+msgstr "添加规则以在轻按、长按或双击时重新映射按键。"
+
+msgid "No macros yet"
+msgstr "暂无宏"
+
+msgid "Create a macro to replay a sequence of keys or actions."
+msgstr "创建宏以重放一系列按键或操作。"

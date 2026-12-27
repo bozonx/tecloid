@@ -131,6 +131,27 @@ export component SettingsWindow inherits Window {
         }
     }
 
+    function switch-editor-tab(next: bool) {
+        if !KeymapLibrary.editor-open || root.page == Page.keymaps || root.page == Page.settings { return; }
+        if next {
+            if root.page == Page.rules { root.navigate(Page.layers, MenuKind.emoji); }
+            else if root.page == Page.layers || root.page == Page.keyboard { root.navigate(Page.menus, MenuKind.emoji); }
+            else if root.page == Page.menus && MenuEditor.kind == MenuKind.emoji { root.navigate(Page.menus, MenuKind.quick); }
+            else if root.page == Page.menus {
+                if AppState.in-development { root.navigate(Page.macros, MenuKind.emoji); }
+                else { root.navigate(Page.rules, MenuKind.emoji); }
+            } else { root.navigate(Page.rules, MenuKind.emoji); }
+        } else {
+            if root.page == Page.rules {
+                if AppState.in-development { root.navigate(Page.macros, MenuKind.emoji); }
+                else { root.navigate(Page.menus, MenuKind.quick); }
+            } else if root.page == Page.layers || root.page == Page.keyboard { root.navigate(Page.rules, MenuKind.emoji); }
+            else if root.page == Page.menus && MenuEditor.kind == MenuKind.emoji { root.navigate(Page.layers, MenuKind.emoji); }
+            else if root.page == Page.menus { root.navigate(Page.menus, MenuKind.emoji); }
+            else { root.navigate(Page.menus, MenuKind.quick); }
+        }
+    }
+
     property <bool> modal-open: root.settings-quit-dialog || KeyboardFocus.active || root.confirm-discard || root.confirm-close || ActionPicker.opened || RulesEditor.dialog != RuleDialog.none || LayersEditor.dialog != LayerDialog.none || LayersEditor.delete-extra >= 0
         || KeymapLibrary.save-as-open || KeymapLibrary.dialog != LibraryDialog.none
         || root.confirm-remove-menu-page || root.delete-macro >= 0
@@ -159,13 +180,25 @@ export component SettingsWindow inherits Window {
                 return accept;
             }
             if event.text == Key.Escape && (DragDrop.dragging || PaletteDrag.active) { DragDrop.cancel(); return accept; }
-            if InlineEditors.window-active && !root.modal-open && event.modifiers.control && !event.modifiers.alt && !event.modifiers.meta && event.text.to-lowercase() == "s" && KeymapLibrary.editor-open {
-                if event.modifiers.shift {
-                    if KeymapLibrary.flush-drafts() { KeymapLibrary.open-save-as(""); }
-                } else if KeymapLibrary.flush-drafts() && KeymapLibrary.dirty {
-                    KeymapLibrary.save-current();
+            if InlineEditors.window-active && !root.modal-open && event.modifiers.control && !event.modifiers.alt && !event.modifiers.meta && KeymapLibrary.editor-open {
+                if event.text.to-lowercase() == "s" {
+                    if event.modifiers.shift {
+                        if KeymapLibrary.flush-drafts() { KeymapLibrary.open-save-as(""); }
+                    } else if KeymapLibrary.flush-drafts() && KeymapLibrary.dirty {
+                        KeymapLibrary.save-current();
+                    }
+                    return accept;
                 }
-                return accept;
+                if root.page != Page.keymaps && root.page != Page.settings {
+                    if !event.modifiers.shift && (event.text == Key.Tab || event.text == Key.PageDown) {
+                        root.switch-editor-tab(true);
+                        return accept;
+                    }
+                    if event.text == Key.Backtab || (event.modifiers.shift && event.text == Key.Tab) || (!event.modifiers.shift && event.text == Key.PageUp) {
+                        root.switch-editor-tab(false);
+                        return accept;
+                    }
+                }
             }
             return reject;
         }
