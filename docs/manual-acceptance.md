@@ -1,11 +1,10 @@
 # Manual acceptance
 
-
 ## What requires an operator
 
-The primary acceptance target is **KDE Plasma 6 on Wayland**. GNOME and
-Windows have supplemental platform checks. Physical hardware behavior requires
-an operator run on the target hardware.
+The primary acceptance target is **KDE Plasma 6 on Wayland**. GNOME on Wayland,
+Cinnamon on X11, and Windows have supplemental platform checks. Physical
+hardware behavior requires an operator run on the target hardware.
 
 Use [testing.md](testing.md) for automated commands and VM preparation. Do not
 rerun the entire checklist by hand just to reproduce a green automated suite.
@@ -124,7 +123,7 @@ Choose a spare key for the layer/tap-hold tests.
   windows of one application. No duplicate insertion, stale popup or insertion
   into the wrong window occurs.
 
-### Mapper: Linux KDE/GNOME and Windows
+### Mapper: Linux and Windows
 
 - [ ] Enable the mapper. Unassigned letters, numbers, punctuation, navigation
   keys and shortcuts still behave normally in the editor.

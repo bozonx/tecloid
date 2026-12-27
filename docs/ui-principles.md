@@ -1,23 +1,25 @@
 # UI principles
 
-Rules for the Slint settings UI and popups. Check new UI against them.
+Design and layout rules for the Slint settings UI and popups. Review new or
+modified UI against these rules before merging.
 
-## Colour
+## Color
 
-- **Destructive actions are not red.** Delete/Remove buttons and menu items use the normal
-  text and icon colour. Confirmation dialogs already protect against mistakes; red is reserved
-  for errors. Shared controls have no `danger` property on purpose — do not add one back.
-- `Theme.error` is only for error messages, invalid values and failed states.
-- Colours and metrics come from `theme.slint`; every theme (system, light, dark, E-ink,
-  high contrast) must stay readable.
+- **Destructive actions are not red.** Delete and Remove buttons and menu items
+  use the standard text and icon color. Confirmation dialogs already protect
+  against accidental deletion; red is reserved for errors. Shared controls
+  intentionally have no `danger` property — do not add one.
+- `Theme.error` is reserved for error messages, invalid values, and failed states.
+- All colors and metrics must come from `apps/slint-shell/ui/theme.slint`. Every
+  theme (system, light, dark, E-ink, and high contrast) must remain readable.
 
 ## Layout
 
-- Buttons take the height of their content; a list of a few buttons must not stretch to fill
-  free space.
-- Small inline actions (clear, reveal) sit inside the field on the right, not as full-width
-  buttons.
-- Info icons next to a field are vertically centred with the field.
+- Buttons size to their content; a short list of buttons must not stretch to fill
+  available space.
+- Small inline actions (such as clear or reveal) sit inside the input field on
+  the right rather than as full-width buttons.
+- Info icons next to a field are vertically centered with the field.
 
 ## Navigation
 
@@ -25,4 +27,5 @@ Rules for the Slint settings UI and popups. Check new UI against them.
 
 ## Text
 
-- All visible text goes through `@tr(...)`; Rust sends `i18n::Msg`.
+- All user-visible text goes through `@tr(...)`; Rust sends `i18n::Msg` rather
+  than pre-formatted strings (see [i18n.md](i18n.md)).
