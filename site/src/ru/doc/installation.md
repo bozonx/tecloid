@@ -114,3 +114,5 @@ Tecloid работает в **Linux** и **Windows** (macOS пока не под
 :::
 
 После установки перейдите к разделу [Начало работы](./getting-started).
+
+Если вы хотите собрать Tecloid из исходников, смотрите [docs/development.md](https://github.com/bozonx/tecloid/blob/main/docs/development.md) в репозитории.

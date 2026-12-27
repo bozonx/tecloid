@@ -114,3 +114,5 @@ Your settings and keymaps are preserved when you update or uninstall Tecloid.
 :::
 
 Next: follow the [Getting Started](./getting-started) guide.
+
+If you prefer to build Tecloid from source, see [docs/development.md](https://github.com/bozonx/tecloid/blob/main/docs/development.md) in the repository.

@@ -22,7 +22,7 @@
 
 **Tecloid** intercepts physical keyboard and mouse inputs at the OS level, applies your layers, dual-role triggers, macros, and text/system actions, and emits the result through a virtual input device.
 
-Unlike firmware mappers (**QMK / Vial**), Tecloid works on **any built-in laptop keyboard, standard USB/Bluetooth keyboard, or mouse** — and types arbitrary UTF-8 symbols, emoji, and text snippets. Unlike config-file daemons (**KMonad / Kanata**), Tecloid comes with a **fast native graphical editor** (Rust + Slint), reliable **layout-independent punctuation on Wayland**, **5×3 on-screen popup grids**, and **context-aware rules** that react to the active window, keyboard layout, and game mode.
+Unlike firmware mappers (**QMK / Vial / ZMK**), Tecloid works on **any built-in laptop keyboard, standard USB/Bluetooth keyboard, or mouse** — and types arbitrary UTF-8 symbols, emoji, and text snippets. Unlike config-file daemons (**Kanata**, **keyd**, **KMonad**, **xremap**) or single-OS tools (**Input Remapper**, **AutoHotkey**), Tecloid combines a **fast native graphical editor** (Rust + Slint), cross-platform keymaps, reliable **layout-independent punctuation on Wayland**, **5×3 on-screen popup grids**, and **context-aware rules** that react to the active window, keyboard layout, and game mode. See the [detailed comparison](https://bozonx.github.io/tecloid/en/doc/comparison).
 
 ## Who is Tecloid for?
 
@@ -107,8 +107,12 @@ Next steps: [**Getting Started Guide**](https://bozonx.github.io/tecloid/en/doc/
 Requires **Rust ≥ 1.95** (edition 2024; pinned in `rust-toolchain.toml`) and platform system libraries (`clang`, `cmake`, `ninja`, Python, Fontconfig, FreeType, Wayland, and `xkbcommon` dev packages on Linux). Full setup, permissions, and test commands are documented in [docs/development.md](docs/development.md) and [docs/testing.md](docs/testing.md).
 
 ```sh
-cargo run --locked -p slint-shell                                         # winit popups
-TECLOID_POPUPS=auto cargo run --locked -p slint-shell --features spell    # Wayland layer-shell popups
+# Development runs (isolated config in dev-files/)
+cargo run --locked -p slint-shell                                         # winit popups (Linux & Windows)
+TECLOID_POPUPS=auto cargo run --locked -p slint-shell --features spell    # Wayland layer-shell popups (Linux)
+
+# Release build (uses standard user config directory; omit --features spell on Windows)
+cargo build --release --locked -p slint-shell --features spell
 ```
 
 Debug builds store all configuration and keymaps inside `dev-files/` in the repository and never touch your real user settings.
