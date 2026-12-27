@@ -1,0 +1,171 @@
+# yaml-language-server: $schema=../../node_modules/vitepress-theme-neptu/schema/site.schema.json
+
+lang: 'es'
+label: 'Español'
+title: 'Tecloid'
+description: 'Mapeador de teclado y automatización para Linux (KDE, GNOME, Cinnamon) y Windows'
+
+themeConfig:
+  returnToTopLabel: 'Volver arriba'
+  sidebarMenuLabel: 'Menú'
+  darkModeSwitchLabel: 'Apariencia'
+  darkModeSwitchTitle: 'Cambiar a tema oscuro'
+  lightModeSwitchTitle: 'Cambiar a tema claro'
+  langMenuLabel: 'Cambiar idioma'
+  docFooter:
+    prev: 'Página anterior'
+    next: 'Página siguiente'
+  outline:
+    label: 'En esta página'
+  lastUpdated:
+    text: 'Última actualización'
+  editLink:
+    text: 'Editar esta página en GitHub'
+
+  t:
+    donate: 'Donar'
+    tocLabel: 'En esta página'
+    adLabel: 'Publicidad'
+    search: 'Buscar'
+    searchInBlog: 'Buscar en este blog'
+    searchUI:
+      noResultsText: 'No se encontraron resultados para'
+      resetButtonTitle: 'Limpiar búsqueda'
+      displayDetails: 'Mostrar vista detallada'
+      backButtonTitle: 'Cerrar búsqueda'
+      footer:
+        selectText: 'para seleccionar'
+        selectKeyAriaLabel: 'intro'
+        navigateText: 'para navegar'
+        navigateUpKeyAriaLabel: 'flecha arriba'
+        navigateDownKeyAriaLabel: 'flecha abajo'
+        closeText: 'para cerrar'
+        closeKeyAriaLabel: 'escape'
+    lightbox:
+      prev: 'Anterior'
+      next: 'Siguiente'
+      close: 'Cerrar'
+      resetZoom: 'Restablecer zoom'
+      dialogTitle: 'Imagen'
+      loadingIndicatorLabel: 'Cargando...'
+    landing:
+      carousel:
+        previous: 'Diapositiva anterior'
+        next: 'Siguiente diapositiva'
+        region: 'Carrusel'
+        goTo: 'Ir a la diapositiva {slide}'
+        slideOf: 'Diapositiva {slide} de {total}'
+        pause: 'Pausar la presentación'
+        play: 'Iniciar la presentación'
+      pricing:
+        billingPeriod: 'Periodo de facturación'
+        monthly: 'Mensual'
+        yearly: 'Anual'
+      gallery:
+        region: 'Visor de imágenes'
+        previous: 'Imagen anterior'
+        next: 'Siguiente imagen'
+        close: 'Cerrar'
+      code:
+        region: 'Ejemplos de código'
+        copy: 'Copiar'
+        copied: 'Copiado'
+      form:
+        email: 'Correo electrónico'
+        placeholder: 'tu@ejemplo.com'
+        submit: 'Suscribirse'
+        success: 'Gracias — revisa tu bandeja de entrada para confirmar.'
+        error: 'Algo salió mal. Por favor, inténtalo de nuevo.'
+      video:
+        play: 'Reproducir'
+        player: 'Video'
+      banner:
+        dismiss: 'Cerrar'
+      hero:
+        playVideo: 'Reproducir video de fondo'
+        pauseVideo: 'Pausar video de fondo'
+      tabs:
+        region: 'Pestañas'
+      compare:
+        region: 'Comparación'
+        yes: 'Sí'
+        no: 'No'
+      embed:
+        title: 'Contenido incrustado'
+      timeline:
+        done: 'Completado'
+        active: 'En progreso'
+        planned: 'Planificado'
+
+  sidebar:
+    doc:
+      - text: 'Primeros pasos'
+        items:
+          - text: 'Resumen'
+            link: ''
+          - text: 'Acerca de Tecloid'
+            link: 'about'
+          - text: 'Comparación con alternativas'
+            link: 'comparison'
+          - text: 'Glosario'
+            link: 'glossary'
+          - text: 'Instalación'
+            link: 'installation'
+          - text: 'Soporte de sistemas operativos y limitaciones'
+            link: 'os-support'
+          - text: 'Primeros pasos'
+            link: 'getting-started'
+          - text: 'Interfaz de la aplicación'
+            link: 'interface'
+      - text: 'Mapa de teclas'
+        items:
+          - text: 'Mapas de teclas'
+            link: 'keymaps'
+          - text: 'Reglas y disparadores'
+            link: 'rules'
+          - text: 'Capas'
+            link: 'layers'
+          - text: 'Acciones'
+            link: 'actions'
+          - text: 'Emoji, símbolos y frases cortas'
+            link: 'emoji'
+          - text: 'Menú de acciones rápidas'
+            link: 'quick-actions'
+      - text: 'Referencia'
+        items:
+          - text: 'Configuración'
+            link: 'settings'
+          - text: 'Códigos de teclas, modificadores y atajos'
+            link: 'key-codes'
+          - text: 'Referencia de acciones'
+            link: 'action-reference'
+          - text: 'Cómo funciona Tecloid'
+            link: 'advanced'
+          - text: 'Solución de problemas'
+            link: 'troubleshooting'
+          - text: 'Consejos para crear tus propios mapas de teclas'
+            link: 'custom-keymap'
+      - text: 'Métodos de Ivan Key'
+        items:
+          - text: 'Resumen de los métodos de productividad personal de Ivan Key'
+            link: 'ivan-k-methods'
+          - text: 'Mapa de teclas Left Hand Control'
+            link: 'lhc'
+          - text: 'Guía de uso, personalización y aprendizaje de Left Hand Control'
+            link: 'lhc-recommendations'
+          - text: 'MarkEmo'
+            link: 'markemo'
+          - text: 'Snippets de texto'
+            link: 'snippets'
+
+  nav:
+    - text: 'Documentación'
+      link: '/${localeIndex}/doc'
+    - text: 'Left Hand Control'
+      link: '/${localeIndex}/doc/lhc'
+    - text: 'Descargar'
+      link: '/${localeIndex}/doc/installation'
+
+  footer:
+    message: 'Publicado bajo la licencia GPL-3.0-or-later.'
+    copyright: 'Copyright © 2026-present Tecloid'

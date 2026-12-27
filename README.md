@@ -10,7 +10,7 @@
 [![License: GPL-3.0-or-later](https://img.shields.io/badge/license-GPL--3.0--or--later-blue.svg)](LICENSE)
 [![Platforms](https://img.shields.io/badge/platform-Linux%20(Wayland%20%26%20X11)%20%7C%20Windows%2011-informational)](https://bozonx.github.io/tecloid/en/doc/os-support)
 
-[**Website**](https://bozonx.github.io/tecloid/) · [**Documentation (EN)**](https://bozonx.github.io/tecloid/en/doc) · [**Документация (RU)**](https://bozonx.github.io/tecloid/ru/doc) · [**Download**](https://github.com/bozonx/tecloid/releases) · [**Developer Docs**](docs/README.md)
+[**Website**](https://bozonx.github.io/tecloid/) · [**Documentation (EN)**](https://bozonx.github.io/tecloid/en/doc) · [**Документация (RU)**](https://bozonx.github.io/tecloid/ru/doc) · [**Documentación (ES)**](https://bozonx.github.io/tecloid/es/doc) · [**Download**](https://github.com/bozonx/tecloid/releases) · [**Developer Docs**](docs/README.md)
 
 </div>
 
@@ -94,7 +94,7 @@ Next steps: [**Getting Started Guide**](https://bozonx.github.io/tecloid/en/doc/
 
 ## Documentation
 
-- **User documentation:** [**English**](https://bozonx.github.io/tecloid/en/doc) · [**Русский**](https://bozonx.github.io/tecloid/ru/doc)
+- **User documentation:** [**English**](https://bozonx.github.io/tecloid/en/doc) · [**Русский**](https://bozonx.github.io/tecloid/ru/doc) · [**Español**](https://bozonx.github.io/tecloid/es/doc)
   - [Installation](https://bozonx.github.io/tecloid/en/doc/installation) · [Getting Started](https://bozonx.github.io/tecloid/en/doc/getting-started) · [Comparison](https://bozonx.github.io/tecloid/en/doc/comparison) · [OS Support & Limitations](https://bozonx.github.io/tecloid/en/doc/os-support) · [Troubleshooting](https://bozonx.github.io/tecloid/en/doc/troubleshooting)
   - [Keymaps](https://bozonx.github.io/tecloid/en/doc/keymaps) · [Rules & Triggers](https://bozonx.github.io/tecloid/en/doc/rules) · [Layers](https://bozonx.github.io/tecloid/en/doc/layers) · [Actions](https://bozonx.github.io/tecloid/en/doc/actions) · [Emoji & Phrases](https://bozonx.github.io/tecloid/en/doc/emoji) · [Quick Actions](https://bozonx.github.io/tecloid/en/doc/quick-actions)
   - [Left Hand Control (LHC)](https://bozonx.github.io/tecloid/en/doc/lhc) · [MarkEmo](https://bozonx.github.io/tecloid/en/doc/markemo) · [Custom Keymap Tips](https://bozonx.github.io/tecloid/en/doc/custom-keymap)
