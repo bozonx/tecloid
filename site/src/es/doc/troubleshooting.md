@@ -15,15 +15,15 @@ description: Cómo diagnosticar y resolver problemas con el inicio del mapeador,
 
 ### No aparece el icono en la bandeja del sistema en GNOME
 
-- En GNOME, los iconos de la bandeja del sistema los muestra una extensión independiente llamada **AppIndicator and KStatusNotifierItem Support** — consulta [Icono de Tecloid en la barra superior de GNOME](./installation#gnome-tray-icon) para ver cómo instalarla y activarla
+- En GNOME, los iconos de la bandeja del sistema los muestra una extensión independiente llamada **AppIndicator and KStatusNotifierItem Support**; consulta [Icono de Tecloid en la barra superior de GNOME](./installation#gnome-tray-icon) para ver cómo instalarla y activarla
 - Para abrir la ventana de una instancia que ya está en ejecución, vuelve a abrir Tecloid desde tu menú de aplicaciones o ejecuta `tecloid` [desde una terminal](./advanced#cli)
 
 ### El mapeador no se inicia automáticamente al iniciar sesión o al abrir la aplicación {#autostart}
 
 Para que Tecloid y la interceptación de teclas se inicien por sí solos, comprueba dos opciones distintas (consulta [Configuración del inicio automático](./interface#autostart)):
 
-- **Configuración → Principal → Iniciar al iniciar sesión** — inicia la aplicación en segundo plano en la bandeja del sistema
-- **Configuración → Mapeador → Iniciar el mapeador al abrir la aplicación** — activa la interceptación de teclas en cuanto arranca Tecloid
+- **Configuración → Principal → Iniciar al iniciar sesión:** inicia la aplicación en segundo plano en la bandeja del sistema
+- **Configuración → Mapeador → Iniciar el mapeador al abrir la aplicación:** activa la interceptación de teclas en cuanto arranca Tecloid
 
 ### Un teclado o mouse no aparece en la lista de dispositivos o dice «Sin acceso» {#device-list}
 
@@ -31,21 +31,21 @@ En Windows no se seleccionan dispositivos individuales: usa las casillas **Inter
 
 En Linux, abre **Configuración → Mapeador → Dispositivos → Seleccionar dispositivos…**:
 
-- Si el dispositivo no aparece en la lista principal, despliega **Otros dispositivos** al final de la pestaña **Todos los dispositivos** (abierta por defecto; si estás en **Teclados** o **Mouse**, cambia primero a **Todos los dispositivos**). Las pantallas táctiles, tabletas gráficas y mandos de juego no son interceptados por el mapeador
-- **Sin acceso · Instalar reglas** — los permisos de udev no están configurados. Si instalaste desde el archivo comprimido, ejecuta `./install-linux.sh permissions`; si instalaste desde `.deb`, `.rpm` o `.pkg.tar.zst`, reinstala el paquete
-- **Sin acceso · Revisar sesión** — la regla de udev está instalada, pero el acceso solo se concede a una sesión gráfica local activa (mediante `uaccess`), no a una conexión remota ni a la sesión de otro usuario
-- **Sin acceso · Fuera de las reglas de Tecloid** — Linux no identificó este dispositivo como teclado, mouse ni touchpad (suele ser una interfaz auxiliar, un control remoto o un macropad no estándar), por lo que los permisos predeterminados de Tecloid no se le aplican. Si no lo necesitas, simplemente déjalo sin marcar; si lo necesitas, añade tu propia regla de udev para él (con `TAG+="uaccess"`)
+- Si el dispositivo no aparece en la lista principal, despliega **Otros dispositivos** al final de la pestaña **Todos los dispositivos** (abierta por defecto; si estás en **Teclados** o **Mouse**, cambia primero a **Todos los dispositivos**). Las pantallas táctiles, tabletas gráficas y gamepads no son interceptados por el mapeador
+- **Sin acceso · Instalar reglas:** los permisos de udev no están configurados. Si instalaste desde el archivo comprimido, ejecuta `./install-linux.sh permissions`; si instalaste desde `.deb`, `.rpm` o `.pkg.tar.zst`, reinstala el paquete
+- **Sin acceso · Revisar sesión:** la regla de udev está instalada, pero el acceso solo se concede a una sesión gráfica local activa (mediante `uaccess`), no a una conexión remota ni a la sesión de otro usuario
+- **Sin acceso · Fuera de las reglas de Tecloid:** Linux no identificó este dispositivo como teclado, mouse ni touchpad (suele ser una interfaz auxiliar, un control remoto o un macropad no estándar), por lo que los permisos predeterminados de Tecloid no se le aplican. Si no lo necesitas, simplemente déjalo sin marcar; si lo necesitas, añade tu propia regla de udev para él (con `TAG+="uaccess"`)
 
 ### Hay un dispositivo seleccionado, pero el mapeador no inicia o se detiene constantemente {#mapper-start}
 
 Abre **Configuración → Mapeador** y revisa la tarjeta de estado en la parte superior de la página, así como cualquier aviso que aparezca sobre ella:
 
-- **El botón [Iniciar] está desactivado** («Selecciona un teclado abajo para iniciar el mapeador») — elige un dispositivo en **Dispositivos**. Si migraste tu archivo de configuración desde otro sistema operativo, vuelve a seleccionar tus dispositivos: las rutas de dispositivos de Linux no sirven en Windows y viceversa
-- **Falta `/dev/uinput`** (Linux) — el módulo del kernel para crear un teclado virtual no está cargado. Ejecuta `sudo modprobe uinput` o `./install-linux.sh permissions` (que además habilita la carga automática del módulo al arrancar)
-- **Sin acceso a `/dev/uinput` o al teclado** (Linux) — ejecuta `./install-linux.sh permissions` (en instalaciones desde el archivo comprimido) o reinstala el paquete `.deb` / `.rpm` / `.pkg.tar.zst`, y asegúrate de estar en una sesión local activa
-- **El teclado seleccionado no está conectado** — el dispositivo está desconectado en este momento (por ejemplo, un teclado Bluetooth en reposo o desenchufado). Si el mapeador ya estaba iniciado, no necesitas detenerlo: permanece en estado **En ejecución** y detecta el dispositivo automáticamente en cuanto vuelve a conectarse
-- **Error en el mapa de teclas activo** — si un archivo de mapa de teclas se editó a mano y contiene un código de tecla inválido, una acción incorrecta o una referencia a una capa inexistente, aparece un aviso de error en la parte superior de la ventana y el mapeador no arrancará hasta corregirlo
-- **No se puede iniciar el mapeador. Consulta el registro de la aplicación** — revisa el [registro de la aplicación](#logs) (por ejemplo, si otro proceso del mapeador tiene tomado el dispositivo o el bloqueo de interceptación)
+- **El botón [Iniciar] está desactivado** («Selecciona un teclado abajo para iniciar el mapeador»): elige un dispositivo en **Dispositivos**. Si migraste tu archivo de configuración desde otro sistema operativo, vuelve a seleccionar tus dispositivos: las rutas de dispositivos de Linux no sirven en Windows y viceversa
+- **Falta `/dev/uinput`** (Linux): el módulo del kernel para crear un teclado virtual no está cargado. Ejecuta `sudo modprobe uinput` o `./install-linux.sh permissions` (que además habilita la carga automática del módulo al arrancar)
+- **Sin acceso a `/dev/uinput` o al teclado** (Linux): ejecuta `./install-linux.sh permissions` (en instalaciones desde el archivo comprimido) o reinstala el paquete `.deb` / `.rpm` / `.pkg.tar.zst`, y asegúrate de estar en una sesión local activa
+- **El teclado seleccionado no está conectado:** el dispositivo está desconectado en este momento (por ejemplo, un teclado Bluetooth en reposo o desenchufado). Si el mapeador ya estaba iniciado, no necesitas detenerlo: permanece en estado **En ejecución** y detecta el dispositivo automáticamente en cuanto vuelve a conectarse
+- **Error en el mapa de teclas activo:** si un archivo de mapa de teclas se editó a mano y contiene un código de tecla inválido, una acción incorrecta o una referencia a una capa inexistente, aparece un aviso de error en la parte superior de la ventana y el mapeador no arrancará hasta corregirlo
+- **No se puede iniciar el mapeador. Consulta el registro de la aplicación:** revisa el [registro de la aplicación](#logs) (por ejemplo, si otro proceso del mapeador tiene tomado el dispositivo o el bloqueo de interceptación)
 
 ### No funcionan las teclas multimedia, la rueda de desplazamiento o modificador + rueda {#media-and-mouse}
 
@@ -74,11 +74,11 @@ Revisa las causas más frecuentes:
 4. **La regla está desactivada, incompleta o tapada por otra regla.** En la pestaña **Reglas**, comprueba que la tarjeta de la regla no esté atenuada (desactivada), que tenga asignada una acción o capa y que no muestre advertencias. Las reglas que comparten el mismo disparador se evalúan **de arriba abajo** hasta la primera coincidencia: coloca una regla condicionada por distribución de idioma **por encima** de una regla con la condición **Siempre** ([prioridad de reglas](./advanced#rule-priority))
 5. **Orden incorrecto al pulsar un disparador combinado (o un acorde de dos teclas normales).** Al pulsar un disparador con modificadores, mantén pulsados los modificadores **antes** de pulsar la tecla principal. Los acordes de dos teclas normales (como `KeyJ+KeyK`) no son compatibles (consulta [Códigos de teclas, modificadores y atajos](./key-codes))
 6. **La acción se escribió en el campo equivocado o con un código incorrecto.** El selector de acciones guarda el campo **Acción**, no el cuadro de búsqueda que aparece debajo. Al escribir códigos manualmente, usa `KeyA` y `Digit1` (no `A` ni `1`) y especifica el lado del modificador en las acciones (`ControlLeft`, no `Ctrl`)
-7. **El archivo del mapa de teclas se modificó fuera de Tecloid.** Después de actualizar un archivo mediante un administrador de archivos o una herramienta de sincronización (como Syncthing), haz clic en [Actualizar] en la página **Mapas de teclas** — consulta [Cambios externos en archivos de mapas de teclas](./keymaps#external-changes)
+7. **El archivo del mapa de teclas se modificó fuera de Tecloid.** Después de actualizar un archivo mediante un administrador de archivos o una herramienta de sincronización (como Syncthing), haz clic en [Actualizar] en la página **Mapas de teclas**; consulta [Cambios externos en archivos de mapas de teclas](./keymaps#external-changes)
 
 ### No funcionan `F-keys` ni `Edit+D` en Left Hand Control {#lhc-issues}
 
-- **No se activa la capa de la fila inferior (`F-keys`).** Muchas laptops y teclados compactos tienen `Ctrl` o `Fn` en lugar de `ContextMenu` a la derecha de la barra espaciadora: actualiza el disparador de esa regla para adaptarlo a tu teclado
+- **No se activa la capa de la fila inferior (`F-keys`).** Muchos portátiles y teclados compactos tienen `Ctrl` o `Fn` en lugar de `ContextMenu` a la derecha de la barra espaciadora: actualiza el disparador de esa regla para adaptarlo a tu teclado
 - **No funciona eliminar línea (`Edit+D`).** Asegúrate de que `Ctrl+Shift+K` esté asignado a eliminar línea en tu editor de código
 
 Consulta [Recomendaciones de LHC](./lhc-recommendations#getting-started) para más detalles.
@@ -96,11 +96,11 @@ Puedes abrir el menú emergente de acciones rápidas desde el menú de la bandej
 
 ### Una asignación funciona en una ventana, pero no en otra {#per-window}
 
-- **Aplicaciones como administrador en Windows.** Cuando la ventana activa se ejecuta como administrador (o hay abierto un aviso de UAC o la pantalla de bloqueo) mientras Tecloid se ejecuta con privilegios normales, Windows impide que las teclas reasignadas y el texto lleguen a ella (protección UIPI — consulta [Limitaciones en Windows](./os-support#windows-limitations))
-- **Extensión de Tecloid no activada en GNOME.** Sin la extensión `tecloid@bozonx.dev`, GNOME no informa sobre la ventana ni la distribución activa y algunas acciones del sistema no están disponibles. Tras la instalación, cierra sesión, vuelve a iniciarla y activa la extensión — consulta [Paso adicional para GNOME](./installation#gnome)
+- **Aplicaciones como administrador en Windows.** Cuando la ventana activa se ejecuta como administrador (o hay abierto un aviso de UAC o la pantalla de bloqueo) mientras Tecloid se ejecuta con privilegios normales, Windows impide que las teclas reasignadas y el texto lleguen a ella (protección UIPI; consulta [Limitaciones en Windows](./os-support#windows-limitations))
+- **Extensión de Tecloid no activada en GNOME.** Sin la extensión `tecloid@bozonx.dev`, GNOME no informa sobre la ventana ni la distribución activa y algunas acciones del sistema no están disponibles. Tras la instalación, cierra sesión, vuelve a iniciarla y activa la extensión; consulta [Paso adicional para GNOME](./installation#gnome)
 - **`sys:copy` en terminales de Linux y atajos del entorno de escritorio:**
-  - La acción **Copiar** (`sys:copy`, incluida una pulsación simple de `Desktop` en LHC) envía el atajo de copia (`Ctrl+Shift+C`) en las terminales de Linux, por lo que **no interrumpe** un comando en ejecución (`SIGINT`). Para interrumpir un comando, envía un `Ctrl+C` explícito (en LHC, pulsa `App+C` — consulta [Recomendaciones de LHC](./lhc-recommendations#unused-ctrl-keys))
-  - Las acciones de acoplamiento de ventanas y de historial del portapapeles (`sys:showClipboardHistory`) en GNOME y Cinnamon envían los atajos estándar del escritorio y dependen de su configuración de teclas — consulta [Limitaciones conocidas](./os-support#known-limitations)
+  - La acción **Copiar** (`sys:copy`, incluida una pulsación simple de `Desktop` en LHC) envía el atajo de copia (`Ctrl+Shift+C`) en las terminales de Linux, por lo que **no interrumpe** un comando en ejecución (`SIGINT`). Para interrumpir un comando, envía un `Ctrl+C` explícito (en LHC, pulsa `App+C`; consulta [Recomendaciones de LHC](./lhc-recommendations#unused-ctrl-keys))
+  - Las acciones de acoplamiento de ventanas y de historial del portapapeles (`sys:showClipboardHistory`) en GNOME y Cinnamon envían los atajos estándar del escritorio y dependen de su configuración de teclas; consulta [Limitaciones conocidas](./os-support#known-limitations)
 
 ---
 
@@ -108,25 +108,25 @@ Puedes abrir el menú emergente de acciones rápidas desde el menú de la bandej
 
 ### Una capa no se activa en absoluto {#layer-not-activating}
 
-Una capa en la pestaña **Capas** no hace nada por sí sola hasta que al menos una regla la active. En la pestaña **Reglas**, crea una regla activada con tu tecla disparadora y elige la capa en **Al mantener pulsada** ([detalles](./layers#how-to-activate-a-layer)). Si eliminaste la capa y volviste a crearla, selecciónala de nuevo en la regla.
+Una capa en la pestaña **Capas** no hace nada por sí sola hasta que al menos una regla la active. En la pestaña **Reglas**, crea una regla activada con tu tecla disparadora y elige la capa en **Al mantener pulsada** ([detalles](./layers#como-activar-una-capa)). Si eliminaste la capa y volviste a crearla, selecciónala de nuevo en la regla.
 
 ### Se activa una capa en lugar de escribir una letra al teclear rápido {#accidental-layer}
 
 - Si la capa se activa incluso en una pulsación aislada, aumenta el **Umbral de pulsación larga** (en **Configuración → Tiempos** o en las opciones avanzadas de esa regla). Si solo mantienes pulsado el disparador demasiado tiempo de forma ocasional sin pulsar otras teclas, activa **Pulsación tardía** en las opciones avanzadas de la regla
-- Si la capa solo se activa cuando dos teclas se solapan al escribir rápido (se pulsa la siguiente tecla antes de soltar el disparador), cambia **Detección de pulsación larga** de **Al instante al pulsar** a **Al soltar**. Consulta [Umbral de pulsación larga y modos de detección](./advanced#hold-threshold) para una explicación completa
+- Si la capa solo se activa cuando dos teclas se solapan al escribir rápido (se pulsa la siguiente tecla antes de soltar el disparador), cambia **Detección de pulsación larga** de **Al pulsar inmediatamente** a **Al soltar**. Consulta [Umbral de pulsación larga y modos de detección](./advanced#hold-threshold) para una explicación completa
 
 ### Una capa no se activa justo después de escribir letras {#typing-streak}
 
-Cuando una tecla de escritura (como `Space`) activa una capa en modo **Al soltar**, pulsarla en los 135 ms posteriores a una letra `A–Z` se interpreta como continuación de la escritura y dispara de inmediato la pulsación corta. Haz una breve pausa tras la última letra antes de mantener pulsado el disparador — consulta [Disparador de capa justo después de escribir letras](./advanced#after-typing).
+Cuando una tecla de escritura (como `Space`) activa una capa en modo **Al soltar**, pulsarla en los 135 ms posteriores a una letra `A–Z` se interpreta como continuación de la escritura y dispara de inmediato la pulsación corta. Haz una breve pausa tras la última letra antes de mantener pulsado el disparador; consulta [Disparador de capa justo después de escribir letras](./advanced#after-typing).
 
 ### Una tecla en una capa hace algo inesperado {#unexpected-layer-key}
 
 Revisa la tecla en la pestaña **Capas** (y en **Teclas adicionales** debajo del teclado visual):
 
-- **Configurada como «No establecido» en lugar de «Bloquear».** Una tecla transparente (**No establecido**) deja pasar la pulsación a la capa base (a su regla o a la tecla física). Para que una tecla no haga nada en una capa, selecciona **Bloquear** ([detalles](./layers#assigning-actions-and-managing-layer-keys))
+- **Configurada como «No establecido» en lugar de «Bloquear».** Una tecla transparente (**No establecido**) deja pasar la pulsación a la capa base (a su regla o a la tecla física). Para que una tecla no haga nada en una capa, selecciona **Bloquear** ([detalles](./layers#asignar-acciones-y-gestionar-teclas-de-la-capa))
 - **El selector «QWERTY / Códigos Tecloid»** solo cambia las etiquetas mostradas en pantalla: las teclas de capa siempre corresponden a posiciones físicas de tecla, sin importar la distribución de teclado activa
 - **Se están combinando modificadores.** Cualquier modificador mantenido físicamente, la opción de regla [Mantener pulsada también la tecla con la capa](./rules#hold-key-on-layer) y una tecla pulsada previamente en la misma capa con [Mantener modificadores](./layers#hold-modifiers) activado se combinan todos con la acción de la tecla
-- **Hay dos disparadores de capa mantenidos a la vez.** Las capas no se mezclan: solo está activa la capa activada más recientemente, y sus teclas en estado **No establecido** recurren a la capa base, no a la capa anterior que sigues sosteniendo — consulta [Cómo funcionan las capas](./advanced#layers)
+- **Hay dos disparadores de capa mantenidos a la vez.** Las capas no se mezclan: solo está activa la capa activada más recientemente, y sus teclas en estado **No establecido** recurren a la capa base, no a la capa anterior que sigues sosteniendo; consulta [Cómo funcionan las capas](./advanced#layers)
 
 ### Una pulsación simple se dispara con un retraso notable {#tap-delay}
 
@@ -141,13 +141,13 @@ Algunas aplicaciones no logran procesar una ráfaga muy rápida de pulsaciones. 
 
 ---
 
-## Entrada de texto y emoji
+## Entrada de texto y emojis
 
-### El texto o los emoji no se escriben en absoluto {#text-input}
+### El texto o los emojis no se escriben en absoluto {#text-input}
 
-Para ver cómo funciona cada mecanismo de envío de texto, consulta [Entrada de texto](./advanced#text-input). Si una acción `text:` o una celda del menú de emoji no inserta caracteres, revisa las causas más comunes:
+Para ver cómo funciona cada mecanismo de envío de texto, consulta [Entrada de texto](./advanced#text-input). Si una acción `text:` o una celda del menú de emojis no inserta caracteres, revisa las causas más comunes:
 
-- **Permiso del portal del escritorio denegado (Linux, Wayland).** La primera vez que usas métodos basados en el portal, tu escritorio solicita acceso al teclado y/o al portapapeles (`xdg-desktop-portal` y el backend del portal de tu escritorio deben estar instalados — consulta [Instalación en Linux](./installation#archive)). Si cerraste o rechazaste el cuadro de diálogo, abre **Configuración → Mapeador → Entrada de texto**, haz clic en [Restablecer permisos guardados], vuelve a disparar la entrada de texto y aprueba la solicitud
+- **Permiso del portal del escritorio denegado (Linux, Wayland).** La primera vez que usas métodos basados en el portal, tu escritorio solicita acceso al teclado y/o al portapapeles (`xdg-desktop-portal` y el backend del portal de tu escritorio deben estar instalados; consulta [Instalación en Linux](./installation#archive)). Si cerraste o rechazaste el cuadro de diálogo, abre **Configuración → Mapeador → Entrada de texto**, haz clic en [Restablecer permisos guardados], vuelve a disparar la entrada de texto y aprueba la solicitud
 - **Limitación del método de entrada seleccionado en Linux** (**Configuración → Mapeador → Entrada de texto**):
   - **EIS (ei_text.utf8)** (KDE Wayland) y **GNOME CommitText** (GNOME Wayland con la extensión de Tecloid activada) no funcionan en ventanas sin un contexto estándar de entrada de texto de Wayland (incluidas las aplicaciones XWayland en GNOME): cambia a **libei + portapapeles** o **Pegar desde el portapapeles**
   - **XTest (xdotool)** (sesiones X11 como Cinnamon) requiere tener instalado `xdotool` (consulta [Paso adicional para X11](./installation#x11)). En cadenas con caracteres no ASCII, `xdotool` hace una pausa de 100 ms entre caracteres, por lo que los textos largos se escriben despacio; las teclas pulsadas en el teclado durante una inserción lenta se descartan con una notificación
@@ -157,7 +157,7 @@ Para ver cómo funciona cada mecanismo de envío de texto, consulta [Entrada de 
 
 ### Pegar funciona en mi editor, pero no en mi terminal {#terminal-paste}
 
-Esto aplica a la acción **Pegar** (`sys:paste`) y siempre que el texto se pega a través del portapapeles (**libei + portapapeles** y **Pegar desde el portapapeles** en Linux, así como menús emergentes, texto multilínea y cadenas `text:` de 32 o más caracteres en Windows — consulta [Entrada de texto](./advanced#text-input)). Los métodos directos (**EIS**, **GNOME CommitText**, **XTest (xdotool)** y `text:` corto de una sola línea en Windows) no usan el atajo para pegar.
+Esto aplica a la acción **Pegar** (`sys:paste`) y siempre que el texto se pega a través del portapapeles (**libei + portapapeles** y **Pegar desde el portapapeles** en Linux, así como menús emergentes, texto multilínea y cadenas `text:` de 32 o más caracteres en Windows; consulta [Entrada de texto](./advanced#text-input)). Los métodos directos (**EIS**, **GNOME CommitText**, **XTest (xdotool)** y `text:` corto de una sola línea en Windows) no usan el atajo para pegar.
 
 En el modo **Atajo para pegar → Automático** (**Configuración → Mapeador → Entrada de texto**), Tecloid detecta terminales (Konsole, GNOME Terminal, kitty, Alacritty, etc.) por la clase de ventana y les envía `Ctrl+Shift+V`, mientras que al resto envía `Ctrl+V` (si la aplicación de destino no lee el portapapeles, una notificación avisa de que no se detectó ninguna transferencia desde el portapapeles):
 

@@ -82,7 +82,7 @@ Si usas un teclado minimalista sin ninguna fila por encima de las letras, defini
 
 No hay una única respuesta correcta, sino varias buenas opciones —elige una o inventa la tuya—:
 
-- Si rara vez abres el menú de acciones rápidas, coloca `Escape` en la tecla [App](./lhc#trigger-app). Puedes mover las acciones rápidas a la [capa Ctrl estándar](#unused-ctrl-keys), por ejemplo a `Ctrl + A`, lo que te deja una pareja muy cómoda: `App + A` para acciones rápidas y `Edit + A` para emoji.
+- Si rara vez abres el menú de acciones rápidas, coloca `Escape` en la tecla [App](./lhc#trigger-app). Puedes mover las acciones rápidas a la [capa Ctrl estándar](#unused-ctrl-keys), por ejemplo a `Ctrl + A`, lo que te deja una pareja muy cómoda: `App + A` para acciones rápidas y `Edit + A` para emojis.
 - Coloca la propia tecla `Escape` en la capa `Ctrl` estándar —por ejemplo, en `Ctrl + A`—. Como `Escape` no se pulsa constantemente, ponerla detrás de un modificador puede funcionar bien, aunque al principio se sienta inusual.
 - Coloca `Escape` en la doble pulsación de `Desktop` si no usas ese gesto para cortar (cortar también está disponible en `Edit + App`).
 - En teclados divididos sin fila numérica, coloca `Escape` en una de las teclas adicionales para el pulgar que suelen incluir estos modelos.
@@ -93,19 +93,19 @@ Como LHC asume muchos atajos estándar, varias teclas de la capa `Ctrl` habitual
 
 Puedes reasignar estas con tranquilidad:
 
-- `A` — seleccionar todo. Movido a `Desktop + W`.
-- `Z` — Deshacer (Undo). Movido a `Select + Q`.
-- `X` — cortar. Movido a la doble pulsación de `Desktop` y a `Edit + App`.
-- `V` — pegar. Movido a la pulsación simple de `Edit`.
-- `Caps Lock` — una excelente candidata para reasignar, ya que `Ctrl + CapsLock` normalmente no se usa.
+- `A`: seleccionar todo. Movido a `Desktop + W`.
+- `Z`: Deshacer (Undo). Movido a `Select + Q`.
+- `X`: cortar. Movido a la doble pulsación de `Desktop` y a `Edit + App`.
+- `V`: pegar. Movido a la pulsación simple de `Edit`.
+- `Caps Lock`: una excelente candidata para reasignar, ya que `Ctrl + CapsLock` normalmente no se usa.
 
 También puedes reasignar estas si ves que no las usas:
 
-- `Q` — salir de la aplicación desde la propia aplicación. `Ctrl + Q` se comporta de forma inconsistente entre aplicaciones y sistemas operativos, lo que limita su utilidad. Si quieres que las aplicaciones se cierren igual que al hacer clic en el botón [×] de la barra de título, asigna aquí `sys:closeWindow`, o asígnale cualquier otra cosa.
-- `W` — cerrar pestaña. Libre para reasignar si no la usas.
-- `S` — normalmente guardar documento. Libre para reasignar si no la usas.
-- `D` — elimina o duplica una línea en algunos editores. Libre para reasignar si no la usas.
-- `C` — copiar ya está en una pulsación simple de `Desktop`, pero usa `sys:copy`, que solo copia y no cancela un comando en ejecución en una terminal de Linux. Si prefieres una sola tecla que tanto copie como interrumpa comandos en la terminal, cambia la acción de pulsación simple de `Desktop` de `sys:copy` a `ControlLeft+KeyC`; así `Ctrl + C` queda libre para lo que prefieras.
+- `Q`: salir de la aplicación desde la propia aplicación. `Ctrl + Q` se comporta de forma inconsistente entre aplicaciones y sistemas operativos, lo que limita su utilidad. Si quieres que las aplicaciones se cierren igual que al hacer clic en el botón [×] de la barra de título, asigna aquí `sys:closeWindow`, o asígnale cualquier otra cosa.
+- `W`: cerrar pestaña. Libre para reasignar si no la usas.
+- `S`: normalmente guardar documento. Libre para reasignar si no la usas.
+- `D`: elimina o duplica una línea en algunos editores. Libre para reasignar si no la usas.
+- `C`: copiar ya está en una pulsación simple de `Desktop`, pero usa `sys:copy`, que solo copia y no cancela un comando en ejecución en una terminal de Linux. Si prefieres una sola tecla que tanto copie como interrumpa comandos en la terminal, cambia la acción de pulsación simple de `Desktop` de `sys:copy` a `ControlLeft+KeyC`; así `Ctrl + C` queda libre para lo que prefieras.
 
 ::: tip 💡
 Para reasignar estas teclas, puedes añadir reglas individuales en la página **Reglas**, o bien crear tu propia capa, asignarla a la tecla `App` y llenarla tanto con tus nuevas acciones como con atajos estándar como `Ctrl+KeyF`, `Ctrl+KeyR`, etc.
@@ -119,7 +119,7 @@ Consulta también las [recomendaciones para la capa `Ctrl`](#ctrl-recommendation
 
 ## Recomendaciones para la distribución en inglés {#english-layout}
 
-En el QWERTY en inglés, el apóstrofo `'` está en una posición incómoda para lo mucho que se usa. Además, la comilla recta no es el carácter de apóstrofo recomendado oficialmente.
+En la distribución QWERTY en inglés, el apóstrofo `'` está en una posición incómoda para lo mucho que se usa. Además, la comilla recta no es el carácter de apóstrofo recomendado oficialmente.
 
 En la tipografía inglesa, el apóstrofo recomendado es la comilla simple de cierre: `’` (`U+2019`).
 
@@ -135,7 +135,7 @@ Para colocar el apóstrofo correcto bajo tu meñique derecho, crea una regla en 
 
 En la distribución en español, `¿`, `¡` y `ü` ocupan posiciones incómodas.
 
-Aunque `¿` y `¡` suelen omitirse en chats informales, son importantes en textos destinados a publicación. Por supuesto, revisar los textos con un LLM reduce la frecuencia con la que necesitas escribirlos a mano, pero si quieres tenerlos a mano, la fila inferior ofrece lugares ideales: coloca `¡` en `Period` y `¿` en `Slash`.
+Aunque `¿` y `¡` suelen omitirse en chats informales, son importantes en textos destinados a publicación. Por supuesto, revisar los textos con un LLM reduce la frecuencia con la que necesitas escribirlos manualmente, pero si quieres tenerlos a mano, la fila inferior ofrece lugares ideales: coloca `¡` en `Period` y `¿` en `Slash`.
 
 Eso deja una tecla sin uso más en la fila inferior, `Comma`, que es un sitio excelente para `ü`, con `Ü` en `Shift+Comma`.
 
@@ -197,13 +197,13 @@ En lugar de usar `AltLeft` directamente, [crea un mapa de teclas separado para t
 
 Varias distribuciones de teclado europeas tienen una capa `AltGr` en la tecla `Alt` derecha llena de símbolos adicionales. La mayoría de las personas solo usan un puñado de ellos.
 
-LHC no usa `AltGr`. En su lugar, toma solo los símbolos que realmente necesitas y [colócalos en la capa F-keys](#f-keys) en lugar de los emoji, o añade una página al [menú de emoji y símbolos](./emoji) para poder elegir visualmente los símbolos poco frecuentes sin tener que memorizar dónde están.
+LHC no usa `AltGr`. En su lugar, toma solo los símbolos que realmente necesitas y [colócalos en la capa F-keys](#f-keys) en lugar de los emojis, o añade una página al [menú de emojis y símbolos](./emoji) para poder elegir visualmente los símbolos poco frecuentes sin tener que memorizar dónde están.
 
 ## Consejos sobre atajos complejos del sistema
 
-LHC cubre las funciones principales del sistema, aunque los sistemas operativos siguen teniendo acciones vinculadas a `Meta`, `Shift + Meta`, `Alt + Shift + Meta` y acordes similares.
+LHC cubre las funciones principales del sistema, aunque los sistemas operativos siguen teniendo acciones vinculadas a `Meta`, `Shift + Meta`, `Alt + Shift + Meta` y combinaciones similares.
 
-Siguiendo la filosofía de LHC, lo mejor es abandonar por completo esos incómodos acordes con múltiples modificadores. Algunas opciones:
+Siguiendo la filosofía de LHC, lo mejor es abandonar por completo esas incómodas combinaciones con múltiples modificadores. Algunas opciones:
 
 - Reasignarlos a [teclas sin uso en la capa `Control`](#unused-ctrl-keys)
 - Colocarlos en la capa [Desktop](./lhc#layer-desktop) en lugar de teclas que no uses
@@ -221,11 +221,11 @@ Crea una regla con el disparador `Enter` y establece **Acción al pulsar** en **
 
 ## Personalización de la capa F-keys {#f-keys}
 
-Además de teclas de función y símbolos, la capa [F-keys](./lhc#layer-f-keys) incluye emoji, todos los cuales también están disponibles desde el menú emergente de emoji y símbolos.
+Además de teclas de función y símbolos, la capa [F-keys](./lhc#layer-f-keys) incluye emojis, todos los cuales también están disponibles desde el menú emergente de emojis y símbolos.
 
-Si escribes con frecuencia símbolos Unicode especializados (matemáticos, científicos, financieros, tipográficos o símbolos de la capa `AltGr` de tu idioma), considera reemplazar los emoji de la capa F-keys por esos símbolos en lugar de añadir otra capa.
+Si escribes con frecuencia símbolos Unicode especializados (matemáticos, científicos, financieros, tipográficos o símbolos de la capa `AltGr` de tu idioma), considera reemplazar los emojis de la capa F-keys por esos símbolos en lugar de añadir otra capa.
 
-Mantén en la propia capa solo los símbolos que uses a menudo, ya que tendrás que recordar sus posiciones. Para símbolos poco frecuentes, es mejor crear una página en el [menú de emoji y símbolos](./emoji) y seleccionarlos visualmente.
+Mantén en la propia capa solo los símbolos que uses a menudo, ya que tendrás que recordar sus posiciones. Para símbolos poco frecuentes, es mejor crear una página en el [menú de emojis y símbolos](./emoji) y seleccionarlos visualmente.
 
 ## Plan de aprendizaje de LHC {#learning-plan}
 
@@ -249,7 +249,7 @@ Empieza a usar los [disparadores de capas](./lhc#trigger-keys) cuyas pulsaciones
 
 Aprende también desde el principio cómo abrir los dos menús emergentes:
 
-- Emoji: `Edit+A`
+- Emojis: `Edit+A`
 - Acciones rápidas: `App`
 
 Memoriza además cómo cambiar de distribución de teclado con `Desktop + V, C, X, Z`.

@@ -4,7 +4,7 @@ description: Cómo descargar, instalar, actualizar y desinstalar Tecloid en Linu
 ---
 # Instalación
 
-Tecloid funciona en **Linux** y **Windows** (macOS aún no es compatible). Descarga la compilación para tu sistema desde la [página de lanzamientos de GitHub](https://github.com/bozonx/tecloid/releases).
+Tecloid funciona en **Linux** y **Windows** (macOS aún no es compatible). Todos los archivos de instalación están disponibles en la [página de lanzamientos de GitHub](https://github.com/bozonx/tecloid/releases).
 
 Acceso rápido:
 
@@ -72,9 +72,9 @@ En GNOME, el icono de Tecloid en la bandeja del sistema y su menú se muestran m
 
 Para instalarla:
 
-- **Debian y Ubuntu** — `sudo apt install gnome-shell-extension-appindicator`
-- **Fedora** — `sudo dnf install gnome-shell-extension-appindicator`
-- **Desde el navegador** — abre la [página de AppIndicator en GNOME Extensions](https://extensions.gnome.org/extension/615/appindicator-support/) y activa el interruptor
+- **Debian y Ubuntu:** `sudo apt install gnome-shell-extension-appindicator`
+- **Fedora:** `sudo dnf install gnome-shell-extension-appindicator`
+- **Desde el navegador:** abre la [página de AppIndicator en GNOME Extensions](https://extensions.gnome.org/extension/615/appindicator-support/) y activa el interruptor
 
 Si la instalaste con el gestor de paquetes, actívala en la aplicación **Extensiones** (si todavía no aparece, cierra sesión en GNOME y vuelve a iniciarla).
 
@@ -82,9 +82,9 @@ Si la instalaste con el gestor de paquetes, actívala en la aplicación **Extens
 
 Al instalar desde `.deb` o `.rpm`, `xdotool` se instala automáticamente. Si instalaste desde `.pkg.tar.zst` o el archivo comprimido `.tar.gz` y quieres escribir texto (`text:`) en una sesión X11, instala `xdotool` manualmente:
 
-- **Debian, Ubuntu, Linux Mint** — `sudo apt install xdotool`
-- **Fedora** — `sudo dnf install xdotool`
-- **Arch Linux, EndeavourOS, Manjaro** — `sudo pacman -S xdotool`
+- **Debian, Ubuntu, Linux Mint:** `sudo apt install xdotool`
+- **Fedora:** `sudo dnf install xdotool`
+- **Arch Linux, EndeavourOS, Manjaro:** `sudo pacman -S xdotool`
 
 ## Windows {#windows}
 
@@ -95,7 +95,7 @@ Qué tener en cuenta al iniciar por primera vez:
 - **Visual C++ Redistributable:** requiere [Microsoft Visual C++ Redistributable v14](https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist) (x64). La mayoría de los equipos ya lo tienen instalado; si aparece un error indicando que falta `VCRUNTIME140.dll`, instálalo.
 - **Windows SmartScreen:** el ejecutable no está firmado, por lo que SmartScreen puede mostrar una advertencia. Haz clic en **[Más información]** → **[Ejecutar de todas formas]** tras confirmar que descargaste el archivo desde la página oficial de lanzamientos de Tecloid.
 
-Para consultar los detalles y limitaciones en Windows, consulta [Compatibilidad con sistemas operativos y limitaciones](./os-support#windows-limitations).
+Para ver los detalles y limitaciones en Windows, consulta [Compatibilidad con sistemas operativos y limitaciones](./os-support#windows-limitations).
 
 ## Actualización y desinstalación {#update-uninstall}
 

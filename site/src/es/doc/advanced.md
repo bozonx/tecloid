@@ -11,7 +11,7 @@ Esta página está pensada para quienes desean comprender en mayor profundidad c
 
 En cada sesión de usuario se ejecuta una única instancia de Tecloid, mientras que la ventana de configuración y la interceptación de teclas se mantienen separadas:
 
-- **Ventana de configuración y modo en segundo plano.** Cerrar la ventana de configuración no cierra Tecloid ni desactiva tus remapeos: la aplicación sigue ejecutándose en la [bandeja del sistema](./interface#tray). Volver a abrir la aplicación simplemente muestra la ventana de la instancia ya activa. Para salir por completo, usa el menú del ícono en la bandeja del sistema.
+- **Ventana de configuración y modo en segundo plano.** Cerrar la ventana de configuración no cierra Tecloid ni desactiva tus remapeos: la aplicación sigue ejecutándose en la [bandeja del sistema](./interface#tray). Volver a abrir la aplicación simplemente muestra la ventana de la instancia ya activa. Para salir por completo, usa el menú del icono en la bandeja del sistema.
 - **Iniciar y detener el mapeador.** Tecloid no interviene en tu teclado hasta que el **mapeador** esté en ejecución (mediante el botón [Iniciar] en la barra superior, desde el menú de la bandeja del sistema o de forma automática al iniciar la aplicación). Mientras el mapeador está detenido, todos los dispositivos funcionan directamente como de costumbre. Aún puedes abrir las [Acciones rápidas](./quick-actions) desde el menú de la bandeja, aunque ejecutar acciones desde allí (e insertar texto en Linux) requiere que el mapeador esté en ejecución.
 - **Cambios en vivo.** Puedes cambiar el mapa de teclas activo, editar sus reglas y capas o ajustar los tiempos mientras el mapeador está en ejecución. Los cambios surten efecto de inmediato —sin reiniciar el mapeador e incluso antes de pulsar [Guardar] (`Ctrl+S`)—, de modo que puedes probar cualquier ajuste al instante y revertirlo si es necesario. El mapeador solo se reinicia automáticamente cuando cambias la configuración de los dispositivos interceptados.
 - **Desconexión y reconexión de dispositivos.** Si un teclado o mouse seleccionado se desconecta temporalmente (por ejemplo, un teclado Bluetooth entra en reposo o se desconecta un cable), el mapeador no se detiene con error. El resto de tus dispositivos seleccionados sigue funcionando y el mapeador vuelve a detectar el dispositivo desconectado automáticamente en cuanto reaparece.
@@ -20,9 +20,9 @@ En cada sesión de usuario se ejecuta una única instancia de Tecloid, mientras 
 
 Ejecutar `tecloid` sin argumentos abre la ventana de configuración de una instancia en ejecución o de una nueva. También están disponibles las siguientes opciones:
 
-- `tecloid --minimized` — inicia la aplicación en la bandeja del sistema (se usa para el inicio automático). La ventana de configuración se abrirá igualmente si es necesaria la configuración inicial o si no hay bandeja del sistema disponible.
-- `tecloid --version` — muestra la versión de la aplicación.
-- `tecloid --help` — muestra un breve resumen de uso.
+- `tecloid --minimized`: inicia la aplicación en la bandeja del sistema (se usa para el inicio automático). La ventana de configuración se abrirá igualmente si es necesaria la configuración inicial o si no hay bandeja del sistema disponible.
+- `tecloid --version`: muestra la versión de la aplicación.
+- `tecloid --help`: muestra un breve resumen de uso.
 
 ## De la pulsación de tecla a la acción
 
@@ -90,13 +90,13 @@ Al escribir rápido, los dedos suelen solaparse: la siguiente tecla se presiona 
 
 Imagina que mantener pulsada `Space` abre una capa de navegación donde `KeyH` es la flecha izquierda:
 
-| Escenario antes de vencer el umbral | Al soltar (por defecto) | Inmediatamente al pulsar |
+| Escenario antes de vencer el umbral | Al soltar (por defecto) | Al pulsar inmediatamente |
 | --- | --- | --- |
 | **Solapamiento al escribir:** mantienes `Space` → pulsas `KeyH` → sueltas `Space` → sueltas `KeyH` | `Space` corto y luego `KeyH` (el mapeador retiene brevemente la entrada para preservar el orden de los caracteres) | Se activa la capa, envía flecha izquierda |
 | **Pulsación anidada:** mantienes `Space` → pulsas y sueltas `KeyH` → sueltas `Space` | Se activa la capa, envía flecha izquierda | Se activa la capa, envía flecha izquierda |
 | **Solo modificador:** mantienes `Space` → pulsas `Shift` | Espera la siguiente tecla normal | Espera la siguiente tecla normal |
 
-**Al soltar** protege las teclas de escritura (`Space`, letras, puntuación) contra activaciones accidentales al mantenerlas pulsadas. **Inmediatamente al pulsar** ofrece la respuesta más rápida para teclas dedicadas a capas o modificadores, pero cualquier pulsación solapada al escribir rápido también activará la pulsación larga.
+**Al soltar** protege las teclas de escritura (`Space`, letras, puntuación) contra activaciones accidentales al mantenerlas pulsadas. **Al pulsar inmediatamente** ofrece la respuesta más rápida para teclas dedicadas a capas o modificadores, pero cualquier pulsación solapada al escribir rápido también activará la pulsación larga.
 
 Hacer clic con un botón del mouse o girar la rueda en un dispositivo señalador seleccionado mientras la decisión está pendiente confirma de inmediato la pulsación larga en ambos modos. Para consejos prácticos sobre cómo ajustar el umbral, consulta [Solución de problemas](./troubleshooting#accidental-layer).
 
@@ -105,7 +105,7 @@ Para que las capas y los modificadores se sientan naturales sin tener que ajusta
 
 - **Tecla transparente al escribir.** En el modo **Al soltar**, si un disparador de capa escribe un carácter en pulsación corta y la primera tecla normal que se pulsa después es transparente (**Sin asignar**) en esa capa, Tecloid reconoce la escritura normal y lo resuelve como entrada de texto incluso si ya venció el umbral de pulsación larga.
 - **Liberación rápida de un disparador que no escribe.** Si la pulsación corta de un disparador de capa no escribe un carácter (por ejemplo, `CapsLock` envía `Escape` o Pegar), solaparlo brevemente con una tecla mapeada de la capa sigue contando como uso de la capa, incluso si sueltas el disparador un poco antes que la tecla de la capa.
-- **Tecla modificadora individual.** Cuando el modo de detección de una regla se deja en **Por defecto**, Tecloid usa automáticamente **Inmediatamente al pulsar** para una tecla modificadora individual que al mantenerse pulsada actúa como ese mismo modificador u otro modificador individual (por ejemplo, `ShiftLeft` con una acción de pulsación corta). Esto te permite soltar `Shift` un poco antes que la letra y obtener igualmente la mayúscula. Un modo elegido explícitamente en las opciones de la regla siempre tiene prioridad.
+- **Tecla modificadora individual.** Cuando el modo de detección de una regla se deja en **Por defecto**, Tecloid usa automáticamente **Al pulsar inmediatamente** para una tecla modificadora individual que al mantenerse pulsada actúa como ese mismo modificador u otro modificador individual (por ejemplo, `ShiftLeft` con una acción de pulsación corta). Esto te permite soltar `Shift` un poco antes que la letra y obtener igualmente la mayúscula. Un modo elegido explícitamente en las opciones de la regla siempre tiene prioridad.
 :::
 
 ### Doble pulsación {#double-tap}
@@ -170,12 +170,12 @@ Para una vista general de los tipos de acción y del diálogo de selección, con
 - **Liberación limpia de teclas.** El mapeador registra qué tecla virtual presionó por cada tecla física y suelta exactamente esa tecla cuando la liberas. Si pulsas `KeyH` (`ArrowLeft`) en una capa, sueltas primero el disparador de la capa y luego sueltas `KeyH`, la flecha izquierda se libera correctamente sin teclas atascadas.
 - **Extender modificadores en una capa.** La casilla [Mantener modificadores](./layers#hold-modifiers) en una tecla de capa presiona los modificadores de esa tecla en la primera pulsación y los mantiene pulsados hasta que sueltas el disparador de la capa. A diferencia de la opción de regla [Mantener pulsada también una tecla con la capa](./rules#hold-key-on-layer), no se mantiene ningún modificador por adelantado al abrir la capa. Mientras el disparador de la capa sigue mantenido:
   - pulsar la misma tecla de nuevo envía solo la tecla principal sin volver a presionar el modificador ni añadir retraso adicional;
-  - pulsar otra tecla en la misma capa **con la misma casilla habilitada** actualiza el conjunto de modificadores mantenidos sin soltar los compartidos —por ejemplo, pasar de `AltLeft+ShiftLeft+Tab` a `AltLeft+Tab` suelta `ShiftLeft` manteniendo `AltLeft` de forma continua para que el selector de ventanas no se cierre;
+  - pulsar otra tecla en la misma capa **con la misma casilla habilitada** actualiza el conjunto de modificadores mantenidos sin soltar los compartidos; por ejemplo, pasar de `AltLeft+ShiftLeft+Tab` a `AltLeft+Tab` suelta `ShiftLeft` manteniendo `AltLeft` de forma continua para que el selector de ventanas no se cierre;
   - los modificadores mantenidos así permanecen activos en el sistema hasta que se cierra la capa (por lo que las teclas de flecha normales también funcionan dentro de un selector `Alt+Tab` abierto), y los modificadores que mantienes físicamente no se reinician.
 
 ### Macros integradas {#builtin-macros}
 
-Una macro integrada (`builtin:`) ejecuta una secuencia de pasos de edición y navegación de texto. Tecloid espera la **pausa entre pasos** (20 ms por defecto) entre pasos consecutivos y el **retraso de modificador** (5 ms por defecto) antes de pulsar la tecla principal en un acorde con modificadores. Si una aplicación pesada pierde pasos individuales o recibe ocasionalmente un acorde sin su modificador, prueba subir ligeramente estos valores en [Configuración → Tiempos](./settings#timing).
+Una macro integrada (`builtin:`) ejecuta una secuencia de pasos de edición y navegación de texto. Tecloid espera la **pausa entre pasos** (20 ms por defecto) entre pasos consecutivos y el **retraso de modificador** (5 ms por defecto) antes de pulsar la tecla principal en una combinación con modificadores. Si una aplicación pesada pierde pasos individuales o recibe ocasionalmente una combinación sin su modificador, prueba subir ligeramente estos valores en [Configuración → Tiempos](./settings#timing).
 
 Una macro que tarde más que el **límite de tiempo de macro** (10 s por defecto) se detiene de forma forzada y se liberan todos los modificadores que mantenía. Si disparas una macro mientras la anterior aún está ejecutándose, la nueva ejecución se pone en cola (hasta tres ejecuciones en espera; las llamadas adicionales por encima de ese límite se descartan) para que dos secuencias de edición no se mezclen entre sí.
 
@@ -190,14 +190,14 @@ Las acciones de **KDE** (`kde:`, disponibles en KDE Plasma) invocan directamente
 
 ### Entrada de texto {#text-input}
 
-La acción **Pegar** (`sys:paste`) simplemente indica a la ventana activa que pegue lo que ya está en tu portapapeles. Una [acción de texto](./actions#text) (`text:`) y las celdas del [menú de emoji](./emoji) cumplen otro propósito: insertar una cadena específica (de hasta 64 KiB) o un carácter sin importar tu distribución de teclado actual.
+La acción **Pegar** (`sys:paste`) simplemente indica a la ventana activa que pegue lo que ya está en tu portapapeles. Una [acción de texto](./actions#text) (`text:`) y las celdas del [menú de emojis](./emoji) cumplen otro propósito: insertar una cadena específica (de hasta 64 KiB) o un carácter sin importar tu distribución de teclado actual.
 
-Cuando eliges un carácter o fragmento desde un menú emergente (menú de emoji o acciones rápidas), Tecloid recuerda en qué ventana estabas trabajando antes de abrir el menú y espera una fracción de segundo a que el foco vuelva exactamente a esa ventana tras cerrar el menú emergente. Si el foco no regresa o cambia a otra ventana, la escritura se cancela para evitar que el texto caiga en el campo equivocado.
+Cuando eliges un carácter o fragmento desde un menú emergente (menú de emojis o acciones rápidas), Tecloid recuerda en qué ventana estabas trabajando antes de abrir el menú y espera una fracción de segundo a que el foco vuelva exactamente a esa ventana tras cerrar el menú emergente. Si el foco no regresa o cambia a otra ventana, la escritura se cancela para evitar que el texto caiga en el campo equivocado.
 
 En **Windows**, no hay ningún método de entrada de texto que configurar:
 
 - Las acciones `text:` cortas de una sola línea desde reglas y capas envían los caracteres directamente mediante la entrada Unicode del sistema, sin tocar la distribución de teclado ni el portapapeles.
-- Las cadenas de 32 o más caracteres, el texto multilínea y los paneles emergentes de emoji o acciones rápidas pegan el texto completo de una sola vez mediante el portapapeles, guardando y restaurando su contenido anterior.
+- Las cadenas de 32 o más caracteres, el texto multilínea y los paneles emergentes de emojis o acciones rápidas pegan el texto completo de una sola vez mediante el portapapeles, guardando y restaurando su contenido anterior.
 - Debido a las protecciones de seguridad de Windows, un proceso estándar (sin privilegios elevados) de Tecloid no puede enviar teclas ni texto a ventanas ejecutadas como administrador, ni a la pantalla de bloqueo o los avisos de UAC.
 
 #### Métodos de entrada de texto (Linux) {#text-input-methods}

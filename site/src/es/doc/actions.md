@@ -12,9 +12,9 @@ Las acciones se asignan en el selector de acciones, prácticamente el mismo cuad
 
 Puedes asignar acciones en:
 
-- [**Reglas**](./rules) — para la pulsación corta (**Acción al pulsar**) y la **Acción de doble pulsación**
-- [**Capas**](./layers) — para una tecla del teclado visual o una tecla adicional
-- [**Acciones rápidas**](./quick-actions) — para una celda del menú emergente de acciones rápidas
+- [**Reglas**](./rules): para la pulsación corta (**Acción al pulsar**) y la **Acción de doble pulsación**
+- [**Capas**](./layers): para una tecla del teclado visual o una tecla adicional
+- [**Acciones rápidas**](./quick-actions): para una celda del menú emergente de acciones rápidas
 
 ## El selector de acciones
 
@@ -24,9 +24,9 @@ Repasemos los controles del selector de acciones:
 
 Según dónde estés asignando la acción, la sección **Comportamiento** muestra hasta tres opciones:
 
-- **Sin asignar** — no hay ninguna acción específica asignada. No se realiza procesamiento adicional y el evento pasa normalmente
-- **Bloquear** — la pulsación de la tecla se bloquea: ni el sistema ni la aplicación activa la reciben. Resulta práctico cuando quieres evitar que una tecla de capa escriba por accidente un carácter de la capa base
-- **Ejecutar acción** — ejecuta la acción asignada
+- **Sin asignar:** no hay ninguna acción específica asignada. No se realiza procesamiento adicional y el evento pasa normalmente
+- **Bloquear:** la pulsación de la tecla se bloquea: ni el sistema ni la aplicación activa la reciben. Resulta práctico cuando quieres evitar que una tecla de capa escriba por accidente un carácter de la capa base
+- **Ejecutar acción:** ejecuta la acción asignada
 
 ### Campo «Acción» {#action-field}
 
@@ -54,8 +54,8 @@ Debajo del campo de acción hay dos columnas: a la izquierda, la lista de catego
 
 Las categorías se dividen en dos grupos:
 
-- **Teclas** — teclas que Tecloid puede simular: **Modificadores**, **Letras, dígitos y símbolos**, **Teclas de control**, **Navegación y teclado numérico**, **Multimedia y lanzamiento**, **Sistema**, **Mouse**, **Otras teclas**
-- **Acciones** — **Macros integradas**, **Tecloid**, **Acciones del sistema**, **KDE**, **XDG**, **Texto**. **KDE** solo aparece en KDE Plasma, y **XDG** solo en Linux
+- **Teclas:** teclas que Tecloid puede simular: **Modificadores**, **Letras, dígitos y símbolos**, **Teclas de control**, **Navegación y teclado numérico**, **Multimedia y lanzamiento**, **Sistema**, **Mouse**, **Otras teclas**
+- **Acciones:** **Macros integradas**, **Tecloid**, **Acciones del sistema**, **KDE**, **XDG**, **Texto**. **KDE** solo aparece en KDE Plasma, y **XDG** solo en Linux
 
 La búsqueda abarca todas las categorías de ambos grupos a la vez, buscando coincidencias tanto en los nombres visibles como en los valores de acción. Haz clic en [Limpiar búsqueda] para volver a la vista normal.
 
@@ -84,7 +84,7 @@ Prefijo: `app:`
 
 Acciones que controlan al propio Tecloid:
 
-- Abrir el [menú de emoji y símbolos](./emoji) en la página 1…N o en la última página abierta
+- Abrir el [menú de emojis y símbolos](./emoji) en la página 1…N o en la última página abierta
 - Abrir el [menú de acciones rápidas](./quick-actions) en la página 1…N o en la última página abierta
 - [Activar mapa de teclas](./keymaps#switch-by-key) 1…N según su posición en la lista
 - Abrir la ventana de Configuración
@@ -123,7 +123,7 @@ Disponible solo en Linux. Son acciones secundarias declaradas por las aplicacion
 
 Prefijo: `text:`
 
-Aquí no hay lista, solo un cuadro de texto. Escribe cualquier texto y, cuando se dispare la acción, Tecloid lo insertará en la aplicación activa. El texto puede tener varias líneas y contener cualquier carácter, incluidos símbolos Unicode y emoji.
+Aquí no hay lista, solo un cuadro de texto. Escribe cualquier texto y, cuando se dispare la acción, Tecloid lo insertará en la aplicación activa. El texto puede tener varias líneas y contener cualquier carácter, incluidos símbolos Unicode y emojis.
 
 ::: info ℹ️ Tamaño del texto
 Puedes insertar fragmentos bastante largos, de hasta **64 KiB en UTF-8**. Según el sistema operativo, los textos largos pueden insertarse a través del portapapeles, lo que puede añadir una ligera demora, aunque Tecloid utiliza inserción directa con demora mínima siempre que es posible.

@@ -74,7 +74,7 @@ themeConfig:
         email: 'Correo electrónico'
         placeholder: 'tu@ejemplo.com'
         submit: 'Suscribirse'
-        success: 'Gracias — revisa tu bandeja de entrada para confirmar.'
+        success: 'Gracias. Revisa tu bandeja de entrada para confirmar.'
         error: 'Algo salió mal. Por favor, inténtalo de nuevo.'
       video:
         play: 'Reproducir'
@@ -127,7 +127,7 @@ themeConfig:
             link: 'layers'
           - text: 'Acciones'
             link: 'actions'
-          - text: 'Emoji, símbolos y frases cortas'
+          - text: 'Emojis, símbolos y frases cortas'
             link: 'emoji'
           - text: 'Menú de acciones rápidas'
             link: 'quick-actions'

@@ -8,11 +8,11 @@ Si es tu primera vez con un mapeador de teclado, echa un vistazo al [Glosario](.
 
 Después de [instalar Tecloid](./installation), selecciona los dispositivos que quieres que gestione el mapeador y crea un mapa de teclas; con eso ya estarás listo para empezar.
 
-## Selecciona tu teclado y ratón
+## Selecciona tu teclado y mouse
 
 1. Abre **Configuración → Mapeador**
 2. En **Dispositivos**, haz clic en [Elegir dispositivos…]
-3. En la ventana que se abre, selecciona los teclados, ratones y otros dispositivos con botones que quieras que Tecloid gestione
+3. En la ventana que se abre, selecciona los teclados, mouse y otros dispositivos con botones que quieras que Tecloid gestione
 
 Si encuentras algún problema, consulta [Solución de problemas](./troubleshooting).
 

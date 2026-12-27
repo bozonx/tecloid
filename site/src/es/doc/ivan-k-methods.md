@@ -6,9 +6,9 @@ description: Enfoques para aumentar la productividad personal en la computadora 
 
 Esta sección presenta tres métodos prácticos para trabajar en la computadora desarrollados por el autor de Tecloid, Ivan Key. Cada método resuelve su propio conjunto de problemas con ayuda de Tecloid y puede usarse por separado o en combinación con los demás:
 
-- [Left Hand Control](./lhc) — un mapa de teclas multiplataforma para trabajar de forma más eficiente en la computadora y con textos
-- [MarkEmo](./markemo) — un método de marcado semántico para textos y listas de tareas mediante emojis
-- [Fragmentos de texto](./snippets) — inserción rápida de frases recurrentes en dos pulsaciones
+- [Left Hand Control](./lhc): un mapa de teclas multiplataforma para trabajar de forma más eficiente en la computadora y con textos
+- [MarkEmo](./markemo): un método de marcado semántico para textos y listas de tareas mediante emojis
+- [Fragmentos de texto](./snippets): inserción rápida de frases recurrentes en dos pulsaciones
 
 ## Problemas que motivaron estos métodos
 
@@ -18,7 +18,7 @@ Estos métodos nacieron al replantear los enfoques habituales para controlar la 
 
 - **Desplazamiento constante de la mano derecha** entre el mouse, el lado derecho del teclado y el bloque de flechas al editar texto o disparar atajos de teclado
 - **Atajos ineficientes e inconsistentes** entre sistemas operativos, entornos de escritorio y aplicaciones de trabajo, además de diferencias en las teclas modificadoras entre plataformas (por ejemplo, `Meta` se llama `Super`, `Win` o `Command` según el sistema operativo, y sus atajos varían entre plataformas)
-- **Distinta ubicación de símbolos entre distribuciones de idioma**: los signos de puntuación, paréntesis, corchetes y otros símbolos están en teclas diferentes incluso en distribuciones parecidas, como QWERTY en inglés y en español. Además, a algunas distribuciones les faltan ciertos símbolos por completo —un ejemplo claro es `#`, usado en encabezados de Markdown, que obliga a cambiar a la distribución inglesa y volver atrás solo para escribirlo
+- **Distinta ubicación de símbolos entre distribuciones de idioma:** los signos de puntuación, paréntesis, corchetes y otros símbolos están en teclas diferentes incluso en distribuciones parecidas, como QWERTY en inglés y en español. Además, a algunas distribuciones les faltan ciertos símbolos por completo: un ejemplo claro es `#`, usado en encabezados de Markdown, que obliga a cambiar a la distribución inglesa y volver atrás solo para escribirlo
 - **Tener que memorizar atajos poco usados** sin una forma rápida de elegir la acción visualmente
 
 El mapa de teclas Left Hand Control se creó para resolver estos y muchos otros problemas.
@@ -26,7 +26,7 @@ El mapa de teclas Left Hand Control se creó para resolver estos y muchos otros 
 ### Limitaciones de marcado al trabajar con textos y listas de tareas
 
 - El **Markdown** estándar no incluye ninguna forma nativa de dejar notas de trabajo durante la redacción y la revisión
-- A **Markdown** también le faltan las herramientas visuales de agrupación y priorización para listas largas de tareas que ofrecen los servicios en línea —e incluso las herramientas SaaS comerciales suelen quedarse cortas en semántica al gestionar tareas
+- A **Markdown** también le faltan las herramientas visuales de agrupación y priorización para listas largas de tareas que ofrecen los servicios en línea, e incluso las herramientas SaaS comerciales suelen quedarse cortas en semántica al gestionar tareas
 - El **resaltado con color** no está disponible en todos los editores y el significado de los colores es ambiguo: tienes que recordar qué representa cada color
 - Los **complementos de terceros y las herramientas SaaS** añaden resaltado de color y funciones similares a costa de la portabilidad: los archivos se llenan de marcado HTML no estándar o quedan atados a una plataforma concreta
 
@@ -53,7 +53,7 @@ El método [MarkEmo](./markemo) utiliza un conjunto fijo de 15 emojis de colores
 - **Al trabajar con textos**: te permite marcar pasajes dudosos, que requieren verificación o ya terminados, haciendo mucho más efectivas las rondas de revisión y edición
 - **Al gestionar listas de tareas**: ayuda a agrupar tareas por tipo y estado, y a recorrer listas largas de un vistazo
 
-Como los emojis forman parte del estándar Unicode, este marcado funciona tanto en archivos Markdown simples como en servicios en línea sin perder portabilidad. Con Tecloid puedes insertar los símbolos rápidamente desde el [menú de emoji](./emoji) (en [LHC](./lhc#emoji-menu), la primera página del menú está dedicada a ellos).
+Como los emojis forman parte del estándar Unicode, este marcado funciona tanto en archivos Markdown simples como en servicios en línea sin perder portabilidad. Con Tecloid puedes insertar los símbolos rápidamente desde el [menú de emojis](./emoji) (en [LHC](./lhc#emoji-menu), la primera página del menú está dedicada a ellos).
 
 ### Fragmentos de texto
 

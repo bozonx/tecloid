@@ -6,7 +6,7 @@ description: Cómo crear, editar, activar y transferir un mapa de teclas de Tecl
 
 ## Qué es un mapa de teclas {#overview}
 
-Cada mapa de teclas se guarda en su propio archivo JSON, `<nombre del mapa>.tecloid-keymap`. Contiene tus [reglas](./rules), [capas](./layers), [páginas de emoji](./emoji) y [páginas de acciones rápidas](./quick-actions): todo lo que configuras al editar un mapa de teclas en la aplicación.
+Cada mapa de teclas se guarda en su propio archivo JSON, `<nombre del mapa>.tecloid-keymap`. Contiene tus [reglas](./rules), [capas](./layers), [páginas de emojis](./emoji) y [páginas de acciones rápidas](./quick-actions): todo lo que configuras al editar un mapa de teclas en la aplicación.
 
 ::: info ℹ️
 La [configuración de la aplicación](./settings) —como los dispositivos de entrada seleccionados, los tiempos de pulsación, el idioma y el tema— se guarda por separado y no se incluye en los archivos de mapa de teclas.
@@ -16,10 +16,10 @@ La [configuración de la aplicación](./settings) —como los dispositivos de en
 
 De forma predeterminada, los archivos de mapa de teclas se encuentran en la carpeta `keymaps`:
 
-- **Linux** — `~/.local/share/dev.bozonx.tecloid/keymaps/` (si `XDG_DATA_HOME` está definida, se usa `$XDG_DATA_HOME/dev.bozonx.tecloid/keymaps/`)
-- **Windows** — `%APPDATA%\dev.bozonx.tecloid\keymaps\`
+- **Linux:** `~/.local/share/dev.bozonx.tecloid/keymaps/` (si `XDG_DATA_HOME` está definida, se usa `$XDG_DATA_HOME/dev.bozonx.tecloid/keymaps/`)
+- **Windows:** `%APPDATA%\dev.bozonx.tecloid\keymaps\`
 
-Puedes ver la ruta actual o elegir otra carpeta en **Configuración → General → Rutas → Carpeta de mapas de teclas** (consulta [Rutas en Configuración](./settings#paths)).
+Puedes ver la ruta actual o elegir otra carpeta en **Configuración → Principal → Rutas → Carpeta de mapas de teclas** (consulta [Rutas en Configuración](./settings#paths)).
 
 ## Interfaz de la página Mapas de teclas
 
@@ -27,9 +27,9 @@ Puedes ver la ruta actual o elegir otra carpeta en **Configuración → General 
 
 En la parte superior de la página se encuentra la barra para agregar un nuevo mapa de teclas:
 
-- **En blanco** — crea un mapa de teclas vacío desde cero
-- **Left Hand Control** — crea el mapa de teclas predefinido [Left Hand Control de Ivan Key](./lhc) (LHC)
-- **Importar** — abre un menú con **Desde archivo…** (importa un archivo `.tecloid-keymap`) y **Pegar JSON…** (si alguien compartió un mapa de teclas como texto)
+- **En blanco:** crea un mapa de teclas vacío desde cero
+- **Left Hand Control:** crea el mapa de teclas predefinido [Left Hand Control de Ivan Key](./lhc) (LHC)
+- **Importar:** abre un menú con **Desde archivo…** (importa un archivo `.tecloid-keymap`) y **Pegar JSON…** (si alguien compartió un mapa de teclas como texto)
 
 Al crear un mapa de teclas, ingresas un nombre y una descripción opcional, y el nuevo mapa de teclas se abre de inmediato en el editor en la pestaña [Reglas](./rules). Si tu biblioteca estaba vacía, el mapa de teclas recién creado pasa a estar activo al instante.
 
@@ -37,13 +37,13 @@ Al crear un mapa de teclas, ingresas un nombre y una descripción opcional, y el
 
 Debajo aparece una lista numerada de los mapas de teclas cargados desde la carpeta `keymaps`. Cada tarjeta muestra:
 
-- **Número de posición y tirador de arrastre** — arrastra las tarjetas para ordenarlas según cómo quieras alternar entre ellas mediante las [acciones de cambio por número](#switch-by-key)
-- **Nombre** — haz clic en el nombre para renombrar el mapa de teclas
-- **Descripción** — tu nota personal, editable directamente en la tarjeta. Haz clic sobre ella para editarla
-- **Resumen de contenido** — cantidad de reglas, capas, páginas de emoji y páginas de acciones rápidas
-- **Botón [Activar]** / insignia **Activo** — activa el mapa de teclas para que el mapeador lo utilice
-- **Editar** (o doble clic en la tarjeta) — abre el mapa de teclas en el editor y muestra la insignia **Abierto para edición** en la tarjeta
-- **Menú `…`** — contiene **Duplicar…**, **Exportar…** (guarda una copia del mapa de teclas en un archivo `.tecloid-keymap` en la ubicación elegida) y **Eliminar…** (elimina el archivo del mapa de teclas del disco tras confirmar)
+- **Número de posición y tirador de arrastre:** arrastra las tarjetas para ordenarlas según cómo quieras alternar entre ellas mediante las [acciones de cambio por número](#switch-by-key)
+- **Nombre:** haz clic en el nombre para renombrar el mapa de teclas
+- **Descripción:** tu nota personal, editable directamente en la tarjeta. Haz clic sobre ella para editarla
+- **Resumen de contenido:** cantidad de reglas, capas, páginas de emojis y páginas de acciones rápidas
+- **Botón [Activar]** / insignia **Activo:** activa el mapa de teclas para que el mapeador lo utilice
+- **Editar** (o doble clic en la tarjeta): abre el mapa de teclas en el editor y muestra la insignia **Abierto para edición** en la tarjeta
+- **Menú `…`:** contiene **Duplicar…**, **Exportar…** (guarda una copia del mapa de teclas en un archivo `.tecloid-keymap` en la ubicación elegida) y **Eliminar…** (elimina el archivo del mapa de teclas del disco tras confirmar)
 
 ### Barra del editor de mapas de teclas {#editor}
 
@@ -75,8 +75,8 @@ Si algo no funciona, revisa las causas frecuentes en [Los cambios del mapa de te
 
 - **Recuerda guardar tu trabajo** usando el botón de guardar o `Ctrl+S`. A diferencia de la configuración de la aplicación, que se guarda automáticamente, los mapas de teclas usan guardado manual a propósito para que puedas deshacer experimentos. No perderás tu trabajo por accidente: si cambias a otro mapa de teclas o cierras la aplicación con cambios sin guardar, un cuadro de diálogo te pregunta si deseas guardarlos o descartarlos
 - **Controla el guardado mientras experimentas.** El lado derecho del botón de guardar [⌄] abre un menú desplegable:
-  - **Guardar como…** (`Ctrl+Shift+S`) — guarda la versión actual con tus cambios como un nuevo mapa de teclas y cambia el editor a este
-  - **Restablecer cambios actuales** — revierte todos los cambios sin guardar a la última versión guardada
+  - **Guardar como…** (`Ctrl+Shift+S`): guarda la versión actual con tus cambios como un nuevo mapa de teclas y cambia el editor a este
+  - **Restablecer cambios actuales:** revierte todos los cambios sin guardar a la última versión guardada
 - **Duplica los mapas de teclas desde la interfaz, no copiando archivos.** Si quieres crear un nuevo mapa de teclas a partir de uno existente, no copies manualmente el archivo JSON en tu gestor de archivos: elige **Duplicar…** en el menú `…` de la tarjeta y dale un nombre al nuevo mapa de teclas
 
 ## Cambiar de mapa de teclas desde el teclado {#switch-by-key}
@@ -99,8 +99,8 @@ No tienes por qué limitarte a dos mapas de teclas. Junto a tu mapa de teclas pr
 
 Para llevar un mapa de teclas a otra computadora o compartirlo con amigos:
 
-- **En la computadora de origen** — guarda el mapa de teclas en el editor si tiene cambios sin guardar y luego elige **Exportar…** en el menú `…` de su tarjeta (o copia el archivo `.tecloid-keymap` directamente desde la [carpeta de mapas de teclas](#folder))
-- **En la computadora de destino** — haz clic en **Importar** en la página **Mapas de teclas** y elige **Desde archivo…** (o **Pegar JSON…** si el mapa de teclas se compartió como texto). También puedes colocar el archivo manualmente en la [carpeta de mapas de teclas](#folder) y hacer clic en [Actualizar]
+- **En la computadora de origen:** guarda el mapa de teclas en el editor si tiene cambios sin guardar y luego elige **Exportar…** en el menú `…` de su tarjeta (o copia el archivo `.tecloid-keymap` directamente desde la [carpeta de mapas de teclas](#folder))
+- **En la computadora de destino:** haz clic en **Importar** en la página **Mapas de teclas** y elige **Desde archivo…** (o **Pegar JSON…** si el mapa de teclas se compartió como texto). También puedes colocar el archivo manualmente en la [carpeta de mapas de teclas](#folder) y hacer clic en [Actualizar]
 
 Si el mapa de teclas usa acciones **Activar mapa de teclas N**, comprueba el orden de los mapas en la nueva biblioteca.
 
@@ -116,5 +116,5 @@ Para mantener tus mapas de teclas respaldados o sincronizados fácilmente entre 
 
 Tecloid no supervisa automáticamente la carpeta `keymaps`, pero no necesitas reiniciar la aplicación ni el mapeador después de copiar o sincronizar archivos:
 
-- Haz clic en [Actualizar] (el ícono de flechas) en la barra superior de la página **Mapas de teclas**. Tecloid recarga la lista de mapas de teclas desde el disco, actualiza el mapa de teclas activo en el mapeador y recarga el mapa abierto en el editor (si no tiene cambios sin guardar)
+- Haz clic en [Actualizar] (el icono de flechas) en la barra superior de la página **Mapas de teclas**. Tecloid recarga la lista de mapas de teclas desde el disco, actualiza el mapa de teclas activo en el mapeador y recarga el mapa abierto en el editor (si no tiene cambios sin guardar)
 - Si tienes cambios sin guardar en el editor y el archivo de ese mapa de teclas cambió en el disco, tus ediciones no se sobrescribirán. Al guardar, el diálogo **El mapa de teclas cambió en el disco** te permite elegir **Cargar desde disco**, **Guardar como nuevo…** o **Sobrescribir**

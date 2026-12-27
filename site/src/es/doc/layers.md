@@ -8,7 +8,7 @@ Las capas en Tecloid funcionan del mismo modo que en cualquier otro mapeador de 
 
 Puede que no lo hayas pensado así antes, pero ya usas capas en una distribución de teclado estándar: la capa que se abre al mantener pulsada `Shift` te da las letras mayúsculas, y las capas que se abren con `Ctrl` o `Meta` disparan atajos en las aplicaciones y en el sistema operativo.
 
-Una capa permanece activa mientras mantienes pulsada su tecla o combinación disparadora. Durante ese tiempo, cada otra tecla usa la asignación definida en esa capa. Al soltar el disparador, la capa se desactiva y las teclas vuelven a su comportamiento normal (la capa base).
+Una capa permanece activa mientras mantienes pulsada su tecla o combinación disparadora. Durante ese tiempo, todas las demás teclas usan la asignación definida en esa capa. Al soltar el disparador, la capa se desactiva y las teclas vuelven a su comportamiento normal (la capa base).
 
 Los términos básicos —modificador, capa, disparador de capa y capa base— se explican en el [Glosario](./glossary#layers).
 
@@ -18,8 +18,8 @@ En la parte superior están las pestañas de capas y el botón [+] para crear un
 
 Debajo se encuentra la barra de herramientas de la capa, donde puedes editar el nombre y la descripción o abrir su menú para:
 
-- **Duplicar** — crear una copia de la capa con todas sus asignaciones (un diálogo te pedirá el nuevo nombre)
-- **Eliminar capa** — eliminar la capa junto con todas sus asignaciones de teclas, incluidas las teclas adicionales. Cualquier regla que activara esta capa quedará con su campo **Al mantener pulsada** vacío
+- **Duplicar:** crear una copia de la capa con todas sus asignaciones (un diálogo te pedirá el nuevo nombre)
+- **Eliminar capa:** eliminar la capa junto con todas sus asignaciones de teclas, incluidas las teclas adicionales. Cualquier regla que activara esta capa quedará con su campo **Al mantener pulsada** vacío
 
 Debajo de la barra de herramientas está el teclado visual con las teclas principales. No muestra todas las teclas de un teclado completo, sino solo las que suelen usarse en capas, es decir, las teclas al alcance cómodo de ambas manos sin desplazar las muñecas.
 
@@ -47,18 +47,18 @@ Una capa no hace nada por sí sola hasta que se asigna a una [regla](./rules). P
 
 Haz clic en una tecla del teclado visual para elegir qué hace mientras la capa está abierta:
 
-- **Sin asignar** (tecla transparente) — la tecla no tiene asignación en esta capa. Cualquier otra regla coincidente en tu mapa de teclas sigue ejecutándose para ella y, si ninguna coincide, recurre a la [capa base](./glossary#layers)
-- **Bloquear** — la tecla no hace nada. Resulta útil para evitar escritura accidental desde la capa base o para impedir que otras reglas procesen esa tecla
-- **Acción** — cualquier [acción](./actions) del selector de acciones: simular una tecla o atajo, insertar texto, ejecutar una macro integrada, disparar una acción del sistema, etc. Cada tecla de la capa almacena una acción
+- **Sin asignar** (tecla transparente): la tecla no tiene asignación en esta capa. Cualquier otra regla coincidente en tu mapa de teclas sigue ejecutándose para ella y, si ninguna coincide, recurre a la [capa base](./glossary#layers)
+- **Bloquear:** la tecla no hace nada. Resulta útil para evitar escritura accidental desde la capa base o para impedir que otras reglas procesen esa tecla
+- **Acción:** cualquier [acción](./actions) del selector de acciones: simular una tecla o atajo, insertar texto, ejecutar una macro integrada, disparar una acción del sistema, etc. Cada tecla de la capa almacena una acción
 
 ### Mover, copiar y borrar teclas
 
 - Arrastra una tecla sobre otra con el mouse para intercambiar sus asignaciones
 - Haz clic derecho en una tecla de la capa para abrir su menú contextual:
-  - **Copiar** — recuerda la asignación de la tecla (incluida la casilla **Mantener modificadores**)
-  - **Cortar** — marca la tecla para moverla; al pegarla sobre otra tecla, mueve allí la asignación (reemplazando lo que había) y limpia la tecla original
-  - **Pegar** — pega la tecla copiada o cortada. Funciona tanto dentro de la misma capa como entre capas diferentes
-  - **Limpiar** — restablece la tecla a **Sin asignar**
+  - **Copiar:** recuerda la asignación de la tecla (incluida la casilla **Mantener modificadores**)
+  - **Cortar:** marca la tecla para moverla; al pegarla sobre otra tecla, mueve allí la asignación (reemplazando lo que había) y limpia la tecla original
+  - **Pegar:** pega la tecla copiada o cortada. Funciona tanto dentro de la misma capa como entre capas diferentes
+  - **Limpiar:** restablece la tecla a **Sin asignar**
 - Las mismas operaciones funcionan desde el teclado sobre la tecla de capa seleccionada: `Ctrl+C`, `Ctrl+X`, `Ctrl+V` y `Delete` / `Backspace` (`Esc` cancela una copia o corte activo); consulta también [navegación por teclado](./interface#keyboard-navigation)
 
 ### Casilla «Mantener modificadores» {#hold-modifiers}

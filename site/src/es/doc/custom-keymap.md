@@ -18,17 +18,17 @@ Cuando una acción puede dispararse de más de una manera, revisa estas opciones
 
 ## ¿Conviene usar Space como disparador de capa?
 
-En internet suele haber guías e incluso utilidades que permiten usar Space como disparador de capa: al mantener pulsado Space se abre una capa donde puedes asignar todo tipo de acciones. La idea suena tentadora porque da la impresión de que Space está infrautilizado haciendo una sola tarea (escribir un espacio) y provoca darle más funciones. Tecloid admite esto de serie sin necesidad de utilidades adicionales.
+En internet suele haber guías e incluso utilidades que permiten usar Space como disparador de capa: al mantener pulsado Space se abre una capa donde puedes asignar todo tipo de acciones. La idea suena tentadora porque da la impresión de que Space está infrautilizado haciendo una sola tarea (escribir un espacio) y tienta darle más funciones. Tecloid admite esto de serie sin necesidad de utilidades adicionales.
 
 Sin embargo, usar Space como disparador de capa solo tiene verdadero sentido en mapas de teclas pensados para [aplicaciones específicas](#app-keymaps), como editores 3D, editores gráficos, editores de video, DAW, etc. En esos casos resulta práctico y eficaz.
 
-Para mapas de teclas de propósito general usados para escribir texto, es mejor no usar Space como disparador de capa y dejarle su única función de escribir un espacio. El problema principal es el solapamiento de pulsaciones provocado por cómo se mueven las manos al escribir rápido. Es muy frecuente que otro dedo pulse la siguiente tecla mientras Space sigue presionado; si Space abre una capa, obtendrás una acción de la capa en lugar de la letra que querías escribir.
+Para mapas de teclas de propósito general usados para escribir texto, es mejor no usar Space como disparador de capa y dejarle su única función de escribir un espacio. El problema principal es el solapamiento de pulsaciones provocado por cómo se mueven las manos al escribir rápido. Es muy frecuente que otro dedo pulse la siguiente tecla mientras Space sigue pulsado; si Space abre una capa, obtendrás una acción de la capa en lugar de la letra que querías escribir.
 
 ## Desacoplar scripts mediante F13–F24 {#decouple-with-f13}
 
 Para lanzar scripts de Bash o PowerShell desde Tecloid, lo mejor es desacoplarlos usando códigos de teclas sin usar. Así mantienes tu mapa de teclas multiplataforma y cuentas con una forma limpia y segura de ejecutar scripts personalizados.
 
-En la configuración de tu sistema operativo, registra atajos globales usando teclas como `F13`–`F24` u otros códigos de teclas libres y asígnalos para ejecutar tus scripts. Para evitar posibles conflictos, añade un modificador — por ejemplo, vincula un script a `ControlLeft+F13`.
+En la configuración de tu sistema operativo, registra atajos globales usando teclas como `F13`–`F24` u otros códigos de teclas libres y asígnalos para ejecutar tus scripts. Para evitar posibles conflictos, añade un modificador; por ejemplo, vincula un script a `ControlLeft+F13`.
 
 ## Mapas de teclas para aplicaciones de trabajo {#app-keymaps}
 
@@ -36,7 +36,7 @@ Más allá de los mapas de teclas de propósito general (como [Left Hand Control
 
 ### ¿Por qué crear mapas de teclas separados por aplicación?
 
-- Una de las razones principales es trasladar las acciones clave de la aplicación a la mitad izquierda del teclado para que tu mano derecha pueda permanecer en el mouse — algo especialmente útil en editores gráficos y 3D
+- Una de las razones principales es trasladar las acciones clave de la aplicación a la mitad izquierda del teclado para que tu mano derecha pueda permanecer en el mouse, algo especialmente útil en editores gráficos y 3D
 - Mantiene las acciones específicas de cada aplicación fuera de tu mapa de teclas principal de uso general
 - Puedes crear mapas de teclas para distintas aplicaciones colocando acciones equivalentes en las mismas teclas; por ejemplo, mantener zoom, cambio de pestañas, buscar y reemplazar, etc., en las mismas posiciones en todas tus herramientas de trabajo
 - Un mapa de teclas específico para una aplicación es fácil de llevar [entre computadoras](./keymaps#transfer) y de compartir con otras personas
@@ -50,7 +50,7 @@ Más allá de los mapas de teclas de propósito general (como [Left Hand Control
 
 ## Cómo configurar el cambio a mapas de teclas personalizados
 
-Técnicamente, el cambio por número de mapa de teclas se configura con la acción **Activar mapa de teclas N** — consulta [Cambiar de mapa de teclas desde el teclado](./keymaps#switch-by-key) para ver los detalles. A continuación tienes consejos prácticos para organizar el cambio de forma limpia.
+Técnicamente, el cambio por número de mapa de teclas se configura con la acción **Activar mapa de teclas N**; consulta [Cambiar de mapa de teclas desde el teclado](./keymaps#switch-by-key) para ver los detalles. A continuación tienes consejos prácticos para organizar el cambio de forma limpia.
 
 ### Prueba este patrón
 

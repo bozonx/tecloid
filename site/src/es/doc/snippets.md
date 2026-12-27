@@ -1,6 +1,6 @@
 ---
 title: Fragmentos de texto
-description: Cómo guardar frases de uso frecuente e insertarlas desde el menú de emoji o con un atajo de teclado.
+description: Cómo guardar frases de uso frecuente e insertarlas desde el menú de emojis o con un atajo de teclado.
 ---
 # Fragmentos de texto
 
@@ -67,7 +67,7 @@ En lugar de crear skills completas para tareas o subtareas recurrentes, puedes c
 - // FIXME:
 - npm run dev (o cualquier comando que ejecutes constantemente)
 - docker compose down && docker compose up
-- ~/cleanup.sh — la ruta a un script de limpieza que sueles pegar en la terminal
+- `~/cleanup.sh`: la ruta a un script de limpieza que sueles pegar en la terminal
 
 Si todavía escribes código a mano, también puedes guardar fragmentos para bloques `if/else`, sentencias `switch`, bucles `for`, etc.
 
@@ -75,13 +75,13 @@ Si todavía escribes código a mano, también puedes guardar fragmentos para blo
 
 Si trabajas solo en un repositorio, rara vez volverás a leer descripciones antiguas de commits, así que hay pocos motivos para escribir ensayos. Un truco sencillo es usar un solo verbo en infinitivo en inglés:
 
-- Add — cuando agregaste algo
-- Fix — cuando corregiste algo
-- Change — cuando cambiaste algo
-- Refactor — cuando refactorizaste código
-- Test — cuando agregaste, quitaste o actualizaste pruebas
-- Doc — cuando trabajaste en documentación
-- Delete — cuando eliminaste algo
+- Add: cuando agregaste algo
+- Fix: cuando corregiste algo
+- Change: cuando cambiaste algo
+- Refactor: cuando refactorizaste código
+- Test: cuando agregaste, quitaste o actualizaste pruebas
+- Doc: cuando trabajaste en documentación
+- Delete: cuando eliminaste algo
 
 ### Respuestas rápidas para clientes y chats de equipo
 

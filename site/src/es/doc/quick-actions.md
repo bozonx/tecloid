@@ -19,7 +19,7 @@ Las pestañas de páginas están en la parte superior de la pantalla **Acciones 
 ### Gestión de páginas
 
 - Para crear una página, haz clic en el botón [+] a la derecha de las pestañas de páginas. La nueva página comienza sin nombre
-- Para renombrar una página, haz clic en su nombre en la columna derecha —o, si aún no tiene nombre, haz clic en el marcador «Sin título»
+- Para renombrar una página, haz clic en su nombre en la columna derecha (o, si aún no tiene nombre, en el marcador «Sin título»)
 - Para eliminar una página, haz clic en el botón de eliminar a la derecha del campo del nombre de la página
 - Para reordenar páginas, toma una de las pestañas de página con el mouse y arrástrala hacia la izquierda o la derecha
 - Para previsualizar cómo se verá la página actual en el menú emergente de acciones rápidas, haz clic en el botón de vista previa a la derecha del nombre de la página seleccionada
@@ -36,8 +36,8 @@ Las pestañas de páginas están en la parte superior de la pantalla **Acciones 
 
 Para mostrar el menú emergente de acciones rápidas, asigna una acción para abrirlo en una regla, una tecla de capa o una celda de acciones rápidas. Estas acciones se encuentran en la categoría «Tecloid»:
 
-- «Mostrar página N del menú de Acciones rápidas» — abre la página número N
-- «Mostrar menú de Acciones rápidas en la última página usada» — abre el menú emergente en la última página que abriste o a la que cambiaste
+- «Mostrar página N del menú de Acciones rápidas»: abre la página número N
+- «Mostrar menú de Acciones rápidas en la última página usada»: abre el menú emergente en la última página que abriste o a la que cambiaste
 
 Sus identificadores son `app:showQuickMenuN` y `app:showQuickMenuRecent` (consulta la [Referencia de acciones](./action-reference)).
 
@@ -57,12 +57,12 @@ Cuando seleccionas una celda de acción, el menú emergente se cierra y a contin
 
 ### Atajos del menú emergente
 
-- `Esc` — cierra el menú emergente
-- `Tab`/`Shift+Tab`, `PageUp`/`PageDown` — recorre las páginas
-- Teclas `1`, `2`, `3`, `4`, `5`, `6`, `7`, `8`, `9`, `0` — salta a las páginas 1 a 10
+- `Esc`: cierra el menú emergente
+- `Tab`/`Shift+Tab`, `PageUp`/`PageDown`: recorre las páginas
+- Teclas `1`, `2`, `3`, `4`, `5`, `6`, `7`, `8`, `9`, `0`: salta a las páginas 1 a 10
 
 ::: info ℹ️ Cómo abrir el menú emergente en el mapa de teclas LHC
-En el mapa de teclas [LHC](./lhc), el menú emergente de acciones rápidas se abre en la página 1 con una pulsación corta de la tecla `App` — en el teclado, eso corresponde a la tecla Win izquierda (`MetaLeft`).
+En el mapa de teclas [LHC](./lhc), el menú emergente de acciones rápidas se abre en la página 1 con una pulsación corta de la tecla `App` (en el teclado corresponde a la tecla Win izquierda, `MetaLeft`).
 :::
 
 ### Pulsar de nuevo el atajo del menú emergente
@@ -74,6 +74,5 @@ Si el menú emergente ya está abierto y vuelves a pulsar la tecla que lo abrió
 - El uso más evidente es una página para acciones del sistema como suspender, apagar la pantalla, alternar pantalla completa, tomar una captura de pantalla y demás. Puedes ver una página de ejemplo como esta en el [mapa de teclas LHC](https://github.com/bozonx/tecloid/blob/main/crates/tecloid-core/assets/lhc1.tecloid-keymap)
 - Puedes armar una página de fragmentos de texto de uso frecuente para distintas situaciones, por ejemplo, al trabajar con agentes de IA. Revisa [esta página](./snippets) para ver ideas
 - El menú de acciones rápidas también es excelente para guardar atajos de teclado de las aplicaciones que usas. Tiene más sentido colocar aquí los atajos que no pulsas tan a menudo: puedes ubicarlos visualmente en lugar de memorizarlos todos
-
 - No tienes que organizar las páginas estrictamente por tipo (como «fragmentos» o «acciones del sistema»). También puedes agrupar acciones por flujo de trabajo: una página de acciones y fragmentos para el trabajo con clientes, para tu CRM o gestor de incidencias, para programar, para llamadas, etc.
-- Si solo tienes unas pocas páginas, puedes llegar a la página 2 o incluso a la página 3 simplemente pulsando el atajo de la página 1 dos o tres veces. Cuando tengas más páginas, considera asignar teclas independientes a números de página específicos —o una tecla para la página 4, desde la cual las pulsaciones repetidas avanzan a las páginas 5 y 6
+- Si solo tienes unas pocas páginas, puedes llegar a la página 2 o incluso a la página 3 simplemente pulsando el atajo de la página 1 dos o tres veces. Cuando tengas más páginas, considera asignar teclas independientes a números de página específicos, o una tecla para la página 4 desde la cual las pulsaciones repetidas avancen a las páginas 5 y 6

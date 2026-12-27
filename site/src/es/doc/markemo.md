@@ -4,7 +4,7 @@ description: Cómo usa Ivan Key los emojis para anotar borradores durante la rev
 ---
 # MarkEmo
 
-**MarkEmo** es un método de marcado semántico para textos y listas de tareas creado por Ivan Key. Utiliza [Tecloid](./about) y la [primera página del menú de emoji](./lhc#emoji-menu) del mapa de teclas Left Hand Control. Funciona igual de bien en archivos Markdown simples que en herramientas en línea (SaaS) para redacción, notas y tareas.
+**MarkEmo** es un método de marcado semántico para textos y listas de tareas creado por Ivan Key. Utiliza [Tecloid](./about) y la [primera página del menú de emojis](./lhc#emoji-menu) del mapa de teclas Left Hand Control. Funciona igual de bien en archivos Markdown simples que en herramientas en línea (SaaS) para redacción, notas y tareas.
 
 Para quién es este método:
 
@@ -39,7 +39,7 @@ La mayoría de las aplicaciones de gestión de tareas te permiten etiquetar tare
 El marcado semántico en el texto te aporta:
 
 - Significado claro que todo el equipo entiende. En MarkEmo los emojis se interpretan sin ambigüedad, a diferencia del resaltado de color, donde un solo color puede significar demasiadas cosas. Por ejemplo, ¿qué significa un texto resaltado en amarillo? ¿Es un punto clave, una advertencia sobre un problema o simplemente algo que hay que revisar dos veces?
-- Navegación rápida a lo largo de varias rondas de revisión y edición. Quieres saltar directamente a los puntos problemáticos —y marcar *distintos* problemas de formas distintas para evitar confusiones. Datos faltantes, un párrafo para recortar y una sección para reformular son cosas muy diferentes.
+- Navegación rápida a lo largo de varias rondas de revisión y edición. Quieres saltar directamente a los puntos problemáticos, y marcar *distintos* problemas de formas distintas para evitar confusiones. Datos faltantes, un párrafo para recortar y una sección para reformular son cosas muy diferentes.
 - Progreso visible. Marcar los párrafos o encabezados terminados como listos muestra cuánto has avanzado y da una buena dosis de satisfacción al ir cerrando un texto.
 
 El marcado semántico en las listas de tareas te aporta:
@@ -67,7 +67,7 @@ Si la introducción hizo que sonara complicado, no te preocupes: en realidad es 
 - Son solo 15 marcadores semánticos, todos lo bastante intuitivos como para no necesitar una leyenda larga ni reuniones de equipo para acordar qué significan
 - Las listas de tareas grandes se vuelven notablemente más fáciles de manejar
 - Como los emojis tienen color, saltan a la vista en la página. No tienes que forzar la vista para encontrar pasajes marcados en un borrador, y puedes recorrer y agrupar listas de tareas por tipo en segundos
-- Insertar emojis es muy cómodo a través del menú de emoji de [Tecloid](./about), tanto con el teclado como con el mouse. Si usas el mapa de teclas LHC, la [página del menú](./lhc#emoji-menu) de MarkEmo ya viene integrada, sin necesidad de configuración manual
+- Insertar emojis es muy cómodo a través del menú de emojis de [Tecloid](./about), tanto con el teclado como con el mouse. Si usas el mapa de teclas LHC, la [página del menú](./lhc#emoji-menu) de MarkEmo ya viene integrada, sin necesidad de configuración manual
 
 ## Emojis semánticos {#semantic-emoji}
 
@@ -95,7 +95,7 @@ No hace falta memorizar estos significados. Ya son bastante universales: basta c
 :::
 
 ::: tip 💡
-Puedes combinar más de un emoji, sobre todo en tareas. Una tarea bien podría verse como `⏩☕ℹ️` —adivina qué significa 😉
+Puedes combinar más de un emoji, sobre todo en tareas. Una tarea bien podría verse como `⏩☕ℹ️`: adivina qué significa 😉
 :::
 
 ## Cómo trabajar de forma eficaz con listas de tareas
@@ -120,21 +120,21 @@ En la lista principal, en cambio, la semántica brilla. Una vez que has repartid
 
 ### Semántica principal y tipos de tareas
 
-- 🎯 — Tareas orientadas a objetivos: las que impulsan directamente tus metas principales, para no ahogarte en tareas rutinarias. No se trata de etiquetarlas como «importantes», sino de identificar qué mueve realmente la aguja entre un montón de tareas
-- ☝️ — Tareas en foco dentro de una lista. No siempre necesitas este marcador si simplemente arrastras tus tareas prioritarias a la parte superior de la lista
-- ⏩ — Tareas en curso. Incluso puedes apilar dos o tres (`⏩⏩⏩`) para mostrar impulso en una tarea o un bloque de tareas
-- 💪 — Tareas exigentes que conviene abordar con la mente fresca, normalmente por la mañana. Ten cuidado de no abusar de esta marca o crearás un bloqueo mental: divide las tareas difíciles en partes más pequeñas. Reserva este marcador para trabajo que de verdad requiere concentración profunda y el entorno adecuado: silencio y mente despejada
-- ⏰ (o ⚡) — Cualquier cosa con fecha o plazo, para que se mantenga visible y no se te escape
-- ‼️ — No es una insignia de «importancia», sino un marcador de *atención*. Úsalo para tareas que debes vigilar de cerca o para señalar un problema, como una tarea bloqueada
+- 🎯: tareas orientadas a objetivos, las que impulsan directamente tus metas principales, para no ahogarte en tareas rutinarias. No se trata de etiquetarlas como «importantes», sino de identificar qué mueve realmente la aguja entre un montón de tareas
+- ☝️: tareas en foco dentro de una lista. No siempre necesitas este marcador si simplemente arrastras tus tareas prioritarias a la parte superior de la lista
+- ⏩: tareas en curso. Incluso puedes apilar dos o tres (`⏩⏩⏩`) para mostrar impulso en una tarea o un bloque de tareas
+- 💪: tareas exigentes que conviene abordar con la mente fresca, normalmente por la mañana. Ten cuidado de no abusar de esta marca o crearás un bloqueo mental: divide las tareas difíciles en partes más pequeñas. Reserva este marcador para trabajo que de verdad requiere concentración profunda y el entorno adecuado: silencio y mente despejada
+- ⏰ (o ⚡): cualquier cosa con fecha o plazo, para que se mantenga visible y no se te escape
+- ‼️: no es una insignia de «importancia», sino un marcador de *atención*. Úsalo para tareas que debes vigilar de cerca o para señalar un problema, como una tarea bloqueada
 
 ### Agrupar tareas por lotes
 
 Agrupar te permite despachar varias tareas del mismo tipo en una sola sesión:
 
-- ℹ️ — Haz todas tus tareas de investigación o búsqueda en un solo lote
-- 👀 — Revisa documentos, proyectos o enlaces de una sola sentada
-- ☕ — Resuelve tareas ligeras desde el teléfono durante el café o el almuerzo: búsquedas rápidas, ordenar listas de tareas, responder a alguien, reservar una mesa, hacer un pedido, etc.
-- 🪶 — Liquida un puñado de tareas fáciles y rápidas en una sola pasada
+- ℹ️: haz todas tus tareas de investigación o búsqueda en un solo lote
+- 👀: revisa documentos, proyectos o enlaces de una sola sentada
+- ☕: resuelve tareas ligeras desde el teléfono durante el café o el almuerzo: búsquedas rápidas, ordenar listas de tareas, responder a alguien, reservar una mesa, hacer un pedido, etc.
+- 🪶: liquida un puñado de tareas fáciles y rápidas en una sola pasada
 
 ::: tip 💡 ¿Qué hacer con las tareas terminadas o canceladas?
 Hay dos buenos enfoques:
@@ -187,9 +187,9 @@ La trampa de editar mientras revisas es que te saca del modo lectura y arruina t
 
 Usa los símbolos de la tabla [anterior](#semantic-emoji). Ya cubrimos `☝️`, y la tabla explica `❓`, `‼️`, `✅` e `ℹ️` con suficiente claridad. Aquí va un poco más sobre el resto:
 
-- ❌ — Úsalo durante la revisión para párrafos redundantes, que repiten algo ya dicho en otra parte o que conviene desarmar e integrar en otras secciones. En fases tempranas de un borrador, puedes pedirle a la IA que absorba o redistribuya todos los párrafos ❌ en un solo prompt, y luego revisar el diff para asegurarte de que todo quedó en el lugar correcto
-- 👀 — Marca párrafos o encabezados a los que quieras volver más tarde. Quizá necesiten un par de ojos frescos, un ajuste de concisión o una reformulación: nada gravemente roto, solo aún sin terminar. La IA también puede ayudar aquí, sobre todo proponiendo redacciones alternativas
-- ⬆️ y ⬇️ — Señala rápido un párrafo que se siente fuera de lugar y debería ir más arriba o más abajo. La IA es genial para esto: puede encontrar el sitio adecuado y suavizar las transiciones arriba y abajo, y puedes procesar varios movimientos en un solo prompt. Como siempre, revisa el diff después
+- ❌: úsalo durante la revisión para párrafos redundantes, que repiten algo ya dicho en otra parte o que conviene desarmar e integrar en otras secciones. En fases tempranas de un borrador, puedes pedirle a la IA que absorba o redistribuya todos los párrafos ❌ en un solo prompt, y luego revisar el diff para asegurarte de que todo quedó en el lugar correcto
+- 👀: marca párrafos o encabezados a los que quieras volver más tarde. Quizá necesiten un par de ojos frescos, un ajuste de concisión o una reformulación: nada gravemente roto, solo aún sin terminar. La IA también puede ayudar aquí, sobre todo proponiendo redacciones alternativas
+- ⬆️ y ⬇️: señala rápido un párrafo que se siente fuera de lugar y debería ir más arriba o más abajo. La IA es genial para esto: puede encontrar el sitio adecuado y suavizar las transiciones arriba y abajo, y puedes procesar varios movimientos en un solo prompt. Como siempre, revisa el diff después
 
 ::: tip 💡 Superpoder con IA
 Como seguramente ya notaste, estos emojis no son solo marcadores para ti y tus compañeros: también son marcadores para tu agente de IA. Puedes pedirle que aborde toda una categoría de pendientes a la vez, como investigar datos para todos los puntos marcados con `ℹ️`.

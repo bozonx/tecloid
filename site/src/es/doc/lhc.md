@@ -6,7 +6,7 @@ description: Introducción al mapa de teclas Left Hand Control de Ivan Key.
 
 Autor: Ivan Key.
 
-El nombre Left Hand Control (LHC, por sus siglas en inglés) habla por sí solo: es un mapa de teclas diseñado en torno a la mano izquierda. Todo el control de la computadora y la edición de texto se realizan con la mano izquierda, mientras que la mano derecha descansa sobre el ratón de forma predeterminada y solo se mueve al teclado para escribir texto.
+El nombre Left Hand Control (LHC, por sus siglas en inglés) habla por sí solo: es un mapa de teclas diseñado en torno a la mano izquierda. Todo el control de la computadora y la edición de texto se realizan con la mano izquierda, mientras que la mano derecha descansa sobre el mouse de forma predeterminada y solo se mueve al teclado para escribir texto.
 
 Left Hand Control es un replanteamiento completo de cómo trabajas con el teclado —en concreto, de todo aquello que *no* es escribir texto—. Ese es el límite de LHC: se encarga de los atajos, capas, símbolos, macros y acciones, no de las distribuciones para escribir texto. Por eso, Left Hand Control es totalmente compatible con la mecanografía al tacto, las distribuciones ergonómicas como Dvorak y Colemak, y cualquier distribución de teclado para cualquier idioma.
 
@@ -18,7 +18,7 @@ Left Hand Control es el resultado de un año y medio de investigación y experim
 
 Los objetivos principales fueron:
 
-- **Reducir drásticamente la frecuencia con la que la mano derecha deja el ratón para ir al lado derecho del teclado** trasladando atajos y macros al lado izquierdo. Esto resuelve por fin el conflicto de la mano derecha (¿debería estar en el ratón o en el teclado?): en LHC, la posición base de la mano derecha es el ratón y solo pasa al teclado cuando necesitas escribir.
+- **Reducir drásticamente la frecuencia con la que la mano derecha deja el mouse para ir al lado derecho del teclado** trasladando atajos y macros al lado izquierdo. Esto resuelve por fin el conflicto de la mano derecha (¿debería estar en el mouse o en el teclado?): en LHC, la posición base de la mano derecha es el mouse y solo pasa al teclado cuando necesitas escribir.
 - **Replantear los atajos ineficientes de los sistemas operativos** que hacen que funciones modernas excelentes, como los escritorios virtuales, apenas se utilicen.
 - **Ofrecer un conjunto de macros de edición de texto** que reemplacen los incómodos atajos estándar que te obligan a estirar la mano hacia las teclas de flecha. Mejor aún, estas macros de texto convierten incluso el editor más sencillo —o un simple campo de texto en el navegador— en un editor avanzado.
 - **Estandarizar la ubicación de los símbolos** en capas dedicadas para que los símbolos estén siempre exactamente en el mismo lugar, sin importar la distribución de teclado activa.
@@ -42,7 +42,7 @@ En última instancia, la meta es que la computadora se sienta como una extensió
 
 ## Principios fundamentales de Left Hand Control {#principles}
 
-- **Menos desplazamientos de la mano derecha**: como indica su nombre, LHC prioriza la mano izquierda, de modo que la mano derecha permanece casi siempre en el ratón y solo va al teclado para escribir. También reduce los desplazamientos de la mano derecha al ofrecer navegación de texto en el lado derecho de la capa `Edit` y selección desde el teclado en la capa `Select`.
+- **Menos desplazamientos de la mano derecha:** como indica su nombre, LHC prioriza la mano izquierda, de modo que la mano derecha permanece casi siempre en el mouse y solo va al teclado para escribir. También reduce los desplazamientos de la mano derecha al ofrecer navegación de texto en el lado derecho de la capa `Edit` y selección desde el teclado en la capa `Select`.
 - **Independiente de la distribución de idioma**: cada símbolo y signo de puntuación permanece en el mismo lugar en todas las distribuciones de teclado.
 - **Como máximo dos teclas por combinación**: LHC nunca usa combinaciones de más de dos teclas; cada combinación es una sola tecla o un disparador de capa más una tecla de esa capa.
 - **Uso activo de los pulgares**: en los mapas de teclas estándar, los pulgares casi solo pulsan la barra espaciadora; en LHC hacen mucho más trabajo.
@@ -52,7 +52,7 @@ En última instancia, la meta es que la computadora se sienta como una extensió
 
 ### Posición estandarizada de manos y dedos {#hand-position}
 
-- Tu mano derecha descansa sobre el ratón por defecto y se mueve al lado derecho del teclado solo cuando escribes texto. Tu mano izquierda permanece siempre en el lado izquierdo del teclado.
+- Tu mano derecha descansa sobre el mouse por defecto y se mueve al lado derecho del teclado solo cuando escribes texto. Tu mano izquierda permanece siempre en el lado izquierdo del teclado.
 - Tu pulgar izquierdo descansa por defecto sobre la tecla `Desktop` (`AltLeft`, justo a la izquierda de `Space`); al escribir, ambos pulgares descansan sobre la barra espaciadora, uno a cada lado.
 - Tus otros dedos permanecen siempre en la fila guía sin desplazarse, de modo que toda la escritura y el control de la computadora ocurren al alcance natural de los dedos.
 - La numeración de los dedos y su ubicación en la fila guía coinciden con la mecanografía al tacto estándar. En una distribución QWERTY, por ejemplo:
@@ -91,7 +91,7 @@ Aquí están todas las teclas disparadoras, en sentido contrario a las agujas de
 ### Edit {#trigger-edit}
 
 - Ubicación: `CapsLock`
-- Capa: [Edit](#layer-edit), para edición de texto y navegación sin ratón
+- Capa: [Edit](#layer-edit), para edición de texto y navegación sin mouse
 - Pulsación simple: **pega desde el portapapeles**
 
 ### `ShiftLeft` {#trigger-shiftleft}
@@ -122,7 +122,7 @@ Aquí están todas las teclas disparadoras, en sentido contrario a las agujas de
 ### F-keys {#trigger-f-keys}
 
 - Ubicación: la tecla a la derecha de `AltRight`, normalmente `ContextMenu` o `ControlRight`
-- Capa: [F-keys](#layer-f-keys), para símbolos adicionales, emoji y `F1`–`F12`
+- Capa: [F-keys](#layer-f-keys), para símbolos adicionales, emojis y `F1`–`F12`
 - Pulsación simple: escribe `.`
 
 ### `ShiftRight` {#trigger-shiftright}
@@ -162,7 +162,7 @@ El grupo principal se ubica bajo los dedos 2 y 3. `W` y `E` funcionan como punto
 - `KeyQ` — Deshacer (Undo)
 - `KeyR` — `PageDown`
 - `KeyT` — `PageUp`
-- `KeyA` — envía `Ctrl+Slash`, usado habitualmente en IDEs para alternar comentarios de código
+- `KeyA` — envía `Ctrl+Slash`, usado habitualmente en los IDE para alternar comentarios de código
 - `KeyF` — macro para cortar toda la línea incluyendo su salto de línea (ubicada en el mismo lugar que la eliminación de línea mediante `Ctrl+Shift+KeyK` en la capa Edit; usa esta macro si el atajo de la capa Edit no funciona en alguna aplicación)
 - `KeyG` — seleccionar toda la línea
 - `KeyZ` — Rehacer (Redo; también disponible con `Shift+Tab+KeyQ`). Tecloid envía `Ctrl+KeyY` en Windows o `Ctrl+Shift+KeyZ` en Linux
@@ -210,16 +210,16 @@ Los grupos principales aquí son acciones emparejadas en las filas superior e in
 
 La fila guía contiene principalmente acciones sobre líneas:
 
-- `KeyA` — abrir el menú emergente de emoji en su primera página (volver a pulsar avanza a la página siguiente de forma cíclica)
+- `KeyA` — abrir el menú emergente de emojis en su primera página (volver a pulsar avanza a la página siguiente de forma cíclica)
 - `KeyS` — cortar la línea sin eliminar su salto de línea (regla mnemotécnica: **S**trip)
 - `KeyD` — duplicar la línea (regla mnemotécnica: **D**uplicar / *Duplicate*)
-- `KeyF` — eliminar toda la línea enviando `Ctrl+Shift+KeyK`. Algunos editores e IDEs lo soportan de forma predeterminada; si el tuyo no, asigna `Ctrl+Shift+KeyK` a la eliminación de línea en su configuración
+- `KeyF` — eliminar toda la línea enviando `Ctrl+Shift+KeyK`. Algunos editores e IDE lo soportan de forma predeterminada; si el tuyo no, asigna `Ctrl+Shift+KeyK` a la eliminación de línea en su configuración
 - `KeyG` — copiar toda la línea al portapapeles
 
 Operaciones con palabras:
 
-- `KeyW` — eliminar la parte izquierda de la palabra o la palabra anterior (regla mnemotécnica: **w**est — izquierda)
-- `KeyE` — eliminar la parte derecha de la palabra o la palabra siguiente (regla mnemotécnica: **e**ast — derecha)
+- `KeyW` — eliminar la parte izquierda de la palabra o la palabra anterior (regla mnemotécnica: **w**est: izquierda)
+- `KeyE` — eliminar la parte derecha de la palabra o la palabra siguiente (regla mnemotécnica: **e**ast: derecha)
 - `KeyX` — cortar la palabra (el cursor puede estar al principio o en medio de la palabra, no al final; regla mnemotécnica: el atajo estándar para cortar usa `KeyX`)
 - `KeyC` — copiar la palabra al portapapeles (el cursor puede estar al principio o en medio de la palabra, no al final; regla mnemotécnica: el atajo estándar para copiar usa `KeyC`)
 
@@ -398,7 +398,7 @@ Los demás símbolos alrededor del teclado numérico son matemáticos, salvo `_`
 
 - `^` — `KeyY`
 - `+` — `KeyP`
-- `-` — `BracketLeft` — un signo menos duplicado para que puedas escribir expresiones matemáticas sin soltar el disparador Symbols
+- `-` — `BracketLeft`: un signo menos duplicado para que puedas escribir expresiones matemáticas sin soltar el disparador Symbols
 - `*` — `KeyH`
 - `=` — `Semicolon`
 - `%` — `Quote`
@@ -409,7 +409,7 @@ Lamentablemente, no hay una regla mnemotécnica limpia para todos estos, así qu
 
 ## Capa F-keys {#layer-f-keys}
 
-Esta capa refleja gran parte de la capa Symbols. También incluye emoji diseñados para [listas de tareas y toma de notas](./markemo).
+Esta capa refleja gran parte de la capa Symbols. También incluye emojis diseñados para [listas de tareas y toma de notas](./markemo).
 
 ### Lado izquierdo {#f-keys-left}
 
@@ -437,7 +437,7 @@ Esta fila contiene los delimitadores de cierre, reflejando exactamente los de ap
 - `KeyF` — `❓`
 - `KeyG` — `❌`
 
-`№` refleja `#` en la capa [Symbols](#layer-symbols), `;` refleja `:`, y los emoji `‼️` y `❓` reflejan `!` y `?`.
+`№` refleja `#` en la capa [Symbols](#layer-symbols), `;` refleja `:`, y los emojis `‼️` y `❓` reflejan `!` y `?`.
 
 #### Fila inferior {#f-keys-bottom-row}
 
@@ -474,7 +474,7 @@ El lado derecho está compuesto principalmente por teclas de función: `F1`–`F
 - `F11` — `KeyH`
 - `F12` — `KeyY`
 
-Símbolos y emoji:
+Símbolos y emojis:
 
 - `⬆️` — `KeyP`
 - `⬇️` — `BracketLeft`
@@ -485,11 +485,11 @@ Símbolos y emoji:
 
 `≠` y `\` ocupan los mismos lugares que `=` y `/` en la capa Symbols.
 
-## Menú de emoji {#emoji-menu}
+## Menú de emojis {#emoji-menu}
 
-El mapa de teclas LHC incluye 2 páginas de emoji:
+El mapa de teclas LHC incluye 2 páginas de emojis:
 
-La primera página contiene los emoji de [MarkEmo](./markemo) para trabajar con textos y listas de tareas:
+La primera página contiene los emojis de [MarkEmo](./markemo) para trabajar con textos y listas de tareas:
 
 ```
 ☕ 🎯 👀 ⏰ ☝️
@@ -497,7 +497,7 @@ La primera página contiene los emoji de [MarkEmo](./markemo) para trabajar con 
 ⬇️ ⬆️ ⏩ ✅ ℹ️
 ```
 
-La segunda página contiene un conjunto de emoji frecuentes para chats (en opinión del autor):
+La segunda página contiene un conjunto de emojis frecuentes para chats (en opinión del autor):
 
 ```
 🔥 💯 🤝 👍 👌

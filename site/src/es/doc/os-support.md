@@ -10,7 +10,7 @@ Tecloid es compatible con **Linux** (Wayland y X11) y **Windows**. macOS aún no
 
 En Linux, lo que más importa no es la distribución en sí, sino el entorno de escritorio y el servidor gráfico (Wayland o X11).
 
-Como las distribuciones de Linux incluyen muchos entornos de escritorio y particularidades distintas, resulta difícil probar cada combinación posible. Incluso si la tuya no figura como probada, es posible que Tecloid funcione bien: la reasignación básica de teclas (mediante `evdev` y `uinput`) suele funcionar en cualquier distribución Linux. Sin embargo, la escritura de caracteres UTF/emoji/texto (la parte más delicada), la detección de la ventana activa y algunas funciones menores pueden funcionar de forma limitada o no funcionar.
+Como las distribuciones de Linux incluyen muchos entornos de escritorio y particularidades distintas, resulta difícil probar cada combinación posible. Incluso si la tuya no figura como probada, es posible que Tecloid funcione bien: la reasignación básica de teclas (mediante `evdev` y `uinput`) suele funcionar en cualquier distribución Linux. Sin embargo, la escritura de caracteres UTF, emojis o texto (la parte más delicada), la detección de la ventana activa y algunas funciones menores pueden funcionar de forma limitada o no funcionar.
 
 ### Leyenda
 
@@ -97,9 +97,9 @@ Las configuraciones mejor probadas son **KDE Plasma 6** en Wayland (a partir de 
 
 ## Limitaciones conocidas {#known-limitations}
 
-### Permisos para escribir texto y emoji en Wayland
+### Permisos para escribir texto y emojis en Wayland
 
-Al escribir texto o emoji mediante el método de entrada del portal, el portal de escritorio remoto pide permiso para controlar el teclado. Si el método elegido también usa el portal para acceder al portapapeles, pedirá permiso de portapapeles igualmente. La escritura mediante `CommitText` en GNOME y `xdotool` en X11 funciona sin estos avisos.
+Al escribir texto o emojis mediante el método de entrada del portal, el portal de escritorio remoto pide permiso para controlar el teclado. Si el método elegido también usa el portal para acceder al portapapeles, pedirá permiso de portapapeles igualmente. La escritura mediante `CommitText` en GNOME y `xdotool` en X11 funciona sin estos avisos.
 
 ### KDE Plasma 6 (Wayland)
 
@@ -119,13 +119,13 @@ Al escribir texto o emoji mediante el método de entrada del portal, el portal d
 - «Mostrar el historial del portapapeles» (`sys:showClipboardHistory`) envía `Super+V`. Para abrir el historial del portapapeles con este atajo, asígnalo en un gestor de portapapeles de terceros
 - Al escribir mediante `xdotool`, Tecloid añade un intervalo de 100 ms entre caracteres siempre que el texto contenga al menos un carácter no ASCII. En cadenas largas, el retraso puede resultar perceptible
 - XKB admite hasta cuatro distribuciones de teclado en una sesión X11
-- Escribir texto (`text:`) en una sesión X11 requiere `xdotool` (los paquetes `.deb` y `.rpm` lo instalan automáticamente; las instalaciones desde archivo comprimido requieren instalarlo manualmente — consulta [Paso adicional para X11](./installation#x11)). Las condiciones de ventana activa (incluidos el título y el estado de pantalla completa) y la acción «Apagar la pantalla» funcionan directamente a través de X11 sin herramientas adicionales
+- Escribir texto (`text:`) en una sesión X11 requiere `xdotool` (los paquetes `.deb` y `.rpm` lo instalan automáticamente; las instalaciones desde archivo comprimido requieren instalarlo manualmente; consulta [Paso adicional para X11](./installation#x11)). Las condiciones de ventana activa (incluidos el título y el estado de pantalla completa) y la acción «Apagar la pantalla» funcionan directamente a través de X11 sin herramientas adicionales
 
 ### Windows {#windows-limitations}
 
-- No es posible seleccionar teclados y ratones individualmente: las reasignaciones se aplican a todos los teclados y ratones a la vez
+- No es posible seleccionar teclados y mouse individualmente: las reasignaciones se aplican a todos los teclados y mouse a la vez
 - Las reasignaciones no funcionan en las pantallas de inicio de sesión o bloqueo, en la pantalla de `Ctrl+Alt+Del` ni en los avisos de Control de cuentas de usuario (UAC) del escritorio seguro. Cuando Tecloid no se ejecuta como administrador, Windows le impide enviar teclas reasignadas y texto a aplicaciones con privilegios elevados
-- Tecloid deja pasar sin reasignar los eventos de teclado y ratón que Windows marca como generados por programa (incluida la entrada de herramientas de automatización)
+- Tecloid deja pasar sin reasignar los eventos de teclado y mouse que Windows marca como generados por programa (incluida la entrada de herramientas de automatización)
 - Puedes cambiar al escritorio virtual siguiente o anterior, pero Windows no permite saltar a un escritorio virtual concreto ni mover una aplicación entre escritorios virtuales
 - Acoplar una ventana al borde superior o inferior (`sys:tileWindowTop`, `sys:tileWindowBottom`) no está disponible en Windows
 
