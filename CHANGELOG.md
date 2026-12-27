@@ -6,6 +6,8 @@ New entries go under `[Unreleased]`; `cargo release` turns it into a dated versi
 
 ## [Unreleased]
 - Added keyboard tab switching (`Ctrl+Tab` / `Ctrl+Shift+Tab` and `Ctrl+PageDown` / `Ctrl+PageUp`) for keymap editor tabs (Rules, Layers, Emoji, Quick actions), matching `sys:nextTab` and `sys:previousTab`.
+
+## [0.8.0] - 2026-12-26
 - Changed user keymap files (library storage, import, and export) to use the `.tecloid-keymap` extension instead of `.json`. The on-disk `config.json` and keymap file formats are now frozen starting from `0.8.0`.
 - Fixed system action wrappers across KDE, GNOME, X11/Cinnamon, and Windows:
   - Fixed KDE one-shot layout and `kde:` shortcut enumeration D-Bus connections to use bounded timeouts and reconnect on transport errors, fixed inverted `kde:` shortcut picker filtering so desktops 1–10 are no longer duplicated alongside `sys:` actions while desktops 11–20 remain available, enforced KDE (1–20 desktops, 1–4 layouts) and GNOME (1–20 desktops, 1–10 layouts) slot limits, and checked KDE `setLayout` failures.
