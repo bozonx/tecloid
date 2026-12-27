@@ -673,8 +673,6 @@ msgstr "Задержка модификатора"
 msgid "New macro"
 msgstr "Новый макрос"
 
-msgid "No macros yet. Click \"New macro\" to create the first one."
-msgstr "Нет ни одного макроса. Нажмите «Новый макрос», чтобы создать первый."
 
 msgid "No steps yet. Each step — one chord or action."
 msgstr "Пока нет шагов. Каждый шаг — сочетание клавиш или действие."
@@ -1036,8 +1034,6 @@ msgstr "Команды отключены в настройках."
 msgid "Save keymap changes before opening another keymap."
 msgstr "Сохраните изменения Keymap перед переходом к другому Keymap."
 
-msgid "Layer not found"
-msgstr "Слой не найден"
 
 msgid "Create new layer…"
 msgstr "Создать слой…"
@@ -2847,3 +2843,15 @@ msgstr "В других мапперах и файле карты клавиш: 
 
 msgid "In other mappers and the config file: chord / combo (chordMs)."
 msgstr "В других мапперах и файле настроек: chord / combo (chordMs)."
+
+msgid "No rules yet"
+msgstr "Правил пока нет"
+
+msgid "Add a rule to remap a key on tap, hold, or double-tap."
+msgstr "Добавьте правило, чтобы переназначить клавишу при нажатии, удержании или двойном нажатии."
+
+msgid "No macros yet"
+msgstr "Макросов пока нет"
+
+msgid "Create a macro to replay a sequence of keys or actions."
+msgstr "Создайте макрос, чтобы воспроизводить последовательность клавиш или действий."

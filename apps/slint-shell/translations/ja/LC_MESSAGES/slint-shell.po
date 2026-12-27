@@ -676,8 +676,6 @@ msgstr "修飾子の遅延"
 msgid "New macro"
 msgstr "新しいマクロ"
 
-msgid "No macros yet. Click \"New macro\" to create the first one."
-msgstr "まだマクロはありません。 「新しいマクロ」をクリックして最初のマクロを作成します。"
 
 msgid "No steps yet. Each step — one chord or action."
 msgstr "まだステップはありません。各ステップはキーの組み合わせまたはアクション 1 つです。"
@@ -1041,8 +1039,6 @@ msgstr "コマンドは設定で無効になっています。"
 msgid "Save keymap changes before opening another keymap."
 msgstr "別の Keymap を開く前に Keymap の変更を保存してください。"
 
-msgid "Layer not found"
-msgstr "レイヤーが見つかりません"
 
 msgid "Create new layer…"
 msgstr "新しいレイヤーを作成…"
@@ -3017,3 +3013,15 @@ msgstr "他のマッパーやキーマップファイルでは: retro tap (retro
 
 msgid "In other mappers and the config file: chord / combo (chordMs)."
 msgstr "他のマッパーや設定ファイルでは: chord / combo (chordMs)。"
+
+msgid "No rules yet"
+msgstr "ルールがまだありません"
+
+msgid "Add a rule to remap a key on tap, hold, or double-tap."
+msgstr "タップ、長押し、またはダブルタップ時のキー割り当てを変更するルールを追加します。"
+
+msgid "No macros yet"
+msgstr "マクロがまだありません"
+
+msgid "Create a macro to replay a sequence of keys or actions."
+msgstr "キーやアクションの連続操作を再生するマクロを作成します。"

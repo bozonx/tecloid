@@ -551,7 +551,7 @@ component AutoRulesPanel inherits Card {
                         InfoTip { text: @tr("Rules are checked from top to bottom. The first enabled rule that matches applies."); }
                     }
                 }
-                VerticalLayout { alignment: center;
+                if KeymapLibrary.auto-rules.length > 0: VerticalLayout { alignment: center;
                     AddRuleButton { compact: true; }
                 }
             }

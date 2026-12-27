@@ -685,8 +685,6 @@ msgstr "Καθυστέρηση τροποποιητή"
 msgid "New macro"
 msgstr "Νέα μακροεντολή"
 
-msgid "No macros yet. Click \"New macro\" to create the first one."
-msgstr "Δεν υπάρχουν ακόμη μακροεντολές. Κάντε κλικ στο «Νέα μακροεντολή» για να δημιουργήσετε την πρώτη."
 
 msgid "No steps yet. Each step — one chord or action."
 msgstr "Δεν υπάρχουν ακόμη βήματα. Κάθε βήμα είναι ένας συνδυασμός πλήκτρων ή μια ενέργεια."
@@ -1057,8 +1055,6 @@ msgstr "Οι εντολές είναι απενεργοποιημένες στι
 msgid "Save keymap changes before opening another keymap."
 msgstr "Αποθηκεύστε τις αλλαγές της Keymap πριν ανοίξετε άλλη Keymap."
 
-msgid "Layer not found"
-msgstr "Το επίπεδο δεν βρέθηκε"
 
 msgid "Create new layer…"
 msgstr "Δημιουργία νέου επιπέδου…"
@@ -3063,3 +3059,15 @@ msgstr "Σε άλλους mappers και στο αρχείο χάρτη πλήκ
 
 msgid "In other mappers and the config file: chord / combo (chordMs)."
 msgstr "Σε άλλους mappers και στο αρχείο ρυθμίσεων: chord / combo (chordMs)."
+
+msgid "No rules yet"
+msgstr "Δεν υπάρχουν κανόνες ακόμα"
+
+msgid "Add a rule to remap a key on tap, hold, or double-tap."
+msgstr "Προσθέστε έναν κανόνα για να αντιστοιχίσετε ξανά ένα πλήκτρο σε πάτημα, κράτημα ή διπλό πάτημα."
+
+msgid "No macros yet"
+msgstr "Δεν υπάρχουν μακροεντολές ακόμα"
+
+msgid "Create a macro to replay a sequence of keys or actions."
+msgstr "Δημιουργήστε μια μακροεντολή για να αναπαράγετε μια ακολουθία πλήκτρων ή ενεργειών."

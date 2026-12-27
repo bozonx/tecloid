@@ -676,8 +676,6 @@ msgstr "보조 키 지연"
 msgid "New macro"
 msgstr "새 매크로"
 
-msgid "No macros yet. Click \"New macro\" to create the first one."
-msgstr "아직 매크로가 없습니다. 첫 번째 매크로를 만들려면 “새 매크로”를 클릭하세요."
 
 msgid "No steps yet. Each step — one chord or action."
 msgstr "아직 단계가 없습니다. 각 단계는 하나의 키 조합 또는 동작입니다."
@@ -1038,8 +1036,6 @@ msgstr "설정에서 명령이 비활성화되어 있습니다."
 msgid "Save keymap changes before opening another keymap."
 msgstr "다른 Keymap을 열기 전에 Keymap 변경 사항을 저장하세요."
 
-msgid "Layer not found"
-msgstr "레이어를 찾을 수 없습니다"
 
 msgid "Create new layer…"
 msgstr "새 레이어 만들기…"
@@ -3005,3 +3001,15 @@ msgstr "다른 매퍼 및 키맵 파일에서는: retro tap (retroTap)."
 
 msgid "In other mappers and the config file: chord / combo (chordMs)."
 msgstr "다른 매퍼 및 설정 파일에서는: chord / combo (chordMs)."
+
+msgid "No rules yet"
+msgstr "아직 규칙이 없습니다"
+
+msgid "Add a rule to remap a key on tap, hold, or double-tap."
+msgstr "탭, 길게 누르기 또는 두 번 탭할 때 키를 다시 매핑하는 규칙을 추가하세요."
+
+msgid "No macros yet"
+msgstr "아직 매크로가 없습니다"
+
+msgid "Create a macro to replay a sequence of keys or actions."
+msgstr "키 또는 동작 시퀀스를 재생하는 매크로를 만드세요."

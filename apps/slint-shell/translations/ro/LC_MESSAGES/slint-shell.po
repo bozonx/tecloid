@@ -685,8 +685,6 @@ msgstr "Întârziere modificator"
 msgid "New macro"
 msgstr "Macro nou"
 
-msgid "No macros yet. Click \"New macro\" to create the first one."
-msgstr "Încă nu există macro-uri. Faceți clic pe „Macro nou” pentru a-l crea pe primul."
 
 msgid "No steps yet. Each step — one chord or action."
 msgstr "Încă nu există pași. Fiecare pas este o combinație de taste sau o acțiune."
@@ -1061,8 +1059,6 @@ msgstr "Comenzile sunt dezactivate în Setări."
 msgid "Save keymap changes before opening another keymap."
 msgstr "Salvați modificările Keymap-ului înainte de a deschide alt Keymap."
 
-msgid "Layer not found"
-msgstr "Stratul nu a fost găsit"
 
 msgid "Create new layer…"
 msgstr "Creează un strat nou…"
@@ -3086,3 +3082,15 @@ msgstr "În alte aplicații de mapare și în fișierul hărții de taste: retro
 
 msgid "In other mappers and the config file: chord / combo (chordMs)."
 msgstr "În alte aplicații de mapare și în fișierul de configurare: chord / combo (chordMs)."
+
+msgid "No rules yet"
+msgstr "Încă nu există reguli"
+
+msgid "Add a rule to remap a key on tap, hold, or double-tap."
+msgstr "Adaugă o regulă pentru a remapa o tastă la apăsare scurtă, menținere sau apăsare dublă."
+
+msgid "No macros yet"
+msgstr "Încă nu există macrocomenzi"
+
+msgid "Create a macro to replay a sequence of keys or actions."
+msgstr "Creează o macrocomandă pentru a reda o secvență de taste sau acțiuni."

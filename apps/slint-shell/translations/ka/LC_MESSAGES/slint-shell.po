@@ -683,8 +683,6 @@ msgstr "მოდიფიკატორის დაყოვნება"
 msgid "New macro"
 msgstr "ახალი მაკრო"
 
-msgid "No macros yet. Click \"New macro\" to create the first one."
-msgstr "მაკროები ჯერ არ არის. პირველის შესაქმნელად დააწკაპუნეთ „ახალი მაკრო“-ზე."
 
 msgid "No steps yet. Each step — one chord or action."
 msgstr "ნაბიჯები ჯერ არ არის. თითოეული ნაბიჯი არის ერთი კლავიშთა კომბინაცია ან მოქმედება."
@@ -1053,8 +1051,6 @@ msgstr "ბრძანებები გამორთულია პარ�
 msgid "Save keymap changes before opening another keymap."
 msgstr "სხვა Keymap-ის გახსნამდე შეინახეთ Keymap-ის ცვლილებები."
 
-msgid "Layer not found"
-msgstr "ფენა ვერ მოიძებნა"
 
 msgid "Create new layer…"
 msgstr "ახალი ფენის შექმნა…"
@@ -3040,3 +3036,15 @@ msgstr "სხვა მეპერებში და კლავიშებ
 
 msgid "In other mappers and the config file: chord / combo (chordMs)."
 msgstr "სხვა მეპერებში და კონფიგურაციის ფაილში: chord / combo (chordMs)."
+
+msgid "No rules yet"
+msgstr "წესები ჯერ არ არის"
+
+msgid "Add a rule to remap a key on tap, hold, or double-tap."
+msgstr "დაამატეთ წესი კლავიშის გადასანაწილებლად დაჭერაზე, დაყოვნებაზე ან ორმაგ დაჭერაზე."
+
+msgid "No macros yet"
+msgstr "მაკროსები ჯერ არ არის"
+
+msgid "Create a macro to replay a sequence of keys or actions."
+msgstr "შექმენით მაკროსი კლავიშების ან მოქმედებების თანმიმდევრობის გასამეორებლად."

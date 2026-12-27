@@ -684,8 +684,6 @@ msgstr "Modifikatorverzögerung"
 msgid "New macro"
 msgstr "Neues Makro"
 
-msgid "No macros yet. Click \"New macro\" to create the first one."
-msgstr ""
 "Noch keine Makros. Klicken Sie auf „Neues Makro“, um das erste zu erstellen."
 
 msgid "No steps yet. Each step — one chord or action."
@@ -1061,8 +1059,6 @@ msgstr "Befehle sind in den Einstellungen deaktiviert."
 msgid "Save keymap changes before opening another keymap."
 msgstr "Speichern Sie die Änderungen an der Keymap, bevor Sie eine andere Keymap öffnen."
 
-msgid "Layer not found"
-msgstr "Ebene nicht gefunden"
 
 msgid "Create new layer…"
 msgstr "Neue Ebene erstellen…"
@@ -3095,3 +3091,15 @@ msgstr "In anderen Mappern und in der Keymap-Datei: retro tap (retroTap)."
 
 msgid "In other mappers and the config file: chord / combo (chordMs)."
 msgstr "In anderen Mappern und in der Konfigurationsdatei: chord / combo (chordMs)."
+
+msgid "No rules yet"
+msgstr "Noch keine Regeln"
+
+msgid "Add a rule to remap a key on tap, hold, or double-tap."
+msgstr "Fügen Sie eine Regel hinzu, um eine Taste beim Tippen, Halten oder Doppeltippen neu zuzuweisen."
+
+msgid "No macros yet"
+msgstr "Noch keine Makros"
+
+msgid "Create a macro to replay a sequence of keys or actions."
+msgstr "Erstellen Sie ein Makro, um eine Abfolge von Tasten oder Aktionen abzuspielen."

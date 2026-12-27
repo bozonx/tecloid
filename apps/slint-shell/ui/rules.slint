@@ -11,7 +11,7 @@ import { ActionPicker } from "action-picker.slint";
 import { CategoryIcon } from "action-controls.slint";
 import { ConditionsForm, ConditionChoices } from "conditions.slint";
 import { DragDrop, DragGroups, DragHandle, DropMarker } from "reorder.slint";
-import { CardHeader, ResettableField, IconButton, ConfirmDialog, DialogFrame, InfoTip, Badge, SelectField, NumericInput, FormLabel, FormField, ButtonGroup, Divider, MenuSurface, MenuItem as DropdownMenuItem, MenuLabel, PageLayout, PageHeader, FieldButton } from "controls.slint";
+import { CardHeader, ResettableField, IconButton, ConfirmDialog, DialogFrame, InfoTip, Badge, SelectField, NumericInput, FormLabel, FormField, ButtonGroup, Divider, MenuSurface, MenuItem as DropdownMenuItem, MenuLabel, PageLayout, PageHeader, FieldButton, EmptyCard } from "controls.slint";
 import { Theme } from "theme.slint";
 import { Locale, Message } from "i18n.slint";
 import { RuleDialog, HoldBehavior, GameCondition, PickerCategory, HoldDetection } from "types.slint";
@@ -298,7 +298,7 @@ component HoldField inherits VerticalLayout {
                                         if RulesEditor.dialog == RuleDialog.none { field-focus.focus(); menu.close(); }
                                     }
                                 }
-                                if root.count == 0: DropdownMenuItem { text: @tr("Layer not found"); enabled: false; }
+                                if root.count == 0: DropdownMenuItem { text: @tr("No layers yet"); enabled: false; }
                             }
                         }
                         Button { text: RulesEditor.dialog-value == "" ? @tr("Create new layer…") : @tr("Create “{}”", RulesEditor.dialog-value); clicked => { root.creating = true; RulesEditor.new-layer-name = RulesEditor.dialog-value; } }
@@ -351,6 +351,15 @@ export component RulesPage inherits PageLayout {
     }
     rule-scroll := ScrollView { viewport-width: self.visible-width; drag-scroll: true; vertical-stretch: 1;
         PageContent { width: rule-scroll.visible-width; spacing: Theme.space-m-plus; alignment: start;
+            if RulesEditor.rows.length == 0: EmptyCard {
+                title: @tr("No rules yet");
+                description: @tr("Add a rule to remap a key on tap, hold, or double-tap.");
+                HorizontalLayout {
+                    padding-top: Theme.space-m;
+                    alignment: start;
+                    Button { text: @tr("Add rule"); primary: true; icon: @image-url("icons/plus.svg"); colorize-icon: true; clicked => { RulesEditor.add(); rule-scroll.viewport-y = 0px; } }
+                }
+            }
             for rule[index] in RulesEditor.rows: Rectangle {
                 accessible-role: groupbox;
                 accessible-label: @tr("Rule {}", index + 1) + ": " + rule.key;

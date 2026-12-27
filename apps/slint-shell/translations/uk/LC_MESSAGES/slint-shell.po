@@ -684,8 +684,6 @@ msgstr "Затримка модифікатора"
 msgid "New macro"
 msgstr "Новий макрос"
 
-msgid "No macros yet. Click \"New macro\" to create the first one."
-msgstr "Ще немає макросів. Натисніть «Новий макрос», щоб створити перший."
 
 msgid "No steps yet. Each step — one chord or action."
 msgstr "Ще немає кроків. Кожен крок — одна комбінація клавіш або дія."
@@ -1059,8 +1057,6 @@ msgstr "Команди вимкнено в налаштуваннях."
 msgid "Save keymap changes before opening another keymap."
 msgstr "Збережіть зміни Keymap, перш ніж відкривати інший Keymap."
 
-msgid "Layer not found"
-msgstr "Шар не знайдено"
 
 msgid "Create new layer…"
 msgstr "Створити новий шар…"
@@ -3071,3 +3067,15 @@ msgstr "В інших маперах і файлі карти клавіш: retr
 
 msgid "In other mappers and the config file: chord / combo (chordMs)."
 msgstr "В інших маперах і файлі налаштувань: chord / combo (chordMs)."
+
+msgid "No rules yet"
+msgstr "Правил поки немає"
+
+msgid "Add a rule to remap a key on tap, hold, or double-tap."
+msgstr "Додайте правило, щоб перепризначити клавішу при натисканні, утриманні або подвійному натисканні."
+
+msgid "No macros yet"
+msgstr "Макросів поки немає"
+
+msgid "Create a macro to replay a sequence of keys or actions."
+msgstr "Створіть макрос, щоб відтворювати послідовність клавіш або дій."

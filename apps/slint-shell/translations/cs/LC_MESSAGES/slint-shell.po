@@ -684,8 +684,6 @@ msgstr "Zpoždění modifikátoru"
 msgid "New macro"
 msgstr "Nové makro"
 
-msgid "No macros yet. Click \"New macro\" to create the first one."
-msgstr "Zatím žádná makra. Klikněte na „Nové makro“ a vytvořte první."
 
 msgid "No steps yet. Each step — one chord or action."
 msgstr "Zatím žádné kroky. Každý krok je jedna klávesová zkratka nebo akce."
@@ -1058,8 +1056,6 @@ msgstr "Příkazy jsou zakázány v Nastavení."
 msgid "Save keymap changes before opening another keymap."
 msgstr "Před otevřením jiného Keymapu uložte změny v Keymapu."
 
-msgid "Layer not found"
-msgstr "Vrstva nenalezena"
 
 msgid "Create new layer…"
 msgstr "Vytvořit novou vrstvu…"
@@ -3055,3 +3051,15 @@ msgstr "V jiných mapperech a souboru mapy kláves: retro tap (retroTap)."
 
 msgid "In other mappers and the config file: chord / combo (chordMs)."
 msgstr "V jiných mapperech a konfiguračním souboru: chord / combo (chordMs)."
+
+msgid "No rules yet"
+msgstr "Zatím žádná pravidla"
+
+msgid "Add a rule to remap a key on tap, hold, or double-tap."
+msgstr "Přidejte pravidlo pro přemapování klávesy při stisknutí, podržení nebo dvojitém stisknutí."
+
+msgid "No macros yet"
+msgstr "Zatím žádná makra"
+
+msgid "Create a macro to replay a sequence of keys or actions."
+msgstr "Vytvořte makro pro přehrání posloupnosti kláves nebo akcí."
