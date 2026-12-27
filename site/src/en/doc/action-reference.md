@@ -156,7 +156,7 @@ Unlike raw shortcuts such as `ControlLeft+KeyC`, system actions fall into three 
 
 #### Text navigation and window switching
 
-`sys:moveWordLeft/Right`, `sys:selectWordLeft/Right`, `sys:deleteWordBackward/Forward`, `sys:moveToLineStart/End`, `sys:selectToLineStart/End`, `sys:moveToDocumentStart/End`, and `sys:switchWindow` resolve to OS-standard chords (such as `Ctrl+ArrowLeft` or `Alt+Tab`). They are compiled like ordinary key chords, so `holdModifiers` works with them — for example, `sys:switchWindow` keeps `Alt` held while the layer modifier stays pressed, and repeating `sys:moveWordLeft` keeps `Ctrl` held.
+`sys:moveWordLeft/Right`, `sys:selectWordLeft/Right`, `sys:deleteWordBackward/Forward`, `sys:moveToLineStart/End`, `sys:selectToLineStart/End`, `sys:moveToDocumentStart/End`, and `sys:switchWindow` resolve to OS-standard chords (such as `Ctrl+ArrowLeft` or `Alt+Tab`). Because they work like ordinary key chords, the **[Hold modifiers](./layers#hold-modifiers)** (`holdModifiers`) option is available for them: when enabled on a layer key, the chord's modifier stays held while you hold the layer trigger — for example, `sys:switchWindow` keeps `Alt` held so you can cycle through windows with repeated presses, just like regular `Alt+Tab`.
 
 #### Window manager and desktop actions
 

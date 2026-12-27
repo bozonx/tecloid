@@ -151,7 +151,7 @@ description: Полный список встроенных макросов, д
 
 #### Навигация по тексту и переключение окон
 
-Действия `sys:moveWordLeft/Right`, `sys:selectWordLeft/Right`, `sys:deleteWordBackward/Forward`, `sys:moveToLineStart/End`, `sys:selectToLineStart/End`, `sys:moveToDocumentStart/End` и `sys:switchWindow` переводятся в стандартные для ОС сочетания клавиш (например, `Ctrl+ArrowLeft` или `Alt+Tab`). Они вызываются как обычные сочетания клавиш, поэтому с ними работает удержание модификаторов (`holdModifiers`) — например, `sys:switchWindow` удерживает `Alt`, пока зажат модификатор слоя, а повтор `sys:moveWordLeft` удерживает `Ctrl`.
+Действия `sys:moveWordLeft/Right`, `sys:selectWordLeft/Right`, `sys:deleteWordBackward/Forward`, `sys:moveToLineStart/End`, `sys:selectToLineStart/End`, `sys:moveToDocumentStart/End` и `sys:switchWindow` переводятся в стандартные для ОС сочетания клавиш (например, `Ctrl+ArrowLeft` или `Alt+Tab`). Поскольку они работают как обычные сочетания клавиш, для них доступна опция **[Удерживать модификаторы](./layers#hold-modifiers)** (`holdModifiers`): если включить её для клавиши слоя, модификатор сочетания останется зажатым, пока вы удерживаете триггер слоя — например, `sys:switchWindow` будет держать `Alt`, позволяя листать окна повторными нажатиями, как при обычном `Alt+Tab`.
 
 #### Действия оконного менеджера и рабочего окружения
 
