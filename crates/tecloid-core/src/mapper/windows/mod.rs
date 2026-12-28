@@ -576,14 +576,6 @@ impl EventSink for InjectSink {
         std::mem::replace(&mut self.last_ok, true)
     }
 
-    fn mask_modifier_release(&mut self) -> Result<(), String> {
-        if let Err(error) = input::mask_modifier_release() {
-            self.last_ok = false;
-            report_action_failure(error);
-        }
-        Ok(())
-    }
-
     fn scroll(&mut self, delta: i16, horizontal: bool) -> Result<(), String> {
         if let Err(error) = input::send(&[input::scroll(delta, horizontal)]) {
             report_action_failure(error);

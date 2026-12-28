@@ -662,11 +662,6 @@ pub(super) trait EventSink {
     fn take_injection_ok(&mut self) -> bool {
         true
     }
-    /// Suppress Start-menu / menu-bar activation before temporarily releasing
-    /// a held `Meta` or `Alt` modifier (used on Windows).
-    fn mask_modifier_release(&mut self) -> Result<(), String> {
-        Ok(())
-    }
     #[cfg(target_os = "linux")]
     fn physical_input(&mut self, _key: KeyCode, _source: Option<usize>) {}
     #[cfg(target_os = "linux")]
@@ -1259,38 +1254,13 @@ pub(super) fn flush_out_tracked<S: EventSink, E: SideEffects>(
                 let is_meta = |k: KeyCode| {
                     matches!(k, KeyCode::KEY_LEFTMETA | KeyCode::KEY_RIGHTMETA)
                 };
-                let wants_ctrl = ks.mods.iter().copied().any(is_ctrl);
-                let wants_shift = ks.mods.iter().copied().any(is_shift);
-                let wants_alt = ks.mods.iter().copied().any(is_alt);
-                let wants_meta = ks.mods.iter().copied().any(is_meta);
                 let held_ctrl = held.iter().copied().any(is_ctrl);
                 let held_shift = held.iter().copied().any(is_shift);
                 let held_alt = held.iter().copied().any(is_alt);
                 let held_meta = held.iter().copied().any(is_meta);
-                // Temporarily release held modifiers that the resolved edit
-                // shortcut does not want (e.g. held Shift must not turn
-                // sys:undo into Ctrl+Shift+Z, and held Alt/Meta must not turn
-                // sys:copy into Alt+Ctrl+C).
-                let suppressed: Vec<KeyCode> = held
-                    .iter()
-                    .copied()
-                    .filter(|&m| {
-                        (!wants_ctrl && is_ctrl(m))
-                            || (!wants_shift && is_shift(m))
-                            || (!wants_alt && is_alt(m))
-                            || (!wants_meta && is_meta(m))
-                    })
-                    .collect();
-                if !suppressed.is_empty() {
-                    if suppressed.iter().copied().any(|m| is_alt(m) || is_meta(m)) {
-                        sink.mask_modifier_release()?;
-                        all_ok &= sink.take_injection_ok();
-                    }
-                    let release: Vec<_> = suppressed.iter().map(|&m| (m, false)).collect();
-                    sink.emit(&release)?;
-                    all_ok &= sink.take_injection_ok();
-                    effects.sleep(KEY_TAP_GAP);
-                }
+                // Keep any other held modifiers pressed so edit commands combine
+                // with them like regular chords (e.g. Shift + sys:paste ->
+                // Ctrl+Shift+V), while deduplicating left/right pairs.
                 ks.mods.retain(|&m| {
                     !(is_ctrl(m) && held_ctrl)
                         && !(is_shift(m) && held_shift)
@@ -1300,12 +1270,6 @@ pub(super) fn flush_out_tracked<S: EventSink, E: SideEffects>(
                 emit_stroke_tap(sink, effects, &ks, mod_delay)?;
                 let ok = sink.take_injection_ok();
                 all_ok &= ok;
-                if !suppressed.is_empty() {
-                    effects.sleep(KEY_TAP_GAP);
-                    let restore: Vec<_> = suppressed.iter().map(|&m| (m, true)).collect();
-                    sink.emit(&restore)?;
-                    all_ok &= sink.take_injection_ok();
-                }
                 if ok && command == super::shortcuts::EditCommand::Copy {
                     effects.copy_command_sent();
                 }
@@ -1352,17 +1316,11 @@ mod tests {
         batches: Vec<Vec<(u16, i32)>>,
         fail_after: Option<usize>,
         reject_injection: bool,
-        masked_releases: usize,
     }
 
     impl EventSink for FakeSink {
         fn take_injection_ok(&mut self) -> bool {
             !self.reject_injection
-        }
-
-        fn mask_modifier_release(&mut self) -> Result<(), String> {
-            self.masked_releases += 1;
-            Ok(())
         }
 
         fn emit(&mut self, events: &[(KeyCode, bool)]) -> Result<(), String> {
@@ -3478,7 +3436,7 @@ mod tests {
     }
 
     #[test]
-    fn edit_shortcut_suppresses_unwanted_held_shift_and_respects_right_ctrl() {
+    fn edit_shortcut_preserves_held_shift_and_respects_right_ctrl() {
         let mut sink = FakeSink::default();
         let mut effects = FakeEffects::default();
         // Use a Ctrl-only command that does not depend on the focused window
@@ -3490,21 +3448,19 @@ mod tests {
         }];
         flush_out_with(&mut sink, &mut effects, &mut buf).unwrap();
         let events: Vec<_> = sink.batches.iter().flat_map(|b| key_events(b)).collect();
-        // Held Shift is released before the shortcut and restored afterwards,
+        // Held Shift must stay down so combinations like Shift + sys:paste work,
         // and RightCtrl satisfies Ctrl without pressing a duplicate LeftCtrl.
-        assert_eq!(events.first(), Some(&(KeyCode::KEY_LEFTSHIFT.code(), 0)));
-        assert_eq!(events.last(), Some(&(KeyCode::KEY_LEFTSHIFT.code(), 1)));
-        assert!(
-            !events
-                .iter()
-                .any(|&(code, _)| code == KeyCode::KEY_LEFTCTRL.code()),
-            "should not press LeftCtrl while RightCtrl is held: {events:?}"
+        assert_eq!(
+            events,
+            vec![
+                (KeyCode::KEY_MINUS.code(), 1),
+                (KeyCode::KEY_MINUS.code(), 0),
+            ]
         );
-        assert_eq!(sink.masked_releases, 0);
     }
 
     #[test]
-    fn edit_shortcut_suppresses_unwanted_held_alt_and_meta() {
+    fn edit_shortcut_preserves_held_alt_and_meta_and_presses_missing_ctrl() {
         let mut sink = FakeSink::default();
         let mut effects = FakeEffects::default();
         let mut buf = vec![EngineOutput::EditShortcut {
@@ -3514,21 +3470,15 @@ mod tests {
         }];
         flush_out_with(&mut sink, &mut effects, &mut buf).unwrap();
         let events: Vec<_> = sink.batches.iter().flat_map(|b| key_events(b)).collect();
-        // Alt and Meta are masked and released before Ctrl+- and restored afterwards.
-        assert_eq!(sink.masked_releases, 1);
+        // Held Alt and Meta stay down; only the missing LeftCtrl is tapped around the key.
         assert_eq!(
-            &events[..2],
-            &[(KeyCode::KEY_LEFTALT.code(), 0), (KeyCode::KEY_LEFTMETA.code(), 0)]
-        );
-        assert_eq!(
-            &events[events.len() - 2..],
-            &[(KeyCode::KEY_LEFTALT.code(), 1), (KeyCode::KEY_LEFTMETA.code(), 1)]
-        );
-        assert!(
-            events
-                .iter()
-                .any(|&(code, val)| code == KeyCode::KEY_LEFTCTRL.code() && val == 1),
-            "should press LeftCtrl: {events:?}"
+            events,
+            vec![
+                (KeyCode::KEY_LEFTCTRL.code(), 1),
+                (KeyCode::KEY_MINUS.code(), 1),
+                (KeyCode::KEY_MINUS.code(), 0),
+                (KeyCode::KEY_LEFTCTRL.code(), 0),
+            ]
         );
     }
 }

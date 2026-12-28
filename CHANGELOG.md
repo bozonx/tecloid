@@ -6,6 +6,8 @@ New entries go under `[Unreleased]`; `cargo release` turns it into a dated versi
 
 ## [Unreleased]
 
+- Fixed `sys:` edit shortcuts (`sys:paste`, `sys:save`, `sys:find`, etc.) to preserve held modifiers instead of temporarily releasing them, restoring combinations such as `Shift` + `sys:paste` (paste without formatting) while still deduplicating left/right modifiers.
+
 ## [0.8.1] - 2026-12-27
 
 - Added keyboard tab switching (`Ctrl+Tab` / `Ctrl+Shift+Tab` and `Ctrl+PageDown` / `Ctrl+PageUp`) for keymap editor tabs (Rules, Layers, Emoji, Quick actions), matching `sys:nextTab` and `sys:previousTab`.
