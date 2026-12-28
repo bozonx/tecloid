@@ -1296,13 +1296,13 @@ fn mapper_e2e_copy_delays_subsequent_paste_and_emits_copy_event() {
         json!({
             "settings": { "defaultMacroModifierDelayMs": 0 },
             "rules": [
-                { "key": "KeyA", "tapAction": "Ctrl+KeyC" },
-                { "key": "KeyB", "tapAction": "Ctrl+KeyV" }
+                { "key": "KeyA", "tapAction": "sys:copy" },
+                { "key": "KeyB", "tapAction": "sys:paste" }
             ]
         }),
     );
 
-    // Send Copy followed immediately by Paste. With no focused app writing to
+    // Send sys:copy immediately followed by sys:paste. With no app writing to
     // the clipboard, Paste must still wait behind Copy instead of overtaking it.
     keyboard.tap(KeyCode::KEY_A);
     keyboard.tap(KeyCode::KEY_B);
