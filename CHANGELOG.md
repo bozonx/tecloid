@@ -6,6 +6,7 @@ New entries go under `[Unreleased]`; `cargo release` turns it into a dated versi
 
 ## [Unreleased]
 
+- Changed post-copy/cut clipboard waiting to apply only after `sys:copy` / `sys:cut`: outside macros only Tecloid wrappers wait (`sys:` focus/window/desktop/tab actions and `sys:paste`, `kde:`, `xdg:`, `cmd:`, `app:`, and clipboard-backed `text:`), and inside macros any subsequent step except `pause:` waits. Raw keyboard shortcuts (`Ctrl+C`, `Ctrl+V`, `Ctrl+W`, `Ctrl+Tab`, `Alt+Tab`, etc.) and ordinary typing are no longer intercepted or delayed.
 - Fixed `sys:` edit shortcuts (`sys:paste`, `sys:save`, `sys:find`, etc.) to preserve held modifiers instead of temporarily releasing them, restoring combinations such as `Shift` + `sys:paste` (paste without formatting) while still deduplicating left/right modifiers.
 
 ## [0.8.1] - 2026-12-27

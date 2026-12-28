@@ -207,7 +207,7 @@ impl Engine {
                     .filter(|(key, (deadline, _))| !self.timer_blocked(**key, *deadline))
                     .map(|(_, (deadline, _))| deadline.saturating_duration_since(now)),
             )
-            .chain(self.runner.next_deadline(&self.virt, now))
+            .chain(self.runner.next_deadline(now))
             .chain(
                 self.trigger_chord_deadline()
                     .map(|deadline| deadline.saturating_duration_since(now)),
@@ -217,11 +217,6 @@ impl Engine {
                     .map(|deadline| deadline.saturating_duration_since(now)),
             )
             .min()
-    }
-
-    /// Modifiers currently held down on the virtual device.
-    pub(super) fn held_modifiers(&self) -> Vec<KeyCode> {
-        self.virt.held_modifiers()
     }
 
     /// True while a macro plays or runs wait behind it.
@@ -241,7 +236,7 @@ impl Engine {
 
     /// True while a running macro is paused before a step that waits for Copy/Cut.
     pub fn macro_waiting_for_copy(&self) -> bool {
-        self.runner.waiting_for_copy(&self.virt)
+        self.runner.waiting_for_copy()
     }
 
     /// Tick pending state machines. Commits holds whose decision window
@@ -611,7 +606,7 @@ impl Engine {
                 Some((layer_id, def)) => {
                     self.layers.top_presses += 1;
                     match def {
-                    CompiledAction::Stroke(ks)
+                    CompiledAction::Stroke { ks, waits_for_copy }
                         if !ks.mods.is_empty()
                             && self
                                 .keymap
@@ -619,10 +614,10 @@ impl Engine {
                                 .get(&layer_id)
                                 .is_some_and(|keys| keys.contains(&key)) =>
                     {
-                        self.press_holding_mods(&layer_id, key, ks, out);
+                        self.press_holding_mods(&layer_id, key, ks, waits_for_copy, out);
                     }
-                    CompiledAction::Stroke(ks) => {
-                        self.emit_stroke_press(key, ks, out);
+                    CompiledAction::Stroke { ks, waits_for_copy } => {
+                        self.emit_stroke_press(key, ks, waits_for_copy, out);
                     }
                     CompiledAction::Literal(text) => {
                         out.push(EngineOutput::Literal(text));
@@ -752,7 +747,13 @@ impl Engine {
     /// Press a resolved keystroke and remember it so the matching
     /// release event (on physical key up) can emit the correct virtual
     /// key-up + mod-release.
-    fn emit_stroke_press(&mut self, physical: KeyCode, ks: Keystroke, out: &mut Vec<EngineOutput>) {
+    fn emit_stroke_press(
+        &mut self,
+        physical: KeyCode,
+        ks: Keystroke,
+        waits_for_copy: bool,
+        out: &mut Vec<EngineOutput>,
+    ) {
         // Modifiers already down are not pressed again (and skip the delay);
         // the refcount still covers them so the release stays balanced.
         let press = Keystroke {
@@ -765,6 +766,7 @@ impl Engine {
         out.push(EngineOutput::ChordPress {
             ks: press,
             mod_delay: self.keymap.default_mod_delay,
+            waits_for_copy,
         });
         self.virt.emitted.insert(physical, ks);
     }
@@ -779,6 +781,7 @@ impl Engine {
         layer_id: &str,
         physical: KeyCode,
         ks: Keystroke,
+        waits_for_copy: bool,
         out: &mut Vec<EngineOutput>,
     ) {
         let Some(trigger) = self
@@ -787,7 +790,7 @@ impl Engine {
             .get_mut(layer_id)
             .and_then(|triggers| triggers.last_mut())
         else {
-            self.emit_stroke_press(physical, ks, out);
+            self.emit_stroke_press(physical, ks, waits_for_copy, out);
             return;
         };
         let previous = std::mem::replace(&mut trigger.held_mods, ks.mods.clone());
@@ -811,6 +814,7 @@ impl Engine {
                 key: ks.key,
             },
             mod_delay: self.keymap.default_mod_delay,
+            waits_for_copy,
         });
         self.virt.emitted.insert(
             physical,
@@ -983,7 +987,7 @@ impl Engine {
         out: &mut Vec<EngineOutput>,
     ) {
         match action {
-            Some(CompiledAction::Stroke(ks)) => {
+            Some(CompiledAction::Stroke { ks, waits_for_copy }) => {
                 if self.virt.is_held(ks.key) {
                     // A held modifier stays held: releasing it would break
                     // the hold; only the stroke's other modifiers are tapped.
@@ -1008,7 +1012,11 @@ impl Engine {
                         key: ks.key,
                     };
                     let key = ks.key;
-                    out.push(EngineOutput::Stroke { ks, mod_delay });
+                    out.push(EngineOutput::Stroke {
+                        ks,
+                        mod_delay,
+                        waits_for_copy: *waits_for_copy,
+                    });
                     // Still physically held by its owner: press it again so
                     // the app keeps seeing it down (and repeating).
                     out.push(EngineOutput::KeyRaw { key, down: true });
@@ -1021,7 +1029,11 @@ impl Engine {
                     mods: self.virt.mods_not_held(&ks.mods),
                     key: ks.key,
                 };
-                out.push(EngineOutput::Stroke { ks, mod_delay });
+                out.push(EngineOutput::Stroke {
+                    ks,
+                    mod_delay,
+                    waits_for_copy: *waits_for_copy,
+                });
             }
             Some(CompiledAction::Literal(text)) => out.push(EngineOutput::Literal(text.clone())),
             Some(CompiledAction::Macro(md)) => self.runner.run(md.clone(), now),
@@ -1053,6 +1065,7 @@ impl Engine {
                         key: physical,
                     },
                     mod_delay: self.keymap.default_mod_delay,
+                    waits_for_copy: false,
                 });
             }
             TapMode::NativeChord(keys) => {

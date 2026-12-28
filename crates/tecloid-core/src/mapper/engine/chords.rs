@@ -23,7 +23,7 @@ impl Engine {
                 let suppressed = self.chords.suppressed.remove(&owner).unwrap_or_default();
                 for (member, stroke) in &suppressed {
                     if self.physical_down.contains(member) {
-                        self.emit_stroke_press(*member, stroke.clone(), out);
+                        self.emit_stroke_press(*member, stroke.clone(), false, out);
                     }
                 }
                 self.release_emitted(key, out);
@@ -358,7 +358,7 @@ impl Engine {
                     mods: Vec::new(),
                     key: member,
                 });
-            self.emit_stroke_press(member, stroke, out);
+            self.emit_stroke_press(member, stroke, false, out);
         }
     }
 

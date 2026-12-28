@@ -224,7 +224,7 @@ impl SystemAction {
                 crate::config::app_action::AppAction::ShowMenu { .. }
                 | crate::config::app_action::AppAction::ShowAppWindow,
             ) => true,
-            Self::Keys(ks) => super::action::is_focus_switch_stroke(ks),
+            Self::Keys(_) => false, // Compiled to `CompiledAction::Stroke { waits_for_copy, .. }` in `builder.rs`.
             #[cfg(target_os = "linux")]
             Self::Dbus(call) => call.switches_focus(),
             #[cfg(target_os = "linux")]
@@ -256,6 +256,15 @@ impl SystemAction {
             _ => false,
         }
     }
+}
+
+/// Whether a `sys:` action that resolves to `SystemAction::Keys` can move focus
+/// away from the current window or read the clipboard.
+pub(super) fn keys_action_waits_for_copy(name: &str) -> bool {
+    matches!(
+        name,
+        "switchWindow" | "showClipboardHistory" | "showAppLauncher"
+    ) || name.starts_with("activateTaskManagerEntry")
 }
 
 /// Resolve a system-function id (e.g. "switchToDesktop3") into a concrete
@@ -602,10 +611,12 @@ mod tests {
             ] {
                 let action = super::resolve_for_desktop(id, &desktop)
                     .unwrap_or_else(|| panic!("{id} did not resolve on {desktop:?}"));
-                assert!(
-                    action.switches_focus(),
-                    "{id} on {desktop:?} should switch focus"
-                );
+                let waits = if matches!(action, SystemAction::Keys(_)) {
+                    super::keys_action_waits_for_copy(id)
+                } else {
+                    action.switches_focus()
+                };
+                assert!(waits, "{id} on {desktop:?} should wait after copy");
             }
             for id in ["maximizeWindow", "switchToKeyboardLayout1", "tileWindowLeft"] {
                 let action = super::resolve_for_desktop(id, &desktop)
@@ -686,6 +697,22 @@ mod linux_tests {
         };
         assert!(matches!(call.args.as_slice(), [DbusArg::Str(s)] if s == "activate task manager entry 10"));
         assert!(resolve_for_desktop("activateTaskManagerEntry11", &Desktop::Kde).is_none());
+    }
+
+    #[test]
+    fn keys_action_waits_for_copy_matches_focus_and_clipboard_wrappers() {
+        for id in [
+            "switchWindow",
+            "showClipboardHistory",
+            "showAppLauncher",
+            "activateTaskManagerEntry1",
+            "activateTaskManagerEntry10",
+        ] {
+            assert!(super::keys_action_waits_for_copy(id), "{id}");
+        }
+        for id in ["moveWordLeft", "tileWindowLeft", "moveToLineStart"] {
+            assert!(!super::keys_action_waits_for_copy(id), "{id}");
+        }
     }
 
     #[test]

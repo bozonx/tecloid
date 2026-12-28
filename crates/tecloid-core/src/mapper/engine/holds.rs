@@ -301,7 +301,7 @@ impl Engine {
                 let Some(action) = self.keymap.layer_maps.get(layer).and_then(|keys| keys.get(&event.key)) else {
                     return false;
                 };
-                let word_jump = matches!(action, CompiledAction::Stroke(ks)
+                let word_jump = matches!(action, CompiledAction::Stroke { ks, .. }
                     if matches!(ks.key, KeyCode::KEY_LEFT | KeyCode::KEY_RIGHT)
                     && ks.mods.as_slice() == [KeyCode::KEY_LEFTCTRL]);
                 let enough_overlap = overlap >= LAYER_CHORD_OVERLAP
@@ -467,7 +467,7 @@ impl Engine {
                 // Nothing — physical key is eaten.
             }
             HoldOutputMode::Keystroke(ks) => {
-                self.emit_stroke_press(key, ks.clone(), out);
+                self.emit_stroke_press(key, ks.clone(), false, out);
             }
         }
     }

@@ -36,17 +36,17 @@ const MACRO_TYPING_HOLD_MAX: Duration = Duration::from_millis(2000);
 /// How often the mapper loop checks whether held text has been typed.
 const TEXT_HOLD_POLL: Duration = Duration::from_millis(5);
 
-/// Longest time a focus-switching or clipboard-reading action waits after
-/// Copy/Cut finishes emitting when a live clipboard-owner watcher can release
-/// it early as soon as the app writes to the clipboard.
+/// Longest time a Tecloid action (or next macro step) waits after
+/// `sys:copy`/`sys:cut` finishes emitting when a live clipboard-owner watcher
+/// can release it early as soon as the app writes to the clipboard.
 const COPY_HOLD_MAX: Duration = Duration::from_millis(200);
 
-/// Fallback settle time after Copy/Cut finishes emitting when no live
-/// clipboard-owner watcher is available on the current desktop/session.
+/// Fallback settle time after `sys:copy`/`sys:cut` finishes emitting when no
+/// live clipboard-owner watcher is available on the current desktop/session.
 const COPY_HOLD_FALLBACK: Duration = Duration::from_millis(100);
 
 /// How often the mapper loop checks whether the clipboard owner changed while
-/// an action is held behind Copy/Cut.
+/// an action is held behind `sys:copy`/`sys:cut`.
 const COPY_HOLD_POLL: Duration = Duration::from_millis(5);
 
 /// Output that follows a popup-opening action, held until the popup has the
@@ -56,29 +56,29 @@ const COPY_HOLD_POLL: Duration = Duration::from_millis(5);
 /// Output that follows text is held until the text worker has typed it, so
 /// keys typed meanwhile land after the text instead of before it.
 ///
-/// Focus-switching and clipboard-reading actions (Paste, clipboard-backed text
-/// insertion, commands) that immediately follow Copy/Cut are held briefly until
-/// the clipboard owner changes (or the settle deadline passes), so the focused
-/// window finishes writing to the clipboard before losing focus or being read.
+/// Tecloid actions (`sys:` focus/tab switches and `sys:paste`, `kde:`, `xdg:`,
+/// `app:`, `cmd:`, clipboard-backed `text:`) that immediately follow
+/// `sys:copy`/`sys:cut` are held briefly until the clipboard owner changes (or
+/// the settle deadline passes), so the focused window finishes writing to the
+/// clipboard before losing focus or being read. Plain keyboard shortcuts are
+/// not delayed.
 ///
 /// Output of keys typed while a macro plays is held until the macro ends,
 /// so typing does not land between its steps.
 #[derive(Default)]
 pub(super) struct OutputHold {
     after_copy: Vec<EngineOutput>,
-    /// Set when a Copy/Cut shortcut is emitted; cleared once the clipboard
+    /// Set when `sys:copy`/`sys:cut` is emitted; cleared once the clipboard
     /// owner changes or the deadline passes.
     copy_until: Option<Instant>,
-    /// Clipboard owner generation at the time Copy/Cut was emitted; `None`
-    /// when no live clipboard watcher is available.
+    /// Clipboard owner generation at the time `sys:copy`/`sys:cut` was emitted;
+    /// `None` when no live clipboard watcher is available.
     copy_gen: Option<u64>,
-    /// Set when `gate_copy` armed a Copy/Cut in the current flush batch;
-    /// `finish_copy_emit` shifts `copy_until` to start after the synchronous
-    /// stroke finishes (or clears it if the OS rejected the injection).
+    /// Set when `gate_copy` armed a `sys:copy`/`sys:cut` in the current flush
+    /// batch; `finish_copy_emit` shifts `copy_until` to start after the
+    /// synchronous stroke finishes (or clears it if the OS rejected the
+    /// injection).
     copy_in_flight: bool,
-    /// Virtual modifiers currently held down as outputs leave `gate_copy`,
-    /// used to classify Copy/Cut/Paste/focus-switch chords within one batch.
-    emitted_mods: Vec<KeyCode>,
     held: Vec<EngineOutput>,
     until: Option<Instant>,
     released: bool,
@@ -116,7 +116,6 @@ impl OutputHold {
         self.copy_until = None;
         self.copy_gen = None;
         self.copy_in_flight = false;
-        self.emitted_mods.clear();
         self.held.clear();
         self.until = None;
         self.released = false;
@@ -264,7 +263,6 @@ impl OutputHold {
     /// Leave in `buf` only what may be emitted now. `text_pending` tells
     /// whether text sent to the text worker is still being typed;
     /// `clipboard_gen` is the live clipboard owner generation when available.
-    #[cfg(test)]
     pub(super) fn gate(
         &mut self,
         buf: &mut Vec<EngineOutput>,
@@ -272,18 +270,7 @@ impl OutputHold {
         text_pending: bool,
         clipboard_gen: Option<u64>,
     ) {
-        self.gate_with_mods(buf, now, text_pending, clipboard_gen, &[]);
-    }
-
-    pub(super) fn gate_with_mods(
-        &mut self,
-        buf: &mut Vec<EngineOutput>,
-        now: Instant,
-        text_pending: bool,
-        clipboard_gen: Option<u64>,
-        held_mods: &[KeyCode],
-    ) {
-        self.gate_copy(buf, now, clipboard_gen, held_mods);
+        self.gate_copy(buf, now, clipboard_gen);
         self.gate_popup(buf, now);
         self.gate_text(buf, now, text_pending);
     }
@@ -335,7 +322,6 @@ impl OutputHold {
         buf: &mut Vec<EngineOutput>,
         now: Instant,
         clipboard_gen: Option<u64>,
-        held_mods: &[KeyCode],
     ) {
         if self.is_copy_done(now, clipboard_gen)
             || (self.copy_until.is_none() && !self.after_copy.is_empty())
@@ -351,34 +337,21 @@ impl OutputHold {
         if !self.after_copy.is_empty() {
             let rest = std::mem::take(buf);
             self.hold_after_copy(buf, rest);
-            for out in buf.iter() {
-                apply_mod_transition(&mut self.emitted_mods, out);
-            }
             return;
-        }
-        let mut mods = self.emitted_mods.clone();
-        for &m in held_mods {
-            if !mods.contains(&m) && !buf.iter().any(|out| presses_modifier(out, m)) {
-                mods.push(m);
-            }
         }
         let mut split_at = None;
         for (index, out) in buf.iter().enumerate() {
-            if self.copy_until.is_some() && waits_for_copy(out, &mods) {
+            if self.copy_until.is_some() && waits_for_copy(out) {
                 split_at = Some(index);
                 break;
             }
-            if is_copy_or_cut_output(out, &mods) {
+            if is_copy_or_cut_output(out) {
                 self.arm_copy(now, clipboard_gen);
             }
-            apply_mod_transition(&mut mods, out);
         }
         if let Some(index) = split_at {
             let rest = buf.split_off(index);
             self.hold_after_copy(buf, rest);
-        }
-        for out in buf.iter() {
-            apply_mod_transition(&mut self.emitted_mods, out);
         }
     }
 
@@ -510,86 +483,21 @@ fn preserve_released_modifiers(held: &mut Vec<EngineOutput>, release: &EngineOut
     }
 }
 
-fn presses_modifier(out: &EngineOutput, key: KeyCode) -> bool {
-    match out {
-        EngineOutput::KeyRaw { key: k, down: true } => *k == key,
-        EngineOutput::ChordPress { ks, .. } => ks.key == key || ks.mods.contains(&key),
-        _ => false,
-    }
-}
-
-fn apply_mod_transition(mods: &mut Vec<KeyCode>, out: &EngineOutput) {
-    match out {
-        EngineOutput::KeyRaw { key, down: true } if is_modifier(*key) => {
-            if !mods.contains(key) {
-                mods.push(*key);
-            }
-        }
-        EngineOutput::KeyRaw { key, down: false } if is_modifier(*key) => {
-            mods.retain(|k| k != key);
-        }
-        EngineOutput::ChordPress { ks, .. } => {
-            for m in &ks.mods {
-                if !mods.contains(m) {
-                    mods.push(*m);
-                }
-            }
-            if is_modifier(ks.key) && !mods.contains(&ks.key) {
-                mods.push(ks.key);
-            }
-        }
-        EngineOutput::ChordRelease {
-            key,
-            mods: released,
+fn is_copy_or_cut_output(out: &EngineOutput) -> bool {
+    matches!(
+        out,
+        EngineOutput::EditShortcut {
+            command: super::shortcuts::EditCommand::Copy | super::shortcuts::EditCommand::Cut,
             ..
-        } => {
-            mods.retain(|k| k != key && !released.contains(k));
         }
-        EngineOutput::ReleaseMods(released) => {
-            mods.retain(|k| !released.contains(k));
-        }
-        _ => {}
-    }
+    )
 }
 
-fn is_copy_or_cut_output(out: &EngineOutput, held_mods: &[KeyCode]) -> bool {
-    match out {
-        EngineOutput::ClipboardWriteSent { .. } => true,
-        EngineOutput::EditShortcut { command, .. } => matches!(
-            command,
-            super::shortcuts::EditCommand::Copy | super::shortcuts::EditCommand::Cut
-        ),
-        EngineOutput::Stroke { ks, .. } | EngineOutput::ChordPress { ks, .. } => {
-            super::action::is_copy_stroke_with_held(ks, held_mods)
-                || super::action::is_cut_stroke_with_held(ks, held_mods)
-        }
-        EngineOutput::KeyRaw { key, down: true } => {
-            super::action::is_copy_stroke_with_held(
-                &Keystroke {
-                    mods: Vec::new(),
-                    key: *key,
-                },
-                held_mods,
-            ) || super::action::is_cut_stroke_with_held(
-                &Keystroke {
-                    mods: Vec::new(),
-                    key: *key,
-                },
-                held_mods,
-            )
-        }
-        _ => false,
-    }
-}
-
-/// Output that must wait for a preceding Copy/Cut to update the clipboard:
-/// focus-switching actions (so the source app does not lose focus mid-copy),
-/// tab close/switch shortcuts (so the source tab is not closed/unfocused
-/// mid-copy), Paste shortcuts (so the newly copied data is pasted instead of
-/// stale contents), shell commands (which may read the clipboard or switch
-/// focus), and clipboard-backed text insertion (which snapshots and restores
-/// the clipboard).
-fn waits_for_copy(out: &EngineOutput, held_mods: &[KeyCode]) -> bool {
+/// Output that must wait for a preceding `sys:copy`/`sys:cut` to update the
+/// clipboard: Tecloid focus/window/desktop/tab wrappers (`sys:`, `kde:`,
+/// `xdg:`, `app:`), `sys:paste`, shell commands (`cmd:`), and clipboard-backed
+/// text insertion (`text:`). Plain keyboard shortcuts are never delayed.
+fn waits_for_copy(out: &EngineOutput) -> bool {
     match out {
         EngineOutput::RunSystem(action) => action.switches_focus(),
         EngineOutput::RunCommand(_) | EngineOutput::RunMacroCommand(_, _) => true,
@@ -604,18 +512,8 @@ fn waits_for_copy(out: &EngineOutput, held_mods: &[KeyCode]) -> bool {
         EngineOutput::Literal(text) | EngineOutput::RunMacroText(text, _) => {
             crate::text_input::may_use_clipboard(text)
         }
-        EngineOutput::Stroke { ks, .. } | EngineOutput::ChordPress { ks, .. } => {
-            super::action::is_focus_switch_stroke_with_held(ks, held_mods)
-                || super::action::is_paste_stroke_with_held(ks, held_mods)
-        }
-        EngineOutput::KeyRaw { key, down: true } => {
-            let ks = Keystroke {
-                mods: Vec::new(),
-                key: *key,
-            };
-            super::action::is_focus_switch_stroke_with_held(&ks, held_mods)
-                || super::action::is_paste_stroke_with_held(&ks, held_mods)
-        }
+        EngineOutput::Stroke { waits_for_copy, .. }
+        | EngineOutput::ChordPress { waits_for_copy, .. } => *waits_for_copy,
         _ => false,
     }
 }
@@ -896,12 +794,11 @@ pub(super) fn process_iteration_with<D: LoopDriver, S: EventSink, E: SideEffects
                 #[cfg(target_os = "windows")]
                 DriverInput::Scroll { delta, horizontal, at } => {
                     engine.handle_scroll(at, out_buf);
-                    hold.gate_with_mods(
+                    hold.gate(
                         out_buf,
                         arrived,
                         effects.text_pending(),
                         effects.clipboard_generation(),
-                        &engine.held_modifiers(),
                     );
                     hold.flush_pointer_modifiers(out_buf);
                     let ok = flush_out_tracked(sink, effects, out_buf)?;
@@ -914,12 +811,11 @@ pub(super) fn process_iteration_with<D: LoopDriver, S: EventSink, E: SideEffects
                     if down {
                         engine.note_activity(at);
                     }
-                    hold.gate_with_mods(
+                    hold.gate(
                         out_buf,
                         arrived,
                         effects.text_pending(),
                         effects.clipboard_generation(),
-                        &engine.held_modifiers(),
                     );
                     hold.flush_pointer_modifiers(out_buf);
                     let ok = flush_out_tracked(sink, effects, out_buf)?;
@@ -959,12 +855,11 @@ pub(super) fn process_iteration_with<D: LoopDriver, S: EventSink, E: SideEffects
                         engine.note_activity(at);
                     }
                     // Deliver earlier modifiers/buttons before pointer movement.
-                    hold.gate_with_mods(
+                    hold.gate(
                         out_buf,
                         arrived,
                         effects.text_pending(),
                         effects.clipboard_generation(),
-                        &engine.held_modifiers(),
                     );
                     if scroll {
                         hold.flush_pointer_modifiers(out_buf);
@@ -983,23 +878,21 @@ pub(super) fn process_iteration_with<D: LoopDriver, S: EventSink, E: SideEffects
             if !click && out_buf[start..].iter().any(|event|
                 matches!(event, EngineOutput::RunSystem(action) if action.switches_layout()))
             {
-                hold.gate_with_mods(
+                hold.gate(
                     out_buf,
                     arrived,
                     effects.text_pending(),
                     effects.clipboard_generation(),
-                    &engine.held_modifiers(),
                 );
                 let ok = flush_out_tracked(sink, effects, out_buf)?;
                 hold.finish_copy_emit(driver.after_flush_now(arrived), ok);
             }
             if click {
-                hold.gate_with_mods(
+                hold.gate(
                     out_buf,
                     arrived,
                     effects.text_pending(),
                     effects.clipboard_generation(),
-                    &engine.held_modifiers(),
                 );
                 hold.flush_pointer_modifiers(out_buf);
                 let ok = flush_out_tracked(sink, effects, out_buf)?;
@@ -1017,12 +910,11 @@ pub(super) fn process_iteration_with<D: LoopDriver, S: EventSink, E: SideEffects
     engine.tick(tick_now, out_buf);
     hold.release_typed(out_buf, now, engine.macro_running());
     effects.held_layer_changed(engine.held_layer_state());
-    hold.gate_with_mods(
+    hold.gate(
         out_buf,
         now,
         effects.text_pending(),
         effects.clipboard_generation(),
-        &engine.held_modifiers(),
     );
     let ok = flush_out_tracked(sink, effects, out_buf)?;
     hold.finish_copy_emit(driver.after_flush_now(now), ok);
@@ -1176,7 +1068,7 @@ pub(super) fn flush_out_tracked<S: EventSink, E: SideEffects>(
                 }
                 events.push((key, down));
             }
-            EngineOutput::Stroke { ks, mod_delay } => {
+            EngineOutput::Stroke { ks, mod_delay, .. } => {
                 flush_events(sink, &mut events, &mut all_ok)?;
                 emit_stroke_tap(sink, effects, &ks, mod_delay)?;
                 let ok = sink.take_injection_ok();
@@ -1185,7 +1077,7 @@ pub(super) fn flush_out_tracked<S: EventSink, E: SideEffects>(
                     effects.copy_command_sent();
                 }
             }
-            EngineOutput::ChordPress { ks, mod_delay } => {
+            EngineOutput::ChordPress { ks, mod_delay, .. } => {
                 flush_events(sink, &mut events, &mut all_ok)?;
                 emit_chord_press(sink, effects, &ks, mod_delay)?;
                 let ok = sink.take_injection_ok();
@@ -1666,6 +1558,7 @@ mod tests {
                     key: KeyCode::KEY_C,
                 },
                 mod_delay: Duration::from_millis(2),
+                waits_for_copy: false,
             },
             EngineOutput::Literal("tail".into()),
             EngineOutput::RunSystem(SystemAction::AppEvent(
@@ -1732,6 +1625,7 @@ mod tests {
                     key: KeyCode::KEY_TAB,
                 },
                 mod_delay: Duration::from_millis(3),
+                waits_for_copy: false,
             },
             EngineOutput::ChordRelease {
                 key: KeyCode::KEY_TAB,
@@ -2073,10 +1967,12 @@ mod tests {
             EngineOutput::Stroke {
                 ks: ks.clone(),
                 mod_delay: long,
+                waits_for_copy: false,
             },
             EngineOutput::ChordPress {
                 ks,
                 mod_delay: long,
+                waits_for_copy: false,
             },
             EngineOutput::ChordRelease {
                 key: KeyCode::KEY_C,
@@ -2723,6 +2619,7 @@ mod tests {
                 EngineOutput::ChordPress {
                     ks: Keystroke { mods: vec![], key: KeyCode::KEY_LEFTCTRL },
                     mod_delay: Duration::ZERO,
+                    waits_for_copy: false,
                 },
             ]);
             let mut buf = vec![key(KeyCode::BTN_LEFT, true)];
@@ -2811,6 +2708,7 @@ mod tests {
                     key: KeyCode::KEY_C,
                 },
                 mod_delay: Duration::ZERO,
+                waits_for_copy: false,
             }]
         };
 
@@ -2871,6 +2769,7 @@ mod tests {
                 key: KeyCode::KEY_TAB,
             },
             mod_delay: Duration::ZERO,
+            waits_for_copy: true,
         };
 
         // Copy and window switch in the same batch: Copy goes out at once,
@@ -2950,6 +2849,7 @@ mod tests {
                 key: KeyCode::KEY_TAB,
             },
             mod_delay: Duration::ZERO,
+            waits_for_copy: true,
         };
 
         let mut buf = vec![copy, switch_window];
@@ -2981,6 +2881,7 @@ mod tests {
                 key: KeyCode::KEY_TAB,
             },
             mod_delay: Duration::ZERO,
+            waits_for_copy: true,
         };
 
         // Without a recent Copy/Cut, window switching passes immediately.
@@ -3076,43 +2977,7 @@ mod tests {
             }]
         ));
 
-        // Raw Ctrl+V after Copy waits too (including when Ctrl is already held).
-        let mut hold = OutputHold::default();
-        let mut buf = vec![
-            EngineOutput::KeyRaw {
-                key: KeyCode::KEY_C,
-                down: true,
-            },
-            EngineOutput::KeyRaw {
-                key: KeyCode::KEY_V,
-                down: true,
-            },
-        ];
-        hold.gate_with_mods(&mut buf, now, false, Some(20), &[KeyCode::KEY_LEFTCTRL]);
-        assert!(matches!(
-            buf.as_slice(),
-            [EngineOutput::KeyRaw {
-                key: KeyCode::KEY_C,
-                down: true
-            }]
-        ));
-        buf.clear();
-        hold.gate_with_mods(
-            &mut buf,
-            now + Duration::from_millis(10),
-            false,
-            Some(21),
-            &[KeyCode::KEY_LEFTCTRL],
-        );
-        assert!(matches!(
-            buf.as_slice(),
-            [EngineOutput::KeyRaw {
-                key: KeyCode::KEY_V,
-                down: true
-            }]
-        ));
-
-        // Macro command and clipboard-backed text wait; direct text modes pass.
+        // Clipboard-backed text and macro command wait; direct text modes pass.
         let mut hold = OutputHold::default();
         let long_text = EngineOutput::Literal("line1\nline2".into());
         let mut buf = vec![copy(), long_text];
@@ -3137,11 +3002,14 @@ mod tests {
             },
             crate::mapper::commands::MacroCommand::default(),
         );
-        let mut buf = vec![EngineOutput::ClipboardWriteSent { copy: true }, macro_cmd];
+        let mut buf = vec![copy(), macro_cmd];
         hold.gate(&mut buf, now, false, Some(40));
         assert!(matches!(
             buf.as_slice(),
-            [EngineOutput::ClipboardWriteSent { copy: true }]
+            [EngineOutput::EditShortcut {
+                command: super::super::shortcuts::EditCommand::Copy,
+                ..
+            }]
         ));
         buf.clear();
         hold.gate(&mut buf, now + Duration::from_millis(10), false, Some(41));
@@ -3149,12 +3017,10 @@ mod tests {
     }
 
     #[test]
-    fn copy_gate_tracks_modifiers_step_by_step_within_single_batch() {
+    fn copy_gate_ignores_raw_shortcuts_and_passthrough_keys() {
         let now = Instant::now();
         let mut hold = OutputHold::default();
-        // Raw Ctrl down, C down, C up, V down in a single batch (with no
-        // prior held modifiers): step-by-step tracking must recognise Ctrl+C
-        // as Copy and hold Ctrl+V behind it.
+        // Raw Ctrl+C followed by Ctrl+V / Ctrl+W does not arm or wait.
         let mut buf = vec![
             EngineOutput::KeyRaw {
                 key: KeyCode::KEY_LEFTCTRL,
@@ -3177,33 +3043,97 @@ mod tests {
                 down: false,
             },
             EngineOutput::KeyRaw {
+                key: KeyCode::KEY_W,
+                down: true,
+            },
+            EngineOutput::KeyRaw {
+                key: KeyCode::KEY_W,
+                down: false,
+            },
+            EngineOutput::KeyRaw {
                 key: KeyCode::KEY_LEFTCTRL,
                 down: false,
             },
         ];
         hold.gate(&mut buf, now, false, Some(5));
-        // Ctrl up releases immediately so Ctrl does not stay stuck while Paste
-        // waits, and is re-wrapped around the held Paste in `after_copy`.
-        assert_eq!(
-            transitions_of(&buf),
-            [
-                (KeyCode::KEY_LEFTCTRL, true),
-                (KeyCode::KEY_C, true),
-                (KeyCode::KEY_C, false),
-                (KeyCode::KEY_LEFTCTRL, false),
+        assert!(!hold.copy_pending());
+        assert_eq!(buf.len(), 8);
+
+        // Even after sys:copy, plain strokes (waits_for_copy: false) pass immediately.
+        let mut hold = OutputHold::default();
+        let mut buf = vec![
+            EngineOutput::EditShortcut {
+                command: super::super::shortcuts::EditCommand::Copy,
+                held: Vec::new(),
+                mod_delay: Duration::ZERO,
+            },
+            EngineOutput::Stroke {
+                ks: Keystroke {
+                    mods: vec![KeyCode::KEY_LEFTALT],
+                    key: KeyCode::KEY_TAB,
+                },
+                mod_delay: Duration::ZERO,
+                waits_for_copy: false,
+            },
+            EngineOutput::ChordPress {
+                ks: Keystroke {
+                    mods: vec![KeyCode::KEY_LEFTCTRL],
+                    key: KeyCode::KEY_V,
+                },
+                mod_delay: Duration::ZERO,
+                waits_for_copy: false,
+            },
+            EngineOutput::Stroke {
+                ks: Keystroke {
+                    mods: vec![KeyCode::KEY_LEFTCTRL],
+                    key: KeyCode::KEY_W,
+                },
+                mod_delay: Duration::ZERO,
+                waits_for_copy: false,
+            },
+            EngineOutput::Stroke {
+                ks: Keystroke {
+                    mods: vec![KeyCode::KEY_LEFTCTRL],
+                    key: KeyCode::KEY_TAB,
+                },
+                mod_delay: Duration::ZERO,
+                waits_for_copy: false,
+            },
+            EngineOutput::KeyRaw {
+                key: KeyCode::KEY_V,
+                down: true,
+            },
+        ];
+        hold.gate(&mut buf, now, false, Some(10));
+        assert_eq!(buf.len(), 6);
+        assert_eq!(hold.deadline(now, false), None);
+
+        // End-to-end via Engine: sys:switchWindow waits after sys:copy, plain Alt+Tab does not.
+        let cfg: MapperConfig = serde_json::from_value(serde_json::json!({
+            "settings": { "defaultMacroStepPauseMs": 0, "defaultMacroModifierDelayMs": 0 },
+            "rules": [
+                { "key": "KeyC", "tapAction": "sys:copy" },
+                { "key": "KeyS", "tapAction": "sys:switchWindow" },
+                { "key": "KeyA", "tapAction": "Alt+Tab" }
             ]
-        );
-        buf.clear();
-        hold.gate(&mut buf, now + Duration::from_millis(10), false, Some(6));
-        assert_eq!(
-            transitions_of(&buf),
-            [
-                (KeyCode::KEY_LEFTCTRL, true),
-                (KeyCode::KEY_V, true),
-                (KeyCode::KEY_V, false),
-                (KeyCode::KEY_LEFTCTRL, false),
-            ]
-        );
+        }))
+        .unwrap();
+        let mut engine = Engine::new(&cfg);
+        let mut hold = OutputHold::default();
+        let mut out = Vec::new();
+        engine.handle_key_event(KeyCode::KEY_C, true, now, &mut out);
+        engine.handle_key_event(KeyCode::KEY_C, false, now, &mut out);
+        engine.handle_key_event(KeyCode::KEY_A, true, now, &mut out);
+        engine.handle_key_event(KeyCode::KEY_A, false, now, &mut out);
+        hold.gate(&mut out, now, false, Some(20));
+        assert_eq!(out.len(), 2, "plain Alt+Tab must pass immediately after sys:copy");
+        out.clear();
+        engine.handle_key_event(KeyCode::KEY_S, true, now, &mut out);
+        engine.handle_key_event(KeyCode::KEY_S, false, now, &mut out);
+        hold.gate(&mut out, now, false, Some(20));
+        assert!(out.is_empty(), "sys:switchWindow must wait after sys:copy");
+        hold.gate(&mut out, now + Duration::from_millis(10), false, Some(21));
+        assert_eq!(out.len(), 1);
     }
 
     #[test]
@@ -3286,7 +3216,7 @@ mod tests {
     }
 
     #[test]
-    fn macro_duplicate_line_waits_for_clipboard_before_paste_only() {
+    fn macro_duplicate_line_waits_for_clipboard_before_next_step() {
         let start = Instant::now();
         let cfg: MapperConfig = serde_json::from_value(serde_json::json!({
             "settings": { "defaultMacroStepPauseMs": 0, "defaultMacroModifierDelayMs": 0 },
@@ -3304,7 +3234,7 @@ mod tests {
         };
         let mut buf = Vec::new();
 
-        // Trigger builtin:duplicateLine (Home -> Shift+End -> sys:copy -> End -> Enter -> sys:paste).
+        // Trigger builtin:duplicateLine (End -> Shift+Home -> sys:copy -> End -> Enter -> sys:paste).
         let mut driver = FakeDriver::new(
             vec![start; 6],
             vec![Ok(true)],
@@ -3316,8 +3246,8 @@ mod tests {
         process_iteration_with(&mut driver, &mut engine, &mut hold, &mut sink, &mut effects, &mut buf)
             .unwrap();
 
-        // Advance through Home, Shift+End, sys:copy, End, Enter while clipboard is still 10;
-        // Paste stays paused inside MacroRunner until clipboard advances.
+        // Advance past sys:copy while clipboard is still 10; the very next step
+        // (End) pauses inside MacroRunner until the clipboard updates.
         for ms in 1..=10 {
             let t = start + Duration::from_millis(ms);
             let mut driver = FakeDriver::new(vec![t, t], vec![Ok(false)], vec![Ok(Vec::new())]);
@@ -3327,39 +3257,60 @@ mod tests {
         assert_eq!(effects.copies_sent, 1);
         assert!(hold.copy_pending());
         assert!(engine.macro_waiting_for_copy());
-        let before_paste_batches = sink.batches.len();
+        let before_resume_batches = sink.batches.len();
 
-        // Clipboard updates: MacroRunner resumes and emits Paste on the next tick.
+        // Clipboard updates: MacroRunner resumes and emits End, Enter, sys:paste.
         effects.clipboard_gen = Some(11);
-        let t = start + Duration::from_millis(15);
-        let mut driver = FakeDriver::new(vec![t, t], vec![Ok(false)], vec![Ok(Vec::new())]);
-        process_iteration_with(&mut driver, &mut engine, &mut hold, &mut sink, &mut effects, &mut buf)
-            .unwrap();
+        for ms in 15..=20 {
+            let t = start + Duration::from_millis(ms);
+            let mut driver = FakeDriver::new(vec![t, t], vec![Ok(false)], vec![Ok(Vec::new())]);
+            process_iteration_with(&mut driver, &mut engine, &mut hold, &mut sink, &mut effects, &mut buf)
+                .unwrap();
+        }
         assert!(!engine.macro_waiting_for_copy());
         assert!(!engine.macro_running());
-        assert!(sink.batches.len() > before_paste_batches);
+        assert!(sink.batches.len() > before_resume_batches);
     }
 
     #[test]
-    fn macro_raw_copy_then_paste_pauses_before_paste_and_handles_rejected_injection() {
+    fn macro_sys_copy_pauses_next_step_and_handles_rejected_injection() {
         let start = Instant::now();
         let cfg: MapperConfig = serde_json::from_value(serde_json::json!({
             "settings": { "defaultMacroStepPauseMs": 0, "defaultMacroModifierDelayMs": 0 },
-            "macros": [{
-                "id": "cp",
-                "steps": [
-                    { "action": "Ctrl+KeyC" },
-                    { "action": "Ctrl+KeyV" },
-                    { "action": "Enter" }
-                ]
-            }],
+            "macros": [
+                {
+                    "id": "cp",
+                    "steps": [
+                        { "action": "sys:copy" },
+                        { "action": "Ctrl+KeyV" },
+                        { "action": "Enter" }
+                    ]
+                },
+                {
+                    "id": "cp_pause",
+                    "steps": [
+                        { "action": "sys:copy" },
+                        { "action": "pause:20" },
+                        { "action": "KeyA" }
+                    ]
+                },
+                {
+                    "id": "raw_cp",
+                    "steps": [
+                        { "action": "Ctrl+KeyC" },
+                        { "action": "Ctrl+KeyV" }
+                    ]
+                }
+            ],
             "rules": [
-                { "key": "KeyF", "tapAction": "macro:cp" }
+                { "key": "KeyF", "tapAction": "macro:cp" },
+                { "key": "KeyP", "tapAction": "macro:cp_pause" },
+                { "key": "KeyR", "tapAction": "macro:raw_cp" }
             ]
         }))
         .unwrap();
 
-        // 1. Normal path: Ctrl+C emits, MacroRunner waits for clipboard before Ctrl+V.
+        // 1. Normal path: sys:copy emits, MacroRunner waits for clipboard before any next step.
         let mut engine = Engine::new(&cfg);
         let mut hold = OutputHold::default();
         let mut sink = FakeSink::default();
@@ -3432,6 +3383,82 @@ mod tests {
         }
         assert_eq!(effects.copies_sent, 0);
         assert!(!hold.copy_pending());
+        assert!(!engine.macro_running());
+
+        // 3. Explicit pause: step is not blocked by copy_pending; the step after
+        // pause still waits if clipboard has not changed yet.
+        let mut engine = Engine::new(&cfg);
+        let mut hold = OutputHold::default();
+        let mut sink = FakeSink::default();
+        let mut effects = FakeEffects {
+            clipboard_gen: Some(60),
+            ..Default::default()
+        };
+        let mut buf = Vec::new();
+        let mut driver = FakeDriver::new(
+            vec![start; 6],
+            vec![Ok(true)],
+            vec![Ok(vec![
+                (KeyCode::KEY_P, true),
+                (KeyCode::KEY_P, false),
+            ])],
+        );
+        process_iteration_with(&mut driver, &mut engine, &mut hold, &mut sink, &mut effects, &mut buf)
+            .unwrap();
+        // Run sys:copy and pause:20.
+        let t1 = start + Duration::from_millis(1);
+        let mut driver = FakeDriver::new(vec![t1, t1], vec![Ok(false)], vec![Ok(Vec::new())]);
+        process_iteration_with(&mut driver, &mut engine, &mut hold, &mut sink, &mut effects, &mut buf)
+            .unwrap();
+        assert!(hold.copy_pending());
+        assert_eq!(effects.copies_sent, 1);
+        let before_key_a: Vec<_> = sink.batches.iter().flat_map(|b| key_events(b)).collect();
+        assert!(!before_key_a.iter().any(|&(code, _)| code == KeyCode::KEY_A.code()));
+        // After the 20 ms pause, KeyA still waits because clipboard is still 60.
+        let t2 = start + Duration::from_millis(25);
+        let mut driver = FakeDriver::new(vec![t2, t2], vec![Ok(false)], vec![Ok(Vec::new())]);
+        process_iteration_with(&mut driver, &mut engine, &mut hold, &mut sink, &mut effects, &mut buf)
+            .unwrap();
+        assert!(engine.macro_waiting_for_copy(), "KeyA after pause must wait for clipboard");
+        let still_before_key_a: Vec<_> = sink.batches.iter().flat_map(|b| key_events(b)).collect();
+        assert!(!still_before_key_a.iter().any(|&(code, _)| code == KeyCode::KEY_A.code()));
+        effects.clipboard_gen = Some(61);
+        let t3 = start + Duration::from_millis(30);
+        let mut driver = FakeDriver::new(vec![t3, t3], vec![Ok(false)], vec![Ok(Vec::new())]);
+        process_iteration_with(&mut driver, &mut engine, &mut hold, &mut sink, &mut effects, &mut buf)
+            .unwrap();
+        assert!(!engine.macro_running());
+        let after_key_a: Vec<_> = sink.batches.iter().flat_map(|b| key_events(b)).collect();
+        assert!(after_key_a.iter().any(|&(code, _)| code == KeyCode::KEY_A.code()));
+
+        // 4. Raw Ctrl+KeyC -> Ctrl+KeyV macro does NOT arm copy-wait, but Copy OSD still fires.
+        let mut engine = Engine::new(&cfg);
+        let mut hold = OutputHold::default();
+        let mut sink = FakeSink::default();
+        let mut effects = FakeEffects {
+            clipboard_gen: Some(70),
+            ..Default::default()
+        };
+        let mut buf = Vec::new();
+        let mut driver = FakeDriver::new(
+            vec![start; 6],
+            vec![Ok(true)],
+            vec![Ok(vec![
+                (KeyCode::KEY_R, true),
+                (KeyCode::KEY_R, false),
+            ])],
+        );
+        process_iteration_with(&mut driver, &mut engine, &mut hold, &mut sink, &mut effects, &mut buf)
+            .unwrap();
+        for ms in 1..=10 {
+            let t = start + Duration::from_millis(ms);
+            let mut driver = FakeDriver::new(vec![t, t], vec![Ok(false)], vec![Ok(Vec::new())]);
+            process_iteration_with(&mut driver, &mut engine, &mut hold, &mut sink, &mut effects, &mut buf)
+                .unwrap();
+        }
+        assert_eq!(effects.copies_sent, 1);
+        assert!(!hold.copy_pending());
+        assert!(!engine.macro_waiting_for_copy());
         assert!(!engine.macro_running());
     }
 

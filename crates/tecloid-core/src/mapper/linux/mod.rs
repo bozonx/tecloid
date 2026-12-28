@@ -1075,12 +1075,11 @@ fn run_loop<D: LoopDriver>(
                 engine.resume_after_permission(started.elapsed());
                 suspended = None;
             }
-            hold.gate_with_mods(
+            hold.gate(
                 &mut out_buf,
                 std::time::Instant::now(),
                 crate::text_input::job::pending(),
                 clipboard.generation(),
-                &engine.held_modifiers(),
             );
             let ok = io::flush_out_tracked_virt(&mut virt, &mut out_buf)?;
             hold.finish_copy_emit(std::time::Instant::now(), ok);

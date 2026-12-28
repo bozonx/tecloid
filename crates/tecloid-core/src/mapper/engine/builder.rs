@@ -542,7 +542,10 @@ pub(super) fn resolve_action(
         },
         Action::System(name) => match system::resolve(&name) {
             // A chord compiles like one, so `holdModifiers` applies to it.
-            Some(SystemAction::Keys(ks)) => Some(CompiledAction::Stroke(ks)),
+            Some(SystemAction::Keys(ks)) => Some(CompiledAction::Stroke {
+                ks,
+                waits_for_copy: system::keys_action_waits_for_copy(&name),
+            }),
             Some(cmd) => Some(CompiledAction::System(cmd)),
             None => {
                 log::debug!("[mapper] system fn {name:?} not available on this OS/DE ({where_})");
@@ -580,7 +583,10 @@ pub(super) fn resolve_action(
             unavailable()
         }
         Action::Keys(keys) => {
-            let stroke = parse_action(&keys).map(CompiledAction::Stroke);
+            let stroke = parse_action(&keys).map(|ks| CompiledAction::Stroke {
+                ks,
+                waits_for_copy: false,
+            });
             if stroke.is_none() {
                 log::debug!("[mapper] unknown action {keys:?} ({where_})");
             }

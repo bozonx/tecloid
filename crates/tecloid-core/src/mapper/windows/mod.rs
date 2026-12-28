@@ -352,12 +352,11 @@ fn run_loop(
                     MapperControl::PopupFocused => hold.release(),
                 }
             }
-            hold.gate_with_mods(
+            hold.gate(
                 &mut out_buf,
                 Instant::now(),
                 crate::text_input::job::pending(),
                 clipboard.generation(),
-                &engine.held_modifiers(),
             );
             let ok = flush_out_tracked(&mut sink, &mut effects, &mut out_buf)?;
             hold.finish_copy_emit(Instant::now(), ok);

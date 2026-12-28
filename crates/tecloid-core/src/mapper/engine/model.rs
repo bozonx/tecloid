@@ -11,7 +11,10 @@ use std::time::{Duration, Instant};
 /// keyboard-layout-independent Unicode character.
 #[derive(Clone)]
 pub(super) enum CompiledAction {
-    Stroke(Keystroke),
+    Stroke {
+        ks: Keystroke,
+        waits_for_copy: bool,
+    },
     Macro(CompiledMacro),
     System(SystemAction),
     Command(ProcessInvocation),
@@ -142,7 +145,7 @@ impl RuleEntry {
             TapMode::Native => super::is_printable_key(physical),
             TapMode::NativeChord(keys) => keys.iter().copied().all(super::is_printable_key),
             TapMode::Action(CompiledAction::Literal(_)) => true,
-            TapMode::Action(CompiledAction::Stroke(ks)) => {
+            TapMode::Action(CompiledAction::Stroke { ks, .. }) => {
                 super::is_printable_key(ks.key)
                     && ks
                         .mods
@@ -180,9 +183,17 @@ pub enum EngineOutput {
     /// Press or release a single key (no modifiers).
     KeyRaw { key: KeyCode, down: bool },
     /// Press/release a keystroke (mods + key), emitted atomically.
-    Stroke { ks: Keystroke, mod_delay: Duration },
+    Stroke {
+        ks: Keystroke,
+        mod_delay: Duration,
+        waits_for_copy: bool,
+    },
     /// Press a keystroke but keep the main key held until physical key-up.
-    ChordPress { ks: Keystroke, mod_delay: Duration },
+    ChordPress {
+        ks: Keystroke,
+        mod_delay: Duration,
+        waits_for_copy: bool,
+    },
     /// Release a previously held keystroke.
     ChordRelease {
         key: KeyCode,
@@ -209,8 +220,8 @@ pub enum EngineOutput {
     Literal(String),
     /// A text step owned by one macro run; cancellation revokes queued delivery.
     RunMacroText(String, crate::text_input::MacroText),
-    /// Marker emitted by a macro right after a Copy/Cut step so the output
-    /// gate waits for the clipboard update before subsequent paste/focus actions
-    /// and emits the Copy OSD only when injection succeeds.
+    /// Marker emitted by a macro right after a Copy stroke so the Copy OSD is
+    /// shown only when injection succeeds. Does not arm copy-wait (only
+    /// `sys:copy`/`sys:cut` do).
     ClipboardWriteSent { copy: bool },
 }
