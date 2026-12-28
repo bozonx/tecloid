@@ -178,10 +178,9 @@ To prevent this, Tecloid briefly holds actions that follow **`sys:copy`** or **`
 - **Outside macros**, only Tecloid's own wrappers wait:
   - System actions that switch focus, windows, desktops, or tabs (`sys:switchWindow`, `sys:switchToDesktopN`, `sys:moveWindowToDesktopN`, `sys:showOverview`, `sys:closeWindow`, `sys:minimizeWindow`, `sys:nextTab`/`sys:previousTab`/`sys:closeTab`/`sys:newTab`, `kde:`, `xdg:`, `app:`, etc.)
   - `sys:paste`
-  - Running commands (`cmd:`)
   - Text input (`text:`) when the active input method uses the clipboard
 - **Inside a macro**, **any next step** after `sys:copy` or `sys:cut` (except `pause:`) waits for the clipboard update, without guessing what that step does
 
-Plain key shortcuts (`Ctrl+C`, `Ctrl+V`, `Ctrl+W`, `Ctrl+Tab`, `Alt+Tab`, etc.) as well as ordinary typing and navigation (arrows, `Enter`, letters) are never interpreted or delayed — their meaning varies across operating systems and apps (for example, `Ctrl+C` in a terminal interrupts the running process).
+Plain key shortcuts (`Ctrl+C`, `Ctrl+V`, `Ctrl+W`, `Ctrl+Tab`, `Alt+Tab`, etc.) as well as ordinary typing and navigation (arrows, `Enter`, letters) are never interpreted or delayed.
 
 On **KDE Plasma (Wayland)**, **GNOME (Wayland, with extension v6+)**, **X11 (Cinnamon, etc.)**, and **Windows**, Tecloid tracks the clipboard ownership change itself (without reading its contents) and releases the hold as soon as the app updates the clipboard — typically within 10–40 ms, but no longer than 200 ms (for example, if no text was selected and the clipboard didn't change). In environments without such a signal, a short fixed 100 ms pause is used.

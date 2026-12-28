@@ -178,10 +178,9 @@ Para evitarlo, Tecloid retiene brevemente las acciones que siguen a **`sys:copy`
 - **Fuera de macros**, solo esperan las propias acciones envoltorio de Tecloid:
   - Acciones del sistema que cambian el foco, las ventanas, los escritorios virtuales o las pestañas (`sys:switchWindow`, `sys:switchToDesktopN`, `sys:moveWindowToDesktopN`, `sys:showOverview`, `sys:closeWindow`, `sys:minimizeWindow`, `sys:nextTab`/`sys:previousTab`/`sys:closeTab`/`sys:newTab`, `kde:`, `xdg:`, `app:`, etc.)
   - `sys:paste`
-  - Ejecución de comandos (`cmd:`)
   - Entrada de texto (`text:`) cuando el método de entrada activo usa el portapapeles
 - **Dentro de una macro**, **cualquier paso siguiente** tras `sys:copy` o `sys:cut` (salvo `pause:`) espera a que se actualice el portapapeles, sin intentar adivinar qué hace ese paso
 
-Los atajos puros de teclado (`Ctrl+C`, `Ctrl+V`, `Ctrl+W`, `Ctrl+Tab`, `Alt+Tab`, etc.), así como la escritura normal y la navegación (flechas, `Enter`, letras), nunca se interpretan ni se retrasan: su significado varía según el sistema operativo y la aplicación (por ejemplo, `Ctrl+C` en una terminal interrumpe el proceso en ejecución).
+Los atajos puros de teclado (`Ctrl+C`, `Ctrl+V`, `Ctrl+W`, `Ctrl+Tab`, `Alt+Tab`, etc.), así como la escritura normal y la navegación (flechas, `Enter`, letras), nunca se interpretan ni se retrasan.
 
 En **KDE Plasma (Wayland)**, **GNOME (Wayland, con la extensión v6+)**, **X11 (Cinnamon, etc.)** y **Windows**, Tecloid detecta el propio cambio de propietario del portapapeles (sin leer su contenido) y libera la espera en cuanto la aplicación actualiza el portapapeles, normalmente en 10–40 ms, y nunca más de 200 ms (por ejemplo, si no había texto seleccionado y el portapapeles no cambió). En entornos sin esa señal se usa una pausa fija corta de 100 ms.
