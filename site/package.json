@@ -13,13 +13,13 @@
   },
   "dependencies": {
     "vitepress": "2.0.0-alpha.18",
-    "vitepress-theme-neptu": "^0.20.6",
-    "vitepress-theme-neptu-landing": "^0.20.6",
+    "vitepress-theme-neptu": "^0.20.7",
+    "vitepress-theme-neptu-landing": "^0.20.7",
     "vue": "^3.5.48"
   },
   "devDependencies": {
     "@types/node": "^26.6.12",
     "typescript": "^5.9.3",
-    "vue-tsc": "^3.4.4"
+    "vue-tsc": "^3.4.5"
   }
 }
