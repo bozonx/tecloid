@@ -83,24 +83,7 @@ sudo pacman -U ./tecloid-*.pkg.tar.zst
 
 Download `tecloid-*-windows-x86_64.zip` from [**GitHub Releases**](https://github.com/bozonx/tecloid/releases), extract it to any folder, and run `tecloid.exe` (requires Microsoft Visual C++ Redistributable v14).
 
-## Documentation
-
-**User documentation:** [**English**](https://bozonx.github.io/tecloid/en/doc) · [**Español**](https://bozonx.github.io/tecloid/es/doc) · [**Русский**](https://bozonx.github.io/tecloid/ru/doc)
-
-Most usefull articles:
-
-- [Getting Started](https://bozonx.github.io/tecloid/en/doc/getting-started)
-- [Comparison](https://bozonx.github.io/tecloid/en/doc/comparison)
-- [Troubleshooting](https://bozonx.github.io/tecloid/en/doc/troubleshooting)
-- [Tips for building your own keymaps](https://bozonx.github.io/tecloid/en/doc/custom-keymap)
-- [Left Hand Control (LHC)](https://bozonx.github.io/tecloid/en/doc/lhc)
-
-Also:
-
-- **Developer documentation:** [docs/README.md](docs/README.md)
-- **Project files:** [Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md) · [Security Policy](SECURITY.md) · [AI Agent Rules](AGENTS.md)
-
-## Building from source
+### Building from source
 
 Requires **Rust ≥ 1.95** (edition 2024; pinned in `rust-toolchain.toml`) and platform system libraries (`clang`, `cmake`, `ninja`, Python, Fontconfig, FreeType, Wayland, and `xkbcommon` dev packages on Linux). Full setup, permissions, and test commands are documented in [docs/development.md](docs/development.md) and [docs/testing.md](docs/testing.md).
 
@@ -124,6 +107,23 @@ Debug builds store all configuration and keymaps inside `dev-files/` in the repo
 | `docs/`                | Developer and architecture documentation                                           |
 | `site/`                | User documentation and landing website (VitePress)                                 |
 
+
+## Documentation
+
+**User documentation:** [**English**](https://bozonx.github.io/tecloid/en/doc) · [**Español**](https://bozonx.github.io/tecloid/es/doc) · [**Русский**](https://bozonx.github.io/tecloid/ru/doc)
+
+Most usefull articles:
+
+- [Getting Started](https://bozonx.github.io/tecloid/en/doc/getting-started)
+- [Comparison](https://bozonx.github.io/tecloid/en/doc/comparison)
+- [Troubleshooting](https://bozonx.github.io/tecloid/en/doc/troubleshooting)
+- [Tips for building your own keymaps](https://bozonx.github.io/tecloid/en/doc/custom-keymap)
+- [Left Hand Control (LHC)](https://bozonx.github.io/tecloid/en/doc/lhc)
+
+Also:
+
+- Developer documentation: [docs/README.md](docs/README.md)
+- Project files: [Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md) · [Security Policy](SECURITY.md) · [AI Agent Rules](AGENTS.md)
 
 ## License and trademarks
 
