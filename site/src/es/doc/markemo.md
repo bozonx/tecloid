@@ -205,6 +205,8 @@ Y cuando estés cerrando un texto, los únicos símbolos que normalmente quedar�
 
 Con ese conjunto de herramientas más los emojis, puedes trabajar de forma eficaz en casi cualquier texto y gestionar proyectos personales, incluso grandes y complejos.
 
-Si alguna vez sientes que te falta semántica, puedes añadir tus propios emojis. Solo ten en cuenta que demasiados símbolos y categorías terminarán confundiéndote y anularán todo el beneficio.
+Si alguna vez sientes que te falta semántica, puedes crear otra página de emojis. Solo ten en cuenta que si hay demasiados significados acabarás perdiéndote entre ellos y se anulará todo el beneficio de usar emojis.
+
+También puedes sustituir emojis de la lista principal si hay algunos que no usas. Por ejemplo, si no necesitas ☕, puedes cambiarlo por 🏙️ o 🖼️: en listas de tareas podría indicar recados que hacer en la ciudad, y en textos, el lugar donde insertar una imagen.
 
 El resto de consejos tiene que ver sobre todo con trabajar con IA al escribir, lo cual es historia para otro día. Solo mantén la cabeza clara: deja que la IA se encargue del trabajo rutinario y quédate tú con la creatividad.
