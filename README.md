@@ -24,14 +24,16 @@
 
 **Tecloid** intercepts physical keyboard and mouse inputs at the OS level, applies your layers, dual-role triggers, macros, and text/system actions, and emits the result through a virtual input device.
 
-Unlike firmware mappers (**QMK / Vial / ZMK**), Tecloid works on **any built-in laptop keyboard, standard USB/Bluetooth keyboard,  mouse or any other devices with buttons&#160;**— and types arbitrary UTF-8 symbols, emoji, and text snippets. Unlike config-file daemons (**Kanata**, **keyd**, **KMonad**, **xremap**) or single-OS tools (**Input Remapper**, **AutoHotkey**), Tecloid combines a **fast native graphical editor** (Rust + Slint), cross-platform keymaps, reliable **layout-independent punctuation on Wayland**, **5×3 on-screen popup grids**, and **context-aware rules** that react to the active window, keyboard layout, and game mode. See the [detailed comparison](https://bozonx.github.io/tecloid/en/doc/comparison).
+Unlike firmware mappers (**QMK / Vial / ZMK**), Tecloid works on **any built-in laptop keyboard, standard USB/Bluetooth keyboard,  mouse or any other devices with buttons**; and types arbitrary UTF-8 symbols, emoji, and text snippets.
+
+Unlike config-file daemons (**Kanata**, **keyd**, **KMonad**, **xremap**) or single-OS tools (**Input Remapper**, **AutoHotkey**), Tecloid combines a **fast native graphical editor** (Rust + Slint), cross-platform keymaps, reliable **layout-independent punctuation on Wayland**, **5×3 on-screen popup grids**, and **context-aware rules** that react to the active window and keyboard layout. See the [detailed comparison](https://bozonx.github.io/tecloid/en/doc/comparison).
 
 ## Who is Tecloid for?
 
 - **You want layers, tap-hold, and custom shortcuts on any keyboard** — turn `Caps Lock` or `Space` into a dual-role layer/modifier key without custom firmware or hand-written config files.
 - **You type in multiple languages** — keep brackets, `.`, `,`, `#`, `|`, and any Unicode symbol on the exact same physical keys regardless of whether your OS is currently in English, Spanish, Russian, or another layout.
 - **You use both Linux and Windows (or multiple PCs)** — share one clean, versioned JSON keymap across machines, unify `Ctrl+C` / `Ctrl+V` between apps and Linux terminals, and use the same shortcuts everywhere.
-- **You insert emoji, AI prompts, or text snippets daily** — open a 5×3 floating popup grid over your active window and insert any snippet, symbol, or system command in two keystrokes.
+- **You insert emoji, AI prompts, or text snippets daily** — open a 5×3 floating popup grid over your active window and insert any snippet, symbol, or run system command in two keystrokes.
 - **You want ergonomics without relearning how to type** — optionally use the bundled [**Left Hand Control (LHC)**](https://bozonx.github.io/tecloid/en/doc/lhc) keymap to put navigation, editing, symbols, and virtual desktops under your left hand while your right hand stays on the mouse.
 
 ## Key features
