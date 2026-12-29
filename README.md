@@ -30,19 +30,20 @@ Unlike config-file daemons (**Kanata**, **keyd**, **KMonad**, **xremap**) or sin
 
 ## Who is Tecloid for?
 
-- **You want layers, tap-hold, and custom shortcuts on any keyboard** — turn `Caps Lock` or `Space` into a dual-role layer/modifier key without custom firmware or hand-written config files.
-- **You type in multiple languages** — keep brackets, `.`, `,`, `#`, `|`, and any Unicode symbol on the exact same physical keys regardless of whether your OS is currently in English, Spanish, Russian, or another layout.
+- **You want layers, tap-hold, and cleaner app shortcuts** — turn `Caps Lock` or `Space` into a dual-role layer/modifier key and remap awkward application or OS shortcuts on any keyboard or mouse, without custom firmware or hand-written config files.
+- **You type in multiple languages** — keep brackets, `.`, `,`, `#`, `|`, and any Unicode symbol on the exact same physical keys across layouts, plus add layout-specific tweaks (like `’`, `¿`/`¡`, or `ё`).
 - **You use both Linux and Windows (or multiple PCs)** — share one clean, versioned JSON keymap across machines, unify `Ctrl+C` / `Ctrl+V` between apps and Linux terminals, and use the same shortcuts everywhere.
-- **You insert emoji, AI prompts, or text snippets daily** — open a 5×3 floating popup grid over your active window and insert any snippet, symbol, or run system command in two keystrokes.
+- **You insert emoji, AI prompts, or text snippets daily** — open a 5×3 floating popup grid over your active window and insert any snippet, symbol, or run a system command in two keystrokes.
 - **You want ergonomics without relearning how to type** — optionally use the bundled [**Left Hand Control (LHC)**](https://bozonx.github.io/tecloid/en/doc/lhc) keymap to put navigation, editing, symbols, and virtual desktops under your left hand while your right hand stays on the mouse.
 
 ## Key features
 
 - **Native visual GUI & portable JSON:** Configure rules, layers, timings, and popups in a lightweight desktop window with live validation and instant testing — backed by strict, versioned JSON files and published [JSON Schemas](schemas/) that work cleanly with Git.
-- **Expressive triggers & layers:** Tap, hold, double tap, long hold, multi-key chords, retro tap, configurable tap/hold timing decisions, transparent layer keys, and held modifiers (`Alt+Tab`-style window switching).
-- **Rich actions out of the box:** Key chords, literal Unicode text and multi-line snippets (`text:`), multi-step macros with pauses, curated **built-in text-editing macros** (copy/cut/replace lines and words anywhere), cross-platform system actions (virtual desktops, window tiling, direct layout switching `1..N`, media, screen lock), KDE global shortcuts, and freedesktop app actions.
+- **Expressive triggers, layers & devices:** Works with any keyboard, mouse, or button device. Supports tap, hold, double tap, long hold, multi-key chords, retro tap, configurable tap/hold timing decisions, transparent layer keys, and held modifiers (`Alt+Tab`-style window switching).
+- **Context-aware rules:** Scope rules to specific **active windows/apps** or **keyboard layouts** — e.g. app-specific shortcuts, seamless `Ctrl+C`/`Ctrl+V` in Linux terminals, or per-language typography tweaks.
+- **Rich actions out of the box:** Key chords, literal Unicode text and multi-line snippets (`text:`), multi-step macros with pauses, curated **built-in text-editing macros** (copy/cut/replace lines and words anywhere), cross-platform system actions (virtual desktops, window tiling, direct layout switching `1..N`, clipboard history, media/mic/brightness, screen lock), KDE global shortcuts, and freedesktop app actions.
 - **5×3 Emoji & Quick actions popups:** Visual on-screen menus triggered by a hotkey; pick any of the 15 cells with a single left-hand key (`Q…B`) or mouse click to insert text or run an action directly in the previously focused window.
-- **Private & minimal by design:** 100% open source (`GPL-3.0-or-later`), **zero internet requests**, no telemetry, no plugin loader, and **zero keystroke or runtime log files** on disk.
+- **Private & minimal by design:** 100% open source (`GPL-3.0-or-later`), **zero internet requests**, no telemetry, no built-in AI, no plugin loader, and **zero keystroke or runtime log files** on disk.
 
 ## Installation
 
