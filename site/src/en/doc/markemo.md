@@ -207,6 +207,8 @@ And when you’re wrapping up a piece, the only symbols left will usually be `�
 
 With that toolkit plus emoji, you can work efficiently on almost any piece of writing and manage personal projects—even large, complex ones.
 
-If you ever feel short on semantics, you can add your own emoji. Just keep in mind that too many symbols and categories will only confuse you and cancel out the whole benefit.
+If you ever feel short on semantics, you can create another emoji page. Just keep in mind that too many meanings will make you lose track of them and cancel out the whole benefit of using emoji.
+
+You can also replace emoji from the main list if there are some you don’t use. For example, if you don’t need ☕, you can swap it for 🏙️ or 🖼️—in task lists that could mean errands to run in the city, and in text, a placeholder for an image.
 
 Any remaining tips are mostly about working with AI when writing—which is a story for another day. Just keep a clear head: let AI take the busywork, and keep the creativity for yourself.

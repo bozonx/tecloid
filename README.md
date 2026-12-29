@@ -24,29 +24,33 @@
 
 **Tecloid** intercepts physical keyboard and mouse inputs at the OS level, applies your layers, dual-role triggers, macros, and text/system actions, and emits the result through a virtual input device.
 
-Unlike firmware mappers (**QMK / Vial / ZMK**), Tecloid works on **any built-in laptop keyboard, standard USB/Bluetooth keyboard,  mouse or any other devices with buttons&#160;**— and types arbitrary UTF-8 symbols, emoji, and text snippets. Unlike config-file daemons (**Kanata**, **keyd**, **KMonad**, **xremap**) or single-OS tools (**Input Remapper**, **AutoHotkey**), Tecloid combines a **fast native graphical editor** (Rust + Slint), cross-platform keymaps, reliable **layout-independent punctuation on Wayland**, **5×3 on-screen popup grids**, and **context-aware rules** that react to the active window, keyboard layout, and game mode. See the [detailed comparison](https://bozonx.github.io/tecloid/en/doc/comparison).
+Unlike firmware mappers (**QMK / Vial / ZMK**), Tecloid works on **any built-in laptop keyboard, standard USB/Bluetooth keyboard,  mouse or any other devices with buttons**; and types arbitrary UTF-8 symbols, emoji, and text snippets.
+
+Unlike config-file daemons (**Kanata**, **keyd**, **KMonad**, **xremap**) or single-OS tools (**Input Remapper**, **AutoHotkey**), Tecloid combines a **fast native graphical editor** (Rust + Slint), cross-platform keymaps, reliable **layout-independent punctuation on Wayland**, **5×3 on-screen popup grids**, and **context-aware rules** that react to the active window and keyboard layout. See the [detailed comparison](https://bozonx.github.io/tecloid/en/doc/comparison).
 
 ## Who is Tecloid for?
 
-- **You want layers, tap-hold, and custom shortcuts on any keyboard** — turn `Caps Lock` or `Space` into a dual-role layer/modifier key without custom firmware or hand-written config files.
-- **You type in multiple languages** — keep brackets, `.`, `,`, `#`, `|`, and any Unicode symbol on the exact same physical keys regardless of whether your OS is currently in English, Spanish, Russian, or another layout.
+- **You want layers, tap-hold, and cleaner app shortcuts** — turn `Caps Lock` or `Space` into a dual-role layer/modifier key and remap awkward application or OS shortcuts on any keyboard or mouse, without custom firmware or hand-written config files.
+- **You type in multiple languages** — keep brackets, `.`, `,`, `#`, `|`, and any Unicode symbol on the exact same physical keys across layouts, plus add layout-specific tweaks (like `’`, `¿`/`¡`, or `ё`).
 - **You use both Linux and Windows (or multiple PCs)** — share one clean, versioned JSON keymap across machines, unify `Ctrl+C` / `Ctrl+V` between apps and Linux terminals, and use the same shortcuts everywhere.
-- **You insert emoji, AI prompts, or text snippets daily** — open a 5×3 floating popup grid over your active window and insert any snippet, symbol, or system command in two keystrokes.
+- **You insert emoji, AI prompts, or text snippets daily** — open a 5×3 floating popup grid over your active window and insert any snippet, symbol, or run a system command in two keystrokes.
 - **You want ergonomics without relearning how to type** — optionally use the bundled [**Left Hand Control (LHC)**](https://bozonx.github.io/tecloid/en/doc/lhc) keymap to put navigation, editing, symbols, and virtual desktops under your left hand while your right hand stays on the mouse.
 
 ## Key features
 
-- **Native visual GUI & portable JSON:** Configure rules, layers, timings, and popups in a lightweight desktop window with live validation and instant testing — backed by strict, versioned JSON files and published [JSON Schemas](schemas/) that work cleanly with Git.
-- **Expressive triggers & layers:** Tap, hold, double tap, long hold, multi-key chords, retro tap, configurable tap/hold timing decisions, transparent layer keys, and held modifiers (`Alt+Tab`-style window switching).
-- **Rich actions out of the box:** Key chords, literal Unicode text and multi-line snippets (`text:`), multi-step macros with pauses, curated **built-in text-editing macros** (copy/cut/replace lines and words anywhere), cross-platform system actions (virtual desktops, window tiling, direct layout switching `1..N`, media, screen lock), KDE global shortcuts, and freedesktop app actions.
+- **Native visual GUI & portable JSON:** Configure rules, layers, timings, and popups in a lightweight desktop window with live validation and instant testing.
+- **Expressive triggers, layers & devices:** Works with any keyboard, mouse, or button device. Supports tap, hold, double tap, retro tap, configurable tap/hold timing decisions, and held modifiers (`Alt+Tab`-style window switching).
+- **Context-aware rules:** Scope rules to **keyboard layouts** for per-language typography tweaks,  app-specific shortcuts, seamless `Ctrl+C`/`Ctrl+V` in Linux terminals.
+- **Rich actions out of the box:** literal Unicode text and multi-line snippets (`text:`), curated list of **built-in text-editing macros** which work anywhere, cross-platform system actions (virtual desktops, window tiling, direct layout switching `1..N`, clipboard history, media/mic/brightness, screen lock), KDE global shortcuts, and freedesktop app actions.
 - **5×3 Emoji & Quick actions popups:** Visual on-screen menus triggered by a hotkey; pick any of the 15 cells with a single left-hand key (`Q…B`) or mouse click to insert text or run an action directly in the previously focused window.
-- **Private & minimal by design:** 100% open source (`GPL-3.0-or-later`), **zero internet requests**, no telemetry, no plugin loader, and **zero keystroke or runtime log files** on disk.
+- **Private & minimal by design:** 100% open source (`GPL-3.0-or-later`), **zero internet requests**, no telemetry, no built-in AI, no plugin loader, and **zero keystroke or runtime log files** on disk.
 
 ## Installation
 
-Capability matrix and platform notes: [**OS Support & Limitations**](https://bozonx.github.io/tecloid/en/doc/os-support).
-
-Download the latest package for your system from [**GitHub Releases**](https://github.com/bozonx/tecloid/releases):
+-  [OS Support & Limitations](https://bozonx.github.io/tecloid/en/doc/os-support).
+- Download  from [GitHub Releases](https://github.com/bozonx/tecloid/releases).
+- [Full installation guide](https://bozonx.github.io/tecloid/en/doc/installation).
+- Next steps: [Getting Started Guide](https://bozonx.github.io/tecloid/en/doc/getting-started).
 
 ### Linux
 
@@ -79,7 +83,9 @@ sudo pacman -U ./tecloid-*.pkg.tar.zst
 
 Download `tecloid-*-windows-x86_64.zip` from [**GitHub Releases**](https://github.com/bozonx/tecloid/releases), extract it to any folder, and run `tecloid.exe` (requires Microsoft Visual C++ Redistributable v14).
 
-Next steps: [**Getting Started Guide**](https://bozonx.github.io/tecloid/en/doc/getting-started).
+### Building from source
+
+Tecloid is written in Rust (edition 2024) with a Slint UI. Build requirements, development runs, and test instructions are in [docs/development.md](docs/development.md) and [docs/testing.md](docs/testing.md).
 
 ## Documentation
 
@@ -94,33 +100,9 @@ Most usefull articles:
 - [Left Hand Control (LHC)](https://bozonx.github.io/tecloid/en/doc/lhc)
 
 Also:
-- **Developer documentation:** [docs/README.md](docs/README.md)
-- **Project files:** [Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md) · [Security Policy](SECURITY.md) · [AI Agent Rules](AGENTS.md)
 
-## Building from source
-
-Requires **Rust ≥ 1.95** (edition 2024; pinned in `rust-toolchain.toml`) and platform system libraries (`clang`, `cmake`, `ninja`, Python, Fontconfig, FreeType, Wayland, and `xkbcommon` dev packages on Linux). Full setup, permissions, and test commands are documented in [docs/development.md](docs/development.md) and [docs/testing.md](docs/testing.md).
-
-```sh
-# Development runs (isolated config in dev-files/)
-cargo run --locked -p slint-shell                                         # winit popups (Linux & Windows)
-TECLOID_POPUPS=auto cargo run --locked -p slint-shell --features spell    # Wayland layer-shell popups (Linux)
-
-# Release build (uses standard user config directory; omit --features spell on Windows)
-cargo build --release --locked -p slint-shell --features spell
-```
-
-Debug builds store all configuration and keymaps inside `dev-files/` in the repository and never touch your real user settings.
-
-
-| Path                   | Contents                                                                           |
-| ---------------------- | ---------------------------------------------------------------------------------- |
-| `crates/tecloid-core/` | Domain model, config/keymap storage, mapper engine, platform & text-input backends |
-| `apps/slint-shell/`    | Slint UI, tray, popups, CLI/IPC, packaging (`tecloid` binary)                      |
-| `schemas/`             | Published JSON Schemas and compatibility contract snapshots                        |
-| `docs/`                | Developer and architecture documentation                                           |
-| `site/`                | User documentation and landing website (VitePress)                                 |
-
+- Developer documentation: [docs/README.md](docs/README.md)
+- Project files: [Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md) · [Security Policy](SECURITY.md) · [AI Agent Rules](AGENTS.md)
 
 ## License and trademarks
 
