@@ -8,7 +8,7 @@ Open Settings with the [Settings] button in the [app's top bar](./interface#top-
 
 ## Main tab
 
-- **Language** — the interface language. **Automatic** uses your system language
+- **Language** — the interface language. Changes apply in the open window. **Automatic** uses your system language
 - **Theme** — **System**, **Light**, or **Dark**. **System** follows your OS setting. This section also holds the accessibility options **High contrast** and **Reduce motion**, both of which follow your system setting by default
 - **Launch at login** — when enabled, Tecloid starts automatically when you log in
 
