@@ -5,7 +5,8 @@ sidebar: false
 aside: false
 footer: false
 outline: false
-title: Tecloid
+titleTemplate: false
+title: Tecloid — GUI Keyboard Remapper
 description: A keyboard mapper with layers, macros, popup action and emoji menus, an intuitive user interface, and cross-platform keymaps.
 localeSelector:
   title: Tecloid
