@@ -50,6 +50,7 @@ Unlike config-file daemons (**Kanata**, **keyd**, **KMonad**, **xremap**) or sin
 -  [OS Support & Limitations](https://bozonx.github.io/tecloid/en/doc/os-support).
 - Download  from [GitHub Releases](https://github.com/bozonx/tecloid/releases).
 - [Full installation guide](https://bozonx.github.io/tecloid/en/doc/installation).
+- Next steps: [Getting Started Guide](https://bozonx.github.io/tecloid/en/doc/getting-started).
 
 ### Linux
 
@@ -81,8 +82,6 @@ sudo pacman -U ./tecloid-*.pkg.tar.zst
 ### Windows 11
 
 Download `tecloid-*-windows-x86_64.zip` from [**GitHub Releases**](https://github.com/bozonx/tecloid/releases), extract it to any folder, and run `tecloid.exe` (requires Microsoft Visual C++ Redistributable v14).
-
-Next steps: [**Getting Started Guide**](https://bozonx.github.io/tecloid/en/doc/getting-started).
 
 ## Documentation
 
