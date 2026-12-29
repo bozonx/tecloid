@@ -48,7 +48,9 @@ Unlike config-file daemons (**Kanata**, **keyd**, **KMonad**, **xremap**) or sin
 
 Capability matrix and platform notes: [**OS Support & Limitations**](https://bozonx.github.io/tecloid/en/doc/os-support).
 
-Download the latest package for your system from [**GitHub Releases**](https://github.com/bozonx/tecloid/releases):
+Download the latest package for your system from [**GitHub Releases**](https://github.com/bozonx/tecloid/releases).
+
+[Full installation guide](https://bozonx.github.io/tecloid/en/doc/installation) 
 
 ### Linux
 
