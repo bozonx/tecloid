@@ -133,7 +133,10 @@ The driver test uses uinput to check capture, event order, reconnect and output
 routing. The mapper e2e suite starts the mapper with synthetic keyboards and
 pointers and reads their virtual output through evdev. It covers extended keys,
 modifiers, stop and unplug releases, independent reconnect, pointer clones,
-modified clicks and wheel events. These tests need write access to
+modified clicks, wheel events and the clipboard wait from `sys:copy` to
+`sys:paste`. The clipboard scenario checks the shortcuts resolved for the
+current session, including Ctrl+Insert for Copy when focus is unknown.
+These tests need write access to
 `/dev/uinput` and read access to `/dev/input`. The mapper e2e suite holds the
 same account-wide lock as the desktop app.
 

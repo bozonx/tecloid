@@ -1278,6 +1278,7 @@ fn mapper_e2e_app_action_emits_core_event() {
 #[ignore = "requires /dev/uinput and /dev/input access"]
 fn mapper_e2e_copy_delays_subsequent_paste_and_emits_copy_event() {
     use std::sync::mpsc;
+    use tecloid_core::mapper::shortcuts::{EditCommand, edit_keystroke};
     use tecloid_core::{CoreEvent, events};
 
     let _serial = serial();
@@ -1296,53 +1297,36 @@ fn mapper_e2e_copy_delays_subsequent_paste_and_emits_copy_event() {
         json!({
             "settings": { "defaultMacroModifierDelayMs": 0 },
             "rules": [
-                { "key": "KeyA", "tapAction": "Ctrl+KeyC" },
-                { "key": "KeyB", "tapAction": "Ctrl+KeyV" }
+                { "key": "KeyA", "tapAction": "sys:copy" },
+                { "key": "KeyB", "tapAction": "sys:paste" }
             ]
         }),
     );
 
-    // Send Copy followed immediately by Paste. With no focused app writing to
-    // the clipboard, Paste must still wait behind Copy instead of overtaking it.
+    // Headless Copy uses Ctrl+Insert, and desktop shortcuts follow focus and layout.
+    let copy = edit_keystroke(EditCommand::Copy).expect("resolve Copy shortcut");
+    let paste = edit_keystroke(EditCommand::Paste).expect("resolve Paste shortcut");
+    let event_count = 2 * (copy.mods.len() + paste.mods.len() + 2);
+
+    // With no app writing to the clipboard, Paste must wait for the timeout.
     keyboard.tap(KeyCode::KEY_A);
     keyboard.tap(KeyCode::KEY_B);
 
     rx.recv_timeout(Duration::from_secs(2))
         .expect("timed out waiting for CopyCommandSent");
 
-    let mut events = Vec::new();
-    let deadline = Instant::now() + Duration::from_secs(2);
-    while events.len() < 8 {
-        assert!(
-            Instant::now() < deadline,
-            "timed out waiting for Copy and Paste events: {events:?}"
-        );
-        match mapper.output.as_mut().unwrap().fetch_events() {
-            Ok(iter) => events.extend(iter.filter_map(|ev| {
-                (ev.event_type() == EventType::KEY && ev.value() != 2).then_some(Key {
-                    code: KeyCode::new(ev.code()),
-                    down: ev.value() == 1,
-                    time: ev.timestamp(),
-                })
-            })),
-            Err(err) if err.kind() == std::io::ErrorKind::WouldBlock => {
-                thread::sleep(Duration::from_millis(5));
-            }
-            Err(err) => panic!("read virtual keyboard: {err}"),
-        }
-    }
-
-    let c_up = events
+    let events = mapper.wait_key_events(event_count);
+    let copy_release = events
         .iter()
-        .find(|k| k.code == KeyCode::KEY_C && !k.down)
-        .expect("Copy C release");
-    let v_down = events
+        .find(|k| k.code == copy.key && !k.down)
+        .unwrap_or_else(|| panic!("missing Copy release for {:?}: {events:?}", copy.key));
+    let paste_press = events
         .iter()
-        .find(|k| k.code == KeyCode::KEY_V && k.down)
-        .expect("Paste V press");
-    let gap = v_down
+        .find(|k| k.code == paste.key && k.down)
+        .unwrap_or_else(|| panic!("missing Paste press for {:?}: {events:?}", paste.key));
+    let gap = paste_press
         .time
-        .duration_since(c_up.time)
+        .duration_since(copy_release.time)
         .unwrap_or(Duration::ZERO);
     assert!(
         gap >= Duration::from_millis(80),
