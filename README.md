@@ -87,15 +87,6 @@ Download `tecloid-*-windows-x86_64.zip` from [**GitHub Releases**](https://githu
 
 Tecloid is written in Rust (edition 2024) with a Slint UI. Build requirements, development runs, and test instructions are in [docs/development.md](docs/development.md) and [docs/testing.md](docs/testing.md).
 
-| Path                   | Contents                                                                           |
-| ---------------------- | ---------------------------------------------------------------------------------- |
-| `crates/tecloid-core/` | Domain model, config/keymap storage, mapper engine, platform & text-input backends |
-| `apps/slint-shell/`    | Slint UI, tray, popups, CLI/IPC, packaging (`tecloid` binary)                      |
-| `schemas/`             | Published JSON Schemas and compatibility contract snapshots                        |
-| `docs/`                | Developer and architecture documentation                                           |
-| `site/`                | User documentation and landing website (VitePress)                                 |
-
-
 ## Documentation
 
 **User documentation:** [**English**](https://bozonx.github.io/tecloid/en/doc) · [**Español**](https://bozonx.github.io/tecloid/es/doc) · [**Русский**](https://bozonx.github.io/tecloid/ru/doc)
