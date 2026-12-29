@@ -38,20 +38,18 @@ Unlike config-file daemons (**Kanata**, **keyd**, **KMonad**, **xremap**) or sin
 
 ## Key features
 
-- **Native visual GUI & portable JSON:** Configure rules, layers, timings, and popups in a lightweight desktop window with live validation and instant testing — backed by strict, versioned JSON files and published [JSON Schemas](schemas/) that work cleanly with Git.
-- **Expressive triggers, layers & devices:** Works with any keyboard, mouse, or button device. Supports tap, hold, double tap, long hold, multi-key chords, retro tap, configurable tap/hold timing decisions, transparent layer keys, and held modifiers (`Alt+Tab`-style window switching).
-- **Context-aware rules:** Scope rules to specific **active windows/apps** or **keyboard layouts** — e.g. app-specific shortcuts, seamless `Ctrl+C`/`Ctrl+V` in Linux terminals, or per-language typography tweaks.
-- **Rich actions out of the box:** Key chords, literal Unicode text and multi-line snippets (`text:`), multi-step macros with pauses, curated **built-in text-editing macros** (copy/cut/replace lines and words anywhere), cross-platform system actions (virtual desktops, window tiling, direct layout switching `1..N`, clipboard history, media/mic/brightness, screen lock), KDE global shortcuts, and freedesktop app actions.
+- **Native visual GUI & portable JSON:** Configure rules, layers, timings, and popups in a lightweight desktop window with live validation and instant testing.
+- **Expressive triggers, layers & devices:** Works with any keyboard, mouse, or button device. Supports tap, hold, double tap, retro tap, configurable tap/hold timing decisions, and held modifiers (`Alt+Tab`-style window switching).
+- **Context-aware rules:** Scope rules to **keyboard layouts** for per-language typography tweaks,  app-specific shortcuts, seamless `Ctrl+C`/`Ctrl+V` in Linux terminals.
+- **Rich actions out of the box:** literal Unicode text and multi-line snippets (`text:`), curated list of **built-in text-editing macros** which work anywhere, cross-platform system actions (virtual desktops, window tiling, direct layout switching `1..N`, clipboard history, media/mic/brightness, screen lock), KDE global shortcuts, and freedesktop app actions.
 - **5×3 Emoji & Quick actions popups:** Visual on-screen menus triggered by a hotkey; pick any of the 15 cells with a single left-hand key (`Q…B`) or mouse click to insert text or run an action directly in the previously focused window.
 - **Private & minimal by design:** 100% open source (`GPL-3.0-or-later`), **zero internet requests**, no telemetry, no built-in AI, no plugin loader, and **zero keystroke or runtime log files** on disk.
 
 ## Installation
 
-Capability matrix and platform notes: [**OS Support & Limitations**](https://bozonx.github.io/tecloid/en/doc/os-support).
-
-Download the latest package for your system from [**GitHub Releases**](https://github.com/bozonx/tecloid/releases).
-
-[Full installation guide](https://bozonx.github.io/tecloid/en/doc/installation) 
+-  [OS Support & Limitations](https://bozonx.github.io/tecloid/en/doc/os-support).
+- Download  from [GitHub Releases](https://github.com/bozonx/tecloid/releases).
+- [Full installation guide](https://bozonx.github.io/tecloid/en/doc/installation).
 
 ### Linux
 
@@ -99,6 +97,7 @@ Most usefull articles:
 - [Left Hand Control (LHC)](https://bozonx.github.io/tecloid/en/doc/lhc)
 
 Also:
+
 - **Developer documentation:** [docs/README.md](docs/README.md)
 - **Project files:** [Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md) · [Security Policy](SECURITY.md) · [AI Agent Rules](AGENTS.md)
 
