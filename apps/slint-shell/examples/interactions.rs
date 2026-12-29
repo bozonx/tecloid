@@ -55,6 +55,54 @@ fn assert_visible_rule_value(ui: &SettingsWindow, label: &str, value: Option<&st
     );
 }
 
+fn assert_translated_tabs_resize(ui: &SettingsWindow) {
+    use i_slint_core::{
+        accessibility::AccessibleStringProperty, item_tree::ItemRc, items::AccessibleRole,
+        window::WindowInner,
+    };
+    let tab_widths = |language, labels: [&str; 3]| {
+        slint_shell::select_ui_language(language).unwrap();
+        let _ = ui.window().take_snapshot().unwrap();
+        let mut pending = vec![ItemRc::new_root(
+            WindowInner::from_pub(ui.window()).component(),
+        )];
+        let mut widths = [None; 3];
+        while let Some(item) = pending.pop() {
+            if item.accessible_role() == AccessibleRole::Tab
+                && let Some(label) =
+                    item.accessible_string_property(AccessibleStringProperty::Label)
+                && let Some(index) = labels.iter().position(|expected| label == *expected)
+            {
+                widths[index] = Some(item.geometry().width());
+            }
+            let mut child = item.first_child();
+            while let Some(next) = child {
+                child = next.next_sibling();
+                pending.push(next);
+            }
+        }
+        widths.map(|width| width.expect("translated toolbar tab"))
+    };
+
+    let english_labels = ["Keymaps", "Settings", "Quick actions"];
+    let english = tab_widths("en", english_labels);
+    // Skia drops its text cache when it recreates the window surface.
+    if let Some(cache) = WindowInner::from_pub(ui.window())
+        .window_adapter()
+        .renderer()
+        .text_layout_cache()
+    {
+        cache.clear_all();
+    }
+    let russian = tab_widths("ru", ["Карты клавиш", "Настройки", "Быстрые действия"]);
+    assert!(
+        russian.iter().zip(english).all(|(ru, en)| *ru > en),
+        "toolbar tabs must grow on switching to Russian: {english:?} -> {russian:?}"
+    );
+    assert_eq!(tab_widths("en", english_labels), english);
+    slint_shell::select_ui_language("ru").unwrap();
+}
+
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     let dir = tempfile::tempdir()?;
     let paths = StoragePaths::new(dir.path().join("settings"), dir.path().join("data"));
@@ -742,7 +790,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             1 => { snapshot(&ui, "settings-bottom-ru"); ui.invoke_navigate(Page::Keyboard, MenuKind::Emoji); }
             2 => { snapshot(&ui, "keyboard-ru"); ui.invoke_navigate(Page::Keymaps, MenuKind::Emoji); }
             3 => { snapshot(&ui, "keymaps-ru"); ui.invoke_navigate(Page::Rules, MenuKind::Emoji); }
-            4 => { snapshot(&ui, "rules-ru"); ui.invoke_navigate(Page::Layers, MenuKind::Emoji); }
+            4 => { assert_translated_tabs_resize(&ui); snapshot(&ui, "rules-ru"); ui.invoke_navigate(Page::Layers, MenuKind::Emoji); }
             5 => {
                 ui.global::<MacroEditor>().invoke_add("Shortcut save".into());
                 assert!(ui.global::<KeymapLibrary>().get_dirty());

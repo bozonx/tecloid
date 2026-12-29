@@ -992,6 +992,11 @@ fn text_layout_info(
     width: Pin<&Property<LogicalLength>>,
     cross_axis_constraint: Coord,
 ) -> LayoutInfo {
+    // A renderer can drop its shaping cache when it recreates the surface.
+    // Keep the layout subscribed to the text even after the cache's trackers are gone.
+    #[cfg(feature = "shared-parley")]
+    let _ = text.text();
+
     // The text layout cache holds one wrap mode per item, and an unconstrained measurement
     // doesn't need `NoWrap`: with no width to break at, the mode can't change the width.
     let wrap = text.wrap();

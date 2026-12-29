@@ -33,3 +33,5 @@ The history implementation is exercised by `slint-shell` unit tests through the 
 - Retain a bounded weak focus history and expose `WindowInner::recent_focus`. Modal frames can recover their external initiator when a child autofocuses during construction, while preserving that child as the preferred initial focus.
 
 - Resolve comma-separated font families in order in both Fontique metrics and Parley shaping, then use the existing system fallback families. Tecloid uses this to pair its bundled emoji and symbol fonts.
+
+- Track the text property directly in label layout (`items/text.rs`). When Skia drops the shaping cache during surface recreation, subsequent translation changes still invalidate the widths of previously measured labels.
