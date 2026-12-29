@@ -85,19 +85,7 @@ Download `tecloid-*-windows-x86_64.zip` from [**GitHub Releases**](https://githu
 
 ### Building from source
 
-Requires **Rust ≥ 1.95** (edition 2024; pinned in `rust-toolchain.toml`) and platform system libraries (`clang`, `cmake`, `ninja`, Python, Fontconfig, FreeType, Wayland, and `xkbcommon` dev packages on Linux). Full setup, permissions, and test commands are documented in [docs/development.md](docs/development.md) and [docs/testing.md](docs/testing.md).
-
-```sh
-# Development runs (isolated config in dev-files/)
-cargo run --locked -p slint-shell                                         # winit popups (Linux & Windows)
-TECLOID_POPUPS=auto cargo run --locked -p slint-shell --features spell    # Wayland layer-shell popups (Linux)
-
-# Release build (uses standard user config directory; omit --features spell on Windows)
-cargo build --release --locked -p slint-shell --features spell
-```
-
-Debug builds store all configuration and keymaps inside `dev-files/` in the repository and never touch your real user settings.
-
+Tecloid is written in Rust (edition 2024) with a Slint UI. Build requirements, development runs, and test instructions are in [docs/development.md](docs/development.md) and [docs/testing.md](docs/testing.md).
 
 | Path                   | Contents                                                                           |
 | ---------------------- | ---------------------------------------------------------------------------------- |
