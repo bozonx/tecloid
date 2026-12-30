@@ -76,10 +76,10 @@ Check the most common causes:
 6. **The action was entered in the wrong field or with the wrong code.** The action picker saves the **Action** field, not the search box below it. When typing codes manually, write `KeyA` and `Digit1` (not `A` and `1`), and specify the modifier side in actions (`ControlLeft`, not `Ctrl`)
 7. **The keymap file was changed outside Tecloid.** After updating a file via a file manager or sync tool (such as Syncthing), click [Refresh] on the **Keymaps** page — see [External changes to keymap files](./keymaps#external-changes)
 
-### `F-keys` or `Edit+D` doesn't work in Left Hand Control {#lhc-issues}
+### `F-keys` or `Edit+F` doesn't work in Left Hand Control {#lhc-issues}
 
 - **The bottom-row layer (`F-keys`) doesn't activate.** Many laptops and compact keyboards have `Ctrl` or `Fn` instead of `ContextMenu` to the right of the spacebar — update that rule's trigger to match your keyboard
-- **Line deletion (`Edit+D`) doesn't work.** Make sure `Ctrl+Shift+K` is bound to delete line in your code editor
+- **Line deletion (`Edit+F`) doesn't work.** Make sure `Ctrl+Shift+K` is bound to delete line in your code editor
 
 See [LHC recommendations](./lhc-recommendations#getting-started) for details.
 

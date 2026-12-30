@@ -24,10 +24,10 @@ Finally, check the keys immediately to the left and right of the spacebar. They 
 
 ### Bind line deletion in your text editors
 
-With the mapper enabled and LHC active, test whether `Edit+D` deletes the entire current line in your text editor. If it doesn't, open your editor or IDE settings and bind `Ctrl + Shift + K` to delete line.
+With the mapper enabled and LHC active, test whether `Edit+F` deletes the entire current line in your text editor. If it doesn't, open your editor or IDE settings and bind `Ctrl + Shift + K` to delete line.
 
 ::: info ℹ️
-`Ctrl + Shift + K` is the default line-deletion shortcut in some editors, but unfortunately not all of them, so you may need to assign it manually. That is the shortcut Tecloid sends when you press `Edit+D` with LHC active.
+`Ctrl + Shift + K` is the default line-deletion shortcut in some editors, but unfortunately not all of them, so you may need to assign it manually. That is the shortcut Tecloid sends when you press `Edit+F` with LHC active.
 :::
 
 ### Add `Ctrl` layer shortcuts if needed {#ctrl-recommendations}
