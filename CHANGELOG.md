@@ -6,6 +6,8 @@ New entries go under `[Unreleased]`; `cargo release` turns it into a dated versi
 
 ## [Unreleased]
 
+## [0.8.3] - 2026-12-30
+
 ### Fixed
 
 - Fixed overlapping tabs in the top bar and keymap editor after changing the interface language.
