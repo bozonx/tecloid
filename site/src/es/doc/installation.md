@@ -15,7 +15,28 @@ Acceso rápido:
 
 ## Linux {#linux}
 
-Descarga el paquete para tu distribución desde la [página de lanzamientos](https://github.com/bozonx/tecloid/releases) e instálalo:
+### Repositorio de paquetes (recomendado, actualizaciones automáticas)
+
+En Debian, Ubuntu, Fedora y openSUSE, instala Tecloid desde el [repositorio Bozonx Packages](https://bozonx.github.io/packages) para recibir nuevas versiones automáticamente con las actualizaciones del sistema:
+
+```sh
+# Debian 12+, Ubuntu 22.04+, Kubuntu, Linux Mint, KDE neon, TUXEDO OS
+sudo curl -fsSL https://bozonx.github.io/packages/bozonx.sources -o /etc/apt/sources.list.d/bozonx.sources
+sudo apt update && sudo apt install tecloid
+
+# Fedora / RHEL
+sudo curl -fsSL https://bozonx.github.io/packages/bozonx.repo -o /etc/yum.repos.d/bozonx.repo
+sudo dnf install tecloid
+
+# openSUSE Tumbleweed / Leap 16
+sudo rpm --import https://bozonx.github.io/packages/gpg.key
+sudo zypper addrepo --refresh https://bozonx.github.io/packages/rpm bozonx
+sudo zypper refresh && sudo zypper install tecloid
+```
+
+### Descarga manual
+
+Alternativamente, descarga el paquete para tu distribución desde la [página de lanzamientos](https://github.com/bozonx/tecloid/releases) e instálalo:
 
 | Distribución | Archivo | Comando de instalación |
 | --- | --- | --- |
@@ -99,7 +120,7 @@ Para ver los detalles y limitaciones en Windows, consulta [Compatibilidad con si
 
 ## Actualización y desinstalación {#update-uninstall}
 
-- **Linux (`.deb`, `.rpm`, `.pkg.tar.zst`):** actualiza y desinstala con tu gestor de paquetes habitual.
+- **Linux (`.deb`, `.rpm`, `.pkg.tar.zst`):** actualiza y desinstala con tu gestor de paquetes habitual. Si instalaste desde el repositorio de paquetes, las nuevas versiones llegan automáticamente con `sudo apt upgrade`, `sudo dnf upgrade` o `sudo zypper update`.
 - **Linux (`.tar.gz`):** para actualizar, cierra Tecloid y ejecuta `./install-linux.sh` desde el archivo comprimido de la nueva versión. Para desinstalar, ejecuta:
 
 ```sh

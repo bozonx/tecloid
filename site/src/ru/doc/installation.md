@@ -15,7 +15,28 @@ Tecloid работает в **Linux** и **Windows** (macOS пока не под
 
 ## Linux {#linux}
 
-Скачайте пакет под ваш дистрибутив со [страницы релизов](https://github.com/bozonx/tecloid/releases) и установите его:
+### Репозиторий пакетов (рекомендуется, автоматические обновления)
+
+Для Debian, Ubuntu, Fedora и openSUSE рекомендуется устанавливать Tecloid из [репозитория Bozonx Packages](https://bozonx.github.io/packages) — тогда новые версии будут приходить вместе с обычным обновлением системы:
+
+```sh
+# Debian 12+, Ubuntu 22.04+, Kubuntu, Linux Mint, KDE neon, TUXEDO OS
+sudo curl -fsSL https://bozonx.github.io/packages/bozonx.sources -o /etc/apt/sources.list.d/bozonx.sources
+sudo apt update && sudo apt install tecloid
+
+# Fedora / RHEL
+sudo curl -fsSL https://bozonx.github.io/packages/bozonx.repo -o /etc/yum.repos.d/bozonx.repo
+sudo dnf install tecloid
+
+# openSUSE Tumbleweed / Leap 16
+sudo rpm --import https://bozonx.github.io/packages/gpg.key
+sudo zypper addrepo --refresh https://bozonx.github.io/packages/rpm bozonx
+sudo zypper refresh && sudo zypper install tecloid
+```
+
+### Ручная установка
+
+Либо скачайте пакет под ваш дистрибутив со [страницы релизов](https://github.com/bozonx/tecloid/releases) и установите его:
 
 | Дистрибутив | Файл | Команда установки |
 | --- | --- | --- |
@@ -99,7 +120,7 @@ Tecloid работает в **Linux** и **Windows** (macOS пока не под
 
 ## Обновление и удаление {#update-uninstall}
 
-- **Linux (`.deb`, `.rpm`, `.pkg.tar.zst`):** обновляются и удаляются обычным менеджером пакетов
+- **Linux (`.deb`, `.rpm`, `.pkg.tar.zst`):** обновляются и удаляются обычным менеджером пакетов. При установке из репозитория пакетов обновления приходят автоматически через `sudo apt upgrade`, `sudo dnf upgrade` или `sudo zypper update`
 - **Linux (`.tar.gz`):** для обновления закройте Tecloid и запустите `./install-linux.sh` из архива новой версии. Для удаления выполните
 
 ```sh
