@@ -56,6 +56,25 @@ Unlike config-file daemons (**Kanata**, **keyd**, **KMonad**, **xremap**) or sin
 
 The `.deb`, `.rpm`, and `.pkg.tar.zst` packages configure input device permissions automatically via `logind uaccess` for the active local session (no `input` group membership and no reboot required).
 
+**Package repository (recommended, automatic updates):**
+
+```sh
+# Debian 12+, Ubuntu 22.04+, Kubuntu, Linux Mint, KDE neon, TUXEDO OS
+sudo curl -fsSL https://bozonx.github.io/packages/bozonx.sources -o /etc/apt/sources.list.d/bozonx.sources
+sudo apt update && sudo apt install tecloid
+
+# Fedora / RHEL
+sudo curl -fsSL https://bozonx.github.io/packages/bozonx.repo -o /etc/yum.repos.d/bozonx.repo
+sudo dnf install tecloid
+
+# openSUSE Tumbleweed / Leap 16
+sudo rpm --import https://bozonx.github.io/packages/gpg.key
+sudo zypper addrepo --refresh https://bozonx.github.io/packages/rpm bozonx
+sudo zypper refresh && sudo zypper install tecloid
+```
+
+**Manual package install** (including Arch Linux):
+
 ```sh
 # Debian 13+, Ubuntu 24.04+, Kubuntu, Linux Mint, KDE neon, TUXEDO OS
 sudo apt install ./tecloid_*.deb

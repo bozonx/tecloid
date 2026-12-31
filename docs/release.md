@@ -42,7 +42,11 @@
 
 5. **Publish** the draft in GitHub Releases after acceptance. Optionally add
    the short acceptance summary to the notes.
-   See [Acceptance results](#acceptance-results).
+   See [Acceptance results](#acceptance-results). Publishing triggers
+   `.github/workflows/notify-packages.yml` (requires the
+   `PACKAGES_DISPATCH_TOKEN` repository secret) to rebuild
+   `bozonx/packages`; verify that the **Publish Packages** workflow in
+   `bozonx/packages` succeeds and updates the repository index.
 
 For a transient workflow failure, rerun the failed jobs on the same tag. If a
 fix changes the tagged source, make a normal commit and cut the next patch.

@@ -15,7 +15,28 @@ Quick jump:
 
 ## Linux {#linux}
 
-Download the package for your distribution from the [releases page](https://github.com/bozonx/tecloid/releases) and install it:
+### Package repository (recommended, automatic updates)
+
+For Debian, Ubuntu, Fedora, and openSUSE, install Tecloid from the [Bozonx Packages repository](https://bozonx.github.io/packages) so updates arrive automatically with your regular system upgrades:
+
+```sh
+# Debian 12+, Ubuntu 22.04+, Kubuntu, Linux Mint, KDE neon, TUXEDO OS
+sudo curl -fsSL https://bozonx.github.io/packages/bozonx.sources -o /etc/apt/sources.list.d/bozonx.sources
+sudo apt update && sudo apt install tecloid
+
+# Fedora / RHEL
+sudo curl -fsSL https://bozonx.github.io/packages/bozonx.repo -o /etc/yum.repos.d/bozonx.repo
+sudo dnf install tecloid
+
+# openSUSE Tumbleweed / Leap 16
+sudo rpm --import https://bozonx.github.io/packages/gpg.key
+sudo zypper addrepo --refresh https://bozonx.github.io/packages/rpm bozonx
+sudo zypper refresh && sudo zypper install tecloid
+```
+
+### Manual download
+
+Alternatively, download the package for your distribution from the [releases page](https://github.com/bozonx/tecloid/releases) and install it:
 
 | Distribution | File | Install command |
 | --- | --- | --- |
@@ -99,7 +120,7 @@ For platform details and limitations on Windows, see [OS Support and Limitations
 
 ## Updating and uninstalling {#update-uninstall}
 
-- **Linux (`.deb`, `.rpm`, `.pkg.tar.zst`):** update and uninstall using your regular package manager.
+- **Linux (`.deb`, `.rpm`, `.pkg.tar.zst`):** update and uninstall using your regular package manager. If you installed from the package repository, new releases arrive automatically with `sudo apt upgrade`, `sudo dnf upgrade`, or `sudo zypper update`.
 - **Linux (`.tar.gz`):** to update, quit Tecloid and run `./install-linux.sh` from the new release archive. To uninstall, run:
 
 ```sh
