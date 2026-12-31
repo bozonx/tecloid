@@ -54,7 +54,7 @@ En última instancia, la meta es que la computadora se sienta como una extensió
 
 - Tu mano derecha descansa sobre el mouse por defecto y se mueve al lado derecho del teclado solo cuando escribes texto. Tu mano izquierda permanece siempre en el lado izquierdo del teclado.
 - Tu pulgar izquierdo descansa por defecto sobre la tecla `Desktop` (`AltLeft`, justo a la izquierda de `Space`); al escribir, ambos pulgares descansan sobre la barra espaciadora, uno a cada lado.
-- Tus otros dedos permanecen siempre en la fila guía sin desplazarse, de modo que toda la escritura y el control de la computadora ocurren al alcance natural de los dedos.
+- Tus otros dedos descansan por defecto sobre la fila guía, de modo que toda la escritura y el control de la computadora ocurren al alcance natural de los dedos.
 - La numeración de los dedos y su ubicación en la fila guía coinciden con la mecanografía al tacto estándar. En una distribución QWERTY, por ejemplo:
   - Mano izquierda:
     - dedo 1 — `F`
