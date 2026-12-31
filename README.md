@@ -76,7 +76,7 @@ sudo zypper refresh && sudo zypper install tecloid
 **Manual package install** (including Arch Linux):
 
 ```sh
-# Debian 13+, Ubuntu 24.04+, Kubuntu, Linux Mint, KDE neon, TUXEDO OS
+# Debian 12+, Ubuntu 22.04+, Kubuntu, Linux Mint, KDE neon, TUXEDO OS
 sudo apt install ./tecloid_*.deb
 
 # Fedora
