@@ -54,7 +54,7 @@ Ultimately, the aim is for the computer to feel like an extension of your own th
 
 - Your right hand rests on the mouse by default and moves to the right side of the keyboard only when typing text. Your left hand always stays on the left side of the keyboard.
 - Your left thumb rests over the `Desktop` key (`AltLeft`, just to the left of `Space`) by default; while typing, both thumbs rest over the spacebar, one on each side.
-- Your other fingers always stay on the home row without shifting away, so all typing and computer control happens within easy finger reach.
+- Your other fingers rest on the home row by default, so all typing and computer control happens within easy finger reach.
 - Finger numbering and home-row placement match standard touch typing. On a QWERTY layout, for example:
   - Left hand:
     - finger 1 — `F`

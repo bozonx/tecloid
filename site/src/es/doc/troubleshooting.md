@@ -76,10 +76,10 @@ Revisa las causas más frecuentes:
 6. **La acción se escribió en el campo equivocado o con un código incorrecto.** El selector de acciones guarda el campo **Acción**, no el cuadro de búsqueda que aparece debajo. Al escribir códigos manualmente, usa `KeyA` y `Digit1` (no `A` ni `1`) y especifica el lado del modificador en las acciones (`ControlLeft`, no `Ctrl`)
 7. **El archivo del mapa de teclas se modificó fuera de Tecloid.** Después de actualizar un archivo mediante un administrador de archivos o una herramienta de sincronización (como Syncthing), haz clic en [Actualizar] en la página **Mapas de teclas**; consulta [Cambios externos en archivos de mapas de teclas](./keymaps#external-changes)
 
-### No funcionan `F-keys` ni `Edit+D` en Left Hand Control {#lhc-issues}
+### No funcionan `F-keys` ni `Edit+F` en Left Hand Control {#lhc-issues}
 
 - **No se activa la capa de la fila inferior (`F-keys`).** Muchos portátiles y teclados compactos tienen `Ctrl` o `Fn` en lugar de `ContextMenu` a la derecha de la barra espaciadora: actualiza el disparador de esa regla para adaptarlo a tu teclado
-- **No funciona eliminar línea (`Edit+D`).** Asegúrate de que `Ctrl+Shift+K` esté asignado a eliminar línea en tu editor de código
+- **No funciona eliminar línea (`Edit+F`).** Asegúrate de que `Ctrl+Shift+K` esté asignado a eliminar línea en tu editor de código
 
 Consulta [Recomendaciones de LHC](./lhc-recommendations#getting-started) para más detalles.
 

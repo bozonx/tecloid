@@ -24,10 +24,10 @@ Por último, comprueba las teclas situadas inmediatamente a la izquierda y a la 
 
 ### Asigna la eliminación de línea en tus editores de texto
 
-Con el mapeador activado y LHC activo, prueba si `Edit+D` elimina toda la línea actual en tu editor de texto. Si no lo hace, abre la configuración de tu editor o IDE y asigna `Ctrl + Shift + K` a la acción de eliminar línea.
+Con el mapeador activado y LHC activo, prueba si `Edit+F` elimina toda la línea actual en tu editor de texto. Si no lo hace, abre la configuración de tu editor o IDE y asigna `Ctrl + Shift + K` a la acción de eliminar línea.
 
 ::: info ℹ️
-`Ctrl + Shift + K` es el atajo predeterminado para eliminar líneas en algunos editores, pero por desgracia no en todos, por lo que puede que tengas que asignarlo manualmente. Ese es el atajo que envía Tecloid cuando pulsas `Edit+D` con LHC activo.
+`Ctrl + Shift + K` es el atajo predeterminado para eliminar líneas en algunos editores, pero por desgracia no en todos, por lo que puede que tengas que asignarlo manualmente. Ese es el atajo que envía Tecloid cuando pulsas `Edit+F` con LHC activo.
 :::
 
 ### Añade atajos en la capa `Ctrl` si lo necesitas {#ctrl-recommendations}
